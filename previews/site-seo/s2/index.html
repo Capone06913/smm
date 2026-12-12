@@ -1,0 +1,190 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230C0D0F'/%3E%3C/svg%3E"><title>KLIQ · Сайт под ключ с продвижением в поиске · макет S2</title><style>@font-face{font-family:Montserrat;src:url(../assets/fonts/montserrat.woff2) format("woff2");font-weight:100 900;font-display:block}@font-face{font-family:Inter;src:url(../assets/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:block}
+:root{--ink:#0C0D0F;--or:#FF5B02;--bl:#0B3EE9;--cr:#F6F2EC;--bg:#FBF9F6;--mut:#6B6E75;--ln:rgba(12,13,15,.1);--e:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Inter,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4,p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+[data-r]{opacity:0;transform:translateY(28px);transition:opacity .9s var(--e),transform .9s var(--e);transition-delay:var(--d,0s)}
+[data-r].in{opacity:1;transform:none}
+.cta{display:flex;flex-wrap:wrap;gap:10px}.b{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 22px 0 16px;border-radius:14px;color:#fff;text-decoration:none;font:700 15px/1 Montserrat,sans-serif;letter-spacing:-.01em;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s;box-shadow:0 8px 20px -8px rgba(12,13,15,.35)}.b svg{width:24px;height:24px;flex:none}.b:hover{transform:translateY(-3px);box-shadow:0 16px 28px -10px rgba(12,13,15,.4)}.b.tg{background:#2AABEE}.b.vk{background:#0077FF}.b.mx{background:#0092FC}
+.hdr{position:sticky;top:0;z-index:60;background:#0C0D0F;border-bottom:1px solid rgba(255,255,255,.08)}
+.hdr .wrap{display:flex;align-items:center;height:76px;gap:28px}
+.logo{display:flex;align-items:center;gap:14px;text-decoration:none;color:#fff}
+.logo .w{position:relative;font:900 30px/1 Montserrat;letter-spacing:-.04em}.logo .w img{position:absolute;width:24px;right:-14px;bottom:-11px}
+.logo .ru{font:700 12px/1 Montserrat;letter-spacing:.34em;color:#fff;opacity:.6;margin-left:10px;padding-left:14px;border-left:1.5px solid rgba(255,255,255,.5)}
+.nav{display:flex;gap:34px;margin-left:auto;font:500 15px/1 Inter}.nav a{color:#fff;text-decoration:none;opacity:.6;transition:opacity .2s}.nav a:hover,.nav a.on{opacity:1}
+.draft{font:600 12px/1 Inter;color:#fff;opacity:.7;padding:8px 12px;border:1px solid rgba(255,255,255,.25);border-radius:99px}
+.hdr .b{height:44px;padding:0 18px 0 12px;font-size:14px;border-radius:12px}.hdr .b svg{width:20px;height:20px}
+/* hero */
+.hero{position:relative;background:var(--ink);color:#fff;overflow:hidden;padding:72px 0 96px}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(70% 80% at 70% 45%,#000,transparent);mask-image:radial-gradient(70% 80% at 70% 45%,#000,transparent)}
+.hero:after{content:"";position:absolute;right:-10%;top:-10%;width:900px;height:900px;background:radial-gradient(closest-side,rgba(11,62,233,.55),rgba(11,62,233,0));pointer-events:none}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:40px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;font:600 13px/1 Inter;color:#fff;padding:9px 14px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--or);box-shadow:0 0 0 0 rgba(255,91,2,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(255,91,2,0)}100%{box-shadow:0 0 0 0 rgba(255,91,2,0)}}
+.hero h1{font:800 clamp(42px,5.2vw,76px)/1 Montserrat;letter-spacing:-.05em;margin:26px 0 22px}
+.hero h1 span{color:var(--or)}
+.hero .lead{font-size:20px;color:rgba(255,255,255,.68);max-width:500px}
+.pr0{display:flex;align-items:center;gap:20px;margin:34px 0 24px;flex-wrap:wrap}
+.pr0 b{font:800 40px/1 Montserrat;letter-spacing:-.04em}.pr0 span{font-size:14px;color:rgba(255,255,255,.6);max-width:170px;line-height:1.35;padding-left:20px;border-left:1px solid rgba(255,255,255,.2)}
+.hint{margin-top:16px;font-size:14px;color:rgba(255,255,255,.5)}
+/* orbit */
+.orbw{container-type:inline-size;--r:38cqw;position:relative;width:100%;max-width:560px;aspect-ratio:1;margin:0 auto;justify-self:center}
+.rings{position:absolute;inset:0;width:100%;height:100%}
+.rings circle{fill:none;stroke:rgba(255,255,255,.14);stroke-dasharray:3 7}
+.core{position:absolute;left:50%;top:50%;width:46%;transform:translate(-50%,-50%);background:#fff;border-radius:22px;box-shadow:0 0 0 1px rgba(255,255,255,.2),0 40px 80px -20px rgba(0,0,0,.6),0 0 90px -10px rgba(11,62,233,.7);color:var(--ink);overflow:hidden;z-index:3}
+.core .bar{height:28px;border-bottom:1px solid var(--ln);display:flex;align-items:center;padding:0 12px}.core .bar i{font:500 10px/1 Inter;font-style:normal;color:var(--mut);background:var(--cr);padding:5px 10px;border-radius:99px}
+.core .pg{padding:14px 14px 16px}.core b{display:block;font:800 14px/1.1 Montserrat;letter-spacing:-.03em}.core em{display:block;font:500 10px/1.3 Inter;font-style:normal;color:var(--mut);margin:5px 0 10px}
+.core .bt{display:inline-block;background:var(--or);color:#fff;font:700 9px/1 Montserrat;padding:7px 10px;border-radius:7px}
+.core .cok{position:absolute;right:12px;bottom:12px;width:26px;height:26px}
+.orb{position:absolute;inset:0;animation:rot 60s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}@keyframes rev{to{transform:rotate(-360deg)}}
+.ray{position:absolute;left:50%;top:50%;width:var(--r);height:2px;transform-origin:0 50%;transform:rotate(var(--a));background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.2))}
+.ray:after{content:"";position:absolute;top:-2px;width:34px;height:6px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--or));left:100%;animation:flow 2.8s var(--dl,0s) infinite linear}
+@keyframes flow{0%{left:100%;opacity:0}15%{opacity:1}100%{left:12%;opacity:0}}
+.nd{position:absolute;left:50%;top:50%;transform:rotate(var(--a)) translateX(var(--r)) rotate(calc(-1*var(--a)))}
+.nd>div{animation:rev 60s linear infinite;width:0;height:0;position:relative}
+.nd .tl{position:absolute;left:-34px;top:-34px;width:68px;height:68px;border-radius:20px;background:#fff;display:grid;place-items:center;box-shadow:0 20px 40px -12px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.4)}
+.nd .tl img{width:38px;height:38px}
+.nd .lb{position:absolute;left:50%;top:44px;transform:translateX(-50%);white-space:nowrap;font:600 12px/1 Inter;color:rgba(255,255,255,.8)}
+.exm{position:absolute;left:0;bottom:-6px;font:500 12px/1 Inter;color:rgba(255,255,255,.45)}
+/* story */
+.story{padding:150px 0 120px;background:var(--bg)}
+.story .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:80px}
+.stick{position:sticky;top:130px;align-self:start}
+.h2{font:800 clamp(34px,4.2vw,58px)/1.02 Montserrat;letter-spacing:-.045em}
+.eb{font:700 13px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--bl);margin-bottom:22px;display:block}
+.sub{color:var(--mut);font-size:19px;margin-top:18px;max-width:440px}
+.steps{list-style:none;margin:48px 0 0;padding:0;position:relative}
+.steps:before{content:"";position:absolute;left:19px;top:20px;bottom:20px;width:2px;background:var(--ln)}
+.steps .pg{position:absolute;left:19px;top:20px;width:2px;height:0;background:var(--bl);transition:height .6s var(--e)}
+.steps li{position:relative;display:flex;align-items:center;gap:20px;padding:12px 0;font:700 19px/1.2 Montserrat;letter-spacing:-.02em;color:#A5A7AD;transition:color .4s}
+.steps li i{flex:none;width:40px;height:40px;border-radius:50%;background:var(--bg);border:2px solid var(--ln);display:grid;place-items:center;font:700 14px/1 Montserrat;font-style:normal;transition:all .4s var(--e);position:relative;z-index:1}
+.steps li.on{color:var(--ink)}.steps li.on i{background:var(--bl);border-color:var(--bl);color:#fff;transform:scale(1.1)}.steps li.dn i{border-color:var(--bl);color:var(--bl)}
+.panels{display:grid;gap:40px}
+.pnl{background:#fff;border-radius:40px;padding:48px;min-height:560px;display:flex;flex-direction:column;box-shadow:0 0 0 1px var(--ln),0 50px 90px -60px rgba(12,13,15,.4)}
+.pnl .k{font:800 15px/1 Montserrat;color:var(--bl);letter-spacing:-.01em}
+.pnl h3{font:800 clamp(26px,2.6vw,36px)/1.06 Montserrat;letter-spacing:-.045em;margin:14px 0 12px}
+.pnl p.t{color:var(--mut);max-width:460px}
+.pnl .viz{margin-top:auto;padding-top:34px}
+/* viz 1 */
+.mk{background:var(--cr);border-radius:22px;padding:22px}
+.mk .u{display:flex;gap:10px;align-items:center;margin-bottom:14px}.mk .u i{font:500 12px/1 Inter;font-style:normal;background:#fff;border-radius:99px;padding:8px 14px;color:var(--mut)}
+.mk .blk{background:#fff;border-radius:14px;padding:18px;margin-bottom:10px;opacity:0;transform:translateY(16px);transition:all .7s var(--e)}
+.pnl.act .mk .blk{opacity:1;transform:none}.pnl.act .mk .blk:nth-child(3){transition-delay:.2s}.pnl.act .mk .blk:nth-child(4){transition-delay:.4s}
+.mk .blk b{font:800 22px/1.1 Montserrat;letter-spacing:-.04em;display:block}.mk .blk span{font-size:13px;color:var(--mut);display:block;margin-top:6px}
+.mk .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mk .row3 div{background:#fff;border-radius:14px;padding:14px;font:700 13px/1.25 Montserrat;opacity:0;transform:translateY(16px);transition:all .7s .5s var(--e)}
+.pnl.act .mk .row3 div{opacity:1;transform:none}.mk .row3 div:nth-child(2){transition-delay:.62s}.mk .row3 div:nth-child(3){transition-delay:.74s}
+.mk .row3 div:before{content:"";display:block;width:26px;height:4px;border-radius:2px;background:var(--or);margin-bottom:10px}.mk .row3 div:nth-child(2):before{background:var(--bl)}.mk .row3 div:nth-child(3):before{background:var(--ink)}
+.mk .bt{display:inline-block;margin-top:12px;background:var(--or);color:#fff;font:700 12px/1 Montserrat;padding:11px 16px;border-radius:9px}
+/* viz 2 */
+.tgl{display:grid;gap:4px}
+.tg1{display:flex;align-items:center;gap:16px;padding:12px 6px;border-bottom:1px solid var(--ln)}.tg1:last-child{border:0}
+.tg1 .tile{flex:none;width:44px;height:44px;border-radius:13px;background:var(--cr);display:grid;place-items:center}.tg1 .tile img{width:26px;height:26px}
+.tg1 .tile.f{background:var(--cr);color:var(--ink)}.tg1 .tile.f svg{width:22px;height:22px}
+.tg1 b{flex:1;font:700 16px/1.2 Montserrat;letter-spacing:-.02em}
+.sw{flex:none;width:52px;height:30px;border-radius:99px;background:#DEDBD5;position:relative;transition:background .4s}
+.sw:after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .45s var(--e)}
+.tg1.on .sw{background:var(--bl)}.tg1.on .sw:after{transform:translateX(22px)}
+/* viz 3 */
+.chat{display:grid;gap:12px}
+.bub{max-width:82%;padding:14px 18px;border-radius:20px;font-size:15px;line-height:1.4;opacity:0;transform:translateY(14px) scale(.96);transition:all .6s var(--e)}
+.bub.q{background:var(--cr);border-bottom-left-radius:6px;font-weight:600}.bub.a{background:var(--bl);color:#fff;border-bottom-right-radius:6px;justify-self:end}
+.pnl.act .bub{opacity:1;transform:none}.pnl.act .bub:nth-child(2){transition-delay:.5s}.pnl.act .bub:nth-child(3){transition-delay:1s}.pnl.act .bub:nth-child(4){transition-delay:1.5s}
+/* viz 4 */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.cal i{aspect-ratio:1;border-radius:12px;background:var(--cr);font:600 13px/1 Inter;font-style:normal;color:#A5A7AD;display:grid;place-items:center;transition:all .5s var(--e);transition-delay:calc(var(--i)*55ms)}
+.pnl.act .cal i.f{background:var(--bl);color:#fff}.pnl.act .cal i.f:nth-child(30){background:var(--or)}
+.cal-h{display:flex;justify-content:space-between;margin-bottom:14px;font:700 14px/1 Montserrat}.cal-h span{color:var(--mut);font:500 13px/1 Inter}
+.artp{margin-top:18px;background:var(--cr);border-radius:18px;padding:16px 18px;display:flex;gap:14px;align-items:center}.artp b{font:700 15px/1.25 Montserrat;letter-spacing:-.02em;display:block}.artp small{font-size:12px;color:var(--mut)}.artp .th{flex:none;width:52px;height:52px;border-radius:12px;background:#fff;position:relative;overflow:hidden}.artp .th:before{content:"";position:absolute;left:9px;right:9px;bottom:0;height:56%;background:var(--or);border-radius:6px 6px 0 0}
+/* split promise */
+.split{display:grid;grid-template-columns:1fr 1fr}
+.split>div{padding:120px 6vw}
+.split .l{background:var(--ink);color:#fff;padding-left:max(40px,calc((100vw - 1240px)/2 + 40px))}
+.split .rr{background:#fff;padding-right:max(40px,calc((100vw - 1240px)/2 + 40px))}
+.split .eb{color:var(--or)}.split .rr .eb{color:var(--bl)}
+.split h3{font:800 clamp(30px,3.4vw,46px)/1.05 Montserrat;letter-spacing:-.045em;margin-bottom:34px}
+.split ul{list-style:none;margin:0;padding:0;display:grid;gap:18px}.split li{display:flex;gap:14px;font-size:18px}.split li svg{flex:none;width:24px;height:24px;margin-top:2px}.split li circle{fill:var(--or)}
+.split .rr p{color:var(--mut);font-size:18px;max-width:440px;margin-bottom:16px}
+/* table */
+.tsec{padding:140px 0}
+.tw{margin-top:60px}
+.cmp{width:100%;border-collapse:separate;border-spacing:0;text-align:left}
+.cmp th,.cmp td{padding:24px 28px;font-size:17px;vertical-align:middle}
+.cmp thead th{font:700 15px/1.3 Montserrat;letter-spacing:-.02em;color:var(--mut);padding-bottom:22px}
+.cmp thead th.us{background:var(--bl);color:#fff;border-radius:24px 24px 0 0;font-size:17px;padding-top:26px}
+.cmp tbody th{font:600 17px/1.3 Inter;width:36%}
+.cmp tbody>tr>*{border-top:1px solid var(--ln)}
+.cmp td.a{color:var(--mut);width:24%}
+.cmp td.us{background:rgba(11,62,233,.06);font-weight:700;position:relative}
+.cmp tbody tr:last-child td.us{border-radius:0 0 24px 24px}
+.cmp tr:hover td.us{background:rgba(11,62,233,.11)}
+.cmp svg{width:20px;height:20px;margin-right:10px;vertical-align:middle}.cmp .ok circle{fill:var(--bl)}.no{color:var(--mut)}
+.cmp td span{vertical-align:middle}
+/* cta */
+.cta2{background:var(--bl);color:#fff;position:relative;overflow:hidden;padding:130px 0}
+.cta2:before{content:"";position:absolute;left:-10%;bottom:-60%;width:900px;height:900px;background:radial-gradient(closest-side,rgba(255,255,255,.18),rgba(255,255,255,0))}
+.cta2 .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:70px;align-items:center}
+.cta2 .big{font:800 clamp(44px,6.2vw,92px)/.95 Montserrat;letter-spacing:-.06em;white-space:nowrap}
+.cta2 p{color:rgba(255,255,255,.8);margin:22px 0 0;font-size:20px;max-width:440px}
+.cta2 .card{background:#fff;color:var(--ink);border-radius:36px;padding:40px;box-shadow:0 60px 100px -40px rgba(0,0,0,.5)}
+.cta2 .card h3{font:800 28px/1.1 Montserrat;letter-spacing:-.04em;margin-bottom:24px}
+.cta2 .qrr{display:flex;gap:22px;align-items:center;margin-top:28px;padding-top:26px;border-top:1px solid var(--ln)}
+.cta2 .qrr img{width:112px;flex:none}.cta2 .qrr b{display:block;font:700 15px/1.2 Montserrat}.cta2 .qrr span{font-size:13px;color:var(--mut);display:block;margin-top:6px}
+.foot{padding:36px 0 56px;color:var(--mut);font-size:14px}.foot .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media (max-width:900px){
+ .wrap{padding:0 22px}.nav,.draft{display:none}.hdr .wrap{height:64px}.logo .w{font-size:26px}.logo .ru{font-size:10px;margin-left:6px;padding-left:10px}
+ .hero{padding:44px 0 70px}.hero .wrap{grid-template-columns:minmax(0,1fr);gap:50px}.hero h1{font-size:clamp(38px,11vw,52px)}.hero .lead{font-size:18px}
+ .pr0 b{font-size:34px}.pr0 span{padding-left:14px}.cta{flex-direction:column}.b{width:100%;justify-content:flex-start}.hdr .b{width:auto}
+ .orbw{max-width:350px;--r:35cqw}.nd .lb{display:none}.core{width:40%;border-radius:16px}.core .pg{padding:10px}.core b{font-size:11px}.core em{font-size:8px;margin:3px 0 6px}.core .bar{height:22px}.core .cok{display:none}
+ .nd .tl{width:48px;height:48px;left:-24px;top:-24px;border-radius:14px}.nd .tl img{width:28px;height:28px}.nd .lb{top:33px;font-size:9.5px}
+ .story{padding:80px 0}.story .grid{grid-template-columns:minmax(0,1fr);gap:40px}.stick{position:static}.steps{display:none}
+ .pnl{padding:28px 22px;border-radius:28px;min-height:0}.panels{gap:20px}.mk{padding:14px}.cal{gap:5px}
+ .split{grid-template-columns:minmax(0,1fr)}.split>div{padding:64px 22px!important}.split li{font-size:16px}
+ .tsec{padding:84px 0}.tw{margin-top:36px}.cmp th,.cmp td{padding:14px 10px;font-size:13px}.cmp thead th{font-size:12px;padding-bottom:12px}.cmp thead th.us{font-size:12px;border-radius:16px 16px 0 0;padding-top:14px}.cmp tbody th{font-size:13px;width:34%}.cmp svg{display:block;margin:0 0 6px;width:16px;height:16px}.cmp tbody tr:last-child td.us{border-radius:0 0 16px 16px}
+ .cta2{padding:80px 0}.cta2 .wrap{grid-template-columns:minmax(0,1fr);gap:40px}.cta2 .card{padding:26px 22px;border-radius:28px}.cta2 .qrr img{width:96px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-r]{opacity:1;transform:none}}
+</style></head><body id="top">
+<header class="hdr"><div class="wrap"><a class="logo" href="#top" aria-label="KLIQ Клик"><span class="w">KLIQ<img src="../assets/cursor.svg" alt=""></span><span class="ru">КЛИК</span></a><span class="draft">Макет S2 · черновик</span><nav class="nav"><a href="#">Услуги</a><a href="#how" class="on">Как это работает</a><a href="#cmp">Сравнение</a><a href="#talk">Связь</a></nav><div class="cta"><a class="b tg" href="https://t.me/USERNAME"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span>Написать</span></a></div></div></header>
+<section class="hero"><div class="wrap"><div>
+<span class="pill" data-r><i></i>Сайт под ключ · продвижение в поиске</span>
+<h1 data-r style="--d:.08s">Не просто сайт. Сайт, который <span>видит поиск</span></h1>
+<p class="lead" data-r style="--d:.16s">Делаем сайт, подключаем Яндекс, Google и Bing, настраиваем файлы для поиска и каждый день пишем статьи на вашем домене.</p>
+<div class="pr0" data-r style="--d:.24s"><b>от 150 000 ₽</b><span>Бесплатный разбор вашего сайта за 24 часа</span></div>
+<div data-r style="--d:.3s"><div class="cta "><a class="b tg" href="https://t.me/USERNAME?text=%D0%A5%D0%BE%D1%87%D1%83%20%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span>Telegram</span></a><a class="b vk" href="https://vk.me/GROUP"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m9.489.004.729-.003h3.564l.73.003.914.01.433.007.418.011.403.014.388.016.374.021.36.025.345.03.333.033c1.74.196 2.933.616 3.833 1.516.9.9 1.32 2.092 1.516 3.833l.034.333.029.346.025.36.02.373.025.588.012.41.013.644.009.915.004.98-.001 3.313-.003.73-.01.914-.007.433-.011.418-.014.403-.016.388-.021.374-.025.36-.03.345-.033.333c-.196 1.74-.616 2.933-1.516 3.833-.9.9-2.092 1.32-3.833 1.516l-.333.034-.346.029-.36.025-.373.02-.588.025-.41.012-.644.013-.915.009-.98.004-3.313-.001-.73-.003-.914-.01-.433-.007-.418-.011-.403-.014-.388-.016-.374-.021-.36-.025-.345-.03-.333-.033c-1.74-.196-2.933-.616-3.833-1.516-.9-.9-1.32-2.092-1.516-3.833l-.034-.333-.029-.346-.025-.36-.02-.373-.025-.588-.012-.41-.013-.644-.009-.915-.004-.98.001-3.313.003-.73.01-.914.007-.433.011-.418.014-.403.016-.388.021-.374.025-.36.03-.345.033-.333c.196-1.74.616-2.933 1.516-3.833.9-.9 2.092-1.32 3.833-1.516l.333-.034.346-.029.36-.025.373-.02.588-.025.41-.012.644-.013.915-.009ZM6.79 7.3H4.05c.13 6.24 3.25 9.99 8.72 9.99h.31v-3.57c2.01.2 3.53 1.67 4.14 3.57h2.84c-.78-2.84-2.83-4.41-4.11-5.01 1.28-.74 3.08-2.54 3.51-4.98h-2.58c-.56 1.98-2.22 3.78-3.8 3.95V7.3H10.5v6.92c-1.6-.4-3.62-2.34-3.71-6.92Z"/></svg><span>ВКонтакте</span></a><a class="b mx" href="#max-placeholder"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 5.2-1.5l3.3.8-.9-3.2A10 10 0 0 0 12 2z"/><path d="M7.9 15.4V8.9l4.1 4.5 4.1-4.5v6.5" stroke="#0092FC" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>MAX</span></a></div><p class="hint">Общаемся письменно. Звонок — только при подписании договора.</p></div></div>
+<div class="orbw" data-r style="--d:.2s"><svg class="rings" viewBox="0 0 560 560"><circle cx="280" cy="280" r="215"/><circle cx="280" cy="280" r="120"/></svg>
+<div class="orb"><div class="ray" style="--a:-90deg;--dl:0s"></div><div class="ray" style="--a:0deg;--dl:0.7s"></div><div class="ray" style="--a:90deg;--dl:1.4s"></div><div class="ray" style="--a:180deg;--dl:2.0999999999999996s"></div><div class="nd" style="--a:-90deg"><div><div class="tl"><img src="../assets/metrika.svg" alt="Яндекс Метрика"></div><span class="lb">Яндекс Метрика</span></div></div><div class="nd" style="--a:0deg"><div><div class="tl"><img src="../assets/webmaster.svg" alt="Яндекс Вебмастер"></div><span class="lb">Яндекс Вебмастер</span></div></div><div class="nd" style="--a:90deg"><div><div class="tl"><img src="../assets/gsc.svg" alt="Google Search Console"></div><span class="lb">Google Search Console</span></div></div><div class="nd" style="--a:180deg"><div><div class="tl"><img src="../assets/bing-si.svg" alt="Bing Webmaster"></div><span class="lb">Bing Webmaster</span></div></div></div>
+<div class="core"><div class="bar"><i>ваш-сайт.рф</i></div><div class="pg"><b>Ваш сайт</b><em>Работает. Поиск его видит.</em><span class="bt">Написать нам</span></div><svg class="ok cok" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#FF5B02"/><path d="M7.4 13.4l3.9 3.9 7.4-8.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+</div></div></section>
+
+<section class="story" id="how"><div class="wrap grid"><div class="stick" data-r><span class="eb">Как это собирается</span><h2 class="h2">Четыре шага, и сайт на виду</h2><p class="sub">Всё в одной цене, по порядку. Без «это отдельно».</p>
+<ol class="steps"><div class="pg" id="pgl"></div><li class="on"><i>1</i>Делаем сайт</li><li><i>2</i>Подключаем поиск</li><li><i>3</i>Отвечаем на вопросы</li><li><i>4</i>Пишем каждый день</li></ol></div>
+<div class="panels">
+<article class="pnl act" data-s="0"><span class="k">Шаг 1</span><h3>Делаем сайт под ключ</h3><p class="t">Понятная структура, быстрые страницы, удобно с телефона. Вы получаете готовый сайт на своём домене.</p><div class="viz"><div class="mk"><div class="u"><i>ваш-сайт.рф</i></div><div class="blk"><b>Главная мысль о вашем деле</b><span>Коротко: что вы делаете и чем полезно клиенту.</span><span class="bt">Написать нам</span></div><div class="row3"><div>Услуги</div><div>О нас</div><div>Вопросы</div></div></div></div></article>
+<article class="pnl" data-s="1"><span class="k">Шаг 2</span><h3>Подключаем поиск</h3><p class="t">Метрика, Вебмастер, Search Console и Bing. Настраиваем robots.txt и sitemap.xml, чтобы поиск читал сайт без ошибок.</p><div class="viz"><div class="tgl"><div class="tg1"><div class="tile"><img src="../assets/metrika.svg" alt="Яндекс Метрика"></div><b>Яндекс Метрика</b><div class="sw"></div></div><div class="tg1"><div class="tile"><img src="../assets/webmaster.svg" alt="Яндекс Вебмастер"></div><b>Яндекс Вебмастер</b><div class="sw"></div></div><div class="tg1"><div class="tile"><img src="../assets/gsc.svg" alt="Google Search Console"></div><b>Google Search Console</b><div class="sw"></div></div><div class="tg1"><div class="tile"><img src="../assets/bing-si.svg" alt="Bing Webmaster"></div><b>Bing Webmaster</b><div class="sw"></div></div><div class="tg1"><div class="tile f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></div><b>robots.txt</b><div class="sw"></div></div><div class="tg1"><div class="tile f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></div><b>sitemap.xml</b><div class="sw"></div></div></div></div></article>
+<article class="pnl" data-s="2"><span class="k">Шаг 3</span><h3>Раздел вопросов и ответов</h3><p class="t">Отвечает клиентам до того, как они напишут, и даёт поиску больше полезных страниц.</p><div class="viz"><div class="chat"><div class="bub q">Сколько это стоит?</div><div class="bub a">Короткий и честный ответ на вопрос клиента.</div><div class="bub q">Как всё проходит?</div><div class="bub a">Шаги простыми словами, без сложных терминов.</div></div></div></article>
+<article class="pnl" data-s="3"><span class="k">Шаг 4</span><h3>SEO-блог: статья каждый день</h3><p class="t">Отдельный блог на вашем домене. Люди находят вас по своим вопросам, а сайт растёт полезным содержанием.</p><div class="viz"><div class="cal-h"><b>Статьи по дням</b><span>схема</span></div><div class="cal"><i class="f" style="--i:0">1</i><i class="f" style="--i:1">2</i><i class="f" style="--i:2">3</i><i class="f" style="--i:3">4</i><i class="f" style="--i:4">5</i><i class="f" style="--i:5">6</i><i class="f" style="--i:6">7</i><i class="f" style="--i:7">8</i><i class="f" style="--i:8">9</i><i class="f" style="--i:9">10</i><i class="f" style="--i:10">11</i><i class="f" style="--i:11">12</i><i class="f" style="--i:12">13</i><i class="f" style="--i:13">14</i><i class="f" style="--i:14">15</i><i class="f" style="--i:15">16</i><i class="f" style="--i:16">17</i><i class="f" style="--i:17">18</i><i class="f" style="--i:18">19</i><i class="f" style="--i:19">20</i><i class="f" style="--i:20">21</i><i class="f" style="--i:21">22</i><i class="f" style="--i:22">23</i><i class="f" style="--i:23">24</i><i class="f" style="--i:24">25</i><i class="f" style="--i:25">26</i><i class="f" style="--i:26">27</i><i class="f" style="--i:27">28</i><i class="f" style="--i:28">29</i><i class="f" style="--i:29">30</i><i class="" style="--i:30"></i><i class="" style="--i:31"></i><i class="" style="--i:32"></i><i class="" style="--i:33"></i><i class="" style="--i:34"></i></div><div class="artp"><div class="th"></div><div><b>Как выбрать подрядчика: 7 вопросов до договора</b><small>Пример заголовка · статья на вашем домене</small></div></div></div></article>
+</div></div></section>
+
+<section class="split"><div class="l"><span class="eb" data-r>Проверяем</span><h3 data-r>Это обещаем и показываем</h3><ul data-r>
+<li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"/><path d="M6.6 12.4l3.5 3.5 7-7.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Сайт открывается и работает</span></li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"/><path d="M6.6 12.4l3.5 3.5 7-7.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Поисковики его видят</span></li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"/><path d="M6.6 12.4l3.5 3.5 7-7.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Метрика, Вебмастер, Search Console и Bing подключены</span></li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"/><path d="M6.6 12.4l3.5 3.5 7-7.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>robots.txt и sitemap.xml на месте</span></li></ul></div>
+<div class="rr"><span class="eb" data-r>Цель, не обещание</span><h3 data-r>Рост охвата и трафика</h3><p data-r>Мы работаем на него каждый день. Но гарантировать его честно нельзя: он зависит от ниши, конкурентов и времени.</p><p data-r>Поэтому обещаем только то, что можем проверить.</p></div></section>
+
+<section class="tsec" id="cmp"><div class="wrap"><div data-r><span class="eb">Сравнение</span><h2 class="h2">Обычный сайт <br>и сайт KLIQ</h2></div><div class="tw "><table class="cmp"><thead><tr><th></th><th>Обычный сайт</th><th class="us">Сайт KLIQ с продвижением</th></tr></thead><tbody><tr data-r><th scope="row">Сайт «под ключ»</th><td class="a"><svg class="ok" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10"/><path d="M5.6 10.4l3 3 5.8-6.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Да</span></td><td class="us"><svg class="ok" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10"/><path d="M5.6 10.4l3 3 5.8-6.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Да</span></td></tr><tr data-r><th scope="row">Яндекс Метрика и Вебмастер</th><td class="a"><span>Обычно отдельно</span></td><td class="us"><svg class="ok" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10"/><path d="M5.6 10.4l3 3 5.8-6.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Подключаем</span></td></tr><tr data-r><th scope="row">Google Search Console и Bing</th><td class="a"><span>Обычно отдельно</span></td><td class="us"><svg class="ok" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10"/><path d="M5.6 10.4l3 3 5.8-6.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Подключаем</span></td></tr><tr data-r><th scope="row">robots.txt и sitemap.xml</th><td class="a"><span>Обычно отдельно</span></td><td class="us"><svg class="ok" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10"/><path d="M5.6 10.4l3 3 5.8-6.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Настраиваем</span></td></tr><tr data-r><th scope="row">Раздел вопросов-ответов (FAQ)</th><td class="a"><span>Обычно отдельно</span></td><td class="us"><svg class="ok" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10"/><path d="M5.6 10.4l3 3 5.8-6.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Делаем</span></td></tr><tr data-r><th scope="row">SEO-блог на вашем домене</th><td class="a"><span>Нет</span></td><td class="us"><svg class="ok" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10"/><path d="M5.6 10.4l3 3 5.8-6.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Статьи каждый день</span></td></tr><tr data-r><th scope="row">Проверка: поисковики видят сайт</th><td class="a"><span>Редко</span></td><td class="us"><svg class="ok" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10"/><path d="M5.6 10.4l3 3 5.8-6.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Проверяем и показываем</span></td></tr><tr data-r><th scope="row">Гарантия роста трафика</th><td class="a"><svg class="no" viewBox="0 0 20 20"><path d="M5 10h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Нет</span></td><td class="us"><svg class="no" viewBox="0 0 20 20"><path d="M5 10h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Нет: это цель, не обещание</span></td></tr></tbody></table></div></div></section>
+
+<section class="cta2" id="talk"><div class="wrap"><div data-r><div class="big">от 150 000 ₽</div><p>Напишите нам, и за 24 часа мы бесплатно разберём ваш сайт. Письменно, без звонков.</p></div>
+<div class="card" data-r style="--d:.1s"><h3>Выберите, где вам удобно</h3><div class="cta "><a class="b tg" href="https://t.me/USERNAME?text=%D0%A5%D0%BE%D1%87%D1%83%20%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span>Telegram</span></a><a class="b vk" href="https://vk.me/GROUP"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m9.489.004.729-.003h3.564l.73.003.914.01.433.007.418.011.403.014.388.016.374.021.36.025.345.03.333.033c1.74.196 2.933.616 3.833 1.516.9.9 1.32 2.092 1.516 3.833l.034.333.029.346.025.36.02.373.025.588.012.41.013.644.009.915.004.98-.001 3.313-.003.73-.01.914-.007.433-.011.418-.014.403-.016.388-.021.374-.025.36-.03.345-.033.333c-.196 1.74-.616 2.933-1.516 3.833-.9.9-2.092 1.32-3.833 1.516l-.333.034-.346.029-.36.025-.373.02-.588.025-.41.012-.644.013-.915.009-.98.004-3.313-.001-.73-.003-.914-.01-.433-.007-.418-.011-.403-.014-.388-.016-.374-.021-.36-.025-.345-.03-.333-.033c-1.74-.196-2.933-.616-3.833-1.516-.9-.9-1.32-2.092-1.516-3.833l-.034-.333-.029-.346-.025-.36-.02-.373-.025-.588-.012-.41-.013-.644-.009-.915-.004-.98.001-3.313.003-.73.01-.914.007-.433.011-.418.014-.403.016-.388.021-.374.025-.36.03-.345.033-.333c.196-1.74.616-2.933 1.516-3.833.9-.9 2.092-1.32 3.833-1.516l.333-.034.346-.029.36-.025.373-.02.588-.025.41-.012.644-.013.915-.009ZM6.79 7.3H4.05c.13 6.24 3.25 9.99 8.72 9.99h.31v-3.57c2.01.2 3.53 1.67 4.14 3.57h2.84c-.78-2.84-2.83-4.41-4.11-5.01 1.28-.74 3.08-2.54 3.51-4.98h-2.58c-.56 1.98-2.22 3.78-3.8 3.95V7.3H10.5v6.92c-1.6-.4-3.62-2.34-3.71-6.92Z"/></svg><span>ВКонтакте</span></a><a class="b mx" href="#max-placeholder"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 5.2-1.5l3.3.8-.9-3.2A10 10 0 0 0 12 2z"/><path d="M7.9 15.4V8.9l4.1 4.5 4.1-4.5v6.5" stroke="#0092FC" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>MAX</span></a></div><div class="qrr"><img src="../assets/qr.svg" alt="QR-код для связи в Telegram"><div><b>Или наведите камеру</b><span>Откроется чат в Telegram · QR — пример до получения ника</span></div></div></div></div></section>
+<footer class="foot"><div class="wrap"><span>© 2026 KLIQ · Команда KLIQ · Маркетинг, который двигает бизнес</span><span>Цена и состав — черновик · реквизиты — заглушка</span></div></footer>
+<script>const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});document.querySelectorAll('[data-r]').forEach(e=>io.observe(e));
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function countUp(el,to,dur){if(rm){el.textContent=fmt(to);return}const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,4);el.textContent=fmt(Math.round(to*e/1000)*1000);if(k<1)requestAnimationFrame(f)})(t0)}
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')}
+(function(){const ps=[...document.querySelectorAll('.pnl')],ls=[...document.querySelectorAll('.steps li')],pg=document.getElementById('pgl');
+function tg(p){p.querySelectorAll('.tg1').forEach((t,i)=>setTimeout(()=>t.classList.add('on'),rm?0:400+i*380))}
+function set(i){ls.forEach((l,k)=>{l.classList.toggle('on',k===i);l.classList.toggle('dn',k<i)});pg.style.height=(i*(ls[1].offsetTop-ls[0].offsetTop))+'px'}
+const o2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=+e.target.dataset.s;e.target.classList.add('act');set(i);if(i===1&&!e.target._t){e.target._t=1;tg(e.target)}}}),{rootMargin:'-35% 0px -35% 0px'});ps.forEach(p=>o2.observe(p));
+window.prep=()=>{document.querySelector('.stick').style.position='static';document.querySelectorAll('[data-r]').forEach(e=>e.classList.add('in'));ps.forEach(p=>p.classList.add('act'));document.querySelectorAll('.tg1').forEach(t=>t.classList.add('on'))};
+})();
+</script></body></html>

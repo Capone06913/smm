@@ -659,9 +659,11 @@ section { position: relative; }
 
 .ic.vk { background: var(--bl); color: var(--w); }
 .ic.ok { background: var(--or); color: var(--w); }
-.ic.tg { color: var(--bl); }
+.ic.tg { color: #2aabee; }
 .ic.ym { color: var(--or); }
-.ic.mx, .ic.dz { background: var(--ink); color: var(--w); }
+.ic.dz { background: var(--ink); color: var(--w); }
+/* Знак MAX: сплошной синий с синего края официального логотипа, без фиолетового. */
+.ic.mx { background: #0092fc; color: var(--w); }
 
 .ic .txt {
   font: 900 22px/1 Montserrat, sans-serif;
@@ -968,6 +970,10 @@ section { position: relative; }
 
 .msgbtn:hover { background: var(--cr); }
 
+.msgbtn[data-msg="tg"] { color: #2aabee; }
+.msgbtn[data-msg="vk"] { color: #0077ff; }
+.msgbtn[data-msg="max"] { color: #0092fc; }
+
 .msg-qr {
   display: flex;
   align-items: center;
@@ -1025,6 +1031,14 @@ section { position: relative; }
 .foot p { margin: 0 0 10px; font-size: 15px; }
 .foot a { color: #cfcac2; text-decoration: none; }
 .foot a:hover { color: #fff; }
+.foot a[data-msg="tg"] { color: #2aabee; }
+.foot a[data-msg="vk"] { color: #0077ff; }
+.foot a[data-msg="max"] { color: #0092fc; }
+.foot a[data-msg]:hover { color: #fff; }
+
+.doc a[data-msg="tg"] { color: #2aabee; }
+.doc a[data-msg="vk"] { color: #0077ff; }
+.doc a[data-msg="max"] { color: #0092fc; }
 
 .foot .bt {
   margin-top: 48px;

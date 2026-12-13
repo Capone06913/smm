@@ -1,6 +1,8 @@
-/* Змейка: путь считается по рамкам блоков [data-hug].
-   Вдоль блока линия идёт по внешнему краю. Между блоками переходит
-   на другую сторону только в промежутке. Курсор сидит на конце линии. */
+/* Утверждённая змейка: одна гладкая кривая.
+   Старт внизу по центру первого экрана. Дальше у каждой секции
+   вертикальный ход в боковом поле: слева на чётных, справа на нечётных,
+   от верха+off до низа-off, лёгкое колебание в середине.
+   Сторона меняется в промежутке. Кубические кривые с вертикальной касательной. */
 (function () {
   var NS = "http://www.w3.org/2000/svg";
   var hero = document.querySelector(".hero");
@@ -12,7 +14,7 @@
   document.body.classList.add("snake-on");
 
   var box = document.createElement("div");
-  box.className = "snake snake-" + variant;
+  box.className = "snake";
   box.setAttribute("aria-hidden", "true");
   box.innerHTML = '<svg xmlns="' + NS + '"><defs>' +
     '<linearGradient id="snakeGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1">' +
@@ -24,13 +26,12 @@
     '<linearGradient id="snakeEdge" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1">' +
     '<stop offset="0" stop-color="#0C0D0F" stop-opacity="0"/>' +
     '<stop offset=".47" stop-color="#0C0D0F" stop-opacity="0"/>' +
-    '<stop offset=".52" stop-color="#0C0D0F" stop-opacity=".4"/>' +
-    '<stop offset=".58" stop-color="#0C0D0F" stop-opacity=".4"/>' +
+    '<stop offset=".52" stop-color="#0C0D0F" stop-opacity=".55"/>' +
+    '<stop offset=".58" stop-color="#0C0D0F" stop-opacity=".55"/>' +
     '<stop offset=".65" stop-color="#0C0D0F" stop-opacity="0"/>' +
     '<stop offset="1" stop-color="#0C0D0F" stop-opacity="0"/></linearGradient></defs>' +
-    '<path class="track"/><path class="glow"/><path class="edge"/><path class="core"/>' +
-    '<g class="nodes"></g>' +
-    '<g class="cur"><image href="../assets/cursor.svg" x="-11" y="-13" width="22" height="26"/></g></svg>';
+    '<path class="track"/><path class="glow"/><path class="edge"/><path class="core"/><g class="nodes"></g>' +
+    '<g class="cur"><image href="../assets/cursor.svg" x="-17" y="-20" width="34" height="40"/></g></svg>';
   document.body.insertBefore(box, document.body.firstChild);
 
   var svg = box.querySelector("svg");
@@ -44,47 +45,33 @@
   var L = 0;
   var nodes = [];
   var secs = [];
-  var meta = [];
   var stopped = false;
-  var cursorHalf = 16;
 
   function abs(el) {
     var r = el.getBoundingClientRect();
-    return { l: r.left + scrollX, t: r.top + scrollY, r: r.right + scrollX, b: r.bottom + scrollY };
+    return { l: r.left + scrollX, r: r.right + scrollX, t: r.top + scrollY, b: r.bottom + scrollY };
   }
   function f(n) { return n.toFixed(1); }
-  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
-  function targets() {
-    return [].slice.call(document.querySelectorAll("[data-hug]")).filter(function (el) {
-      var r = el.getBoundingClientRect();
-      return r.width > 40 && r.height > 24 && !el.closest(".hero");
-    });
-  }
-
-  function hitsText(x, y, rad) {
-    var list = document.querySelectorAll("main h1, main h2, main h3, main p, main li, main b, main a, main small");
-    for (var i = 0; i < list.length; i++) {
-      var t = list[i].getBoundingClientRect();
-      if (t.width < 2 || t.height < 2) continue;
-      var L = t.left + scrollX;
-      var T = t.top + scrollY;
-      if (x + rad > L && x - rad < L + t.width && y + rad > T && y - rad < T + t.height) return true;
+  function smooth(p, kMul) {
+    var d = "M" + f(p[0].x) + " " + f(p[0].y);
+    for (var i = 1; i < p.length; i++) {
+      var a = p[i - 1];
+      var b = p[i];
+      var k = (b.y - a.y) * kMul;
+      d += "C" + f(a.x) + " " + f(a.y + k) + " " + f(b.x) + " " + f(b.y - k) + " " + f(b.x) + " " + f(b.y);
     }
-    return false;
+    return d;
   }
 
   function build() {
-    var W = document.documentElement.clientWidth;
-    var narrow = W < 900;
-    cursorHalf = narrow ? 20 : 24;
-    var pad = narrow ? 9 : 14;
-    var radMax = variant === "c" ? 0 : variant === "b" ? (narrow ? 18 : 28) : (narrow ? 12 : 18);
-    var hug = targets();
     secs = [].slice.call(document.querySelectorAll("main > section"));
-    var heroBox = abs(document.querySelector(".hero .wrap") || hero);
-    var leadBox = abs(lead);
-    var H = Math.max(leadBox.b + 24, document.documentElement.scrollHeight);
+    if (!secs.length) secs = [].slice.call(document.querySelectorAll("body > section"));
+    var W = document.documentElement.clientWidth;
+    var narrow = W < 1024;
+    var h = abs(hero);
+    var ld = abs(lead);
+    var H = ld.b;
     box.style.height = H + "px";
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
     svg.setAttribute("width", W);
@@ -92,101 +79,93 @@
     svg.querySelector("#snakeGrad").setAttribute("y2", H);
     svg.querySelector("#snakeEdge").setAttribute("y2", H);
 
-    var x = clamp((heroBox.l + heroBox.r) / 2, cursorHalf, W - cursorHalf);
-    var y = heroBox.b + 4;
-    var cmds = ["M" + f(x) + " " + f(y)];
+    var cw = narrow ? 22 : 34;
+    var ch = narrow ? 26 : 40;
+    var cursorW = Math.max(cw, ch);
+    var inset = cursorW / 2 + 4;
+    var xl;
+    var xr;
+    var wob;
+    var off;
+    if (narrow) {
+      xl = inset;
+      xr = W - inset;
+      wob = 0;
+      off = 40;
+    } else {
+      var wrap = document.querySelector(".sec .wrap") || document.querySelector("main .wrap");
+      var c = wrap ? abs(wrap) : { l: 80, r: W - 80 };
+      xl = Math.max(inset, c.l / 2);
+      xr = Math.min(W - inset, c.r + (W - c.r) / 2);
+      wob = 9;
+      off = 70;
+    }
+
+    var pts = [];
     var nodePts = [];
-    meta = [];
-
-    hug.forEach(function (el, i) {
-      var r = abs(el);
-      var left = i % 2 === 0;
-      var raw = left ? r.l - pad : r.r + pad;
-      var edgeX = clamp(raw, cursorHalf, W - cursorHalf);
-      var travelY = y;
-      var dist = Math.abs(edgeX - x);
-      var room = Math.max(0, r.t - travelY);
-      var rad = Math.min(radMax, dist / 2, room / 2);
-      if (variant === "c" || rad < 2) {
-        cmds.push("L" + f(edgeX) + " " + f(travelY));
-        cmds.push("L" + f(edgeX) + " " + f(r.b));
-      } else {
-        var dir = edgeX >= x ? 1 : -1;
-        var hx = edgeX - dir * rad;
-        cmds.push("L" + f(hx) + " " + f(travelY));
-        cmds.push("Q" + f(edgeX) + " " + f(travelY) + " " + f(edgeX) + " " + f(travelY + rad));
-        cmds.push("L" + f(edgeX) + " " + f(Math.max(travelY + rad, r.b)));
+    pts.push({ x: W / 2, y: h.b - (narrow ? 30 : 36) });
+    var side = 0;
+    for (var i = 1; i < secs.length; i++) {
+      var s = secs[i];
+      var r = abs(s);
+      var x = side ? xr : xl;
+      var dir = side ? -1 : 1;
+      var top = r.t + off;
+      var bot = r.b - off;
+      var mid = (r.t + r.b) / 2;
+      if (bot < top) {
+        var swap = top;
+        top = bot;
+        bot = swap;
       }
-      var ny = travelY + Math.min(10, Math.max(0, r.t - travelY) * 0.35);
-      if (el.closest("[data-node]") || el.hasAttribute("data-node")) {
-        var nx = edgeX;
-        var tryY = ny;
-        var guard = 0;
-        while (hitsText(nx, tryY, 8) && guard < 8) {
-          tryY -= 8;
-          guard++;
-        }
-        if (hitsText(nx, tryY, 8)) {
-          nx = clamp(left ? r.l - pad - 10 : r.r + pad + 10, cursorHalf, W - cursorHalf);
-        }
-        if (!hitsText(nx, tryY, 7)) nodePts.push({ x: nx, y: tryY });
+      pts.push({ x: x, y: top });
+      pts.push({ x: x + dir * wob, y: mid });
+      if (s.hasAttribute("data-node")) nodePts.push({ x: x + dir * wob, y: mid });
+      if (s === lead) {
+        pts.push({ x: x, y: Math.min(bot, r.b - 46) });
+        break;
       }
-      meta.push({ l: r.l, r: r.r, t: r.t, b: r.b, edge: edgeX, side: left ? "left" : "right" });
-      x = edgeX;
-      y = r.b + pad;
-      cmds.push("L" + f(x) + " " + f(y));
-    });
+      pts.push({ x: x, y: bot });
+      side = 1 - side;
+    }
 
-    var d = cmds.join("");
+    var kMul = variant === "c" ? 0.32 : variant === "b" ? 0.55 : 0.5;
+    var d = smooth(pts, kMul);
     track.setAttribute("d", d);
-    drawn.forEach(function (p) { p.setAttribute("d", d); });
+    drawn.forEach(function (pth) { pth.setAttribute("d", d); });
     L = core.getTotalLength() || 0;
-    drawn.forEach(function (p) { p.style.strokeDasharray = L + " " + L; });
+    drawn.forEach(function (pth) { pth.style.strokeDasharray = L + " " + L; });
 
     nodesG.textContent = "";
     nodes = [];
-    var rr = narrow ? 3.5 : 5;
+    var rr = narrow ? 4.5 : (variant === "a" ? 6 : 8);
     nodePts.forEach(function (np) {
       var g = document.createElementNS(NS, "g");
       g.setAttribute("class", "node");
       g.setAttribute("transform", "translate(" + f(np.x) + " " + f(np.y) + ")");
       g.innerHTML = '<circle class="pulse" r="' + rr + '"/><circle class="dot" r="' + rr + '"/>';
       nodesG.appendChild(g);
-      nodes.push({ el: g, len: lenAt(np.x, np.y) });
+      nodes.push({ el: g, len: lenAtY(np.y) });
     });
 
     var img = cur.querySelector("image");
-    var cw = narrow ? 20 : 30;
-    var ch = Math.round(cw * 1.18);
     img.setAttribute("width", cw);
     img.setAttribute("height", ch);
     img.setAttribute("x", -cw / 2);
-    img.setAttribute("y", -ch * 0.72);
+    img.setAttribute("y", -ch / 2);
     hero.classList.add("snake-seen");
     if (reduce) secs.forEach(function (s) { s.classList.add("snake-seen"); });
     update();
   }
 
-  function lenAt(x, y) {
+  function lenAtY(y) {
     if (!L) return 0;
-    var best = 0;
-    var bestD = Infinity;
-    var steps = 48;
-    for (var i = 0; i <= steps; i++) {
-      var m = L * i / steps;
-      var p = core.getPointAtLength(m);
-      var dd = (p.x - x) * (p.x - x) + (p.y - y) * (p.y - y);
-      if (dd < bestD) { bestD = dd; best = m; }
-    }
-    var lo = Math.max(0, best - L / steps);
-    var hi = Math.min(L, best + L / steps);
-    for (var k = 0; k < 12; k++) {
-      var a = core.getPointAtLength(lo);
-      var b = core.getPointAtLength(hi);
-      var da = (a.x - x) * (a.x - x) + (a.y - y) * (a.y - y);
-      var db = (b.x - x) * (b.x - x) + (b.y - y) * (b.y - y);
-      if (da < db) hi = (lo + hi) / 2;
-      else lo = (lo + hi) / 2;
+    var lo = 0;
+    var hi = L;
+    for (var k = 0; k < 26; k++) {
+      var m = (lo + hi) / 2;
+      if (core.getPointAtLength(m).y < y) lo = m;
+      else hi = m;
     }
     return (lo + hi) / 2;
   }
@@ -196,19 +175,11 @@
     var dl = L * p;
     drawn.forEach(function (q) { q.style.strokeDashoffset = (L - dl).toFixed(1); });
     var pt = core.getPointAtLength(dl);
-    var pt2 = core.getPointAtLength(Math.min(L, dl + 8));
+    var pt2 = core.getPointAtLength(Math.min(L, dl + 4));
     var ang = Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * 180 / Math.PI - 90;
-    var W = document.documentElement.clientWidth;
-    var cx = clamp(pt.x, cursorHalf, W - cursorHalf);
-    cur.setAttribute("transform", "translate(" + f(cx) + " " + f(pt.y) + ") rotate(" + ang.toFixed(1) + ")");
-    cur.classList.toggle("pre", !reduce && dl < 8);
-    nodes.forEach(function (n) { n.el.classList.toggle("on", dl + 6 >= n.len); });
-    if (!reduce && !stopped) {
-      secs.forEach(function (s) {
-        if (s.classList.contains("snake-seen")) return;
-        if (pt.y >= abs(s).t - 20) s.classList.add("snake-seen");
-      });
-    }
+    cur.setAttribute("transform", "translate(" + f(pt.x) + " " + f(pt.y) + ") rotate(" + ang.toFixed(1) + ")");
+    cur.classList.toggle("pre", !reduce && dl < 6);
+    nodes.forEach(function (n) { n.el.classList.toggle("on", dl >= n.len - 2); });
   }
 
   var ticking = false;
@@ -219,25 +190,12 @@
     var p;
     if (reduce) p = 1;
     else {
-      var head = scrollY + vh * 0.58;
-      p = progressAtY(head);
+      var head = scrollY + vh * 0.62;
+      p = Math.max(0, Math.min(1, lenAtY(head) / L));
+      if (head <= core.getPointAtLength(0).y) p = 0;
       if (scrollY + vh >= document.documentElement.scrollHeight - 4) p = 1;
     }
     paint(p);
-  }
-
-  function progressAtY(y) {
-    if (!L) return 0;
-    var lo = 0;
-    var hi = L;
-    var y0 = core.getPointAtLength(0).y;
-    if (y <= y0) return 0;
-    for (var k = 0; k < 24; k++) {
-      var m = (lo + hi) / 2;
-      if (core.getPointAtLength(m).y < y) lo = m;
-      else hi = m;
-    }
-    return clamp((lo + hi) / 2 / L, 0, 1);
   }
 
   function onScroll() {
@@ -251,22 +209,11 @@
   var rt;
   window.addEventListener("resize", function () {
     clearTimeout(rt);
-    rt = setTimeout(build, 140);
+    rt = setTimeout(build, 150);
   });
   window.addEventListener("load", build);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
   build();
-
-  function samples(n) {
-    var out = [];
-    if (!L) return out;
-    var count = n || 120;
-    for (var i = 0; i <= count; i++) {
-      var p = core.getPointAtLength(L * i / count);
-      out.push({ x: p.x, y: p.y });
-    }
-    return out;
-  }
 
   window.KLIQSnake = {
     rebuild: build,
@@ -275,7 +222,14 @@
       secs.forEach(function (s) { s.classList.add("snake-seen"); });
       paint(1);
     },
-    meta: function () { return meta.map(function (m) { return { l: m.l, r: m.r, t: m.t, b: m.b, edge: m.edge, side: m.side }; }); },
-    samples: samples
+    samples: function (n) {
+      var out = [];
+      var count = n || 80;
+      for (var i = 0; i <= count; i++) {
+        var pt = core.getPointAtLength(L * i / count);
+        out.push({ x: pt.x, y: pt.y });
+      }
+      return out;
+    }
   };
 })();

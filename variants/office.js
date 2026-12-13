@@ -20,7 +20,6 @@
     { id: "maps", name: "Карты", detail: "Обновляет карточку и ответы." },
     { id: "des", name: "Дизайн", detail: "Собирает макет публикации." }
   ];
-  var ASKS = ["Новая задача", "Вопрос с Карты", "Текст на правку", "Фото для карточки", "Правка плана"];
   var PAYS = ["+ 800 ₽", "+ 1 200 ₽", "+ 2 400 ₽", "+ 900 ₽", "+ 1 800 ₽"];
 
   function room() {
@@ -176,8 +175,7 @@
       });
       if (now > nextPop) {
         var who = state[Math.floor(Math.random() * state.length)];
-        if (Math.random() < 0.55) pop(who, PAYS[Math.floor(Math.random() * PAYS.length)], "money");
-        else pop(who, ASKS[Math.floor(Math.random() * ASKS.length)], "req");
+        pop(who, PAYS[Math.floor(Math.random() * PAYS.length)], "money");
         nextPop = now + (narrow.matches ? 2600 : 1900) + Math.random() * 1400;
       }
     }

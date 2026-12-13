@@ -15,7 +15,6 @@ body { background: #fff; }
 
 .orb.b { width: 36vw; height: 36vw; right: -10vw; top: 18vh; background: rgba(11, 62, 233, 0.12); }
 
-.orb.c { width: 24vw; height: 24vw; left: 38vw; bottom: 4vh; background: rgba(246, 242, 236, 0.9); }
 
 .hdr {
   position: fixed;
@@ -250,7 +249,9 @@ h1 { font-size: clamp(44px, 6.4vw, 104px); line-height: 0.96; }
 @media (max-width: 900px) {
   .nav { display: none; }
   .hdr { height: 60px; background: #fff; }
-  .hdr-in, .wrap { width: min(100% - 40px, 1120px); }
+  .hdr-in, .wrap { width: min(100% - 72px, 1120px); }
+  .hero { align-items: flex-start; padding-top: 84px; }
+  .orb { display: none; }
   h1 { font-size: clamp(40px, 11vw, 64px); }
   .sec { padding: 36px 0; }
   .h2 { font-size: clamp(30px, 8vw, 44px); }

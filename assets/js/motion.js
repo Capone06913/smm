@@ -74,14 +74,19 @@
     gsap.utils.toArray("[data-count]").forEach(function (el) {
       var end = parseFloat(el.dataset.count);
       var o = { v: 0 };
+      function paint(n) {
+        el.textContent = (n === end ? end : Math.round(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "\u2009");
+      }
       gsap.to(o, {
         v: end,
         duration: 1.6,
         ease: "power2.out",
         scrollTrigger: { trigger: el, start: "top 90%", once: true },
         onUpdate: function () {
-          el.textContent = Math.round(o.v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "\u2009");
-        }
+          if (end - o.v < 1) paint(end);
+          else paint(o.v);
+        },
+        onComplete: function () { paint(end); }
       });
     });
     gsap.utils.toArray(".orb").forEach(function (o, i) {
@@ -107,21 +112,21 @@
     var box = document.querySelector("[data-pin-steps]");
     if (!box) return;
     var steps = box.querySelectorAll("[data-step]");
-    var tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: box,
-        start: "top 12%",
-        end: "+=" + (steps.length * 60) + "%",
-        pin: true,
-        scrub: 0.6
-      }
-    });
-    steps.forEach(function (s, i) {
-      tl.fromTo(s, { opacity: 0.25, y: 24 }, { opacity: 1, y: 0, duration: 1, ease: "power2.out" }, i);
+    gsap.from(steps, {
+      y: 18,
+      duration: 0.7,
+      ease: "power2.out",
+      stagger: 0.06,
+      immediateRender: false,
+      scrollTrigger: { trigger: box, start: "top 75%", once: true }
     });
   });
 
   mm.add("(prefers-reduced-motion: reduce)", function () {
-    gsap.set("[data-reveal],[data-words]", { opacity: 1, clearProps: "transform" });
+    gsap.set("[data-reveal],[data-words],[data-step]", { opacity: 1, clearProps: "transform" });
+    document.querySelectorAll("[data-count]").forEach(function (el) {
+      var end = parseFloat(el.dataset.count);
+      el.textContent = end.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "\u2009");
+    });
   });
 })();

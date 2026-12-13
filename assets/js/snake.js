@@ -39,12 +39,12 @@
   H=ld.b; box.style.height=H+'px';
   svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.setAttribute('width',W); svg.setAttribute('height',H);
   svg.querySelector('#snakeGrad').setAttribute('y2',H); svg.querySelector('#snakeEdge').setAttribute('y2',H);
-  var xl, xr, wob, off;
-  // отступ от края, чтобы курсор (с поворотом) целиком оставался на экране и не заезжал на текст
-  if(narrow){ xl=26; xr=W-26; wob=0; off=14; }
+  var xl, xr, wob, off, phone=W<768;
+  if(phone){ xl=8; xr=W-8; wob=0; off=22; }
+  else if(narrow){ xl=26; xr=W-26; wob=0; off=40; }
   else { var c=abs(document.querySelector('.sec .wrap')); xl=Math.max(40,c.l/2); xr=Math.min(W-40,c.r+(W-c.r)/2); wob=9; off=70; }
   var pts=[], nodePts=[];
-  pts.push({x:narrow?xl:W/2,y:narrow?(h.t+150):(h.b-36)});
+  pts.push({x:phone?xl:W/2,y:phone?(h.t+72):(h.b-36)});
   var side=0; // 0 слева, 1 справа; сторона меняется в промежутке между блоками
   for(var i=1;i<secs.length;i++){
    var s=secs[i], r=abs(s), x=side?xr:xl, dir=side?-1:1;
@@ -52,8 +52,13 @@
    pts.push({x:x,y:top});
    pts.push({x:x+dir*wob,y:mid});
    if(anchors.indexOf(s)>=0) nodePts.push({x:x+dir*wob,y:mid});
-   if(s===lead){ pts.push({x:x,y:r.b-46}); break; }
+   if(s===lead){ pts.push({x:x,y:Math.max(top+8,r.b-off)}); break; }
    pts.push({x:x,y:bot});
+   if(phone && i+1<secs.length){
+    var nr=abs(secs[i+1]), gap=(r.b+nr.t)/2, x2=side?xl:xr;
+    pts.push({x:x,y:gap});
+    pts.push({x:x2,y:gap});
+   }
    side=1-side;
   }
   var d=smooth(pts);
@@ -70,8 +75,8 @@
    nodes.push({el:g,len:lenAtY(np.y)});
   });
   var img=cur.querySelector('image');
-  img.setAttribute('width',narrow?18:34); img.setAttribute('height',narrow?22:40);
-  img.setAttribute('x',narrow?-9:-17); img.setAttribute('y',narrow?-11:-20);
+  img.setAttribute('width',phone?14:(narrow?18:34)); img.setAttribute('height',phone?16:(narrow?22:40));
+  img.setAttribute('x',phone?-4:(narrow?-9:-17)); img.setAttribute('y',phone?-8:(narrow?-11:-20));
   update();
  }
  function lenAtY(y){ var lo=0,hi=L; for(var k=0;k<26;k++){var m=(lo+hi)/2; if(core.getPointAtLength(m).y<y) lo=m; else hi=m;} return (lo+hi)/2; }

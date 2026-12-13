@@ -75,7 +75,7 @@ a { color: inherit; }
   top: 0;
   width: 100%;
   pointer-events: none;
-  z-index: 1;
+  z-index: 0;
   overflow: visible;
 }
 
@@ -120,8 +120,9 @@ a { color: inherit; }
 body[data-v="a"] .snake .core { stroke-width: 1.6; }
 body[data-v="a"] .snake .glow { stroke-width: 7; opacity: 0.1; }
 body[data-v="a"] .snake .edge { stroke-width: 4; }
-body[data-v="b"] .snake .core { stroke-width: 3.2; }
-body[data-v="b"] .snake .glow { stroke-width: 16; opacity: 0.2; }
+body[data-v="b"] .snake .core { stroke-width: 4.2; }
+body[data-v="b"] .snake .glow { stroke-width: 12; opacity: 0.22; }
+body[data-v="b"] .snake .edge { opacity: 0.35; }
 body[data-v="c"] .snake .core { stroke-width: 2.6; }
 body[data-v="c"] .snake .glow { opacity: 0; }
 body[data-v="c"] .snake path { stroke-linejoin: miter; stroke-linecap: butt; }

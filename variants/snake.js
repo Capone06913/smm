@@ -18,11 +18,9 @@
   box.setAttribute("aria-hidden", "true");
   box.innerHTML = '<svg xmlns="' + NS + '"><defs>' +
     '<linearGradient id="snakeGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1">' +
-    '<stop offset="0" stop-color="#FF5B02"/><stop offset=".36" stop-color="#FF5B02"/>' +
-    '<stop offset=".44" stop-color="#FF9A55"/><stop offset=".50" stop-color="#FFD9B8"/>' +
-    '<stop offset=".54" stop-color="#F6F2EC"/><stop offset=".59" stop-color="#C4D1F8"/>' +
-    '<stop offset=".66" stop-color="#5C80F0"/><stop offset=".74" stop-color="#0B3EE9"/>' +
-    '<stop offset="1" stop-color="#0B3EE9"/></linearGradient>' +
+    '<stop offset="0" stop-color="#FF5B02"/><stop offset=".4" stop-color="#FF5B02"/>' +
+    '<stop offset=".47" stop-color="#FF9A55"/><stop offset=".53" stop-color="#5C80F0"/>' +
+    '<stop offset=".6" stop-color="#0B3EE9"/><stop offset="1" stop-color="#0B3EE9"/></linearGradient>' +
     '<linearGradient id="snakeEdge" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1">' +
     '<stop offset="0" stop-color="#0C0D0F" stop-opacity="0"/>' +
     '<stop offset=".47" stop-color="#0C0D0F" stop-opacity="0"/>' +
@@ -46,6 +44,8 @@
   var nodes = [];
   var secs = [];
   var stopped = false;
+  var cw = 22;
+  var ch = 22;
 
   function abs(el) {
     var r = el.getBoundingClientRect();
@@ -79,24 +79,23 @@
     svg.querySelector("#snakeGrad").setAttribute("y2", H);
     svg.querySelector("#snakeEdge").setAttribute("y2", H);
 
-    var cw = narrow ? 22 : 34;
-    var ch = narrow ? 26 : 40;
-    var cursorW = Math.max(cw, ch);
-    var inset = cursorW / 2 + 4;
+    cw = narrow ? 22 : 34;
+    ch = narrow ? 22 : 40;
     var xl;
     var xr;
     var wob;
     var off;
     if (narrow) {
-      xl = inset;
-      xr = W - inset;
+      xl = 15;
+      xr = W - 15;
       wob = 0;
-      off = 40;
+      off = 56;
     } else {
       var wrap = document.querySelector(".sec .wrap") || document.querySelector("main .wrap");
       var c = wrap ? abs(wrap) : { l: 80, r: W - 80 };
-      xl = Math.max(inset, c.l / 2);
-      xr = Math.min(W - inset, c.r + (W - c.r) / 2);
+      var edge = Math.max(cw, ch) / 2 + 4;
+      xl = Math.max(edge, c.l / 2);
+      xr = Math.min(W - edge, c.r + (W - c.r) / 2);
       wob = 9;
       off = 70;
     }
@@ -177,7 +176,13 @@
     var pt = core.getPointAtLength(dl);
     var pt2 = core.getPointAtLength(Math.min(L, dl + 4));
     var ang = Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * 180 / Math.PI - 90;
-    cur.setAttribute("transform", "translate(" + f(pt.x) + " " + f(pt.y) + ") rotate(" + ang.toFixed(1) + ")");
+    var rad = ang * Math.PI / 180;
+    var ext = (cw / 2) * Math.abs(Math.cos(rad)) + (ch / 2) * Math.abs(Math.sin(rad));
+    var W = document.documentElement.clientWidth;
+    var cx = pt.x;
+    if (cx - ext < 1) cx = ext + 1;
+    if (cx + ext > W - 1) cx = W - ext - 1;
+    cur.setAttribute("transform", "translate(" + f(cx) + " " + f(pt.y) + ") rotate(" + ang.toFixed(1) + ")");
     cur.classList.toggle("pre", !reduce && dl < 6);
     nodes.forEach(function (n) { n.el.classList.toggle("on", dl >= n.len - 2); });
   }

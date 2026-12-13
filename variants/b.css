@@ -4,18 +4,6 @@
 
 body { background: #fff; }
 
-.orb {
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-  filter: blur(2px);
-}
-
-.orb.a { width: 42vw; height: 42vw; left: -8vw; top: -6vw; background: rgba(255, 91, 2, 0.14); }
-
-.orb.b { width: 36vw; height: 36vw; right: -10vw; top: 18vh; background: rgba(11, 62, 233, 0.12); }
-
-
 .hdr {
   position: fixed;
   top: 0;
@@ -70,9 +58,16 @@ body { background: #fff; }
   height: 100vh;
   height: 100svh;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
   overflow: hidden;
+  padding: 108px 0 72px;
 }
+
+.hero-base { display: flex; justify-content: center; align-items: center; gap: 34px; flex-wrap: wrap; padding: 0 48px; }
+.hero-base .icon svg { height: 40px; }
+.hero-base .word svg { height: 20px; width: auto; }
 
 .hero .wrap { position: relative; z-index: 2; text-align: center; }
 
@@ -250,10 +245,10 @@ h1 { font-size: clamp(44px, 6.4vw, 104px); line-height: 0.96; }
   .nav { display: none; }
   .hdr { height: 60px; background: #fff; }
   .hdr-in, .wrap { width: min(100% - 72px, 1120px); }
-  .hero { align-items: flex-start; padding-top: 84px; }
-  .orb { display: none; }
-  h1 { font-size: clamp(40px, 11vw, 64px); }
-  .sec { padding: 36px 0; }
+  .hero { align-items: stretch; justify-content: center; padding: 76px 0 48px; }
+  .hero-base { display: none; }
+  h1 { font-size: 34px; line-height: 1.08; }
+  .sec { padding: 72px 0; }
   .h2 { font-size: clamp(30px, 8vw, 44px); }
   .lead { margin-top: 8px; }
   .field { height: auto; margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 8px; justify-items: center; align-items: center; }
@@ -263,14 +258,14 @@ h1 { font-size: clamp(44px, 6.4vw, 104px); line-height: 0.96; }
   .flo { position: static; }
   .flo-in { animation: drift 9s ease-in-out infinite; animation-delay: var(--d); }
   .brandmark svg { height: 32px; }
-  .brandmark.word svg { height: 16px; }
+  .brandmark.word svg { height: 18px; }
   .pin-sticky { min-height: 0; display: block; }
   .glass { padding: 28px 18px; }
   .orb { filter: none; }
 }
 
 @media (max-width: 390px) {
-  h1 { font-size: 38px; }
+  h1 { font-size: 32px; line-height: 1.08; }
   .field { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero .btn, .msgs .msg { width: 100%; }
   .msgs { flex-direction: column; }

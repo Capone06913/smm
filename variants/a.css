@@ -94,28 +94,22 @@ h1 { font-size: clamp(46px, 7.2vw, 124px); line-height: 0.9; max-width: 11ch; }
 .hero-side { display: none; }
 
 .post { background: #fff; height: 100%; display: flex; flex-direction: column; min-height: 0; }
-.post-photo { position: relative; flex: 1; min-height: 210px; background: #f6f2ec; }
-.post-photo svg { width: 100%; height: 100%; display: block; }
+.post-photo { position: relative; flex: 1; min-height: 220px; overflow: hidden; background: #f6f2ec; }
+.post-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .demo {
   position: absolute;
   left: 14px;
-  top: 14px;
+  bottom: 12px;
   margin: 0;
-  background: #0c0d0f;
   color: #fff;
-  font: 700 12px/1 Montserrat, sans-serif;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  padding: 7px 9px;
+  font: 500 13px/1 Inter, sans-serif;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 2px rgba(12, 13, 15, 0.45);
 }
 .post-body { padding: 18px 20px 16px; }
 .post-body h3 { margin: 0 0 8px; font: 620 26px/1.1 Montserrat, sans-serif; letter-spacing: -0.03em; }
 .post-body p { margin: 0; font-size: 15px; }
-.react { display: flex; gap: 18px; margin-top: 16px; font: 700 14px/1 Montserrat, sans-serif; }
-.react span { display: inline-flex; align-items: center; gap: 6px; }
-.react span:nth-child(1):before { content: ""; width: 8px; height: 8px; background: #ff5b02; }
-.react span:nth-child(2):before { content: ""; width: 8px; height: 8px; background: #0b3ee9; }
-.react span:nth-child(3):before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #0c0d0f; }
+.react { margin: 14px 0 0; font: 600 13px/1.3 Inter, sans-serif; color: rgba(12, 13, 15, 0.72); }
 
 @media (min-width: 1100px) {
   .hero { justify-content: stretch; }
@@ -242,9 +236,11 @@ h1 { font-size: clamp(46px, 7.2vw, 124px); line-height: 0.9; max-width: 11ch; }
   .hdr { height: 60px; }
   .hdr-in, .wrap { width: min(100% - 72px, 1180px); }
   .marquee { margin-left: 36px; margin-right: 36px; }
-  .hero { padding-top: 76px; padding-bottom: 5vh; }
-  h1 { font-size: clamp(42px, 12vw, 68px); }
-  .sec { padding: 80px 0; }
+  .hero { padding: 68px 0 56px; justify-content: center; }
+  h1 { font-size: 32px; line-height: 1.08; max-width: 100%; }
+  .deck { font-size: 15px; margin-top: 12px; }
+  .hero .btn { margin-top: 16px; }
+  .sec { padding: 72px 0; }
   .lead-grid, .step { grid-template-columns: 1fr; }
   .step { gap: 6px; }
   .pin-sticky { min-height: 0; display: block; }
@@ -255,7 +251,7 @@ h1 { font-size: clamp(46px, 7.2vw, 124px); line-height: 0.9; max-width: 11ch; }
 @media (max-width: 390px) {
   .hdr-in, .wrap { width: calc(100% - 72px); }
   .logo { font-size: 20px; }
-  h1 { font-size: 40px; }
+  h1 { font-size: 30px; line-height: 1.08; }
   .hero .btn, .msgs .msg { width: 100%; }
   .msgs { flex-direction: column; }
 }

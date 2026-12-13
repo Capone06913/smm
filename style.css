@@ -82,6 +82,7 @@ html.js [data-reveal]{opacity:0}
 .lb:hover{transform:translateY(-2px);filter:brightness(1.05)}
 .lb img{width:24px;height:24px;object-fit:contain;border-radius:7px;background:#fff}
 .lb--tg{background:#2AABEE}.lb--vk{background:#0077FF}.lb--mx{background:#0092FC}
+.lb--mx img{width:26px;height:26px;background:transparent;border-radius:0}
 .soon{display:block;width:100%;max-width:640px;margin:14px auto 0;text-align:center;font:500 13px/1.4 Inter;color:var(--mut)}
 .qr{display:none}
 .orbit{position:absolute;inset:0;list-style:none;margin:0;padding:0;z-index:1;pointer-events:none}

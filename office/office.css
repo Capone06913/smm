@@ -51,8 +51,8 @@ body.ko-demo {
 
 .ko-grid {
   display: grid;
-  grid-template-columns: 232px minmax(0, 1fr) 232px;
-  gap: 16px;
+  grid-template-columns: 188px minmax(0, 1fr) 188px;
+  gap: 14px;
   align-items: start;
 }
 
@@ -132,9 +132,9 @@ body.ko-demo {
   position: relative;
   overflow: hidden;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  min-height: 280px;
   border-radius: 30px;
-  background: #E4D8C8;
+  background: #E7D9C8;
   box-shadow: var(--sh-2);
   touch-action: manipulation;
 }
@@ -525,7 +525,7 @@ body.ko-demo {
   .ko-tag { display: none; }
   .ko-stat { padding: 10px 10px 11px; }
   .ko-stat b { font-size: 16px; }
-  .ko-stage { aspect-ratio: 4 / 5; }
+  .ko-stage { min-height: 0; }
   .ko-msgs { grid-template-columns: 1fr; }
 }
 

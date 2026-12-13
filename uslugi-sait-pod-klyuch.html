@@ -253,65 +253,86 @@
       padding: 0 8px;
     }
     .mobpanel a:first-child { border-top: 0; }
+    .hero > .wide { flex: 1; display: flex; flex-direction: column; min-height: 0; }
     .hero-body {
       position: relative;
       z-index: 1;
-      flex: 1;
+      flex: 1 1 auto;
+      min-height: 0;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: 18px;
-      padding-top: 8px;
+      padding-top: 6px;
+      padding-bottom: 52px;
     }
+    .hero-copy { display: flex; flex-direction: column; flex: 1; min-height: 0; justify-content: space-between; }
+    .hero-copy h1 { margin-bottom: 0; }
+    .hero-rest { margin-top: 28px; }
+    .phone h4 { margin: 10px 0 6px; font-size: 22px; line-height: 1.15; }
+    .phone p { margin: 0 0 12px; font-size: 14px; line-height: 1.4; }
+    .phone .demo-photo { min-height: 110px; margin-bottom: 4px; }
     .stage { display: none; margin: 0; }
-    .browser {
+    .demo {
       background: var(--w);
       border: 1px solid var(--line);
-      border-radius: 16px;
+      border-radius: 18px;
       overflow: hidden;
-      min-height: 320px;
     }
-    .chrome {
+    .demo-bar {
       display: flex;
       align-items: center;
       gap: 6px;
-      padding: 12px 14px;
+      padding: 10px 14px;
       border-bottom: 1px solid var(--line);
-    }
-    .chrome i { width: 8px; height: 8px; border-radius: 50%; background: #F6F2EC; display: block; }
-    .chrome i:nth-child(1) { background: #FF5B02; }
-    .chrome i:nth-child(2) { background: #0B3EE9; }
-    .chrome i:nth-child(3) { background: #0C0D0F; }
-    .chrome b {
-      margin-left: 8px;
-      font-size: 12px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      font-weight: 700;
       color: rgba(12, 13, 15, 0.45);
+      font-size: 12px;
     }
-    .pagelet { padding: 22px 20px 26px; display: grid; gap: 12px; }
-    .pagelet span {
-      display: block;
-      border-radius: 8px;
-      background: #F6F2EC;
-      opacity: 0;
-      transform: translate3d(0, 14px, 0);
-      animation: piece 5.2s ease infinite;
+    .demo-bar i { width: 7px; height: 7px; border-radius: 50%; display: block; background: #F6F2EC; }
+    .demo-bar i:nth-child(1) { background: #FF5B02; }
+    .demo-bar i:nth-child(2) { background: #0B3EE9; }
+    .demo-bar i:nth-child(3) { background: #0C0D0F; }
+    .demo-bar span { margin-left: 8px; }
+    .demo-page { padding: 16px 16px 18px; }
+    .demo-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+    .demo-top b { font-family: Montserrat, sans-serif; font-size: 15px; letter-spacing: -0.03em; }
+    .demo-top em { font-style: normal; font-size: 12px; color: rgba(12, 13, 15, 0.55); }
+    .demo-shot { display: grid; gap: 14px; }
+    .demo-photo { border-radius: 12px; overflow: hidden; background: #F6F2EC; line-height: 0; }
+    .demo-photo svg { display: block; width: 100%; height: 168px; }
+    .demo-photo.banner { min-height: 120px; margin-bottom: 12px; }
+    .demo h4 {
+      margin: 0 0 6px;
+      font-size: clamp(18px, 2vw, 26px);
+      line-height: 1.15;
     }
-    .pagelet .p1 { height: 16px; width: 42%; animation-delay: 0s; }
-    .pagelet .p2 { height: 46px; width: 78%; background: #0B3EE9; animation-delay: .35s; }
-    .pagelet .p3 { height: 12px; width: 100%; animation-delay: .7s; }
-    .pagelet .p4 { height: 12px; width: 86%; animation-delay: .95s; }
-    .pagelet .p5 { height: 40px; width: 36%; background: #FF5B02; border-radius: 999px; animation-delay: 1.25s; }
+    .demo p { margin: 0 0 12px; font-size: 13px; line-height: 1.45; color: rgba(12, 13, 15, 0.72); }
+    .demo-btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: #FF5B02;
+      color: #fff;
+      font-weight: 650;
+      font-size: 13px;
+    }
+    .asm { opacity: 0; transform: translate3d(0, 16px, 0); animation: piece 1s cubic-bezier(.16, 1, .3, 1) forwards; }
+    .asm:nth-child(1) { animation-delay: .15s; }
+    .asm:nth-child(2) { animation-delay: .4s; }
+    .asm:nth-child(3) { animation-delay: .7s; }
     @keyframes piece {
-      0% { opacity: 0; transform: translate3d(0, 14px, 0); }
-      14% { opacity: 1; transform: none; }
-      72% { opacity: 1; transform: none; }
-      88% { opacity: 0; transform: translate3d(0, -8px, 0); }
-      100% { opacity: 0; transform: translate3d(0, 14px, 0); }
+      to { opacity: 1; transform: none; }
     }
-    .stage figcaption { margin-top: 10px; }
+    .cap { margin: 10px 0 0; font-size: 13px; color: rgba(12, 13, 15, 0.55); }
+    .phone {
+      width: min(280px, 100%);
+      margin: 0 auto;
+      background: var(--w);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 14px 12px 16px;
+    }
+    .phone-notch { width: 72px; height: 8px; border-radius: 99px; background: #F6F2EC; margin: 0 auto 12px; }
     .hero-grid { display: grid; gap: 22px; }
     .hero-side { max-width: 40em; }
     .hero-price {
@@ -323,7 +344,7 @@
     .losses { list-style: none; padding: 18px 0 0; margin: 0; display: grid; gap: 16px; border-top: 1px solid var(--line); }
     .losses li { font-size: 15px; line-height: 1.45; max-width: 36em; }
     .losses b { display: block; font-family: Montserrat, sans-serif; font-weight: 650; font-size: 16px; letter-spacing: -0.03em; margin-bottom: 4px; }
-    .sec { padding: 88px 0; }
+    .sec { padding: 72px 0; }
     .sec.white { background: var(--w); }
     .prose { max-width: 68ch; }
     .prose p { font-size: 18px; }
@@ -503,7 +524,16 @@
     .snake .node.on circle.pulse { animation: snakePulse 1.8s ease-out infinite; }
     @keyframes snakePulse { from { transform: scale(1); opacity: .7; } to { transform: scale(2.4); opacity: 0; } }
     .snake .cur.pre { opacity: 0; }
-    body.snake-on .wrap { position: relative; z-index: 2; }
+    body.snake-on .wrap,
+    body.snake-on .wide,
+    body.snake-on .hero-copy,
+    body.snake-on .stage { position: relative; z-index: 2; }
+    @media (max-width: 1023px) {
+      .sec { padding: 72px 0; }
+      .wrap, .wide { width: calc(100% - 64px); }
+      .snake .glow { stroke-width: 6; opacity: .14; }
+      .snake .core { stroke-width: 2.5; }
+    }
     @media (min-width: 720px) {
       .losses { grid-template-columns: repeat(3, 1fr); gap: 22px; }
       .losses li { max-width: none; }
@@ -523,8 +553,8 @@
       .desk { display: flex; }
       .mobnav { display: none; }
       .cta { display: flex; }
-      .hero-body { display: grid; grid-template-columns: 1.12fr .88fr; gap: 36px; align-items: center; }
-      .stage { display: block; }
+      .hero-body { display: grid; grid-template-columns: 1.12fr .88fr; gap: 36px; align-items: stretch; }
+      .stage { display: flex; flex-direction: column; justify-content: flex-end; }
       .sec { padding: 112px 0; }
     }
     @media (min-width: 1024px) {
@@ -595,7 +625,7 @@
       .full { display: none; }
       .tiny { display: inline; }
       .m { padding: 0 8px; font-size: 13px; }
-      .wrap, .wide { width: calc(100% - 72px); }
+      .wrap, .wide { width: calc(100% - 64px); }
       .qrb img { width: 48px; height: 48px; }
     }
     @media (max-width: 380px) {
@@ -616,7 +646,7 @@
         animation: none !important;
         transition: none !important;
       }
-      .ch, .pill, .reveal, .step, .pop, .aw > span, .vs-offer, .strike, .stk, .pagelet span {
+      .ch, .pill, .reveal, .step, .pop, .aw > span, .vs-offer, .strike, .stk, .asm {
         opacity: 1 !important;
         transform: none !important;
       }
@@ -675,27 +705,33 @@
               <span class="ln">с <span class="pill">продвижением</span></span>
               <span class="ln">в Яндексе</span>
             </h1>
-            <p class="lead">Человек набирает услугу в Яндексе и пишет тем, кого увидел. Если страницы нет или её не видно в поиске, в этом выборе вас нет. Прошлая страница могла быть уже оплачена, а сообщений с неё нет.</p>
-            <p class="hero-price">от 150&nbsp;000&nbsp;₽</p>
-            <p class="fine">Черновик, на утверждении. В договоре цена одна и дальше не растёт.</p>
-            <ul class="losses">
-              <li><b>Вас нет в выдаче.</b> Пока страницу не находят по словам услуги, люди уходят к тем, чей сайт открылся.</li>
-              <li><b>Домен в заложниках.</b> Адрес и доступы часто у подрядчика. Уйти или поправить цену без него трудно.</li>
-              <li><b>Смета ползёт.</b> На старте «от», потом отдельные счета за тексты, телефонный вид и блог.</li>
-            </ul>
+            <div class="hero-rest">
+              <p class="lead">Человек набирает услугу в Яндексе и пишет тем, кого увидел. Если страницы нет или её не видно в поиске, в этом выборе вас нет. Прошлая страница могла быть уже оплачена, а сообщений с неё нет.</p>
+              <p class="hero-price">от 150&nbsp;000&nbsp;₽</p>
+              <p class="fine">Черновик, на утверждении. В договоре цена одна и дальше не растёт.</p>
+              <ul class="losses">
+                <li><b>Вас нет в выдаче.</b> Пока страницу не находят по словам услуги, люди уходят к тем, чей сайт открылся.</li>
+                <li><b>Домен в заложниках.</b> Адрес и доступы часто у подрядчика. Уйти или поправить цену без него трудно.</li>
+                <li><b>Смета ползёт.</b> На старте «от», потом отдельные счета за тексты, телефонный вид и блог.</li>
+              </ul>
+            </div>
           </div>
           <figure class="stage">
-            <div class="browser" aria-hidden="true">
-              <div class="chrome"><i></i><i></i><i></i><b>пример</b></div>
-              <div class="pagelet">
-                <span class="p1"></span>
-                <span class="p2"></span>
-                <span class="p3"></span>
-                <span class="p4"></span>
-                <span class="p5"></span>
+            <div class="demo">
+              <div class="demo-bar asm"><i></i><i></i><i></i><span>utro.demo</span></div>
+              <div class="demo-page">
+                <div class="demo-top asm"><b>Утро</b><em>пекарня</em></div>
+                <div class="demo-shot">
+                  <div class="demo-photo"><svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="640" height="360" fill="#F6F2EC"/><rect x="40" y="28" width="250" height="160" rx="8" fill="#fff"/><rect x="58" y="46" width="214" height="92" fill="#0B3EE9"/><rect y="250" width="640" height="110" fill="#fff"/><ellipse cx="250" cy="248" rx="92" ry="28" fill="#0C0D0F"/><path d="M158 246c8-78 176-78 184 0" fill="#FF5B02"/><path d="M190 200c20-28 70-28 90 0" fill="none" stroke="#fff" stroke-width="6"/><rect x="430" y="168" width="46" height="82" rx="16" fill="#0B3EE9"/><rect x="444" y="150" width="18" height="22" rx="4" fill="#0C0D0F"/></svg></div>
+                  <div class="asm">
+                    <h4>Хлеб с шести утра</h4>
+                    <p>Свежая выпечка у дома. Напишите, что отложить к вашему приходу.</p>
+                    <span class="demo-btn">Написать</span>
+                  </div>
+                </div>
               </div>
             </div>
-            <figcaption class="fine">пример. Схема первой страницы, не чужой сайт: блоки встают по очереди.</figcaption>
+            <figcaption class="cap">Пример. Демонстрация первой страницы, не чужой сайт.</figcaption>
           </figure>
         </div>
       </div>
@@ -706,7 +742,7 @@
         <div class="reveal">
           <h2 data-assemble>Цель на 1, 3 и 6 месяцев</h2>
           <div class="prose">
-            <p>Ниже не прогноз. Так мы формулируем <span class="pop">цель</span>: к чему идём на трёх отметках. Сколько людей напишет, в эти строки не ставим. Это зависит от спроса, вашей цены и того, как вы отвечаете в переписке.</p>
+            <p>Ниже не прогноз. Так мы формулируем цель: к чему идём на трёх отметках. Сколько людей напишет, в эти строки не ставим. Это зависит от спроса, вашей цены и того, как вы отвечаете в переписке.</p>
           </div>
         </div>
         <ol class="months">
@@ -825,29 +861,54 @@
         <div class="reveal">
           <h2 data-assemble>Места под реальные работы</h2>
           <div class="prose">
-            <p>Пока пусто нарочно. Владелец пришлёт, какие сайты показать. Чужие витрины, вымышленные имена и цифры мы не подставляем. Пока на рамке написано «пример», это не кейс.</p>
+            <p>Пока здесь демонстрация пекарни «Утро», не чужой сайт. Владелец пришлёт, какие работы показать. Под рамкой написано «пример», это не кейс.</p>
           </div>
         </div>
         <div class="slots">
           <figure class="slot reveal">
-            <div class="frame" data-parallax="0.1" aria-hidden="true"><span>пример</span></div>
+            <div class="phone">
+              <div class="phone-notch" aria-hidden="true"></div>
+              <div class="demo-top"><b>Утро</b><em>пекарня</em></div>
+              <div class="demo-photo"><svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="640" height="360" fill="#F6F2EC"/><rect x="40" y="28" width="250" height="160" rx="8" fill="#fff"/><rect x="58" y="46" width="214" height="92" fill="#0B3EE9"/><rect y="250" width="640" height="110" fill="#fff"/><ellipse cx="250" cy="248" rx="92" ry="28" fill="#0C0D0F"/><path d="M158 246c8-78 176-78 184 0" fill="#FF5B02"/><path d="M190 200c20-28 70-28 90 0" fill="none" stroke="#fff" stroke-width="6"/><rect x="430" y="168" width="46" height="82" rx="16" fill="#0B3EE9"/><rect x="444" y="150" width="18" height="22" rx="4" fill="#0C0D0F"/></svg></div>
+              <h4>Хлеб с шести утра</h4>
+              <p>Свежая выпечка у дома. Напишите, что отложить.</p>
+              <span class="demo-btn">Написать</span>
+            </div>
             <figcaption>
               <h3>Главная страница</h3>
-              <p>Сюда встанет первый экран реального сайта: первая мысль, путь к сообщению, вид с телефона. Сейчас рамка пустая.</p>
+              <p>Сюда встанет первый экран реального сайта: первая мысль, путь к сообщению, вид с телефона.</p>
+              <p class="cap">пример</p>
             </figcaption>
           </figure>
           <figure class="slot reveal">
-            <div class="frame" data-parallax="0.06" aria-hidden="true"><span>пример</span></div>
+            <div class="demo">
+              <div class="demo-bar"><i></i><i></i><i></i><span>utro.demo/hleb</span></div>
+              <div class="demo-page">
+                <div class="demo-top"><b>Утро</b><em>хлеб</em></div>
+                <h4>Булки, хлеб и пироги</h4>
+                <p>Коротко, что печём каждый день и как забрать утром.</p>
+                <span class="demo-btn">Смотреть</span>
+              </div>
+            </div>
             <figcaption>
               <h3>Вид в поиске</h3>
-              <p>Сюда встанет живой запрос: как страница может выглядеть в выдаче. Без нарисованных позиций и без чужого снимка.</p>
+              <p>Сюда встанет живой запрос. Без нарисованных позиций и без чужого снимка.</p>
+              <p class="cap">пример</p>
             </figcaption>
           </figure>
           <figure class="slot reveal">
-            <div class="frame" data-parallax="0.12" aria-hidden="true"><span>пример</span></div>
+            <div class="demo">
+              <div class="demo-bar"><i></i><i></i><i></i><span>utro.demo/zavtrak</span></div>
+              <div class="demo-page">
+                <div class="demo-photo"><svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="640" height="360" fill="#F6F2EC"/><rect x="40" y="28" width="250" height="160" rx="8" fill="#fff"/><rect x="58" y="46" width="214" height="92" fill="#0B3EE9"/><rect y="250" width="640" height="110" fill="#fff"/><ellipse cx="250" cy="248" rx="92" ry="28" fill="#0C0D0F"/><path d="M158 246c8-78 176-78 184 0" fill="#FF5B02"/><path d="M190 200c20-28 70-28 90 0" fill="none" stroke="#fff" stroke-width="6"/><rect x="430" y="168" width="46" height="82" rx="16" fill="#0B3EE9"/><rect x="444" y="150" width="18" height="22" rx="4" fill="#0C0D0F"/></svg></div>
+                <h4>Что испечь к завтраку</h4>
+                <p>Короткая заметка в блоге демо-пекарни. Не отзыв и не чужой текст.</p>
+              </div>
+            </div>
             <figcaption>
               <h3>Блог или страница услуги</h3>
               <p>Сюда встанет статья или страница услуги с текстом клиента. Отзывов на странице нет, пока их не дал живой заказчик своими словами.</p>
+              <p class="cap">пример</p>
             </figcaption>
           </figure>
         </div>
@@ -923,7 +984,7 @@
         <div class="reveal">
           <h2 data-assemble>Что можно проверить, а не поверить</h2>
           <div class="prose">
-            <p>В договоре остаётся то, что вы увидите сами. Рост визитов и число сообщений в этот список не входят: это <span class="pop bl">цель</span>, не гарантия.</p>
+            <p>В договоре остаётся то, что вы увидите сами. Рост визитов и число сообщений в этот список не входят: это цель, не гарантия.</p>
           </div>
         </div>
         <ul class="pledges">
@@ -1240,7 +1301,7 @@
         var W = document.documentElement.clientWidth;
         narrow = W < 1024;
         var secs = Array.prototype.slice.call(document.querySelectorAll("main > section"));
-        var iw = narrow ? 22 : 34, ih = narrow ? 26 : 40;
+        var iw = 34, ih = 40;
         var h = abs(hero), ld = abs(lead);
         var H = ld.b;
         box.style.height = H + "px";
@@ -1251,10 +1312,12 @@
         if (grad) grad.setAttribute("y2", H);
         var xl, xr, wob, off;
         if (narrow) {
-          xl = iw / 2 + 4;
-          xr = W - xl;
+          iw = 14;
+          ih = 16;
+          xl = 15;
+          xr = W - 15;
           wob = 0;
-          off = 40;
+          off = 72;
         } else {
           var col = document.querySelector(".sec .wrap") || document.querySelector(".wrap");
           var c = abs(col);

@@ -1,0 +1,7 @@
+/* Вариант C: блоки ниже первого экрана (секции и подвал) увеличены на 10%, боковые поля как в A. Только ПК.
+   Офис (#process) не масштабируем: его высота уже 100svh, zoom 1.1 выталкивал низ блока за экран и ломал раскладку. */
+@media (min-width:1024px){
+  body > section.sec:not(.kof-sec), body > footer.foot{ zoom:1.1; width:100%; }
+  body > section.sec:not(.kof-sec) .wrap, body > footer.foot .wrap,
+  body > section.sec:not(.kof-sec) > .wrap, body > footer.foot > .wrap{ max-width:1127px; } /* 1127 × 1.1 ≈ 1240, как в A */
+}

@@ -1,0 +1,220 @@
+/* Общая механика вариантов: шрифты, змейка, офис, показ блоков по ходу линии.
+   Внешний вид каждого варианта задаёт его собственный файл. */
+
+@font-face {
+  font-family: Montserrat;
+  src: url("../assets/fonts/montserrat.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Inter;
+  src: url("../assets/fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ink: #0c0d0f;
+  --or: #ff5b02;
+  --bl: #0b3ee9;
+  --cr: #f6f2ec;
+  --paper: #f6f2ec;
+  --w: #fff;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+html, body { overflow-x: clip; }
+
+body {
+  position: relative;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 17px/1.55 Inter, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+main, .foot { position: relative; z-index: 2; }
+
+img { max-width: 100%; height: auto; }
+
+button, summary { font: inherit; color: inherit; }
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--bl);
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: 0;
+  z-index: 80;
+  transform: translateY(-150%);
+  background: var(--w);
+  color: var(--ink);
+  padding: 10px 14px;
+  font-weight: 700;
+}
+
+.skip:focus { transform: none; top: 12px; }
+
+/* Змейка: линия в полях, курсор едет по прокрутке. Блоки выше линии. */
+.snake {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+}
+
+.snake svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+.snake path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+.snake .track { stroke: #0c0d0f; stroke-opacity: 0.08; stroke-width: 2; }
+
+.snake .glow { stroke: url(#snakeGrad); stroke-width: 14; opacity: 0.16; }
+
+.snake .edge { stroke: url(#snakeEdge); stroke-width: 7; }
+
+.snake .core { stroke: url(#snakeGrad); stroke-width: 3.5; }
+
+.snake .comet { stroke: #fff; stroke-width: 2; opacity: 0.9; }
+
+.snake .node circle.dot { fill: var(--paper); stroke: #0c0d0f; stroke-width: 2; }
+
+.snake .node.on circle.dot { fill: #ff5b02; }
+
+.snake .node circle.pulse {
+  fill: none;
+  stroke: #ff5b02;
+  stroke-width: 2;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.snake .node.on circle.pulse { animation: snakePulse 1.8s ease-out infinite; }
+
+@keyframes snakePulse {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+.snake .cur { will-change: transform; }
+
+.snake .cur.pre { opacity: 0; }
+
+body.snake-on main > section .rise {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: transform 0.9s cubic-bezier(0.16, 0.84, 0.32, 1), opacity 0.9s ease;
+}
+
+body.snake-on main > section.snake-seen .rise,
+body.shot main > section .rise {
+  opacity: 1;
+  transform: none;
+}
+
+body.shot .hdr { position: absolute; }
+
+/* Офис: люди, всплывающие подписи. Без рамок. */
+.oa-stage { position: relative; }
+
+.oa-stage svg.room { display: block; width: 100%; height: auto; }
+
+.person { cursor: pointer; }
+
+.person .hit { fill: transparent; }
+
+.person.walk .bob { animation: oaBob 0.42s ease-in-out infinite; }
+
+.person.work .arm { animation: oaType 0.36s ease-in-out infinite; transform-origin: 10% 50%; }
+
+@keyframes oaBob {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -5px, 0); }
+}
+
+@keyframes oaType {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(12deg); }
+}
+
+.pop {
+  position: absolute;
+  z-index: 3;
+  margin: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate3d(-50%, 0, 0);
+  font: 650 13px/1.2 Montserrat, sans-serif;
+}
+
+.pop.on {
+  opacity: 1;
+  transform: translate3d(-50%, -18px, 0);
+  transition: transform 0.45s ease, opacity 0.45s ease;
+}
+
+.pop.off {
+  opacity: 0;
+  transform: translate3d(-50%, -32px, 0);
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.ch { display: inline-block; overflow: hidden; vertical-align: bottom; line-height: 1.12; padding-bottom: 0.04em; }
+
+.chi { display: inline-block; will-change: transform; }
+
+html.js .chi { transform: translate3d(0, 110%, 0); }
+
+html.reduce .chi,
+body.shot .chi,
+body.shot .is-mark .markbg { transform: none !important; }
+
+.is-mark { position: relative; }
+
+.is-mark .markbg {
+  position: absolute;
+  z-index: 0;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.is-mark .chi { position: relative; z-index: 1; }
+
+@media (max-width: 1023px) {
+  .snake .track { stroke-width: 2; }
+  .snake .glow { stroke-width: 9; opacity: 0.14; }
+  .snake .edge { stroke-width: 5; }
+  .snake .core { stroke-width: 2.75; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .snake .node circle.pulse,
+  .person.walk .bob,
+  .person.work .arm { animation: none !important; }
+  body.snake-on main > section .rise,
+  body.snake-on main > section.snake-seen .rise {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .chi, .is-mark .markbg { transform: none !important; }
+}

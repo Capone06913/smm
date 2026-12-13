@@ -4,7 +4,7 @@
    br: демо-бренд для блока «Так выйдет ваш пост» (вымышленный) */
 var KLIQ_DATA={
  stepTitle:'Чем вы занимаетесь?',
- stepHint:'Подберём площадки автоматически — их можно поменять',
+ stepHint:'Подберём площадки под ваше дело. Любую можно включить или выключить ниже.',
  defaultType:1,
  types:[
  {id:'b2b',n:'Компаниям',s:'производство, опт, IT для бизнеса',pl:['dz','vc','tc','st','tg'],
@@ -49,11 +49,14 @@ function $(id){return document.getElementById(id)}
 function logo(i,c){return '<img class="'+(c||'lg')+'" src="'+PL[i][2]+'" alt="'+PL[i][1]+'">'}
 /* ---------- построение ---------- */
 function buildBiz(){var h='<div class="hl"><h2 style="font:800 28px/1.1 Montserrat;letter-spacing:-.035em;margin:0">'+KLIQ_DATA.stepTitle+'</h2><span style="color:var(--mut);font-size:14.5px">'+KLIQ_DATA.stepHint+'</span></div><div class="types" id="types">'+TYPES.map(function(t,i){return '<button class="ty'+(i===S.ty?' on':'')+'" data-i="'+i+'"><b>'+t.n+'</b><span>'+t.s+'</span><em>'+t.pl.map(function(id){return logo(IDX[id],'ml')}).join('')+'</em></button>'}).join('')+'</div>';
- $('biz-q').innerHTML=h;$('biz-q').querySelectorAll('.ty').forEach(function(b){b.onclick=function(){setType(+b.dataset.i);syncAll();buildBrand()}})}
+ h+='<div class="pick" id="pick" aria-live="polite"><span class="pick-l" id="pick-l"></span><span class="pick-ps" id="pick-ps"></span><a class="pick-go" href="#pls-q" id="pick-go">смотреть площадки <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>';
+ $('biz-q').innerHTML=h;$('biz-q').querySelectorAll('.ty').forEach(function(b){b.onclick=function(){var ch=+b.dataset.i!==S.ty;setType(+b.dataset.i);syncAll();buildBrand();renderPick(ch);if(ch){flashFx();revealPick()}}});
+ $('pick-go').onclick=function(e){e.preventDefault();var t=$('pls-q');if(!t)return;var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;t.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'})};
+ renderPick(false);syncBizVis()}
 function buildLeft(){var Lf=$('left'),C=$('card');
  if(S.tab==='soc'){
   Lf.innerHTML='<div class="q"><h2>Сколько публикаций</h2><p class="sub">В месяц, на каждой площадке. Один текст переделываем под каждую выбранную площадку.</p><div class="big"><span class="n" id="vn">20</span><span class="t" id="vl"></span></div><p class="wk" id="wk"></p><div class="rng"><span class="rec" style="left:calc(17px + (100% - 34px) * 12 / 22)">Рекомендуем</span><input type="range" min="8" max="30" step="1" id="rg"><div class="tk" id="tk"></div></div></div>'
-  +'<div class="q"><h2>Где публикуем</h2><p class="sub">Площадки уже выбраны под ваш бизнес. Включайте и отключайте любые.</p><p class="mapnote" id="mapnote"><b>Яндекс Карты</b> — для вашего типа бизнеса советуем добавить. Это отдельная услуга: посчитаем на разборе.</p><div class="pls" id="pls">'+PL.map(function(p,i){return '<div class="pr" data-i="'+i+'">'+logo(i)+'<span class="nm"><b>'+p[1]+'</b><small>'+p[3]+'</small></span><span class="tg2"></span></div>'}).join('')+'</div></div>'
+  +'<div class="q" id="pls-q"><h2>Где публикуем</h2><p class="sub">Площадки уже выбраны под ваш бизнес. Включайте и отключайте любые.</p><p class="mapnote" id="mapnote"><b>Яндекс Карты</b> — для вашего типа бизнеса советуем добавить. Это отдельная услуга: посчитаем на разборе.</p><div class="pls" id="pls">'+PL.map(function(p,i){return '<div class="pr" data-i="'+i+'">'+logo(i)+'<span class="nm"><b>'+p[1]+'</b><small>'+p[3]+'</small></span><span class="tg2"></span></div>'}).join('')+'</div></div>'
   +'<div class="q"><h2>Ваши вертикальные видео</h2><div class="vrow"><button class="sw" id="sw" aria-label="Видео"></button><div class="vq" id="vq">'+[1,2,3,4].map(function(i){return '<button data-i="'+i+'">'+VD[i]+' в месяц</button>'}).join('')+'</div></div><p class="vnote"><b>Есть свои ролики — оформим и опубликуем их</b> в YouTube Shorts, Дзене, VK Клипах, VK Видео и Rutube. Снимать нам не нужно: нужен ваш материал.</p></div>';
   var tk='';[8,12,20,30].forEach(function(v){tk+='<button data-v="'+v+'" style="left:calc(17px + (100% - 34px) * '+(v-8)+' / 22)"><b>'+v+'</b><small>'+({8:'2 в неделю',12:'3 в неделю',20:'5 в неделю',30:'каждый день'})[v]+'</small></button>'});$('tk').innerHTML=tk;
   $('rg').value=S.n;$('rg').oninput=function(){S.n=+$('rg').value;sync()};
@@ -98,17 +101,30 @@ function sync(){var o=calc();
  }
  var tl=o.tasks.map(function(t){return t[0]+t[1]}).join('|');if(tl!==lastT){lastT=tl;$('tasks').innerHTML=o.tasks.map(function(t,i){return '<li style="animation-delay:'+(i*70)+'ms"><span class="nn">0'+(i+1)+'</span><b>'+t[0]+'</b><span class="ds">'+t[1]+'</span></li>'}).join('')}
 }
+var PICKL={b2b:'Для компаний подберём:',ppl:'Для услуг подберём:',shop:'Для товаров подберём:',exp:'Для экспертов и онлайн-сервисов подберём:'};
+var RM=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
+function renderPick(anim){var L=$('pick-l'),P=$('pick-ps');if(!L)return;var t=TYPES[S.ty];
+ L.textContent=PICKL[t.id]||'Подберём:';
+ P.innerHTML=t.pl.map(function(id,j){var i=IDX[id];return '<span class="pk" style="--d:'+(j*70)+'ms">'+logo(i,'pkl')+'<b>'+PL[i][1]+'</b></span>'}).join('');
+ if(anim&&!RM.matches){L.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:380,easing:'cubic-bezier(.22,1,.36,1)'});
+  P.querySelectorAll('.pk').forEach(function(el,j){el.animate([{opacity:0,transform:'translateY(10px) scale(.92)'},{opacity:1,transform:'none'}],{duration:460,delay:60+j*70,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'})})}}
+function pulse(el,cls){if(!el||RM.matches)return;clearTimeout(el._pulseT);el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);el._pulseT=setTimeout(function(){el.classList.remove(cls)},2200)}
+function flashFx(){pulse($('pls-q'),'fx');pulse(document.querySelector('#card .price'),'fxp');pulse($('bar'),'fxb')}
+function revealPick(){if(innerWidth>900)return;var el=$('pick');if(!el||el.offsetParent===null)return;var r=el.getBoundingClientRect(),bar=$('bar');
+ var lim=(bar&&getComputedStyle(bar).display!=='none'?bar.getBoundingClientRect().top:innerHeight)-16;
+ if(r.bottom>lim||r.top<0){window.scrollTo({top:Math.max(0,scrollY+r.bottom-lim),behavior:RM.matches?'auto':'smooth'})}}
+function syncBizVis(){var b=$('biz-q');if(b)b.hidden=S.tab!=='soc'}
 function syncAll(){document.querySelectorAll('#types .ty').forEach(function(b,i){b.classList.toggle('on',i===S.ty)});sync()}
 /* ---------- блок «Так выйдет ваш пост»: post-preview/ (тип бизнеса синхронизируется с калькулятором) ---------- */
 var PPT=['companies','services','goods','experts'];
 function buildBrand(){if(window.KLIQPostPreview)KLIQPostPreview.setType(PPT[S.ty])}
 function rotReset(){}
 /* ---------- старт ---------- */
-document.querySelectorAll('#seg button').forEach(function(b){b.onclick=function(){S.tab=b.dataset.t;lastT='';buildLeft();sync();rotReset()}});
+document.querySelectorAll('#seg button').forEach(function(b){b.onclick=function(){S.tab=b.dataset.t;lastT='';buildLeft();sync();syncBizVis();rotReset()}});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in')}})},{threshold:.35});io.observe($('chart'));
-var lw=innerWidth;window.addEventListener('resize',function(){if(innerWidth===lw)return;lw=innerWidth;buildLeft();lastT='';sync()});
+var lw=innerWidth;window.addEventListener('resize',function(){if(innerWidth===lw)return;lw=innerWidth;buildLeft();lastT='';sync();syncBizVis()});
 setType(KLIQ_DATA.defaultType);buildBiz();buildLeft();sync();buildBrand();
-window.__setType=function(i){setType(i);syncAll();buildBrand()};
+window.__setType=function(i){setType(i);syncAll();buildBrand();renderPick(true)};
 window.blog=function(){document.querySelector('#seg button[data-t="blog"]').click()};
 window.soc=function(){document.querySelector('#seg button[data-t="soc"]').click()};
 window.__S=S;

@@ -117,3 +117,79 @@
 .kpp-hint{display:none;color:var(--mut);font-size:13.5px;margin:0 0 10px;line-height:1.45}
 @media (max-width:400px){.kpp-card{border-radius:22px}.kpp-dz h4{font-size:18px}.kpp-vc h4{font-size:19px}.kpp-txt{font-size:14.5px}}
 @media (prefers-reduced-motion:reduce){.kpp *,.kpp *::before,.kpp *::after{transition:none!important;animation:none!important}.kpp-card.is-in,.kpp-card.is-out{transform:none}}
+
+/* v2: логотипы площадок, единая шапка поста, композиция на компьютере, мягкие края полос на телефоне */
+.kpp-lg{display:block;width:100%;height:100%;border-radius:inherit;object-fit:cover}
+.kpp-ic{background:none!important;box-shadow:none!important;border-radius:11px;overflow:hidden;transition:transform .45s var(--e),opacity .45s var(--e)}
+.kpp-ic.tg,.kpp-ic.dz{border-radius:50%}
+.kpp-pl .kpp-ic{opacity:.82;transform:scale(.94)}
+.kpp-pl[aria-selected="true"] .kpp-ic{opacity:1;transform:scale(1.06)}
+.kpp-pl:hover .kpp-ic{opacity:1}
+/* единая шапка */
+.kpp-hd{gap:12px;min-width:0}
+.kpp-card .kpp-av{width:42px;height:42px;flex:0 0 42px;border-radius:50%;font-size:16px}
+.kpp-nm b{display:flex;align-items:center;gap:7px;min-width:0;font:650 15px/1.3 "Inter",sans-serif;white-space:normal;overflow:visible}
+.kpp-bn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kpp-dm{flex:0 0 auto;font-style:normal;font-weight:600;font-size:11px;line-height:1;letter-spacing:.01em;color:var(--mut);background:var(--sand);border-radius:6px;padding:3px 6px}
+.kpp-nm small{font-size:12.5px;line-height:1.3;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpp-pm{flex:0 0 24px;width:24px;height:24px;border-radius:7px;overflow:hidden;margin-left:2px}
+.kpp-pm .kpp-lg{border-radius:7px}
+.kpp-hd .kpp-sub,.kpp-hd .kpp-follow{flex:0 0 auto}
+.kpp-hd .kpp-follow{font-size:13.5px}
+/* отступы шапки одинаковые */
+.kpp-vk{padding-top:16px}
+.kpp-vk .kpp-hd{padding:0 16px}
+.kpp-tg .kpp-bar{display:flex;align-items:center;gap:8px;padding:10px 16px 10px 12px}
+.kpp-tg .kpp-bar .kpp-hd{flex:1;min-width:0}
+.kpp-cap{margin:0;padding:10px 14px 0;font-size:14px;line-height:1.3;font-weight:650;color:var(--bl)}
+.kpp-cap i{font-style:normal;font-weight:500;opacity:.75}
+.kpp-bub .kpp-cap+.kpp-txt{padding-top:4px}
+.kpp-tc .kpp-av{border-radius:50%}
+.kpp-vc .kpp-av{width:42px;height:42px;flex-basis:42px;border-radius:50%;font-size:16px}
+/* компьютер: карточка крупнее, список площадок по верху карточки */
+@media (min-width:861px){
+ .kpp-grid{grid-template-columns:minmax(0,540px) minmax(0,1fr);gap:48px;align-items:start}
+ .kpp-side{padding-top:0}
+ .kpp-pls{gap:8px}
+}
+/* мягкие края прокручиваемых полос */
+.kpp-tw.fade-r,.kpp-pls.fade-r{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 44px),transparent)}
+.kpp-tw.fade-l,.kpp-pls.fade-l{-webkit-mask-image:linear-gradient(to right,transparent,#000 44px);mask-image:linear-gradient(to right,transparent,#000 44px)}
+.kpp-tw.fade-l.fade-r,.kpp-pls.fade-l.fade-r{-webkit-mask-image:linear-gradient(to right,transparent,#000 44px,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(to right,transparent,#000 44px,#000 calc(100% - 44px),transparent)}
+@media (max-width:860px){
+ .kpp-ic{width:30px;height:30px;flex-basis:30px;border-radius:9px}
+ .kpp-pl .kpp-ic{opacity:1;transform:none}
+ .kpp-pl[aria-selected="true"] .kpp-ic{transform:scale(1.08)}
+ .kpp-tw{padding-right:20px}
+ .kpp-hint::after{content:" листайте вбок";opacity:.7}
+ .kpp-card .kpp-av{width:40px;height:40px;flex-basis:40px}
+ .kpp-vc .kpp-av{width:40px;height:40px;flex-basis:40px}
+ .kpp-pm{flex-basis:22px;width:22px;height:22px}
+ .kpp-hd{gap:10px}
+ .kpp-hd .kpp-sub{padding:7px 10px;font-size:12px}
+}
+@media (max-width:400px){.kpp-nm b{font-size:14.5px}.kpp-hd .kpp-follow{font-size:13px}}
+
+/* v2b */
+.kpp-ic.vc{box-shadow:inset 0 0 0 1px rgba(12,13,15,.12)!important}
+.kpp-pm:has(img[src*="vc.svg"]){box-shadow:inset 0 0 0 1px rgba(12,13,15,.12);border-radius:7px}
+.kpp-nm small{white-space:normal}
+@media (max-width:860px){
+ .kpp-pm{display:none}
+ .kpp-bn{white-space:normal;overflow:visible;text-overflow:clip}
+ .kpp-nm b{flex-wrap:wrap;row-gap:3px}
+ .kpp-hd .kpp-follow{font-size:13px}
+}
+/* заметное мягкое затухание у краёв полос на телефоне */
+@media (max-width:860px){
+.kpp-tw.fade-r,.kpp-pls.fade-r{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 64px),rgba(0,0,0,.15) calc(100% - 14px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 64px),rgba(0,0,0,.15) calc(100% - 14px),transparent)}
+.kpp-tw.fade-l,.kpp-pls.fade-l{-webkit-mask-image:linear-gradient(to right,transparent,rgba(0,0,0,.15) 14px,#000 64px);mask-image:linear-gradient(to right,transparent,rgba(0,0,0,.15) 14px,#000 64px)}
+.kpp-tw.fade-l.fade-r,.kpp-pls.fade-l.fade-r{-webkit-mask-image:linear-gradient(to right,transparent,rgba(0,0,0,.15) 14px,#000 64px,#000 calc(100% - 64px),rgba(0,0,0,.15) calc(100% - 14px),transparent);mask-image:linear-gradient(to right,transparent,rgba(0,0,0,.15) 14px,#000 64px,#000 calc(100% - 64px),rgba(0,0,0,.15) calc(100% - 14px),transparent)}
+}
+
+/* v2c: «демо» всегда сразу после названия, даже если название переносится */
+@media (max-width:860px){
+ .kpp-nm b{display:block}
+ .kpp-bn{display:inline;white-space:normal}
+ .kpp-dm{display:inline-block;margin-left:6px;vertical-align:1px}
+}

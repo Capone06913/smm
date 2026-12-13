@@ -180,3 +180,28 @@ button{font:inherit;color:inherit}
 .chart{padding-top:60px}.chart .c0,.chart .c1{top:26px}.chart .c2{top:47%}
 @media(max-width:900px){.chart{padding-top:56px}.chart .c0,.chart .c1{top:22px}.chart .c2{top:44%}}
 @media(max-width:900px){.chart .c2{top:35%}}
+
+/* выбор типа бизнеса: строка с подобранными площадками (13.12) */
+#biz-q[hidden]{display:none}
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:16px 0 0;padding:14px 18px;background:#fff;border-radius:18px;box-shadow:0 1px 2px rgba(12,13,15,.04),0 10px 30px -20px rgba(12,13,15,.22)}
+.pick-l{font:700 16px/1.3 Montserrat;letter-spacing:-.01em;color:var(--ink)}
+.pick-ps{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.pk{display:inline-flex;align-items:center;gap:7px}
+.pk .pkl{width:26px;height:26px;border-radius:8px;display:block}
+.pk b{font:600 15px/1.2 Inter;color:var(--ink)}
+.pick-go{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:600 14.5px/1 Inter;color:var(--bl);text-decoration:none;border-bottom:1px solid rgba(11,62,233,.35);padding-bottom:2px;white-space:nowrap;transition:border-color .3s}
+.pick-go:hover{border-color:var(--bl)}
+.pick-go svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#pls-q{scroll-margin-top:24px;border-radius:22px}
+#pls-q.fx{animation:fxq 2.2s var(--e)}
+@keyframes fxq{0%{background:transparent;box-shadow:0 0 0 0 rgba(255,91,2,0),inset 3px 0 0 rgba(255,91,2,0)}15%{background:#FFF1E8;box-shadow:0 0 0 16px #FFF1E8,inset 3px 0 0 rgba(255,91,2,.9)}60%{background:#FFF1E8;box-shadow:0 0 0 16px #FFF1E8,inset 3px 0 0 rgba(255,91,2,.9)}100%{background:transparent;box-shadow:0 0 0 16px rgba(255,241,232,0),inset 3px 0 0 rgba(255,91,2,0)}}
+#pls-q.fx .pr.on .lg{animation:pop .7s var(--e) both}
+.price{display:inline-flex;transform-origin:left center;border-radius:14px}
+.price.fxp{animation:fxp 1.4s var(--e)}
+@keyframes fxp{0%{transform:none}25%{transform:scale(1.05)}60%{transform:scale(1.02)}100%{transform:none}}
+.price.fxp .n{animation:fxc 1.4s var(--e)}
+@keyframes fxc{0%{color:var(--ink)}25%{color:var(--or)}70%{color:var(--or)}100%{color:var(--ink)}}
+.bar.fxb{animation:fxb 1.4s var(--e)}
+@keyframes fxb{0%{box-shadow:0 16px 40px -8px rgba(12,13,15,.28)}30%{box-shadow:0 0 0 3px var(--or),0 16px 40px -8px rgba(12,13,15,.28)}100%{box-shadow:0 16px 40px -8px rgba(12,13,15,.28)}}
+@media(max-width:900px){.pick{padding:14px 16px;gap:10px 12px}.pick-l{font-size:15px;flex:1 1 100%}.pick-ps{gap:8px 14px}.pk .pkl{width:24px;height:24px}.pk b{font-size:14px}.pick-go{margin-left:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#pls-q.fx,#pls-q.fx .pr.on .lg,.price.fxp,.price.fxp .n,.bar.fxb{animation:none}}

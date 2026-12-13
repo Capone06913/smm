@@ -1,0 +1,119 @@
+/* KLIQ · блок «Так выйдет ваш пост». Подключение: см. README.md */
+@font-face{font-family:"Montserrat";src:url("fonts/montserrat.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Inter";src:url("fonts/inter.woff2") format("woff2");font-weight:100 900;font-display:swap}
+.kpp{--ink:#0C0D0F;--or:#FF5B02;--bl:#0B3EE9;--sand:#F6F2EC;--wh:#fff;--mut:rgba(12,13,15,.58);--ln:rgba(12,13,15,.1);--e:cubic-bezier(.22,1,.36,1);
+ font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;width:100%;box-sizing:border-box}
+.kpp *,.kpp *::before,.kpp *::after{box-sizing:border-box}
+.kpp button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+.kpp-head{max-width:720px;margin:0 0 28px}
+.kpp-head h2{font:800 clamp(28px,4.2vw,46px)/1.04 "Montserrat",sans-serif;letter-spacing:-.035em;margin:0 0 12px}
+.kpp-head p{margin:0;color:var(--mut);font-size:17px;line-height:1.5}
+/* типы бизнеса */
+.kpp-tw{overflow-x:auto;scrollbar-width:none;margin:0 0 36px;-webkit-overflow-scrolling:touch}
+.kpp-tw::-webkit-scrollbar{display:none}
+.kpp-tw{position:relative}
+.kpp-types{position:relative;display:inline-flex;gap:2px;padding:5px;border-radius:999px;background:var(--wh);border:1px solid var(--ln);white-space:nowrap}
+.kpp-ind{position:absolute;top:5px;bottom:5px;left:0;border-radius:999px;background:var(--ink);transition:transform .5s var(--e),width .5s var(--e)}
+.kpp-types button{position:relative;z-index:1;border:0;background:none;cursor:pointer;padding:12px 20px;border-radius:999px;font:600 15px/1 "Montserrat",sans-serif;letter-spacing:-.01em;color:var(--mut);transition:color .35s}
+.kpp-types button[aria-selected="true"]{color:var(--wh)}
+.kpp-types button:focus-visible,.kpp-pl:focus-visible{outline:2px solid var(--bl);outline-offset:2px}
+/* сетка */
+.kpp-grid{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:72px;align-items:center}
+.kpp-pls{display:grid;gap:6px;align-content:start}
+.kpp-pl{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:center;text-align:left;width:100%;border:1px solid transparent;background:transparent;border-radius:20px;padding:12px 16px 12px 12px;cursor:pointer;position:relative;transition:background .35s,border-color .35s,transform .35s var(--e)}
+.kpp-pl:hover{background:rgba(255,255,255,.6)}
+.kpp-pl[aria-selected="true"]{background:var(--wh);border-color:var(--ln)}
+.kpp-pl[aria-selected="true"]::after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--or)}
+.kpp-pl b{display:block;font:700 16px/1.2 "Montserrat",sans-serif;letter-spacing:-.01em}
+.kpp-pl small{display:block;color:var(--mut);font-size:14px;line-height:1.4;margin-top:3px;padding-right:22px}
+.kpp-ic{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font:800 13px/1 "Montserrat",sans-serif;letter-spacing:-.02em;color:var(--wh);flex:0 0 40px}
+.kpp-ic svg{width:20px;height:20px}
+.kpp-ic.vk{background:var(--bl)}.kpp-ic.tg{background:var(--bl);border-radius:50%}.kpp-ic.dz{background:var(--ink);border-radius:50%}.kpp-ic.tc{background:var(--or)}.kpp-ic.vc{background:var(--sand);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ln)}
+.kpp-note{color:var(--mut);font-size:13.5px;line-height:1.5;margin:18px 0 0 12px;max-width:440px}
+.kpp-note b{color:var(--ink);font-weight:600}
+/* сцена */
+.kpp-stage{position:relative;display:grid;transition:height .45s var(--e)}
+.kpp-card{grid-area:1/1;align-self:start;background:var(--wh);border-radius:26px;border:1px solid var(--ln);box-shadow:0 40px 80px -48px rgba(12,13,15,.35);overflow:hidden;transition:opacity .45s var(--e),transform .55s var(--e)}
+.kpp-card.is-in{opacity:0;transform:translateY(14px) scale(.985)}
+.kpp-card.is-out{opacity:0;transform:translateY(-10px) scale(.985);pointer-events:none}
+.kpp-ph{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--sand)}
+.kpp-av{width:44px;height:44px;border-radius:50%;flex:0 0 44px;display:flex;align-items:center;justify-content:center;color:var(--wh);font:800 17px/1 "Montserrat",sans-serif}
+.kpp-nm{min-width:0;flex:1}
+.kpp-nm b{display:block;font-weight:650;font-size:15px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpp-nm b i{font-style:normal;font-weight:500;color:var(--mut)}
+.kpp-nm small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.kpp-row{display:flex;align-items:center;gap:12px}
+.kpp-txt{font-size:15px;line-height:1.5;margin:0}
+.kpp-txt b{font-weight:650}
+.kpp-lnk{color:var(--bl);font-weight:500}
+.kpp-ft{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:13.5px}
+.kpp-ft span{display:inline-flex;align-items:center;gap:6px}
+.kpp-ft svg,.kpp-mt svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kpp-ft .r{margin-left:auto}
+.kpp-dots{width:20px;height:20px;color:var(--mut);fill:currentColor}
+/* ВКонтакте */
+.kpp-vk{padding:16px 0 12px}
+.kpp-vk .kpp-row,.kpp-vk .kpp-txt,.kpp-vk .kpp-ft{padding:0 16px}
+.kpp-vk .kpp-txt{margin:12px 0}
+.kpp-vk .kpp-ft{margin-top:12px}
+.kpp-vk .kpp-ft span.p{background:var(--sand);border-radius:999px;padding:7px 12px;color:var(--ink)}
+/* Telegram */
+.kpp-tg{background:var(--sand)}
+.kpp-tg .kpp-bar{background:var(--wh);padding:12px 16px;border-bottom:1px solid var(--ln)}
+.kpp-tg .kpp-bar .kpp-av{width:38px;height:38px;flex-basis:38px;font-size:15px}
+.kpp-tg .kpp-back{width:20px;height:20px;fill:none;stroke:var(--bl);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.kpp-chat{padding:18px 14px 16px}
+.kpp-bub{background:var(--wh);border-radius:18px 18px 18px 6px;overflow:hidden;max-width:100%}
+.kpp-bub .kpp-ph{aspect-ratio:4/3}
+.kpp-bub .kpp-txt{padding:10px 14px 0}
+.kpp-mt{display:flex;justify-content:flex-end;align-items:center;gap:5px;padding:4px 12px 8px;color:var(--mut);font-size:12px}
+.kpp-mt svg{width:15px;height:15px}
+.kpp-rx{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.kpp-rx span{display:inline-flex;align-items:center;gap:5px;background:var(--wh);color:var(--bl);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600}
+.kpp-rx svg{width:14px;height:14px;fill:currentColor}
+/* Дзен */
+.kpp-dz{padding:16px}
+.kpp-dz .kpp-ph{border-radius:16px;margin:14px 0 14px}
+.kpp-dz h4,.kpp-vc h4{font:700 20px/1.22 "Montserrat",sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+.kpp-dz .kpp-txt{color:var(--mut)}
+.kpp-dz .kpp-ft{margin-top:14px}
+.kpp-sub{border:0;border-radius:999px;padding:8px 14px;font:600 13px/1 "Inter",sans-serif;background:var(--ink);color:var(--wh)}
+.kpp-tag{display:inline-block;font-size:12px;font-weight:600;color:var(--mut);background:var(--sand);border-radius:8px;padding:5px 9px}
+/* TenChat */
+.kpp-tc{padding:18px}
+.kpp-tc .kpp-av{border-radius:14px}
+.kpp-tc .kpp-txt{margin:14px 0}
+.kpp-tc .kpp-ph{border-radius:14px}
+.kpp-tc .kpp-ft{margin-top:14px;padding-top:12px;border-top:1px solid var(--ln)}
+.kpp-tc .kpp-follow{color:var(--bl);font-size:14px;font-weight:600;white-space:nowrap}
+/* VC.ru */
+.kpp-vc{padding:18px 18px 14px}
+.kpp-vc .kpp-av{width:32px;height:32px;flex-basis:32px;font-size:13px;border-radius:10px}
+.kpp-vc h4{font-size:22px;margin:14px 0 8px}
+.kpp-vc .kpp-txt{margin:0 0 14px}
+.kpp-vc .kpp-ph{border-radius:12px}
+.kpp-vc .kpp-ft{margin-top:14px}
+/* телефон */
+@media (max-width:860px){
+ .kpp-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+ .kpp-side{order:-1;min-width:0}
+ .kpp-pls{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:2px 20px 4px;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+ .kpp-pls::-webkit-scrollbar{display:none}
+ .kpp-pl{display:flex;width:auto;flex:0 0 auto;gap:8px;padding:6px 14px 6px 6px;border-radius:999px;border-color:var(--ln);background:rgba(255,255,255,.55);scroll-snap-align:start}
+ .kpp-pl small{display:none}
+ .kpp-pl b{font-size:14px;white-space:nowrap}
+ .kpp-pl[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--wh)}
+ .kpp-pl[aria-selected="true"]::after{display:none}
+ .kpp-ic{width:30px;height:30px;flex-basis:30px;font-size:11px;border-radius:9px}
+ .kpp-ic svg{width:16px;height:16px}
+ .kpp-hint{display:block!important}
+ .kpp-note{margin:16px 0 0}
+ .kpp-tw{margin:0 -20px 18px;padding:0 20px}
+ .kpp-types button{padding:11px 16px;font-size:14px}
+ .kpp-head p{font-size:16px}
+}
+.kpp-note-m{display:none}
+@media (max-width:860px){.kpp-note-d{display:none}.kpp-note-m{display:block}.kpp-nm b{white-space:normal}.kpp-sub{padding:7px 11px;font-size:12px}.kpp .kpp-pls,.kpp .kpp-tw{scroll-padding:0 20px}}
+.kpp-hint{display:none;color:var(--mut);font-size:13.5px;margin:0 0 10px;line-height:1.45}
+@media (max-width:400px){.kpp-card{border-radius:22px}.kpp-dz h4{font-size:18px}.kpp-vc h4{font-size:19px}.kpp-txt{font-size:14.5px}}
+@media (prefers-reduced-motion:reduce){.kpp *,.kpp *::before,.kpp *::after{transition:none!important;animation:none!important}.kpp-card.is-in,.kpp-card.is-out{transform:none}}

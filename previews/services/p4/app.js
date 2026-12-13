@@ -99,27 +99,10 @@ function sync(){var o=calc();
  var tl=o.tasks.map(function(t){return t[0]+t[1]}).join('|');if(tl!==lastT){lastT=tl;$('tasks').innerHTML=o.tasks.map(function(t,i){return '<li style="animation-delay:'+(i*70)+'ms"><span class="nn">0'+(i+1)+'</span><b>'+t[0]+'</b><span class="ds">'+t[1]+'</span></li>'}).join('')}
 }
 function syncAll(){document.querySelectorAll('#types .ty').forEach(function(b,i){b.classList.toggle('on',i===S.ty)});sync()}
-/* ---------- брендированный пост ---------- */
-var rot={i:0,t:null};
-function sel(){return PL.map(function(_,i){return i}).filter(function(i){return S.tab==='soc'?S.on[i]:[0,1,4].indexOf(i)>=0})}
-function post(i){var B=TYPES[S.ty].br,id=PL[i][0],img=B.it[Math.min(S.it,B.it.length-1)][0];
- var head='<div class="pv-h"><img class="pv-av" src="'+B.av+'" alt=""><div><b>'+B.name+'</b><small>'+B.role+'</small></div>'+logo(i,'pv-pl')+'</div>';
- var im='<img class="pv-img" src="'+img+'" alt="">';
- if(id==='tg'||id==='mx')return '<div class="pv pv-msg">'+head+'<div class="pv-bub">'+im+'<p><b>'+B.t+'</b></p><p>'+B.x+'</p><span class="pv-t">12:40</span></div></div>';
- if(id==='dz'||id==='vc'||id==='hb'||id==='tc'||id==='st')return '<div class="pv">'+head+im+'<h4>'+B.t+'</h4><p>'+B.x+'</p><span class="pv-more">Читать статью</span></div>';
- return '<div class="pv">'+head+'<p style="margin:0 0 12px"><b>'+B.t+'</b> '+B.x+'</p>'+im+'</div>'}
-function showPost(k){var s=sel();if(!s.length)return;rot.i=((k%s.length)+s.length)%s.length;var i=s[rot.i],st=$('stage');
- var old=st.querySelector('.pv'),w=document.createElement('div');w.innerHTML=post(i);var n=w.firstChild;n.classList.add('pv-in');st.appendChild(n);
- if(old){old.classList.add('pv-out');setTimeout(function(){old.remove()},400)}
- requestAnimationFrame(function(){requestAnimationFrame(function(){n.classList.remove('pv-in')})});
- $('dots').innerHTML=s.map(function(j,q){return '<button class="'+(q===rot.i?'on':'')+'" data-q="'+q+'" aria-label="'+PL[j][1]+'">'+logo(j,'dl')+'</button>'}).join('');
- $('dots').querySelectorAll('button').forEach(function(b){b.onclick=function(){rotReset();showPost(+b.dataset.q)}})}
-function rotReset(){clearInterval(rot.t);rot.t=setInterval(function(){if(window.__still)return;showPost(rot.i+1)},3200);showPost(rot.i)}
-function buildBrand(){var B=TYPES[S.ty].br;
- $('items').innerHTML=B.it.map(function(it,i){return '<button class="it'+(i===S.it?' on':'')+'" data-i="'+i+'"><img src="'+it[0]+'" alt=""><div><b>'+it[1]+'</b><span>'+it[2]+'</span></div></button>'}).join('');
- $('items').querySelectorAll('.it').forEach(function(b){b.onclick=function(){S.it=+b.dataset.i;$('items').querySelectorAll('.it').forEach(function(x){x.classList.toggle('on',x===b)});rotReset()}});
- $('demo').innerHTML='<b>Демо-бренд «'+B.name+'»</b> — вымышленный, показан для примера. Для вас оформим в вашем стиле: логотип, цвета и предметы, связанные с вашим делом.';
- $('stage').innerHTML='';rot.i=0;rotReset()}
+/* ---------- блок «Так выйдет ваш пост»: post-preview/ (тип бизнеса синхронизируется с калькулятором) ---------- */
+var PPT=['companies','services','goods','experts'];
+function buildBrand(){if(window.KLIQPostPreview)KLIQPostPreview.setType(PPT[S.ty])}
+function rotReset(){}
 /* ---------- старт ---------- */
 document.querySelectorAll('#seg button').forEach(function(b){b.onclick=function(){S.tab=b.dataset.t;lastT='';buildLeft();sync();rotReset()}});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in')}})},{threshold:.35});io.observe($('chart'));

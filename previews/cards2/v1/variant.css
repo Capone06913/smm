@@ -1,0 +1,15 @@
+/* v1. Четыре равные карточки, крупное название, детали проявляются внутри. */
+body.v1 #services .deck,
+body.v1 #price .deck{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(12px,1.2vw,18px);
+  align-items:stretch;
+}
+body.v1 .more{margin-top:4px}
+
+@media (max-width:1023px){
+  body.v1 #services .deck,
+  body.v1 #price .deck{grid-template-columns:1fr}
+  body.v1 .tile{min-height:0}
+}

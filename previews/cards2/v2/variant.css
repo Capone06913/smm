@@ -1,0 +1,40 @@
+/* v2. Лента: наведение расширяет одну карточку, остальные становятся узкими. */
+body.v2 #services .deck,
+body.v2 #price .deck{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+}
+body.v2 .tile{
+  flex:1 1 0;
+  overflow:hidden;
+  transition:flex .55s cubic-bezier(.22,1,.36,1);
+}
+body.v2 .deck:hover .tile:not(:hover) .nm,
+body.v2 .deck:focus-within .tile:not(:focus-visible):not(.open) .nm{
+  white-space:normal;
+  font-size:20px;
+}
+body.v2 .deck:hover .tile,
+body.v2 .deck:focus-within .tile{flex:0.72 1 0}
+body.v2 .deck .tile:hover,
+body.v2 .deck .tile:focus-visible,
+body.v2 .deck .tile.open{flex:2.15 1 0}
+body.v2 .deck:hover .tile:not(:hover):not(.open) .one,
+body.v2 .deck:hover .tile:not(:hover):not(.open) .sum,
+body.v2 .deck:focus-within .tile:not(:focus-visible):not(.open) .one,
+body.v2 .deck:focus-within .tile:not(:focus-visible):not(.open) .sum{
+  opacity:0;
+  height:0;
+  margin:0;
+  padding:0;
+  overflow:hidden;
+}
+
+@media (max-width:1023px){
+  body.v2 #services .deck,
+  body.v2 #price .deck{display:grid;grid-template-columns:1fr;min-height:0;gap:12px}
+  body.v2 .tile{flex:none;min-height:0}
+  body.v2 .deck:hover .tile .one,
+  body.v2 .deck:hover .tile .sum{opacity:1;height:auto;overflow:visible}
+}

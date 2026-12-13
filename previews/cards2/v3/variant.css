@@ -1,0 +1,24 @@
+/* v3. Стопка: при прокрутке карточки раскладываются в ровный список. */
+body.v3 #services .deck,
+body.v3 #price .deck{
+  --p:1;
+  display:grid;
+  gap:8px;
+  margin-top:10px;
+}
+body.v3 .tile{padding:12px 18px}
+body.v3 .fine{margin-top:6px}
+body.v3 .tile{z-index:calc(8 - var(--i))}
+html.js body.v3 .tile,
+html.js body.v3 .tile.in{
+  transform:translateY(calc((1 - var(--p, 1)) * var(--i) * -72px));
+  transition:opacity .7s cubic-bezier(.22,1,.36,1), transform .28s linear;
+}
+
+@media (max-width:1023px){
+  body.v3 .tile,
+  body.v3 .js .tile.in{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  body.v3 .tile{transform:none}
+}

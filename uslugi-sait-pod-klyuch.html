@@ -64,8 +64,7 @@
       min-height: 44px;
     }
     .skip:focus { transform: none; top: 12px; }
-    .wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
-    .wide { width: min(1360px, calc(100% - 32px)); margin: 0 auto; }
+    .wrap, .wide { width: min(1120px, calc(100% - 140px)); margin: 0 auto; }
     h1, h2, h3, .num, .ip, .hero-price, .big, .logo-w {
       font-family: Montserrat, sans-serif;
       font-weight: 650;
@@ -174,7 +173,7 @@
     .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; min-height: 44px; }
     .logo-w { display: inline-flex; align-items: center; gap: 4px; font-weight: 750; font-size: 20px; letter-spacing: -0.04em; }
     .logo-w img { width: 16px; height: 20px; }
-    .logo-ru { font-size: 13px; letter-spacing: 0.14em; font-weight: 650; }
+    .logo-ru { display: none; }
     .desk { display: none; gap: 4px 14px; align-items: center; }
     .desk a { text-decoration: none; min-height: 44px; min-width: 44px; padding: 0 6px; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; }
     .desk a:hover { color: var(--bl); }
@@ -183,8 +182,10 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 8px;
       min-height: 44px;
-      padding: 0 14px;
+      min-width: 44px;
+      padding: 0 12px;
       border-radius: 999px;
       background: var(--w);
       text-decoration: none;
@@ -193,6 +194,7 @@
       border: 1px solid var(--line);
       white-space: nowrap;
     }
+    .ico { width: 22px; height: 22px; flex: 0 0 22px; display: block; }
     .m:hover { background: var(--or); color: var(--w); transform: translateY(-2px); }
     .tiny { display: none; }
     .qrb {
@@ -206,7 +208,7 @@
       min-height: 44px;
     }
     .qrb img { width: 52px; height: 52px; background: var(--w); }
-    .qrb small { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); }
+    .qrb small { display: none; }
     .mobnav summary {
       list-style: none;
       min-height: 44px;
@@ -258,9 +260,58 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 22px;
-      padding-top: 12px;
+      gap: 18px;
+      padding-top: 8px;
     }
+    .stage { display: none; margin: 0; }
+    .browser {
+      background: var(--w);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      min-height: 320px;
+    }
+    .chrome {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .chrome i { width: 8px; height: 8px; border-radius: 50%; background: #F6F2EC; display: block; }
+    .chrome i:nth-child(1) { background: #FF5B02; }
+    .chrome i:nth-child(2) { background: #0B3EE9; }
+    .chrome i:nth-child(3) { background: #0C0D0F; }
+    .chrome b {
+      margin-left: 8px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: rgba(12, 13, 15, 0.45);
+    }
+    .pagelet { padding: 22px 20px 26px; display: grid; gap: 12px; }
+    .pagelet span {
+      display: block;
+      border-radius: 8px;
+      background: #F6F2EC;
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+      animation: piece 5.2s ease infinite;
+    }
+    .pagelet .p1 { height: 16px; width: 42%; animation-delay: 0s; }
+    .pagelet .p2 { height: 46px; width: 78%; background: #0B3EE9; animation-delay: .35s; }
+    .pagelet .p3 { height: 12px; width: 100%; animation-delay: .7s; }
+    .pagelet .p4 { height: 12px; width: 86%; animation-delay: .95s; }
+    .pagelet .p5 { height: 40px; width: 36%; background: #FF5B02; border-radius: 999px; animation-delay: 1.25s; }
+    @keyframes piece {
+      0% { opacity: 0; transform: translate3d(0, 14px, 0); }
+      14% { opacity: 1; transform: none; }
+      72% { opacity: 1; transform: none; }
+      88% { opacity: 0; transform: translate3d(0, -8px, 0); }
+      100% { opacity: 0; transform: translate3d(0, 14px, 0); }
+    }
+    .stage figcaption { margin-top: 10px; }
     .hero-grid { display: grid; gap: 22px; }
     .hero-side { max-width: 40em; }
     .hero-price {
@@ -440,7 +491,7 @@
     .foot a:hover { color: var(--bl); }
     .ft { margin: 0 0 6px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--bl); font-weight: 700; }
     .legal { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--soft); }
-    .snake { position: absolute; left: 0; top: 0; width: 100%; pointer-events: none; z-index: 1; overflow: hidden; }
+    .snake { position: absolute; left: 0; top: 0; width: 100%; pointer-events: none; z-index: 1; overflow: visible; }
     .snake svg { display: block; overflow: visible; }
     .snake path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
     .snake .track { stroke: #0C0D0F; stroke-opacity: .08; stroke-width: 3; }
@@ -471,9 +522,10 @@
     @media (min-width: 1100px) {
       .desk { display: flex; }
       .mobnav { display: none; }
-      .wrap { width: min(1180px, calc(100% - 64px)); }
-      .wide { width: min(1360px, calc(100% - 64px)); }
-      .sec { padding: 120px 0; }
+      .cta { display: flex; }
+      .hero-body { display: grid; grid-template-columns: 1.12fr .88fr; gap: 36px; align-items: center; }
+      .stage { display: block; }
+      .sec { padding: 112px 0; }
     }
     @media (min-width: 1024px) {
       .vgrid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(240px, .62fr); gap: 36px; align-items: start; }
@@ -524,10 +576,10 @@
       .vitem.is-hot h3 { color: var(--bl); }
     }
     @media (max-width: 1099px) {
-      .top { display: grid; grid-template-columns: 1fr auto; align-items: center; }
-      .cta { grid-column: 1 / -1; width: 100%; }
-      .m { flex: 1; min-width: 0; padding: 0 8px; }
-      .qrb { flex: 0 0 auto; }
+      .top { display: flex; align-items: center; justify-content: space-between; }
+      .cta { display: none; }
+      .menu-msg { display: flex; flex-direction: column; gap: 8px; padding: 8px 8px 4px; }
+      .menu-msg .m { width: 100%; justify-content: flex-start; }
     }
     @media (max-width: 700px) {
       .hero { padding: 8px 0 14px; }
@@ -543,7 +595,7 @@
       .full { display: none; }
       .tiny { display: inline; }
       .m { padding: 0 8px; font-size: 13px; }
-      .wrap, .wide { width: calc(100% - 32px); }
+      .wrap, .wide { width: calc(100% - 72px); }
       .qrb img { width: 48px; height: 48px; }
     }
     @media (max-width: 380px) {
@@ -564,7 +616,7 @@
         animation: none !important;
         transition: none !important;
       }
-      .ch, .pill, .reveal, .step, .pop, .aw > span, .vs-offer, .strike, .stk {
+      .ch, .pill, .reveal, .step, .pop, .aw > span, .vs-offer, .strike, .stk, .pagelet span {
         opacity: 1 !important;
         transform: none !important;
       }
@@ -577,9 +629,8 @@
     <section class="hero" id="loss">
       <div class="wide">
         <header class="top">
-          <a class="logo" href="index.html">
+          <a class="logo" href="index.html" aria-label="KLIQ">
             <span class="logo-w">KLIQ<img src="assets/cursor.svg" alt="" width="16" height="20"></span>
-            <span class="logo-ru">КЛИК</span>
           </a>
           <nav class="desk" aria-label="Разделы страницы">
             <a href="#loss">Потери</a>
@@ -601,39 +652,51 @@
               <a href="#safe">Договор</a>
               <a href="#faq">Вопросы</a>
               <a href="#lead">Написать</a>
+              <div class="menu-msg">
+                <a class="m" data-msg="tg" href="https://t.me/USERNAME"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#0B3EE9" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span>Telegram</span></a>
+                <a class="m" data-msg="vk" href="https://vk.me/GROUP"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#0B3EE9" d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.587-1.496c.598-.19 1.366 1.26 2.18 1.816.616.42 1.084.328 1.084.328l2.175-.03s1.14-.07.6-.964c-.044-.073-.314-.661-1.616-1.867-1.363-1.262-1.181-1.057.462-3.238.999-1.329 1.398-2.141 1.273-2.488-.12-.331-.854-.244-.854-.244l-2.455.015s-.182-.025-.317.056c-.13.079-.217.262-.217.262s-.387 1.028-.903 1.903c-1.088 1.848-1.523 1.946-1.701 1.832-.414-.267-.31-1.075-.31-1.648 0-1.793.273-2.54-.527-2.732-.266-.064-.461-.107-1.141-.114-.872-.009-1.608.003-2.025.207-.278.136-.492.44-.362.457.162.022.528.099.722.363.252.345.243 1.12.243 1.12s.144 2.115-.337 2.376c-.331.18-.785-.187-1.76-1.862-.498-.86-.874-1.81-.874-1.81s-.072-.178-.202-.274c-.156-.116-.374-.152-.374-.152l-2.33.015s-.35.01-.478.162c-.114.135-.009.414-.009.414s1.816 4.258 3.873 6.403c1.886 1.967 4.032 1.838 4.032 1.838h.972z"/></svg><span>ВКонтакте</span></a>
+                <a class="m" data-msg="max" href="https://max.ru/USERNAME"><svg class="ico" viewBox="0 0 1000 1000" aria-hidden="true" focusable="false"><rect width="1000" height="1000" rx="250" fill="#0B3EE9"/><path fill="#fff" d="M508.211 878.328c-75.007 0-109.864-10.95-170.453-54.75-38.325 49.275-159.686 87.783-164.979 21.9 0-49.456-10.95-91.248-23.36-136.873-14.782-56.21-31.572-118.807-31.572-209.508 0-216.626 177.754-379.597 388.357-379.597 210.785 0 375.947 171.001 375.947 381.604.707 207.346-166.595 376.118-373.94 377.224m3.103-571.585c-102.564-5.292-182.499 65.7-200.201 177.024-14.6 92.162 11.315 204.398 33.397 210.238 10.585 2.555 37.23-18.98 53.837-35.587a189.8 189.8 0 0 0 92.71 33.032c106.273 5.112 197.08-75.794 204.215-181.95 4.154-106.382-77.67-196.486-183.958-202.574Z"/></svg><span>MAX</span></a>
+              </div>
             </div>
           </details>
           <div class="cta">
-            <a class="m" data-msg="tg" href="https://t.me/USERNAME">Telegram</a>
-            <a class="m" data-msg="vk" href="https://vk.me/GROUP"><span class="full">ВКонтакте</span><span class="tiny">VK</span></a>
-            <a class="m" data-msg="max" href="https://max.ru/USERNAME">MAX</a>
-            <a class="qrb" data-msg="tg" href="https://t.me/USERNAME" aria-label="QR-код, чтобы написать в Telegram. Пока заглушка.">
-              <img src="assets/qr-telegram.png" alt="" width="64" height="64">
-              <small>заглушка</small>
+            <a class="m" data-msg="tg" href="https://t.me/USERNAME"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#0B3EE9" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span>Telegram</span></a>
+            <a class="m" data-msg="vk" href="https://vk.me/GROUP"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#0B3EE9" d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.587-1.496c.598-.19 1.366 1.26 2.18 1.816.616.42 1.084.328 1.084.328l2.175-.03s1.14-.07.6-.964c-.044-.073-.314-.661-1.616-1.867-1.363-1.262-1.181-1.057.462-3.238.999-1.329 1.398-2.141 1.273-2.488-.12-.331-.854-.244-.854-.244l-2.455.015s-.182-.025-.317.056c-.13.079-.217.262-.217.262s-.387 1.028-.903 1.903c-1.088 1.848-1.523 1.946-1.701 1.832-.414-.267-.31-1.075-.31-1.648 0-1.793.273-2.54-.527-2.732-.266-.064-.461-.107-1.141-.114-.872-.009-1.608.003-2.025.207-.278.136-.492.44-.362.457.162.022.528.099.722.363.252.345.243 1.12.243 1.12s.144 2.115-.337 2.376c-.331.18-.785-.187-1.76-1.862-.498-.86-.874-1.81-.874-1.81s-.072-.178-.202-.274c-.156-.116-.374-.152-.374-.152l-2.33.015s-.35.01-.478.162c-.114.135-.009.414-.009.414s1.816 4.258 3.873 6.403c1.886 1.967 4.032 1.838 4.032 1.838h.972z"/></svg><span>ВКонтакте</span></a>
+            <a class="m" data-msg="max" href="https://max.ru/USERNAME"><svg class="ico" viewBox="0 0 1000 1000" aria-hidden="true" focusable="false"><rect width="1000" height="1000" rx="250" fill="#0B3EE9"/><path fill="#fff" d="M508.211 878.328c-75.007 0-109.864-10.95-170.453-54.75-38.325 49.275-159.686 87.783-164.979 21.9 0-49.456-10.95-91.248-23.36-136.873-14.782-56.21-31.572-118.807-31.572-209.508 0-216.626 177.754-379.597 388.357-379.597 210.785 0 375.947 171.001 375.947 381.604.707 207.346-166.595 376.118-373.94 377.224m3.103-571.585c-102.564-5.292-182.499 65.7-200.201 177.024-14.6 92.162 11.315 204.398 33.397 210.238 10.585 2.555 37.23-18.98 53.837-35.587a189.8 189.8 0 0 0 92.71 33.032c106.273 5.112 197.08-75.794 204.215-181.95 4.154-106.382-77.67-196.486-183.958-202.574Z"/></svg><span>MAX</span></a>
+            <a class="qrb" data-msg="tg" href="https://t.me/USERNAME" aria-label="Написать в Telegram">
+              <img src="assets/qr-telegram.png" alt="" width="52" height="52">
             </a>
           </div>
         </header>
         <div class="hero-body">
-          <div class="hero-title">
-            <p class="kicker">Черновик · не оферта</p>
+          <div class="hero-copy">
             <h1>
               <span class="ln">Сайт под ключ</span>
               <span class="ln">с <span class="pill">продвижением</span></span>
               <span class="ln">в Яндексе</span>
             </h1>
+            <p class="lead">Человек набирает услугу в Яндексе и пишет тем, кого увидел. Если страницы нет или её не видно в поиске, в этом выборе вас нет. Прошлая страница могла быть уже оплачена, а сообщений с неё нет.</p>
+            <p class="hero-price">от 150&nbsp;000&nbsp;₽</p>
+            <p class="fine">Черновик, на утверждении. В договоре цена одна и дальше не растёт.</p>
+            <ul class="losses">
+              <li><b>Вас нет в выдаче.</b> Пока страницу не находят по словам услуги, люди уходят к тем, чей сайт открылся.</li>
+              <li><b>Домен в заложниках.</b> Адрес и доступы часто у подрядчика. Уйти или поправить цену без него трудно.</li>
+              <li><b>Смета ползёт.</b> На старте «от», потом отдельные счета за тексты, телефонный вид и блог.</li>
+            </ul>
           </div>
-          <div class="hero-grid">
-            <div class="hero-side">
-              <p class="lead">Человек набирает услугу в Яндексе и пишет тем, кого увидел. Если сайта нет или его не видно в поиске, в этом выборе вас нет. Прошлая страница могла быть уже оплачена, а сообщений с неё нет.</p>
-              <p class="hero-price">от 150&nbsp;000&nbsp;₽</p>
-              <p class="fine">Черновик, на утверждении. В договоре цена одна и дальше не растёт. Заказать сайт с продвижением в Яндексе здесь значит собрать сайт, который поисковики могут показать.</p>
+          <figure class="stage">
+            <div class="browser" aria-hidden="true">
+              <div class="chrome"><i></i><i></i><i></i><b>пример</b></div>
+              <div class="pagelet">
+                <span class="p1"></span>
+                <span class="p2"></span>
+                <span class="p3"></span>
+                <span class="p4"></span>
+                <span class="p5"></span>
+              </div>
             </div>
-          </div>
-          <ul class="losses">
-            <li><b>Вас нет в выдаче.</b> Пока страницу не находят по словам услуги, люди уходят к тем, чей сайт открылся.</li>
-            <li><b>Домен в заложниках.</b> Адрес и доступы часто у подрядчика. Уйти или поправить цену без него трудно.</li>
-            <li><b>Смета ползёт.</b> На старте «от», потом отдельные счета за тексты, телефонный вид и блог.</li>
-          </ul>
+            <figcaption class="fine">пример. Схема первой страницы, не чужой сайт: блоки встают по очереди.</figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -641,7 +704,6 @@
     <section class="sec white" id="dream">
       <div class="wrap">
         <div class="reveal">
-          <p class="kicker">Срок</p>
           <h2 data-assemble>Цель на 1, 3 и 6 месяцев</h2>
           <div class="prose">
             <p>Ниже не прогноз. Так мы формулируем <span class="pop">цель</span>: к чему идём на трёх отметках. Сколько людей напишет, в эти строки не ставим. Это зависит от спроса, вашей цены и того, как вы отвечаете в переписке.</p>
@@ -674,7 +736,6 @@
     <section class="sec" id="why">
       <div class="wrap">
         <div class="reveal">
-          <p class="kicker">Рынок</p>
           <h2 data-assemble>Почему у других это уже срывалось</h2>
           <div class="prose">
             <p>Если сайт уже оплачен, а толку нет, дело обычно не в нише. На рынке много туманных договорённостей. Ниже четыре повторяющиеся истории, без чужих имён: выдуманные провалы нам тоже не нужны.</p>
@@ -707,7 +768,6 @@
     <section class="sec white" id="how">
       <div class="wrap">
         <div class="reveal">
-          <p class="kicker">Этапы</p>
           <h2 data-assemble>Как делаем сайт под ключ с продвижением</h2>
           <div class="prose">
             <p>Вам важен результат у вас в руках: что открыть, что проверить, за что платить. Служебные кабинеты в этот рассказ не входят.</p>
@@ -763,7 +823,6 @@
     <section class="sec" id="works">
       <div class="wrap">
         <div class="reveal">
-          <p class="kicker">Примеры</p>
           <h2 data-assemble>Места под реальные работы</h2>
           <div class="prose">
             <p>Пока пусто нарочно. Владелец пришлёт, какие сайты показать. Чужие витрины, вымышленные имена и цифры мы не подставляем. Пока на рамке написано «пример», это не кейс.</p>
@@ -773,7 +832,6 @@
           <figure class="slot reveal">
             <div class="frame" data-parallax="0.1" aria-hidden="true"><span>пример</span></div>
             <figcaption>
-              <span class="tag">пример</span>
               <h3>Главная страница</h3>
               <p>Сюда встанет первый экран реального сайта: первая мысль, путь к сообщению, вид с телефона. Сейчас рамка пустая.</p>
             </figcaption>
@@ -781,7 +839,6 @@
           <figure class="slot reveal">
             <div class="frame" data-parallax="0.06" aria-hidden="true"><span>пример</span></div>
             <figcaption>
-              <span class="tag">пример</span>
               <h3>Вид в поиске</h3>
               <p>Сюда встанет живой запрос: как страница может выглядеть в выдаче. Без нарисованных позиций и без чужого снимка.</p>
             </figcaption>
@@ -789,7 +846,6 @@
           <figure class="slot reveal">
             <div class="frame" data-parallax="0.12" aria-hidden="true"><span>пример</span></div>
             <figcaption>
-              <span class="tag">пример</span>
               <h3>Блог или страница услуги</h3>
               <p>Сюда встанет статья или страница услуги с текстом клиента. Отзывов на странице нет, пока их не дал живой заказчик своими словами.</p>
             </figcaption>
@@ -801,7 +857,6 @@
     <section class="sec white" id="price">
       <div class="wrap">
         <div class="reveal">
-          <p class="kicker">Цена</p>
           <h2 data-assemble>Из чего складывается цена</h2>
           <div class="prose">
             <p>Пять частей и черновая цена каждой. Вместе дешевле, чем по отдельности. Все цифры на утверждении. Ориентир: от 150&nbsp;000&nbsp;₽. Реклама за клики и соцсети сюда не входят.</p>
@@ -810,7 +865,6 @@
         <div class="vgrid">
           <div class="vlist">
             <article class="vitem" data-rub="95000">
-              <p class="draftlab">Черновик, на утверждении</p>
               <div class="ih">
                 <h3>Сайт под ключ</h3>
                 <p class="ip">95&nbsp;000&nbsp;₽</p>
@@ -818,7 +872,6 @@
               <p>Страницы, тексты из ваших фактов, вид с телефона. Человек понимает, чем вы полезны, и может написать.</p>
             </article>
             <article class="vitem" data-rub="45000">
-              <p class="draftlab">Черновик, на утверждении</p>
               <div class="ih">
                 <h3>Сайт виден в поиске</h3>
                 <p class="ip">45&nbsp;000&nbsp;₽</p>
@@ -826,7 +879,6 @@
               <p>Поисковики могут открыть страницы и показать их тем, кто ищет услугу. Место в выдаче этой суммой не покупается.</p>
             </article>
             <article class="vitem" data-rub="18000">
-              <p class="draftlab">Черновик, на утверждении</p>
               <div class="ih">
                 <h3>Ответы на вопросы</h3>
                 <p class="ip">18&nbsp;000&nbsp;₽</p>
@@ -834,7 +886,6 @@
               <p>На сайте ответы, которые люди ищут до сообщения: срок, состав, как проходит работа у вас.</p>
             </article>
             <article class="vitem" data-rub="22000">
-              <p class="draftlab">Черновик, на утверждении</p>
               <div class="ih">
                 <h3>Кто зашёл и откуда</h3>
                 <p class="ip">22&nbsp;000&nbsp;₽</p>
@@ -842,7 +893,6 @@
               <p>Доступ у вас: сколько людей зашло и откуда. Смотреть можно без нас, не раз в квартал «у нас всё хорошо».</p>
             </article>
             <article class="vitem" data-rub="70000">
-              <p class="draftlab">Черновик, на утверждении</p>
               <div class="ih">
                 <h3>Блог и статьи</h3>
                 <p class="ip">70&nbsp;000&nbsp;₽</p>
@@ -850,7 +900,6 @@
               <p>Статьи по темам, которыми услугу ищут. В черновике статья каждый день на срок из договора. Число визитов не обещаем.</p>
             </article>
             <article class="deal" id="deal">
-              <p class="draftlab">Черновик, на утверждении</p>
               <h3>Вместе дешевле, чем по частям</h3>
               <p class="big old">250&nbsp;000&nbsp;₽<span class="strike" aria-hidden="true"></span></p>
               <p class="fine">Если брать пять частей отдельно. Сумма черновая.</p>
@@ -872,7 +921,6 @@
     <section class="sec" id="safe">
       <div class="wrap">
         <div class="reveal">
-          <p class="kicker">Договор</p>
           <h2 data-assemble>Что можно проверить, а не поверить</h2>
           <div class="prose">
             <p>В договоре остаётся то, что вы увидите сами. Рост визитов и число сообщений в этот список не входят: это <span class="pop bl">цель</span>, не гарантия.</p>
@@ -892,7 +940,6 @@
     <section class="sec white" id="faq" itemscope itemtype="https://schema.org/FAQPage">
       <div class="wrap">
         <div class="reveal">
-          <p class="kicker">Вопросы</p>
           <h2 data-assemble>Перед тем как заказать сайт с продвижением в Яндексе</h2>
           <p class="prose">То, что обычно спрашивают до договора. Своего вопроса нет в списке: напишите его в мессенджер.</p>
         </div>
@@ -941,21 +988,20 @@
       <div class="wrap">
         <div class="lead-grid">
           <div>
-            <p class="kicker">Связь</p>
             <h2 data-assemble>Напишите. Разберём письменно за 24 часа</h2>
             <p class="lead">Пришлите ссылку на сайт или пару фраз, чем занимаетесь. Ответим текстом: что со страницей сейчас и что войдёт в работу по сайту под ключ с продвижением. Форму заполнять не нужно. Звонок не назначаем. Выберите Telegram, ВКонтакте или MAX.</p>
             <div class="lead-btns">
-              <a class="m" data-msg="tg" href="https://t.me/USERNAME">Telegram</a>
-              <a class="m" data-msg="vk" href="https://vk.me/GROUP">ВКонтакте</a>
-              <a class="m" data-msg="max" href="https://max.ru/USERNAME">MAX</a>
+              <a class="m" data-msg="tg" href="https://t.me/USERNAME"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#0B3EE9" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span>Telegram</span></a>
+              <a class="m" data-msg="vk" href="https://vk.me/GROUP"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#0B3EE9" d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.587-1.496c.598-.19 1.366 1.26 2.18 1.816.616.42 1.084.328 1.084.328l2.175-.03s1.14-.07.6-.964c-.044-.073-.314-.661-1.616-1.867-1.363-1.262-1.181-1.057.462-3.238.999-1.329 1.398-2.141 1.273-2.488-.12-.331-.854-.244-.854-.244l-2.455.015s-.182-.025-.317.056c-.13.079-.217.262-.217.262s-.387 1.028-.903 1.903c-1.088 1.848-1.523 1.946-1.701 1.832-.414-.267-.31-1.075-.31-1.648 0-1.793.273-2.54-.527-2.732-.266-.064-.461-.107-1.141-.114-.872-.009-1.608.003-2.025.207-.278.136-.492.44-.362.457.162.022.528.099.722.363.252.345.243 1.12.243 1.12s.144 2.115-.337 2.376c-.331.18-.785-.187-1.76-1.862-.498-.86-.874-1.81-.874-1.81s-.072-.178-.202-.274c-.156-.116-.374-.152-.374-.152l-2.33.015s-.35.01-.478.162c-.114.135-.009.414-.009.414s1.816 4.258 3.873 6.403c1.886 1.967 4.032 1.838 4.032 1.838h.972z"/></svg><span>ВКонтакте</span></a>
+              <a class="m" data-msg="max" href="https://max.ru/USERNAME"><svg class="ico" viewBox="0 0 1000 1000" aria-hidden="true" focusable="false"><rect width="1000" height="1000" rx="250" fill="#0B3EE9"/><path fill="#fff" d="M508.211 878.328c-75.007 0-109.864-10.95-170.453-54.75-38.325 49.275-159.686 87.783-164.979 21.9 0-49.456-10.95-91.248-23.36-136.873-14.782-56.21-31.572-118.807-31.572-209.508 0-216.626 177.754-379.597 388.357-379.597 210.785 0 375.947 171.001 375.947 381.604.707 207.346-166.595 376.118-373.94 377.224m3.103-571.585c-102.564-5.292-182.499 65.7-200.201 177.024-14.6 92.162 11.315 204.398 33.397 210.238 10.585 2.555 37.23-18.98 53.837-35.587a189.8 189.8 0 0 0 92.71 33.032c106.273 5.112 197.08-75.794 204.215-181.95 4.154-106.382-77.67-196.486-183.958-202.574Z"/></svg><span>MAX</span></a>
             </div>
             <p class="fine" style="margin-top:16px">Команда KLIQ. Цены и состав на этой странице: черновик, на утверждении.</p>
           </div>
           <a class="qrbig" data-msg="tg" href="https://t.me/USERNAME">
-            <img src="assets/qr-telegram.png" alt="QR-код, чтобы написать в Telegram. Пока заглушка, ника ещё нет." width="148" height="148">
+            <img src="assets/qr-telegram.png" alt="Написать в Telegram" width="148" height="148">
             <span>
               <b>Наведите камеру</b>
-              <span class="fine">Откроется чат в Telegram. QR пока заглушка: настоящего ника ещё нет.</span>
+              <span class="fine">Откроется чат в Telegram.</span>
             </span>
           </a>
         </div>
@@ -965,9 +1011,8 @@
   <footer class="foot">
     <div class="wrap foot-grid">
       <div>
-        <a class="logo" href="index.html">
+        <a class="logo" href="index.html" aria-label="KLIQ">
           <span class="logo-w">KLIQ<img src="assets/cursor.svg" alt="" width="16" height="20"></span>
-          <span class="logo-ru">КЛИК</span>
         </a>
         <p>Команда KLIQ. Маркетинг, который двигает бизнес. Работаем по всей стране, связь письменная.</p>
         <p class="fine">Цены, состав и срок ежедневных статей на этой странице: черновик, на утверждении.</p>
@@ -1193,8 +1238,9 @@
       }
       function build() {
         var W = document.documentElement.clientWidth;
-        narrow = W < 800;
+        narrow = W < 1024;
         var secs = Array.prototype.slice.call(document.querySelectorAll("main > section"));
+        var iw = narrow ? 22 : 34, ih = narrow ? 26 : 40;
         var h = abs(hero), ld = abs(lead);
         var H = ld.b;
         box.style.height = H + "px";
@@ -1203,20 +1249,31 @@
         svg.setAttribute("height", H);
         var grad = svg.querySelector("#snakeGrad");
         if (grad) grad.setAttribute("y2", H);
-        var wrap = document.querySelector(".wrap");
-        var c = wrap ? abs(wrap) : { l: 24, r: W - 24 };
-        var xl = narrow ? 8 : Math.max(18, c.l * 0.45);
-        var xr = narrow ? W - 8 : Math.min(W - 18, c.r + (W - c.r) * 0.45);
-        var off = narrow ? 36 : 64;
-        var pts = [{ x: W * 0.5, y: h.b - (narrow ? 20 : 28) }];
+        var xl, xr, wob, off;
+        if (narrow) {
+          xl = iw / 2 + 4;
+          xr = W - xl;
+          wob = 0;
+          off = 40;
+        } else {
+          var col = document.querySelector(".sec .wrap") || document.querySelector(".wrap");
+          var c = abs(col);
+          xl = Math.max(26, c.l / 2);
+          xr = Math.min(W - 26, c.r + (W - c.r) / 2);
+          wob = 9;
+          off = 70;
+        }
+        var anchors = ["dream", "how", "safe", "lead"];
+        var pts = [{ x: W / 2, y: h.b - (narrow ? 30 : 36) }];
+        var nodePts = [];
         var side = 0;
         for (var i = 1; i < secs.length; i++) {
-          var s = secs[i], r = abs(s);
-          var x = side ? xr : xl;
-          var top = r.t + off, bot = Math.max(top + 20, r.b - off), mid = (r.t + r.b) / 2;
+          var s = secs[i], r = abs(s), x = side ? xr : xl, dir = side ? -1 : 1;
+          var top = r.t + off, bot = r.b - off, mid = (r.t + r.b) / 2;
           pts.push({ x: x, y: top });
-          pts.push({ x: x, y: mid });
-          if (s === lead) { pts.push({ x: x, y: r.b - 30 }); break; }
+          pts.push({ x: x + dir * wob, y: mid });
+          if (anchors.indexOf(s.id) >= 0) nodePts.push({ x: x + dir * wob, y: mid });
+          if (s === lead) { pts.push({ x: x, y: r.b - 46 }); break; }
           pts.push({ x: x, y: bot });
           side = 1 - side;
         }
@@ -1227,19 +1284,16 @@
         drawn.forEach(function (p) { p.style.strokeDasharray = L + " " + L; });
         nodesG.innerHTML = "";
         nodes = [];
-        var rr = narrow ? 4 : 7;
-        for (var j = 1; j < secs.length; j++) {
-          var midY = (abs(secs[j]).t + abs(secs[j]).b) / 2;
+        var dot = narrow ? 4.5 : 7;
+        nodePts.forEach(function (np) {
           var g = document.createElementNS(NS, "g");
           g.setAttribute("class", "node");
-          var px = core.getPointAtLength(lenAtY(midY));
-          g.setAttribute("transform", "translate(" + f(px.x) + " " + f(px.y) + ")");
-          g.innerHTML = '<circle class="pulse" r="' + rr + '"/><circle class="dot" r="' + rr + '"/>';
+          g.setAttribute("transform", "translate(" + f(np.x) + " " + f(np.y) + ")");
+          g.innerHTML = '<circle class="pulse" r="' + dot + '"/><circle class="dot" r="' + dot + '"/>';
           nodesG.appendChild(g);
-          nodes.push({ el: g, len: lenAtY(midY) });
-        }
+          nodes.push({ el: g, len: lenAtY(np.y) });
+        });
         var img = cur.querySelector("image");
-        var iw = narrow ? 20 : 28, ih = narrow ? 24 : 34;
         img.setAttribute("width", iw);
         img.setAttribute("height", ih);
         img.setAttribute("x", -iw / 2);

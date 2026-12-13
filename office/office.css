@@ -16,9 +16,10 @@
 
 body.ko-demo {
   margin: 0;
-  background: #F6F2EC;
+  background: #FBF9F6;
   color: #0C0D0F;
   overflow-x: clip;
+  font-family: Inter, sans-serif;
 }
 
 .ko-demo .ko-wrap {
@@ -32,10 +33,14 @@ body.ko-demo {
   --or: #FF5B02;
   --bl: #0B3EE9;
   --cr: #F6F2EC;
+  --paper: #FBF9F6;
   --w: #fff;
-  --mut: #5e6168;
+  --mut: #6B6E75;
+  --ln: rgba(12, 13, 15, 0.09);
+  --sh-1: 0 8px 20px -10px rgba(12, 13, 15, 0.25);
+  --sh-2: 0 1px 0 rgba(12, 13, 15, 0.04), 0 30px 60px -20px rgba(12, 13, 15, 0.16);
   color: var(--ink);
-  font: 400 16px/1.45 Inter, sans-serif;
+  font: 400 16px/1.55 Inter, sans-serif;
   container-type: inline-size;
 }
 
@@ -53,10 +58,10 @@ body.ko-demo {
 
 .ko-panel {
   background: var(--w);
-  border-radius: 18px;
-  padding: 16px 16px 8px;
+  border-radius: 24px;
+  padding: 20px 20px 10px;
   margin-bottom: 14px;
-  box-shadow: 0 10px 28px rgba(12, 13, 15, 0.06);
+  box-shadow: var(--sh-2);
 }
 
 .ko-panel h3 {
@@ -126,11 +131,19 @@ body.ko-demo {
 .ko-stage {
   position: relative;
   overflow: hidden;
-  border-radius: 22px;
-  background:
-    radial-gradient(ellipse at 50% 38%, #fbf8f4 0%, #f4eee6 68%, #efe6dc 100%);
-  box-shadow: 0 18px 48px rgba(12, 13, 15, 0.08);
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 30px;
+  background: #E4D8C8;
+  box-shadow: var(--sh-2);
   touch-action: manipulation;
+}
+
+.ko-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
 }
 
 .ko-world {
@@ -166,11 +179,17 @@ body.ko-demo {
 .ko-fx { z-index: 5; }
 
 .ko-furn,
-.ko-person {
+.ko-mark {
   position: absolute;
   left: 0;
   top: 0;
   transform: translate(-50%, -100%);
+}
+
+.ko-mark {
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
 }
 
 .ko-furn { pointer-events: none; }
@@ -201,24 +220,26 @@ body.ko-demo {
 .ko-cash-screen {
   position: absolute;
   left: 50%;
-  top: 22px;
+  top: 18px;
   transform: translateX(-50%) scale(calc(1 / var(--ko)));
   transform-origin: center top;
-  min-width: 92px;
+  min-width: 86px;
   text-align: center;
-  background: #0C0D0F;
+  background: #1B2744;
   color: #fff;
   border-radius: 8px;
   padding: 5px 8px 6px;
-  font: 800 16px/1 Montserrat, sans-serif;
-  letter-spacing: 0.01em;
+  font: 800 15px/1 Montserrat, sans-serif;
 }
 
 .ko-cash-screen span { display: inline-block; }
 
 .ko-person {
-  width: 78px;
-  height: 118px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 96px;
+  height: 148px;
   padding: 0;
   border: 0;
   background: none;
@@ -235,31 +256,31 @@ body.ko-demo {
   border-radius: 12px;
 }
 
-.ko-bubble {
+.ko-say,
+.ko-zone {
   position: absolute;
-  left: 50%;
-  top: 2px;
-  transform: translate(-50%, -100%) scale(calc(1 / (var(--ko) * var(--pscale, 1))));
-  transform-origin: center bottom;
-  background: var(--w);
-  color: var(--ink);
-  border-radius: 12px;
-  padding: 5px 8px;
-  font: 700 13px/1.2 Inter, sans-serif;
-  white-space: nowrap;
-  box-shadow: 0 8px 20px rgba(12, 13, 15, 0.12);
+  z-index: 7;
+  transform: translate(-50%, -100%);
   pointer-events: none;
+  font: 500 13px/1.35 Inter, sans-serif;
+  color: var(--ink);
+  white-space: nowrap;
 }
 
-.ko-bubble:after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: -5px;
-  width: 10px;
-  height: 10px;
+.ko-say {
   background: var(--w);
-  transform: translateX(-50%) rotate(45deg);
+  border-radius: 999px;
+  padding: 6px 10px;
+  box-shadow: var(--sh-1);
+  font-weight: 700;
+}
+
+.ko-zone {
+  color: #4E5158;
+  font-weight: 600;
+  letter-spacing: 0;
+  background: transparent;
+  transform: translate(-50%, -50%);
 }
 
 .ko-person.is-walk .leg-a { animation: ko-leg 0.42s ease-in-out infinite; }
@@ -346,11 +367,10 @@ body.ko-demo {
 .is-bump { animation: ko-bump 0.42s ease; }
 
 .ko-note {
-  margin: 12px 0 0;
+  margin: 14px 0 0;
   text-align: center;
   color: var(--mut);
-  font-size: 13px;
-  line-height: 1.4;
+  font: 500 14px/1.45 Inter, sans-serif;
 }
 
 .ko-cta {
@@ -372,68 +392,81 @@ body.ko-demo {
   gap: 10px;
 }
 
-.ko-msg {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 48px;
-  padding: 0 16px;
-  border-radius: 999px;
-  color: #fff;
-  text-decoration: none;
-  font: 800 15px/1 Montserrat, sans-serif;
+.ko-msgs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 640px;
+  margin: 0 auto;
 }
 
-.ko-msg svg { width: 18px; height: 18px; display: block; }
+.ko-msg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 18px;
+  border-radius: 18px;
+  color: #fff;
+  text-decoration: none;
+  font: 700 18px/1 Montserrat, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.ko-msg img { width: 24px; height: 24px; border-radius: 7px; display: block; }
 .ko-tg { background: #2AABEE; }
 .ko-vk { background: #0077FF; }
 .ko-max { background: #0092FC; }
-.ko-msg:hover { filter: brightness(0.95); }
-.ko-msg:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.ko-msg:hover { transform: translateY(-2px); filter: brightness(1.05); }
+.ko-msg:focus-visible { outline: 2px solid var(--bl); outline-offset: 3px; }
 
-.ko-card {
-  display: none;
-  position: fixed;
-  z-index: 50;
-  width: min(300px, calc(100vw - 24px));
-  background: var(--w);
-  border-radius: 18px;
-  box-shadow: 0 18px 50px rgba(12, 13, 15, 0.18);
-  padding: 16px 16px 14px;
+.ko-detail {
+  margin-top: 14px;
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: var(--sh-2);
+  padding: 22px 24px 20px;
+  position: relative;
 }
 
-.ko-card.is-open { display: block; }
-
-.ko-card-x {
+.ko-detail-x {
   position: absolute;
-  top: 10px;
-  right: 10px;
+  top: 16px;
+  right: 16px;
   border: 0;
   background: var(--cr);
   color: var(--ink);
   border-radius: 999px;
-  padding: 7px 10px;
+  min-height: 36px;
+  padding: 0 12px;
   cursor: pointer;
-  font-weight: 800;
-  font-size: 13px;
+  font: 700 14px/1 Montserrat, sans-serif;
 }
 
-.ko-card-name {
-  margin: 0 72px 0 0;
-  font: 800 20px/1.15 Montserrat, sans-serif;
+.ko-detail-name {
+  margin: 0 88px 8px 0;
+  font: 700 20px/1.25 Montserrat, sans-serif;
+  letter-spacing: -0.02em;
 }
 
-.ko-card-line {
-  margin: 8px 8px 0 0;
-  font-size: 15px;
-  font-weight: 700;
+.ko-detail-line {
+  margin: 0 0 8px;
+  font: 700 17px/1.4 Montserrat, sans-serif;
 }
 
-.ko-card-now {
-  margin: 8px 0 0;
+.ko-detail-now {
+  margin: 0;
+  font: 500 15px/1.45 Inter, sans-serif;
   color: var(--mut);
-  font-size: 14px;
+}
+
+.ko-stat {
+  background: var(--w);
+  border-radius: 16px;
+  padding: 12px 14px 13px;
+  box-shadow: var(--sh-1);
+  min-width: 0;
 }
 
 .ko-sr {
@@ -448,13 +481,14 @@ body.ko-demo {
 }
 
 @keyframes ko-leg {
-  0%, 100% { transform: rotate(18deg); }
-  50% { transform: rotate(-18deg); }
+  0% { transform: rotate(34deg) translateY(0); }
+  50% { transform: rotate(-32deg) translateY(3px); }
+  100% { transform: rotate(34deg) translateY(0); }
 }
 
 @keyframes ko-bob {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-3px); }
+  50% { transform: translateY(-7px); }
 }
 
 @keyframes ko-type {
@@ -494,14 +528,8 @@ body.ko-demo {
   .ko-tag { display: none; }
   .ko-stat { padding: 10px 10px 11px; }
   .ko-stat b { font-size: 20px; }
-  .ko-msg { flex: 1 1 30%; min-width: 0; padding: 0 10px; }
-  .ko-card.is-sheet {
-    left: 10px;
-    right: 10px;
-    bottom: 10px;
-    top: auto;
-    width: auto;
-  }
+  .ko-stage { aspect-ratio: 4 / 5; }
+  .ko-msgs { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {

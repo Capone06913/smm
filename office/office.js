@@ -32,12 +32,12 @@
   ];
 
   var ROSTER = [
-    { id: "strat", name: "Марина", role: "Стратег", desk: "Стратег", task: "собирает план на месяц", title: "План на месяц", pay: 2400, leads: 1, shirt: "#F7F4EF", skin: "#F0CDB4", hair: "#3A2A24", style: "bun", x: 1.7, y: 2.15, screen: "lines" },
-    { id: "edit", name: "Илья", role: "Редактор", desk: "Редактор", task: "пишет пост для ВКонтакте", title: "Пост для ВКонтакте", pay: 1800, leads: 1, shirt: "#0B3EE9", skin: "#E4B48C", hair: "#241C18", style: "short", x: 4.2, y: 2.15, screen: "lines" },
-    { id: "design", name: "Софья", role: "Дизайнер", desk: "Дизайнер", task: "делает обложку", title: "Обложка", pay: 1600, leads: 0, shirt: "#F6F2EC", skin: "#C48A62", hair: "#2A211C", style: "bob", x: 6.7, y: 2.15, screen: "layout" },
-    { id: "ads", name: "Кира", role: "Реклама", desk: "Реклама", task: "собирает макеты объявлений", title: "Макеты объявлений", pay: 3200, leads: 1, shirt: "#FFFFFF", skin: "#F0CDB4", hair: "#4A3428", style: "crop", x: 1.7, y: 4.4, screen: "line" },
-    { id: "analytics", name: "Павел", role: "Аналитик", desk: "Аналитика", task: "смотрит, откуда приходят люди", title: "Откуда приходят люди", pay: 2100, leads: 1, shirt: "#E7E4DE", skin: "#8D5A3C", hair: "#5C564E", style: "short", glasses: true, x: 4.2, y: 4.4, screen: "bars" },
-    { id: "sales", name: "Артём", role: "Продажи", desk: "Продажи", task: "отвечает клиенту", title: "Ответ клиенту", pay: 4500, leads: 2, shirt: "#0C0D0F", skin: "#E4B48C", hair: "#1A1614", style: "crop", x: 6.7, y: 4.4, screen: "lines" }
+    { id: "strat", name: "Марина", role: "Стратег", desk: "Стратег", task: "собирает план на месяц", title: "План на месяц", pay: 2400, leads: 1, suit: "or", skin: "#F0CDB4", hair: "#3A2A24", style: "bun", x: 1.7, y: 2.15, screen: "lines" },
+    { id: "edit", name: "Илья", role: "Редактор", desk: "Редактор", task: "пишет пост для ВКонтакте", title: "Пост для ВКонтакте", pay: 1800, leads: 1, suit: "bl", skin: "#E4B48C", hair: "#241C18", style: "short", x: 4.2, y: 2.15, screen: "lines" },
+    { id: "design", name: "Софья", role: "Дизайнер", desk: "Дизайнер", task: "делает обложку", title: "Обложка", pay: 1600, leads: 0, suit: "or", skin: "#C48A62", hair: "#2A211C", style: "bob", x: 6.7, y: 2.15, screen: "layout" },
+    { id: "ads", name: "Кира", role: "Реклама", desk: "Реклама", task: "собирает макеты объявлений", title: "Макеты объявлений", pay: 3200, leads: 1, suit: "bl", skin: "#F0CDB4", hair: "#4A3428", style: "crop", x: 1.7, y: 4.4, screen: "line" },
+    { id: "analytics", name: "Павел", role: "Аналитик", desk: "Аналитика", task: "смотрит, откуда приходят люди", title: "Откуда приходят люди", pay: 2100, leads: 1, suit: "or", skin: "#8D5A3C", hair: "#5C564E", style: "short", glasses: true, x: 4.2, y: 4.4, screen: "bars" },
+    { id: "sales", name: "Артём", role: "Продажи", desk: "Продажи", task: "отвечает клиенту", title: "Ответ клиенту", pay: 4500, leads: 2, suit: "bl", skin: "#E4B48C", hair: "#1A1614", style: "crop", x: 6.7, y: 4.4, screen: "lines" }
   ];
 
   function proj(x, y) {
@@ -97,10 +97,29 @@
     var parts = [];
     parts.push('<svg class="ko-floor" viewBox="0 0 ' + WORLD_W + " " + WORLD_H + '" width="' + WORLD_W + '" height="' + WORLD_H + '" aria-hidden="true">');
     var shadow = proj(6, 4.5);
-    parts.push('<ellipse cx="' + shadow.x + '" cy="' + (shadow.y + 24) + '" rx="430" ry="150" fill="rgba(12,13,15,0.06)"/>');
+    parts.push('<defs><filter id="koFloorShadow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter></defs>');
+    parts.push('<ellipse cx="' + shadow.x + '" cy="' + (shadow.y + 36) + '" rx="460" ry="168" fill="rgba(12,13,15,0.28)" filter="url(#koFloorShadow)"/>');
 
+    var topA = proj(0, 9);
+    var topB = proj(12, 9);
     var slab = [proj(0, 0), proj(12, 0), proj(12, 9), proj(0, 9)];
-    parts.push('<polygon points="' + poly(slab) + '" fill="#F4EEE6"/>');
+    parts.push('<polygon points="' + poly([
+      topA,
+      topB,
+      { x: topB.x, y: topB.y + 26 },
+      { x: topA.x, y: topA.y + 26 }
+    ]) + '" fill="#CDB59A"/>');
+    var sideA = proj(12, 0);
+    var sideB = proj(12, 9);
+    parts.push('<polygon points="' + poly([
+      sideA,
+      sideB,
+      { x: sideB.x, y: sideB.y + 26 },
+      { x: sideA.x, y: sideA.y + 18 }
+    ]) + '" fill="#B79A7C"/>');
+    parts.push('<polygon points="' + poly(slab) + '" fill="#E7D9C8"/>');
+    var warm = proj(4.4, 4.2);
+    parts.push('<ellipse cx="' + warm.x + '" cy="' + warm.y + '" rx="210" ry="70" fill="rgba(255,91,2,0.06)"/>');
 
     function wallStrip(x0, y0, x1, y1, h, fill) {
       var p0 = proj(x0, y0);
@@ -113,10 +132,10 @@
       ]) + '" fill="' + fill + '"/>';
     }
 
-    parts.push(wallStrip(0, 0, 12, 0, 118, "#FBF9F6"));
-    parts.push(wallStrip(0, 0, 0, 9, 118, "#F1EBE4"));
-    parts.push(wallStrip(0, 0, 12, 0, 14, "#E7E0D8"));
-    parts.push(wallStrip(0, 0, 0, 9, 14, "#DDD4CA"));
+    parts.push(wallStrip(0, 0, 12, 0, 118, "#F4EBE1"));
+    parts.push(wallStrip(0, 0, 0, 9, 118, "#E4D5C4"));
+    parts.push(wallStrip(0, 0, 12, 0, 16, "#D7C4AE"));
+    parts.push(wallStrip(0, 0, 0, 9, 16, "#CDB59A"));
 
     var w0 = proj(3.1, 0);
     var w1 = proj(6.4, 0);
@@ -140,18 +159,6 @@
     parts.push('<line x1="' + clock.x + '" y1="' + (clock.y - 62) + '" x2="' + clock.x + '" y2="' + (clock.y - 72) + '" stroke="#0C0D0F" stroke-width="1.4" stroke-linecap="round"/>');
     parts.push('<line x1="' + clock.x + '" y1="' + (clock.y - 62) + '" x2="' + (clock.x + 8) + '" y2="' + (clock.y - 58) + '" stroke="#FF5B02" stroke-width="1.4" stroke-linecap="round"/>');
 
-    var rug = proj(4.2, 4.6);
-    parts.push('<ellipse cx="' + rug.x + '" cy="' + rug.y + '" rx="250" ry="78" fill="rgba(255,255,255,0.38)"/>');
-    var rest = proj(10.2, 7.2);
-    parts.push('<ellipse cx="' + rest.x + '" cy="' + rest.y + '" rx="120" ry="42" fill="rgba(255,255,255,0.28)"/>');
-
-    function label(text, x, y) {
-      var p = proj(x, y);
-      return '<text x="' + p.x.toFixed(1) + '" y="' + p.y.toFixed(1) + '" text-anchor="middle" font-family="Inter,sans-serif" font-size="18" font-weight="700" fill="rgba(12,13,15,0.42)">' + text + "</text>";
-    }
-    parts.push(label("Рабочая зона", 4.1, 6.35));
-    parts.push(label("Операционная", 10.3, 5.15));
-    parts.push(label("Зона отдыха", 10.6, 8.15));
     parts.push("</svg>");
     return parts.join("");
   }
@@ -166,26 +173,29 @@
       art = '<polyline points="72,46 84,34 94,40 112,24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
     }
     return '' +
-      '<svg viewBox="0 0 150 128" width="150" height="128" aria-hidden="true">' +
-      '<ellipse cx="78" cy="118" rx="48" ry="8" fill="rgba(12,13,15,0.12)"/>' +
-      '<polygon points="24,70 78,48 132,70 78,92" fill="#F6EBDF"/>' +
-      '<polygon points="78,92 132,70 132,102 78,124" fill="#E4D0BC"/>' +
-      '<polygon points="24,70 78,92 78,124 24,102" fill="#D7C0AA"/>' +
-      '<ellipse class="glow" cx="92" cy="40" rx="34" ry="18" fill="#0B3EE9"/>' +
-      '<polygon points="70,34 108,20 118,40 80,54" fill="#16181D"/>' +
-      '<polygon points="74,36 104,24 112,40 82,52" fill="#0B3EE9"/>' +
+      '<svg viewBox="0 0 150 128" width="156" height="134" aria-hidden="true">' +
+      '<ellipse cx="78" cy="120" rx="52" ry="9" fill="rgba(12,13,15,0.28)"/>' +
+      '<polygon points="24,70 78,46 132,70 78,94" fill="#F7F1E8"/>' +
+      '<polygon points="78,94 132,70 132,108 78,128" fill="#C4A484"/>' +
+      '<polygon points="24,70 78,94 78,128 24,104" fill="#A88868"/>' +
+      '<polygon points="40,86 70,74 78,78 48,90" fill="#2C3138"/>' +
+      '<polygon points="86,74 116,62 124,68 94,80" fill="#1E2430"/>' +
+      '<ellipse class="glow" cx="96" cy="36" rx="36" ry="18" fill="#0B3EE9"/>' +
+      '<polygon points="68,32 110,16 122,40 80,56" fill="#1B2744"/>' +
+      '<polygon points="73,34 106,20 116,40 83,54" fill="#0B3EE9"/>' +
       art +
-      '<polygon points="86,78 108,68 116,76 94,86" fill="#2A2E34"/>' +
       "</svg>";
   }
 
-  function chairSvg() {
+  function chairSvg(tone) {
+    var back = tone === "or" ? "#FF5B02" : "#0B3EE9";
+    var seat = tone === "or" ? "#E24E00" : "#082EA8";
     return '' +
-      '<svg viewBox="0 0 78 70" width="78" height="70" aria-hidden="true">' +
-      '<ellipse cx="39" cy="62" rx="22" ry="6" fill="rgba(12,13,15,0.12)"/>' +
-      '<path d="M16 46 Q18 18 39 14 Q60 18 62 46 L54 48 Q39 40 24 48 Z" fill="#F7F4EF"/>' +
-      '<ellipse cx="39" cy="50" rx="20" ry="9" fill="#E7E1D8"/>' +
-      '<path d="M22 50 L18 64 M56 50 L60 64" stroke="#CDBBA8" stroke-width="3" stroke-linecap="round"/>' +
+      '<svg viewBox="0 0 78 70" width="84" height="76" aria-hidden="true">' +
+      '<ellipse cx="39" cy="64" rx="24" ry="7" fill="rgba(12,13,15,0.26)"/>' +
+      '<path d="M16 48 Q18 16 39 12 Q60 16 62 48 L54 50 Q39 40 24 50 Z" fill="' + back + '"/>' +
+      '<ellipse cx="39" cy="50" rx="22" ry="10" fill="' + seat + '"/>' +
+      '<path d="M24 52 L20 66 M54 52 L58 66" stroke="#3A342E" stroke-width="3" stroke-linecap="round"/>' +
       "</svg>";
   }
 
@@ -196,7 +206,7 @@
       '<polygon points="22,78 86,52 150,78 86,104" fill="#F3E6D6"/>' +
       '<polygon points="86,104 150,78 150,112 86,138" fill="#E2CBB6"/>' +
       '<polygon points="22,78 86,104 86,138 22,112" fill="#D5BEA6"/>' +
-      '<rect x="58" y="18" width="74" height="36" rx="8" fill="#0C0D0F"/>' +
+      '<rect x="58" y="18" width="74" height="36" rx="8" fill="#1B2744"/>' +
       '<circle cx="118" cy="92" r="10" fill="#FF5B02"/>' +
       '<circle cx="118" cy="92" r="6" fill="none" stroke="#fff" stroke-width="1.4"/>' +
       "</svg>";
@@ -207,7 +217,7 @@
       '<svg viewBox="0 0 188 150" width="188" height="150" aria-hidden="true">' +
       '<ellipse cx="94" cy="142" rx="50" ry="7" fill="rgba(12,13,15,0.1)"/>' +
       '<rect x="24" y="18" width="140" height="92" rx="12" fill="#FBF9F6"/>' +
-      '<rect x="24" y="18" width="140" height="92" rx="12" fill="none" stroke="rgba(12,13,15,0.12)" stroke-width="2"/>' +
+      '<rect x="24" y="18" width="140" height="92" rx="12" fill="none" stroke="rgba(12,13,15,0.16)" stroke-width="1"/>' +
       '<text x="94" y="40" text-anchor="middle" font-family="Inter,sans-serif" font-size="16" font-weight="700" fill="#0C0D0F">Итоги</text>' +
       '<polyline points="40,92 62,78 84,84 108,60 132,66 150,46" fill="none" stroke="#0B3EE9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
       '<polyline points="40,98 70,90 96,94 124,74 150,80" fill="none" stroke="#FF5B02" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
@@ -238,49 +248,58 @@
   }
 
   function hairPath(style, color) {
-    if (style === "bob") return '<path d="M27 34 Q24 16 40 14 Q58 16 54 36 Q50 22 40 22 Q32 22 28 34 Z" fill="' + color + '"/>';
-    if (style === "bun") return '<path d="M28 32 Q26 16 40 15 Q54 16 52 32 Q48 22 40 21 Q32 22 28 32 Z" fill="' + color + '"/><circle cx="23" cy="30" r="5.5" fill="' + color + '"/>';
-    if (style === "crop") return '<path d="M28 30 Q27 16 40 15 Q54 17 52 29 Q47 21 40 21 Q33 21 29 30 Z" fill="' + color + '"/>';
-    return '<path d="M27 32 Q25 15 40 14 Q57 16 54 30 L49 25 Q40 20 30 27 Z" fill="' + color + '"/>';
+    if (style === "bob") return '<path d="M34 42 Q30 18 48 16 Q68 18 64 44 Q58 28 48 28 Q38 28 35 42 Z" fill="' + color + '"/>';
+    if (style === "bun") return '<path d="M36 40 Q32 18 48 16 Q64 18 62 40 Q56 26 48 26 Q40 26 36 40 Z" fill="' + color + '"/><circle cx="30" cy="36" r="7" fill="' + color + '"/>';
+    if (style === "crop") return '<path d="M36 38 Q34 18 48 16 Q64 18 62 36 Q56 26 48 26 Q40 26 36 38 Z" fill="' + color + '"/>';
+    return '<path d="M35 40 Q32 16 48 14 Q66 16 64 36 L58 30 Q48 24 38 34 Z" fill="' + color + '"/>';
   }
 
   function eyes(glasses) {
-    var e = '<circle cx="47" cy="32" r="1.15" fill="#1C1E22"/><circle cx="53" cy="31.5" r="1.05" fill="#1C1E22"/>';
+    var e = '<circle cx="56" cy="36" r="1.5" fill="#1C1E22"/><circle cx="64" cy="35.4" r="1.35" fill="#1C1E22"/>';
     if (glasses) {
-      e += '<circle cx="47" cy="32" r="3.3" fill="none" stroke="#1C1E22" stroke-width="0.9"/>';
-      e += '<circle cx="54" cy="31.6" r="3.2" fill="none" stroke="#1C1E22" stroke-width="0.9"/>';
-      e += '<path d="M50.3 32.1 H51.2" stroke="#1C1E22" stroke-width="0.9"/>';
+      e += '<circle cx="56" cy="36" r="4.2" fill="none" stroke="#1C1E22" stroke-width="1"/>';
+      e += '<circle cx="65" cy="35.4" r="4" fill="none" stroke="#1C1E22" stroke-width="1"/>';
+      e += '<path d="M60.2 36 H61.2" stroke="#1C1E22" stroke-width="1"/>';
     }
     return e;
   }
 
   function personSvg(p) {
+    var gid = "cloth" + p.id;
+    var light = p.suit === "or" ? "#FF8A3D" : "#4C6EF5";
+    var mid = p.suit === "or" ? "#FF5B02" : "#0B3EE9";
+    var deep = p.suit === "or" ? "#C24100" : "#082EA8";
     var hair = hairPath(p.style, p.hair);
     var eye = eyes(p.glasses);
+    var cloth = "url(#" + gid + ")";
     return '' +
-      '<svg viewBox="0 0 80 120" width="78" height="117" aria-hidden="true">' +
+      '<svg viewBox="0 0 96 148" width="96" height="148" aria-hidden="true">' +
+      "<defs><linearGradient id=\"" + gid + "\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">" +
+      '<stop offset="0" stop-color="' + light + '"/><stop offset="0.55" stop-color="' + mid + '"/><stop offset="1" stop-color="' + deep + '"/>' +
+      "</linearGradient></defs>" +
       '<g class="ko-face">' +
       '<g class="pose-stand">' +
-      '<ellipse cx="40" cy="114" rx="16" ry="5" fill="rgba(12,13,15,0.16)"/>' +
-      '<g class="leg-a"><rect x="30" y="72" width="8" height="30" rx="4" fill="#2C3138"/><rect x="28" y="98" width="14" height="6" rx="2" fill="#1C1E22"/></g>' +
-      '<g class="leg-b"><rect x="43" y="72" width="8" height="30" rx="4" fill="#3A4048"/><rect x="41" y="98" width="14" height="6" rx="2" fill="#1C1E22"/></g>' +
-      '<g class="arm-a"><rect x="16" y="50" width="8" height="22" rx="4" fill="' + p.shirt + '"/></g>' +
-      '<rect x="24" y="46" width="32" height="30" rx="9" fill="' + p.shirt + '"/>' +
-      '<path d="M34 48 L40 56 L46 48" fill="none" stroke="' + p.skin + '" stroke-width="2"/>' +
-      '<g class="arm-b"><rect x="52" y="50" width="8" height="20" rx="4" fill="' + p.skin + '"/></g>' +
-      '<g class="prop folder"><rect x="56" y="58" width="16" height="12" rx="2" fill="#0B3EE9"/><rect x="56" y="58" width="16" height="4" fill="#FF5B02"/></g>' +
-      '<g class="prop coins"><ellipse cx="62" cy="64" rx="9" ry="7" fill="#FF5B02"/><circle cx="58" cy="56" r="5" fill="#FF5B02" stroke="#fff" stroke-width="1.2"/></g>' +
-      '<rect x="36" y="40" width="8" height="8" fill="' + p.skin + '"/>' +
-      '<circle cx="40" cy="30" r="12" fill="' + p.skin + '"/>' +
+      '<ellipse cx="48" cy="140" rx="22" ry="7" fill="rgba(12,13,15,0.32)"/>' +
+      '<g class="leg-a"><rect x="30" y="86" width="12" height="40" rx="6" fill="' + deep + '"/><rect x="28" y="120" width="18" height="8" rx="3" fill="#2A241F"/></g>' +
+      '<g class="leg-b"><rect x="52" y="86" width="12" height="40" rx="6" fill="' + mid + '"/><rect x="50" y="120" width="18" height="8" rx="3" fill="#2A241F"/></g>' +
+      '<g class="arm-a"><rect x="12" y="58" width="12" height="30" rx="6" fill="' + cloth + '"/></g>' +
+      '<rect x="26" y="52" width="44" height="40" rx="14" fill="' + cloth + '"/>' +
+      '<ellipse cx="40" cy="62" rx="8" ry="5" fill="' + light + '" opacity="0.35"/>' +
+      '<g class="arm-b"><rect x="70" y="58" width="12" height="28" rx="6" fill="' + p.skin + '"/></g>' +
+      '<g class="prop folder"><rect x="72" y="70" width="18" height="14" rx="3" fill="#0B3EE9"/><rect x="72" y="70" width="18" height="4" fill="#FF5B02"/></g>' +
+      '<g class="prop coins"><ellipse cx="78" cy="78" rx="10" ry="8" fill="#FF5B02"/><circle cx="74" cy="68" r="6" fill="#FF5B02" stroke="#fff" stroke-width="1.4"/></g>' +
+      '<rect x="42" y="46" width="12" height="10" rx="3" fill="' + p.skin + '"/>' +
+      '<circle cx="48" cy="34" r="16" fill="' + p.skin + '"/>' +
+      '<ellipse cx="40" cy="28" rx="7" ry="4" fill="#fff" opacity="0.18"/>' +
       hair + eye +
       "</g>" +
       '<g class="pose-sit">' +
-      '<ellipse cx="40" cy="114" rx="16" ry="5" fill="rgba(12,13,15,0.14)"/>' +
-      '<path d="M18 100 Q40 114 64 96 L58 78 L22 80 Z" fill="#2C3138"/>' +
-      '<rect x="22" y="50" width="34" height="32" rx="9" fill="' + p.shirt + '"/>' +
-      '<g class="type-arms"><rect x="48" y="64" width="22" height="7" rx="3" fill="' + p.skin + '"/><rect x="14" y="66" width="16" height="6" rx="3" fill="' + p.skin + '"/></g>' +
-      '<rect x="36" y="44" width="8" height="8" fill="' + p.skin + '"/>' +
-      '<circle cx="40" cy="32" r="12" fill="' + p.skin + '"/>' +
+      '<ellipse cx="48" cy="140" rx="22" ry="7" fill="rgba(12,13,15,0.28)"/>' +
+      '<path d="M18 124 Q48 146 80 120 L72 98 L24 100 Z" fill="' + deep + '"/>' +
+      '<rect x="24" y="58" width="48" height="44" rx="16" fill="' + cloth + '"/>' +
+      '<g class="type-arms"><rect x="62" y="78" width="26" height="9" rx="4" fill="' + p.skin + '"/><rect x="10" y="80" width="20" height="8" rx="4" fill="' + p.skin + '"/></g>' +
+      '<rect x="42" y="50" width="12" height="12" rx="3" fill="' + p.skin + '"/>' +
+      '<circle cx="48" cy="36" r="16" fill="' + p.skin + '"/>' +
       hair + eye +
       "</g></g></svg>";
   }
@@ -311,7 +330,13 @@
         "</aside>" +
         '<div class="ko-main">' +
           '<div class="ko-chips"><p data-chip-step></p><p data-chip-team></p></div>' +
-          '<div class="ko-stage" data-stage><div class="ko-world" data-world></div></div>' +
+          '<div class="ko-stage" data-stage><div class="ko-world" data-world></div><div class="ko-overlay" data-overlay></div></div>' +
+          '<article class="ko-detail" data-detail hidden>' +
+            '<button type="button" class="ko-detail-x">Закрыть</button>' +
+            '<p class="ko-detail-name"></p>' +
+            '<p class="ko-detail-line"></p>' +
+            '<p class="ko-detail-now"></p>' +
+          "</article>" +
           '<div class="ko-bar">' +
             '<div class="ko-stat"><span>Заявки</span><b data-leads>0</b></div>' +
             '<div class="ko-stat"><span>Доход</span><b><i class="coin" aria-hidden="true"></i><i data-income>0 ₽</i></b></div>' +
@@ -330,11 +355,18 @@
         "</div>" +
       "</div>";
 
+    var logoSrc = {
+      tg: asset("platform-logos/telegram-app.svg"),
+      vk: asset("platform-logos/vk-app.svg"),
+      max: asset("platform-logos/max.png")
+    };
     root.querySelectorAll("[data-link]").forEach(function (a) {
       var key = a.getAttribute("data-link");
+      var label = a.textContent;
       a.href = links[key] || "#";
       a.target = "_blank";
       a.rel = "noopener noreferrer";
+      a.innerHTML = '<img src="' + logoSrc[key] + '" width="24" height="24" alt="">' + label;
     });
 
     var stage = root.querySelector("[data-stage]");
@@ -374,19 +406,19 @@
     addFurn(boardSvg(), 9.55, 1.55);
     addFurn(coffeeSvg() + '<div class="ko-tag">Кофе</div>', COFFEE.x, COFFEE.y + 0.15);
     addFurn(sofaSvg(), 11.15, 7.35);
-    addPlant(0.85, 6.55);
-    addPlant(8.15, 7.85);
-    addPlant(11.35, 5.9);
+    addPlant(0.55, 7.55);
+    addPlant(7.15, 8.05);
+    addPlant(11.55, 6.85);
 
     var people = ROSTER.map(function (src, index) {
       var seat = { x: src.x + 0.22, y: src.y + 1.28 };
-      addFurn(chairSvg(), seat.x, seat.y + 0.08);
+      addFurn(chairSvg(src.suit), seat.x, seat.y + 0.08);
       var deskEl = addFurn(deskSvg(src.screen) + '<div class="ko-tag">' + src.desk + "</div>", src.x + 0.12, src.y + 0.88, "ko-desk");
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "ko-person";
       btn.setAttribute("aria-label", src.name + ", " + src.role);
-      btn.innerHTML = '<span class="ko-bubble"></span>' + personSvg(src);
+      btn.innerHTML = personSvg(src);
       sort.appendChild(btn);
       return {
         id: src.id,
@@ -415,7 +447,6 @@
         hold: 0,
         el: btn,
         face: btn.querySelector(".ko-face"),
-        bubbleEl: btn.querySelector(".ko-bubble"),
         deskEl: deskEl,
         shown: ""
       };
@@ -502,63 +533,53 @@
     var cashNode = addFurn(cashSvg() + '<div class="ko-cash-screen"><span data-cash>0 ₽</span></div><div class="ko-tag">Касса</div>', CASH.x, CASH.y + 0.35, "ko-cash");
     var cashEl = cashNode.querySelector("[data-cash]");
 
-    var card = document.createElement("div");
-    card.className = "ko-card";
-    card.setAttribute("role", "dialog");
-    card.setAttribute("aria-modal", "false");
-    card.innerHTML = '<button type="button" class="ko-card-x">Закрыть</button><p class="ko-card-name"></p><p class="ko-card-line"></p><p class="ko-card-now"></p>';
-    document.body.appendChild(card);
-    var cardName = card.querySelector(".ko-card-name");
-    var cardLine = card.querySelector(".ko-card-line");
-    var cardNow = card.querySelector(".ko-card-now");
+    var card = root.querySelector("[data-detail]");
+    var cardName = card.querySelector(".ko-detail-name");
+    var cardLine = card.querySelector(".ko-detail-line");
+    var cardNow = card.querySelector(".ko-detail-now");
     var openPerson = null;
-    var cardRaf = 0;
+    var overlay = stage.querySelector("[data-overlay]");
 
-    function placeCard(p) {
-      if (window.innerWidth <= 800) {
-        card.classList.add("is-sheet");
-        card.style.left = "";
-        card.style.top = "";
-        return;
-      }
-      card.classList.remove("is-sheet");
-      var rect = p.el.getBoundingClientRect();
-      var width = card.offsetWidth || 280;
-      var height = card.offsetHeight || 150;
-      var left = rect.right + 12;
-      if (left + width > window.innerWidth - 8) left = rect.left - width - 12;
-      if (left < 8) left = 8;
-      var top = rect.top - 8;
-      if (top + height > window.innerHeight - 8) top = window.innerHeight - height - 8;
-      if (top < 8) top = 8;
-      card.style.left = left + "px";
-      card.style.top = top + "px";
-    }
-
-    function trackCard() {
-      if (!openPerson) return;
-      placeCard(openPerson);
-      cardRaf = requestAnimationFrame(trackCard);
-    }
+    var ZONES = [
+      { t: "Рабочая зона", x: 1.35, y: 6.15 },
+      { t: "Операционная", x: 10.55, y: 5.55 },
+      { t: "Зона отдыха", x: 6.15, y: 8.45 }
+    ];
+    var zoneNodes = ZONES.map(function (z) {
+      var mark = document.createElement("i");
+      mark.className = "ko-mark";
+      var w = proj(z.x, z.y);
+      mark.style.left = w.x + "px";
+      mark.style.top = w.y + "px";
+      sort.appendChild(mark);
+      var el = document.createElement("span");
+      el.className = "ko-zone";
+      el.textContent = z.t;
+      overlay.appendChild(el);
+      return { mark: mark, el: el };
+    });
+    people.forEach(function (p) {
+      var bub = document.createElement("span");
+      bub.className = "ko-say";
+      bub.style.display = "none";
+      overlay.appendChild(bub);
+      p.bub = bub;
+    });
 
     function openCard(p) {
       openPerson = p;
+      card.hidden = false;
       cardName.textContent = p.name;
       cardLine.textContent = p.role + ": " + p.task;
       cardNow.textContent = "Сейчас: " + p.bubble;
-      card.classList.add("is-open");
-      placeCard(p);
-      if (!cardRaf) cardRaf = requestAnimationFrame(trackCard);
     }
 
     function closeCard() {
       openPerson = null;
-      card.classList.remove("is-open");
-      if (cardRaf) cancelAnimationFrame(cardRaf);
-      cardRaf = 0;
+      card.hidden = true;
     }
 
-    card.querySelector(".ko-card-x").addEventListener("click", function (event) {
+    card.querySelector(".ko-detail-x").addEventListener("click", function (event) {
       event.stopPropagation();
       closeCard();
     });
@@ -1008,27 +1029,13 @@
         p.el.classList.toggle("is-sit", p.mode === "sit" && !p.moving);
         p.el.classList.toggle("is-folder", p.prop === "folder");
         p.el.classList.toggle("is-coins", p.prop === "coins");
-        var showBubble = true;
-        if (narrow) {
-          var rank = { cash: 6, handoff: 5, coffee: 4, board: 4, walk: 2, sit: 1, ready: 1 };
-          var best = 0;
-          var bestR = -1;
-          for (var n = 0; n < people.length; n++) {
-            var rr = rank[people[n].mode] || 0;
-            if (rr > bestR) { bestR = rr; best = n; }
-          }
-          showBubble = i === best;
-        }
-        p.bubbleEl.style.visibility = showBubble ? "visible" : "hidden";
         if (p.face) {
-          p.face.setAttribute("transform", p.dir < 0 ? "translate(80 0) scale(-1 1)" : "");
+          p.face.setAttribute("transform", p.dir < 0 ? "translate(96 0) scale(-1 1)" : "");
         }
-        if (p.shown !== p.bubble) {
-          p.bubbleEl.textContent = p.bubble;
-          p.shown = p.bubble;
-          if (openPerson === p) cardNow.textContent = "Сейчас: " + p.bubble;
-        }
+        if (openPerson === p && p.shown !== p.bubble) cardNow.textContent = "Сейчас: " + p.bubble;
+        p.shown = p.bubble;
       }
+      layoutFloats();
       if (link) {
         var A = proj(link.a.x, link.a.y);
         var B = proj(link.b.x, link.b.y);
@@ -1038,35 +1045,86 @@
       }
     }
 
-    function applyCam() {
-      if (!bounds) return;
-      var maxC = Math.max(0, bounds.w * scale - stage.clientWidth);
-      var cam = 0;
-      if (narrow && maxC > 24) {
-        var span = Math.min(maxC, Math.max(48, maxC * 0.72));
-        var wave = (!reduce && running) ? Math.max(0, Math.sin(acc / 6200)) : 0;
-        cam = wave * span;
-        if (cam > maxC) cam = maxC;
+    function boxesOverlap(a, b) {
+      return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+    }
+
+    function layoutFloats() {
+      var sr = stage.getBoundingClientRect();
+      if (!sr.width) return;
+      zoneNodes.forEach(function (z) {
+        var r = z.mark.getBoundingClientRect();
+        var x = r.left + r.width / 2 - sr.left;
+        var y = r.top + r.height / 2 - sr.top;
+        z.el.style.left = x + "px";
+        z.el.style.top = y + "px";
+        var w = z.el.offsetWidth || 90;
+        var h = z.el.offsetHeight || 16;
+        var left = x - w / 2;
+        if (left < 6) z.el.style.left = (6 + w / 2) + "px";
+        if (left + w > sr.width - 6) z.el.style.left = (sr.width - 6 - w / 2) + "px";
+        if (y - h / 2 < 6) z.el.style.top = (6 + h / 2) + "px";
+        if (y + h / 2 > sr.height - 6) z.el.style.top = (sr.height - 6 - h / 2) + "px";
+      });
+      var rank = { cash: 6, handoff: 5, coffee: 4, board: 3, walk: 2, sit: 1, ready: 0 };
+      var chosen = people.slice().sort(function (a, b) {
+        return (rank[b.mode] || 0) - (rank[a.mode] || 0);
+      }).slice(0, narrow ? 2 : 3);
+      people.forEach(function (p) { p.bub.style.display = "none"; });
+      chosen.forEach(function (p) {
+        var r = p.el.getBoundingClientRect();
+        p.bub.style.display = "block";
+        p.bub.textContent = p.bubble;
+        p.bub.style.left = (r.left + r.width / 2 - sr.left) + "px";
+        p.bub.style.top = (r.top - sr.top - 2) + "px";
+      });
+      for (var pass = 0; pass < 10; pass++) {
+        for (var i = 0; i < chosen.length; i++) {
+          var aBox = chosen[i].bub.getBoundingClientRect();
+          for (var j = i + 1; j < chosen.length; j++) {
+            var bBox = chosen[j].bub.getBoundingClientRect();
+            if (!boxesOverlap(aBox, bBox)) continue;
+            var overlapY = Math.min(aBox.bottom, bBox.bottom) - Math.max(aBox.top, bBox.top);
+            var cur = parseFloat(chosen[j].bub.style.top) || 0;
+            chosen[j].bub.style.top = (cur - overlapY - 10) + "px";
+          }
+          for (var z = 0; z < zoneNodes.length; z++) {
+            var zBox = zoneNodes[z].el.getBoundingClientRect();
+            aBox = chosen[i].bub.getBoundingClientRect();
+            if (!boxesOverlap(aBox, zBox)) continue;
+            var top = parseFloat(chosen[i].bub.style.top) || 0;
+            chosen[i].bub.style.top = (top - (aBox.bottom - zBox.top) - 8) + "px";
+          }
+        }
       }
-      var x = -bounds.x * scale - cam;
-      var y = -bounds.y * scale;
-      world.style.transform = "translate(" + x + "px," + y + "px) scale(" + scale + ")";
+      chosen.forEach(function (p) {
+        var w = p.bub.offsetWidth || 80;
+        var h = p.bub.offsetHeight || 24;
+        var x = parseFloat(p.bub.style.left) || 0;
+        var y = parseFloat(p.bub.style.top) || 0;
+        if (x - w / 2 < 8) p.bub.style.left = (8 + w / 2) + "px";
+        if (x + w / 2 > sr.width - 8) p.bub.style.left = (sr.width - 8 - w / 2) + "px";
+        if (y - h < 8) p.bub.style.top = (8 + h) + "px";
+        if (y > sr.height - 8) p.bub.style.display = "none";
+      });
     }
 
     function layout() {
       var w = stage.clientWidth;
-      if (!w) return;
+      var h = stage.clientHeight;
+      if (!w || !h) return;
       if (!bounds) bounds = measureBounds();
       narrow = w < 740;
-      var viewW = narrow ? Math.min(bounds.w, 520) : bounds.w;
-      scale = w / viewW;
-      var natural = 78 * scale;
+      scale = Math.min(w / bounds.w, h / bounds.h);
+      var natural = 96 * scale;
       var pscale = 1;
-      if (natural < 62) pscale = Math.min(1.6, 64 / natural);
-      stage.style.height = Math.round(bounds.h * scale) + "px";
+      if (natural < 70) pscale = Math.min(1.7, 78 / natural);
+      var ox = (w - bounds.w * scale) / 2 - bounds.x * scale;
+      var oy = (h - bounds.h * scale) / 2 - bounds.y * scale;
+      world.style.transform = "translate(" + ox + "px," + oy + "px) scale(" + scale + ")";
       world.style.setProperty("--ko", String(scale));
       world.style.setProperty("--pscale", String(pscale));
-      applyCam();
+      layoutFloats();
     }
 
     function frame(t) {
@@ -1093,7 +1151,6 @@
       paintMoney();
       paintPeople();
       paintPanels();
-      if (narrow) applyCam();
       raf = requestAnimationFrame(frame);
     }
 

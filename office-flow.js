@@ -10,25 +10,25 @@ function rnd(a,b){return a+Math.random()*(b-a);}
 function fmt(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'\u2009');}
 /* роли и их задачи: t — что делает, pub — что уходит в публикации, ch — площадка */
 var ROLES=[
- {id:'strat',name:'Стратег',short:'Стр',shirt:'#0C0D0F',acc:'#FFFFFF',pants:'#0C0D0F',skin:'#F3CDB1',hair:'#3B2A20',hs:1,
+ {id:'strat',firstName:'Максим',name:'Стратег',short:'Стр',shirt:'#0C0D0F',acc:'#FFFFFF',pants:'#0C0D0F',skin:'#F3CDB1',hair:'#3B2A20',hs:1,
   about:'Разбирает каждую заявку и решает, что сделать: пост, обложку, статью или карточку на картах. Раздаёт задачи команде.',
   tasks:[{t:'Разобрать заявку',k:'lead'},{t:'План на неделю',k:'plan'},{t:'Разбор конкурентов',k:'comp'}]},
- {id:'smm',name:'Соцсети',short:'Соц',shirt:'#FF5B02',acc:'#FFD9B8',pants:'#0B3EE9',skin:'#F6D7BF',hair:'#0C0D0F',hs:2,
+ {id:'smm',firstName:'Мария',name:'Соцсети',short:'Соц',shirt:'#FF5B02',acc:'#FFD9B8',pants:'#0B3EE9',skin:'#F6D7BF',hair:'#0C0D0F',hs:2,
   about:'Ведёт ВКонтакте, Telegram и MAX: пишет посты по плану и отвечает подписчикам.',
   tasks:[{t:'Пост ВКонтакте',pub:'Пост',ch:'vk',m:34000},{t:'Пост в Telegram',pub:'Пост',ch:'tg',m:30000},{t:'Пост в MAX',pub:'Пост',ch:'max',m:26000}]},
- {id:'des',name:'Дизайнер',short:'Диз',shirt:'#0B3EE9',acc:'#C4D1F8',pants:'#0C0D0F',skin:'#E8B996',hair:'#6B4A35',hs:3,
+ {id:'des',firstName:'Анна',name:'Дизайнер',short:'Диз',shirt:'#0B3EE9',acc:'#C4D1F8',pants:'#0C0D0F',skin:'#E8B996',hair:'#6B4A35',hs:3,
   about:'Делает обложки, оформление группы и картинки к постам в вашем стиле.',
   tasks:[{t:'Обложка поста',pub:'Обложка',m:22000},{t:'Оформление группы',pub:'Оформление',m:68000},{t:'Баннер акции',pub:'Баннер',m:38000}]},
- {id:'site',name:'Сайт',short:'Сайт',shirt:'#5C80F0',acc:'#0C0D0F',pants:'#0C0D0F',skin:'#F3CDB1',hair:'#0C0D0F',hs:5,
+ {id:'site',firstName:'Дмитрий',name:'Сайт',short:'Сайт',shirt:'#5C80F0',acc:'#0C0D0F',pants:'#0C0D0F',skin:'#F3CDB1',hair:'#0C0D0F',hs:5,
   about:'Пишет статьи и страницы, чтобы ваш сайт находили в Яндексе.',
   tasks:[{t:'Статья под поиск',pub:'Статья',m:46000},{t:'Страница услуги',pub:'Страница',m:78000},{t:'Ответы для Алисы',pub:'Ответы',m:32000}]},
- {id:'maps',name:'Карты',short:'Карты',shirt:'#FF9A55',acc:'#FFFFFF',pants:'#0B3EE9',skin:'#D9A57E',hair:'#0C0D0F',hs:6,
+ {id:'maps',firstName:'Ольга',name:'Карты',short:'Карты',shirt:'#FF9A55',acc:'#FFFFFF',pants:'#0B3EE9',skin:'#D9A57E',hair:'#0C0D0F',hs:6,
   about:'Ведёт карточку в Яндекс Картах: фото, услуги и ответы на отзывы.',
   tasks:[{t:'Ответ на отзыв',pub:'Ответ',m:24000},{t:'Фото в карточку',pub:'Фото',m:26000},{t:'Обновить услуги',pub:'Карточка',m:52000}]},
- {id:'mgr',name:'Менеджер',short:'Мен',shirt:'#F6F2EC',acc:'#FF5B02',pants:'#0C0D0F',skin:'#F6D7BF',hair:'#3B2A20',hs:4,
+ {id:'mgr',firstName:'Сергей',name:'Менеджер',short:'Мен',shirt:'#F6F2EC',acc:'#FF5B02',pants:'#0C0D0F',skin:'#F6D7BF',hair:'#3B2A20',hs:4,
   about:'Первым видит новую заявку, берёт её и передаёт стратегу. Отвечает клиентам и собирает отчёт недели.',
   tasks:[{t:'Взять новую заявку',k:'take'},{t:'Ответить клиенту',k:'reply'},{t:'Собрать отчёт недели',k:'report'}]},
- {id:'dir',name:'Директор',short:'Дир',shirt:'#FFFFFF',acc:'#0C0D0F',pants:'#0C0D0F',skin:'#E8B996',hair:'#8A8D94',hs:1,tie:1,
+ {id:'dir',firstName:'Александр',name:'Директор',short:'Дир',shirt:'#FFFFFF',acc:'#0C0D0F',pants:'#0C0D0F',skin:'#E8B996',hair:'#8A8D94',hs:1,tie:1,
   about:'Следит, чтобы всё было сделано хорошо: проверяет работы, принимает их или возвращает на доработку, ведёт планёрки.',
   tasks:[{t:'Проверить работы',k:'check'},{t:'Планёрка',k:'meet'},{t:'Разбор заявки',k:'lead'}]}
 ];
@@ -130,8 +130,8 @@ function sprite(r){
  '</g></g></svg>';
 }
 var W=ROLES.map(function(r,i){
- var el=mk('kw','<div class="bub"></div>'+sprite(r)+'<div class="nm">'+r.name+'</div>');
- el.setAttribute('role','button');el.setAttribute('tabindex','0');el.setAttribute('aria-label',r.name+': подробнее');
+ var el=mk('kw','<div class="bub"></div>'+sprite(r)+'<div class="nm">'+r.firstName+'</div>');
+ el.setAttribute('role','button');el.setAttribute('tabindex','0');el.setAttribute('aria-label',r.firstName+', '+r.name.toLowerCase()+': подробнее');
  return {i:i,r:r,el:el,svg:el.querySelector('svg'),bub:el.querySelector('.bub'),nm:el.querySelector('.nm'),row:E.team.querySelectorAll('.k-team li')[i],
   x:0,y:0,path:[],state:'look',until:0,energy:rnd(70,100),q:[],leads:[],reviews:[],checks:0,tok:0,manual:null,busy:false,face:1,onArrive:null,onDone:null,spot:null,bubT:0,bubAt:0,bw:0,started:0,dur:0,done:0,doing:'',carry:false,sit:false};
 });
@@ -228,7 +228,7 @@ function fly(from,to,html,cls,done,dur){
 }
 function say(w,t,sec){w.bub.textContent=t;w.bub.classList.add('on');w.bubT=T+(sec||2.4);w.bubAt=T;w.bw=w.bub.offsetWidth;}
 function bubRect(w){var sh=0,l=w.x-w.bw/2;if(l<6)sh=6-l;else if(w.x+w.bw/2>L.W-6)sh=L.W-6-(w.x+w.bw/2);return {x:w.x-w.bw/2+sh,y:w.y-50-28-(w.sit?-5:0),w:w.bw,h:26,sh:sh};}
-function nmRect(w){var lw=w.nm.offsetWidth||50;return {x:w.x-lw/2,y:w.y+3,w:lw,h:16};}
+function nmRect(w){var lw=w.nm.offsetWidth||50;return {x:w.x-lw/2+(w.nmShift||0),y:w.y+3,w:lw,h:16};}
 function hit(a,b){return a.x<b.x+b.w+4&&b.x<a.x+a.w+4&&a.y<b.y+b.h+2&&b.y<a.y+a.h+2;}
 function resolveBubbles(){
  var vis=W.filter(function(w){return w.bub.classList.contains('on');}).sort(function(a,b){return b.bubAt-a.bubAt;});
@@ -241,8 +241,22 @@ function resolveBubbles(){
 }
 /* ---------- движение ---------- */
 function cls(w){var c='kw '+w.state;if(w.carry)c+=' carry';if(w.state==='work'||w.state==='wait'||w.sit)c+=' sit';if(sel===w)c+=' sel';w.el.className=c;}
-function go(w,p,cb){w.sit=false;w.state='walk';cls(w);w.path=findPath(w.x,w.y,p[0],p[1],w);w.onArrive=cb;}
-function hold(w,state,sec,cb){w.state=state;w.until=T+sec;w.onDone=cb;cls(w);actUpdate();}
+function goalOf(o){return (o.state==='walk'&&o.path.length)?o.path[o.path.length-1]:[o.x,o.y];}
+function takenBy(w,p,r){return W.some(function(o){if(o===w)return false;var g=goalOf(o);return Math.hypot(g[0]-p[0],g[1]-p[1])<r||Math.hypot(o.x-p[0],o.y-p[1])<r*.8;});}
+function freeGoal(w,p){
+ var own=spotOf(w.i);if(w.i<=5&&Math.hypot(own[0]-p[0],own[1]-p[1])<3)return p;
+ if(!takenBy(w,p,30))return p;
+ var best=null,bd=1e9;
+ for(var a=0;a<12;a++)for(var rr=26;rr<=52;rr+=13){var ang=a*Math.PI/6,q=[p[0]+Math.cos(ang)*rr,p[1]+Math.sin(ang)*rr];
+  if(q[0]<8||q[1]<8||q[0]>L.W-8||q[1]>L.H-8||!free(q[0],q[1])||takenBy(w,q,30))continue;
+  var d=Math.hypot(q[0]-p[0],q[1]-p[1]);if(d<bd){bd=d;best=q;}}
+ return best||p;
+}
+function go(w,p,cb){
+ if(w.state!=='walk'&&!w.busy&&W.filter(function(o){return o!==w&&o.state==='walk';}).length>=3){w.pend=(w.pend||0)+1;if(w.pend<6)return hold(w,'look',.7/1.3,function(){go(w,p,cb);});}
+ w.pend=0;
+ p=freeGoal(w,p);w.gx=p[0];w.gy=p[1];w.sit=false;w.state='walk';cls(w);w.path=findPath(w.x,w.y,p[0],p[1],w);w.onArrive=cb;}
+function hold(w,state,sec,cb){sec*=1.3;w.state=state;w.until=T+sec;w.onDone=cb;cls(w);actUpdate();}
 function reserve(list,w){var used=W.filter(function(o){return o!==w&&o.spot;}).map(function(o){return o.spot;});var f=list.filter(function(p){return used.indexOf(p)<0;});return f.length?pick(f):null;}
 function atDesk(w){var s=spotOf(w.i);return Math.abs(w.x-s[0])<2&&Math.abs(w.y-s[1])<2;}
 function toDesk(w,cb){w.spot=null;if(atDesk(w))return cb();go(w,spotOf(w.i),cb);}
@@ -424,7 +438,7 @@ var sel=null;
 function nowText(w){if(w.state==='work')return 'делает «'+(w.doing||'')+'»';if(w.state==='rest')return 'на перерыве';if(w.carry)return 'несёт заявку стратегу';return w.doing||'ищет задачу';}
 function openInfo(w){
  if(sel&&sel!==w){var o=sel;sel=null;cls(o);}sel=w;cls(w);
- info.innerHTML='<button class="x" type="button" aria-label="Закрыть">×</button><h6><i style="background:'+w.r.shirt+'"></i>'+w.r.name+'</h6><div class="now">Сейчас: <b>'+nowText(w)+'</b></div><div class="now">За смену: <b>'+w.done+' '+plural(w.done)+'</b></div><p>'+w.r.about+'</p><div class="ask">Дать задачу:</div><div class="acts">'+w.r.tasks.map(function(t,k){return '<button type="button" data-k="'+k+'">'+t.t+'</button>';}).join('')+'</div>';
+ info.innerHTML='<button class="x" type="button" aria-label="Закрыть">×</button><h6><i style="background:'+w.r.shirt+'"></i>'+w.r.firstName+' · '+w.r.name+'</h6><div class="now">Сейчас: <b>'+nowText(w)+'</b></div><div class="now">За смену: <b>'+w.done+' '+plural(w.done)+'</b></div><p>'+w.r.about+'</p><div class="ask">Дать задачу:</div><div class="acts">'+w.r.tasks.map(function(t,k){return '<button type="button" data-k="'+k+'">'+t.t+'</button>';}).join('')+'</div>';
  info.querySelector('.x').onclick=closeInfo;
  info.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){give(w,w.r.tasks[+b.dataset.k]);closeInfo();};});
  if(MODE==='wide'){var rr=root.getBoundingClientRect(),wr=w.el.getBoundingClientRect();var x=wr.right-rr.left+14,y=wr.top-rr.top-40;if(x+290>rr.width)x=wr.left-rr.left-290;y=Math.max(12,Math.min(y,rr.height-360));info.style.left=x+'px';info.style.top=y+'px';}
@@ -462,7 +476,8 @@ info.addEventListener('click',function(e){e.stopPropagation();});
 document.addEventListener('click',function(){if(sel)closeInfo();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeInfo();});
 /* ---------- цикл ---------- */
-function render(w){w.el.style.transform='translate3d('+(w.x-16).toFixed(1)+'px,'+(w.y-46).toFixed(1)+'px,0)';w.el.style.zIndex=(w.bub.classList.contains('on')?1000:100)+Math.round(w.y);w.svg.classList.toggle('l',w.face<0);}
+function render(w){w.el.style.transform='translate3d('+(w.x-16).toFixed(1)+'px,'+(w.y-46).toFixed(1)+'px,0)';w.el.style.zIndex=(w.bub.classList.contains('on')?1000:100)+Math.round(w.y);w.svg.classList.toggle('l',w.face<0);
+ var lw=w.nm.offsetWidth||50,nl=w.x-lw/2,nr=w.x+lw/2,sh=0;if(nl<3)sh=3-nl;else if(nr>L.W-3)sh=L.W-3-nr;w.nmShift=sh;w.nm.style.marginLeft=sh.toFixed(1)+'px';}
 var running=true,last=performance.now(),leadT=0,anT=0;
 function tick(now){
  var dt=Math.min(.05,(now-last)/1000);last=now;
@@ -470,7 +485,7 @@ function tick(now){
   T+=dt;
   W.forEach(function(w){
    if(w.state==='walk'){
-    var sp=(MODE==='wide'?100:72)*(reduce?50:1)*(w===DIR?1.5:1),left=sp*dt;
+    var sp=(MODE==='wide'?62:45)*(reduce?50:1)*(w===DIR?1.35:1),left=sp*dt;
     if(w.path.length&&!reduce){var nx=w.path[0],ddx=nx[0]-w.x,ddy=nx[1]-w.y,dl=Math.hypot(ddx,ddy)||1,block=false;
      W.forEach(function(o){if(o===w||block)return;var ox=o.x-w.x,oy=o.y-w.y,od=Math.hypot(ox,oy);if(od<30&&(ox*ddx+oy*ddy)/dl>4&&(o.state!=='walk'||o.i<w.i))block=true;});
      if(block&&(w.waitT||0)<0.9){w.waitT=(w.waitT||0)+dt;left=0;}else if(!block)w.waitT=0;}
@@ -482,7 +497,7 @@ function tick(now){
    if(w.state==='work'){var pr=Math.min(1,(T-w.started)/w.dur),d=desks[w.i];d.fill.style.transform='scaleX('+pr.toFixed(3)+')';var n=Math.ceil(pr*d.ps.length);d.ps.forEach(function(p,k){p.classList.toggle('on',k<n);});}
    if(w.bubT&&T>=w.bubT){w.bubT=0;w.bub.classList.remove('on');}
   });
-  W.forEach(function(w){if(w.state!=='walk')return;W.forEach(function(o){if(o===w)return;var dx=w.x-o.x,dy=w.y-o.y,d=Math.hypot(dx,dy);if(d<18&&d>.01){var k=(18-d)*Math.min(1,dt*7),nx=w.x+dx/d*k,ny=w.y+dy/d*k;if(free(nx,w.y))w.x=nx;if(free(w.x,ny))w.y=ny;}});});
+  W.forEach(function(w){if(w.state!=='walk')return;W.forEach(function(o){if(o===w)return;var dx=w.x-o.x,dy=w.y-o.y,d=Math.hypot(dx,dy);if(d<24&&d>.01){var k=(24-d)*Math.min(1,dt*7),nx=w.x+dx/d*k,ny=w.y+dy/d*k;if(free(nx,w.y))w.x=nx;if(free(w.x,ny))w.y=ny;}});});
   if(T-anT>.9){anT=T;analytics();}
   resolveBubbles();
   W.forEach(render);

@@ -130,12 +130,12 @@
 .kw .up{transition:transform .35s cubic-bezier(.22,1,.36,1)}
 .kw .carry{opacity:0;transition:opacity .25s}
 .kw.carry .carry{opacity:1}
-.kw.walk .lg1{animation:kleg .52s cubic-bezier(.45,0,.55,1) infinite alternate}
-.kw.walk .lg2{animation:kleg .52s cubic-bezier(.45,0,.55,1) infinite alternate-reverse}
-.kw.walk .arm1{animation:karm .52s cubic-bezier(.45,0,.55,1) infinite alternate-reverse}
-.kw.walk .arm2{animation:karm .52s cubic-bezier(.45,0,.55,1) infinite alternate}
+.kw.walk .lg1{animation:kleg .84s cubic-bezier(.45,0,.55,1) infinite alternate}
+.kw.walk .lg2{animation:kleg .84s cubic-bezier(.45,0,.55,1) infinite alternate-reverse}
+.kw.walk .arm1{animation:karm .84s cubic-bezier(.45,0,.55,1) infinite alternate-reverse}
+.kw.walk .arm2{animation:karm .84s cubic-bezier(.45,0,.55,1) infinite alternate}
 .kw.walk.carry .arm2{animation:none;transform:rotate(-58deg)}
-.kw.walk .bdy{animation:kbob .26s cubic-bezier(.45,0,.55,1) infinite alternate}
+.kw.walk .bdy{animation:kbob .42s cubic-bezier(.45,0,.55,1) infinite alternate}
 @keyframes kleg{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
 @keyframes karm{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
 @keyframes kbob{from{transform:translateY(0)}to{transform:translateY(-1.3px)}}
@@ -247,3 +247,8 @@
 
 /* v4: телефон — панель задачи поверх экрана, касса остаётся видна */
 .kinfo.fixed{position:fixed;left:12px;right:12px;width:auto;z-index:60;max-height:calc(100svh - 90px);overflow:auto}
+
+/* names: имя под фигуркой, без плашки */
+.kw .nm{top:47px;background:none;color:#0C0D0F;border-radius:0;padding:0;font:600 11px/1.15 Inter,system-ui,sans-serif;letter-spacing:.01em;
+ text-shadow:0 0 3px #FBF9F6,0 0 3px #FBF9F6,0 0 2px #FBF9F6,1px 0 2px #FBF9F6,-1px 0 2px #FBF9F6}
+.kof.tall .kw .nm{font-size:11.5px}

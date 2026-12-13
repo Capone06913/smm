@@ -130,4 +130,12 @@
   body.home > footer.foot .bt{margin-top:clamp(12px,1.8vh,24px);padding-top:12px}
   body.home > footer.foot h4{margin-bottom:8px;font-size:13px;letter-spacing:.03em;line-height:1.25}
   body.home > footer.foot p{margin-bottom:6px;font-size:14px;line-height:1.35}
+
+  /* Офис: секция под шапкой, без второго отступа --hh. Внутренняя высота как была. */
+  body.home > section.kof-sec{
+    height:calc(100svh - var(--hdr));
+  }
+  body.home > section.kof-sec > .wrap{
+    padding-top:clamp(10px,1.6vh,22px);
+  }
 }

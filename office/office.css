@@ -285,7 +285,10 @@ body.ko-demo {
 .ko-person.is-walk .arm-a { animation: ko-leg 0.42s ease-in-out infinite reverse; }
 .ko-person.is-walk .arm-b { animation: ko-leg 0.42s ease-in-out infinite; }
 .ko-person.is-walk .pose-stand { animation: ko-bob 0.42s ease-in-out infinite; }
-.ko-person.is-sit .type-arms { animation: ko-type 0.18s ease-in-out infinite; }
+.ko-person.is-sit .type-arms { animation: ko-type 0.28s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.ko-person.is-sit .pose-sit { animation: ko-work 1.15s ease-in-out infinite; transform-origin: 48px 90px; }
+.ko-desk.is-live svg .glow { animation: ko-glow 0.85s ease-in-out infinite; }
+.ko-desk.is-live .screen { animation: ko-screen 0.9s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 
 .pose-sit { display: none; }
 .ko-person.is-sit .pose-stand { display: none; }
@@ -489,8 +492,18 @@ body.ko-demo {
 }
 
 @keyframes ko-type {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(7px) rotate(-16deg); }
+}
+
+@keyframes ko-screen {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+@keyframes ko-work {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(1.6px); }
+  50% { transform: translateY(-3px); }
 }
 
 @keyframes ko-glow {
@@ -544,7 +557,9 @@ body.ko-demo {
 .ko.is-paused .ko-person.is-walk .arm-b,
 .ko.is-paused .ko-person.is-walk .pose-stand,
 .ko.is-paused .ko-person.is-sit .type-arms,
+.ko.is-paused .ko-person.is-sit .pose-sit,
 .ko.is-paused .ko-dash,
-.ko.is-paused .ko-desk.is-live .glow {
+.ko.is-paused .ko-desk.is-live .glow,
+.ko.is-paused .ko-desk.is-live .screen {
   animation-play-state: paused;
 }

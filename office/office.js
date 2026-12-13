@@ -22,22 +22,22 @@
     "Отвечаем клиентам"
   ];
 
-  var CASH = { x: 9.75, y: 3.2 };
-  var BOARD = { x: 9.4, y: 2.45 };
-  var COFFEE = { x: 9.2, y: 7.5 };
+  var CASH = { x: 10.5, y: 3.35 };
+  var BOARD = { x: 10.2, y: 1.85 };
+  var COFFEE = { x: 10.2, y: 6.15 };
   var SLOTS = [
-    { x: 7.55, y: 4.05 },
-    { x: 8.85, y: 5.85 },
-    { x: 7.35, y: 6.85 }
+    { x: 7.0, y: 3.3 },
+    { x: 7.15, y: 4.7 },
+    { x: 6.85, y: 5.9 }
   ];
 
   var ROSTER = [
-    { id: "strat", name: "Марина", role: "Стратег", desk: "Стратег", task: "собирает план на месяц", title: "План на месяц", pay: 2400, leads: 1, suit: "or", skin: "#F0CDB4", hair: "#3A2A24", style: "bun", x: 3.6, y: 1.55, screen: "lines" },
-    { id: "edit", name: "Илья", role: "Редактор", desk: "Редактор", task: "пишет пост для ВКонтакте", title: "Пост для ВКонтакте", pay: 1800, leads: 1, suit: "bl", skin: "#E4B48C", hair: "#241C18", style: "short", x: 6.9, y: 1.55, screen: "lines" },
-    { id: "design", name: "Софья", role: "Дизайнер", desk: "Дизайнер", task: "делает обложку", title: "Обложка", pay: 1600, leads: 0, suit: "or", skin: "#C48A62", hair: "#2A211C", style: "bob", x: 10.2, y: 1.55, screen: "layout" },
-    { id: "ads", name: "Кира", role: "Реклама", desk: "Реклама", task: "собирает макеты объявлений", title: "Макеты объявлений", pay: 3200, leads: 1, suit: "bl", skin: "#F0CDB4", hair: "#4A3428", style: "crop", x: 3.6, y: 7.9, screen: "line" },
-    { id: "analytics", name: "Павел", role: "Аналитик", desk: "Аналитика", task: "смотрит, откуда приходят люди", title: "Откуда приходят люди", pay: 2100, leads: 1, suit: "or", skin: "#8D5A3C", hair: "#5C564E", style: "short", glasses: true, x: 6.9, y: 7.9, screen: "bars" },
-    { id: "sales", name: "Артём", role: "Продажи", desk: "Продажи", task: "отвечает клиенту", title: "Ответ клиенту", pay: 4500, leads: 2, suit: "bl", skin: "#E4B48C", hair: "#1A1614", style: "crop", x: 10.2, y: 7.9, screen: "lines" }
+    { id: "strat", name: "Марина", role: "Стратег", desk: "Стратег", task: "собирает план на месяц", title: "План на месяц", pay: 2400, leads: 1, suit: "or", skin: "#F0CDB4", hair: "#3A2A24", style: "bun", x: 4.5, y: 2.2, screen: "lines" },
+    { id: "edit", name: "Илья", role: "Редактор", desk: "Редактор", task: "пишет пост для ВКонтакте", title: "Пост для ВКонтакте", pay: 1800, leads: 1, suit: "bl", skin: "#E4B48C", hair: "#241C18", style: "short", x: 9.1, y: 2.2, screen: "lines" },
+    { id: "design", name: "Софья", role: "Дизайнер", desk: "Дизайнер", task: "делает обложку", title: "Обложка", pay: 1600, leads: 0, suit: "or", skin: "#C48A62", hair: "#2A211C", style: "bob", x: 4.5, y: 4.45, screen: "layout" },
+    { id: "ads", name: "Кира", role: "Реклама", desk: "Реклама", task: "собирает макеты объявлений", title: "Макеты объявлений", pay: 3200, leads: 1, suit: "bl", skin: "#F0CDB4", hair: "#4A3428", style: "crop", x: 9.1, y: 4.45, screen: "line" },
+    { id: "analytics", name: "Павел", role: "Аналитик", desk: "Аналитика", task: "смотрит, откуда приходят люди", title: "Откуда приходят люди", pay: 2100, leads: 1, suit: "or", skin: "#8D5A3C", hair: "#5C564E", style: "short", glasses: true, x: 4.5, y: 6.7, screen: "bars" },
+    { id: "sales", name: "Артём", role: "Продажи", desk: "Продажи", task: "отвечает клиенту", title: "Ответ клиенту", pay: 4500, leads: 2, suit: "bl", skin: "#E4B48C", hair: "#1A1614", style: "crop", x: 9.1, y: 6.7, screen: "lines" }
   ];
 
   function proj(x, y) {
@@ -67,10 +67,13 @@
   }
 
   function route(from, to) {
-    var rail = from.railX || 0.42;
+    if (Math.hypot(from.x - to.x, from.y - to.y) < 1.6) {
+      return dedupe([{ x: to.x, y: to.y }]);
+    }
+    var midY = (from.y + to.y) / 2;
     return dedupe([
-      { x: rail, y: from.y },
-      { x: rail, y: to.y },
+      { x: from.x, y: midY },
+      { x: to.x, y: midY },
       { x: to.x, y: to.y }
     ]);
   }
@@ -197,7 +200,7 @@
       '<ellipse class="glow" cx="96" cy="36" rx="36" ry="18" fill="#0B3EE9"/>' +
       '<polygon points="68,32 110,16 122,40 80,56" fill="#1B2744"/>' +
       '<polygon points="73,34 106,20 116,40 83,54" fill="#0B3EE9"/>' +
-      art +
+      '<g class="screen">' + art + "</g>" +
       "</svg>";
   }
 
@@ -418,12 +421,12 @@
       sort.appendChild(node);
     }
 
-    addFurn(boardSvg(), 9.55, 1.55);
-    addFurn(coffeeSvg(), COFFEE.x, COFFEE.y + 0.15);
-    addFurn(sofaSvg(), 11.15, 7.35);
-    addPlant(0.55, 7.55);
-    addPlant(7.15, 8.05);
-    addPlant(11.55, 6.85);
+    addFurn(boardSvg(), BOARD.x, BOARD.y);
+    addFurn(coffeeSvg(), COFFEE.x, COFFEE.y + 0.12);
+    addFurn(sofaSvg(), 8.4, 6.55);
+    addPlant(3.15, 6.35);
+    addPlant(6.2, 6.7);
+    addPlant(11.35, 5.9);
 
     var people = ROSTER.map(function (src, index) {
       var seat = { x: src.x + 0.2, y: src.y + 0.72 };
@@ -533,9 +536,9 @@
     var overlay = stage.querySelector("[data-overlay]");
 
     var ZONES = [
-      { t: "Рабочая зона", x: 4.6, y: 5.15, phone: true, pri: 3 },
-      { t: "Касса", x: 11.15, y: 3.55, phone: true, pri: 3 },
-      { t: "Зона отдыха", x: 8.2, y: 8.85, phone: true, pri: 3 },
+      { t: "Рабочая зона", x: 6.8, y: 3.6, phone: true, pri: 3 },
+      { t: "Касса", x: 11.2, y: 3.15, phone: true, pri: 3 },
+      { t: "Зона отдыха", x: 7.4, y: 7.15, phone: true, pri: 3 },
       { t: "Операционная", x: 11.2, y: 5.9, phone: false, pri: 2 }
     ];
     ROSTER.forEach(function (src) {
@@ -651,7 +654,7 @@
 
     function addReward(p) {
       money += p.pay;
-      leads += p.leads;
+      leads += Math.max(1, p.leads);
       doneN += 1;
       leadsEl.textContent = String(leads);
       doneEl.textContent = String(doneN);
@@ -767,12 +770,13 @@
 
     function nearCount(x, y, self) {
       var n = 0;
+      if (!(scale > 0)) return 0;
       var a = screenPx(x, y);
       for (var i = 0; i < people.length; i++) {
         var q = people[i];
         if (q === self) continue;
         var b = screenPx(q.x, q.y);
-        if (Math.hypot(a.x - b.x, a.y - b.y) < 56) n++;
+        if (Math.hypot(a.x - b.x, a.y - b.y) < 54) n++;
       }
       return n;
     }
@@ -807,11 +811,14 @@
       var step = p.speed * dt / 1000;
       var nx = dist <= step || dist < 0.001 ? p.tx : p.x + dx / dist * step;
       var ny = dist <= step || dist < 0.001 ? p.ty : p.y + dy / dist * step;
-      if (scale > 0 && nearCount(nx, ny, p) >= 2) {
+      if (nearCount(nx, ny, p) >= 2 && (p.stuck || 0) < 90) {
         p.stuck = (p.stuck || 0) + 1;
-        if (p.stuck > 40) {
-          p.stuck = 0;
-          finishWalk(p);
+        var side = p.stuck % 2 === 0 ? 0.28 : -0.28;
+        var ax = p.x + side;
+        var ay = p.y + (p.ty >= p.y ? 0.22 : -0.22);
+        if (nearCount(ax, ay, p) < 2) {
+          p.x = ax;
+          p.y = ay;
         }
         return;
       }
@@ -992,15 +999,65 @@
       });
     }
 
+    var nextBeat = 2800;
+
+    function deliver(p, done) {
+      flyCoins(p);
+      atTime(420, function () {
+        addReward(p);
+        p.prop = null;
+        if (done) done();
+      });
+    }
+
+    function errand(p) {
+      if (p.moving || p.busy) return;
+      p.busy = true;
+      var home = function () {
+        goSit(p, function () { p.busy = false; });
+      };
+      var pay = function () { goCash(p, home); };
+      if (Math.random() < 0.45) goHandoff(p, pay);
+      else pay();
+    }
+
+    function beat() {
+      if (acc < nextBeat) return;
+      nextBeat = acc + 3000 + Math.random() * 2000;
+      var seated = [];
+      for (var i = 0; i < people.length; i++) {
+        var p = people[i];
+        if (!p.busy && !p.moving && p.mode === "sit") seated.push(p);
+      }
+      if (!seated.length) {
+        nextBeat = acc + 500;
+        return;
+      }
+      errand(seated[Math.floor(Math.random() * seated.length)]);
+    }
+
     function bootScenes() {
-      people.forEach(function (p, i) {
+      people.forEach(function (p) {
         p.x = p.seat.x;
         p.y = p.seat.y;
         p.mode = "sit";
         p.bubble = "В работе";
         p.moving = false;
         p.prop = null;
-        schedule(p, 900 + i * 2800, function () { cycle(p); });
+        p.busy = false;
+      });
+      var first = people[0];
+      var spot = SLOTS[first.slot];
+      first.x = spot.x - 1.5;
+      first.y = spot.y;
+      first.busy = true;
+      first.mode = "cash";
+      first.bubble = "Несу в кассу";
+      first.prop = "coins";
+      walk(first, [{ x: spot.x, y: spot.y }], function () {
+        deliver(first, function () {
+          goSit(first, function () { first.busy = false; });
+        });
       });
     }
 
@@ -1107,34 +1164,80 @@
         }
         kept.push(box);
       });
+      var obstacles = [];
+      var bodies = sort.querySelectorAll(".ko-furn, .ko-person");
+      for (var bi = 0; bi < bodies.length; bi++) {
+        var br = bodies[bi].getBoundingClientRect();
+        obstacles.push({ left: br.left - 3, right: br.right + 3, top: br.top - 3, bottom: br.bottom + 3 });
+      }
+      function placeClear(el, x, y, hard) {
+        var shifts = [[0, 0], [0, 22], [0, -22], [-40, 12], [40, 12], [0, 44], [-64, 0], [64, 0], [0, 66]];
+        for (var s = 0; s < shifts.length; s++) {
+          el.style.left = (x + shifts[s][0]) + "px";
+          el.style.top = (y + shifts[s][1]) + "px";
+          el.style.visibility = "visible";
+          var box = el.getBoundingClientRect();
+          var outside = box.top < sr.top + 2 || box.bottom > sr.bottom - 2 || box.left < sr.left + 2 || box.right > sr.right - 2;
+          if (outside || hits(box, obstacles) || hits(box, kept)) continue;
+          kept.push(box);
+          return;
+        }
+        if (hard) {
+          for (var gy = 18; gy < sr.height - 18; gy += 22) {
+            for (var gx = 24; gx < sr.width - 24; gx += 28) {
+              el.style.left = gx + "px";
+              el.style.top = gy + "px";
+              var scan = el.getBoundingClientRect();
+              var out = scan.top < sr.top + 2 || scan.bottom > sr.bottom - 2 || scan.left < sr.left + 2 || scan.right > sr.right - 2;
+              if (out || hits(scan, obstacles) || hits(scan, kept)) continue;
+              kept.push(scan);
+              return;
+            }
+          }
+        }
+        el.style.visibility = "hidden";
+      }
       var labels = zoneNodes.filter(function (z) { return z.el.style.display !== "none"; });
       labels.sort(function (a, b) { return b.pri - a.pri; });
       labels.forEach(function (z) {
-        var box = z.el.getBoundingClientRect();
-        var outside = box.top < sr.top + 2 || box.bottom > sr.bottom - 2 || box.left < sr.left + 2 || box.right > sr.right - 2;
-        if (outside || hits(box, heads) || hits(box, kept)) {
-          z.el.style.visibility = "hidden";
-          return;
-        }
-        z.el.style.visibility = "visible";
-        kept.push(box);
+        placeClear(z.el, parseFloat(z.el.style.left) || 0, parseFloat(z.el.style.top) || 0, z.pri >= 3);
       });
+    }
+
+    function contentBox() {
+      var minX = 1e9;
+      var minY = 1e9;
+      var maxX = -1e9;
+      var maxY = -1e9;
+      function add(x, y, up, pad) {
+        var p = proj(x, y);
+        if (p.x - pad < minX) minX = p.x - pad;
+        if (p.x + pad > maxX) maxX = p.x + pad;
+        if (p.y - up < minY) minY = p.y - up;
+        if (p.y + 28 > maxY) maxY = p.y + 28;
+      }
+      for (var i = 0; i < people.length; i++) add(people[i].seat.x, people[i].seat.y, 150, 36);
+      add(CASH.x, CASH.y, 120, 48);
+      add(BOARD.x, BOARD.y, 150, 56);
+      add(COFFEE.x, COFFEE.y, 90, 36);
+      return { x: minX, y: minY, w: maxX - minX, h: maxY - minY };
     }
 
     function layout() {
       var w = stage.clientWidth;
       if (!w) return;
-      if (!bounds) bounds = sceneBox();
       narrow = w < 740;
-      scale = (w - 8) / bounds.w;
+      var box = contentBox();
+      bounds = box;
+      scale = (w * 0.85) / box.w;
       if (scale < 0.2) scale = 0.2;
-      var sceneH = Math.ceil(bounds.h * scale);
+      var sceneH = Math.ceil(box.h * scale / 0.85);
       stage.style.height = sceneH + "px";
-      var natural = 96 * scale;
+      var natural = 148 * scale;
       var pscale = 1;
-      if (natural < 52 && !narrow) pscale = Math.min(1.2, 58 / natural);
-      var ox = (w - bounds.w * scale) / 2 - bounds.x * scale;
-      var oy = -bounds.y * scale;
+      if (narrow && natural < 112) pscale = Math.min(1.25, 112 / natural);
+      var ox = (w - box.w * scale) / 2 - box.x * scale;
+      var oy = (sceneH - box.h * scale) / 2 - box.y * scale;
       world.style.transform = "translate(" + ox + "px," + oy + "px) scale(" + scale + ")";
       world.style.setProperty("--ko", String(scale));
       world.style.setProperty("--pscale", String(pscale));
@@ -1156,6 +1259,7 @@
       }
       for (var i = 0; i < people.length; i++) integrate(people[i], dt);
       separate();
+      beat();
       tickWakes();
       tickLater();
       tickCoins(dt);
@@ -1165,6 +1269,7 @@
       paintMoney();
       paintPeople();
       paintPanels();
+      layoutFloats();
       raf = requestAnimationFrame(frame);
     }
 

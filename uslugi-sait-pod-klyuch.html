@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сайт под ключ с продвижением в Яндексе | KLIQ</title>
+  <meta name="description" content="Заказать сайт с продвижением в Яндексе: сайт под ключ, который виден в поиске. Договор, фиксированная цена, оплата по этапам, сайт и доступы ваши. От 150 000 ₽, черновик. Команда KLIQ.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F6F2EC">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="KLIQ">
+  <meta property="og:title" content="Сайт под ключ с продвижением в Яндексе | KLIQ">
+  <meta property="og:description" content="Заказать сайт с продвижением в Яндексе: сайт под ключ, который виден в поиске. От 150 000 ₽, черновик на утверждении. Команда KLIQ.">
+  <link rel="icon" href="assets/cursor.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: Montserrat;
+      src: url("assets/fonts/montserrat.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: Inter;
+      src: url("assets/fonts/inter.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    :root {
+      --ink: #0C0D0F;
+      --or: #FF5B02;
+      --bl: #0B3EE9;
+      --cr: #F6F2EC;
+      --w: #fff;
+      --line: rgba(12, 13, 15, 0.14);
+      --soft: rgba(12, 13, 15, 0.68);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--cr);
+      color: var(--ink);
+      font: 400 17px/1.65 Inter, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    button, summary { font: inherit; color: inherit; background: none; border: 0; }
+    :focus-visible { outline: 2px solid var(--bl); outline-offset: 3px; }
+    ::selection { background: var(--or); color: var(--w); }
+    .skip {
+      position: absolute;
+      left: 16px;
+      top: 0;
+      z-index: 20;
+      transform: translateY(-140%);
+      background: var(--w);
+      padding: 10px 14px;
+      min-height: 44px;
+    }
+    .skip:focus { transform: none; top: 12px; }
+    .wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+    .wide { width: min(1360px, calc(100% - 32px)); margin: 0 auto; }
+    h1, h2, h3, .num, .ip, .hero-price, .big, .logo-w {
+      font-family: Montserrat, sans-serif;
+      font-weight: 650;
+      letter-spacing: -0.035em;
+    }
+    h1, h2, h3 { margin: 0; }
+    p { margin: 0 0 14px; }
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 16px;
+      font: 650 12px/1.2 Inter, sans-serif;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bl);
+    }
+    .kicker::after {
+      content: "";
+      width: 42px;
+      height: 1px;
+      background: var(--or);
+      transform-origin: left center;
+      transform: scaleX(1);
+    }
+    .reveal.arm .kicker::after { transform: scaleX(0); }
+    .reveal.arm.in .kicker::after { transform: scaleX(1); transition: transform .6s ease; }
+    h1 {
+      font-size: clamp(33px, 9vw, 88px);
+      line-height: 0.92;
+      font-weight: 700;
+      letter-spacing: -0.045em;
+      max-width: 100%;
+    }
+    h2 {
+      font-size: clamp(32px, 4.8vw, 68px);
+      line-height: 0.98;
+      font-weight: 650;
+      max-width: 14ch;
+      margin: 0 0 22px;
+    }
+    h3 { font-size: clamp(22px, 2.4vw, 32px); line-height: 1.15; font-weight: 650; }
+    .ln { display: block; white-space: nowrap; }
+    .ch { display: inline-block; }
+    h1.split .ch {
+      animation: chin .7s cubic-bezier(.16, 1, .3, 1) both;
+      animation-delay: calc(var(--d) * 16ms);
+    }
+    @keyframes chin {
+      from { opacity: 0; transform: translate3d(0, .72em, 0); }
+      to { opacity: 1; transform: none; }
+    }
+    .pill {
+      display: inline-block;
+      background: var(--or);
+      color: var(--w);
+      border-radius: 999px;
+      padding: 0.02em 0.18em 0.08em;
+      line-height: 0.95;
+      white-space: nowrap;
+    }
+    h1.split .pill {
+      animation: pillpop .55s cubic-bezier(.2, 1.35, .3, 1) .9s both;
+    }
+    @keyframes pillpop {
+      from { transform: scale(.62); }
+      to { transform: scale(1); }
+    }
+    .aw { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.06em; }
+    .aw > span { display: inline-block; }
+    [data-assemble].arm .aw > span { transform: translate3d(0, 115%, 0); }
+    [data-assemble].arm.in .aw > span {
+      transform: none;
+      transition: transform .75s cubic-bezier(.16, 1, .3, 1);
+    }
+    .pop {
+      display: inline-block;
+      background: var(--or);
+      color: var(--w);
+      border-radius: 999px;
+      padding: 0 0.42em;
+      line-height: 1.35;
+    }
+    .pop.bl { background: var(--bl); }
+    .pop.arm { opacity: 0; transform: scale(.7); }
+    .pop.arm.in { opacity: 1; transform: none; transition: transform .5s cubic-bezier(.2, 1.3, .3, 1), opacity .35s; }
+    .reveal.arm { opacity: 0; transform: translate3d(0, 22px, 0); }
+    .reveal.arm.in { opacity: 1; transform: none; transition: opacity .7s ease, transform .7s cubic-bezier(.16, 1, .3, 1); }
+    .lead { font-size: clamp(17px, 1.5vw, 20px); line-height: 1.55; max-width: 42em; }
+    .soft { color: var(--soft); }
+    .fine { font-size: 14px; line-height: 1.45; color: var(--soft); margin: 0; }
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 0 24px;
+    }
+    .top {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+    }
+    .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; min-height: 44px; }
+    .logo-w { display: inline-flex; align-items: center; gap: 4px; font-weight: 750; font-size: 20px; letter-spacing: -0.04em; }
+    .logo-w img { width: 16px; height: 20px; }
+    .logo-ru { font-size: 13px; letter-spacing: 0.14em; font-weight: 650; }
+    .desk { display: none; gap: 4px 14px; align-items: center; }
+    .desk a { text-decoration: none; min-height: 44px; min-width: 44px; padding: 0 6px; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; }
+    .desk a:hover { color: var(--bl); }
+    .cta { display: flex; align-items: center; gap: 8px; }
+    .m {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--w);
+      text-decoration: none;
+      font-weight: 650;
+      font-size: 14px;
+      border: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    .m:hover { background: var(--or); color: var(--w); transform: translateY(-2px); }
+    .tiny { display: none; }
+    .qrb {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      text-decoration: none;
+      min-width: 44px;
+      min-height: 44px;
+    }
+    .qrb img { width: 52px; height: 52px; background: var(--w); }
+    .qrb small { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); }
+    .mobnav summary {
+      list-style: none;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-weight: 650;
+      font-size: 14px;
+    }
+    .mobnav summary::-webkit-details-marker { display: none; }
+    .mobnav .plus { width: 14px; height: 14px; position: relative; display: inline-block; }
+    .mobnav .plus::before, .mobnav .plus::after {
+      content: "";
+      position: absolute;
+      background: var(--ink);
+      left: 50%;
+      top: 50%;
+    }
+    .mobnav .plus::before { width: 14px; height: 1.5px; transform: translate(-50%, -50%); }
+    .mobnav .plus::after { width: 1.5px; height: 14px; transform: translate(-50%, -50%); }
+    .mobnav[open] .plus { transform: rotate(45deg); }
+    .mobpanel {
+      position: absolute;
+      z-index: 6;
+      left: 0;
+      right: 0;
+      top: calc(100% + 8px);
+      background: var(--w);
+      padding: 6px 8px 12px;
+      border: 1px solid var(--line);
+    }
+    .mobpanel a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      text-decoration: none;
+      font-weight: 600;
+      border-top: 1px solid rgba(12, 13, 15, 0.08);
+      padding: 0 8px;
+    }
+    .mobpanel a:first-child { border-top: 0; }
+    .hero-body {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 22px;
+      padding-top: 12px;
+    }
+    .hero-grid { display: grid; gap: 22px; }
+    .hero-side { max-width: 40em; }
+    .hero-price {
+      font-size: clamp(34px, 5vw, 60px);
+      line-height: 1;
+      margin: 8px 0 8px;
+      font-weight: 680;
+    }
+    .losses { list-style: none; padding: 18px 0 0; margin: 0; display: grid; gap: 16px; border-top: 1px solid var(--line); }
+    .losses li { font-size: 15px; line-height: 1.45; max-width: 36em; }
+    .losses b { display: block; font-family: Montserrat, sans-serif; font-weight: 650; font-size: 16px; letter-spacing: -0.03em; margin-bottom: 4px; }
+    .sec { padding: 88px 0; }
+    .sec.white { background: var(--w); }
+    .prose { max-width: 68ch; }
+    .prose p { font-size: 18px; }
+    .months { list-style: none; padding: 10px 0 0; margin: 0; display: grid; gap: 54px; }
+    .months li { position: relative; overflow: hidden; padding-top: 8px; }
+    .ghost {
+      position: absolute;
+      right: 0;
+      top: -18px;
+      z-index: 0;
+      font-family: Montserrat, sans-serif;
+      font-weight: 700;
+      font-size: clamp(96px, 16vw, 200px);
+      line-height: 0.8;
+      color: rgba(12, 13, 15, 0.06);
+      pointer-events: none;
+    }
+    .months h3, .months p { position: relative; z-index: 1; }
+    .months p { max-width: 62ch; font-size: 18px; }
+    .stories { display: grid; gap: 28px; margin-top: 34px; }
+    .stories article { padding-top: 18px; border-top: 1px solid var(--line); max-width: 70ch; }
+    .stories h3 { margin-bottom: 8px; }
+    .cmp { margin-top: 42px; display: grid; gap: 0; }
+    .cmp-r { display: grid; gap: 8px; padding: 18px 0; border-top: 1px solid var(--line); }
+    .cmp-r p { margin: 0; font-size: 16px; }
+    .cmp-r i { display: block; font-style: normal; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bl); margin-bottom: 4px; font-weight: 700; }
+    .steps { display: grid; gap: 8px; margin-top: 10px; overflow-x: clip; }
+    .step { display: grid; gap: 8px; padding: 26px 0; border-top: 1px solid var(--line); }
+    .step .sn {
+      font-family: Montserrat, sans-serif;
+      font-weight: 650;
+      font-size: clamp(28px, 3vw, 40px);
+      letter-spacing: -0.04em;
+      color: var(--or);
+      line-height: 1;
+    }
+    .step:nth-child(even) .sn { color: var(--bl); }
+    .step p { max-width: 66ch; font-size: 17px; margin: 8px 0 0; }
+    .step { --x: 0px; }
+    .step.arm { opacity: 0; transform: translate3d(var(--x), 16px, 0); }
+    .step.arm.in { opacity: 1; transform: none; transition: opacity .65s ease, transform .65s cubic-bezier(.16, 1, .3, 1); }
+    .slots { display: grid; gap: 42px; margin-top: 28px; overflow-x: clip; }
+    .slot { display: grid; gap: 14px; margin: 0; }
+    .frame {
+      background: var(--w);
+      min-height: 220px;
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+    }
+    .sec.white .frame { background: var(--cr); }
+    .frame span {
+      font-family: Montserrat, sans-serif;
+      font-weight: 650;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-size: 13px;
+      color: rgba(12, 13, 15, 0.45);
+    }
+    .frame::before, .frame::after {
+      content: "";
+      position: absolute;
+      background: rgba(12, 13, 15, 0.08);
+    }
+    .frame::before { width: 1px; top: 18px; bottom: 18px; left: 22px; }
+    .frame::after { height: 1px; left: 18px; right: 40%; bottom: 22px; }
+    .slot figcaption h3 { margin-bottom: 6px; }
+    .tag {
+      display: inline-block;
+      margin-bottom: 6px;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--or);
+      font-weight: 700;
+    }
+    .vgrid { display: flex; flex-direction: column; gap: 8px; }
+    .vitem, .deal { padding: 26px 0; border-top: 1px solid var(--line); }
+    .ih { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; align-items: baseline; }
+    .ip { margin: 0; font-size: clamp(28px, 3vw, 42px); line-height: 1; }
+    .vitem p { max-width: 62ch; margin-top: 10px; }
+    .draftlab { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--or); font-weight: 700; margin: 0 0 4px; }
+    .deal .big {
+      font-size: clamp(40px, 6vw, 76px);
+      line-height: 0.95;
+      margin: 8px 0;
+      font-weight: 700;
+    }
+    .old { position: relative; display: inline-block; color: var(--soft); }
+    .old .strike {
+      position: absolute;
+      left: -1%;
+      width: 102%;
+      top: 54%;
+      height: 3px;
+      background: var(--or);
+      transform-origin: left center;
+      transform: scaleX(1);
+    }
+    .js .deal.arm .strike { transform: scaleX(0); }
+    .js .deal.arm.in .strike { transform: scaleX(1); transition: transform .7s cubic-bezier(.16, 1, .3, 1); }
+    .offer { color: var(--ink); }
+    .vsticky { display: none; }
+    .pledges { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 0; }
+    .pledges li { padding: 20px 0; border-top: 1px solid var(--line); display: grid; gap: 6px; }
+    .pledges b { font-family: Montserrat, sans-serif; font-weight: 650; font-size: 22px; letter-spacing: -0.03em; }
+    .acc { border-top: 1px solid var(--line); }
+    .acc:last-child { border-bottom: 1px solid var(--line); }
+    .qbtn {
+      width: 100%;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      padding: 16px 0;
+      cursor: pointer;
+      font-family: Montserrat, sans-serif;
+      font-weight: 650;
+      font-size: clamp(18px, 2vw, 22px);
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+    }
+    .chev { width: 44px; height: 44px; flex: 0 0 44px; position: relative; transition: transform .35s ease; }
+    .chev::before, .chev::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      background: var(--ink);
+    }
+    .chev::before { width: 14px; height: 1.5px; transform: translate(-50%, -50%); }
+    .chev::after { width: 1.5px; height: 14px; transform: translate(-50%, -50%); }
+    .acc.is-open .chev { transform: rotate(45deg); }
+    .ans { padding: 0 0 18px; max-width: 68ch; }
+    .ans p { font-size: 17px; }
+    .js .acc.is-open .ans { animation: ansIn .4s ease; }
+    @keyframes ansIn {
+      from { opacity: 0; transform: translate3d(0, -8px, 0); }
+      to { opacity: 1; transform: none; }
+    }
+    .leadsec .lead-grid { display: grid; gap: 28px; align-items: end; }
+    .lead-btns { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+    .lead-btns .m { min-height: 52px; font-size: 17px; }
+    .qrbig {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      text-decoration: none;
+      background: var(--w);
+      padding: 12px;
+      border: 1px solid var(--line);
+      max-width: 420px;
+    }
+    .qrbig img { width: 148px; height: 148px; flex: 0 0 auto; }
+    .qrbig b { display: block; font-family: Montserrat, sans-serif; font-size: 18px; margin-bottom: 4px; }
+    .foot { background: var(--w); padding: 48px 0 28px; }
+    .foot-grid { display: grid; gap: 28px; }
+    .foot a { display: flex; align-items: center; min-height: 44px; text-decoration: none; }
+    .foot a:hover { color: var(--bl); }
+    .ft { margin: 0 0 6px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--bl); font-weight: 700; }
+    .legal { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--soft); }
+    .snake { position: absolute; left: 0; top: 0; width: 100%; pointer-events: none; z-index: 1; overflow: hidden; }
+    .snake svg { display: block; overflow: visible; }
+    .snake path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .snake .track { stroke: #0C0D0F; stroke-opacity: .08; stroke-width: 3; }
+    .snake .glow { stroke: url(#snakeGrad); stroke-width: 14; opacity: .18; }
+    .snake .core { stroke: url(#snakeGrad); stroke-width: 3.5; }
+    .snake .node circle.dot { fill: #F6F2EC; stroke: #0C0D0F; stroke-width: 2; }
+    .snake .node.on circle.dot { fill: #FF5B02; }
+    .snake .node circle.pulse { fill: none; stroke: #FF5B02; stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+    .snake .node.on circle.pulse { animation: snakePulse 1.8s ease-out infinite; }
+    @keyframes snakePulse { from { transform: scale(1); opacity: .7; } to { transform: scale(2.4); opacity: 0; } }
+    .snake .cur.pre { opacity: 0; }
+    body.snake-on .wrap { position: relative; z-index: 2; }
+    @media (min-width: 720px) {
+      .losses { grid-template-columns: repeat(3, 1fr); gap: 22px; }
+      .losses li { max-width: none; }
+      .cmp-r { grid-template-columns: 1fr 1fr; gap: 28px; }
+      .step { grid-template-columns: 92px 1fr; gap: 18px; align-items: start; }
+      .slots { gap: 28px; }
+      .lead-btns { flex-direction: row; flex-wrap: wrap; }
+      .foot-grid { grid-template-columns: 1.3fr 1fr 1fr; }
+      .qrb img { width: 64px; height: 64px; }
+    }
+    @media (min-width: 900px) {
+      .step:nth-child(odd) { --x: -22px; }
+      .step:nth-child(even) { --x: 22px; }
+      .hero-side { max-width: 40em; }
+    }
+    @media (min-width: 1100px) {
+      .desk { display: flex; }
+      .mobnav { display: none; }
+      .wrap { width: min(1180px, calc(100% - 64px)); }
+      .wide { width: min(1360px, calc(100% - 64px)); }
+      .sec { padding: 120px 0; }
+    }
+    @media (min-width: 1024px) {
+      .vgrid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(240px, .62fr); gap: 36px; align-items: start; }
+      .vitem, .deal { padding: 9vh 0; }
+      .vsticky {
+        display: block;
+        position: sticky;
+        top: 28px;
+        background: var(--cr);
+        border: 1px solid var(--line);
+        padding: 22px 22px 18px;
+      }
+      .sec.white .vsticky { background: var(--w); }
+      .vs-k { margin: 0 0 14px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--or); font-weight: 700; }
+      .vs-l, .vs-sub { margin: 0; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); }
+      .vs-sum {
+        position: relative;
+        display: inline-block;
+        margin: 4px 0 16px;
+        font-family: Montserrat, sans-serif;
+        font-weight: 700;
+        font-size: 40px;
+        letter-spacing: -0.04em;
+        line-height: 1;
+      }
+      .vs-sum .stk {
+        position: absolute;
+        left: 0;
+        top: 54%;
+        height: 3px;
+        width: 100%;
+        background: var(--or);
+        transform: scaleX(0);
+        transform-origin: left center;
+      }
+      .vsticky.is-deal .stk { transform: scaleX(1); transition: transform .65s cubic-bezier(.16, 1, .3, 1); }
+      .vs-offer {
+        margin: 0;
+        font-family: Montserrat, sans-serif;
+        font-weight: 700;
+        font-size: 34px;
+        letter-spacing: -0.04em;
+        line-height: 1;
+        opacity: .35;
+        transform: translate3d(0, 8px, 0);
+      }
+      .vsticky.is-deal .vs-offer { opacity: 1; transform: none; transition: opacity .45s ease, transform .45s ease; }
+      .vitem.is-hot h3 { color: var(--bl); }
+    }
+    @media (max-width: 1099px) {
+      .top { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+      .cta { grid-column: 1 / -1; width: 100%; }
+      .m { flex: 1; min-width: 0; padding: 0 8px; }
+      .qrb { flex: 0 0 auto; }
+    }
+    @media (max-width: 700px) {
+      .hero { padding: 8px 0 14px; }
+      .hero-body { gap: 12px; padding-top: 6px; }
+      .lead { font-size: 16px; line-height: 1.45; }
+      .hero-price { font-size: 32px; margin: 4px 0; }
+      .fine { font-size: 13px; }
+      .losses { gap: 10px; padding-top: 12px; }
+      .losses li { font-size: 14px; }
+      .losses b { font-size: 15px; }
+    }
+    @media (max-width: 419px) {
+      .full { display: none; }
+      .tiny { display: inline; }
+      .m { padding: 0 8px; font-size: 13px; }
+      .wrap, .wide { width: calc(100% - 32px); }
+      .qrb img { width: 48px; height: 48px; }
+    }
+    @media (max-width: 380px) {
+      .hero { padding-bottom: 6px; }
+      .hero-body { gap: 8px; }
+      .losses { gap: 6px; }
+      .fine { font-size: 12.5px; line-height: 1.35; }
+      h1 { font-size: 31px; }
+    }
+    @media (min-width: 800px) {
+      .leadsec .lead-grid { grid-template-columns: 1.3fr .7fr; }
+      .slot { grid-template-columns: 1.15fr .85fr; gap: 28px; align-items: center; }
+      .slot:nth-child(even) .frame { order: 2; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .ch, .pill, .reveal, .step, .pop, .aw > span, .vs-offer, .strike, .stk {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <main id="content">
+    <section class="hero" id="loss">
+      <div class="wide">
+        <header class="top">
+          <a class="logo" href="index.html">
+            <span class="logo-w">KLIQ<img src="assets/cursor.svg" alt="" width="16" height="20"></span>
+            <span class="logo-ru">КЛИК</span>
+          </a>
+          <nav class="desk" aria-label="Разделы страницы">
+            <a href="#loss">Потери</a>
+            <a href="#dream">Сроки</a>
+            <a href="#how">Этапы</a>
+            <a href="#works">Примеры</a>
+            <a href="#price">Цена</a>
+            <a href="#faq">Вопросы</a>
+          </nav>
+          <details class="mobnav">
+            <summary>Разделы <span class="plus" aria-hidden="true"></span></summary>
+            <div class="mobpanel">
+              <a href="#loss">Потери</a>
+              <a href="#dream">Сроки</a>
+              <a href="#why">Почему срывается</a>
+              <a href="#how">Этапы</a>
+              <a href="#works">Примеры</a>
+              <a href="#price">Цена</a>
+              <a href="#safe">Договор</a>
+              <a href="#faq">Вопросы</a>
+              <a href="#lead">Написать</a>
+            </div>
+          </details>
+          <div class="cta">
+            <a class="m" data-msg="tg" href="https://t.me/USERNAME">Telegram</a>
+            <a class="m" data-msg="vk" href="https://vk.me/GROUP"><span class="full">ВКонтакте</span><span class="tiny">VK</span></a>
+            <a class="m" data-msg="max" href="https://max.ru/USERNAME">MAX</a>
+            <a class="qrb" data-msg="tg" href="https://t.me/USERNAME" aria-label="QR-код, чтобы написать в Telegram. Пока заглушка.">
+              <img src="assets/qr-telegram.png" alt="" width="64" height="64">
+              <small>заглушка</small>
+            </a>
+          </div>
+        </header>
+        <div class="hero-body">
+          <div class="hero-title">
+            <p class="kicker">Черновик · не оферта</p>
+            <h1>
+              <span class="ln">Сайт под ключ</span>
+              <span class="ln">с <span class="pill">продвижением</span></span>
+              <span class="ln">в Яндексе</span>
+            </h1>
+          </div>
+          <div class="hero-grid">
+            <div class="hero-side">
+              <p class="lead">Человек набирает услугу в Яндексе и пишет тем, кого увидел. Если сайта нет или его не видно в поиске, в этом выборе вас нет. Прошлая страница могла быть уже оплачена, а сообщений с неё нет.</p>
+              <p class="hero-price">от 150&nbsp;000&nbsp;₽</p>
+              <p class="fine">Черновик, на утверждении. В договоре цена одна и дальше не растёт. Заказать сайт с продвижением в Яндексе здесь значит собрать сайт, который поисковики могут показать.</p>
+            </div>
+          </div>
+          <ul class="losses">
+            <li><b>Вас нет в выдаче.</b> Пока страницу не находят по словам услуги, люди уходят к тем, чей сайт открылся.</li>
+            <li><b>Домен в заложниках.</b> Адрес и доступы часто у подрядчика. Уйти или поправить цену без него трудно.</li>
+            <li><b>Смета ползёт.</b> На старте «от», потом отдельные счета за тексты, телефонный вид и блог.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec white" id="dream">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="kicker">Срок</p>
+          <h2 data-assemble>Цель на 1, 3 и 6 месяцев</h2>
+          <div class="prose">
+            <p>Ниже не прогноз. Так мы формулируем <span class="pop">цель</span>: к чему идём на трёх отметках. Сколько людей напишет, в эти строки не ставим. Это зависит от спроса, вашей цены и того, как вы отвечаете в переписке.</p>
+          </div>
+        </div>
+        <ol class="months">
+          <li class="reveal">
+            <div class="ghost" data-parallax="0.12" aria-hidden="true">1</div>
+            <h3>Месяц 1. Цель</h3>
+            <p>Сайт открывается по вашему адресу. С телефона ясно, чем вы полезны и куда написать. Поисковики его видят, это проверяем вместе. Пачки сообщений к этой дате не обещаем.</p>
+          </li>
+          <li class="reveal">
+            <div class="ghost" data-parallax="0.08" aria-hidden="true">3</div>
+            <h3>Месяц 3. Цель</h3>
+            <p>Есть ответы на частые вопросы и статьи по темам услуги в Яндексе. Человеку есть что найти не только по имени. Поиск может показать часть страниц, но к точному дню это не привязано.</p>
+          </li>
+          <li class="reveal">
+            <div class="ghost" data-parallax="0.1" aria-hidden="true">6</div>
+            <h3>Месяц 6. Цель</h3>
+            <p>Сайт не брошен после сдачи. Видно, кто заходил и откуда, картина у вас. Статьи за срок вышли. Дальше вы решаете, продолжать блог. Рост визитов остаётся целью и в гарантию не входит.</p>
+          </li>
+        </ol>
+        <div class="prose reveal" style="margin-top:36px">
+          <h3>Кому это подходит</h3>
+          <p>Подходит, если услугу уже ищут словами: мастер, клиника, школа, цех, сервис, частная практика. Не подходит запрос на баннер на неделю или на первое место. Такого обещания нет.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="why">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="kicker">Рынок</p>
+          <h2 data-assemble>Почему у других это уже срывалось</h2>
+          <div class="prose">
+            <p>Если сайт уже оплачен, а толку нет, дело обычно не в нише. На рынке много туманных договорённостей. Ниже четыре повторяющиеся истории, без чужих имён: выдуманные провалы нам тоже не нужны.</p>
+          </div>
+        </div>
+        <div class="stories">
+          <article class="reveal">
+            <h3>Сайт, который никто не видит</h3>
+            <p>Страницу сдают экранами. На телефоне кнопка уезжает, первая фраза пустая, в поиске сайта нет.</p>
+          </article>
+          <article class="reveal">
+            <h3>Домен как заложник</h3>
+            <p>Адрес и пароли у подрядчика. Захотите уйти или поправить цену, и без него сайт не открыть.</p>
+          </article>
+          <article class="reveal">
+            <h3>Цена без состава</h3>
+            <p>Сначала мягкое «от», потом отдельные счета за тексты, вопросы и статьи. Сумма другая, в поиске пусто, предоплата уже внутри.</p>
+          </article>
+          <article class="reveal">
+            <h3>Обещание места и тишина</h3>
+            <p>Обещают место повыше и людей. Предоплата целиком, отчётов нет, потом тишина. У нас рост визитов это цель, не устная гарантия.</p>
+          </article>
+        </div>
+        <div class="prose reveal" style="margin-top:28px">
+          <p>Правило простое. В договоре только то, что можно увидеть: сайт исправен и виден поисковикам, цена не прыгает, оплата по этапам, адрес ваш, отчёт раз в неделю. Рост визитов сюда не входит, это цель.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec white" id="how">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="kicker">Этапы</p>
+          <h2 data-assemble>Как делаем сайт под ключ с продвижением</h2>
+          <div class="prose">
+            <p>Вам важен результат у вас в руках: что открыть, что проверить, за что платить. Служебные кабинеты в этот рассказ не входят.</p>
+          </div>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <div class="sn">01</div>
+            <div>
+              <h3>Письменный разбор за 24 часа</h3>
+              <p>Присылаете ссылку или пишете, что сайта нет. Смотрим, открывается ли страница с телефона, можно ли написать, видит ли поиск. В ответ: что мешает и что войдёт в заказ. Бесплатно.</p>
+            </div>
+          </article>
+          <article class="step">
+            <div class="sn">02</div>
+            <div>
+              <h3>Договор до сборки</h3>
+              <p>Состав, срок, цена, порядок оплаты. Цена фиксированная. Задача вне состава не падает в тот же счёт. Без бумаги не начинаем.</p>
+            </div>
+          </article>
+          <article class="step">
+            <div class="sn">03</div>
+            <div>
+              <h3>Сайт, который можно показать</h3>
+              <p>Первая мысль, путь к сообщению, место под вопросы и блог. Тексты из ваших фактов. С телефона кнопка на виду. Смотрите по частям и принимаете этап.</p>
+            </div>
+          </article>
+          <article class="step">
+            <div class="sn">04</div>
+            <div>
+              <h3>Поисковики видят сайт</h3>
+              <p>Поисковики могут открыть страницы и показать их тем, кто ищет услугу. На сдаче смотрим это вместе. Место в выдаче не обещаем.</p>
+            </div>
+          </article>
+          <article class="step">
+            <div class="sn">05</div>
+            <div>
+              <h3>Ответы и статьи</h3>
+              <p>Раздел вопросов и блог по темам из Яндекса. В черновике статья каждый день на срок из договора. Цель: человек находит ответ и видит, что вы в теме. Число людей в гарантию не ставим.</p>
+            </div>
+          </article>
+          <article class="step">
+            <div class="sn">06</div>
+            <div>
+              <h3>Сдача и недельный ритм</h3>
+              <p>Вместе проверяем: страницы открываются с телефона, поиск сайт видит. Домен и доступы у вас. Раз в неделю короткий отчёт, пока идёт срок статей.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="works">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="kicker">Примеры</p>
+          <h2 data-assemble>Места под реальные работы</h2>
+          <div class="prose">
+            <p>Пока пусто нарочно. Владелец пришлёт, какие сайты показать. Чужие витрины, вымышленные имена и цифры мы не подставляем. Пока на рамке написано «пример», это не кейс.</p>
+          </div>
+        </div>
+        <div class="slots">
+          <figure class="slot reveal">
+            <div class="frame" data-parallax="0.1" aria-hidden="true"><span>пример</span></div>
+            <figcaption>
+              <span class="tag">пример</span>
+              <h3>Главная страница</h3>
+              <p>Сюда встанет первый экран реального сайта: первая мысль, путь к сообщению, вид с телефона. Сейчас рамка пустая.</p>
+            </figcaption>
+          </figure>
+          <figure class="slot reveal">
+            <div class="frame" data-parallax="0.06" aria-hidden="true"><span>пример</span></div>
+            <figcaption>
+              <span class="tag">пример</span>
+              <h3>Вид в поиске</h3>
+              <p>Сюда встанет живой запрос: как страница может выглядеть в выдаче. Без нарисованных позиций и без чужого снимка.</p>
+            </figcaption>
+          </figure>
+          <figure class="slot reveal">
+            <div class="frame" data-parallax="0.12" aria-hidden="true"><span>пример</span></div>
+            <figcaption>
+              <span class="tag">пример</span>
+              <h3>Блог или страница услуги</h3>
+              <p>Сюда встанет статья или страница услуги с текстом клиента. Отзывов на странице нет, пока их не дал живой заказчик своими словами.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec white" id="price">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="kicker">Цена</p>
+          <h2 data-assemble>Из чего складывается цена</h2>
+          <div class="prose">
+            <p>Пять частей и черновая цена каждой. Вместе дешевле, чем по отдельности. Все цифры на утверждении. Ориентир: от 150&nbsp;000&nbsp;₽. Реклама за клики и соцсети сюда не входят.</p>
+          </div>
+        </div>
+        <div class="vgrid">
+          <div class="vlist">
+            <article class="vitem" data-rub="95000">
+              <p class="draftlab">Черновик, на утверждении</p>
+              <div class="ih">
+                <h3>Сайт под ключ</h3>
+                <p class="ip">95&nbsp;000&nbsp;₽</p>
+              </div>
+              <p>Страницы, тексты из ваших фактов, вид с телефона. Человек понимает, чем вы полезны, и может написать.</p>
+            </article>
+            <article class="vitem" data-rub="45000">
+              <p class="draftlab">Черновик, на утверждении</p>
+              <div class="ih">
+                <h3>Сайт виден в поиске</h3>
+                <p class="ip">45&nbsp;000&nbsp;₽</p>
+              </div>
+              <p>Поисковики могут открыть страницы и показать их тем, кто ищет услугу. Место в выдаче этой суммой не покупается.</p>
+            </article>
+            <article class="vitem" data-rub="18000">
+              <p class="draftlab">Черновик, на утверждении</p>
+              <div class="ih">
+                <h3>Ответы на вопросы</h3>
+                <p class="ip">18&nbsp;000&nbsp;₽</p>
+              </div>
+              <p>На сайте ответы, которые люди ищут до сообщения: срок, состав, как проходит работа у вас.</p>
+            </article>
+            <article class="vitem" data-rub="22000">
+              <p class="draftlab">Черновик, на утверждении</p>
+              <div class="ih">
+                <h3>Кто зашёл и откуда</h3>
+                <p class="ip">22&nbsp;000&nbsp;₽</p>
+              </div>
+              <p>Доступ у вас: сколько людей зашло и откуда. Смотреть можно без нас, не раз в квартал «у нас всё хорошо».</p>
+            </article>
+            <article class="vitem" data-rub="70000">
+              <p class="draftlab">Черновик, на утверждении</p>
+              <div class="ih">
+                <h3>Блог и статьи</h3>
+                <p class="ip">70&nbsp;000&nbsp;₽</p>
+              </div>
+              <p>Статьи по темам, которыми услугу ищут. В черновике статья каждый день на срок из договора. Число визитов не обещаем.</p>
+            </article>
+            <article class="deal" id="deal">
+              <p class="draftlab">Черновик, на утверждении</p>
+              <h3>Вместе дешевле, чем по частям</h3>
+              <p class="big old">250&nbsp;000&nbsp;₽<span class="strike" aria-hidden="true"></span></p>
+              <p class="fine">Если брать пять частей отдельно. Сумма черновая.</p>
+              <p class="big offer">от 150&nbsp;000&nbsp;₽</p>
+              <p>Разница черновых цифр: 100&nbsp;000&nbsp;₽. После разбора в договоре одна цифра. Платите по этапам, всю сумму вперёд не просим. Доли тоже черновые, их запишем до старта.</p>
+            </article>
+          </div>
+          <aside class="vsticky" aria-hidden="true">
+            <p class="vs-k">Считаем черновик</p>
+            <p class="vs-l">По частям</p>
+            <p class="vs-sum"><span id="run">0&nbsp;₽</span><span class="stk"></span></p>
+            <p class="vs-sub">Вместе, в одном договоре</p>
+            <p class="vs-offer">от 150&nbsp;000&nbsp;₽</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="safe">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="kicker">Договор</p>
+          <h2 data-assemble>Что можно проверить, а не поверить</h2>
+          <div class="prose">
+            <p>В договоре остаётся то, что вы увидите сами. Рост визитов и число сообщений в этот список не входят: это <span class="pop bl">цель</span>, не гарантия.</p>
+          </div>
+        </div>
+        <ul class="pledges">
+          <li class="reveal"><b>Договор до старта.</b><span>Нет состава, срока и цены на бумаге, нет и работы. Переписка договором не считается.</span></li>
+          <li class="reveal"><b>Фиксированная цена.</b><span>Состав из договора не дорожает по дороге. Новая задача обсуждается до того, как её делать.</span></li>
+          <li class="reveal"><b>Оплата по этапам.</b><span>Приняли этап, оплатили этап. Всю сумму вперёд не держим.</span></li>
+          <li class="reveal"><b>Сайт, домен и доступы ваши.</b><span>Адрес, сайт и все входы оформляем на вас. Выкупать их у нас не нужно.</span></li>
+          <li class="reveal"><b>Отчёт каждую неделю.</b><span>Что сделали, что уже открывается, что дальше.</span></li>
+          <li class="reveal"><b>Технически работает и виден поисковикам.</b><span>Гарантия, которую проверяем на сдаче вместе.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec white" id="faq" itemscope itemtype="https://schema.org/FAQPage">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="kicker">Вопросы</p>
+          <h2 data-assemble>Перед тем как заказать сайт с продвижением в Яндексе</h2>
+          <p class="prose">То, что обычно спрашивают до договора. Своего вопроса нет в списке: напишите его в мессенджер.</p>
+        </div>
+        <div class="faqlist">
+          <div class="acc" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <h3><button class="qbtn" id="q1" aria-expanded="false" aria-controls="a1"><span itemprop="name">Сколько стоит заказать сайт с продвижением в Яндексе?</span><span class="chev" aria-hidden="true"></span></button></h3>
+            <div class="ans" id="a1" role="region" aria-labelledby="q1" hidden itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">Ориентир: от 150 000 ₽ за сайт под ключ с продвижением. Черновик, на утверждении. По частям выходит 250 000 ₽, вместе берём от 150 000 ₽. Точную цифру фиксируем после разбора.</p></div>
+          </div>
+          <div class="acc" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <h3><button class="qbtn" id="q2" aria-expanded="false" aria-controls="a2"><span itemprop="name">Почему по частям дороже, чем вместе?</span><span class="chev" aria-hidden="true"></span></button></h3>
+            <div class="ans" id="a2" role="region" aria-labelledby="q2" hidden itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">По отдельности каждый кусок стоит своих денег. Вместе, у одной команды, ниже суммы. Разница черновика: 100 000 ₽. В договор попадёт одна цифра.</p></div>
+          </div>
+          <div class="acc" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <h3><button class="qbtn" id="q3" aria-expanded="false" aria-controls="a3"><span itemprop="name">Что значит: сайт виден поисковикам?</span><span class="chev" aria-hidden="true"></span></button></h3>
+            <div class="ans" id="a3" role="region" aria-labelledby="q3" hidden itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">Страницу можно встретить в поиске, не только по прямой ссылке. Перед сдачей смотрим это вместе. Место и число визитов не обещаем. Обещаем проверяемое: сайт исправен и виден поисковикам.</p></div>
+          </div>
+          <div class="acc" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <h3><button class="qbtn" id="q4" aria-expanded="false" aria-controls="a4"><span itemprop="name">Вы гарантируете визиты, сообщения или место в поиске?</span><span class="chev" aria-hidden="true"></span></button></h3>
+            <div class="ans" id="a4" role="region" aria-labelledby="q4" hidden itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">Нет. Рост людей из поиска это цель, не гарантия. Сколько зайдёт и напишет, зависит от спроса, цены и ваших ответов. В договоре: сайт исправен, поиск его видит, отчёт каждую неделю, доступы у вас.</p></div>
+          </div>
+          <div class="acc" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <h3><button class="qbtn" id="q5" aria-expanded="false" aria-controls="a5"><span itemprop="name">Сайт, домен и доступы останутся у меня?</span><span class="chev" aria-hidden="true"></span></button></h3>
+            <div class="ans" id="a5" role="region" aria-labelledby="q5" hidden itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">Да. Сайт, домен и доступы оформляем на вас. Если остановитесь, выкупать адрес и выпрашивать входы не придётся. Страница не гаснет из-за чужой почты.</p></div>
+          </div>
+          <div class="acc" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <h3><button class="qbtn" id="q6" aria-expanded="false" aria-controls="a6"><span itemprop="name">Нужно ли платить всю сумму сразу?</span><span class="chev" aria-hidden="true"></span></button></h3>
+            <div class="ans" id="a6" role="region" aria-labelledby="q6" hidden itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">Нет. Сначала договор с ценой и порядком платежей, потом этап за этапом: приняли, оплатили. Доли сейчас черновые. Проценты впишем до старта, не после.</p></div>
+          </div>
+          <div class="acc" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <h3><button class="qbtn" id="q7" aria-expanded="false" aria-controls="a7"><span itemprop="name">Что подготовить к разбору?</span><span class="chev" aria-hidden="true"></span></button></h3>
+            <div class="ans" id="a7" role="region" aria-labelledby="q7" hidden itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">Факты: чем полезны, кому, город, ваша цена, чем подтверждаете опыт. Если сайт ваш, нужен доступ. Чужие отзывы за вас не сочиняем.</p></div>
+          </div>
+          <div class="acc" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <h3><button class="qbtn" id="q8" aria-expanded="false" aria-controls="a8"><span itemprop="name">Как часто выходят статьи и что в отчёте?</span><span class="chev" aria-hidden="true"></span></button></h3>
+            <div class="ans" id="a8" role="region" aria-labelledby="q8" hidden itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">В черновике статья в блоге выходит каждый день, пока идёт договор. Срок утверждаем вместе с ценой. Отчёт раз в неделю: что сделали, что уже открывается, что дальше.</p></div>
+          </div>
+          <div class="acc" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <h3><button class="qbtn" id="q9" aria-expanded="false" aria-controls="a9"><span itemprop="name">Что разумно ждать через месяц, три и шесть?</span><span class="chev" aria-hidden="true"></span></button></h3>
+            <div class="ans" id="a9" role="region" aria-labelledby="q9" hidden itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">Срок назовём после разбора. Это цели. Месяц: сайт открывается, с телефона ясно, как написать, поиск его видит. Три месяца: есть ответы и статьи. Полгода: видно, откуда приходят люди, и вы решаете, продолжать статьи. Число визитов заранее не называем.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec leadsec" id="lead">
+      <div class="wrap">
+        <div class="lead-grid">
+          <div>
+            <p class="kicker">Связь</p>
+            <h2 data-assemble>Напишите. Разберём письменно за 24 часа</h2>
+            <p class="lead">Пришлите ссылку на сайт или пару фраз, чем занимаетесь. Ответим текстом: что со страницей сейчас и что войдёт в работу по сайту под ключ с продвижением. Форму заполнять не нужно. Звонок не назначаем. Выберите Telegram, ВКонтакте или MAX.</p>
+            <div class="lead-btns">
+              <a class="m" data-msg="tg" href="https://t.me/USERNAME">Telegram</a>
+              <a class="m" data-msg="vk" href="https://vk.me/GROUP">ВКонтакте</a>
+              <a class="m" data-msg="max" href="https://max.ru/USERNAME">MAX</a>
+            </div>
+            <p class="fine" style="margin-top:16px">Команда KLIQ. Цены и состав на этой странице: черновик, на утверждении.</p>
+          </div>
+          <a class="qrbig" data-msg="tg" href="https://t.me/USERNAME">
+            <img src="assets/qr-telegram.png" alt="QR-код, чтобы написать в Telegram. Пока заглушка, ника ещё нет." width="148" height="148">
+            <span>
+              <b>Наведите камеру</b>
+              <span class="fine">Откроется чат в Telegram. QR пока заглушка: настоящего ника ещё нет.</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <div>
+        <a class="logo" href="index.html">
+          <span class="logo-w">KLIQ<img src="assets/cursor.svg" alt="" width="16" height="20"></span>
+          <span class="logo-ru">КЛИК</span>
+        </a>
+        <p>Команда KLIQ. Маркетинг, который двигает бизнес. Работаем по всей стране, связь письменная.</p>
+        <p class="fine">Цены, состав и срок ежедневных статей на этой странице: черновик, на утверждении.</p>
+      </div>
+      <div>
+        <p class="ft">На сайте</p>
+        <a href="index.html">Главная</a>
+        <a href="uslugi-yandex.html">Сайт в Яндексе</a>
+        <a href="uslugi-socseti.html">Соцсети</a>
+        <a href="uslugi-karty.html">Яндекс Карты</a>
+        <a href="uslugi-pod-klyuch.html">Маркетинг под ключ</a>
+        <a href="blog.html">Блог</a>
+        <a href="razbor.html">Бесплатный разбор</a>
+      </div>
+      <div>
+        <p class="ft">Документы</p>
+        <a href="legal/index.html">Все документы</a>
+        <a href="legal/privacy-policy.html">Политика конфиденциальности</a>
+        <a href="legal/personal-data-consent.html">Согласие на обработку данных</a>
+        <a href="legal/cookie-policy.html">Cookie</a>
+        <a href="legal/confidentiality-policy.html">Конфиденциальность клиентов</a>
+        <a href="legal/terms-of-use.html">Пользовательское соглашение</a>
+        <a href="legal/legal-contacts.html">Реквизиты</a>
+      </div>
+    </div>
+    <div class="wrap legal">© 2026 KLIQ · Команда KLIQ · страница черновик, не оферта</div>
+  </footer>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "Сколько стоит заказать сайт с продвижением в Яндексе?", "acceptedAnswer": {"@type": "Answer", "text": "Ориентир этой страницы: от 150 000 ₽ за сайт под ключ с продвижением. Это черновик, он на утверждении. По частям черновик даёт 250 000 ₽. Вместе, одним договором, берём от 150 000 ₽. Точную цифру фиксируем после письменного разбора."}},
+      {"@type": "Question", "name": "Почему по частям дороже, чем вместе?", "acceptedAnswer": {"@type": "Answer", "text": "Одна работа одной команды стоит ниже суммы отдельных частей. И части, и итог, и разница в 100 000 ₽ помечены как черновик. В договор попадёт одна цифра."}},
+      {"@type": "Question", "name": "Что значит: сайт виден поисковикам?", "acceptedAnswer": {"@type": "Answer", "text": "Поисковики могут открыть сайт и показать его. Перед сдачей это проверяем вместе. Место в выдаче и число визитов этим пунктом не обещаем."}},
+      {"@type": "Question", "name": "Вы гарантируете визиты, сообщения или место в поиске?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Рост числа людей из поиска это цель, не гарантия. В договоре: сайт технически работает, поисковики его видят, отчёт каждую неделю, доступы у вас."}},
+      {"@type": "Question", "name": "Сайт, домен и доступы останутся у меня?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Сайт, домен и все доступы оформляем на вас. Выкупать собственный адрес не придётся."}},
+      {"@type": "Question", "name": "Нужно ли платить всю сумму сразу?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Оплата по этапам. Доли платежей черновые и встанут в договор до старта."}},
+      {"@type": "Question", "name": "Что подготовить к разбору?", "acceptedAnswer": {"@type": "Answer", "text": "Факты: чем полезны, кому, в каком городе, сколько это стоит, чем подтверждаете опыт. Если сайт ваш, нужен доступ."}},
+      {"@type": "Question", "name": "Как часто выходят статьи и что в отчёте?", "acceptedAnswer": {"@type": "Answer", "text": "В черновике статья каждый день на срок, который утвердим в договоре. Отчёт раз в неделю: что сделали, что уже открывается, что дальше."}},
+      {"@type": "Question", "name": "Что разумно ждать через месяц, три и шесть?", "acceptedAnswer": {"@type": "Answer", "text": "Это цели, не обещание визитов. Месяц: сайт открывается и виден поиску. Три месяца: есть ответы и статьи. Полгода: сайт не брошен, видно, откуда приходят люди."}}
+    ]
+  }
+  </script>
+  <noscript><style>.ans[hidden]{display:block !important}</style></noscript>
+  <script src="js/config.js"></script>
+  <script>
+  (function () {
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.documentElement.classList.add("js");
+    var links = window.KLIQ_LINKS || {
+      tg: "https://t.me/USERNAME",
+      vk: "https://vk.me/GROUP",
+      max: "https://max.ru/USERNAME"
+    };
+    document.querySelectorAll("[data-msg]").forEach(function (a) {
+      var k = a.getAttribute("data-msg");
+      if (!links[k]) return;
+      a.href = links[k];
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+    });
+    document.querySelectorAll(".mobpanel a").forEach(function (a) {
+      a.addEventListener("click", function () {
+        var d = a.closest("details");
+        if (d) d.open = false;
+      });
+    });
+    if (!reduce) {
+      var h1 = document.querySelector("h1");
+      var n = 0;
+      (function split(el) {
+        Array.prototype.slice.call(el.childNodes).forEach(function (node) {
+          if (node.nodeType === 3) {
+            var frag = document.createDocumentFragment();
+            var text = node.textContent;
+            for (var i = 0; i < text.length; i++) {
+              var ch = text.charAt(i);
+              if (ch === " " || ch === "\n" || ch === "\t") {
+                if (ch === " ") frag.appendChild(document.createTextNode(" "));
+                continue;
+              }
+              var s = document.createElement("span");
+              s.className = "ch";
+              s.style.setProperty("--d", String(n++));
+              s.textContent = ch;
+              frag.appendChild(s);
+            }
+            node.parentNode.replaceChild(frag, node);
+          } else if (node.nodeType === 1) split(node);
+        });
+      })(h1);
+      h1.classList.add("split");
+      document.querySelectorAll("[data-assemble]").forEach(function (el) {
+        var words = el.textContent.trim().split(/\s+/);
+        var frag = document.createDocumentFragment();
+        words.forEach(function (w, i) {
+          var o = document.createElement("span");
+          o.className = "aw";
+          var inn = document.createElement("span");
+          inn.textContent = w;
+          inn.style.transitionDelay = (i * 42) + "ms";
+          o.appendChild(inn);
+          frag.appendChild(o);
+          if (i < words.length - 1) frag.appendChild(document.createTextNode(" "));
+        });
+        el.textContent = "";
+        el.appendChild(frag);
+      });
+    }
+    var armed = [];
+    if (!reduce && "IntersectionObserver" in window) {
+      document.querySelectorAll(".reveal, .step, .pop, [data-assemble], .deal").forEach(function (el) {
+        el.classList.add("arm");
+        armed.push(el);
+      });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          en.target.classList.add("in");
+          io.unobserve(en.target);
+        });
+      }, { threshold: 0.16, rootMargin: "0px 0px -6% 0px" });
+      armed.forEach(function (el) { io.observe(el); });
+    }
+    Array.prototype.slice.call(document.querySelectorAll(".qbtn")).forEach(function (btn, i, all) {
+      var panel = document.getElementById(btn.getAttribute("aria-controls"));
+      function set(open) {
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        if (!panel) return;
+        if (open) panel.removeAttribute("hidden");
+        else panel.setAttribute("hidden", "");
+        btn.closest(".acc").classList.toggle("is-open", open);
+      }
+      btn.addEventListener("click", function () {
+        set(btn.getAttribute("aria-expanded") !== "true");
+      });
+      btn.addEventListener("keydown", function (e) {
+        var next = null;
+        if (e.key === "ArrowDown") next = all[(i + 1) % all.length];
+        else if (e.key === "ArrowUp") next = all[(i - 1 + all.length) % all.length];
+        else if (e.key === "Home") next = all[0];
+        else if (e.key === "End") next = all[all.length - 1];
+        if (next && next !== btn) { e.preventDefault(); next.focus(); }
+      });
+    });
+    var items = Array.prototype.slice.call(document.querySelectorAll(".vitem"));
+    var run = document.getElementById("run");
+    var sticky = document.querySelector(".vsticky");
+    var seen = -1;
+    function money(v) {
+      return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0") + "\u00a0₽";
+    }
+    function tally() {
+      if (!sticky || !run || reduce) return;
+      if (window.innerWidth < 1024) return;
+      var line = window.innerHeight * 0.46;
+      var count = 0;
+      var sum = 0;
+      items.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        el.classList.toggle("is-hot", r.top < line && r.bottom > line);
+        if (r.top < line) {
+          count += 1;
+          sum += parseInt(el.getAttribute("data-rub"), 10) || 0;
+        }
+      });
+      if (count === seen) return;
+      seen = count;
+      run.textContent = money(sum);
+      sticky.classList.toggle("is-deal", count >= items.length && items.length > 0);
+    }
+    if (reduce && sticky && run) {
+      var total = 0;
+      items.forEach(function (el) { total += parseInt(el.getAttribute("data-rub"), 10) || 0; });
+      run.textContent = money(total);
+      sticky.classList.add("is-deal");
+    }
+    var NS = "http://www.w3.org/2000/svg";
+    var hero = document.querySelector(".hero");
+    var lead = document.getElementById("lead");
+    var snakeUpdate = function () {};
+    if (hero && lead) {
+      document.body.classList.add("snake-on");
+      var box = document.createElement("div");
+      box.className = "snake";
+      box.setAttribute("aria-hidden", "true");
+      box.innerHTML = '<svg xmlns="' + NS + '"><defs><linearGradient id="snakeGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0" stop-color="#FF5B02"/><stop offset=".4" stop-color="#FF5B02"/>' +
+        '<stop offset=".48" stop-color="#F6F2EC"/><stop offset=".54" stop-color="#FFFFFF"/>' +
+        '<stop offset=".62" stop-color="#F6F2EC"/><stop offset=".72" stop-color="#0B3EE9"/><stop offset="1" stop-color="#0B3EE9"/>' +
+        '</linearGradient></defs><path class="track"/><path class="glow"/><path class="core"/><g class="nodes"></g>' +
+        '<g class="cur"><image href="assets/cursor.svg" x="-14" y="-16" width="28" height="34"/></g></svg>';
+      document.body.insertBefore(box, document.body.firstChild);
+      var svg = box.querySelector("svg");
+      var nodesG = box.querySelector(".nodes");
+      var cur = box.querySelector(".cur");
+      var track = box.querySelector(".track");
+      var glow = box.querySelector(".glow");
+      var core = box.querySelector(".core");
+      var drawn = [glow, core];
+      var L = 0, nodes = [], narrow = false;
+      function abs(el) {
+        var r = el.getBoundingClientRect();
+        return { l: r.left + scrollX, r: r.right + scrollX, t: r.top + scrollY, b: r.bottom + scrollY };
+      }
+      function f(v) { return v.toFixed(1); }
+      function smooth(p) {
+        var d = "M" + f(p[0].x) + " " + f(p[0].y);
+        for (var i = 1; i < p.length; i++) {
+          var a = p[i - 1], b = p[i], k = (b.y - a.y) * 0.5;
+          d += "C" + f(a.x) + " " + f(a.y + k) + " " + f(b.x) + " " + f(b.y - k) + " " + f(b.x) + " " + f(b.y);
+        }
+        return d;
+      }
+      function lenAtY(y) {
+        var lo = 0, hi = L;
+        for (var k = 0; k < 24; k++) {
+          var m = (lo + hi) / 2;
+          if (core.getPointAtLength(m).y < y) lo = m; else hi = m;
+        }
+        return (lo + hi) / 2;
+      }
+      function build() {
+        var W = document.documentElement.clientWidth;
+        narrow = W < 800;
+        var secs = Array.prototype.slice.call(document.querySelectorAll("main > section"));
+        var h = abs(hero), ld = abs(lead);
+        var H = ld.b;
+        box.style.height = H + "px";
+        svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+        svg.setAttribute("width", W);
+        svg.setAttribute("height", H);
+        var grad = svg.querySelector("#snakeGrad");
+        if (grad) grad.setAttribute("y2", H);
+        var wrap = document.querySelector(".wrap");
+        var c = wrap ? abs(wrap) : { l: 24, r: W - 24 };
+        var xl = narrow ? 8 : Math.max(18, c.l * 0.45);
+        var xr = narrow ? W - 8 : Math.min(W - 18, c.r + (W - c.r) * 0.45);
+        var off = narrow ? 36 : 64;
+        var pts = [{ x: W * 0.5, y: h.b - (narrow ? 20 : 28) }];
+        var side = 0;
+        for (var i = 1; i < secs.length; i++) {
+          var s = secs[i], r = abs(s);
+          var x = side ? xr : xl;
+          var top = r.t + off, bot = Math.max(top + 20, r.b - off), mid = (r.t + r.b) / 2;
+          pts.push({ x: x, y: top });
+          pts.push({ x: x, y: mid });
+          if (s === lead) { pts.push({ x: x, y: r.b - 30 }); break; }
+          pts.push({ x: x, y: bot });
+          side = 1 - side;
+        }
+        var d = smooth(pts);
+        track.setAttribute("d", d);
+        drawn.forEach(function (p) { p.setAttribute("d", d); });
+        L = core.getTotalLength() || 0;
+        drawn.forEach(function (p) { p.style.strokeDasharray = L + " " + L; });
+        nodesG.innerHTML = "";
+        nodes = [];
+        var rr = narrow ? 4 : 7;
+        for (var j = 1; j < secs.length; j++) {
+          var midY = (abs(secs[j]).t + abs(secs[j]).b) / 2;
+          var g = document.createElementNS(NS, "g");
+          g.setAttribute("class", "node");
+          var px = core.getPointAtLength(lenAtY(midY));
+          g.setAttribute("transform", "translate(" + f(px.x) + " " + f(px.y) + ")");
+          g.innerHTML = '<circle class="pulse" r="' + rr + '"/><circle class="dot" r="' + rr + '"/>';
+          nodesG.appendChild(g);
+          nodes.push({ el: g, len: lenAtY(midY) });
+        }
+        var img = cur.querySelector("image");
+        var iw = narrow ? 20 : 28, ih = narrow ? 24 : 34;
+        img.setAttribute("width", iw);
+        img.setAttribute("height", ih);
+        img.setAttribute("x", -iw / 2);
+        img.setAttribute("y", -ih / 2);
+        snakeUpdate();
+      }
+      snakeUpdate = function () {
+        if (!L) return;
+        var p;
+        if (reduce) p = 1;
+        else {
+          var head = scrollY + window.innerHeight * 0.62;
+          p = Math.max(0, Math.min(1, lenAtY(head) / L));
+          if (head <= core.getPointAtLength(0).y) p = 0;
+          if (scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) p = 1;
+        }
+        var dl = L * p;
+        drawn.forEach(function (q) { q.style.strokeDashoffset = (L - dl).toFixed(1); });
+        var pt = core.getPointAtLength(dl);
+        var pt2 = core.getPointAtLength(Math.min(L, dl + 6));
+        var ang = Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * 180 / Math.PI - 90;
+        cur.setAttribute("transform", "translate(" + f(pt.x) + " " + f(pt.y) + ") rotate(" + ang.toFixed(1) + ")");
+        cur.classList.toggle("pre", !reduce && dl < 8);
+        nodes.forEach(function (nd) { nd.el.classList.toggle("on", dl >= nd.len - 2); });
+      };
+      var rt;
+      window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(build, 150); });
+      window.addEventListener("load", build);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
+      build();
+    }
+    var px = Array.prototype.slice.call(document.querySelectorAll("[data-parallax]"));
+    var ticking = false;
+    function frame() {
+      ticking = false;
+      if (!reduce) {
+        var vh = window.innerHeight;
+        var mobile = window.innerWidth < 700;
+        px.forEach(function (el) {
+          var r = el.getBoundingClientRect();
+          var sp = parseFloat(el.getAttribute("data-parallax")) || 0.1;
+          if (mobile) sp *= 0.4;
+          var shift = (r.top - vh * 0.4) * sp;
+          el.style.transform = "translate3d(0," + shift.toFixed(1) + "px,0)";
+        });
+      }
+      tally();
+      snakeUpdate();
+    }
+    function onScroll() {
+      if (!ticking) { ticking = true; requestAnimationFrame(frame); }
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    frame();
+  })();
+  </script>
+</body>
+</html>

@@ -26,9 +26,9 @@
   var BOARD = { x: 9.4, y: 2.45 };
   var COFFEE = { x: 9.2, y: 7.5 };
   var SLOTS = [
-    { x: 8.5, y: 4.65 },
-    { x: 8.3, y: 5.55 },
-    { x: 9.2, y: 5.85 }
+    { x: 7.55, y: 4.05 },
+    { x: 8.85, y: 5.85 },
+    { x: 7.35, y: 6.85 }
   ];
 
   var ROSTER = [
@@ -67,24 +67,51 @@
   }
 
   function route(from, to) {
+    var yLane = from.lane || LANE;
     var pts = [];
     var a = nearestGap(from.x);
     var b = nearestGap(to.x);
-    if (from.y < LANE - 0.2) {
+    if (from.y < yLane - 0.25) {
       pts.push({ x: a, y: from.y });
-      pts.push({ x: a, y: LANE });
-    } else if (Math.abs(from.y - LANE) > 0.35) {
-      pts.push({ x: from.x, y: LANE });
+      pts.push({ x: a, y: yLane });
+    } else if (Math.abs(from.y - yLane) > 0.35) {
+      pts.push({ x: from.x, y: yLane });
     }
     var cx = pts.length ? pts[pts.length - 1].x : from.x;
-    if (Math.abs(cx - b) > 0.16) pts.push({ x: b, y: LANE });
-    if (to.y < LANE - 0.2) {
+    if (Math.abs(cx - b) > 0.2) pts.push({ x: b, y: yLane });
+    if (to.y < yLane - 0.25) {
       pts.push({ x: b, y: to.y });
       pts.push({ x: to.x, y: to.y });
     } else {
       pts.push({ x: to.x, y: to.y });
     }
     return dedupe(pts);
+  }
+
+  function sceneBox() {
+    var pts = [
+      proj(0, 0), proj(12, 0), proj(0, 9), proj(12, 9)
+    ];
+    var minX = 1e9;
+    var minY = 1e9;
+    var maxX = -1e9;
+    var maxY = -1e9;
+    pts.forEach(function (p) {
+      if (p.x < minX) minX = p.x;
+      if (p.x > maxX) maxX = p.x;
+      if (p.y < minY) minY = p.y;
+      if (p.y > maxY) maxY = p.y;
+    });
+    minY -= 132;
+    maxY += 34;
+    var padX = 28;
+    var padY = 16;
+    return {
+      x: minX - padX,
+      y: minY - padY,
+      w: (maxX - minX) + padX * 2,
+      h: (maxY - minY) + padY * 2
+    };
   }
 
   function poly(points) {
@@ -206,7 +233,8 @@
       '<polygon points="22,78 86,52 150,78 86,104" fill="#F3E6D6"/>' +
       '<polygon points="86,104 150,78 150,112 86,138" fill="#E2CBB6"/>' +
       '<polygon points="22,78 86,104 86,138 22,112" fill="#D5BEA6"/>' +
-      '<rect x="58" y="18" width="74" height="36" rx="8" fill="#1B2744"/>' +
+      '<rect x="58" y="22" width="70" height="28" rx="8" fill="#F7F1E8"/>' +
+      '<rect x="58" y="22" width="70" height="28" rx="8" fill="none" stroke="#E7D3C0" stroke-width="1"/>' +
       '<circle cx="118" cy="92" r="10" fill="#FF5B02"/>' +
       '<circle cx="118" cy="92" r="6" fill="none" stroke="#fff" stroke-width="1.4"/>' +
       "</svg>";
@@ -383,7 +411,7 @@
       var w = proj(x, y);
       node.style.left = w.x + "px";
       node.style.top = w.y + "px";
-      node.style.zIndex = String(12 + Math.round((x + y) * 10));
+      node.style.zIndex = String(Math.round(w.y));
       sort.appendChild(node);
       return node;
     }
@@ -399,12 +427,12 @@
       var w = proj(x, y);
       node.style.left = w.x + "px";
       node.style.top = w.y + "px";
-      node.style.zIndex = String(12 + Math.round((x + y) * 10));
+      node.style.zIndex = String(Math.round(w.y));
       sort.appendChild(node);
     }
 
     addFurn(boardSvg(), 9.55, 1.55);
-    addFurn(coffeeSvg() + '<div class="ko-tag">Кофе</div>', COFFEE.x, COFFEE.y + 0.15);
+    addFurn(coffeeSvg(), COFFEE.x, COFFEE.y + 0.15);
     addFurn(sofaSvg(), 11.15, 7.35);
     addPlant(0.55, 7.55);
     addPlant(7.15, 8.05);
@@ -413,7 +441,7 @@
     var people = ROSTER.map(function (src, index) {
       var seat = { x: src.x + 0.22, y: src.y + 1.28 };
       addFurn(chairSvg(src.suit), seat.x, seat.y + 0.08);
-      var deskEl = addFurn(deskSvg(src.screen) + '<div class="ko-tag">' + src.desk + "</div>", src.x + 0.12, src.y + 0.88, "ko-desk");
+      var deskEl = addFurn(deskSvg(src.screen), src.x + 0.12, src.y + 0.88, "ko-desk");
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "ko-person";
@@ -430,6 +458,7 @@
         leads: src.leads,
         seat: seat,
         slot: index % SLOTS.length,
+        lane: 6.25 + (index % 3) * 0.38,
         x: seat.x,
         y: seat.y,
         tx: seat.x,
@@ -506,32 +535,7 @@
     var scale = 1;
     var bounds = null;
 
-    function measureBounds() {
-      var minX = 1e9;
-      var minY = 1e9;
-      var maxX = -1e9;
-      var maxY = -1e9;
-      var nodes = sort.querySelectorAll(".ko-furn, .ko-person");
-      for (var i = 0; i < nodes.length; i++) {
-        var n = nodes[i];
-        var x = parseFloat(n.style.left) || 0;
-        var y = parseFloat(n.style.top) || 0;
-        var up = n.classList.contains("ko-person") ? 168 : 180;
-        if (x - 78 < minX) minX = x - 78;
-        if (x + 88 > maxX) maxX = x + 88;
-        if (y - up < minY) minY = y - up;
-        if (y + 28 > maxY) maxY = y + 28;
-      }
-      return {
-        x: minX - 20,
-        y: minY - 28,
-        w: (maxX - minX) + 56,
-        h: (maxY - minY) + 64
-      };
-    }
-
-    var cashNode = addFurn(cashSvg() + '<div class="ko-cash-screen"><span data-cash>0 ₽</span></div><div class="ko-tag">Касса</div>', CASH.x, CASH.y + 0.35, "ko-cash");
-    var cashEl = cashNode.querySelector("[data-cash]");
+    var cashNode = addFurn(cashSvg(), CASH.x, CASH.y + 0.35, "ko-cash");
 
     var card = root.querySelector("[data-detail]");
     var cardName = card.querySelector(".ko-detail-name");
@@ -541,10 +545,14 @@
     var overlay = stage.querySelector("[data-overlay]");
 
     var ZONES = [
-      { t: "Рабочая зона", x: 1.35, y: 6.15 },
-      { t: "Операционная", x: 10.55, y: 5.55 },
-      { t: "Зона отдыха", x: 6.15, y: 8.45 }
+      { t: "Рабочая зона", x: 3.4, y: 7.85 },
+      { t: "Операционная", x: 10.85, y: 6.45 },
+      { t: "Зона отдыха", x: 8.4, y: 8.45 },
+      { t: "Касса", x: 11.05, y: 4.85 }
     ];
+    ROSTER.forEach(function (src) {
+      ZONES.push({ t: src.desk, x: src.x + 0.45, y: src.y + 0.15 });
+    });
     var zoneNodes = ZONES.map(function (z) {
       var mark = document.createElement("i");
       mark.className = "ko-mark";
@@ -565,6 +573,16 @@
       overlay.appendChild(bub);
       p.bub = bub;
     });
+    var cashChip = document.createElement("div");
+    cashChip.className = "ko-money";
+    cashChip.textContent = "0 ₽";
+    overlay.appendChild(cashChip);
+    var cashMark = document.createElement("i");
+    cashMark.className = "ko-mark";
+    var cashPt = proj(CASH.x + 0.15, CASH.y - 0.15);
+    cashMark.style.left = cashPt.x + "px";
+    cashMark.style.top = cashPt.y + "px";
+    sort.appendChild(cashMark);
 
     function openCard(p) {
       openPerson = p;
@@ -639,7 +657,7 @@
     function paintMoney() {
       var text = fmt(shown);
       if (incomeEl.textContent !== text) incomeEl.textContent = text;
-      if (cashEl.textContent !== text) cashEl.textContent = text;
+      if (cashChip.textContent !== text) cashChip.textContent = text;
     }
 
     function addReward(p) {
@@ -651,7 +669,7 @@
       pulse(leadsEl);
       pulse(doneEl);
       pulse(incomeEl);
-      pulse(cashEl);
+      pulse(cashChip);
     }
 
     function atTime(ms, fn) {
@@ -779,19 +797,21 @@
         for (var j = i + 1; j < people.length; j++) {
           var a = people[i];
           var b = people[j];
-          if (!a.moving && !b.moving) continue;
           var dx = a.x - b.x;
           var dy = a.y - b.y;
           var dist = Math.hypot(dx, dy) || 0.0001;
-          if (dist >= 0.46) continue;
-          var push = Math.min(0.03, (0.46 - dist) * 0.2);
+          if (dist >= 0.92) continue;
+          var push = Math.min(0.16, (0.92 - dist) * 0.45);
           var ux = dx / dist;
           var uy = dy / dist;
-          if (a.moving) {
+          var aSit = a.mode === "sit" && !a.moving;
+          var bSit = b.mode === "sit" && !b.moving;
+          if (aSit && bSit) continue;
+          if (!aSit) {
             a.x += ux * push;
             a.y += uy * push;
           }
-          if (b.moving) {
+          if (!bSit) {
             b.x -= ux * push;
             b.y -= uy * push;
           }
@@ -827,7 +847,8 @@
       p.prop = "coins";
       p.mode = "cash";
       p.bubble = "Несу в кассу";
-      walk(p, route(p, { x: CASH.x - 0.15, y: CASH.y + 1.05 }), function () {
+      var spot = SLOTS[p.slot];
+      walk(p, route(p, spot), function () {
         flyCoins(p);
         atTime(560, function () {
           addReward(p);
@@ -1024,7 +1045,7 @@
         var w = proj(p.x, p.y);
         p.el.style.left = w.x + "px";
         p.el.style.top = w.y + "px";
-        p.el.style.zIndex = String(40 + Math.round((p.x + p.y) * 10));
+        p.el.style.zIndex = String(Math.round(proj(p.x, p.y).y));
         p.el.classList.toggle("is-walk", !!p.moving && p.mode !== "sit");
         p.el.classList.toggle("is-sit", p.mode === "sit" && !p.moving);
         p.el.classList.toggle("is-folder", p.prop === "folder");
@@ -1058,14 +1079,28 @@
         var y = r.top + r.height / 2 - sr.top;
         z.el.style.left = x + "px";
         z.el.style.top = y + "px";
-        var w = z.el.offsetWidth || 90;
-        var h = z.el.offsetHeight || 16;
-        var left = x - w / 2;
-        if (left < 6) z.el.style.left = (6 + w / 2) + "px";
-        if (left + w > sr.width - 6) z.el.style.left = (sr.width - 6 - w / 2) + "px";
-        if (y - h / 2 < 6) z.el.style.top = (6 + h / 2) + "px";
-        if (y + h / 2 > sr.height - 6) z.el.style.top = (sr.height - 6 - h / 2) + "px";
       });
+      var cashR = cashMark.getBoundingClientRect();
+      cashChip.style.left = (cashR.left + cashR.width / 2 - sr.left) + "px";
+      cashChip.style.top = (cashR.top - sr.top - 28) + "px";
+      function torsoBox(el) {
+        var pr = el.getBoundingClientRect();
+        return { left: pr.left + 6, right: pr.right - 6, top: pr.top + 18, bottom: pr.bottom - 4 };
+      }
+      function nudgeOffPeople(el) {
+        for (var n = 0; n < 8; n++) {
+          var box = el.getBoundingClientRect();
+          var hit = false;
+          for (var i = 0; i < people.length; i++) {
+            if (boxesOverlap(box, torsoBox(people[i].el))) { hit = true; break; }
+          }
+          if (!hit) break;
+          var top = parseFloat(el.style.top) || 0;
+          el.style.top = (top + 14) + "px";
+        }
+      }
+      zoneNodes.forEach(function (z) { nudgeOffPeople(z.el); });
+      nudgeOffPeople(cashChip);
       var rank = { cash: 6, handoff: 5, coffee: 4, board: 3, walk: 2, sit: 1, ready: 0 };
       var chosen = people.slice().sort(function (a, b) {
         return (rank[b.mode] || 0) - (rank[a.mode] || 0);
@@ -1097,28 +1132,35 @@
           }
         }
       }
-      chosen.forEach(function (p) {
-        var w = p.bub.offsetWidth || 80;
-        var h = p.bub.offsetHeight || 24;
-        var x = parseFloat(p.bub.style.left) || 0;
-        var y = parseFloat(p.bub.style.top) || 0;
-        if (x - w / 2 < 8) p.bub.style.left = (8 + w / 2) + "px";
-        if (x + w / 2 > sr.width - 8) p.bub.style.left = (sr.width - 8 - w / 2) + "px";
-        if (y - h < 8) p.bub.style.top = (8 + h) + "px";
-        if (y > sr.height - 8) p.bub.style.display = "none";
-      });
+      function clampChip(el, pad) {
+        var w = el.offsetWidth || 70;
+        var h = el.offsetHeight || 22;
+        var x = parseFloat(el.style.left) || 0;
+        var y = parseFloat(el.style.top) || 0;
+        var above = el.classList.contains("ko-zone") ? h / 2 : h;
+        if (x - w / 2 < pad) el.style.left = (pad + w / 2) + "px";
+        if (x + w / 2 > sr.width - pad) el.style.left = (sr.width - pad - w / 2) + "px";
+        if (y - above < pad) el.style.top = (pad + above) + "px";
+        if (y + 8 > sr.height - pad) el.style.top = (sr.height - pad - 8) + "px";
+      }
+      chosen.forEach(function (p) { clampChip(p.bub, 8); });
+      zoneNodes.forEach(function (z) { clampChip(z.el, 6); });
+      clampChip(cashChip, 8);
     }
 
     function layout() {
       var w = stage.clientWidth;
       var h = stage.clientHeight;
       if (!w || !h) return;
-      if (!bounds) bounds = measureBounds();
+      if (!bounds) bounds = sceneBox();
       narrow = w < 740;
-      scale = Math.min(w / bounds.w, h / bounds.h);
+      var fit = narrow
+        ? Math.min(w / (bounds.w * 0.86), h / bounds.h)
+        : Math.min(w / bounds.w, h / bounds.h);
+      scale = fit * (narrow ? 1 : 1.16);
       var natural = 96 * scale;
       var pscale = 1;
-      if (natural < 70) pscale = Math.min(1.7, 78 / natural);
+      if (natural < 54) pscale = Math.min(1.35, 62 / natural);
       var ox = (w - bounds.w * scale) / 2 - bounds.x * scale;
       var oy = (h - bounds.h * scale) / 2 - bounds.y * scale;
       world.style.transform = "translate(" + ox + "px," + oy + "px) scale(" + scale + ")";

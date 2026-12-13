@@ -133,11 +133,16 @@ h1 { font-size: clamp(46px, 7.2vw, 124px); line-height: 0.9; max-width: 11ch; }
 
 .lead { max-width: 36em; margin: 18px 0 0; font-size: 18px; }
 
-.marquee { margin: 56px 28px 0; overflow: hidden; }
+.logo-grid {
+  margin-top: 36px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px 20px;
+  justify-items: center;
+  align-items: center;
+}
 
-.track { display: flex; width: max-content; animation: slide 56s linear infinite; }
-
-.set { display: flex; align-items: center; gap: 64px; padding-right: 64px; }
+.logo-grid .brandmark { max-width: 100%; justify-content: center; }
 
 .brandmark { color: var(--ink); display: inline-flex; align-items: center; flex: 0 0 auto; }
 
@@ -151,9 +156,7 @@ h1 { font-size: clamp(46px, 7.2vw, 124px); line-height: 0.9; max-width: 11ch; }
 
 .brandmark:hover { transform: scale(1.06); }
 
-@keyframes slide { to { transform: translate3d(-50%, 0, 0); } }
-
-.office .h2 { max-width: 8ch; }
+.office .h2 { max-width: 14ch; }
 
 .oa { margin-top: 36px; }
 
@@ -206,14 +209,18 @@ h1 { font-size: clamp(46px, 7.2vw, 124px); line-height: 0.9; max-width: 11ch; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   text-decoration: none;
-  background: transparent;
-  color: var(--ink);
-  box-shadow: inset 0 0 0 1px rgba(12, 13, 15, 0.35);
+  background: #2AABEE;
+  color: #fff;
   font: 600 15px/1 Montserrat, sans-serif;
 }
 
-.msg.max { color: var(--bl); box-shadow: inset 0 0 0 1px var(--bl); }
+.msg svg { width: 18px; height: 18px; display: block; flex: 0 0 auto; }
+
+.msg[data-msg="vk"] { background: #0077FF; }
+
+.msg[data-msg="max"] { background: #0092FC; }
 
 .qr { display: flex; gap: 16px; align-items: center; text-decoration: none; margin-top: 22px; }
 
@@ -235,7 +242,7 @@ h1 { font-size: clamp(46px, 7.2vw, 124px); line-height: 0.9; max-width: 11ch; }
   .nav { display: none; }
   .hdr { height: 60px; }
   .hdr-in, .wrap { width: min(100% - 72px, 1180px); }
-  .marquee { margin-left: 36px; margin-right: 36px; }
+  .logo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
   .hero { padding: 68px 0 56px; justify-content: center; }
   h1 { font-size: 32px; line-height: 1.08; max-width: 100%; }
   .deck { font-size: 15px; margin-top: 12px; }
@@ -244,8 +251,8 @@ h1 { font-size: clamp(46px, 7.2vw, 124px); line-height: 0.9; max-width: 11ch; }
   .lead-grid, .step { grid-template-columns: 1fr; }
   .step { gap: 6px; }
   .pin-sticky { min-height: 0; display: block; }
-  .marquee { margin-top: 36px; }
-  .set { gap: 40px; padding-right: 40px; }
+  .logo-grid .brandmark.icon svg { height: 32px; }
+  .logo-grid .brandmark.word svg { height: 18px; max-width: 100%; }
 }
 
 @media (max-width: 390px) {
@@ -256,8 +263,3 @@ h1 { font-size: clamp(46px, 7.2vw, 124px); line-height: 0.9; max-width: 11ch; }
   .msgs { flex-direction: column; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .track { animation: none; flex-wrap: wrap; width: auto; }
-  .marquee { margin-left: 0; margin-right: 0; }
-  .set + .set { display: none; }
-}

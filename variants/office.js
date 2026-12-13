@@ -24,10 +24,7 @@
 
   function room() {
     if (look === "b") {
-      return '<ellipse class="glow-floor" cx="600" cy="430" rx="520" ry="70"/>' +
-        '<rect class="win" x="180" y="48" width="280" height="150" rx="80"/>' +
-        '<rect class="win soft" x="760" y="70" width="200" height="110" rx="55"/>' +
-        seatsDesks("soft");
+      return seatsDesks("soft");
     }
     if (look === "c") {
       var grid = "";
@@ -131,7 +128,7 @@
       s.el.classList.add("work");
       place(s);
     });
-    if (detail) detail.textContent = "Сцена без движения. Нажмите на человека, чтобы прочитать роль.";
+    if (detail) detail.textContent = "Нажатие показывает, кто чем занят.";
     return;
   }
 

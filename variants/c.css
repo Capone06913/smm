@@ -117,6 +117,8 @@ h1 { font-size: clamp(64px, 11vw, 168px); line-height: 0.82; }
 
 .h2 { font-size: clamp(40px, 5vw, 80px); line-height: 0.88; }
 
+.steps-title { text-transform: none; }
+
 .lead { margin: 16px 0 0; max-width: 36em; font-size: 17px; }
 
 .gridlogos {
@@ -234,15 +236,20 @@ body.shot .gridlogos li { animation: none; opacity: 1; transform: none; }
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   text-decoration: none;
-  background: #fff;
-  color: var(--ink);
+  background: #2AABEE;
+  color: #fff;
   font: 750 14px/1 Montserrat, sans-serif;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-.msg.max { color: var(--bl); }
+.msg svg { width: 18px; height: 18px; display: block; flex: 0 0 auto; }
+
+.msg[data-msg="vk"] { background: #0077FF; }
+
+.msg[data-msg="max"] { background: #0092FC; color: #fff; }
 
 .qr { display: flex; gap: 14px; align-items: center; color: #fff; text-decoration: none; margin-top: 22px; }
 

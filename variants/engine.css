@@ -125,7 +125,7 @@ body[data-v="b"] .snake .glow { stroke-width: 12; opacity: 0.22; }
 body[data-v="b"] .snake .edge { opacity: 0.35; }
 body[data-v="c"] .snake .core { stroke-width: 2.6; }
 body[data-v="c"] .snake .glow { opacity: 0; }
-body[data-v="c"] .snake path { stroke-linejoin: miter; stroke-linecap: butt; }
+body[data-v="c"] .snake path { stroke-linejoin: round; stroke-linecap: round; }
 
 body.shot .hdr { position: absolute; }
 

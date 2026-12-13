@@ -128,7 +128,7 @@
       side = 1 - side;
     }
 
-    var kMul = variant === "c" ? 0.32 : variant === "b" ? 0.55 : 0.5;
+    var kMul = variant === "b" ? 0.55 : 0.5;
     var d = smooth(pts, kMul);
     track.setAttribute("d", d);
     drawn.forEach(function (pth) { pth.setAttribute("d", d); });
@@ -176,12 +176,17 @@
     var pt = core.getPointAtLength(dl);
     var pt2 = core.getPointAtLength(Math.min(L, dl + 4));
     var ang = Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * 180 / Math.PI - 90;
-    var rad = ang * Math.PI / 180;
-    var ext = (cw / 2) * Math.abs(Math.cos(rad)) + (ch / 2) * Math.abs(Math.sin(rad));
     var W = document.documentElement.clientWidth;
+    var inset = 14;
     var cx = pt.x;
-    if (cx - ext < 1) cx = ext + 1;
-    if (cx + ext > W - 1) cx = W - ext - 1;
+    if (cx < inset) cx = inset;
+    if (cx > W - inset) cx = W - inset;
+    if (pt.x > W - 48) {
+      ang = -90;
+      if (cx > W - 22) cx = W - 22;
+    } else if (pt.x < 48 && cx < 22) {
+      cx = 22;
+    }
     cur.setAttribute("transform", "translate(" + f(cx) + " " + f(pt.y) + ") rotate(" + ang.toFixed(1) + ")");
     cur.classList.toggle("pre", !reduce && dl < 6);
     nodes.forEach(function (n) { n.el.classList.toggle("on", dl >= n.len - 2); });

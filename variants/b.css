@@ -133,12 +133,6 @@ h1 { font-size: clamp(44px, 6.4vw, 104px); line-height: 0.96; }
 
 .oa-detail { min-height: 1.5em; margin: 10px 0 0; font: 560 17px/1.4 Montserrat, sans-serif; }
 
-.glow-floor { fill: rgba(12, 13, 15, 0.05); }
-
-.room-art .win { fill: rgba(11, 62, 233, 0.1); }
-
-.room-art .win.soft { fill: rgba(255, 91, 2, 0.12); }
-
 .room-art .desk { fill: #fff; }
 
 .person .body, .person .head, .person .leg, .person .arm { fill: var(--ink); stroke: none; }
@@ -219,13 +213,18 @@ h1 { font-size: clamp(44px, 6.4vw, 104px); line-height: 0.96; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   text-decoration: none;
-  background: #fff;
+  background: #2AABEE;
+  color: #fff;
   font: 600 15px/1 Montserrat, sans-serif;
-  box-shadow: 0 10px 30px rgba(12, 13, 15, 0.05);
 }
 
-.msg.max { color: var(--bl); }
+.msg svg { width: 18px; height: 18px; display: block; flex: 0 0 auto; }
+
+.msg[data-msg="vk"] { background: #0077FF; }
+
+.msg[data-msg="max"] { background: #0092FC; }
 
 .qr { display: flex; gap: 16px; align-items: center; justify-content: center; text-decoration: none; margin: 26px auto 0; max-width: 360px; }
 

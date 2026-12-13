@@ -1,0 +1,60 @@
+/* Вариант 1. Крупные карточки результата: скетч слева, смысл справа. Сетка 2×2. */
+body.v1 .stage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:clamp(10px,1.2vh,16px)}
+body.v1 .offer{
+  height:100%;
+  display:grid;
+  grid-template-columns:minmax(108px,28%) minmax(0,1fr);
+  gap:clamp(10px,1.2vw,16px);
+  padding:clamp(12px,1.4vh,18px);
+  min-height:0;
+}
+body.v1 .copy{display:flex;flex-direction:column;gap:6px;min-width:0;min-height:0;height:100%}
+body.v1 .points{gap:4px}
+body.v1 .footrow{margin-top:auto;padding-top:6px}
+body.v1 .go{width:100%}
+
+.viz{position:relative;border-radius:18px;background:#F6F2EC;overflow:hidden;min-height:0}
+.viz-feed .reel{display:flex;flex-direction:column;gap:8px;padding:10px;animation:reel 8s linear infinite}
+.viz-feed .post{background:#fff;border-radius:12px;padding:8px;display:grid;grid-template-columns:22px 1fr;gap:6px;align-items:center;border:1px solid rgba(12,13,15,.06)}
+.viz-feed img,.viz-feed svg{width:22px;height:22px;border-radius:6px;display:block}
+.viz-feed i{display:block;height:6px;border-radius:6px;background:#E7E1D8}
+.viz-feed i.s{width:68%;margin-top:4px}
+@keyframes reel{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+
+.viz-find{padding:12px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.viz-find .q{display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:8px 10px;border:1px solid rgba(12,13,15,.08);font:600 12px/1 Inter,sans-serif}
+.viz-find .mag{width:14px;height:14px;border:2px solid #0B3EE9;border-radius:50%;position:relative;flex:0 0 14px}
+.viz-find .mag:after{content:"";position:absolute;width:6px;height:2px;background:#0B3EE9;right:-5px;bottom:-1px;transform:rotate(40deg);border-radius:2px}
+.viz-find .hit{height:28px;border-radius:10px;background:#fff;border:1px solid rgba(12,13,15,.06);position:relative;overflow:hidden}
+.viz-find .hit:before{content:"";position:absolute;left:8px;right:30%;top:11px;height:6px;border-radius:6px;background:#E7E1D8}
+.viz-find .hit.on{box-shadow:inset 3px 0 0 #FF5B02}
+.viz-find .hit.on:after{content:"";position:absolute;left:8px;width:46%;top:11px;height:6px;border-radius:6px;background:#0B3EE9;animation:seek 2.4s ease-in-out infinite}
+@keyframes seek{0%{width:12%}50%{width:62%}100%{width:12%}}
+
+.viz-map{background:
+  linear-gradient(rgba(12,13,15,.05) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(12,13,15,.05) 1px,transparent 1px),
+  #F6F2EC;
+  background-size:18px 18px;
+}
+.viz-map .pin{position:absolute;left:50%;top:42%;width:28px;height:28px;margin:-20px 0 0 -14px;animation:bob 2.6s ease-in-out infinite}
+.viz-map .pulse{position:absolute;left:50%;top:42%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:rgba(255,91,2,.35);animation:ping 2.6s ease-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes ping{0%{transform:scale(.6);opacity:.7}100%{transform:scale(2.4);opacity:0}}
+
+.viz-stack{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.viz-stack .chip{width:70%;height:28px;border-radius:10px;background:#fff;border:1px solid rgba(12,13,15,.06);display:flex;align-items:center;gap:6px;padding:0 8px;font:700 11px/1 Inter,sans-serif;animation:settle 3.2s ease-in-out infinite}
+.viz-stack .chip:nth-child(2){animation-delay:-1s}
+.viz-stack .chip:nth-child(3){animation-delay:-2s}
+.viz-stack img,.viz-stack svg{width:16px;height:16px;border-radius:4px;flex:0 0 16px}
+@keyframes settle{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+
+@media (max-width:1023px){
+  body.v1 .stage{grid-template-columns:1fr;grid-template-rows:none;gap:14px}
+  body.v1 .offer{height:auto;grid-template-columns:1fr;padding:16px}
+  body.v1 .viz{height:132px}
+  body.v1 .res,body.v1 .points li{min-height:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .reel,.pin,.pulse,.hit.on:after,.viz-stack .chip{animation:none !important}
+}

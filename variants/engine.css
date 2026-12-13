@@ -117,17 +117,14 @@ a { color: inherit; }
 
 .snake .cur.pre { opacity: 0; }
 
-body.snake-on main > section .rise {
-  opacity: 0;
-  transform: translate3d(0, 28px, 0);
-  transition: transform 0.9s cubic-bezier(0.16, 0.84, 0.32, 1), opacity 0.9s ease;
-}
-
-body.snake-on main > section.snake-seen .rise,
-body.shot main > section .rise {
-  opacity: 1;
-  transform: none;
-}
+body[data-v="a"] .snake .core { stroke-width: 1.6; }
+body[data-v="a"] .snake .glow { stroke-width: 7; opacity: 0.1; }
+body[data-v="a"] .snake .edge { stroke-width: 4; }
+body[data-v="b"] .snake .core { stroke-width: 3.2; }
+body[data-v="b"] .snake .glow { stroke-width: 16; opacity: 0.2; }
+body[data-v="c"] .snake .core { stroke-width: 2.6; }
+body[data-v="c"] .snake .glow { opacity: 0; }
+body[data-v="c"] .snake path { stroke-linejoin: miter; stroke-linecap: butt; }
 
 body.shot .hdr { position: absolute; }
 

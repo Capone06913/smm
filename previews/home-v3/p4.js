@@ -1,7 +1,9 @@
 /* Вариант 4: кинетическая типографика. «ПРОБЛЕМЫ» на весь экран, буквы — 3D-карточки на пружинах: отталкиваются
    и наклоняются за курсором (на телефоне — за пальцем). При прокрутке буквы разлетаются, между ними пролетают боли,
    буквы переворачиваются в «РЕШЕНИЯ» и собираются на оранжевой плашке под логотипом KLIQ.
-   Финальные места букв сняты с настоящего текста (с кернингом), поэтому слово встаёт ровно. */
+   Финальные места букв сняты с настоящего текста (с кернингом), поэтому слово встаёт ровно.
+   Боли влетают и встают столбиком, потом сцена держит их около экрана прокрутки и только затем уходит в «РЕШЕНИЯ».
+   Длины участков в svh (SEG) обязаны совпадать с высотой секции в p4.css. */
 (function(){
   var K = window.KP;
   K.v['4'] = function(el){
@@ -12,11 +14,15 @@
     var fly = el.querySelectorAll('.pf'), ans = el.querySelectorAll('.p4-ans .sol'), ansBox = el.querySelector('.p4-ans');
     var hint = el.querySelector('.p4-hint'), flyBox = el.querySelector('.p4-fly');
     var TA = ma.textContent, TB = mb.textContent, TILT = -1.5, DEG = Math.PI/180;
-    var W = 0, H = 0, FA = 100, FB = 80, A = [], B = [], S = [], fw = [], fy = [], FW = 0;
-    var kA = 0, kTo = 0, kX = 0, qTop = 0, qX = 0, qFrom = 0, qFromX = 0;
-    var SC_D = [[.07,.15,-62],[.93,.11,78],[.17,.87,-115],[.84,.86,44],[.43,.07,128],[.97,.5,-76],[.03,.5,96],[.6,.94,-38]];
-    var SC_M = [[.1,.12,-62],[.88,.1,78],[.14,.9,-115],[.86,.88,44],[.5,.06,128],[.92,.52,-76],[.06,.48,96],[.55,.96,-38]];
-    var i, k;
+    var W = 0, H = 0, FA = 100, FB = 80, A = [], B = [], S = [], fx = [], fy = [], FD = 0, FDY = 0;
+    var kA = 0, kTo = 0, kX = 0, kTop = 0, qTop = 0, qX = 0, qFrom = 0, qFromX = 0;
+    /* буквы разлетаются к краям: середину кадра занимают боли */
+    var SC_D = [[.07,.15,-62],[.93,.11,78],[.13,.93,-115],[.86,.92,44],[.3,.05,128],[.97,.5,-76],[.03,.5,96],[.56,.95,-38]];
+    var SC_M = [[.08,.1,-62],[.92,.1,78],[.08,.92,-115],[.92,.92,44],[.27,.11,128],[.64,.93,-76],[.36,.93,96],[.73,.11,-38]];
+    /* сцена: влёт 0→.4, удержание болей, переход .4→1, удержание решений (svh прокрутки) */
+    var SEG_D = [70, 100, 110, 35], SEG_M = [60, 90, 95, 30], HOLD = .4, VMAX = .55;
+    var FROT = [1.2, -.7, -1.1, .9, -.6];
+    var qs = -1, i, k;
 
     var L = [];
     for(i = 0; i < TA.length; i++){
@@ -47,6 +53,23 @@
       var r = document.createRange(); r.selectNodeContents(node);
       return r.getBoundingClientRect().width;
     }
+    /* перенесённая строка оставляет блок во всю ширину — ужимаем плашку до самой длинной строки */
+    function fitBox(node){
+      var tf = node.style.transform;
+      node.style.width = ''; node.style.transform = 'none';
+      var r = document.createRange(), x0 = 1e9, x1 = -1e9, tops = {};
+      node.childNodes.forEach(function(tn){
+        if(tn.nodeType !== 3) return;
+        r.selectNodeContents(tn);
+        [].forEach.call(r.getClientRects(), function(b){ if(b.width){ x0 = Math.min(x0, b.left); x1 = Math.max(x1, b.right); tops[Math.round(b.top)] = 1; } });
+      });
+      if(Object.keys(tops).length > 1){
+        var cs = getComputedStyle(node), w = x1 - x0;
+        if(cs.boxSizing === 'border-box') w += parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
+        node.style.width = Math.ceil(w + 1) + 'px';
+      }
+      node.style.transform = tf;
+    }
     function chars(node, faces){
       var r = document.createRange(), er = el.getBoundingClientRect(), out = [], n = 0;
       node.childNodes.forEach(function(tn){
@@ -69,6 +92,7 @@
       /* плашка (слово + поля + тень) целиком в кадре */
       FB = Math.floor(Math.min(m ? W/5.8 : Math.min(W/8.4, H*.19), (W*.92 - 10)*100/(wb + 44)));
       el.style.setProperty('--fa', FA + 'px');
+      for(k = 0; k < ans.length; k++) fitBox(ans[k]);
 
       var agap = m ? 26 : Math.max(26, H*.05), klH, klW, ansH, PH, over, total;
       for(var n = 0; n < 8; n++){
@@ -106,36 +130,62 @@
       ansBox.style.top = (pT + PH + agap) + 'px';
 
       S = (m ? SC_M : SC_D).map(function(f){ return { x: f[0]*W, y: f[1]*H, r: f[2] }; });
-      FW = flyBox.clientWidth;
-      var bands = m ? [.24,.38,.52,.66,.8] : [.2,.35,.5,.65,.8];
-      fw = []; fy = [];
-      for(k = 0; k < fly.length; k++){ fw.push(fly[k].offsetWidth); fy.push(bands[k]*H - fly[k].offsetHeight/2); }
+      /* боли встают столбиком между «Знакомые» сверху и нижним рядом букв, лесенкой влево-вправо */
+      var ox = el.getBoundingClientRect().left - flyBox.getBoundingClientRect().left;
+      var side = m ? 0 : W*.08, zig = m ? 0 : Math.min(48, W*.04);
+      var rTop = Math.max(kH + (m ? 22 : 30), H*(m ? .17 : .13)), rBot = Math.min(H*(m ? .85 : .86), H*.92 - FA*.25 - 10), band = (rBot - rTop)/fly.length;
+      FD = m ? 0 : Math.min(170, W*.13); FDY = m ? 34 : 0;
+      fx = []; fy = [];
+      for(k = 0; k < fly.length; k++){
+        fitBox(fly[k]);
+        var w = fly[k].offsetWidth, room = W - 2*side - w;
+        var off = (k % 2 ? 1 : -1)*Math.min(zig, Math.max(0, room/2));
+        fx.push(ox + (W - w)/2 + off);
+        fy.push(rTop + band*(k + .5) - fly[k].offsetHeight/2);
+      }
+      kTop = 0;
       L.forEach(function(l, j){ if(!l.init){ l.x.x = l.x.t = A[j].x; l.y.x = l.y.t = A[j].y; l.init = true; } });
     }
 
-    function frame(p, t, dt){
+    /* прокрутка → время сцены с двумя площадками удержания */
+    function scene(p){
+      var s = K.mobile() ? SEG_M : SEG_D, R = s[0] + s[1] + s[2] + s[3], u = p*R;
+      if(u < s[0]) return HOLD*u/s[0];
+      u -= s[0] + s[1];
+      if(u < 0) return HOLD;
+      return u < s[2] ? HOLD + (1 - HOLD)*u/s[2] : 1;
+    }
+    function onScreen(){ var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }
+
+    function frame(p0, t, dt){
       if(!A.length) return;
       var live = !K.reduce;
       ptr.vx *= Math.pow(.02, dt); ptr.vy *= Math.pow(.02, dt);
-      var swap = clamp((p - .33)/.07);
-      var pk = ease(clamp((p - .66)/.1));
-      var xo = clamp((p - .46)/.1), mv = ease(clamp((p - .5)/.2));
+      /* быстрый щелчок колеса или рывок тачпада не проматывает фазы: время сцены идёт не быстрее VMAX в секунду */
+      var qt = scene(p0);
+      if(qs < 0 || !live || !onScreen()) qs = qt;
+      else qs += Math.max(-VMAX*dt, Math.min(VMAX*dt, qt - qs));
+      var p = qs;
+      var swap = clamp((p - .47)/.07);
+      var pk = ease(clamp((p - .77)/.08));
+      var xo = clamp((p - .55)/.08), mv = ease(clamp((p - .57)/.15));
       var ko = clamp(1 - xo*2), qo = clamp(xo*2 - 1);
+      var ky = lerp(kA, kTop, ease(clamp((p - .04)/.16)));
       kick.style.opacity = ko.toFixed(3);
       kick.style.visibility = ko > 0 ? '' : 'hidden';
-      kick.style.transform = 'translate3d(' + kX.toFixed(1) + 'px,' + lerp(kA, kTo, mv).toFixed(1) + 'px,0) rotate(-1.5deg)';
+      kick.style.transform = 'translate3d(' + kX.toFixed(1) + 'px,' + lerp(ky, kTo, mv).toFixed(1) + 'px,0) rotate(-1.5deg)';
       kliq.style.opacity = qo.toFixed(3);
-      kliq.style.transform = 'translate3d(' + lerp(qFromX, qX, mv).toFixed(1) + 'px,' + lerp(qFrom, qTop, mv).toFixed(1) + 'px,0) rotate(-1.5deg) scale(' + (.7 + .3*K.back(qo)).toFixed(4) + ')';
+      kliq.style.transform = 'translate3d(' + lerp(qFromX, qX, mv).toFixed(1) + 'px,' + lerp(qFrom - kA + ky, qTop, mv).toFixed(1) + 'px,0) rotate(-1.5deg) scale(' + (.7 + .3*K.back(qo)).toFixed(4) + ')';
       el.classList.toggle('lit', pk > .55);
-      hint.style.opacity = (1 - clamp(p/.06)).toFixed(3);
+      hint.style.opacity = (1 - clamp(p/.05)).toFixed(3);
       plq.style.transform = 'rotate(' + TILT + 'deg) scaleX(' + pk.toFixed(4) + ')';
       plq.style.opacity = pk > 0 ? 1 : 0;
 
       var flip = K.smooth(swap)*180;
       for(i = 0; i < L.length; i++){
         var l = L[i];
-        var e1 = ease(clamp((p - .08 - i*.012)/.24));
-        var e2 = i < TB.length ? ease(clamp((p - .46 - i*.022)/.22)) : 0;
+        var e1 = ease(clamp((p - .05 - i*.012)/.2));
+        var e2 = i < TB.length ? ease(clamp((p - .55 - i*.02)/.2)) : 0;
         var a = A[i], s = S[i], b = B[i] || s;
         var amp = Math.min(e1, 1 - e2);
         var x, y, rot;
@@ -170,20 +220,30 @@
         if(i >= TB.length) l.el.style.opacity = (1 - swap).toFixed(3);
       }
 
+      /* боль влетает со своей стороны с пружинным доводом, стоит, затем улетает дальше по ходу движения */
       for(k = 0; k < fly.length; k++){
-        var st = .12 + k*.06, q = clamp((p - st)/.3), dir = k % 2 ? 1 : -1;
-        var fx = dir < 0 ? lerp(FW + 40, -fw[k] - 40, q) : lerp(-fw[k] - 40, FW + 40, q);
-        fly[k].style.opacity = q > 0 && q < 1 ? 1 : 0;
-        fly[k].style.transform = 'translate3d(' + fx.toFixed(1) + 'px,' + fy[k].toFixed(1) + 'px,0) rotate(' + (dir*(k % 3 - 1)*2.5).toFixed(1) + 'deg)';
+        var dir = k % 2 ? 1 : -1;
+        var qi = clamp((p - .1 - k*.04)/.14), qx = clamp((p - .41 - k*.02)/.09);
+        var bi = K.back(qi), bx = qx*qx, hold = Math.min(qi, 1 - qx);
+        var px = fx[k] - dir*FD*(1 - bi) + dir*FD*1.2*bx;
+        var py = fy[k] + FDY*(1 - bi) - FDY*bx;
+        var pr = FROT[k] - dir*6*(1 - bi) + dir*4*bx;
+        if(live){ py += Math.sin(t*1.1 + k*1.3)*3*hold; pr += Math.sin(t*.8 + k*2.1)*.5*hold; }
+        var fo = Math.min(clamp(qi*2.2), 1 - clamp(qx*1.4));
+        fly[k].style.opacity = fo.toFixed(3);
+        fly[k].style.visibility = fo > 0 ? 'visible' : 'hidden';
+        fly[k].style.transform = 'translate3d(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px,0) rotate(' + pr.toFixed(2) + 'deg) scale(' + (.9 + .1*bi - .06*bx).toFixed(4) + ')';
       }
       var ROT = [.6, -1, .8];
       for(k = 0; k < ans.length; k++){
-        var aq = clamp((p - .76 - k*.05)/.12);
+        var aq = clamp((p - .83 - k*.04)/.09);
         var sc = aq > 0 ? .8 + .2*K.back(aq) : .8;
         ans[k].style.opacity = aq > 0 ? Math.min(1, aq*2.5).toFixed(3) : 0;
         ans[k].style.transform = 'translateY(' + ((1 - K.out(aq))*60).toFixed(1) + 'px) rotate(' + (ROT[k] + (1 - aq)*8*(k % 2 ? 1 : -1)).toFixed(2) + 'deg) scale(' + sc.toFixed(4) + ')';
       }
     }
-    return { layout: layout, frame: frame, live: true };
+    /* у варианта своя высота секции — пусть змейка и остальная страница перемерятся */
+    function remeasure(){ qs = -1; window.dispatchEvent(new Event('resize')); }
+    return { layout: layout, frame: frame, live: true, enter: remeasure, leave: remeasure };
   };
 })();

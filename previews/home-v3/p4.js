@@ -131,7 +131,7 @@
       var kk = clamp(kkS.x);
       kick.style.opacity = kk.toFixed(3);
       kick.style.transform = 'translate3d(0,' + ((1 - kk)*-24).toFixed(1) + 'px,0) rotate(-2deg) scale(' + (.86 + .14*kkS.x).toFixed(4) + ')';
-      plS.t = clamp((p - .595)/.17); step(plS, 150, 17, dt);
+      plS.t = clamp((p - .615)/.16); step(plS, 150, 17, dt);
       var pg = clamp(plS.x, 0, 1.2);
       plq.style.opacity = pg > .01 ? 1 : 0;
       plq.style.transform = 'rotate(' + TILT + 'deg) scale(' + Math.max(0, plS.x).toFixed(4) + ',' + Math.min(1, .75 + .5*Math.max(0, plS.x)).toFixed(4) + ')';

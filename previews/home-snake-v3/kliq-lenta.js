@@ -239,7 +239,7 @@
     fs = narrow ? Math.round(hw*1.42*2)/2 : Math.round(hw*0.72);
     // если что-то из секции (рамка, подсказка, декор) заходит в полосу ленты, на вертикали рядом с ней текста нет
     list.forEach(function(sec, i){
-      var x0 = xs[side[i]] - hw - 2, x1 = xs[side[i]] + hw + 2;
+      var x0 = xs[side[i]] - hw + 1, x1 = xs[side[i]] + hw - 1;
       secs[i].busy = [].some.call(sec.querySelectorAll('*'), function(e){
         var r = e.getBoundingClientRect();
         return r.width > 0 && r.height > 0 && r.width < VW*0.9 && r.right > x0 && r.left < x1;

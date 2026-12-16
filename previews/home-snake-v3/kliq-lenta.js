@@ -630,8 +630,7 @@
       var d = drift(sl, scrollY), alP = 0;
       for(var ui = 0; ui < sl.units.length; ui++, alP = al){
         var u = sl.units[ui], t0 = u.off + d, t1 = t0 + u.w;
-        var sEnd = Math.max(sAt(sl, sl.f ? sl.len - t0 : t0), sAt(sl, sl.f ? sl.len - t1 : t1));
-        var al = reduce ? 1 : smooth((head - sEnd - hw*0.6)/(hw*2.4));
+        var al = reduce ? 1 : smooth(u.al || 0);
         if(al <= 0.01) continue;
         var gl = u.dot && alP > 0.01 ? u.g.concat([{dx: -fs*1.1, dot: 1}]) : u.g;
         for(var gi = 0; gi < gl.length; gi++){
@@ -736,8 +735,8 @@
       amp = Math.max(-1.2, Math.min(1.2, amp));
       phase += dt*(1.6 + 4.5*Math.abs(amp));
       busy = busy || Math.abs(amp) > 0.004 || Math.abs(ampV) > 0.004 || Math.abs(vs) > 2;
-      if(!busy) busy = fading();
     }
+    if(!reduce && fadeStep(dt)) busy = true;
     if(CUR){
       var span = narrow ? 30 : 56;
       cursorK = smooth((head - (TOTAL - span))/span);
@@ -749,17 +748,19 @@
     if(busy) raf = requestAnimationFrame(frame); else last = 0;
   }
 
-  // фраза ещё проявляется — продолжаем рисовать
-  function fading(){
+  // фраза проявляется целиком за долю секунды, когда голова прошла её конец; в покое она либо видна полностью, либо скрыта
+  function fadeStep(dt){
+    var moving = false;
     for(var si = 0; si < slots.length; si++){
       var sl = slots[si], d = drift(sl, scrollY);
       for(var ui = 0; ui < sl.units.length; ui++){
         var u = sl.units[ui], s = Math.max(sAt(sl, sl.f ? sl.len - u.off - d : u.off + d), sAt(sl, sl.f ? sl.len - u.off - u.w - d : u.off + u.w + d));
-        var x = (head - s - hw*0.6)/(hw*2.4);
-        if(x > 0 && x < 1) return true;
+        var t = head - s > hw*1.8 ? 1 : 0;
+        if(u.al === undefined) u.al = t;
+        else if(u.al !== t){ u.al = t ? Math.min(1, u.al + dt/0.32) : Math.max(0, u.al - dt/0.32); moving = true; }
       }
     }
-    return false;
+    return moving;
   }
 
   function kick(){ if(!raf) raf = requestAnimationFrame(frame); }

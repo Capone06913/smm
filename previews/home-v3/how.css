@@ -1,0 +1,86 @@
+/* «Как мы приводим клиентов»: шаги — строки-плашки, курсор по очереди кликает по ним (механика варианта 1 блока проблем).
+   Блок закреплён (sticky) на короткий ход прокрутки: шаг 1 — на подъезде, шаги 2–4 — по одному щелчку колеса.
+   Ход прокрутки (330px на ПК, 390px на телефоне) согласован с порогами в how.js. */
+
+#how .hw-rows{
+  position:relative;list-style:none;margin:clamp(12px,calc(2.6vh / var(--z,1)),34px) 0 0;padding:0;
+  display:flex;flex-direction:column;align-items:flex-start;gap:clamp(12px,calc(2.3vh / var(--z,1)),28px);
+}
+#how .hw-row{display:flex;align-items:center;gap:clamp(16px,2vw,28px);max-width:100%;will-change:transform}
+#how .hw-row:nth-child(2){margin-left:4%}
+#how .hw-row:nth-child(3){margin-left:8%}
+#how .hw-row:nth-child(4){margin-left:12%}
+#how .hw-flip{flex:none;perspective:1400px}
+#how .hw-in{position:relative;transform-style:preserve-3d;will-change:transform}
+#how .hw-a,#how .hw-b{
+  box-sizing:border-box;display:flex;align-items:center;gap:.42em;
+  font:900 clamp(22px,calc(3.6vh / var(--z,1)),36px)/1.08 Montserrat,sans-serif;letter-spacing:-.02em;white-space:nowrap;
+  padding:.3em .58em .36em;border:3px solid var(--ink);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+}
+#how .hw-a i,#how .hw-b i{font:800 .5em/1 Montserrat,sans-serif;font-style:normal;letter-spacing:0;opacity:.8}
+/* до клика шаг — бледный контур; подсветка растёт, пока курсор подлетает */
+#how .hw-a{
+  position:absolute;inset:0;color:rgba(12,13,15,.34);border:2.5px dashed rgba(12,13,15,.32);
+  background:linear-gradient(rgba(255,91,2,.2),rgba(255,91,2,.2)) no-repeat 0 0/calc(var(--sel,0) * 100%) 100%,rgba(255,255,255,.55);
+}
+#how .hw-b{position:relative;box-shadow:5px 5px 0 var(--ink);transform:rotateX(180deg) rotate(var(--tl,0deg))}
+#how .hw-b.c1,#how .hw-b.c4{background-color:#fff;color:var(--ink)}
+#how .hw-b.c1 i,#how .hw-b.c4 i{color:var(--or);opacity:1}
+#how .hw-b.c2{background-color:var(--or);color:#fff;--tl:-1deg}
+#how .hw-b.c3{background-color:var(--bl);color:#fff;--tl:.8deg}
+#how .hw-b.c4{--tl:-.6deg}
+#how .hw-b.c1{--tl:.6deg}
+/* блик по плашке в момент клика */
+#how .hw-b{
+  background-image:linear-gradient(105deg,transparent 36%,rgba(255,255,255,.62) 50%,transparent 64%);
+  background-size:260% 100%;background-position:130% 0;background-repeat:no-repeat;
+}
+#how .hw-b.c1,#how .hw-b.c4{background-image:linear-gradient(105deg,transparent 36%,rgba(11,62,233,.18) 50%,transparent 64%)}
+#how .hw-b.gl{animation:p1gl .85s cubic-bezier(.2,.7,.2,1) .04s both}
+#how .hw-d{
+  margin:0;max-width:30em;font:500 clamp(14px,calc(1.7vh / var(--z,1)),17px)/1.38 Inter,sans-serif;color:#3d4046;
+  opacity:var(--rv,1);transform:translateX(calc((1 - var(--rv,1)) * -14px));
+}
+#how .kcur{width:clamp(34px,calc(5.2vh / var(--z,1)),52px)}
+#how .p1-sel{border-radius:6px}
+/* без скрипта шаги сразу показаны готовыми */
+#how:not(.hw-js) .hw-a,#how:not(.hw-js) .kcur{display:none}
+#how:not(.hw-js) .hw-b{transform:rotate(var(--tl,0deg))}
+
+@media (min-width:1024px){
+  body.home > section#how.sec{display:block;padding:0;height:calc(var(--slot) + 330px / var(--zs));overflow:visible}
+  body.home > section#how > .wrap.hw{
+    position:sticky;top:calc(var(--hdr) / var(--zs));box-sizing:border-box;height:var(--slot);
+    padding:clamp(12px,calc(1.6vh / var(--z,1)),28px) 56px;display:flex;flex-direction:column;justify-content:center;
+  }
+  body.home #how .lead{max-width:46em;margin-bottom:0}
+  body.home #how .hw-d{max-width:24em}
+  body.home #how .fl-hint{margin-top:clamp(10px,calc(2vh / var(--z,1)),20px)}
+}
+
+@media (max-width:1023px){
+  body.home > section#how.sec{display:block;padding:0;height:calc(100svh - var(--hdr) + 390px);overflow:visible}
+  body.home > section#how > .wrap.hw{
+    position:sticky;top:var(--hdr);box-sizing:border-box;height:calc(100svh - var(--hdr));
+    padding:16px 16px 16px;display:flex;flex-direction:column;justify-content:flex-start;
+  }
+  body.home #how .h2{margin-bottom:8px}
+  body.home #how .lead{font-size:15px;line-height:1.35;margin:0}
+  #how .hw-rows{margin-top:12px;gap:10px;width:100%}
+  #how .hw-row{flex-direction:column;align-items:flex-start;gap:6px;margin-left:0 !important}
+  #how .hw-a,#how .hw-b{font-size:clamp(19px,5.6vw,23px);border-width:2.5px}
+  #how .hw-b{box-shadow:4px 4px 0 var(--ink)}
+  #how .hw-d{font-size:14px;line-height:1.33}
+  #how .kcur{width:38px}
+  #how .p1-sel{border-width:2px}
+  #how .p1-sel b{width:11px;height:11px;border-width:2px}
+  body.home #how .fl-hint{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;
+    margin-top:12px;padding:8px 10px;font-size:13px;line-height:1.25;
+  }
+  body.home #how .fl-hint b{grid-column:2;grid-row:1;font-size:18px}
+  body.home #how .fl-hint > span:first-child{grid-column:1;grid-row:1}
+  body.home #how .fl-hint > span:nth-of-type(2){grid-column:1;grid-row:2}
+  body.home #how .fl-hint em{grid-column:2;grid-row:2;justify-self:end;padding:6px 9px}
+}

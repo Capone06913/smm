@@ -369,7 +369,7 @@
     window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(relayout, 120); });
 
     var q = new URLSearchParams(location.search).get('problems');
-    setV(/^[1-5]$/.test(q || '') ? q : '1');
+    setV(/^[1-5]$/.test(q || '') ? q : '4');
     if(document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
     window.addEventListener('load', relayout);
   };

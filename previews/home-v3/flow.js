@@ -1,4 +1,4 @@
-/* Порядок блоков главной: ?flow=1/2/3, без параметра — текущий порядок.
+/* Порядок блоков главной: ?flow=2/3, без параметра — порядок 1.
    Запускается до problems.js и до змейки: змейка строит путь по блокам в порядке DOM,
    #lead должен оставаться последним блоком. */
 (function(){
@@ -47,20 +47,19 @@
   };
 
   var q = new URLSearchParams(location.search);
-  var f = q.get('flow');
+  var f = FLOWS[q.get('flow')] ? q.get('flow') : '1';
   var flow = FLOWS[f];
   var $ = function(id){ return document.getElementById(id); };
 
   document.querySelectorAll('.flowswitch a').forEach(function(a){
     var n = a.getAttribute('data-f'), u = new URL(location.href);
-    if(n === '0') u.searchParams.delete('flow'); else u.searchParams.set('flow', n);
+    if(n === '1') u.searchParams.delete('flow'); else u.searchParams.set('flow', n);
     u.hash = '';
     a.href = u.pathname + u.search;
-    if((flow ? f : '0') === n) a.className = 'on';
+    if(f === n) a.className = 'on';
   });
 
   var offer = $('offer');
-  if(!flow){ if(offer) offer.remove(); return; }
 
   document.body.setAttribute('data-flow', f);
   ['services', 'price'].forEach(function(id){ var e = $(id); if(e) e.remove(); });

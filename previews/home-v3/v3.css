@@ -1,4 +1,4 @@
-/* Только первый экран и блок «Знакомые проблемы». Остальной сайт как на main. */
+/* Первый экран. Блок «Знакомые проблемы» — в problems.css. Остальной сайт как на main. */
 
 .hdr .logo img.bb{height:36px;width:auto;display:block}
 .ic.vc{padding:0;overflow:hidden;background:#fff}
@@ -6,7 +6,7 @@
 
 @media (min-width:1024px){
   body.home .hero{
-    height:calc(100svh - var(--hdr) - 32px);
+    height:calc(100svh - var(--hdr));
     overflow:hidden;
   }
   body.home .hero-in{padding:clamp(10px,1.6vh,24px) 28px}
@@ -22,23 +22,14 @@
   body.home .hero .cta .btn{padding:clamp(14px,1.8vh,20px) 28px;font-size:clamp(16px,1.9vh,20px)}
   body.home .hero .ic{width:clamp(68px,9.4vh,104px);height:clamp(68px,9.4vh,104px)}
 
-  body.home #problems .h2{font-size:clamp(46px,6.4vh,68px);margin:0 0 clamp(10px,1.4vh,18px)}
-  body.home #problems .mark{padding:.02em .2em .04em}
-  body.home #problems .three{margin-top:clamp(14px,2vh,28px);gap:clamp(16px,1.6vw,28px)}
-  body.home #problems .card{padding:clamp(26px,3.6vh,48px)}
-  body.home #problems .tag{font-size:16px;padding:10px 14px}
-  body.home #problems .three h3{font-size:clamp(28px,3.8vh,42px);line-height:1.12;margin:16px 0 12px}
-  body.home #problems .three p{font-size:clamp(18px,2.2vh,22px);line-height:1.4}
-  body.home #problems .note{font-size:16px}
 }
 
 @media (max-width:1023px){
-  body.home{--bar:44px;--hdr:67px}
-  body.home .draftbar{box-sizing:border-box;height:var(--bar);display:flex;align-items:center;justify-content:center;padding:6px 12px;overflow:visible;white-space:normal}
+  body.home{--hdr:67px}
   body.home .hdr > .wrap{height:64px}
   body.home .hero{
     box-sizing:border-box;
-    height:calc(100svh - var(--hdr) - var(--bar));
+    height:calc(100svh - var(--hdr));
     min-height:0;
     display:flex;
     align-items:center;
@@ -60,10 +51,4 @@
   body.home .note-s{margin-top:8px;font-size:12px}
   .hdr .logo img.bb{height:28px}
 
-  body.home #problems{padding:56px 0 64px}
-  body.home #problems .h2{font-size:40px;line-height:1.05}
-  body.home #problems .three h3{font-size:26px;line-height:1.15;margin:10px 0 8px}
-  body.home #problems .three p{font-size:17px;line-height:1.4}
-  body.home #problems .card{padding:26px}
-  body.home #problems .tag{font-size:14px;padding:8px 12px}
 }

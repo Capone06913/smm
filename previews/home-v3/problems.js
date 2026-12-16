@@ -12,6 +12,35 @@
   K.mobile = function(){ return window.innerWidth < 1024; };
   K.rnd = function(a, b){ return a + Math.random()*(b - a); };
   K.f = function(n){ return n.toFixed(2); };
+  K.sp = function(x){ return { x: x, v: 0, t: x }; };
+  K.step = function(s, k, c, dt){
+    if(K.reduce || dt > .2){ s.x = s.t; s.v = 0; return s.x; }
+    var n = Math.max(1, Math.ceil(dt*240)), h = dt/n;
+    for(var i = 0; i < n; i++){ s.v += (-k*(s.x - s.t) - c*s.v)*h; s.x += s.v*h; }
+    return s.x;
+  };
+  K.odo = function(box, digits){
+    var cols = [];
+    box.textContent = '';
+    for(var c = 0; c < digits; c++){
+      var d = document.createElement('span'); d.className = 'od';
+      var col = document.createElement('span'); col.className = 'oc';
+      for(var n = 0; n < 10; n++){ var s = document.createElement('span'); s.textContent = n; col.appendChild(s); }
+      d.appendChild(col); box.appendChild(d); cols.push(col);
+    }
+    var val = -1;
+    return function(v){
+      v = Math.max(0, Math.round(v));
+      if(v === val) return;
+      val = v;
+      var str = String(v), lead = digits - str.length;
+      for(var c = 0; c < digits; c++){
+        var ch = c < lead ? 0 : +str[c - lead];
+        cols[c].style.transform = 'translateY(' + (-ch*10) + '%)';
+        cols[c].parentNode.classList.toggle('hid', c < lead && c < digits - 1);
+      }
+    };
+  };
 
   var clamp = K.clamp, ease = K.ease, smooth = K.smooth, lerp = K.lerp;
 

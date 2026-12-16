@@ -1,91 +1,32 @@
-/* Вариант 2: «живой экран». Уведомления сыплются и дрожат (простая физика), их можно хватать и смахивать,
-   экран наклоняется за мышью; прокрутка схлопывает хаос в порядок, график рисуется вверх, счётчики крутятся. */
+/* Вариант 2: продуктовый дашборд. В хаосе виджеты сбиты с сетки и вздрагивают, вспыхивают тревоги, график падает,
+   уведомления копятся аккуратной стопкой. Прокрутка: камера отъезжает, виджеты на пружинах встают в сетку, график рисуется вверх.
+   Уведомления смахиваются, на графике — подсказка по наведению, панель наклоняется за мышью. */
 (function(){
   var K = window.KP;
   K.v['2'] = function(el){
-    var clamp = K.clamp, ease = K.ease, lerp = K.lerp, rnd = K.rnd;
-    var dash = el.querySelector('.p2-dash'), layer = el.querySelector('.p2-layer'), chart = el.querySelector('.p2-chart');
-    var svg = chart.querySelector('svg'), lc = chart.querySelector('.lc'), ac = chart.querySelector('.ac');
-    var lu = chart.querySelector('.lu'), au = chart.querySelector('.au'), dot = chart.querySelector('.p2-dot');
-    var list = el.querySelectorAll('.p2-list li'), kpis = el.querySelectorAll('.kpi'), kpiBox = el.querySelector('.p2-kpis');
-    var MAIN = [
-      ['0 заявок за неделю', 'Новая заявка из поста'],
-      ['Что постить сегодня?', 'Пост по плану вышел'],
-      ['Охваты есть — заявок нет', 'Видно, какой пост привёл клиента'],
-      ['Откуда пришёл клиент?', 'Отчёт недели готов'],
-      ['Опять пропустили неделю', 'План на месяц утверждён'],
-      ['Отзыв в Картах без ответа', 'Ответили на отзыв в Картах']
-    ];
-    var NOISE = ['Срочно!', 'Где пост?', 'Нет идей', 'Опять тишина', 'Кто ответит?'];
-    var G = 1500, W = 0, H = 0, slots = [];
-    var ns = [];
+    var clamp = K.clamp, ease = K.ease, lerp = K.lerp, rnd = K.rnd, sp = K.sp, step = K.step;
+    var dash = el.querySelector('.p2-dash'), grid = el.querySelector('.db-grid');
+    var ws = el.querySelectorAll('.db-grid .w'), list = el.querySelectorAll('.p2-list li');
+    var ch = el.querySelector('.ch'), plot = el.querySelector('.plot'), svg = plot.querySelector('svg');
+    var lc = svg.querySelector('.lc'), ac = svg.querySelector('.ac'), lu = svg.querySelector('.lu'), au = svg.querySelector('.au');
+    var gc = svg.querySelector('.gc'), clipR = svg.querySelector('#p2cr rect');
+    var dc = plot.querySelectorAll('.dc i'), du = plot.querySelectorAll('.du i'), hd = plot.querySelector('.hd');
+    var xl = plot.querySelector('.xl'), tip = plot.querySelector('.tip'), tipD = tip.querySelector('span'), tipV = tip.querySelector('b');
+    var fdc = el.querySelector('.fd-c'), fdo = el.querySelectorAll('.fd-o .ev'), fd = el.querySelector('.fd');
+    var tbox = el.querySelector('.db-toasts');
 
-    function mk(cls, html){ var d = document.createElement('div'); d.className = cls; d.innerHTML = html; layer.appendChild(d); return d; }
-    MAIN.forEach(function(m, i){
-      var d = mk('p2-n', '<div class="in"><i class="p2-ic"></i><span class="tw"><span class="c">' + m[0] + '</span><span class="o">' + m[1] + '</span></span></div>');
-      ns.push({ el: d, main: true, i: i });
-    });
-    NOISE.forEach(function(t, i){
-      var d = mk('p2-n noise', '<div class="in"><i class="p2-ic"></i><span>' + t + '</span></div>');
-      ns.push({ el: d, main: false, i: i });
-    });
-    ns.forEach(function(n, k){
-      n.x = 0; n.y = -200; n.vx = 0; n.vy = 0; n.r = 0; n.vr = 0; n.r0 = 0; n.a = 1; n.rest = 0; n.life = 3;
-      n.ox = 0; n.oy = 0; n.ovx = 0; n.ovy = 0; n.drag = false; n.fly = false; n.delay = k*.22; n.shake = false; n.ok = null;
-      n.el.setAttribute('data-k', k);
-    });
+    var DAYS = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье'];
+    var VC = [3, 3, 2, 2, 1, 1, 0], VU = [0, 1, 1, 2, 2, 3, 3];
+    function vy(v){ return 176 - v*37.5; }
+    function word(n){ var a = n % 10, b = n % 100; return n + (a === 1 && b !== 11 ? ' заявка' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? ' заявки' : ' заявок'); }
 
-    /* одометры */
-    var odo = [];
-    kpis.forEach(function(k){
-      var box = k.querySelector('.odo'), cols = [];
-      for(var c = 0; c < 2; c++){
-        var d = document.createElement('span'); d.className = 'dg';
-        var col = document.createElement('span'); col.className = 'col';
-        for(var n = 0; n < 10; n++){ var s = document.createElement('span'); s.textContent = n; col.appendChild(s); }
-        d.appendChild(col); box.appendChild(d); cols.push(col);
-      }
-      odo.push({ el: k, cols: cols, val: -1 });
-    });
-    function setOdo(o, v){
-      if(o.val === v) return;
-      o.val = v;
-      var t = Math.floor(v/10), u = v % 10;
-      o.cols[0].style.transform = 'translateY(' + (-t*10) + '%)';
-      o.cols[1].style.transform = 'translateY(' + (-u*10) + '%)';
-      o.cols[0].parentNode.classList.toggle('z', t === 0);
-      o.el.classList.remove('bump'); void o.el.offsetWidth; o.el.classList.add('bump');
-    }
+    var odos = [], ODO_C = [[2, 3], [7, 9], [1, 1]], ODO_U = [12, 0, 5], odoClock = 0;
+    ws.forEach(function(w, i){ var o = w.querySelector('.odo'); if(o) odos.push(K.odo(o, 2)); });
 
-    function respawn(n, first){
-      n.x = rnd(0, Math.max(1, W - n.w));
-      n.y = -n.h - rnd(10, 160);
-      n.vx = rnd(-90, 90); n.vy = rnd(0, 120);
-      n.r = rnd(-25, 25); n.vr = rnd(-120, 120); n.r0 = rnd(-9, 9);
-      n.floor = Math.max(0, Math.min(H - n.h - 4, H*rnd(.38, .95) - n.h));
-      n.life = rnd(1.6, 4.2); n.rest = 0; n.a = 1; n.fly = false;
-      if(!first) n.delay = rnd(.1, .9);
-    }
-    function layout(){
-      W = layer.clientWidth; H = layer.clientHeight;
-      ns.forEach(function(n){ n.w = n.el.offsetWidth; n.h = n.el.offsetHeight; });
-      var start = H*.47, hs = [];
-      for(var r = 0; r < 3; r++) hs.push(Math.max(ns[r*2].h, ns[r*2+1].h));
-      var gap = Math.max(6, Math.min(26, (H - start - hs[0] - hs[1] - hs[2])/3)), y = start;
-      slots = [];
-      for(r = 0; r < 3; r++){ slots.push([0, y], [W - ns[r*2+1].w, y]); y += hs[r] + gap; }
-      ns.forEach(function(n){ if(n.y < -100 || n.x > W) respawn(n, true); else n.floor = Math.min(n.floor, H - n.h - 4); });
-      var pts = [[0,175],[100,160],[200,150],[300,120],[400,95],[500,60],[600,30]];
-      lu.setAttribute('d', path(pts));
-      au.setAttribute('d', path(pts) + 'L600 220L0 220Z');
-      upLen = lu.getTotalLength();
-      svgTop = parseFloat(getComputedStyle(svg).top) || 0;
-      if(K.reduce){ ns.forEach(function(n){ n.delay = 0; }); }
-    }
-    var upLen = 1, svgTop = 26;
-    var NS = 'http://www.w3.org/2000/svg', cp = document.createElementNS(NS, 'clipPath'), cr = document.createElementNS(NS, 'rect');
-    cp.setAttribute('id', 'p2clip'); cr.setAttribute('x', 0); cr.setAttribute('y', 0); cr.setAttribute('height', 220); cr.setAttribute('width', 0);
-    cp.appendChild(cr); svg.insertBefore(cp, svg.firstChild); au.setAttribute('clip-path', 'url(#p2clip)');
+    /* ---------- график ---------- */
+    var PW = 1, PH = 1, ptsU = [], noise = [], nT = [], nClock = 0, dropClock = 2;
+    for(var k = 0; k < 7; k++){ noise.push(sp(0)); nT.push(0); ptsU.push([k*100, vy(VU[k])]); }
+    var dsU = []; for(k = 0; k < 7; k++) dsU.push(sp(0));
     function path(pts){
       var d = 'M' + pts[0][0] + ' ' + pts[0][1].toFixed(1);
       for(var k = 1; k < pts.length; k++){
@@ -94,169 +35,293 @@
       }
       return d;
     }
-
-    /* перетаскивание */
-    var drag = null;
-    layer.addEventListener('pointerdown', function(e){
-      var t = e.target.closest('.p2-n'); if(!t) return;
-      var n = ns[+t.getAttribute('data-k')];
-      drag = { n: n, id: e.pointerId, sx: e.clientX, sy: e.clientY, bx: n.ox, by: n.oy, h: [{ x: e.clientX, y: e.clientY, t: performance.now() }] };
-      n.drag = true; n.ovx = n.ovy = 0;
-      t.classList.add('grab');
-      try { t.setPointerCapture(e.pointerId); } catch(_){}
-      if(e.pointerType === 'mouse') e.preventDefault();
-      K.kick();
-    });
-    function move(e){
-      if(!drag || e.pointerId !== drag.id) return;
-      var n = drag.n;
-      n.ox = drag.bx + e.clientX - drag.sx; n.oy = drag.by + e.clientY - drag.sy;
-      drag.h.push({ x: e.clientX, y: e.clientY, t: performance.now() });
-      if(drag.h.length > 6) drag.h.shift();
-    }
-    function up(e){
-      if(!drag || e.pointerId !== drag.id) return;
-      var n = drag.n, h = drag.h, a = h[0], b = h[h.length - 1], dt = Math.max(16, b.t - a.t)/1000;
-      var vx = e.type === 'pointercancel' ? 0 : (b.x - a.x)/dt, vy = e.type === 'pointercancel' ? 0 : (b.y - a.y)/dt;
-      vx = Math.max(-2600, Math.min(2600, vx)); vy = Math.max(-2600, Math.min(2600, vy));
-      n.drag = false; n.el.classList.remove('grab');
-      if(n.b > .5){ n.ovx = vx; n.ovy = vy; }
-      else {
-        n.x += n.ox; n.y += n.oy; n.ox = n.oy = 0;
-        n.vx = vx; n.vy = vy; n.vr = vx*.06; n.rest = 0; n.a = 1;
-        n.fly = Math.abs(vx) > 650 || vy < -900;
+    function curveY(pts, x){
+      var i = Math.min(5, Math.max(0, Math.floor(x/100))), a = pts[i], b = pts[i+1];
+      var u = clamp((x - a[0])/(b[0] - a[0])), lo = 0, hi = 1, t = u;
+      for(var n = 0; n < 14; n++){
+        t = (lo + hi)/2;
+        var bx = 1.5*(1-t)*(1-t)*t + 1.5*(1-t)*t*t + t*t*t;
+        if(bx < u) lo = t; else hi = t;
       }
-      drag = null;
+      return a[1]*((1-t)*(1-t)*(1-t) + 3*(1-t)*(1-t)*t) + b[1]*(3*(1-t)*t*t + t*t*t);
     }
-    layer.addEventListener('pointermove', move);
-    layer.addEventListener('pointerup', up);
-    layer.addEventListener('pointercancel', up);
+    lu.setAttribute('d', path(ptsU));
+    au.setAttribute('d', path(ptsU) + 'L600 200L0 200Z');
+    function px(x){ return x/600*PW; }
+    function py(y){ return y/200*PH; }
 
-    /* наклон */
-    var hover = false, mx = 0, my = 0, tx = 0, ty = 0;
+    var tipW = 120, tipH = 50, hover = -1, tipX = sp(0), tipY = sp(0), tipO = sp(0), xlO = sp(0), curTip = -1;
+    ch.addEventListener('pointermove', function(e){
+      var r = plot.getBoundingClientRect();
+      hover = Math.round(clamp((e.clientX - r.left)/r.width)*6); K.kick();
+    });
+    ch.addEventListener('pointerleave', function(){ hover = -1; });
+
+    /* ---------- виджеты, камера, наклон ---------- */
+    var OFF = [[9, 10, -1.4], [-8, -9, 1.1], [-10, 12, -1], [8, 14, .7], [-10, -10, 1.2]];
+    var wsp = [];
+    ws.forEach(function(){ wsp.push({ x: sp(0), y: sp(0), r: sp(0), kick: rnd(.3, 1) }); });
+    var cam = { s: sp(1.035), x: sp(0), y: sp(8), r: sp(-.4) };
+    var tilt = { x: sp(0), y: sp(0) }, mx = 0, my = 0, over = false, alClock = .6;
     el.addEventListener('pointermove', function(e){
       if(e.pointerType !== 'mouse') return;
       var r = dash.getBoundingClientRect();
-      mx = Math.max(-1, Math.min(1, ((e.clientX - r.left)/r.width - .5)*2));
-      my = Math.max(-1, Math.min(1, ((e.clientY - r.top)/r.height - .5)*2));
-      hover = true; K.kick();
+      mx = clamp((e.clientX - r.left)/r.width)*2 - 1; my = clamp((e.clientY - r.top)/r.height)*2 - 1;
+      over = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      K.kick();
     });
-    el.addEventListener('pointerleave', function(){ hover = false; });
+    el.addEventListener('pointerleave', function(){ over = false; });
 
-    var noise = [0,0,0,0,0,0,0], nT = [0,0,0,0,0,0,0], nClock = 0, kClock = 0, shakeAt = 1.5, lastOrd = -1;
-    var DOWN = [60,80,70,110,130,150,175];
+    /* ---------- лента событий ---------- */
+    var EVC = [
+      ['Отзыв без ответа', 'Яндекс Карты · второй день'], ['Пост не вышел', 'График сорван'],
+      ['Охваты есть, а заявок нет', 'Непонятно, что не так'], ['Откуда пришёл клиент?', 'Источник неизвестен'],
+      ['Нет плана на неделю', 'Что публикуем завтра?'], ['Клиент ждёт ответа', 'Сообщение без ответа'],
+      ['Опять пропустили пост', 'Третья неделя без графика']
+    ];
+    var feed = [], evk = 0, evClock = 0, RH = 52, MAXR = 8;
+    function addEv(){
+      var m = EVC[evk++ % EVC.length];
+      var d = document.createElement('div');
+      d.className = 'ev new';
+      d.innerHTML = '<i class="ei"></i><span class="et"><b>' + m[0] + '</b><span>' + m[1] + '</span></span><s>сейчас</s>';
+      fdc.insertBefore(d, fdc.firstChild);
+      feed.forEach(function(f){ f.s.textContent = f.age++ ? f.age*2 + ' мин' : '1 мин'; });
+      var it = { el: d, y: sp(-RH*.6), o: sp(0), s: d.querySelector('s'), age: 0 };
+      feed.unshift(it);
+    }
+    var fo = []; fdo.forEach(function(){ fo.push({ y: sp(14), o: sp(0) }); });
 
-    function step(n, dt){
-      if(n.delay > 0){ n.delay -= dt; n.a = 0; if(n.delay <= 0){ n.a = 1; } return; }
-      n.vy += G*dt; n.x += n.vx*dt; n.y += n.vy*dt; n.r += n.vr*dt;
-      if(n.fly){
-        if(n.x < -n.w - 60 || n.x > W + 60 || n.y > H + 80 || n.y < -H) respawn(n);
-        n.shake = false; return;
-      }
-      if(n.x < 0){ n.x = 0; n.vx = -n.vx*.5; }
-      if(n.x > W - n.w){ n.x = W - n.w; n.vx = -n.vx*.5; }
-      if(n.y >= n.floor){
-        n.y = n.floor;
-        if(n.vy > 160){ n.vy = -n.vy*.34; n.vx *= .7; n.vr = -n.vr*.5; }
-        else { n.vy = 0; n.vx *= Math.pow(.02, dt); n.vr *= Math.pow(.02, dt); n.rest += dt; }
-        n.r += (n.r0 - n.r)*Math.min(1, dt*5);
-      }
-      n.shake = n.rest > .15;
-      if(n.rest > n.life){ n.a -= dt*3; if(n.a <= 0) respawn(n); }
+    /* ---------- уведомления ---------- */
+    var TC = [
+      ['Отзыв в Картах без ответа', 'Клиент ждёт ответа второй день'], ['Пост не вышел', 'Вторая неделя без графика'],
+      ['Охваты есть, а заявок нет', 'Непонятно, какой пост работает'], ['Откуда пришёл клиент?', 'Источник заявки неизвестен'],
+      ['Что публикуем завтра?', 'Плана на неделю нет']
+    ];
+    var TU = [
+      ['Новая заявка', 'из поста «Акция недели»'], ['Пост вышел по плану', '«Как мы работаем» · 10:00'],
+      ['Ответили на отзыв', 'Яндекс Карты'], ['Отчёт недели готов', 'Видно, какой пост привёл клиента']
+    ];
+    var toasts = [], tk = 0, tClock = .4, mode = -1, drag = null;
+    function addToast(okMode){
+      var m = okMode ? TU[tk++ % TU.length] : TC[tk++ % TC.length];
+      var d = document.createElement('div');
+      d.className = 'ts' + (okMode ? ' okt' : '');
+      d.innerHTML = '<i class="ei"></i><span class="tx"><b>' + m[0] + '</b><span>' + m[1] + '</span></span><s>сейчас</s>';
+      tbox.appendChild(d);
+      var t = { el: d, x: sp(0), y: sp(46), s: sp(.9), o: sp(0), r: 0, gone: false, vx: 0, delay: 0 };
+      toasts.unshift(t);
+      var live = toasts.filter(function(q){ return !q.gone; });
+      if(live.length > 4) dismiss(live[live.length - 1], 0, 0);
+    }
+    function dismiss(t, vx, delay){
+      if(t.gone) return;
+      t.gone = true; t.delay = delay || 0;
+      t.vx = vx || 0; t.o.t = 0;
+      if(!vx){ t.y.t = t.y.x - 16; t.s.t = .9; }
+    }
+    function flush(){ var n = 0; toasts.forEach(function(t){ if(!t.gone) dismiss(t, 1500, n++*.07); }); }
+    tbox.addEventListener('pointerdown', function(e){
+      var d = e.target.closest('.ts'); if(!d) return;
+      var t = null; for(var i = 0; i < toasts.length; i++) if(toasts[i].el === d) t = toasts[i];
+      var front = toasts.filter(function(q){ return !q.gone; })[0];
+      if(!t || t !== front) return;
+      drag = { t: t, id: e.pointerId, sx: e.clientX, sy: e.clientY, bx: t.x.x, h: [{ x: e.clientX, t: performance.now() }] };
+      d.classList.add('grab');
+      try { d.setPointerCapture(e.pointerId); } catch(_){}
+      if(e.pointerType === 'mouse') e.preventDefault();
+      K.kick();
+    });
+    tbox.addEventListener('pointermove', function(e){
+      if(!drag || e.pointerId !== drag.id) return;
+      var t = drag.t, dx = e.clientX - drag.sx;
+      t.x.x = t.x.t = drag.bx + dx; t.x.v = 0;
+      t.dy = (e.clientY - drag.sy)*.2;
+      drag.h.push({ x: e.clientX, t: performance.now() }); if(drag.h.length > 6) drag.h.shift();
+    });
+    function up(e){
+      if(!drag || e.pointerId !== drag.id) return;
+      var t = drag.t, h = drag.h, a = h[0], b = h[h.length - 1];
+      var vx = e.type === 'pointercancel' ? 0 : (b.x - a.x)/Math.max(.016, (b.t - a.t)/1000);
+      t.el.classList.remove('grab'); t.dy = 0;
+      var w = tbox.clientWidth;
+      if(Math.abs(t.x.x) > w*.3 || Math.abs(vx) > 650) dismiss(t, (vx || t.x.x)*1 > 0 ? Math.max(1100, vx) : Math.min(-1100, vx), 0);
+      else { t.x.t = 0; t.x.v = vx*.2; }
+      drag = null;
+    }
+    tbox.addEventListener('pointerup', up);
+    tbox.addEventListener('pointercancel', up);
+
+    function layout(){
+      PW = plot.clientWidth; PH = plot.clientHeight;
+      RH = K.mobile() ? 44 : (window.innerHeight < 800 ? 48 : 52);
+      MAXR = Math.max(2, Math.ceil(fd.clientHeight/RH));
+      fdo.forEach(function(e, i){ e.style.top = (i*RH) + 'px'; });
+      if(K.reduce && !toasts.length) addToast(true);
     }
 
     function frame(p, t, dt){
-      var ord = clamp((p - .3)/.2);
-      var live = !K.reduce;
-      el.style.setProperty('--x', K.smooth(clamp((p - .42)/.2)).toFixed(3));
+      var live = !K.reduce, mob = K.mobile(), M = mob ? .5 : 1;
+      var okNow = p > .5;
+      el.style.setProperty('--x', K.smooth(clamp((p - .42)/.16)).toFixed(3));
       el.style.setProperty('--o', ease(clamp((p - .44)/.16)).toFixed(3));
-      el.classList.toggle('ok', p > .52);
+      el.classList.toggle('ok', okNow);
       for(var i = 0; i < list.length; i++) list[i].style.setProperty('--k', ease(clamp((p - .06 - i*.11)/.13)).toFixed(3));
+      var chaos = 1 - clamp((p - .3)/.25);
 
-      /* наклон и «дыхание» экрана */
-      var calm = clamp((p - .35)/.3);
-      var gx = hover ? mx : Math.sin(t*.7)*.35*(1 - calm), gy = hover ? my : Math.cos(t*.55)*.25*(1 - calm);
-      var kk = Math.min(1, dt*6); tx += (gx - tx)*kk; ty += (gy - ty)*kk;
-      var sh = 0;
-      if(live && calm < 1){
-        shakeAt -= dt;
-        if(shakeAt < -.28) shakeAt = rnd(1.8, 3.4);
-        if(shakeAt < 0) sh = Math.sin(t*95)*5*(1 - calm);
+      /* камера */
+      var bc = ease(clamp((p - .28)/.3));
+      cam.s.t = lerp(1.035, 1, bc); cam.x.t = 0; cam.y.t = lerp(8, 0, bc)*M; cam.r.t = lerp(-.4, 0, bc);
+      if(live && chaos > .3 && Math.random() < dt*.9){ cam.x.v += rnd(-40, 40)*chaos; cam.y.v += rnd(-30, 30)*chaos; }
+      step(cam.s, 90, 19, dt); step(cam.x, 90, 15, dt); step(cam.y, 90, 15, dt); step(cam.r, 90, 15, dt);
+      grid.style.transform = 'translate3d(' + cam.x.x.toFixed(2) + 'px,' + cam.y.x.toFixed(2) + 'px,0) scale(' + cam.s.x.toFixed(4) + ') rotate(' + cam.r.x.toFixed(3) + 'deg)';
+
+      /* виджеты */
+      for(i = 0; i < ws.length; i++){
+        var w = wsp[i], o = OFF[i], b = ease(clamp((p - .34 - i*.045)/.2));
+        w.x.t = o[0]*(1 - b)*M; w.y.t = o[1]*(1 - b)*M; w.r.t = o[2]*(1 - b);
+        if(live && b < .5){
+          w.kick -= dt;
+          if(w.kick <= 0){ w.kick = rnd(.5, 1.4); w.x.v += rnd(-140, 140)*M; w.y.v += rnd(-110, 110)*M; w.r.v += rnd(-14, 14); }
+        }
+        step(w.x, 170, 13, dt); step(w.y, 170, 13, dt); step(w.r, 170, 13, dt);
+        ws[i].style.transform = 'translate3d(' + w.x.x.toFixed(2) + 'px,' + w.y.x.toFixed(2) + 'px,0) rotate(' + w.r.x.toFixed(3) + 'deg)';
       }
-      var br = live ? 1 + Math.sin(t*2.1)*.004*(1 - calm) : 1;
-      dash.style.transform = 'perspective(1400px) rotateY(' + (tx*7).toFixed(2) + 'deg) rotateX(' + (-ty*5).toFixed(2) + 'deg) translateX(' + sh.toFixed(1) + 'px) scale(' + br.toFixed(4) + ')';
-      chart.style.transform = 'translate(' + (-tx*8).toFixed(1) + 'px,' + (-ty*6).toFixed(1) + 'px)';
-      kpiBox.style.transform = 'translate(' + (tx*4).toFixed(1) + 'px,0)';
+      if(live && chaos > .5){
+        alClock -= dt;
+        if(alClock <= 0){
+          alClock = rnd(.5, 1.1);
+          var aw = ws[Math.floor(Math.random()*ws.length)];
+          aw.classList.remove('al'); void aw.offsetWidth; aw.classList.add('al');
+        }
+      }
 
-      /* график */
-      nClock -= dt;
-      if(nClock <= 0 && live){ nClock = rnd(.12, .32); for(var k = 0; k < 7; k++) nT[k] = rnd(-24, 24); }
-      var pts = [];
+      /* наклон панели */
+      var idle = live ? 1 : 0;
+      tilt.y.t = over ? mx*4.5 : Math.sin(t*.6)*1.4*idle;
+      tilt.x.t = over ? -my*3.2 : Math.cos(t*.5)*.9*idle;
+      step(tilt.x, 110, 14, dt); step(tilt.y, 110, 14, dt);
+      dash.style.transform = 'perspective(1800px) rotateX(' + tilt.x.x.toFixed(3) + 'deg) rotateY(' + tilt.y.x.toFixed(3) + 'deg)';
+
+      /* график: хаос */
+      if(live){
+        nClock -= dt;
+        if(nClock <= 0){ nClock = rnd(.14, .34); for(var k = 0; k < 7; k++) nT[k] = rnd(-10, 10); }
+        dropClock -= dt;
+        if(dropClock <= 0){ dropClock = rnd(1.6, 2.8); for(k = 0; k < 7; k++) noise[k].v += rnd(50, 140); }
+      }
+      var ptsC = [];
       for(k = 0; k < 7; k++){
-        noise[k] += (nT[k] - noise[k])*Math.min(1, dt*14);
-        pts.push([k*100, Math.max(8, Math.min(212, DOWN[k] + noise[k]*(1 - ord)))]);
+        noise[k].t = nT[k]*chaos;
+        step(noise[k], 160, 12, dt);
+        ptsC.push([k*100, Math.max(10, Math.min(196, vy(VC[k]) + noise[k].x*chaos))]);
       }
-      var fadeC = clamp((p - .3)/.12), draw = ease(clamp((p - .38)/.36));
-      lc.setAttribute('d', path(pts));
-      ac.setAttribute('d', path(pts) + 'L600 220L0 220Z');
-      lc.style.opacity = (1 - fadeC).toFixed(3); ac.style.opacity = ((1 - fadeC)*.1).toFixed(3);
-      lu.style.strokeDashoffset = (1 - draw).toFixed(4);
-      lu.style.opacity = draw > 0 ? 1 : 0;
-      au.style.opacity = draw > 0 ? .13 : 0;
-      cr.setAttribute('width', (600*draw).toFixed(1));
-      var sw = chart.clientWidth, shh = chart.clientHeight - svgTop, dp;
-      if(draw > .01){ var pt = lu.getPointAtLength(upLen*draw); dp = [pt.x, pt.y]; dot.classList.add('up'); }
-      else { dp = pts[6]; dot.classList.remove('up'); }
-      dot.style.transform = 'translate(' + (dp[0]/600*sw).toFixed(1) + 'px,' + (svgTop + dp[1]/220*shh).toFixed(1) + 'px)';
+      var fadeC = ease(clamp((p - .32)/.12));
+      if(fadeC < 1){
+        var dC = path(ptsC);
+        lc.setAttribute('d', dC); ac.setAttribute('d', dC + 'L600 200L0 200Z');
+      }
+      gc.style.opacity = (1 - fadeC).toFixed(3);
+      gc.style.transform = 'translateY(' + (fadeC*14).toFixed(1) + 'px)';
+      for(k = 0; k < 7; k++){
+        dc[k].style.opacity = (1 - fadeC).toFixed(3);
+        dc[k].style.transform = 'translate3d(' + px(ptsC[k][0]).toFixed(1) + 'px,' + (py(ptsC[k][1]) + fadeC*PH*.07).toFixed(1) + 'px,0)';
+      }
+
+      /* график: рост */
+      var rw = ease(clamp((p - .42)/.32)), hx = rw*600;
+      clipR.setAttribute('width', (hx + 10).toFixed(1));
+      for(k = 0; k < 7; k++){
+        dsU[k].t = hx >= k*100 - 2 && rw > 0 ? 1 : 0;
+        step(dsU[k], 380, 18, dt);
+        du[k].style.transform = 'translate3d(' + px(ptsU[k][0]).toFixed(1) + 'px,' + py(ptsU[k][1]).toFixed(1) + 'px,0) scale(' + Math.max(0, dsU[k].x).toFixed(3) + ')';
+      }
+      var hdO = rw > 0 && rw < .995 ? 1 : 0;
+      hd.style.opacity = hdO;
+      if(hdO) hd.style.transform = 'translate3d(' + px(hx).toFixed(1) + 'px,' + py(curveY(ptsU, hx)).toFixed(1) + 'px,0)';
+
+      /* подсказка */
+      var ti = hover;
+      if(ti < 0 && rw >= .995 && !mob) ti = 6;
+      if(ti >= 0 && !okNow && fadeC > .5) ti = -1;
+      if(ti >= 0 && okNow && rw*600 < ti*100 - 2) ti = -1;
+      tipO.t = ti >= 0 ? 1 : 0; xlO.t = ti >= 0 && hover >= 0 ? 1 : 0;
+      if(ti >= 0){
+        var vv = okNow ? VU[ti] : VC[ti], yy = okNow ? ptsU[ti][1] : ptsC[ti][1];
+        if(ti !== curTip || tip.dataset.m !== String(okNow)){
+          tipD.textContent = DAYS[ti]; tipV.textContent = word(vv); tip.dataset.m = String(okNow);
+          tipW = tip.offsetWidth; tipH = tip.offsetHeight;
+          if(curTip < 0){ tipX.x = px(ti*100); tipY.x = py(yy); }
+          curTip = ti;
+        }
+        tipX.t = px(ti*100); tipY.t = py(yy);
+      } else curTip = -1;
+      step(tipX, 260, 26, dt); step(tipY, 260, 26, dt); step(tipO, 300, 30, dt); step(xlO, 300, 30, dt);
+      var tw = tipW, tx = Math.max(tw/2, Math.min(PW - tw/2, tipX.x));
+      tip.style.opacity = clamp(tipO.x).toFixed(3);
+      tip.style.transform = 'translate3d(' + (tx - tw/2).toFixed(1) + 'px,' + (tipY.x - tipH - 14).toFixed(1) + 'px,0) scale(' + (.94 + .06*clamp(tipO.x)).toFixed(3) + ')';
+      xl.style.opacity = (clamp(xlO.x)*.9).toFixed(3);
+      xl.style.transform = 'translateX(' + tipX.x.toFixed(1) + 'px)';
+      for(k = 0; k < 7; k++){ du[k].classList.toggle('act', k === ti && okNow); dc[k].classList.toggle('act', k === ti && !okNow); }
+
+      /* лента */
+      var fadeF = ease(clamp((p - .36)/.12));
+      fdc.style.opacity = (1 - fadeF).toFixed(3);
+      if(live && p < .44){ evClock -= dt; if(evClock <= 0){ evClock = rnd(.8, 1.5); addEv(); } }
+      if(!live && !feed.length){ for(k = 0; k < 4; k++) addEv(); }
+      for(i = feed.length - 1; i >= 0; i--){
+        var f = feed[i];
+        f.y.t = i*RH; f.o.t = i < MAXR ? 1 : 0;
+        step(f.y, 260, 26, dt); step(f.o, 200, 26, dt);
+        if(i >= MAXR && f.o.x < .02){ f.el.remove(); feed.splice(i, 1); continue; }
+        f.el.style.transform = 'translate3d(0,' + f.y.x.toFixed(1) + 'px,0)';
+        f.el.style.opacity = clamp(f.o.x).toFixed(3);
+      }
+      for(i = 0; i < fdo.length; i++){
+        var on = p > .48 + i*.035 ? 1 : 0;
+        fo[i].o.t = on; fo[i].y.t = on ? 0 : 14;
+        step(fo[i].o, 220, 28, dt); step(fo[i].y, 220, 20, dt);
+        fdo[i].style.opacity = clamp(fo[i].o.x).toFixed(3);
+        fdo[i].style.transform = 'translate3d(0,' + fo[i].y.x.toFixed(1) + 'px,0)';
+      }
 
       /* счётчики */
-      if(ord !== lastOrd || live){
-        kClock -= dt;
-        if(p > .5){ setOdo(odo[0], 0); setOdo(odo[1], 0); setOdo(odo[2], 12); kClock = 0; }
-        else if(kClock <= 0){
-          kClock = live ? rnd(.5, 1.1) : 99;
-          setOdo(odo[0], live ? Math.round(rnd(5, 9)) : 7);
-          setOdo(odo[1], live ? Math.round(rnd(3, 6)) : 4);
-          setOdo(odo[2], live ? Math.round(rnd(0, 2)) : 1);
+      if(okNow){ for(i = 0; i < 3; i++) if(p > .5 + i*.03) odos[i](ODO_U[i]); odoClock = 0; }
+      else {
+        odoClock -= dt;
+        if(odoClock <= 0){
+          odoClock = live ? rnd(.6, 1.2) : 99;
+          for(i = 0; i < 3; i++) odos[i](live ? Math.round(rnd(ODO_C[i][0], ODO_C[i][1])) : ODO_C[i][0]);
         }
-        kpis.forEach(function(k){ k.classList.toggle('good', p > .5); });
-        lastOrd = ord;
       }
 
       /* уведомления */
-      for(i = 0; i < ns.length; i++){
-        var n = ns[i], b = n.main ? ease(clamp((p - .24 - n.i*.045)/.3)) : 0;
-        n.b = b;
-        if(live && !n.drag){
-          var sdt = dt*(1 - b);
-          if(sdt > 0){
-            if(b > .02 && n.main){ n.delay = 0; n.a = Math.max(n.a, b); n.rest = Math.min(n.rest, n.life - .01); }
-            step(n, sdt);
+      var m = p < .45 ? 0 : p > .55 ? 1 : mode;
+      if(m !== mode && m >= 0){ if(mode >= 0) flush(); mode = m; tClock = mode ? .5 : .2; }
+      if(live && mode >= 0){
+        tClock -= dt;
+        if(tClock <= 0){ tClock = mode ? rnd(2.8, 3.8) : rnd(1.3, 2.1); addToast(mode === 1); }
+      }
+      var idx = 0;
+      for(i = 0; i < toasts.length; i++){
+        var q = toasts[i];
+        if(q.gone){
+          if(q.delay > 0){ q.delay -= dt; }
+          else {
+            q.x.x += q.vx*dt; q.x.t = q.x.x;
+            step(q.o, 120, 22, dt); step(q.y, 200, 24, dt); step(q.s, 200, 24, dt);
+            if(q.o.x < .02 || Math.abs(q.x.x) > 900){ q.el.remove(); toasts.splice(i, 1); i--; continue; }
           }
-        } else if(!live){ n.a = 1; if(n.y < -100){ n.x = (n.i*.37 % 1)*(W - n.w); n.y = H*.5; } }
-        if(!n.drag && (n.ox || n.oy || n.ovx || n.ovy)){
-          n.ovx += (-260*n.ox - 22*n.ovx)*dt; n.ovy += (-260*n.oy - 22*n.ovy)*dt;
-          n.ox += n.ovx*dt; n.oy += n.ovy*dt;
-          if(Math.abs(n.ox) + Math.abs(n.oy) < .3 && Math.abs(n.ovx) + Math.abs(n.ovy) < 5){ n.ox = n.oy = n.ovx = n.ovy = 0; }
-        }
-        var x, y, r, a;
-        if(n.main){
-          var s = slots[n.i] || [0, 0];
-          x = lerp(n.x, s[0], b); y = lerp(n.y, s[1], b); r = lerp(n.r, 0, b); a = lerp(n.a, 1, b);
-          var nx = clamp((b - .72)/.28);
-          n.el.style.setProperty('--x', nx.toFixed(3));
-          var okNow = nx > .5;
-          if(okNow !== n.ok){ n.ok = okNow; n.el.classList.toggle('ok', okNow); }
         } else {
-          var c = ease(clamp((p - .16 - n.i*.03)/.22)), dir = n.i % 2 ? -1 : 1;
-          x = n.x + c*W*1.1*dir; y = n.y - c*60; r = n.r + c*50*dir; a = n.a*(1 - c);
+          q.y.t = -idx*10 + (q.dy || 0); q.s.t = 1 - idx*.05; q.o.t = idx < 3 ? 1 - idx*.15 : 0;
+          if(!(drag && drag.t === q)) step(q.x, 260, 22, dt);
+          step(q.y, 300, 24, dt); step(q.s, 300, 24, dt); step(q.o, 260, 28, dt);
+          q.el.style.zIndex = 10 - idx;
+          q.el.style.pointerEvents = idx === 0 ? 'auto' : 'none';
+          idx++;
         }
-        var sh2 = n.shake && b < .3 && live;
-        if(sh2 !== n.sh){ n.sh = sh2; n.el.classList.toggle('shake', sh2); }
-        x += n.ox + tx*14*(1 - b*.5); y += n.oy + ty*10*(1 - b*.5);
-        n.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + r.toFixed(2) + 'deg)' + (n.drag ? ' scale(1.06)' : '');
-        n.el.style.opacity = a.toFixed(3);
-        n.el.style.zIndex = n.drag ? 20 : (b > .5 ? 2 : 3 + (i % 6));
+        q.el.style.opacity = clamp(q.o.x).toFixed(3);
+        q.el.style.transform = 'translate3d(' + q.x.x.toFixed(1) + 'px,' + q.y.x.toFixed(1) + 'px,0) rotate(' + (q.x.x*.035).toFixed(2) + 'deg) scale(' + q.s.x.toFixed(4) + ')';
       }
     }
     return { layout: layout, frame: frame, live: true };

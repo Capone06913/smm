@@ -1,220 +1,188 @@
-/* Вариант 5: телефон с аккаунтом бизнеса. Прокрутка: курсор KLIQ тапает по вкладкам, экраны оживают,
-   боли слева переворачиваются в решения. Телефон наклоняется за мышью, по нему можно тапать самому. */
+/* Вариант 5: телефон бизнеса. Прокрутка рассказывает историю «пусто → план → заявки»: серый молчащий профиль оживает,
+   лента заполняется постами, сверху стопкой приходят системные уведомления о заявках, счётчики перекатываются.
+   Телефон наклоняется за мышью на пружинах; по экрану можно нажимать. */
 (function(){
   var K = window.KP;
   K.v['5'] = function(el){
-    var clamp = K.clamp, ease = K.ease, lerp = K.lerp, rnd = K.rnd;
-    var rows = el.querySelectorAll('.p5-row'), rin = el.querySelectorAll('.p5-row .flip-in');
-    var right = el.querySelector('.p5-r'), tilt = el.querySelector('.p5-tilt'), phone = el.querySelector('.phone');
-    var scr = el.querySelector('.ph-scr'), view = el.querySelector('.ph-view'), track = el.querySelector('.ph-track');
-    var screens = el.querySelectorAll('.scr'), tabs = el.querySelectorAll('.ph-tabs button'), bdg = el.querySelector('.bdg');
-    var banner = el.querySelector('.ph-banner'), cur = el.querySelector('.kcur'), ring = el.querySelector('.kring');
-    var bubBox = el.querySelector('.p5-bub'), prof = el.querySelector('.ph-prof');
-    var posts = el.querySelectorAll('.post'), views = el.querySelectorAll('[data-views]'), fol = el.querySelector('[data-fol]');
-    var nlist = el.querySelector('.ntf-list');
-    var sh = document.createElement('i'); sh.className = 'ph-sh'; right.insertBefore(sh, tilt);
+    var clamp = K.clamp, ease = K.ease, lerp = K.lerp, rnd = K.rnd, sp = K.sp, step = K.step;
+    var right = el.querySelector('.p5-r'), tilt = el.querySelector('.p5-tilt'), scr = el.querySelector('.ph-scr');
+    var app = el.querySelector('.app'), tb = el.querySelector('.tb'), glare = el.querySelector('.glare');
+    var g1 = el.querySelector('.g1'), g2 = el.querySelector('.g2'), floor = el.querySelector('.p5-floor');
+    var steps = el.querySelectorAll('.p5s'), tiles = el.querySelectorAll('.tile'), posts = el.querySelectorAll('.post');
+    var vws = el.querySelectorAll('.vw em'), pbox = el.querySelector('.pushes'), tbd = el.querySelector('.tbd');
+    var cnt = {};
+    el.querySelectorAll('.cnt').forEach(function(c){ var k = c.getAttribute('data-k'); cnt[k] = K.odo(c, k === 'fol' ? 3 : k === 'leads' ? 2 : 1); });
 
-    var pw = 300, ph = 600, T = [], C = [], start = {x:0, y:0}, out = {x:0, y:0};
-    var manual = -1, manualSeg = -1, manT = [0,0,0], manV = [0,0,0], alive = [0,0,0], screen = 0, shown = -1;
-    var VIEWS = [1240, 860, 2310], vShown = [0,0,0], vExtra = [0,0,0], folN = 214, folShown = 214;
-    var burst = 0, ntfClock = 0, banClock = 2, bubClock = 0, folClock = 1, badge = 0, wasAlive1 = false;
-    var hover = false, mx = 0, my = 0, rx = 0, ry = 0;
-    var POSTS = ['Акция недели', 'Как мы работаем', 'Отзыв клиента'];
+    var pw = 300, ph = 600, em = 12.5;
+    var life = sp(0), boost = sp(0), maxP = 0;
+    var pa = []; posts.forEach(function(p, i){ pa.push(sp(i > 5 ? 1 : 0)); });
+    var VIEWS = [2310, 1240, 860, 640, 520, 980, 34, 21, 17], vShown = [0,0,0,0,0,0,0,0,0], vExtra = [0,0,0,0,0,0,0,0,0];
+    var sx = [sp(0), sp(0), sp(0)], son = [sp(1), sp(0), sp(0)];
+    var tilt3 = { x: sp(3), y: sp(-6) }, mx = 0, my = 0, over = false;
+    var folExtra = 0, folClock = 1.2;
 
-    var bubs = [];
-    for(var b = 0; b < 8; b++){
-      var d = document.createElement('span'); d.className = 'bub'; bubBox.appendChild(d);
-      bubs.push({ el: d, t: 1, life: 1 });
+    var LEADS = [
+      ['Марина', 'Здравствуйте! Можно записаться на субботу?', 'Акция недели'],
+      ['Игорь', 'Увидел пост про акцию — она ещё действует?', 'Акция недели'],
+      ['Ольга', 'Подскажите, пожалуйста, стоимость', 'Как мы работаем'],
+      ['Дмитрий', 'Можно заказать на завтра?', 'Новая услуга'],
+      ['Анна', 'Подруга посоветовала вас, хочу записаться', 'Отзыв клиента'],
+      ['Сергей', 'Есть свободное время на этой неделе?', 'До и после']
+    ];
+    var LT = [.6, .66, .72, .78], RT = .88, li = 0;
+    function mkPush(rep){
+      var d = document.createElement('div');
+      d.className = 'push' + (rep ? ' rep' : '');
+      if(rep) d.innerHTML = '<i class="pi"></i><div class="pt"><div class="ph1"><b>Отчёт недели готов</b><s>сейчас</s></div><p>Больше всего заявок — из поста «Акция недели»</p></div>';
+      else {
+        var m = LEADS[li++ % LEADS.length];
+        d.innerHTML = '<i class="pi"></i><div class="pt"><div class="ph1"><b>Заявка · «' + m[2] + '»</b><s>сейчас</s></div><p>' + m[0] + ': ' + m[1] + '</p></div>';
+      }
+      d.style.opacity = 0;
+      pbox.appendChild(d);
+      return { el: d, y: sp(0), s: sp(.92), o: sp(0), on: false, rep: rep, at: 0, time: d.querySelector('s') };
     }
-    var BUB = [['Новая заявка', 'or'], ['+1 подписчик', ''], ['♥', 'hrt'], ['Новая заявка', 'or'], ['Сохранили пост', ''], ['♥', 'hrt']];
-
-    function rel(node){
-      var x = 0, y = 0;
-      while(node && node !== phone){ x += node.offsetLeft; y += node.offsetTop; node = node.offsetParent; }
-      return { x: x, y: y };
+    var scripted = LT.map(function(){ return mkPush(false); }), report = mkPush(true), extras = [], seq = 0, exClock = 1.5;
+    function turn(q, on){
+      if(q.on === on) return;
+      q.on = on;
+      if(on){ q.at = ++seq; q.y.x = -4.2*em; q.y.v = 0; q.s.x = .9; q.o.x = 0; tilt3.y.v += 22; tilt3.x.v -= 10; }
     }
+
     function layout(){
       var Wr = right.clientWidth, Hr = right.clientHeight, m = K.mobile();
-      ph = Math.min(Hr*(m ? .93 : .97), (Wr*(m ? .86 : .9))/.49, 780);
-      pw = ph*.49;
+      ph = Math.min(Hr*(m ? .97 : .94), Wr*(m ? .9 : .86)/.49, 800);
+      pw = ph*.49; em = pw/24;
       el.style.setProperty('--pw', pw.toFixed(1) + 'px');
       el.style.setProperty('--ph', ph.toFixed(1) + 'px');
-      T = []; C = [];
-      for(var i = 0; i < tabs.length; i++){
-        var o = rel(tabs[i]);
-        T.push({ x: o.x + tabs[i].offsetWidth/2, y: o.y + tabs[i].offsetHeight*.45 });
-      }
-      var vo = rel(view), vh = view.offsetHeight;
-      C = [{ x: pw*.5, y: vo.y + vh*.24 }, { x: pw*.5, y: vo.y + vh*.62 }, { x: pw*.55, y: vo.y + vh*.42 }];
-      start = m ? { x: pw*.92, y: ph*1.02 } : { x: pw*1.32, y: ph*.88 };
-      out = m ? { x: pw*.96, y: ph*.7 } : { x: pw*1.22, y: ph*.55 };
-      shown = -1;
-    }
-    function arc(a, b, t){
-      var mx2 = (a.x + b.x)/2 + 30, my2 = Math.min(a.y, b.y) - 60, u = 1 - t;
-      return { x: u*u*a.x + 2*u*t*mx2 + t*t*b.x, y: u*u*a.y + 2*u*t*my2 + t*t*b.y };
-    }
-    function fmt(n){ return Math.round(n).toLocaleString('ru-RU'); }
-
-    function heart(x, y){
-      var h = document.createElement('i'); h.className = 'tap-h';
-      h.style.left = x + 'px'; h.style.top = y + 'px';
-      scr.appendChild(h);
-      setTimeout(function(){ h.remove(); }, 900);
-    }
-    function addLead(){
-      var n = document.createElement('div'); n.className = 'ni lead';
-      n.innerHTML = '<i></i><span><b>Новая заявка</b>из поста «' + POSTS[Math.floor(Math.random()*3)] + '»</span><s>сейчас</s>';
-      nlist.insertBefore(n, nlist.firstChild);
-      var leads = nlist.querySelectorAll('.lead');
-      if(leads.length > 5) leads[leads.length - 1].remove();
-      badge = Math.min(99, badge + 1); bdg.textContent = badge; bdg.classList.add('on');
-      bdg.classList.remove('pop'); void bdg.offsetWidth; bdg.classList.add('pop');
-    }
-    function clearLeads(){
-      nlist.querySelectorAll('.lead').forEach(function(n){ n.remove(); });
-      badge = 0; bdg.textContent = '0'; bdg.classList.remove('on');
     }
 
-    tabs.forEach(function(t, i){
-      t.addEventListener('click', function(e){
-        e.stopPropagation();
-        manual = i; manualSeg = seg; K.kick();
-      });
-    });
-    view.addEventListener('click', function(e){
-      var r = scr.getBoundingClientRect(), sx = scr.offsetWidth/r.width;
-      var x = (e.clientX - r.left)*sx, y = (e.clientY - r.top)*sx;
-      if(alive[screen] < .5){ manT[screen] = 1; }
-      if(screen === 0){
-        var post = e.target.closest('.post');
-        heart(x, y);
-        if(post){ var k = Array.prototype.indexOf.call(posts, post); vExtra[k] += Math.round(rnd(3, 14)); }
-      } else if(screen === 1 && alive[1] >= .5){ addLead(); }
-      else if(screen === 2){ screens[2].classList.remove('jig'); void screens[2].offsetWidth; screens[2].classList.add('jig'); }
+    scr.addEventListener('click', function(e){
+      var r = scr.getBoundingClientRect(), k = scr.offsetWidth/r.width;
+      var x = (e.clientX - r.left)*k, y = (e.clientY - r.top)*k;
+      var pe = Math.max(cur, boost.x);
+      if(pe < .45){ boost.t = .62; K.kick(); return; }
+      var tile = e.target.closest('.tile');
+      if(tile){
+        var i = Array.prototype.indexOf.call(tiles, tile);
+        if(pa[i].x > .5){
+          var h = document.createElement('i'); h.className = 'heart';
+          h.style.left = x + 'px'; h.style.top = y + 'px';
+          scr.appendChild(h); setTimeout(function(){ h.remove(); }, 1000);
+          vExtra[i] += Math.round(rnd(6, 24));
+        }
+      } else if(pe > .55){ var q = mkPush(false); extras.push(q); turn(q, true); }
       K.kick();
     });
     right.addEventListener('pointermove', function(e){
       if(e.pointerType !== 'mouse') return;
       var r = right.getBoundingClientRect();
-      mx = Math.max(-1, Math.min(1, ((e.clientX - r.left)/r.width - .5)*2));
-      my = Math.max(-1, Math.min(1, ((e.clientY - r.top)/r.height - .5)*2));
-      hover = true; K.kick();
+      mx = clamp((e.clientX - r.left)/r.width)*2 - 1; my = clamp((e.clientY - r.top)/r.height)*2 - 1;
+      over = true; K.kick();
     });
-    right.addEventListener('pointerleave', function(){ hover = false; });
+    right.addEventListener('pointerleave', function(){ over = false; });
 
-    var seg = 0;
+    var cur = 0, lastL = -1;
+    function fmt(n){ n = Math.round(n); return n >= 1000 ? (n/1000).toFixed(1).replace('.', ',') + ' тыс.' : String(n); }
+
     function frame(p, t, dt){
-      if(!T.length) return;
-      var live = !K.reduce;
-      var pp = clamp(p/.9);
-      seg = Math.min(2, Math.floor(pp*3));
-      var s = [0,0,0], scrollScreen = 0;
-      for(var i = 0; i < 3; i++){ s[i] = clamp(pp*3 - i); if(s[i] >= .22) scrollScreen = i; }
-      if(manual >= 0 && manualSeg === seg) screen = manual; else { manual = -1; screen = scrollScreen; }
-      if(screen !== shown){
-        shown = screen;
-        track.style.transform = 'translateX(' + (-screen*100/3).toFixed(4) + '%)';
-        tabs.forEach(function(tb, k){ tb.classList.toggle('on', k === screen); });
-        rows.forEach(function(r, k){ r.classList.toggle('cur', k === screen); });
+      var live = !K.reduce, mob = K.mobile();
+      cur = p; maxP = Math.max(maxP, p);
+      if(maxP > .15 && p < .02){ boost.t = 0; maxP = 0; }
+      step(boost, 26, 10, dt);
+      var pe = Math.max(p, boost.x);
+
+      /* жизнь профиля */
+      life.t = clamp((pe - .18)/.14);
+      step(life, 70, 16, dt);
+      var L = clamp(life.x);
+      if(Math.abs(L - lastL) > .001){
+        lastL = L;
+        app.style.setProperty('--g', (1 - L).toFixed(3)); tb.style.setProperty('--g', (1 - L).toFixed(3));
+        el.style.setProperty('--l', L.toFixed(3));
       }
 
-      for(i = 0; i < 3; i++){
-        manV[i] += (manT[i] - manV[i])*Math.min(1, dt*(live ? 3.5 : 99));
-        var sa = ease(clamp((s[i] - .5)/.32));
-        var a = Math.max(sa, manV[i]);
-        if(Math.abs(a - alive[i]) > .0005 || !live){
-          alive[i] = a;
-          screens[i].style.setProperty('--a', a.toFixed(3));
-          screens[i].classList.toggle('alive', a > .5);
-          var fl = ease(clamp((a - .15)/.6));
-          rin[i].style.transform = 'translateZ(' + (Math.sin(Math.PI*fl)*60).toFixed(1) + 'px) rotateX(' + (fl > 0 ? 180*K.back(fl) : 0).toFixed(2) + 'deg)';
-        }
+      /* посты */
+      var shownPosts = 3;
+      for(var i = 0; i < 6; i++){
+        pa[i].t = pe > .3 + (5 - i)*.035 ? 1 : 0;
+        step(pa[i], 170, 14, dt);
+        var a = pa[i].x, ac = clamp(a);
+        if(a > .5) shownPosts++;
+        posts[i].style.opacity = clamp(a*1.6).toFixed(3);
+        posts[i].style.transform = 'translate3d(0,' + ((1 - a)*1.4*em).toFixed(1) + 'px,0) scale(' + (.55 + .45*a).toFixed(4) + ')';
+        if(ac < .02 && vShown[i]){ vShown[i] = 0; vws[i].textContent = '0'; }
       }
-      prof.style.setProperty('--x', alive[0].toFixed(3));
-      prof.classList.toggle('alive', alive[0] > .5);
-      var anyA = (alive[0] + alive[1] + alive[2])/3;
+      cnt.posts(shownPosts);
 
-      /* курсор */
-      var c, sc = 1, rq = -1, rp = null;
-      var sg = s[seg], from = seg ? C[seg - 1] : start;
-      if(sg < .16) c = arc(from, T[seg], ease(sg/.16));
-      else if(sg < .28){ c = T[seg]; var k1 = Math.sin(Math.PI*clamp((sg - .16)/.12)); sc = 1 - .24*k1; }
-      else if(sg < .42) c = arc(T[seg], C[seg], ease((sg - .28)/.14));
-      else { c = C[seg]; var k2 = Math.sin(Math.PI*clamp((sg - .44)/.12)); sc = 1 - .24*k2; }
-      if(sg >= .2 && sg < .5){ rq = (sg - .2)/.3; rp = T[seg]; }
-      if(sg >= .48 && sg < .8){ rq = (sg - .48)/.32; rp = C[seg]; }
-      var e = clamp((p - .9)/.08);
-      if(e > 0) c = arc(C[2], out, ease(e));
-      var cw = cur.offsetWidth || 44;
-      cur.style.transform = 'translate(' + (c.x - cw*.05).toFixed(1) + 'px,' + (c.y - cw*.05).toFixed(1) + 'px) scale(' + sc.toFixed(3) + ')';
-      cur.style.opacity = (1 - e*.85).toFixed(3);
-      if(rp){
-        ring.style.opacity = (1 - rq).toFixed(3);
-        ring.style.transform = 'translate(' + rp.x.toFixed(1) + 'px,' + rp.y.toFixed(1) + 'px) scale(' + (.3 + K.out(rq)*1.5).toFixed(3) + ')';
-      } else ring.style.opacity = 0;
-
-      /* живые счётчики */
-      for(i = 0; i < 3; i++){
-        if(alive[0] > .5 && live) vExtra[i] += dt*rnd(.5, 4);
-        var tv = alive[0] > .5 ? VIEWS[i] + vExtra[i] : 0;
-        vShown[i] += (tv - vShown[i])*Math.min(1, dt*(live ? 2.6 : 99));
+      /* просмотры */
+      var vOn = pe > .5;
+      for(i = 0; i < 9; i++){
+        if(vOn && live) vExtra[i] += dt*rnd(.4, 3);
+        var tv = vOn ? VIEWS[i] + vExtra[i] : 0;
+        vShown[i] += (tv - vShown[i])*Math.min(1, dt*(live ? 2.2 : 99));
         if(Math.abs(tv - vShown[i]) < .5) vShown[i] = tv;
-        var txt = fmt(vShown[i]);
-        if(views[i].textContent !== txt) views[i].textContent = txt;
-      }
-      if(anyA > .3 && live){ folClock -= dt; if(folClock <= 0){ folClock = rnd(.6, 1.5); folN++; } }
-      folShown += (folN - folShown)*Math.min(1, dt*4);
-      var ft = fmt(folShown);
-      if(fol.textContent !== ft) fol.textContent = ft;
-
-      /* заявки */
-      var a1 = alive[1] > .5;
-      if(a1 && !wasAlive1){ addLead(); ntfClock = .3; burst = 2; }
-      if(!a1 && wasAlive1) clearLeads();
-      wasAlive1 = a1;
-      if(a1 && live){
-        ntfClock -= dt; if(ntfClock <= 0){ ntfClock = burst > 0 ? .3 : rnd(1.1, 1.9); burst--; addLead(); }
-        banClock -= dt;
-        if(banClock <= 0){
-          banClock = rnd(2.8, 4);
-          if(screen !== 1){ banner.classList.remove('show'); void banner.offsetWidth; banner.classList.add('show'); }
-        }
+        var tx = fmt(vShown[i]);
+        if(vws[i].textContent !== tx) vws[i].textContent = tx;
       }
 
-      /* пузыри вокруг телефона */
-      var Wr = right.clientWidth, Hr = right.clientHeight;
-      if(anyA > .45 && live){
-        bubClock -= dt;
-        if(bubClock <= 0){
-          bubClock = rnd(.35, .7);
-          for(var q = 0; q < bubs.length; q++) if(bubs[q].t >= bubs[q].life){
-            var bb = bubs[q], side = Math.random() < .5 ? -1 : 1, kind = BUB[Math.floor(Math.random()*BUB.length)];
-            bb.t = 0; bb.life = rnd(2, 2.8);
-            bb.x = Wr/2 + side*(pw/2 + rnd(-10, 26)); bb.y = Hr/2 + rnd(-ph*.3, ph*.35);
-            bb.vx = side*rnd(30, 80); bb.vy = -rnd(50, 110); bb.r = rnd(-8, 8);
-            bb.el.textContent = kind[0]; bb.el.className = 'bub ' + kind[1] + (side < 0 ? ' l' : '');
-            break;
-          }
-        }
+      /* уведомления */
+      for(i = 0; i < 4; i++) turn(scripted[i], pe > LT[i]);
+      turn(report, pe > RT);
+      if(pe < .86 && extras.length){ extras.forEach(function(q){ q.on = false; }); }
+      if(live && pe > .9){
+        exClock -= dt;
+        if(exClock <= 0){ exClock = rnd(2.2, 3.4); var q = mkPush(false); extras.push(q); turn(q, true); }
       }
-      for(q = 0; q < bubs.length; q++){
-        var u = bubs[q];
-        if(u.t >= u.life){ if(u.el.style.opacity !== '0') u.el.style.opacity = 0; continue; }
-        u.t += dt;
-        var k3 = u.t/u.life;
-        var pop = k3 < .12 ? K.back(k3/.12) : 1;
-        u.el.style.opacity = (k3 < .1 ? k3*10 : k3 > .75 ? (1 - k3)/.25 : 1).toFixed(3);
-        u.el.style.transform = 'translate3d(' + (u.x + u.vx*u.t).toFixed(1) + 'px,' + (u.y + u.vy*u.t).toFixed(1) + 'px,0) translate(-50%,-50%) rotate(' + u.r.toFixed(1) + 'deg) scale(' + (pop*.9 + .1).toFixed(3) + ')';
+      var all = scripted.concat([report], extras).filter(function(q){ return q.on; }).sort(function(a, b){ return b.at - a.at; });
+      var leads = 0;
+      scripted.concat(extras).forEach(function(q){ if(q.on) leads++; });
+      var allP = scripted.concat([report], extras);
+      for(i = 0; i < allP.length; i++){
+        var q2 = allP[i], k = all.indexOf(q2);
+        if(q2.on){
+          q2.y.t = k*.8*em; q2.s.t = 1 - k*.055; q2.o.t = k < 3 ? 1 - k*.14 : 0;
+        } else { q2.y.t = -4.2*em; q2.s.t = .92; q2.o.t = 0; }
+        step(q2.y, 240, 22, dt); step(q2.s, 240, 22, dt); step(q2.o, 200, 26, dt);
+        var o = clamp(q2.o.x);
+        if(!q2.on && o < .01 && extras.indexOf(q2) >= 0){ q2.el.remove(); extras.splice(extras.indexOf(q2), 1); allP.splice(i, 1); i--; continue; }
+        q2.el.style.opacity = o.toFixed(3);
+        q2.el.style.zIndex = 10 - Math.max(0, k);
+        q2.el.style.transform = 'translate3d(0,' + q2.y.x.toFixed(1) + 'px,0) scale(' + q2.s.x.toFixed(4) + ')';
+        if(q2.on){ var lab = k < 1 ? 'сейчас' : k*4 + ' мин'; if(q2.time.textContent !== lab) q2.time.textContent = lab; }
+      }
+      if(extras.length > 7){ var old = extras.shift(); old.el.remove(); }
+      cnt.leads(leads);
+      tbd.classList.toggle('on', leads > 0);
+      if(live && L > .5){ folClock -= dt; if(folClock <= 0){ folClock = rnd(1.2, 2.4); folExtra++; } }
+      if(L < .3) folExtra = 0;
+      cnt.fol(214 + folExtra + leads*2);
+
+      /* шаги слева */
+      var act = pe < .42 ? 0 : pe < .66 ? 1 : 2, RS = [.42, .64, .9];
+      var FL = [clamp(pe/.42), clamp((pe - .42)/.22), clamp((pe - .64)/.26)];
+      for(i = 0; i < 3; i++){
+        var res = pe > RS[i];
+        sx[i].t = res ? 1 : 0;
+        son[i].t = mob ? (i === act ? 1 : 0) : (i === act ? 1 : res ? .4 : 0);
+        step(sx[i], 120, 20, dt); step(son[i], 120, 22, dt);
+        steps[i].style.setProperty('--x', clamp(sx[i].x).toFixed(3));
+        steps[i].style.setProperty('--on', clamp(son[i].x).toFixed(3));
+        steps[i].style.setProperty('--f', FL[i].toFixed(3));
       }
 
-      /* наклон */
-      var tx2 = hover ? mx*16 : Math.sin(t*.6)*7, ty2 = hover ? -my*10 : Math.cos(t*.45)*3;
-      if(!live){ tx2 = -8; ty2 = 2; }
-      var kk = Math.min(1, dt*5); ry += (tx2 - ry)*kk; rx += (ty2 - rx)*kk;
-      var fy = live ? Math.sin(t*1.1)*6 : 0;
-      tilt.style.transform = 'translateY(' + fy.toFixed(1) + 'px) perspective(1600px) rotateY(' + ry.toFixed(2) + 'deg) rotateX(' + rx.toFixed(2) + 'deg)';
-      sh.style.transform = 'translate(' + (10 - ry*.9).toFixed(1) + 'px,' + (14 + fy + rx*.9).toFixed(1) + 'px)';
+      /* наклон и глубина */
+      var idle = live ? 1 : 0;
+      tilt3.y.t = over ? mx*13 : -6 + Math.sin(t*.55)*5*idle;
+      tilt3.x.t = over ? -my*9 : 3 + Math.cos(t*.45)*2*idle;
+      step(tilt3.x, 80, 10, dt); step(tilt3.y, 80, 10, dt);
+      var rx = tilt3.x.x, ry = tilt3.y.x, fy = live ? Math.sin(t*.9)*5 : 0, sc = .96 + .04*L;
+      tilt.style.transform = 'translate3d(0,' + fy.toFixed(2) + 'px,0) perspective(1800px) rotateX(' + rx.toFixed(3) + 'deg) rotateY(' + ry.toFixed(3) + 'deg) scale(' + sc.toFixed(4) + ')';
+      glare.style.transform = 'translate3d(' + (ry*7 - rx*3).toFixed(1) + 'px,0,0)';
+      floor.style.transform = 'translate3d(' + (-ry*1.8).toFixed(1) + 'px,' + (-fy*.4).toFixed(1) + 'px,0) scale(' + (1 + Math.abs(ry)*.01 - fy*.006).toFixed(4) + ',1)';
+      floor.style.opacity = (.75 + .25*L).toFixed(3);
+      g1.style.transform = 'translate3d(' + (-ry*2.6).toFixed(1) + 'px,' + (rx*2 - (pe - .5)*60).toFixed(1) + 'px,0)';
+      g2.style.transform = 'translate3d(' + (ry*4.5).toFixed(1) + 'px,' + (-rx*3 - (pe - .5)*140).toFixed(1) + 'px,0)';
     }
     return { layout: layout, frame: frame, live: true };
   };

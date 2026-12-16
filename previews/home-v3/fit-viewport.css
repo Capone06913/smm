@@ -46,53 +46,53 @@
     padding:0 16px;
     white-space:nowrap;
   }
-  body.home .hero-in{padding:clamp(8px,1.4vh,28px) 32px}
-  body.home .hero .brand{padding:clamp(6px,.8vh,10px) clamp(12px,1.4vw,18px);gap:10px}
-  body.home .hero .brand .w{font-size:clamp(22px,2.4vh,30px)}
-  body.home .hero .title{margin-top:clamp(8px,1.4vh,22px)}
-  body.home .hero .t1{font-size:clamp(36px,6.2vh,72px);padding:clamp(6px,.9vh,12px) clamp(14px,2vw,28px)}
-  body.home .hero .t2{font-size:clamp(24px,4.2vh,50px);padding:clamp(6px,.8vh,12px) clamp(12px,1.6vw,24px);margin-top:-4px}
-  body.home .hero .t3{font-size:clamp(42px,7.4vh,88px);padding:clamp(4px,.7vh,10px) clamp(16px,2vw,32px);margin-top:-4px}
-  body.home .hero .lead{margin:clamp(8px,1.5vh,22px) auto 0;font-size:clamp(15px,1.7vh,19px);line-height:1.4}
-  body.home .hero .cta{margin-top:clamp(8px,1.4vh,20px)}
-  body.home .hero .cta .btn{padding:clamp(12px,1.5vh,16px) 22px}
-  body.home .hero .note-s{margin-top:clamp(6px,1vh,12px)}
-  body.home .hero .ic{width:clamp(48px,7.2vh,80px);height:clamp(48px,7.2vh,80px);border-radius:16px}
+  body.home .hero-in{padding:clamp(8px,calc(1.4vh / var(--z,1)),28px) 32px}
+  body.home .hero .brand{padding:clamp(6px,calc(.8vh / var(--z,1)),10px) clamp(12px,calc(1.4vw / var(--z,1)),18px);gap:10px}
+  body.home .hero .brand .w{font-size:clamp(22px,calc(2.4vh / var(--z,1)),30px)}
+  body.home .hero .title{margin-top:clamp(8px,calc(1.4vh / var(--z,1)),22px)}
+  body.home .hero .t1{font-size:clamp(36px,calc(6.2vh / var(--z,1)),72px);padding:clamp(6px,calc(.9vh / var(--z,1)),12px) clamp(14px,calc(2vw / var(--z,1)),28px)}
+  body.home .hero .t2{font-size:clamp(24px,calc(4.2vh / var(--z,1)),50px);padding:clamp(6px,calc(.8vh / var(--z,1)),12px) clamp(12px,calc(1.6vw / var(--z,1)),24px);margin-top:-4px}
+  body.home .hero .t3{font-size:clamp(42px,calc(7.4vh / var(--z,1)),88px);padding:clamp(4px,calc(.7vh / var(--z,1)),10px) clamp(16px,calc(2vw / var(--z,1)),32px);margin-top:-4px}
+  body.home .hero .lead{margin:clamp(8px,calc(1.5vh / var(--z,1)),22px) auto 0;font-size:clamp(15px,calc(1.7vh / var(--z,1)),19px);line-height:1.4}
+  body.home .hero .cta{margin-top:clamp(8px,calc(1.4vh / var(--z,1)),20px)}
+  body.home .hero .cta .btn{padding:clamp(12px,calc(1.5vh / var(--z,1)),16px) 22px}
+  body.home .hero .note-s{margin-top:clamp(6px,calc(1vh / var(--z,1)),12px)}
+  body.home .hero .ic{width:clamp(48px,calc(7.2vh / var(--z,1)),80px);height:clamp(48px,calc(7.2vh / var(--z,1)),80px);border-radius:16px}
   body.home .hero .ic svg{width:50%;height:50%}
-  body.home .hero .ic .txt{font-size:clamp(14px,1.6vh,20px)}
+  body.home .hero .ic .txt{font-size:clamp(14px,calc(1.6vh / var(--z,1)),20px)}
 
   body.home > section.sec:not(.kof-sec),
   body.home > footer.foot{
     box-sizing:border-box;
     height:var(--slot);
-    padding:clamp(12px,1.6vh,28px) 0;
+    padding:clamp(12px,calc(1.6vh / var(--z,1)),28px) 0;
     display:flex;
     align-items:center;
   }
   body.home > section.sec:not(.kof-sec) > .wrap,
   body.home > footer.foot > .wrap{width:100%}
 
-  body.home .h2{font-size:clamp(30px,4vh,46px);line-height:1.05;margin:0 0 clamp(6px,1vh,12px)}
-  body.home .lead{font-size:clamp(15px,1.7vh,18px);line-height:1.4}
+  body.home .h2{font-size:clamp(30px,calc(4vh / var(--z,1)),46px);line-height:1.05;margin:0 0 clamp(6px,calc(1vh / var(--z,1)),12px)}
+  body.home .lead{font-size:clamp(15px,calc(1.7vh / var(--z,1)),18px);line-height:1.4}
 
   body.home .three,
   body.home .four,
   body.home .svc,
-  body.home .cmp{margin-top:clamp(10px,1.5vh,20px);gap:clamp(10px,1vw,18px)}
-  body.home .three h3{font-size:clamp(18px,1.8vh,22px);margin:8px 0 6px}
+  body.home .cmp{margin-top:clamp(10px,calc(1.5vh / var(--z,1)),20px);gap:clamp(10px,calc(1vw / var(--z,1)),18px)}
+  body.home .three h3{font-size:clamp(18px,calc(1.8vh / var(--z,1)),22px);margin:8px 0 6px}
   body.home .three p,
   body.home .four p,
   body.home .svc p{font-size:15px;line-height:1.35}
-  body.home .card{padding:clamp(14px,1.6vh,22px)}
+  body.home .card{padding:clamp(14px,calc(1.6vh / var(--z,1)),22px)}
   body.home .four .card,
-  body.home .svc .card{gap:clamp(6px,.8vh,10px)}
+  body.home .svc .card{gap:clamp(6px,calc(.8vh / var(--z,1)),10px)}
   body.home .four h3,
-  body.home .svc h3{font-size:clamp(18px,1.5vw,24px);line-height:1.15}
-  body.home .four .pr{font-size:clamp(20px,1.55vw,28px);white-space:nowrap}
+  body.home .svc h3{font-size:clamp(18px,calc(1.5vw / var(--z,1)),24px);line-height:1.15}
+  body.home .four .pr{font-size:clamp(20px,calc(1.55vw / var(--z,1)),28px);white-space:nowrap}
   body.home .chk{gap:6px}
   body.home .chk li{font-size:15px;line-height:1.3}
-  body.home .note{margin-top:clamp(8px,1vh,14px);font-size:14px}
-  body.home .row-btns{margin-top:clamp(8px,1.2vh,16px)}
+  body.home .note{margin-top:clamp(8px,calc(1vh / var(--z,1)),14px);font-size:14px}
+  body.home .row-btns{margin-top:clamp(8px,calc(1.2vh / var(--z,1)),16px)}
   body.home .row-btns .btn{padding:12px 18px}
 
   /* услуги: один ряд из четырёх, иначе две строки не входят в 768 по высоте */
@@ -100,34 +100,34 @@
   body.home .svc .ft{padding-top:8px;gap:6px;flex-direction:column;align-items:flex-start;font-size:13px;line-height:1.3}
   body.home .svc .card p{min-height:2.7em}
 
-  body.home .cmp h3{font-size:clamp(20px,2.2vh,26px);margin:8px 0 10px}
+  body.home .cmp h3{font-size:clamp(20px,calc(2.2vh / var(--z,1)),26px);margin:8px 0 10px}
 
   body.home #about .ab{
     margin-top:0;
-    grid-template-columns:minmax(180px,min(300px,34vh)) 1fr;
-    gap:clamp(16px,2.4vw,40px);
+    grid-template-columns:minmax(180px,min(300px,calc(34vh / var(--z,1)))) 1fr;
+    gap:clamp(16px,calc(2.4vw / var(--z,1)),40px);
     align-items:center;
   }
   body.home #about .ph{width:100%;aspect-ratio:4/5;max-height:calc(var(--slot) - 56px)}
-  body.home #about .name{font-size:clamp(28px,3.6vh,42px);margin:0 0 6px}
+  body.home #about .name{font-size:clamp(28px,calc(3.6vh / var(--z,1)),42px);margin:0 0 6px}
   body.home #about .role{font-size:16px;margin-bottom:10px}
   body.home #about .ph-lines{gap:8px;margin:8px 0 12px}
   body.home #about .ph-lines i{height:10px}
 
-  body.home #faq .faq{gap:clamp(16px,2vw,36px);align-items:center}
+  body.home #faq .faq{gap:clamp(16px,calc(2vw / var(--z,1)),36px);align-items:center}
   body.home #faq .qa{gap:8px}
-  body.home #faq .q{padding:clamp(10px,1.2vh,16px) clamp(12px,1.2vw,18px)}
-  body.home #faq .q .qh{font-size:clamp(15px,1.5vh,17px);line-height:1.25}
+  body.home #faq .q{padding:clamp(10px,calc(1.2vh / var(--z,1)),16px) clamp(12px,calc(1.2vw / var(--z,1)),18px)}
+  body.home #faq .q .qh{font-size:clamp(15px,calc(1.5vh / var(--z,1)),17px);line-height:1.25}
   body.home #faq .q .qa-t{margin-top:8px;font-size:15px}
 
-  body.home #lead .msg{gap:clamp(16px,2vw,36px);align-items:center}
-  body.home #lead .msg-sub{font-size:clamp(15px,1.6vh,18px);margin-bottom:12px}
-  body.home #lead .msgbtn{min-height:clamp(64px,8vh,84px);font-size:18px}
+  body.home #lead .msg{gap:clamp(16px,calc(2vw / var(--z,1)),36px);align-items:center}
+  body.home #lead .msg-sub{font-size:clamp(15px,calc(1.6vh / var(--z,1)),18px);margin-bottom:12px}
+  body.home #lead .msgbtn{min-height:clamp(64px,calc(8vh / var(--z,1)),84px);font-size:18px}
   body.home #lead .msg-qr{padding:12px;gap:14px}
-  body.home #lead .msg-qr img{width:clamp(96px,14vh,132px);height:clamp(96px,14vh,132px);flex-basis:clamp(96px,14vh,132px)}
+  body.home #lead .msg-qr img{width:clamp(96px,calc(14vh / var(--z,1)),132px);height:clamp(96px,calc(14vh / var(--z,1)),132px);flex-basis:clamp(96px,calc(14vh / var(--z,1)),132px)}
 
-  body.home > footer.foot .g{gap:clamp(12px,1.4vw,28px)}
-  body.home > footer.foot .bt{margin-top:clamp(12px,1.8vh,24px);padding-top:12px}
+  body.home > footer.foot .g{gap:clamp(12px,calc(1.4vw / var(--z,1)),28px)}
+  body.home > footer.foot .bt{margin-top:clamp(12px,calc(1.8vh / var(--z,1)),24px);padding-top:12px}
   body.home > footer.foot h4{margin-bottom:8px;font-size:13px;letter-spacing:.03em;line-height:1.25}
   body.home > footer.foot p{margin-bottom:6px;font-size:14px;line-height:1.35}
 
@@ -136,6 +136,6 @@
     height:calc(100svh - var(--hdr));
   }
   body.home > section.kof-sec > .wrap{
-    padding-top:clamp(10px,1.6vh,22px);
+    padding-top:clamp(10px,calc(1.6vh / var(--z,1)),22px);
   }
 }

@@ -68,6 +68,31 @@ body.home > section#problems > .wrap.pstage{
 .s1 b:nth-child(1){left:-9px;top:-9px}.s1 b:nth-child(2){right:-9px;top:-9px}.s1 b:nth-child(3){left:-9px;bottom:-9px}.s1 b:nth-child(4){right:-9px;bottom:-9px}
 .s2{background:var(--or);color:#fff;transform:rotate(-1deg)}
 .s3{background:var(--bl);color:#fff;transform:rotate(.8deg)}
+/* блик по плашке в момент клика */
+#problems .pv1 .sol{
+  background-image:linear-gradient(105deg,transparent 36%,rgba(255,255,255,.62) 50%,transparent 64%);
+  background-size:260% 100%;background-position:130% 0;background-repeat:no-repeat;
+}
+#problems .pv1 .s1{background-image:linear-gradient(105deg,transparent 36%,rgba(11,62,233,.18) 50%,transparent 64%)}
+#problems .pv1 .sol.gl{animation:p1gl .85s cubic-bezier(.2,.7,.2,1) .04s both}
+/* у первого решения рамку с маркерами теперь даёт выделение по клику */
+#problems .pv1 .s1{border-color:var(--ink);box-shadow:6px 6px 0 var(--ink)}
+#problems .pv1 .s1 b{display:none}
+/* зачёркивание проблемы — начинается в момент клика */
+#problems .pv1 .p1-ph{position:relative}
+#problems .pv1 .p1-ph:after{
+  content:"";position:absolute;left:.1em;right:.1em;top:52%;height:.11em;margin-top:-.055em;border-radius:.06em;
+  background:var(--or);transform:scaleX(var(--st,0));transform-origin:0 50%;pointer-events:none;
+}
+/* рамка выделения с маркерами на строке, по которой кликнули */
+.p1-sel{
+  position:absolute;left:0;top:0;width:0;height:0;z-index:4;pointer-events:none;opacity:0;
+  border:3px solid var(--bl);border-radius:4px;transform-origin:50% 50%;will-change:transform,width,height,opacity;
+}
+.p1-sel b{position:absolute;width:13px;height:13px;background:#fff;border:3px solid var(--bl);box-sizing:border-box}
+.p1-sel b:nth-child(1){left:-8px;top:-8px}.p1-sel b:nth-child(2){right:-8px;top:-8px}
+.p1-sel b:nth-child(3){left:-8px;bottom:-8px}.p1-sel b:nth-child(4){right:-8px;bottom:-8px}
+@keyframes p1gl{from{background-position:130% 0}to{background-position:-30% 0}}
 .p1-end{
   display:flex;align-items:center;gap:18px;flex-wrap:wrap;
   font:600 clamp(16px,2vh,20px)/1.4 Inter,sans-serif;
@@ -152,6 +177,9 @@ body.home > section#problems > .wrap.pstage{
   .flip{height:clamp(110px,16svh,136px);margin-left:0 !important}
   .fa{align-items:center}
   .p1-ph{white-space:normal;font-size:clamp(25px,7.2vw,30px);line-height:1.08}
+  #problems .pv1 .p1-ph:after{display:none}
+  .p1-sel{border-width:2px}
+  .p1-sel b{width:11px;height:11px;border-width:2px}
   .sol{white-space:normal;font-size:clamp(19px,5.4vw,22px);line-height:1.15;padding:.42em .6em .48em;box-shadow:4px 4px 0 var(--ink)}
   .p1-end{font-size:15px;gap:10px}
   .p1-end .btn{width:100%}

@@ -13,8 +13,10 @@
   var fb = box.querySelectorAll('.hw-b');
   var cur = box.querySelector('.kcur'), rings = box.querySelectorAll('.kring'), burst = box.querySelector('.kburst'), sb = box.querySelector('.p1-sel');
   var clamp = K.clamp, N = rows.length;
-  /* пороги в px прокрутки от момента, когда блок встал под шапку; ход секции — в how.css */
-  var T_D = [-150, 8, 115, 225], T_M = [-130, 8, 135, 265], HYS = 6;
+  /* пороги в px прокрутки от момента, когда блок встал под шапку; ход секции — в how.css.
+     На ПК шаг между порогами равен щелчку колеса (120px): каждый щелчок открывает ровно один шаг,
+     шаг 2 открывается щелчком, который приводит блок на место, шаг 4 — пока блок ещё закреплён. */
+  var T_D = [-150, -10, 110, 230], T_M = [-130, 8, 135, 265], HYS = 6;
 
   var C = [], AR = [], BR = [], home = {x: 0, y: 0}, z = 1;
   var pos = {x: 0, y: 0}, fl = null, u = K.sp(1), cs = K.sp(1), cr = K.sp(0), tilt = K.sp(0);

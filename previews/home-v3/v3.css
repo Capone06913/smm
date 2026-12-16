@@ -3,6 +3,9 @@
 .hdr .logo img.bb{height:36px;width:auto;display:block}
 .ic.vc{padding:0;overflow:hidden;background:#fff}
 .ic.vc img{width:100%;height:100%;object-fit:cover;display:block}
+/* бейдж над заголовком: белый логотип KLIQ из брендбука (курсор вместо хвостика Q) */
+.brand .w{display:block;line-height:0}
+.brand .w img.bm,body.home .hero .brand .w img.bm{position:static;display:block;width:auto;height:1.12em;right:auto;bottom:auto}
 
 @media (min-width:1024px){
   body.home .hero{

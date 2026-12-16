@@ -60,10 +60,37 @@
   }
 
   /* ПК: фазы через щелчок, последняя — когда блок встаёт под шапку и плашки уже в кадре; телефон — по доле экрана */
+  /* коридор для ленты слева/справа: рамка отступает от её пути (с курсором и свечением) */
+  var pl = sec.querySelector('.tm-pl');
+  function lane(){
+    var core = document.querySelector('.snake .core');
+    ph0.style.marginLeft = ph0.style.marginRight = pl.style.marginLeft = '';
+    if(!core || !core.getTotalLength) return;
+    var L = core.getTotalLength();
+    if(!L) return;
+    var keep = [ph0.style.transform, ph0.style.clipPath, pl.style.transform];
+    ph0.style.transform = ph0.style.clipPath = 'none';
+    var r = ph0.getBoundingClientRect(), b = pl.getBoundingClientRect();
+    ph0.style.transform = keep[0]; ph0.style.clipPath = keep[1];
+    var y0 = r.top + scrollY, y1 = Math.max(r.bottom, b.bottom) + scrollY, gap = K.mobile() ? 18 : 32, need = 0;
+    var z = ph0.offsetWidth ? r.width/ph0.offsetWidth : 1;
+    for(var l = 0; l < L; l += 6){
+      var p = core.getPointAtLength(l);
+      if(p.y < y0 || p.y > y1) continue;
+      need = Math.max(need, p.x < innerWidth/2 ? p.x + gap - r.left : r.right - (p.x - gap));
+    }
+    if(need > 0){
+      var m = Math.ceil(need/z) + 'px';
+      ph0.style.marginLeft = ph0.style.marginRight = pl.style.marginLeft = m;
+    }
+  }
+  function layout(){ lane(); }
+  window.addEventListener('load', function(){ setTimeout(function(){ lane(); }, 400); });
+
   var ctl = window.KS(sec, {
     td: [-250, -130, -10],
     tm: function(H){ return [-Math.round(H*.55), -Math.round(H*.42), -Math.round(H*.29)]; },
-    layout: function(){}, frame: frame
+    layout: layout, frame: frame
   });
   if(!K.mobile()){
     sec.addEventListener('pointermove', function(e){

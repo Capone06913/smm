@@ -1,8 +1,8 @@
 /* «Только то, что в наших руках»: сцена на три щелчка колеса.
    Фаза 1 — семь утверждений поднимаются из глубины одной колонкой вперемешку (нейтральные белые плашки).
-   Фаза 2 — гарантии выходят вперёд в левую зону и переворачиваются в разноцветные плашки,
-            «не обещаем» уходят вправо и назад, в приглушённые.
-   Фаза 3 — подписи зон, подсветка зоны гарантий, граница между зонами.
+   Фаза 2 — гарантии расходятся в левую зону, «не обещаем» — вправо и чуть назад.
+   Фаза 3 — гарантии переворачиваются в разноцветные плашки, «не обещаем» — в приглушённые и уходят глубже;
+            подписи зон, подсветка зоны гарантий, граница между зонами.
    Конечные позиции — из обычной вёрстки; движение только трансформациями, поэтому текст не выходит из плашки. */
 (function(){
   var K = window.KP, sec = document.getElementById('guarantee');
@@ -18,7 +18,7 @@
   for(i = 0; i < 4; i++){ MIX.push(i); if(i < 3) MIX.push(4 + i); }
   var slot = [];
   var S = items.map(function(el, j){
-    return { el: el, y: j < 4, x: K.sp(0), yy: K.sp(0), z: K.sp(-520), rz: K.sp(0), rx: K.sp(0), s: K.sp(.8), k: MIX.indexOf(j), fx: 0, fy: 0, w: 0, h: 0 };
+    return { el: el, y: j < 4, k: MIX.indexOf(j), fx: 0, fy: 0, w: 0, h: 0 };
   });
   var ptr = { x: K.sp(0), y: K.sp(0), tx: 0, ty: 0 }, glinted = false, z = 1;
 
@@ -46,52 +46,47 @@
     S.forEach(function(s){ s.el.style.transform = ''; });
   }
 
+  /* Позы — чистая функция фазы, без пружин: фаза идёт с постоянной скоростью, у каждого шага
+     одинаковая длительность, мягкий разгон и посадка, в конце шага все плашки точно в конечной позе. */
+  function io(u){ u = K.clamp(u); return u < .5 ? 4*u*u*u : 1 - Math.pow(2 - 2*u, 3)/2; }
   function frame(ph, dt, t, snap){
-    var clamp = K.clamp, ease = K.ease, mob = K.mobile();
-    K.step(ptr.x, 60, 14, dt); K.step(ptr.y, 60, 14, dt);
-    var moving = Math.abs(ptr.x.v) + Math.abs(ptr.y.v) > .002;
+    var clamp = K.clamp, mob = K.mobile();
+    if(snap){ ptr.x.x = ptr.x.t; ptr.y.x = ptr.y.t; ptr.x.v = ptr.y.v = 0; }
+    else { K.step(ptr.x, 90, 19, dt); K.step(ptr.y, 90, 19, dt); }
+    var moving = Math.abs(ptr.x.v) + Math.abs(ptr.y.v) > .002 || Math.abs(ptr.x.x - ptr.x.t) + Math.abs(ptr.y.x - ptr.y.t) > .002;
     for(var j = 0; j < N; j++){
       var s = S[j], k = s.k, m = slot[j];
       if(!m) return false;
-      var e1 = ease(clamp((ph - k*.07)/.55));
-      var e2 = ease(clamp((ph - 1 - k*.045)/.6));
-      var fl = K.smooth(clamp((ph - 1.12 - k*.045)/.45))*180;
-      var e3 = ease(clamp((ph - 2)/.6));
-      var tx = m.x*(1 - e2), ty = m.y*(1 - e2), sc = K.lerp(m.s*.82, m.s, e1);
-      sc = K.lerp(sc, 1, e2);
-      var tz = K.lerp(-520, k % 2 ? -30 : 20, e1);
-      var fz = s.y ? 0 : -70 - 40*e3;
-      tz = K.lerp(tz, fz, e2) + Math.sin(Math.PI*e2)*(s.y ? 110 : -50);
-      var rz = K.lerp(0, k % 2 ? 1.1 : -.9, e1);
-      rz = K.lerp(rz, s.y ? ROT[j] : 0, e2);
-      var rx = (1 - e1)*38 + fl;
-      var dep = s.y ? 1 : .35;
-      tx += ptr.x.x*dep*9*e2; ty += ptr.y.x*dep*6*e2;
-      s.x.t = tx; s.yy.t = ty; s.z.t = tz; s.rz.t = rz; s.rx.t = rx; s.s.t = sc;
-      if(snap){ [s.x, s.yy, s.z, s.rz, s.rx, s.s].forEach(function(p){ p.x = p.t; p.v = 0; }); }
-      else {
-        K.step(s.x, 150, 17, dt); K.step(s.yy, 150, 17, dt); K.step(s.z, 140, 16, dt);
-        K.step(s.rz, 120, 14, dt); K.step(s.rx, 160, 16, dt); K.step(s.s, 170, 20, dt);
-      }
+      /* шаг 1 — подъём колонкой, шаг 2 — расход по зонам, шаг 3 — переворот в цвет */
+      var e1 = io((ph - k*.035)/.76);
+      var e2 = io((ph - 1 - k*.03)/.8);
+      var e3 = io((ph - 2 - k*.03)/.8);
+      var sc = K.lerp(K.lerp(m.s*.86, m.s, e1), 1, e2);
+      var tz = K.lerp(-420, k % 2 ? -16 : 12, e1);
+      tz = K.lerp(tz, s.y ? 0 : -30, e2) + Math.sin(Math.PI*e2)*(s.y ? 70 : -40);
+      tz += s.y ? Math.sin(Math.PI*e3)*40 : -50*e3;
+      var rz = K.lerp(0, k % 2 ? .8 : -.7, e1);
+      rz = K.lerp(rz, 0, e2);
+      rz = K.lerp(rz, s.y ? ROT[j] : 0, e3);
+      var rx = (1 - e1)*30 + e3*180;
+      var dep = s.y ? 1 : .35, pe = e2*(mob ? 0 : 1);
+      var tx = m.x*(1 - e2) + ptr.x.x*dep*9*pe, ty = m.y*(1 - e2) + ptr.y.x*dep*6*pe;
       s.el.style.opacity = clamp(e1*1.6).toFixed(3);
-      s.el.style.transform = 'perspective(1100px) translate3d(' + s.x.x.toFixed(2) + 'px,' + s.yy.x.toFixed(2) + 'px,' + s.z.x.toFixed(1) + 'px) rotateZ(' +
-        s.rz.x.toFixed(2) + 'deg) rotateY(' + (ptr.x.x*dep*4*e2).toFixed(2) + 'deg) rotateX(' + s.rx.x.toFixed(2) + 'deg) scale(' + s.s.x.toFixed(4) + ')';
-      moving = moving || Math.abs(s.x.v) + Math.abs(s.yy.v) + Math.abs(s.z.v) + Math.abs(s.rz.v) + Math.abs(s.rx.v) + Math.abs(s.s.v) > .05 ||
-        Math.abs(s.rx.x - s.rx.t) + Math.abs(s.x.x - s.x.t) + Math.abs(s.yy.x - s.yy.t) > .05;
+      s.el.style.transform = 'perspective(1100px) translate3d(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px,' + tz.toFixed(1) + 'px) rotateZ(' +
+        rz.toFixed(2) + 'deg) rotateY(' + (ptr.x.x*dep*4*pe).toFixed(2) + 'deg) rotateX(' + rx.toFixed(2) + 'deg) scale(' + sc.toFixed(4) + ')';
     }
-    var hd = ease(clamp((ph - 2)/.45)), lb = K.back(clamp((ph - 2.05)/.5));
     for(j = 0; j < heads.length; j++){
-      heads[j].style.setProperty('--hd', clamp((ph - 2 - j*.12)/.45).toFixed(3));
-      lbs[j].style.setProperty('--lb', (ph >= 3 ? 1 : K.lerp(.5, 1, K.back(clamp((ph - 2.05 - j*.12)/.5)))).toFixed(3));
+      heads[j].style.setProperty('--hd', io((ph - 2.1 - j*.08)/.7).toFixed(3));
+      lbs[j].style.setProperty('--lb', K.lerp(.6, 1, io((ph - 2.15 - j*.08)/.7)).toFixed(3));
     }
-    stage.style.setProperty('--gl', ease(clamp((ph - 2.1)/.6)).toFixed(3));
-    stage.style.setProperty('--ln', mob ? 1 : hd.toFixed(3));
-    if(!snap && ph > 2.5 && !glinted && mark){ mark.classList.remove('gl'); void mark.offsetWidth; mark.classList.add('gl'); }
-    glinted = ph > 2.5;
-    return moving || lb < 1 && ph > 2;
+    stage.style.setProperty('--gl', io((ph - 2.05)/.85).toFixed(3));
+    stage.style.setProperty('--ln', mob ? 1 : io((ph - 2.1)/.75).toFixed(3));
+    if(!snap && ph > 2.6 && !glinted && mark){ mark.classList.remove('gl'); void mark.offsetWidth; mark.classList.add('gl'); }
+    glinted = ph > 2.6;
+    return moving;
   }
 
-  var ctl = window.KS(sec, { td: [-10, 110, 230], tm: [8, 138, 268], layout: layout, frame: frame });
+  var ctl = window.KS(sec, { td: [-10, 110, 230], tm: [8, 138, 268], layout: layout, frame: frame, rate: 1.55 });
   if(!K.mobile()){
     sec.addEventListener('pointermove', function(e){
       var r = stage.getBoundingClientRect();

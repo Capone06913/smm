@@ -72,13 +72,20 @@
     return max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
   }
   function gutter(t, time, seed) {
-    var edge = mobile() ? 12 : 36;
+    var edge = mobile() ? 12 : 20;
     if (reduce) return edge;
-    var amp = mobile() ? 4 : mode === 2 ? 16 : 9;
-    return edge + Math.sin(t * 13 + time / 680 + (seed || 0)) * amp + (mode === 2 ? Math.sin(t * Math.PI * 3.2) * (mobile() ? 6 : 22) : 0);
+    if (mode === 2) {
+      var room = Math.max(14, (innerWidth - Math.min(1120, innerWidth - 36)) / 2 - 28);
+      var amp = Math.min(mobile() ? 18 : 78, room);
+      return edge + Math.sin(t * Math.PI * 2.4 + time / 900) * amp + Math.sin(t * 18 + time / 380 + (seed || 0)) * (mobile() ? 3 : 8);
+    }
+    return edge + Math.sin(t * 13 + time / 680 + (seed || 0)) * (mobile() ? 4 : 9);
   }
-  function headDoc(p, time) {
-    return { x: gutter(p, time, 0), y: p * docH() };
+  function along(t, p, now) {
+    var span = mobile() ? 0.18 : 0.26;
+    var headY = innerHeight * (mobile() ? 0.3 : 0.2) + innerHeight * (mobile() ? 0.38 : 0.52) * p;
+    var y = headY - ((p - t) / span) * (headY - (mobile() ? 28 : 40));
+    return { x: gutter(t, now, 0), y: y };
   }
   function funnel() {
     var el = document.querySelector("[data-funnel]");
@@ -108,8 +115,8 @@
     nodes.forEach(function (n) {
       var t = n.y / docH();
       if ((lastP - t) * (p - t) < 0) {
-        var hd = headDoc(p, performance.now());
-        ripples.push({ x: hd.x, y: n.y, born: performance.now() });
+        var hd = along(p, p, performance.now());
+        ripples.push({ x: hd.x, sy: hd.y, born: performance.now() });
         clickUntil = performance.now() + 320;
       }
     });
@@ -152,99 +159,96 @@
     problems();
     var p = progress();
     if (mode !== 3) crossed(p);
-    var hd = headDoc(p, now);
+    var hd = along(p, p, now);
 
     if (mode === 1) {
-      trail.push({ x: hd.x, y: hd.y, born: now });
-      if (trail.length > (mobile() ? 14 : 26)) trail.shift();
-      trail.forEach(function (pt, i) {
-        var a = (i + 1) / trail.length;
-        var sy = pt.y - scrollY;
-        if (sy < -20 || sy > innerHeight + 20) return;
+      var n1 = mobile() ? 10 : 18;
+      for (var i1 = 0; i1 < n1; i1++) {
+        var a1 = (i1 + 1) / n1;
+        var pt = along(p - (1 - a1) * (mobile() ? 0.12 : 0.16), p, now);
         ctx.beginPath();
-        ctx.fillStyle = "rgba(255,91,2," + (0.05 + a * 0.28) + ")";
-        ctx.arc(pt.x, sy, (mobile() ? 3 : 5) * a, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255,91,2," + (0.08 + a1 * 0.3) + ")";
+        ctx.arc(pt.x, pt.y, (mobile() ? 3 : 5) * a1, 0, Math.PI * 2);
         ctx.fill();
-      });
-      var sy = hd.y - scrollY;
-      var g = ctx.createRadialGradient(hd.x, sy, 0, hd.x, sy, mobile() ? 28 : 46);
-      g.addColorStop(0, "rgba(255,91,2,.35)");
+      }
+      var g = ctx.createRadialGradient(hd.x, hd.y, 0, hd.x, hd.y, mobile() ? 26 : 42);
+      g.addColorStop(0, "rgba(255,91,2,.38)");
       g.addColorStop(1, "rgba(255,91,2,0)");
       ctx.fillStyle = g;
       ctx.beginPath();
-      ctx.arc(hd.x, sy, mobile() ? 28 : 46, 0, Math.PI * 2);
+      ctx.arc(hd.x, hd.y, mobile() ? 26 : 42, 0, Math.PI * 2);
       ctx.fill();
-      if (sy > -40 && sy < innerHeight + 40) drawCursor(hd.x, sy, now);
+      drawCursor(hd.x, hd.y, now);
     }
 
     if (mode === 2) {
-      var from = Math.max(0, p - (mobile() ? 0.16 : 0.22));
-      var steps = mobile() ? 28 : 48;
-      ctx.lineWidth = mobile() ? 7 : 11;
+      var span = mobile() ? 0.18 : 0.26;
+      var from = Math.max(0, p - span);
+      var steps = mobile() ? 28 : 52;
+      ctx.lineWidth = mobile() ? 8 : 13;
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
       for (var i = 0; i < steps; i++) {
         var t0 = from + (p - from) * (i / steps);
         var t1 = from + (p - from) * ((i + 1) / steps);
-        var a = headDoc(t0, now);
-        var b = headDoc(t1, now);
-        var ay = a.y - scrollY, by = b.y - scrollY;
-        if (by < -30 && ay < -30) continue;
-        if (ay > innerHeight + 30 && by > innerHeight + 30) continue;
+        var a = along(t0, p, now);
+        var b = along(t1, p, now);
         ctx.strokeStyle = mix(i / steps);
-        ctx.globalAlpha = 0.9;
+        ctx.globalAlpha = 0.92;
         ctx.beginPath();
-        ctx.moveTo(a.x, ay);
-        ctx.lineTo(b.x, by);
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
         ctx.stroke();
       }
       ctx.globalAlpha = 1;
-      var tip = hd.y - scrollY;
       if (!mobile()) {
-        ctx.shadowColor = "rgba(11,62,233,.45)";
-        ctx.shadowBlur = 16;
+        ctx.shadowColor = "rgba(255,91,2,.55)";
+        ctx.shadowBlur = 18;
       }
       ctx.fillStyle = "#fff";
       ctx.beginPath();
-      ctx.arc(hd.x, tip, mobile() ? 5 : 7, 0, Math.PI * 2);
+      ctx.arc(hd.x, hd.y, mobile() ? 7 : 11, 0, Math.PI * 2);
       ctx.fill();
       ctx.shadowBlur = 0;
       ctx.fillStyle = "#FF5B02";
       ctx.beginPath();
-      ctx.arc(hd.x, tip, mobile() ? 3 : 4, 0, Math.PI * 2);
+      ctx.arc(hd.x, hd.y, mobile() ? 3.5 : 5, 0, Math.PI * 2);
       ctx.fill();
     }
 
     if (mode === 3 && !reduce) {
-      var cap = mobile() ? 14 : 36;
-      var gap = mobile() ? 460 : 200;
-      if (now - scrolling < 180) gap *= 0.6;
+      var cap = mobile() ? 12 : 26;
+      var gap = mobile() ? 320 : 150;
+      if (now - scrolling < 180) gap *= 0.65;
       if (now - lastSpawn > gap && dots.length < cap) {
         lastSpawn = now;
-        dots.push({ p: 0, v: (mobile() ? 0.055 : 0.08) + Math.random() * 0.04, seed: Math.random() * 6.28, born: now });
+        dots.push({ y: scrollY - 16, vy: (mobile() ? 200 : 280) + Math.random() * 120, seed: Math.random() * 6.28 });
       }
       var fn = funnel();
       for (var d = dots.length - 1; d >= 0; d--) {
         var dot = dots[d];
-        dot.p += dot.v * 0.016;
-        var y1 = fn ? fn.y : docH() - 160;
-        var y = dot.p * y1;
-        var x = gutter(dot.p, now, dot.seed);
-        if (fn && dot.p > 0.8) {
-          var k = Math.min(1, (dot.p - 0.8) / 0.2);
-          x = x + (fn.x - x) * (k * k);
+        dot.y += dot.vy * 0.016;
+        var tt = dot.y / docH();
+        var x = gutter(tt, now, dot.seed);
+        if (fn) {
+          var dist = fn.y - dot.y;
+          if (dist < 560) {
+            var k = Math.min(1, 1 - Math.max(0, dist) / 560);
+            x = x + (fn.x - x) * Math.pow(k, 1.2);
+          }
+          if (dot.y >= fn.y) {
+            ripples.push({ x: fn.x, sy: fn.y - scrollY, born: now });
+            dots.splice(d, 1);
+            continue;
+          }
         }
-        if (dot.p >= 1) {
-          if (fn) ripples.push({ x: fn.x, y: fn.y, born: now });
-          dots.splice(d, 1);
-          continue;
-        }
-        var sy2 = y - scrollY;
-        if (sy2 < -10 || sy2 > innerHeight + 10) continue;
+        if (dot.y > scrollY + innerHeight + 40) { dots.splice(d, 1); continue; }
+        var sy2 = dot.y - scrollY;
+        if (sy2 < -12 || sy2 > innerHeight + 12) continue;
         ctx.fillStyle = dot.seed > 3 ? "#0B3EE9" : "#FF5B02";
-        ctx.globalAlpha = 0.85;
+        ctx.globalAlpha = 0.9;
         ctx.beginPath();
-        ctx.arc(x, sy2, mobile() ? 2.4 : 3.4, 0, Math.PI * 2);
+        ctx.arc(x, sy2, mobile() ? 3 : 4.2, 0, Math.PI * 2);
         ctx.fill();
         ctx.globalAlpha = 1;
       }
@@ -255,7 +259,7 @@
       var age = now - rp.born;
       if (age > 700) return;
       alive.push(rp);
-      var sy3 = rp.y - scrollY;
+      var sy3 = rp.sy;
       ctx.beginPath();
       ctx.strokeStyle = "rgba(255,91,2," + (1 - age / 700) * 0.55 + ")";
       ctx.lineWidth = 2;

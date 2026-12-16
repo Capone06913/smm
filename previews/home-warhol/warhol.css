@@ -10,16 +10,7 @@ body.warhol .hero::before{
   -webkit-mask-image:linear-gradient(90deg,#000 0 16%, transparent 30% 70%, #000 84% 100%);
   mask-image:linear-gradient(90deg,#000 0 16%, transparent 30% 70%, #000 84% 100%);
 }
-body.warhol .popgrid{position:absolute;z-index:1;pointer-events:none}
-body.warhol .popgrid.left,body.warhol .popgrid.right{display:grid}
-body.warhol .popgrid.left{
-  left:2.2%;top:54%;transform:translateY(-50%);
-  width:min(210px,16vw);grid-template-columns:repeat(4,1fr);gap:4px;
-}
-body.warhol .popgrid.right{
-  right:2.2%;top:54%;transform:translateY(-50%);
-  width:min(230px,18vw);grid-template-columns:repeat(2,1fr);gap:8px;
-}
+body.warhol .popgrid{display:none}
 body.warhol .popgrid i{
   aspect-ratio:1;display:block;
   background:#FF5B02 url(../../assets/kliq-favicon.svg) center/78% no-repeat;
@@ -32,8 +23,9 @@ body.warhol .f2,body.warhol .f5{box-shadow:7px 7px 0 #FFE814}
 body.warhol .f3,body.warhol .f6{box-shadow:7px 7px 0 #FF5B02}
 body.warhol .hero-copy{
   background:rgba(247,241,230,.94);
+  max-width:min(740px,64vw);
   padding:clamp(14px,2svh,26px) clamp(16px,2vw,36px) clamp(16px,2svh,24px);
-  box-shadow:10px 10px 0 #0B3EE9;
+  box-shadow:8px 8px 0 #0B3EE9;
 }
 body.warhol .hero h1{letter-spacing:-.04em}
 body.warhol .hero h1 em{color:#fff;background:#FF5B02;padding:0 .12em;box-shadow:5px 5px 0 #0C0D0F}
@@ -52,6 +44,7 @@ body.warhol .plist li:nth-child(2) .fix,
 body.warhol .plist li:nth-child(3) .n,
 body.warhol .plist li:nth-child(3) .q,
 body.warhol .plist li:nth-child(3) .fix{color:#fff}
+body.warhol .plist .q{display:block;white-space:normal}
 body.warhol .plist .strike{background:#0C0D0F;height:5px}
 body.warhol .plist li:nth-child(2) .strike{background:#FFE814}
 body.warhol .step,body.warhol .gcol,body.warhol .ocard,body.warhol .funnel,body.warhol .faq details{

@@ -1,6 +1,7 @@
 /* Сцены блоков ниже офиса: прокрутка задаёт номер фазы, фаза доигрывается сама.
    Пороги — в px прокрутки от момента, когда верх блока встал под шапку (отрицательные — на подъезде).
    На ПК пороги идут через щелчок колеса (120px): каждый щелчок переключает ровно одну фазу.
+   Вперёд фаза переключается ровно на пороге, назад — на 3px раньше, чтобы дрожание прокрутки не мигало фазами.
    Блок сам считает позы элементов из непрерывной фазы ph (0..N), поэтому назад всё проигрывается так же. */
 (function(){
   var K = window.KP;
@@ -8,14 +9,14 @@
   function hdr(){ return parseFloat(getComputedStyle(document.body).getPropertyValue('--hdr')) || 0; }
 
   window.KS = function(sec, o){
-    var want = 0, ph = 0, HYS = 6, raf = 0, last = 0, fresh = true, rate = o.rate || 2.1;
+    var want = 0, ph = 0, HYS = 3, raf = 0, last = 0, fresh = true, rate = o.rate || 2.1;
     var th = function(){ var t = K.mobile() ? o.tm : o.td; return typeof t === 'function' ? t(innerHeight) : t; };
     function visible(){ var r = sec.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }
     function target(){
       var t = th();
       if(K.reduce) return t.length;
       var y = hdr() - sec.getBoundingClientRect().top, w = want;
-      while(w < t.length && y > t[w] + HYS) w++;
+      while(w < t.length && y >= t[w]) w++;
       while(w > 0 && y < t[w - 1] - HYS) w--;
       return w;
     }

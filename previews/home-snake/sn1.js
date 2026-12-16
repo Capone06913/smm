@@ -80,8 +80,9 @@
     var P = [], rolls = [], occ = [];
     var tg = q('#lead .msgbtn'), ta = tg ? SNV.abs(tg) : null;
     if(narrow){
-      hw = 5;
-      var xl = 8, xr = VW - 8, side = 1, f = SNV.abs(secs[1]);
+      // на телефоне лента целиком под содержимым: видна в полях и между блоками, на карточки не ложится
+      hw = 4.5;
+      var xl = 7.5, xr = VW - 7.5, side = 1, f = SNV.abs(secs[1]);
       P.push({x: xr, y: f.t + 30});
       for(var i = 1; i < secs.length; i++){
         var s = SNV.abs(secs[i]);
@@ -178,7 +179,7 @@
           if(dy < 56) ao = Math.max(ao, 1 - dy/56);
         }
       }
-      LY[n] = back; AO[n] = ao;
+      LY[n] = narrow ? 1 : back; AO[n] = ao;
     }
     // ключ прокрутки: горизонтальным участкам отдаётся своя доля прокрутки, лента не перескакивает через ряды рывком
     var H = 0, Hn = new Float64Array(N);
@@ -361,7 +362,7 @@
     geometry();
     if(!G) return;
     // тень всей ленты — на нижнем холсте, поэтому на карточки и текст она не ложится
-    var sh = narrow ? 3 : 6;
+    var sh = narrow ? 2 : 6;
     gB.save(); gB.translate(sh, sh); gB.fillStyle = INK;
     runs(-1).forEach(function(r){ var p = new Path2D(); outline(p, r, true); gB.fill(p); });
     gB.restore();

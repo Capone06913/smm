@@ -1,0 +1,16 @@
+/* Лента (?snake=4|5). Подключается на месте ../../snake.css, поэтому порядок стилей страницы тот же: липкие сцены остаются липкими. */
+body.snv > section > .wrap, body.snv .hero-in, body.snv > .band, body.snv > footer{position:relative;z-index:2}
+
+.sswitch{
+  position:fixed;left:14px;bottom:14px;z-index:60;display:flex;align-items:center;gap:4px;
+  padding:5px 6px 5px 12px;background:#fff;border:2px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink);
+}
+.sswitch span{font:800 11px/1 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-right:4px}
+.sswitch button{width:30px;height:30px;border:0;border-radius:50%;background:transparent;font:800 14px/1 Montserrat,sans-serif;cursor:pointer;color:var(--ink)}
+.sswitch button.on{background:var(--bl);color:#fff}
+@media (max-width:1023px){ .sswitch{bottom:66px;left:10px} }
+
+.sn1-cv{position:fixed;left:0;top:0;pointer-events:none;display:block}
+.sn1-back{z-index:1}
+.sn1-front{z-index:3}
+body.snv a.snv-hit{color:var(--or);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;transition:color .2s}

@@ -1,0 +1,81 @@
+/* Сквозной элемент главной, три варианта (?snake=1|2|3). Содержимое блоков поднято над нижним слоем эффекта. */
+body.snv > section > .wrap, body.snv .hero-in, body.snv > footer > .wrap{position:relative;z-index:2}
+
+.sswitch{
+  position:fixed;left:14px;bottom:14px;z-index:60;display:flex;align-items:center;gap:4px;
+  padding:5px 6px 5px 12px;background:#fff;border:2px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink);
+}
+.sswitch span{font:800 11px/1 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-right:4px}
+.sswitch button{width:30px;height:30px;border:0;border-radius:50%;background:transparent;font:800 14px/1 Montserrat,sans-serif;cursor:pointer;color:var(--ink)}
+.sswitch button.on{background:var(--bl);color:#fff}
+
+/* 1 — лента-трасса */
+.sn1-cv{position:fixed;left:0;top:0;pointer-events:none;display:block}
+.sn1-back{z-index:1}
+.sn1-front{z-index:3}
+
+/* 2 — кинетические ленты */
+.sn2{position:absolute;left:0;top:0;width:100%;z-index:3;pointer-events:none;overflow:hidden}
+.sn2-seam{position:absolute;left:0;width:100%;height:0}
+.sn2-rot{position:absolute;left:-6%;width:112%;top:0;transform-origin:50% 50%;will-change:transform}
+.sn2-tape{position:relative;overflow:hidden;box-sizing:border-box;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);
+  background:var(--or);color:#fff;box-shadow:0 6px 0 var(--ink);display:flex;align-items:center}
+.sn2-rot.b .sn2-tape{background:var(--cr);color:var(--ink);box-shadow:0 5px 0 var(--ink)}
+.sn2-seam.alt .sn2-rot.a .sn2-tape{background:var(--bl)}
+.sn2-track{display:flex;white-space:nowrap;will-change:transform}
+.sn2-u{display:inline-flex;align-items:center;flex:none}
+.sn2-rot.a .sn2-u{gap:22px;padding-right:22px;font:900 25px/1 Montserrat,sans-serif;text-transform:uppercase;letter-spacing:-.005em}
+.sn2-rot.a .sn2-u b{font-weight:900}
+.sn2-rot.a .sn2-u img{width:22px;height:auto;filter:drop-shadow(2px 2px 0 var(--ink))}
+.sn2-n{font:800 13px/1 Montserrat,sans-serif;letter-spacing:.06em;color:var(--ink);background:var(--cr);border:2px solid var(--ink);border-radius:8px;padding:6px 9px 5px;box-shadow:2px 2px 0 var(--ink)}
+.sn2-dot{width:10px;height:10px;border-radius:50%;background:var(--cr);border:2px solid var(--ink);flex:none}
+.sn2-rot.b .sn2-u{font:800 14px/1 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding-right:.6em}
+.sn2-roll{position:absolute;box-sizing:border-box;border:3px solid var(--ink);border-radius:999px;
+  background:linear-gradient(90deg,#B83F00 0%,#FF5B02 34%,#FFA066 52%,#FF5B02 70%,#C94600 100%);box-shadow:4px 5px 0 var(--ink)}
+.sn2-rot.b .sn2-roll{background:linear-gradient(90deg,#CFC6B8 0%,#F6F2EC 40%,#fff 52%,#F6F2EC 66%,#D6CDBF 100%)}
+.sn2-seam.alt .sn2-rot.a .sn2-roll{background:linear-gradient(90deg,#062A9E 0%,#0B3EE9 36%,#5C80F0 52%,#0B3EE9 68%,#07309F 100%)}
+@media (max-width:1023px){
+  .sn2-tape{border-width:2px;box-shadow:0 4px 0 var(--ink)}
+  .sn2-rot.a .sn2-u{gap:12px;padding-right:12px;font-size:15px}
+  .sn2-rot.a .sn2-u img{width:14px}
+  .sn2-n{font-size:10px;padding:4px 6px 3px;border-radius:6px}
+  .sn2-dot{width:7px;height:7px}
+  .sn2-roll{border-width:2px;box-shadow:2px 3px 0 var(--ink)}
+}
+
+/* 3 — курсор-герой */
+.sn3{position:fixed;inset:0;z-index:45;pointer-events:none}
+.sn3-trail{position:absolute;left:0;top:0}
+.sn3-fx{position:absolute;inset:0}
+.sn3-cur{position:absolute;left:0;top:0;width:44px;height:51px;transform-origin:7.33px 5.46px;will-change:transform}
+.sn3-cur img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sn3-cur .sn3-sh{position:absolute;inset:0;background:var(--ink);opacity:var(--so,.95);
+  -webkit-mask:url(../../assets/cursor.svg) center/100% 100% no-repeat;mask:url(../../assets/cursor.svg) center/100% 100% no-repeat;
+  transform:translate(var(--sx,4px),var(--sy,5px));filter:blur(var(--sb,0px))}
+.sn3-logo{visibility:hidden}
+.sn3-ring{position:absolute;width:74px;height:74px;border-radius:50%;border:3px solid var(--or);box-sizing:border-box}
+.sn3-ring.b{width:112px;height:112px;border:2px solid var(--ink)}
+.mark.sn3-hit{animation:sn3hit .62s cubic-bezier(.3,1.5,.5,1) both;position:relative;overflow:hidden}
+.mark.sn3-hit::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:40%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55) 45%,rgba(255,255,255,.55) 55%,transparent);
+  animation:sn3sheen .6s .08s cubic-bezier(.3,.6,.3,1) both}
+@keyframes sn3sheen{from{transform:translateX(-120%) skewX(-12deg)}to{transform:translateX(320%) skewX(-12deg)}}
+@keyframes sn3hit{
+  0%{translate:0 0;box-shadow:var(--shs)}
+  22%{translate:3px 3px;box-shadow:1px 1px 0 var(--ink)}
+  100%{translate:0 0;box-shadow:var(--shs)}
+}
+.tag.sn3-hit{animation:sn3hitt .62s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes sn3hitt{
+  0%{translate:0 0}
+  22%{translate:3px 3px;box-shadow:0 0 0 var(--ink);background:var(--or);color:#fff}
+  60%{background:var(--or);color:#fff}
+  100%{translate:0 0}
+}
+@media (max-width:1023px){
+  .sn3-ring{width:48px;height:48px;border-width:2px}
+  .sn3-ring.b{width:72px;height:72px}
+}
+@media (prefers-reduced-motion:reduce){
+  .mark.sn3-hit,.tag.sn3-hit{animation:none}
+}

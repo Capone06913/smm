@@ -19,7 +19,7 @@ body.home > section#problems.sec[data-v="4"]{height:calc(100svh - var(--hdr) + 3
   backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-origin:50% 50%;will-change:transform}
 .p4c .p4a{font-size:var(--fa,160px);color:var(--ink);text-shadow:.045em .045em 0 var(--or)}
 .p4c .p4b{font-size:var(--fb,120px);color:var(--ink);transition:color .25s,text-shadow .25s;text-shadow:.04em .04em 0 var(--or)}
-.pv4.lit .p4c .p4b{color:#fff;text-shadow:none}
+.pv4 .p4l.lt .p4b{color:#fff;text-shadow:none}
 .p4-plq{position:absolute;z-index:2;background:var(--or);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);
   transform-origin:0 50%;opacity:0;will-change:transform}
 .p4-fly{position:absolute;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;z-index:2;pointer-events:none;overflow:hidden}

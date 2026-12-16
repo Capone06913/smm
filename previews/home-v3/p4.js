@@ -170,7 +170,7 @@
       }
       var p = qs;
       var swap = clamp((p - .47)/.07);
-      var pk = ease(clamp((p - .77)/.08));
+      var pk = ease(clamp((p - .6)/.08));
       var xo = clamp((p - .55)/.08), mv = ease(clamp((p - .57)/.15));
       var ko = clamp(1 - xo*2), qo = clamp(xo*2 - 1);
       var ky = lerp(kA, kTop, ease(clamp((p - .04)/.16)));
@@ -179,7 +179,6 @@
       kick.style.transform = 'translate3d(' + kX.toFixed(1) + 'px,' + lerp(ky, kTo, mv).toFixed(1) + 'px,0) rotate(-1.5deg)';
       kliq.style.opacity = qo.toFixed(3);
       kliq.style.transform = 'translate3d(' + lerp(qFromX, qX, mv).toFixed(1) + 'px,' + lerp(qFrom - kA + ky, qTop, mv).toFixed(1) + 'px,0) rotate(-1.5deg) scale(' + (.7 + .3*K.back(qo)).toFixed(4) + ')';
-      el.classList.toggle('lit', pk > .55);
       hint.style.opacity = (1 - clamp(p/.05)).toFixed(3);
       plq.style.transform = 'rotate(' + TILT + 'deg) scaleX(' + pk.toFixed(4) + ')';
       plq.style.opacity = pk > 0 ? 1 : 0;
@@ -188,7 +187,7 @@
       for(i = 0; i < L.length; i++){
         var l = L[i];
         var e1 = ease(clamp((p - .05 - i*.012)/.2));
-        var e2 = i < TB.length ? ease(clamp((p - .55 - i*.02)/.2)) : 0;
+        var e2 = i < TB.length ? ease(clamp((p - .55 - i*.017)/.15)) : 0;
         var a = A[i], s = S[i], b = B[i] || s;
         var amp = Math.min(e1, 1 - e2);
         var x, y, rot;
@@ -207,15 +206,18 @@
           var dx = l.x.x - ptr.x, dy = l.y.x - ptr.y, d = Math.sqrt(dx*dx + dy*dy) || 1, R = vis*1.1 + 60;
           if(d < R){
             var f = 1 - d/R; f = f*f*(3 - 2*f);
-            var str = e2 > .9 ? .32 : .7;
-            x += dx/d*f*vis*str*.35; y += (dy < 0 ? -1 : 1)*Math.max(.55, Math.abs(dy/d))*f*vis*str;
+            /* буква на плашке только покачивается и не выходит за её край */
+            var on = e2 > .9, str = on ? .32 : .7, sy = on ? .35 : 1;
+            x += dx/d*f*vis*str*.35; y += (dy < 0 ? -1 : 1)*Math.max(.55, Math.abs(dy/d))*f*vis*str*sy;
             rx += -dy/d*f*68*str; ry += dx/d*f*74*str; rot += dx/d*f*10;
-            l.x.v += ptr.vx*f*dt*4; l.y.v += ptr.vy*f*dt*4;
+            l.x.v += ptr.vx*f*dt*4*sy; l.y.v += ptr.vy*f*dt*4*sy;
           }
         }
         l.x.t = x; l.y.t = y; l.rz.t = rot; l.rx.t = rx; l.ry.t = ry;
         step(l.x, 140, 16, dt); step(l.y, 140, 16, dt);
         step(l.rz, 120, 12, dt); step(l.rx, 120, 12, dt); step(l.ry, 120, 13, dt);
+        /* белой буква становится только приземлившись на уже готовую плашку, в полёте она тёмная */
+        l.el.classList.toggle('lt', i < TB.length && pk >= 1 && e2 > .98 && Math.abs(l.x.x - b.x) < FB*.08 && Math.abs(l.y.x - b.y) < FB*.06);
         l.el.style.transform = 'translate3d(' + l.x.x.toFixed(2) + 'px,' + l.y.x.toFixed(2) + 'px,0)';
         l.lc.style.transform = 'perspective(900px) rotateZ(' + l.rz.x.toFixed(3) + 'deg) rotateX(' + l.rx.x.toFixed(3) + 'deg) rotateY(' + l.ry.x.toFixed(3) + 'deg)';
         l.a.style.transform = 'translate(-50%,-50%) scale(' + ga.toFixed(4) + ')';

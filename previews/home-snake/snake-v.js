@@ -1,7 +1,7 @@
-/* Сквозной элемент главной: три варианта, ?snake=1|2|3. Модули sn1.js, sn2.js, sn3.js сами проверяют SNV.v. */
+/* Сквозной элемент главной: два варианта, ?snake=1|2. Модули sn1.js и sn2.js сами проверяют SNV.v. */
 (function(){
   var q = new URLSearchParams(location.search).get('snake');
-  var v = /^[1-3]$/.test(q || '') ? +q : 1;
+  var v = /^[12]$/.test(q || '') ? +q : 1;
   var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   window.SNV = {
     v: v,
@@ -25,7 +25,7 @@
       if(window.ResizeObserver){
         ro = new ResizeObserver(run);
         ro.observe(document.body);
-        [].forEach.call(document.querySelectorAll('body > section, .kof, #problems .pv'), function(e){ ro.observe(e); });
+        [].forEach.call(document.querySelectorAll('.kof, #problems .pv'), function(e){ ro.observe(e); });
       }
       window.addEventListener('resize', run);
       window.addEventListener('load', run);
@@ -37,7 +37,7 @@
   var sw = document.createElement('div');
   sw.className = 'sswitch';
   sw.setAttribute('aria-label', 'Вариант сквозного элемента');
-  sw.innerHTML = '<span>Змейка</span><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button>';
+  sw.innerHTML = '<span>Змейка</span><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button>';
   [].forEach.call(sw.querySelectorAll('button'), function(b){
     if(+b.getAttribute('data-v') === v) b.classList.add('on');
     b.addEventListener('click', function(){

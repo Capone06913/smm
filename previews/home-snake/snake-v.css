@@ -1,4 +1,4 @@
-/* Сквозной элемент главной, два варианта (?snake=1|2). Содержимое блоков поднято над нижним слоем эффекта. */
+/* Сквозной элемент главной, варианты ?snake=1|2|4|5. Содержимое блоков поднято над нижним слоем эффекта. */
 body.snv > section > .wrap, body.snv .hero-in, body.snv > footer > .wrap{position:relative;z-index:2}
 
 .sswitch{
@@ -10,10 +10,11 @@ body.snv > section > .wrap, body.snv .hero-in, body.snv > footer > .wrap{positio
 .sswitch button.on{background:var(--bl);color:#fff}
 @media (max-width:1023px){ .sswitch{bottom:66px;left:10px} }
 
-/* 1 — лента-трасса */
+/* 1, 4, 5 — лента-трасса */
 .sn1-cv{position:fixed;left:0;top:0;pointer-events:none;display:block}
 .sn1-back{z-index:1}
 .sn1-front{z-index:3}
+body.snv a.snv-hit{color:var(--or);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;transition:color .2s}
 
 /* 2 — кинетические ленты */
 .sn2{position:absolute;left:0;top:0;width:100%;z-index:3;pointer-events:none;overflow:hidden}

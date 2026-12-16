@@ -1,7 +1,7 @@
 /* Вариант 4: кинетическая типографика */
 #problems[data-v="4"] .pv4{display:block;overflow:visible}
-/* влёт 70 + удержание болей 100 + переход 110 + удержание решений 35 = 315svh (SEG_D в p4.js) */
-body.home > section#problems.sec[data-v="4"]{height:calc(100svh - var(--hdr) + 315svh)}
+/* три фазы по ~110px прокрутки — около трёх щелчков колеса (RUN_D в p4.js) */
+body.home > section#problems.sec[data-v="4"]{height:calc(100svh - var(--hdr) + 330px)}
 .p4-kick{position:absolute;left:0;top:0;z-index:4;
   font-size:clamp(14px,1.8vh,18px);padding:10px 16px;background:#fff;box-shadow:3px 3px 0 var(--ink);will-change:transform,opacity}
 .p4-kliq{position:absolute;left:0;top:0;z-index:5;display:flex;align-items:center;justify-content:center;box-sizing:border-box;
@@ -38,7 +38,7 @@ body.home > section#problems.sec[data-v="4"]{height:calc(100svh - var(--hdr) + 3
   font:700 13px/1 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
 
 @media (max-width:1023px){
-  body.home > section#problems.sec[data-v="4"]{height:calc(100svh - var(--hdr) + 275svh)}
+  body.home > section#problems.sec[data-v="4"]{height:calc(100svh - var(--hdr) + 390px)}
   .p4-kick{font-size:13px;padding:8px 12px}
   .p4-kliq{border-width:2.5px;box-shadow:3px 3px 0 var(--ink);border-radius:8px}
   .pf{font-size:24px;max-width:calc(100vw - 32px);white-space:normal;text-wrap:balance}

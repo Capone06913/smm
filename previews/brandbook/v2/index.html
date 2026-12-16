@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Брендбук — паспорт бизнеса · KLIQ · макет 2</title>
+<meta name="description" content="Паспорт бизнеса: пакет с нуля и пакет доработки. Макет KLIQ.">
+<style>
+
+@font-face{font-family:Montserrat;src:url("../../../assets/fonts/montserrat.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url("../../../assets/fonts/inter.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#0C0D0F;--or:#FF5B02;--bl:#0B3EE9;--cr:#F6F2EC;--w:#fff;--mut:#5c5f66;--soft:#3a3d44;--line:rgba(12,13,15,.12);--hdr:58px;--p:0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cr);color:var(--ink);font:400 16px/1.45 Inter,sans-serif;-webkit-font-smoothing:antialiased}
+svg{display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--bl);outline-offset:3px}
+.progress{position:fixed;z-index:80;top:0;left:0;right:0;height:2px;background:var(--or);transform:scaleX(var(--p));transform-origin:0 0}
+.top{position:fixed;z-index:70;top:0;left:0;right:0;height:var(--hdr);display:flex;align-items:center;gap:16px;padding:0 28px;background:rgba(246,242,236,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;text-decoration:none;flex:0 0 auto}
+.logo{height:30px;width:137px}
+.logo.lg{height:52px;width:237px}
+.mock{font:500 11px/1 Inter;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.top nav{margin-left:auto;display:flex;gap:18px}
+.top nav a{font:500 13.5px/1 Inter;color:var(--mut);text-decoration:none;transition:color .3s}
+.top nav a:hover{color:var(--ink)}
+.screen{position:relative}
+.screen.w{background:#fff}
+.in{width:min(1160px,100%);margin:0 auto}
+.kicker{margin:0 0 8px;font:500 12px/1 Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--bl)}
+h1,h2,h3{font-family:Montserrat,sans-serif;font-weight:650;letter-spacing:-.03em;margin:0}
+h1{font-size:clamp(36px,3.5vw,50px);line-height:1.02}
+h2{font-size:clamp(30px,2.6vw,38px);line-height:1.08}
+h3{font-size:22px;line-height:1.2}
+.or{color:var(--or);font-style:normal}
+.lead{margin:12px 0 0;max-width:68ch;color:var(--soft);font-size:16.5px;line-height:1.45}
+.price{margin:14px 0 0;font:600 15px/1.35 Montserrat,sans-serif}
+.price i,.tick{display:inline-block;width:16px;height:2px;background:var(--or);margin-right:10px;vertical-align:middle}
+.rows{margin-top:8px}
+.row{display:grid;grid-template-columns:minmax(148px,210px) 1fr;gap:16px;align-items:start;padding:8px 10px;border-top:1px solid var(--line);border-radius:12px;transition:background .35s ease,transform .35s ease}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row b{font:600 15px/1.25 Montserrat,sans-serif}
+.row p{margin:0;font-size:14.5px;line-height:1.38;color:var(--soft)}
+.row em{font-style:normal;color:var(--or);font-weight:600}
+.row:hover{background:rgba(255,91,2,.06);transform:translateX(4px)}
+.split{display:grid;grid-template-columns:minmax(260px,.9fr) minmax(0,1.16fr);gap:40px;align-items:center}
+.stack{display:grid;gap:10px}
+.mini{padding-top:12px;border-top:1px solid var(--line)}
+.mini b{display:block;font:600 16px/1.25 Montserrat,sans-serif}
+.mini p{margin:4px 0 0;color:var(--soft);font-size:14.5px;line-height:1.4}
+.note{margin:10px 0 0;font-size:13.5px;line-height:1.4;color:var(--mut)}
+.go{display:inline-block;margin-top:16px;font:600 14.5px/1 Montserrat,sans-serif;text-decoration:none;border-bottom:1px solid var(--or);padding-bottom:3px;transition:color .3s}
+.go:hover{color:var(--or)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:999px;background:var(--or);color:#fff;text-decoration:none;font:600 15px/1 Montserrat,sans-serif;border:0;transition:background .3s,transform .3s}
+.btn:hover{background:#e24e00;transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(12,13,15,.2)}
+.btn.ghost:hover{background:transparent;color:var(--or);box-shadow:inset 0 0 0 1px var(--or)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.cta-row{display:flex;align-items:center;gap:28px;margin-top:16px}
+.qr{width:112px;flex:0 0 112px}
+.qr svg{width:86px;height:86px;margin:0 auto}
+.qr span{display:block;margin-top:6px;font-size:11px;line-height:1.3;color:var(--mut);text-align:center}
+.foot{margin:12px 0 0;font-size:12px;color:var(--mut)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.col{min-width:0}
+.col h3{margin:0 0 6px}
+.col .lead{margin-top:0;font-size:14.5px}
+.col .row{grid-template-columns:1fr;gap:2px;padding:6px 8px}
+.hair{border-top:2px solid var(--or);padding-top:12px}
+.hair.bl{border-top-color:var(--bl)}
+.film{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:16px;position:relative}
+.film:before{content:"";position:absolute;left:0;right:0;top:7px;height:1px;background:rgba(12,13,15,.16);transform:scaleX(0);transform-origin:left}
+.screen.in .film:before{animation:grow 1.05s ease forwards}
+.st .n{font:600 12px/1 Montserrat,sans-serif;color:var(--or);background:var(--cr);display:inline-block;padding-right:8px;position:relative;z-index:1}
+.screen{background:var(--cr)}
+.screen.w{background:#fff}
+.screen.w .st .n{background:#fff}
+.st b{display:block;margin:10px 0 4px;font:600 15px/1.25 Montserrat,sans-serif}
+.st p{margin:0;font-size:13.5px;line-height:1.35;color:var(--soft)}
+.when{display:block;margin-top:6px;color:var(--bl);font:600 12px/1.3 Montserrat,sans-serif}
+.swatch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;padding:0;margin:14px 0 0}
+.swatch i{display:block;height:40px;border-radius:8px}
+.swatch b{display:block;margin-top:8px;font:600 13px/1.2 Montserrat,sans-serif}
+.swatch span,.swatch em{display:block;font-style:normal;font-size:12.5px;line-height:1.3;color:var(--mut)}
+.types{display:flex;gap:28px;align-items:baseline;margin-top:12px;flex-wrap:wrap}
+.ms{margin:0;font:650 26px/1.1 Montserrat,sans-serif}
+.is{margin:0;font:400 16px/1.4 Inter,sans-serif;color:var(--soft)}
+.faq .q{padding:7px 0;border-top:1px solid var(--line)}
+.faq .q:last-child{border-bottom:1px solid var(--line)}
+.faq .q b{display:block;font:600 15.5px/1.3 Montserrat,sans-serif}
+.faq .q p{margin:2px 0 0;font-size:14.5px;line-height:1.38;color:var(--soft)}
+.num{position:relative;display:inline-block;font-variant-numeric:tabular-nums}
+.num .ghost{visibility:hidden}
+.num .val{position:absolute;left:0;top:0}
+.big{font:650 clamp(40px,4.6vw,72px)/.92 Montserrat,sans-serif;letter-spacing:-.045em;margin:6px 0 0;white-space:nowrap}
+.big .rub{font-size:.4em;letter-spacing:0;margin-left:.12em}
+.asym{display:grid;grid-template-columns:1.12fr .88fr;gap:36px;align-items:center}
+.docgrid{display:grid;grid-template-columns:48px minmax(0,1fr);gap:6px 16px;align-items:start}
+.chap{font:600 13px/1 Montserrat,sans-serif;color:var(--bl);padding-top:6px}
+.rule{height:1px;background:var(--line);margin:12px 0;transform-origin:left}
+.screen.in .rule{animation:grow .8s ease forwards;transform:scaleX(0)}
+.pair{display:grid;grid-template-columns:1fr 1px 1fr;gap:22px;align-items:start}
+.pair .v{background:var(--line)}
+.caret{display:inline-block;width:10px;height:.68em;margin-left:5px;background:var(--or);transform:skewX(-14deg) translateY(1px);animation:blink 1.15s steps(1) infinite;vertical-align:-1px}
+@keyframes blink{50%{opacity:0}}
+@keyframes grow{to{transform:scaleX(1)}}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes up{to{opacity:1;transform:none}}
+html.arm .rise span{display:inline-block;opacity:0;transform:translateY(80%)}
+html.arm .screen.in .rise span{animation:rise .8s cubic-bezier(.16,.84,.32,1) forwards;animation-delay:calc(var(--d) * 50ms)}
+html.arm .fade{opacity:0;transform:translateY(10px)}
+html.arm .screen.in .fade{animation:up .7s cubic-bezier(.16,.84,.32,1) forwards;animation-delay:var(--d,0ms)}
+@media (min-width:1000px){
+  html{scroll-snap-type:y mandatory}
+  .screen{height:100vh;height:100dvh;scroll-snap-align:start;display:flex;align-items:center;padding:calc(var(--hdr) + 14px) 48px 16px}
+}
+@media (max-width:999px){
+  .top{padding:0 16px}
+  .top nav{display:none}
+  .screen{display:block;height:auto;padding:calc(var(--hdr) + 22px) 16px 32px}
+  h1{font-size:34px}
+  h2{font-size:28px}
+  .split,.asym,.cols,.film,.swatch,.pair,.docgrid{display:block}
+  .pair .v{display:none}
+  .row{grid-template-columns:1fr;gap:3px;padding:10px 2px}
+  .row:hover{transform:none}
+  .chap{padding:0 0 8px}
+  .cta-row{display:block}
+  .btns{display:flex;flex-direction:column;align-items:stretch}
+  .qr{width:120px;margin-top:16px}
+  .col{margin-top:20px}
+  .film .st{padding:12px 0;border-top:1px solid var(--line)}
+  .film:before{display:none}
+  .lead{font-size:16px}
+  .logo{width:120px;height:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .caret{animation:none}
+  html.arm .rise span,html.arm .fade,.rule,.film:before{opacity:1;transform:none;animation:none}
+}
+
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<header class="top">
+  <a class="brand" href="#hero"><svg class="logo" role="img" aria-label="KLIQ" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 737.6 162.0"><g transform="translate(20,20)"><svg x="0.00" y="-5.14" width="420.43" height="135.36" viewBox="-20.0 -736.0 2943.0 947.5" overflow="visible"><defs><linearGradient id="cf2a" x1="0.1" y1="0" x2="0.75" y2="1"><stop offset="0" stop-color="#FFA35A"/><stop offset=".38" stop-color="#FF6E14"/><stop offset=".8" stop-color="#FF5600"/><stop offset="1" stop-color="#F04A00"/></linearGradient>
+<linearGradient id="cs2a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="bv2a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE2C4"/><stop offset=".5" stop-color="#FFB27A" stop-opacity=".2"/><stop offset="1" stop-color="#C24000"/></linearGradient>
+<radialGradient id="rs2a"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<filter id="sh2a" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.6"/></filter>
+<filter id="sh2a2a" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation=".5"/></filter>
+<clipPath id="cc2a"><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z"/></clipPath><mask id="m2a" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6578.0" height="6000"><rect x="-2000" y="-2000" width="6578.0" height="6000" fill="#fff"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(2193.5,306.08) scale(1,-1) rotate(-14) scale(22.06357142857143) translate(-3,-2)" fill="#000" stroke="#000" stroke-width="1.5863252290459386" stroke-linejoin="round"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(2193.5,306.08) scale(1,-1) rotate(-14) scale(22.06357142857143) translate(-3,-2) translate(1.1,1.4)" fill="#000" stroke="#000" stroke-width="1.5863252290459386" stroke-linejoin="round"/></mask></defs><g transform="scale(1,-1)"><g fill="#0C0D0F" ><path d="M268 150 255 409 519 700H776L480 374L349 240ZM57 0V700H289V0ZM517 0 311 272 464 434 790 0Z" transform="translate(0,0)"/><path d="M57 0V700H293V183H609V0Z" transform="translate(759.0,0)"/><path d="M57 0V700H293V0Z" transform="translate(1372.0,0)"/><path d="M424.5 -16Q339 -16 266.5 11.0Q194 38 141.0 87.5Q88 137 58.5 203.97142857142856Q29 270.9428571428571 29 350.4714285714286Q29 430 58.503311258278146 496.2857142857143Q88.00662251655629 562.5714285714286 141.00331125827813 612.2857142857142Q194 662 266.42788461538464 689.0Q338.8557692307692 716 424 716Q510 716 582.0 689.0Q654 662 706.9966887417219 612.2857142857142Q759.9933774834437 562.5714285714286 789.4966887417219 496.2857142857143Q819 430 819 350.4714285714286Q819 270.9428571428571 789.5 203.97142857142856Q760 137 707.0 87.5Q654 38 582.0 11.0Q510 -16 424.5 -16ZM423.95522388059703 175Q457 175 485.5 187.0Q514 199 535.5 221.5Q557 244 569.0 276.5Q581 309 581 350Q581 391 569.0 423.5Q557 456 535.5 478.5Q514 501 485.54477611940297 513.0Q457.089552238806 525 424.04477611940297 525Q391 525 362.5 513.0Q334 501 312.5 478.5Q291 456 279.0 423.5Q267 391 267 350Q267 309 279.0 276.5Q291 244 312.5 221.5Q334 199 362.45522388059703 187.0Q390.91044776119406 175 423.95522388059703 175Z" transform="translate(1730.0,0)" mask="url(#m2a)"/></g><g transform="translate(2193.5,306.08) scale(1,-1) rotate(-14) scale(22.06357142857143) translate(-3,-2)"><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(2.2,3.2)" fill="#2a0e00" opacity="0.28" filter="url(#sh2a)"/>
+<path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(1.2,1.6)" fill="#3a1400" opacity="0.22" filter="url(#sh2a2a)"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(1.350,1.710)" fill="#8A2800"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(1.275,1.615)" fill="#8E2900"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(1.200,1.520)" fill="#922B00"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(1.125,1.425)" fill="#972D00"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(1.050,1.330)" fill="#9B2F00"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.975,1.235)" fill="#9F3100"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.900,1.140)" fill="#A43300"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.825,1.045)" fill="#A83500"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.750,0.950)" fill="#AD3700"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.675,0.855)" fill="#B13900"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.600,0.760)" fill="#B53A00"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.525,0.665)" fill="#BA3C00"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.450,0.570)" fill="#BE3E00"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.375,0.475)" fill="#C34000"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.300,0.380)" fill="#C74200"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.225,0.285)" fill="#CB4400"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.150,0.190)" fill="#D04600"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.075,0.095)" fill="#D44800"/>
+<path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" fill="url(#cf2a)"/>
+<g clip-path="url(#cc2a)">
+ <path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" fill="none" stroke="url(#bv2a)" stroke-width="1.5"/>
+ <ellipse cx="6" cy="7.5" rx="6.5" ry="7.5" fill="url(#rs2a)"/>
+ <path d="M3.6 4.2 L4.1 17.4" stroke="#fff" stroke-opacity=".85" stroke-width=".55" stroke-linecap="round"/>
+ <ellipse cx="11.5" cy="20.5" rx="5" ry="3.5" fill="#B83A00" opacity=".35"/>
+</g>
+<path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" fill="none" stroke="#8E2C00" stroke-width=".2" stroke-linejoin="round" opacity=".8"/></g></g></svg><rect x="432.42857142857144" y="8.0" width="5.0" height="92.0" fill="#0B3EE9"/><g transform="translate(469.42857142857144,70.0)"><g fill="#0B3EE9" transform="scale(0.05714285714285714,-0.05714285714285714)"><path d="M516.5151745068285 0 320.1722306525038 332.654779969651 478.6919575113809 426.51820940819425 740.3118361153263 0ZM70.89529590288315 0V700H268.41578148710164V0ZM210.96661608497723 267.89529590288316V427.51820940819425H465.41578148710164V267.89529590288316ZM497.6578148710167 328.7238239757208 315.4135053110774 348.551593323217 530.067526555387 700H737.5880121396054Z" transform="translate(0,0)"/><path d="M103.75948406676783 -11.758725341426404Q83.62139605462822 -11.758725341426404 61.414264036418814 -8.913884673748104Q39.20713201820941 -6.069044006069802 14 0L24.758725341426405 162.00227617602428Q39.0690440060698 158.69195751138088 52.3103186646434 158.69195751138088Q92.55159332321699 158.69195751138088 113.56866464339909 191.46775417298937Q134.5857359635812 224.24355083459787 143.13732928679818 283.24317147192716Q151.68892261001517 342.24279210925647 154.30955993930198 421.1039453717754L163.61987860394538 700H727.6221547799696V0H532.5500758725341V586.5500758725341L576.1024279210926 543.0667678300456H293.48406676783003L332.9673748103187 588.9294385432473L327.7261001517451 428.5523520485584Q324.7261001517451 326.62139605462824 314.07094081942336 245.36267071320182Q303.41578148710164 164.1039453717754 279.3467374810318 106.62101669195751Q255.27769347496206 49.138088012139605 212.72572078907436 18.6896813353566Q170.17374810318665 -11.758725341426404 103.75948406676783 -11.758725341426404Z" transform="translate(970.0,0)"/><path d="M75.03338391502277 0V700H270.10546282245826V288.52124430955996L559.2048558421851 700H745.2078907435508V0H550.1358118361153V410.47875569044004L261.7261001517451 0Z" transform="translate(1993.0,0)"/><path d="M516.5151745068285 0 320.1722306525038 332.654779969651 478.6919575113809 426.51820940819425 740.3118361153263 0ZM70.89529590288315 0V700H268.41578148710164V0ZM210.96661608497723 267.89529590288316V427.51820940819425H465.41578148710164V267.89529590288316ZM497.6578148710167 328.7238239757208 315.4135053110774 348.551593323217 530.067526555387 700H737.5880121396054Z" transform="translate(3033.0,0)"/></g></g></g></svg></a>
+  <span class="mock">Макет</span>
+  <nav><a href="#zero">Пакеты</a><a href="#steps">Срок</a><a href="#sample">Пример</a><a href="#faq">Вопросы</a><a href="#contact">Связь</a></nav>
+</header>
+<main>
+
+<section class="screen in" id="hero">
+  <div class="in docgrid">
+    <div class="chap">01</div>
+    <div>
+      <p class="kicker">Брендбук — паспорт бизнеса</p>
+      <h1 class="rise"><span style="--d:0">Один</span> <span style="--d:1">лист,</span> <span style="--d:2">по</span> <span style="--d:3">которому</span> <span style="--d:4">вас</span> <span style="--d:5" class="or">собирают</span><i class="caret" aria-hidden="true"></i></h1>
+      <p class="lead">Паспорт нужен не для папки на полке. Он нужен, чтобы завтрашний макет выглядел как сегодняшний, даже если его делает другой человек. Ниже два входа. Цена у обоих пока одна и та же — потому что суммы ещё нет.</p>
+      <div class="cols" style="margin-top:16px">
+        <article class="hair fade">
+          <h3>С нуля</h3>
+          <p class="lead">Платформа бренда, логотип, цвета, шрифты, носители, соцсети. Когда опереться не на что.</p>
+          <p class="price"><i></i>Цена после бесплатного разбора</p>
+        </article>
+        <article class="hair bl fade" style="--d:80ms">
+          <h3>Если что-то уже есть</h3>
+          <p class="lead">Аудит текущего, доработка и сведение в одну систему. Что работает — остаётся.</p>
+          <p class="price"><i></i>Цена после бесплатного разбора</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen w" id="pain">
+  <div class="in docgrid">
+    <div class="chap">02</div>
+    <div>
+      <p class="kicker">Боль</p>
+      <h2 class="rise"><span style="--d:0">Вас</span> <span style="--d:1">собирают</span> <span style="--d:2">по</span> <span style="--d:3" class="or">памяти</span></h2>
+      <p class="lead">Память врёт. Сегодня оранжевый чуть теплее, завтра шрифт «ну почти тот». Через месяц лента и бумага — про две разные фирмы, хотя юрлицо одно.</p>
+      <div class="rows">
+        <div class="row fade"><b>Файл потерян</b><p>В чате три версии знака. Какая боевая — не знает никто. <em>Даёт</em> простой сбой: печать уезжает с тем файлом, который открылся первым.</p></div>
+        <div class="row fade" style="--d:50ms"><b>Голос прыгает</b><p>Реклама кричит, сайт шепчет, ответ клиенту написан на бегу. <em>Даёт</em> недоверие: непонятно, какая из вас настоящая.</p></div>
+        <div class="row fade" style="--d:100ms"><b>Стыдно дать ссылку</b><p>Страницу и ленту не хочется переслать партнёру. <em>Даёт</em> паузу там, где конкурент уже выглядит собранным.</p></div>
+        <div class="row fade" style="--d:150ms"><b>Каждая работа с нуля</b><p>Новый исполнитель снова спрашивает «как надо». <em>Даёт</em> потерю дней и деньги на картинки, которые не складываются.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="dream">
+  <div class="in docgrid">
+    <div class="chap">03</div>
+    <div>
+      <p class="kicker">Мечта и результат</p>
+      <h2 class="rise"><span style="--d:0">Вас</span> <span style="--d:1">узнают</span> <span style="--d:2">до</span> <span style="--d:3">имени</span></h2>
+      <p class="lead">Результат паспорта простой. Человек видит цвет и знак и понимает, что это вы, ещё не дочитав заголовок. Внутри компании больше нет спора «какой оранжевый наш». Снаружи пост, бланк и аватар держатся одной системы. Новый исполнитель открывает документ и собирает материал по правилам, а не по памяти того, кто «обычно этим занимался».</p>
+      <div class="pair" style="margin-top:12px">
+        <div class="fade">
+          <h3>Как выглядит день после</h3>
+          <p class="lead">Нужна обложка — открыли правило и собрали. Нужен ответ клиенту — тон уже записан, не ищете «как бы поживее». Нужна визитка — образец лежит в паспорте, печать не гадает.</p>
+        </div>
+        <div class="v"></div>
+        <div class="fade" style="--d:70ms">
+          <h3>Чего в результате нет</h3>
+          <p class="lead">Нет обещания, что паспорт заменит хороший продукт. Нет чужих историй «у них выросло». Есть ваш документ: смысл, знак, цвет, шрифт, носители, соцсети. Им можно пользоваться без нас.</p>
+        </div>
+      </div>
+      <p class="note">Разбор, с которого это начинается, бесплатный и письменный. Ориентир по времени ответа — <span class="num" data-to="24"><span class="ghost">24</span><span class="val">24</span></span> часа.</p>
+    </div>
+  </div>
+</section>
+
+<section class="screen w" id="zero">
+  <div class="in docgrid">
+    <div class="chap">04</div>
+    <div>
+      <p class="kicker">Что вы получите</p>
+      <h2 class="rise"><span style="--d:0">Два</span> <span style="--d:1">пакета,</span> <span style="--d:2">одна</span> <span style="--d:3">пометка</span> <span style="--d:4">о</span> <span style="--d:5" class="or">цене</span></h2>
+      <div class="cols" style="margin-top:12px">
+        <article class="hair">
+          <h3>С нуля</h3>
+          <p class="note" style="margin-top:0">Системы нет — собираем её целиком.</p>
+          <div class="rows">
+            <div class="row"><b>Платформа бренда</b><p>Кто вы, кому полезны, как звучите. <em>Даёт</em> тексты из одного смысла, а не из настроения.</p></div>
+            <div class="row"><b>Логотип</b><p>Знак плюс где ему можно стоять. <em>Даёт</em> узнаваемость и запрет ломать знак.</p></div>
+            <div class="row"><b>Цвета</b><p>Палитра и пары. <em>Даёт</em> конец случайным оттенкам.</p></div>
+            <div class="row"><b>Шрифты</b><p>Заголовок и текст по ролям. <em>Даёт</em> порядок в чтении.</p></div>
+            <div class="row"><b>Носители</b><p>Визитка, бланк, подпись, аватар, обложка. <em>Даёт</em> готовый повтор, не импровизацию.</p></div>
+            <div class="row"><b>Соцсети</b><p>Аватар, обложка, шаблон поста. <em>Даёт</em> ленту, которая не разъезжается.</p></div>
+          </div>
+          <p class="price"><i></i>Цена после бесплатного разбора</p>
+        </article>
+        <article class="hair bl">
+          <h3>Если что-то уже есть</h3>
+          <p class="note" style="margin-top:0">Система начата — доводим и сшиваем.</p>
+          <div class="rows">
+            <div class="row"><b>Аудит текущего</b><p>Знак, цвет, шрифт, бумага, лента. <em>Даёт</em> честную карту, а не «давайте всё новое».</p></div>
+            <div class="row"><b>Что оставить</b><p>Фиксируем узнаваемое. <em>Даёт</em> бережность к тому, к чему привыкли.</p></div>
+            <div class="row"><b>Доработка</b><p>Закрываем дыры, сильное не трогаем зря. <em>Даёт</em> цельность без ломки ради ломки.</p></div>
+            <div class="row"><b>Сведение</b><p>Один документ вместо россыпи. <em>Даёт</em> предсказуемый результат у любого исполнителя.</p></div>
+            <div class="row"><b>Правила на день</b><p>Что можно и чего нельзя, на примерах. <em>Даёт</em> устойчивость через месяц, не на один пост.</p></div>
+            <div class="row"><b>Файлы</b><p>Экран и печать в комплекте с паспортом. <em>Даёт</em> конец версии «скачали что нашли».</p></div>
+          </div>
+          <p class="price"><i></i>Цена после бесплатного разбора</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="steps">
+  <div class="in docgrid">
+    <div class="chap">05</div>
+    <div>
+      <p class="kicker">Как идёт работа</p>
+      <h2 class="rise"><span style="--d:0">Срок</span> <span style="--d:1">виден</span> <span style="--d:2">до</span> <span style="--d:3">старта</span></h2>
+      <p class="lead">Это ориентир, не клятва «день в день». Обычный объём с нуля занимает 3–4 недели. Если база уже есть — 2–3 недели. Календарь записываем после разбора. Объём шире базы — говорим об этом сразу и двигаем срок до работы, не после.</p>
+      <div class="rows">
+        <div class="row fade"><b>01 · Разбор<span class="when"> 24 часа</span></b><p>Бесплатно и письменно. Смотрим материалы и называем пакет. <em>Даёт</em> решение без покупки вслепую.</p></div>
+        <div class="row fade" style="--d:40ms"><b>02 · Смысл<span class="when"> до 7 дней</span></b><p>Платформа: кому вы, чем полезны, как говорите. <em>Даёт</em> опору для знака и текстов. Если слова уже собраны — шаг короче.</p></div>
+        <div class="row fade" style="--d:80ms"><b>03 · Знак, цвет, шрифт<span class="when"> около недели</span></b><p>Показываем систему и фиксируем. <em>Даёт</em> то, с чем больше не спорят в каждом макете.</p></div>
+        <div class="row fade" style="--d:120ms"><b>04 · Носители и соцсети<span class="when"> около недели</span></b><p>Образцы визитки, бланка, подписи, аватара, обложки и шаблона поста. <em>Даёт</em> правила применения, не только картинку знака.</p></div>
+        <div class="row fade" style="--d:160ms"><b>05 · Паспорт<span class="when"> несколько дней</span></b><p>Документ, файлы, правки по заранее записанному списку. <em>Даёт</em> сдачу, после которой можно работать без нас.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen w" id="promise">
+  <div class="in docgrid">
+    <div class="chap">06</div>
+    <div>
+      <p class="kicker">Снимаем риск</p>
+      <h2 class="rise"><span style="--d:0">Граница</span> <span style="--d:1">честная</span> <span style="--d:2">и</span> <span style="--d:3">письменная</span></h2>
+      <p class="lead">Мы отвечаем за паспорт: он совпадает с планом, файлы открываются, правила можно выполнить без догадок. Мы не отвечаем за чужой вкус и за кассу. Продажи зависят от продукта, цены и спроса. Знак это не заменяет.</p>
+      <div class="rows">
+        <div class="row fade"><b>Что войдёт</b><p>Только список, который утвердили до старта. <em>Даёт</em> отсутствие спрятанных работ «это мы не имели в виду».</p></div>
+        <div class="row fade" style="--d:40ms"><b>Сколько правок</b><p>Число кругов пишем в том же плане. Что внутри — делаем. Что сверх — обсуждаем до того, как садиться. <em>Даёт</em> спокойный финиш, не бесконечный.</p></div>
+        <div class="row fade" style="--d:80ms"><b>Где покажем знак</b><p>Мелкий размер, бумага, шаблон соцсети. <em>Даёт</em> проверку, что система живёт не на одном красивом слайде.</p></div>
+        <div class="row fade" style="--d:120ms"><b>Чего не будет в обещании</b><p>Восторга всех вокруг, очереди из клиентов «из-за логотипа» и регистрации в Роспатенте. <em>Даёт</em> трезвый договор: паспорт про порядок, регистрация — отдельное решение.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="sample">
+  <div class="in docgrid">
+    <div class="chap">07</div>
+    <div>
+      <p class="kicker">Как это выглядит</p>
+      <h2 class="rise"><span style="--d:0">Наш</span> <span style="--d:1">паспорт,</span> <span style="--d:2">не</span> <span style="--d:3">чужая</span> <span style="--d:4">история</span></h2>
+      <p class="lead">Брендбук KLIQ существует. По нему собран этот знак. Мы показываем его, потому что он наш, а не потому что так «бывает у клиентов». Цифр чужого успеха здесь нет. Смотрите не на «красиво», а на роли: у каждого цвета и каждого шрифта написано, зачем он. Именно так паспорт экономит следующий макет.</p>
+      <div class="split" style="margin-top:12px;align-items:center">
+        <div><svg class="logo lg" role="img" aria-label="KLIQ" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 737.6 162.0"><g transform="translate(20,20)"><svg x="0.00" y="-5.14" width="420.43" height="135.36" viewBox="-20.0 -736.0 2943.0 947.5" overflow="visible"><defs><linearGradient id="cf2b" x1="0.1" y1="0" x2="0.75" y2="1"><stop offset="0" stop-color="#FFA35A"/><stop offset=".38" stop-color="#FF6E14"/><stop offset=".8" stop-color="#FF5600"/><stop offset="1" stop-color="#F04A00"/></linearGradient>
+<linearGradient id="cs2b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="bv2b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE2C4"/><stop offset=".5" stop-color="#FFB27A" stop-opacity=".2"/><stop offset="1" stop-color="#C24000"/></linearGradient>
+<radialGradient id="rs2b"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<filter id="sh2b" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.6"/></filter>
+<filter id="sh2b2b" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation=".5"/></filter>
+<clipPath id="cc2b"><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z"/></clipPath><mask id="m2b" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6578.0" height="6000"><rect x="-2000" y="-2000" width="6578.0" height="6000" fill="#fff"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(2193.5,306.08) scale(1,-1) rotate(-14) scale(22.06357142857143) translate(-3,-2)" fill="#000" stroke="#000" stroke-width="1.5863252290459386" stroke-linejoin="round"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(2193.5,306.08) scale(1,-1) rotate(-14) scale(22.06357142857143) translate(-3,-2) translate(1.1,1.4)" fill="#000" stroke="#000" stroke-width="1.5863252290459386" stroke-linejoin="round"/></mask></defs><g transform="scale(1,-1)"><g fill="#0C0D0F" ><path d="M268 150 255 409 519 700H776L480 374L349 240ZM57 0V700H289V0ZM517 0 311 272 464 434 790 0Z" transform="translate(0,0)"/><path d="M57 0V700H293V183H609V0Z" transform="translate(759.0,0)"/><path d="M57 0V700H293V0Z" transform="translate(1372.0,0)"/><path d="M424.5 -16Q339 -16 266.5 11.0Q194 38 141.0 87.5Q88 137 58.5 203.97142857142856Q29 270.9428571428571 29 350.4714285714286Q29 430 58.503311258278146 496.2857142857143Q88.00662251655629 562.5714285714286 141.00331125827813 612.2857142857142Q194 662 266.42788461538464 689.0Q338.8557692307692 716 424 716Q510 716 582.0 689.0Q654 662 706.9966887417219 612.2857142857142Q759.9933774834437 562.5714285714286 789.4966887417219 496.2857142857143Q819 430 819 350.4714285714286Q819 270.9428571428571 789.5 203.97142857142856Q760 137 707.0 87.5Q654 38 582.0 11.0Q510 -16 424.5 -16ZM423.95522388059703 175Q457 175 485.5 187.0Q514 199 535.5 221.5Q557 244 569.0 276.5Q581 309 581 350Q581 391 569.0 423.5Q557 456 535.5 478.5Q514 501 485.54477611940297 513.0Q457.089552238806 525 424.04477611940297 525Q391 525 362.5 513.0Q334 501 312.5 478.5Q291 456 279.0 423.5Q267 391 267 350Q267 309 279.0 276.5Q291 244 312.5 221.5Q334 199 362.45522388059703 187.0Q390.91044776119406 175 423.95522388059703 175Z" transform="translate(1730.0,0)" mask="url(#m2b)"/></g><g transform="translate(2193.5,306.08) scale(1,-1) rotate(-14) scale(22.06357142857143) translate(-3,-2)"><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(2.2,3.2)" fill="#2a0e00" opacity="0.28" filter="url(#sh2b)"/>
+<path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(1.2,1.6)" fill="#3a1400" opacity="0.22" filter="url(#sh2b2b)"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(1.350,1.710)" fill="#8A2800"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(1.275,1.615)" fill="#8E2900"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(1.200,1.520)" fill="#922B00"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(1.125,1.425)" fill="#972D00"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(1.050,1.330)" fill="#9B2F00"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.975,1.235)" fill="#9F3100"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.900,1.140)" fill="#A43300"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.825,1.045)" fill="#A83500"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.750,0.950)" fill="#AD3700"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.675,0.855)" fill="#B13900"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.600,0.760)" fill="#B53A00"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.525,0.665)" fill="#BA3C00"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.450,0.570)" fill="#BE3E00"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.375,0.475)" fill="#C34000"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.300,0.380)" fill="#C74200"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.225,0.285)" fill="#CB4400"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.150,0.190)" fill="#D04600"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.075,0.095)" fill="#D44800"/>
+<path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" fill="url(#cf2b)"/>
+<g clip-path="url(#cc2b)">
+ <path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" fill="none" stroke="url(#bv2b)" stroke-width="1.5"/>
+ <ellipse cx="6" cy="7.5" rx="6.5" ry="7.5" fill="url(#rs2b)"/>
+ <path d="M3.6 4.2 L4.1 17.4" stroke="#fff" stroke-opacity=".85" stroke-width=".55" stroke-linecap="round"/>
+ <ellipse cx="11.5" cy="20.5" rx="5" ry="3.5" fill="#B83A00" opacity=".35"/>
+</g>
+<path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" fill="none" stroke="#8E2C00" stroke-width=".2" stroke-linejoin="round" opacity=".8"/></g></g></svg><rect x="432.42857142857144" y="8.0" width="5.0" height="92.0" fill="#0B3EE9"/><g transform="translate(469.42857142857144,70.0)"><g fill="#0B3EE9" transform="scale(0.05714285714285714,-0.05714285714285714)"><path d="M516.5151745068285 0 320.1722306525038 332.654779969651 478.6919575113809 426.51820940819425 740.3118361153263 0ZM70.89529590288315 0V700H268.41578148710164V0ZM210.96661608497723 267.89529590288316V427.51820940819425H465.41578148710164V267.89529590288316ZM497.6578148710167 328.7238239757208 315.4135053110774 348.551593323217 530.067526555387 700H737.5880121396054Z" transform="translate(0,0)"/><path d="M103.75948406676783 -11.758725341426404Q83.62139605462822 -11.758725341426404 61.414264036418814 -8.913884673748104Q39.20713201820941 -6.069044006069802 14 0L24.758725341426405 162.00227617602428Q39.0690440060698 158.69195751138088 52.3103186646434 158.69195751138088Q92.55159332321699 158.69195751138088 113.56866464339909 191.46775417298937Q134.5857359635812 224.24355083459787 143.13732928679818 283.24317147192716Q151.68892261001517 342.24279210925647 154.30955993930198 421.1039453717754L163.61987860394538 700H727.6221547799696V0H532.5500758725341V586.5500758725341L576.1024279210926 543.0667678300456H293.48406676783003L332.9673748103187 588.9294385432473L327.7261001517451 428.5523520485584Q324.7261001517451 326.62139605462824 314.07094081942336 245.36267071320182Q303.41578148710164 164.1039453717754 279.3467374810318 106.62101669195751Q255.27769347496206 49.138088012139605 212.72572078907436 18.6896813353566Q170.17374810318665 -11.758725341426404 103.75948406676783 -11.758725341426404Z" transform="translate(970.0,0)"/><path d="M75.03338391502277 0V700H270.10546282245826V288.52124430955996L559.2048558421851 700H745.2078907435508V0H550.1358118361153V410.47875569044004L261.7261001517451 0Z" transform="translate(1993.0,0)"/><path d="M516.5151745068285 0 320.1722306525038 332.654779969651 478.6919575113809 426.51820940819425 740.3118361153263 0ZM70.89529590288315 0V700H268.41578148710164V0ZM210.96661608497723 267.89529590288316V427.51820940819425H465.41578148710164V267.89529590288316ZM497.6578148710167 328.7238239757208 315.4135053110774 348.551593323217 530.067526555387 700H737.5880121396054Z" transform="translate(3033.0,0)"/></g></g></g></svg>
+          <p class="note">У Q нет хвостика. Вместо него оранжевый курсор. Это правило марки, не украшение.</p>
+        </div>
+        <ul class="swatch">
+          <li><i style="background:#0C0D0F"></i><b>Чёрный</b><span>#0C0D0F</span><em>Знак и текст</em></li>
+          <li><i style="background:#FF5B02"></i><b>Оранжевый</b><span>#FF5B02</span><em>Курсор и акцент</em></li>
+          <li><i style="background:#0B3EE9"></i><b>Синий</b><span>#0B3EE9</span><em>Редкая точка</em></li>
+          <li><i style="background:#F6F2EC;box-shadow:inset 0 0 0 1px rgba(12,13,15,.14)"></i><b>Светлый</b><span>#F6F2EC</span><em>Фон, на котором дышится</em></li>
+        </ul>
+      </div>
+      <div class="types">
+        <p class="ms">Montserrat говорит заголовком</p>
+        <p class="is">Inter ведёт обычную речь. Два шрифта, у каждого своя работа. Третий «для разнообразия» в паспорт не кладём.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen w" id="faq">
+  <div class="in docgrid">
+    <div class="chap">08</div>
+    <div>
+      <p class="kicker">Вопросы</p>
+      <h2 class="rise"><span style="--d:0">Прежде</span> <span style="--d:1">чем</span> <span style="--d:2">писать</span></h2>
+      <div class="faq">
+        <div class="q"><b>Можно ли взять только логотип, без паспорта?</b><p>Можно обсудить на разборе, но услуга на этой странице — паспорт целиком: смысл, знак, цвет, шрифт, носители, соцсети. Голый знак без правил снова расползётся через месяц. Если нужен урезанный объём, назовём его отдельно, не замаскируем под полный пакет.</p></div>
+        <div class="q"><b>Почему вы не пишете цену цифрой?</b><p>Цифра брендбука не утверждена. Ставить выдуманную — врать. После бесплатного разбора называем сумму под объём. Пока на обоих пакетах одна строка: «Цена после бесплатного разбора».</p></div>
+        <div class="q"><b>Что прислать вместе с первым сообщением?</b><p>Чем занимаетесь, кому продаёте, что в картинке бесит, что жалко потерять. Ссылки на соцсети и файлы — если есть. Длинная презентация не нужна: разбор как раз для того, чтобы отделить нужное.</p></div>
+        <div class="q"><b>Вы регистрируете товарный знак?</b><p>Нет. Паспорт готовит знак к ежедневной работе: размеры, фон, запреты. Регистрация — другой процесс и другое решение. Если она вам нужна, скажем об этом прямо и не включим её молча в паспорт.</p></div>
+        <div class="q"><b>Кто держит паспорт после сдачи?</b><p>Вы. Документ и файлы ваши. Мы пишем правила так, чтобы ими пользовались те, кто делает вам тексты и печать, без звонка нам за каждым постом.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="contact">
+  <div class="in docgrid">
+    <div class="chap">09</div>
+    <div>
+      <p class="kicker">Связь</p>
+      <h2 class="rise"><span style="--d:0">Напишите</span> <span style="--d:1">в</span> <span style="--d:2">удобный</span> <span style="--d:3" class="or">мессенджер</span></h2>
+      <p class="lead">Пришлите, что уже есть: ссылку, файл или просто абзац о деле. За 24 часа ответим письменно, какой пакет ближе, что войдёт и какую сумму назовём после разбора. Телефон не спрашиваем и форму не ставим.</p>
+      <div class="cta-row">
+        <div class="btns">
+          <a class="btn" href="#">Telegram</a>
+          <a class="btn ghost" href="#">ВКонтакте</a>
+          <a class="btn ghost" href="#">MAX</a>
+        </div>
+        <div class="qr"><svg viewBox="0 0 86 86" aria-hidden="true"><rect width="86" height="86" rx="10" fill="#fff" stroke="rgba(12,13,15,.12)"/><path fill="#0C0D0F" d="M8 8h24v24H8zm6 6h12v12H14zM54 8h24v24H54zm6 6h12v12H60zM8 54h24v24H8zm6 6h12v12H14z"/><path fill="#FF5B02" d="M38 12h6v6h-6zM46 20h6v6h-6zM38 28h8v6h-8zM56 38h6v6h-6zM66 46h8v6h-8zM38 40h6v8h-6zM48 50h8v6h-8zM38 60h6v8h-6zM50 66h8v8h-8zM62 60h8v6h-8zM72 70h6v6h-6zM44 38h4v4h-4z"/></svg><span>Место под QR-код</span></div>
+      </div>
+      <p class="foot">© 2026 KLIQ · Макет на показ · Кнопки и QR без боевых ссылок · Цена брендбука не утверждена</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+
+(function(){
+  document.documentElement.classList.add("arm");
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function fmt(n){return n.toLocaleString("ru-RU")}
+  function run(node){
+    if(node.dataset.done)return;
+    node.dataset.done="1";
+    var to=+node.dataset.to, val=node.querySelector(".val");
+    if(!val)return;
+    if(reduce){val.textContent=fmt(to);return}
+    var t0=performance.now();
+    function frame(t){
+      var k=Math.min(1,(t-t0)/900);
+      k=1-Math.pow(1-k,3);
+      val.textContent=fmt(Math.round(to*k));
+      if(k<1)requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;
+      e.target.classList.add("in");
+      e.target.querySelectorAll("[data-to]").forEach(run);
+      io.unobserve(e.target);
+    });
+  },{threshold:.28});
+  document.querySelectorAll(".screen").forEach(function(s){io.observe(s)});
+  addEventListener("scroll",function(){
+    var h=document.documentElement.scrollHeight-innerHeight;
+    document.documentElement.style.setProperty("--p", h>0? String(scrollY/h):"0");
+  },{passive:true});
+})();
+
+</script>
+</body>
+</html>

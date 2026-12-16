@@ -72,9 +72,9 @@
 }
 
 /* ---------- «Команда KLIQ» ----------
-   Главный элемент — широкая рамка под общее фото команды (пока заглушка с подписью).
+   Главный элемент — широкая рамка с общим фото команды (пока стоковая фото-заглушка с меткой «заглушка»).
    При подъезде к блоку три фазы через щелчок колеса: рамка раскрывается из глубины →
-   проявляются видоискатель и подпись → снизу встают три плашки. Позы — в team.js. */
+   фото проявляется → снизу встают три плашки. Позы — в team.js. */
 #about .tm{display:flex;flex-direction:column;min-height:0}
 #about .tm-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap}
 #about .tm-hd .h2{margin:0}
@@ -87,55 +87,26 @@
   box-shadow:8px 8px 0 var(--ink),0 50px 70px -42px rgba(12,13,15,.38),0 18px 30px -22px rgba(12,13,15,.22);
   transform-origin:50% 100%;will-change:transform,clip-path;
 }
-/* бумага: тёплый светлый фон, мягкие пятна синего и оранжевого, лёгкое зерно */
-#about .tm-in{
-  position:absolute;inset:-9% -3%;z-index:0;will-change:transform;
-  background:
-    radial-gradient(50% 76% at 10% 106%,rgba(255,91,2,.27),rgba(255,91,2,.09) 50%,transparent 74%),
-    radial-gradient(46% 70% at 93% -6%,rgba(11,62,233,.23),rgba(11,62,233,.08) 50%,transparent 74%),
-    radial-gradient(90% 90% at 50% 42%,#FFFDF9 0%,#F7F2EA 62%,#EEE7DB 100%);
-}
-#about .tm-in:after{
-  content:"";position:absolute;inset:0;opacity:.5;mix-blend-mode:multiply;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .05 0 0 0 0 .05 0 0 0 0 .06 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+/* фото-заглушка: проявляется во второй фазе (--cn — масштаб, --cp — цвет и метка), внутри плывёт медленнее рамки */
+#about .tm-in{position:absolute;inset:-9% -3%;z-index:0;will-change:transform;background:#EFE8DC}
+#about .tm-photo{
+  display:block;width:100%;height:100%;object-fit:cover;object-position:50% 56%;
+  transform:scale(calc(1.12 - var(--cn,1) * .12));transform-origin:50% 60%;
+  filter:saturate(calc(.55 + var(--cp,1) * .45)) brightness(calc(1.1 - var(--cp,1) * .06)) sepia(calc((1 - var(--cp,1)) * .25));
 }
 #about .tm-ph:after{
   content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 22px 44px -26px rgba(12,13,15,.16),inset 0 -30px 50px -36px rgba(12,13,15,.14);
-}
-#about .tm-gr{
-  position:absolute;inset:0;opacity:var(--cn,1);
-  background-image:linear-gradient(rgba(12,13,15,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(12,13,15,.05) 1px,transparent 1px);
-  background-size:52px 52px;background-position:center;
-  -webkit-mask:radial-gradient(70% 70% at 50% 50%,#000 30%,transparent 85%);mask:radial-gradient(70% 70% at 50% 50%,#000 30%,transparent 85%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -40px 60px -40px rgba(12,13,15,.28);
 }
 #about .tm-sw{
   position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(104deg,transparent 38%,rgba(255,255,255,.85) 49%,rgba(255,255,255,.3) 55%,transparent 64%);
+  background:linear-gradient(104deg,transparent 38%,rgba(255,255,255,.55) 49%,rgba(255,255,255,.18) 55%,transparent 64%);
   transform:translateX(calc(var(--sw,1) * 140% - 70%));opacity:calc(1 - var(--sw,1) * var(--sw,1));
 }
-#about .tm-cn{
-  position:absolute;z-index:2;width:clamp(22px,3.2%,38px);aspect-ratio:1;border:0 solid var(--or);opacity:var(--cn,1);
-  --d:calc((1 - var(--cn,1)) * 34px);
+#about .tm-stub{
+  position:absolute;z-index:2;top:16px;right:16px;margin:0;padding:5px 8px 6px;border:1px solid rgba(12,13,15,.16);border-radius:6px;
+  background:rgba(255,255,255,.82);font:700 11px/1 Inter,sans-serif;letter-spacing:.04em;color:#55585F;opacity:var(--cp,1);
 }
-#about .tm-cn.n1{top:22px;left:22px;border-top-width:3px;border-left-width:3px;border-top-left-radius:6px;transform:translate(var(--d),var(--d))}
-#about .tm-cn.n2{top:22px;right:22px;border-top-width:3px;border-right-width:3px;border-top-right-radius:6px;transform:translate(calc(var(--d) * -1),var(--d))}
-#about .tm-cn.n3{bottom:22px;left:22px;border-bottom-width:3px;border-left-width:3px;border-bottom-left-radius:6px;transform:translate(var(--d),calc(var(--d) * -1))}
-#about .tm-cn.n4{bottom:22px;right:22px;border-bottom-width:3px;border-right-width:3px;border-bottom-right-radius:6px;transform:translate(calc(var(--d) * -1),calc(var(--d) * -1))}
-#about .tm-rt{
-  position:absolute;z-index:2;top:26px;right:clamp(56px,6.5%,80px);font:700 12px/1 Inter,sans-serif;letter-spacing:.08em;color:rgba(12,13,15,.5);
-  padding:6px 8px;border:1px solid rgba(12,13,15,.2);border-radius:6px;background:rgba(255,255,255,.5);opacity:var(--cn,1)
-}
-#about .tm-cap{
-  position:absolute;z-index:2;left:50%;top:50%;margin:0;text-align:center;white-space:nowrap;
-  transform:translate(-50%,calc(-50% + (1 - var(--cp,1)) * 18px));opacity:var(--cp,1);
-}
-#about .tm-cap b{
-  display:inline-block;font:900 clamp(20px,calc(3.3vh / var(--z,1)),34px)/1.1 Montserrat,sans-serif;letter-spacing:-.02em;color:var(--ink);
-  padding:.36em .7em .42em;border:3px solid var(--ink);border-radius:14px;background:#fff;
-  box-shadow:5px 5px 0 var(--ink),0 24px 40px -24px rgba(12,13,15,.35);
-}
-#about .tm-wm{position:absolute;z-index:2;left:clamp(56px,6.5%,80px);top:29px;height:clamp(16px,2.6vh,22px);width:auto;opacity:calc(var(--cp,1) * .5)}
 #about .tm-pl{
   position:relative;z-index:3;display:flex;flex-wrap:wrap;gap:12px 14px;align-items:flex-start;
   margin-top:calc(-1 * clamp(22px,calc(2.6vh / var(--z,1)),28px));padding:0 0 0 28px;
@@ -156,15 +127,8 @@
 @media (max-width:1023px){
   #about .tm-hd{gap:10px}
   #about .tm-ph{flex:none;aspect-ratio:16/10;border-radius:16px;box-shadow:5px 5px 0 var(--ink),0 30px 50px -30px rgba(12,13,15,.5)}
-  #about .tm-cn{width:20px}
-  #about .tm-cn.n1,#about .tm-cn.n2{top:14px}
-  #about .tm-cn.n3,#about .tm-cn.n4{bottom:14px}
-  #about .tm-cn.n1,#about .tm-cn.n3{left:14px}
-  #about .tm-cn.n2,#about .tm-cn.n4{right:14px}
-  #about .tm-rt{top:15px;right:44px;font-size:10px;padding:4px 6px}
-  #about .tm-cap b{font-size:17px;border-radius:10px;border-width:2.5px;box-shadow:4px 4px 0 var(--ink)}
-  #about .tm-wm{left:44px;top:18px;height:13px}
   #about .tm-pl{gap:8px;padding-left:12px;margin-top:-18px}
+  #about .tm-stub{top:10px;right:10px;font-size:10px}
   #about .tp{font-size:14px;border-width:2.5px;box-shadow:4px 4px 0 var(--ink)}
 }
 

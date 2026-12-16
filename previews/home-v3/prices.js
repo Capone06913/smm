@@ -513,7 +513,7 @@
       if(n === DEF) u.searchParams.delete('prices'); else u.searchParams.set('prices', n);
       history.replaceState(null, '', u.pathname + u.search + u.hash);
       set(n);
-      /* у «Ленты» другая высота блока: пусть змейка и сцены ниже пересчитаются */
+      /* у «Карусели» другая высота блока: пусть сцены ниже пересчитаются */
       window.dispatchEvent(new Event('resize'));
     });
     sw.appendChild(b);
@@ -523,6 +523,10 @@
   dock.appendChild(sw);
   ['.flowswitch', '.pswitch'].forEach(function(s){ var e = document.querySelector(s); if(e) dock.appendChild(e); });
   document.body.appendChild(dock);
+  /* после смены формата цен или варианта проблем лента прокладывает путь заново, когда блоки уже перестроились */
+  dock.addEventListener('click', function(e){
+    if(e.target.closest('button')) setTimeout(function(){ if(window.KliqLenta) KliqLenta.rebuild(); }, 400);
+  });
 
   set(v);
   window.addEventListener('scroll', go, { passive: true });

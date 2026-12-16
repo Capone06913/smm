@@ -52,11 +52,11 @@
     else if(r.top > innerHeight*1.1 || r.bottom < -innerHeight*.3) seen = false;
     if(seen && seenAt < 0) seenAt = t;
     if(!seen) seenAt = -1;
-    var snap = fresh || K.reduce || !visible(), el0 = seenAt < 0 ? -1 : t - seenAt, mv = false;
+    var snap = fresh || K.reduce || !visible(), el0 = seenAt < 0 ? -1 : t - seenAt, mv = false, mob = K.mobile();
     fresh = false;
     S.forEach(function(s, i){
       var on = i === open;
-      s.H.t = on ? 1 : 0; s.R.t = on ? 1 : 0; s.L.t = s.hv && !K.mobile() ? 1 : 0;
+      s.H.t = on ? 1 : 0; s.R.t = on ? 1 : 0; s.L.t = s.hv && !mob ? 1 : 0;
       s.E.t = el0 >= .06 + i*.07 ? 1 : 0;
       [[s.H, 190, 17], [s.R, 210, 16], [s.L, 220, 20], [s.E, 150, 16]].forEach(function(p){
         var sp = p[0];
@@ -71,7 +71,7 @@
       s.a.style.transform = 'scale(' + sc.toFixed(4) + ')';
       s.pm.style.setProperty('--pr', (s.R.x*135 + l*(1 - s.R.x)*90).toFixed(2) + 'deg');
       s.it.style.opacity = K.clamp(e*1.8).toFixed(3);
-      s.it.style.transform = 'perspective(1000px) translate3d(' + ((1 - e)*36).toFixed(2) + 'px,' + ((1 - e)*14).toFixed(2) + 'px,0) rotateY(' + ((1 - e)*-24).toFixed(2) + 'deg) rotate(' + ((1 - e)*2).toFixed(2) + 'deg)';
+      s.it.style.transform = 'perspective(1000px) translate3d(' + ((1 - e)*(mob ? 12 : 36)).toFixed(2) + 'px,' + ((1 - e)*14).toFixed(2) + 'px,0) rotateY(' + ((1 - e)*-24).toFixed(2) + 'deg) rotate(' + ((1 - e)*2).toFixed(2) + 'deg)';
       s.q.style.transform = 'translate(' + (l*4).toFixed(2) + 'px,' + (-l*2).toFixed(2) + 'px)';
       s.q.style.setProperty('--sq', (4 + l*3).toFixed(2) + 'px');
     });

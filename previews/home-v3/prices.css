@@ -170,7 +170,7 @@
    развёрнуты и чуть в глубине; у центральной играет живая сцена. */
 #offer .f5{height:100%;display:flex;flex-direction:column;min-height:0}
 #offer .f5-vp{
-  position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center;overflow:hidden;margin:0 -12px;padding:8px 12px 14px;
+  position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center;overflow:hidden;margin:0;padding:8px 12px 14px;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);
 }
 #offer .f5-tr{display:flex;gap:var(--g5,24px);will-change:transform}

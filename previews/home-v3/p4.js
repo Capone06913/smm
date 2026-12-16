@@ -141,7 +141,7 @@
       hint.style.opacity = (1 - clamp(p/.05)).toFixed(3);
 
       for(k = 0; k < PW.length; k++){
-        var q = PW[k], u = (p - .15 - k*.084)/.084;
+        var q = PW[k], u = (p - .185 - k*.08)/.08;
         if(!(u > 0 && u < 1)){ if(q.shown){ q.shown = false; q.li.style.visibility = 'hidden'; } continue; }
         if(!q.shown){ q.shown = true; q.li.style.visibility = ''; }
         for(var w = 0; w < q.ws.length; w++){
@@ -154,7 +154,7 @@
 
       for(i = 0; i < L.length; i++){
         var l = L[i], h = home[i], o = orb[i], last = i >= TB.length;
-        var a1 = ease(clamp((p - .07 - i*.01)/.08));
+        var a1 = ease(clamp((p - .06 - i*.006)/.07));
         var a2 = ease(clamp((p - (last ? .6 : .585 + i*.018))/.1));
         var dxo = Math.sin(t*.5 + i*1.3)*W*.012*tum, dyo = Math.cos(t*.45 + i)*H*.016*tum;
         var bx = lerp(h.x, o.x + dxo, a1), by = lerp(h.y, o.y + dyo, a1);

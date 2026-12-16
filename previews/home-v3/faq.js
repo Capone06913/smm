@@ -71,7 +71,7 @@
       s.a.style.transform = 'scale(' + sc.toFixed(4) + ')';
       s.pm.style.setProperty('--pr', (s.R.x*135 + l*(1 - s.R.x)*90).toFixed(2) + 'deg');
       s.it.style.opacity = K.clamp(e*1.8).toFixed(3);
-      s.it.style.transform = 'perspective(1000px) translate3d(' + ((1 - e)*70).toFixed(2) + 'px,' + ((1 - e)*14).toFixed(2) + 'px,0) rotateY(' + ((1 - e)*-24).toFixed(2) + 'deg) rotate(' + ((1 - e)*2).toFixed(2) + 'deg)';
+      s.it.style.transform = 'perspective(1000px) translate3d(' + ((1 - e)*36).toFixed(2) + 'px,' + ((1 - e)*14).toFixed(2) + 'px,0) rotateY(' + ((1 - e)*-24).toFixed(2) + 'deg) rotate(' + ((1 - e)*2).toFixed(2) + 'deg)';
       s.q.style.transform = 'translate(' + (l*4).toFixed(2) + 'px,' + (-l*2).toFixed(2) + 'px)';
       s.q.style.setProperty('--sq', (4 + l*3).toFixed(2) + 'px');
     });

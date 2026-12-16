@@ -366,12 +366,12 @@
         nodes.forEach(function(n, i){
           var e = E.n[i].x, l = E.h[i].x;
           n.style.opacity = K.clamp(e*1.8).toFixed(3);
-          n.style.transform = tr((1 - e)*-60 + l*(mob ? 0 : 8), mob ? -l*3 : 0, (1 - e)*-80, 0, (1 - e)*18, 0, 1);
+          n.style.transform = tr((1 - e)*(mob ? -20 : -60) + l*(mob ? 0 : 8), mob ? -l*3 : 0, (1 - e)*-80, 0, (1 - e)*18, 0, 1);
           n.style.setProperty('--s4', (4 + l*3).toFixed(2) + 'px');
         });
         var so = E.solo.x;
         solo.style.opacity = K.clamp(so*1.8).toFixed(3);
-        solo.style.transform = tr((1 - so)*60, 0, (1 - so)*-80, 0, (1 - so)*-18, 0, 1);
+        solo.style.transform = tr((1 - so)*(mob ? 20 : 60), 0, (1 - so)*-80, 0, (1 - so)*-18, 0, 1);
         /* лучи прорисовываются, по ним к центру бегут искры; под курсором луч загорается и искры бегут быстрее */
         var ln = K.clamp(E.ln.x), gap = lastT ? Math.min(.05, t - lastT) : 0;
         lastT = t;

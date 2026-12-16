@@ -1,5 +1,6 @@
 /* «Вопросы»: слева заголовок и шаг к бесплатному разбору, справа вопросы-плашки по ширине текста.
    Ответ — синяя реплика, как в переписке; раскрывается на пружине (faq.js). */
+#faq{overflow-x:clip}
 #faq .fq{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(24px,4vw,64px);align-items:center}
 #faq .fq-l{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
 #faq .fq-l .lead{margin-top:clamp(4px,calc(1vh / var(--z,1)),10px);max-width:22em}

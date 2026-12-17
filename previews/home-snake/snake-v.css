@@ -1,0 +1,45 @@
+/* Сквозной элемент главной, варианты ?snake=1|2|4|5. Содержимое блоков поднято над нижним слоем эффекта. */
+body.snv > section > .wrap, body.snv .hero-in, body.snv > footer > .wrap{position:relative;z-index:2}
+
+.sswitch{
+  position:fixed;left:14px;bottom:14px;z-index:60;display:flex;align-items:center;gap:4px;
+  padding:5px 6px 5px 12px;background:#fff;border:2px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink);
+}
+.sswitch span{font:800 11px/1 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-right:4px}
+.sswitch button{width:30px;height:30px;border:0;border-radius:50%;background:transparent;font:800 14px/1 Montserrat,sans-serif;cursor:pointer;color:var(--ink)}
+.sswitch button.on{background:var(--bl);color:#fff}
+@media (max-width:1023px){ .sswitch{bottom:66px;left:10px} }
+
+/* 1, 4, 5 — лента-трасса */
+.sn1-cv{position:fixed;left:0;top:0;pointer-events:none;display:block}
+.sn1-back{z-index:1}
+.sn1-front{z-index:3}
+body.snv a.snv-hit{color:var(--or);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;transition:color .2s}
+
+/* 2 — кинетические ленты */
+.sn2{position:absolute;left:0;top:0;width:100%;z-index:3;pointer-events:none;overflow:hidden}
+.sn2-seam{position:absolute;left:0;width:100%;height:0}
+.sn2-rot{position:absolute;left:-6%;width:112%;top:0;transform-origin:50% 50%;will-change:transform}
+.sn2-tape{position:relative;overflow:hidden;box-sizing:border-box;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);
+  background:var(--or);color:#fff;box-shadow:0 6px 0 var(--ink);display:flex;align-items:center}
+.sn2-rot.b .sn2-tape{background:var(--cr);color:var(--ink);box-shadow:0 5px 0 var(--ink)}
+.sn2-seam.alt .sn2-rot.a .sn2-tape{background:var(--bl)}
+.sn2-track{display:flex;white-space:nowrap;will-change:transform}
+.sn2-u{display:inline-flex;align-items:center;flex:none}
+.sn2-rot.a .sn2-u{gap:.88em;padding-right:.88em;font-family:Montserrat,sans-serif;font-weight:900;line-height:1;text-transform:uppercase;letter-spacing:-.005em}
+.sn2-rot.a .sn2-u b{font-weight:900}
+.sn2-rot.a .sn2-u img{width:.88em;height:auto;filter:drop-shadow(2px 2px 0 var(--ink))}
+.sn2-n{font-size:.52em;font-weight:800;line-height:1;letter-spacing:.06em;color:var(--ink);background:var(--cr);border:2px solid var(--ink);border-radius:8px;padding:.46em .7em .38em;box-shadow:2px 2px 0 var(--ink)}
+.sn2-tape.sm .sn2-n{display:none}
+.sn2-dot{width:.4em;height:.4em;border-radius:50%;background:var(--cr);border:2px solid var(--ink);flex:none}
+.sn2-rot.b .sn2-u{font-family:Montserrat,sans-serif;font-weight:800;line-height:1;letter-spacing:.14em;text-transform:uppercase;padding-right:.6em}
+.sn2-roll{position:absolute;box-sizing:border-box;border:3px solid var(--ink);border-radius:999px;
+  background:linear-gradient(90deg,#B83F00 0%,#FF5B02 34%,#FFA066 52%,#FF5B02 70%,#C94600 100%);box-shadow:4px 5px 0 var(--ink)}
+.sn2-rot.b .sn2-roll{background:linear-gradient(90deg,#CFC6B8 0%,#F6F2EC 40%,#fff 52%,#F6F2EC 66%,#D6CDBF 100%)}
+.sn2-seam.alt .sn2-rot.a .sn2-roll{background:linear-gradient(90deg,#062A9E 0%,#0B3EE9 36%,#5C80F0 52%,#0B3EE9 68%,#07309F 100%)}
+@media (max-width:1023px){
+  .sn2-tape{border-width:2px;box-shadow:0 3px 0 var(--ink)}
+  .sn2-rot.b .sn2-tape{box-shadow:0 3px 0 var(--ink)}
+  .sn2-dot{border-width:1.5px}
+  .sn2-roll{border-width:2px;box-shadow:2px 3px 0 var(--ink)}
+}

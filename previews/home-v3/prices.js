@@ -1,4 +1,5 @@
-/* «Услуги и цены» — один общий блок, два формата на выбор: ?prices=2 «Дуга», 3 «Панели» (по умолчанию).
+/* «Услуги и цены» — один общий блок. Форматы: 2 «Дуга», 3 «Панели», 4 «3D-слои», 5 «Объёмные панели», 6 «Витрина».
+   По умолчанию 4.
    Порядок услуг от понятной задачи к полному маркетингу: первыми «Соцсети» (открыты по умолчанию),
    последним — «Маркетинг под ключ» с оранжевым акцентом и бейджем «Главное».
    Подтверждена только цена сайта под ключ; остальные помечены «пример». Все цены — «от», без скидок.
@@ -325,8 +326,275 @@
     };
   }
 
+  /* ---------- 4. «3D-слои» ----------
+     Пять карточек. Курсор наклоняет карточку на пружине, живая сцена приподнимается над слоями подложки,
+     под карточкой мягкая тень и блик. Середину занимает сцена, цена крупная. */
+  function V4(){
+    var root = el('div', 'f4'), row = el('div', 'f4-row');
+    var cards = D.map(function(d){
+      var c = el('article', 'f4-c c-' + d.c + (d.main ? ' main' : ''),
+        '<div class="f4-tilt"><i class="f4-sh"></i><div class="f4-face">' +
+        '<div class="f4-top">' + (d.main ? BADGE : '') + '<span class="f4-tg">' + d.tag + '</span></div>' +
+        '<div class="f4-stage"><i class="f4-pl a"></i><i class="f4-pl b"></i><div class="f4-lift"><div class="f4-sc"></div></div></div>' +
+        '<h3>' + d.t + '</h3>' +
+        '<div class="f4-pr"><small>от</small><b>' + fmt(d.p) + '\u00A0₽</b><span class="f4-m">' + meta(d) + '</span></div>' +
+        '</div><i class="f4-clip"><i class="f4-gl"></i></i></div>');
+      c.tabIndex = 0;
+      c.setAttribute('aria-label', d.t + ', от ' + fmt(d.p) + ' ₽');
+      row.appendChild(c);
+      return c;
+    });
+    root.appendChild(row);
+    stage.appendChild(root);
+    var scn = cards.map(function(c, i){ var s = S.make(D[i].s, true, K.mobile() ? false : 400); c.querySelector('.f4-sc').appendChild(s.el); return s; });
+    var part = cards.map(function(c){ return { tilt: c.querySelector('.f4-tilt'), lift: c.querySelector('.f4-lift'), gl: c.querySelector('.f4-gl'), sh: c.querySelector('.f4-sh') }; });
+    var act = 0, seenAt = -1;
+    var C = cards.map(function(){ return { rx: K.sp(0), ry: K.sp(0), z: K.sp(0), y: K.sp(0), e: K.sp(0), g: K.sp(0), px: .5, py: .45 }; });
+    function pick(i){ if(i !== act){ act = i; } go(); }
+    cards.forEach(function(c, i){
+      c.addEventListener('pointerenter', function(e){ if(e.pointerType === 'mouse' && !K.mobile()) pick(i); });
+      c.addEventListener('pointermove', function(e){
+        if(K.mobile() || e.pointerType !== 'mouse') return;
+        var r = c.getBoundingClientRect();
+        C[i].px = K.clamp((e.clientX - r.left) / r.width);
+        C[i].py = K.clamp((e.clientY - r.top) / r.height);
+        if(i !== act) pick(i);
+        go();
+      });
+      c.addEventListener('pointerleave', function(){ C[i].px = .5; C[i].py = .45; });
+      c.addEventListener('click', function(){ pick(i); });
+      c.addEventListener('focus', function(){ pick(i); });
+    });
+    row.addEventListener('pointerleave', function(){ if(!K.mobile()) pick(0); });
+    function relayout(){ scn.forEach(function(s){ s.fit(); }); }
+    relayout();
+    return {
+      relayout: relayout, live: true,
+      frame: function(dt, t, seen, snap){
+        if(seen && seenAt < 0) seenAt = t;
+        if(!seen) seenAt = -1;
+        var el0 = seenAt < 0 ? -1 : t - seenAt, mob = K.mobile(), all = [];
+        cards.forEach(function(c, i){
+          var s = C[i], on = i === act && !mob;
+          s.e.t = el0 >= i * .07 ? 1 : 0;
+          s.rx.t = on ? (s.py - .45) * -16 : 2;
+          s.ry.t = on ? (s.px - .5) * 18 : (i - 2) * -1.4;
+          s.z.t = on ? 48 : 12;
+          s.y.t = on ? -18 : 0;
+          s.g.t = on ? 1 : 0;
+          all.push(s.rx, s.ry, s.z, s.y, s.g);
+        });
+        var mv = stepAll(all, 170, 16, dt, snap);
+        mv = stepAll(C.map(function(s){ return s.e; }), 100, 14, dt, snap) || mv;
+        cards.forEach(function(c, i){
+          var s = C[i], e = s.e.x, p = part[i];
+          var op = K.clamp(e * 2.2);
+          c.style.opacity = op > .999 ? '' : op.toFixed(3);
+          p.tilt.style.transform = 'rotateX(' + (s.rx.x * e).toFixed(2) + 'deg) rotateY(' + (s.ry.x * e).toFixed(2) + 'deg) translateY(' + K.lerp(36, s.y.x, e).toFixed(2) + 'px)';
+          p.lift.style.transform = 'translateZ(' + (s.z.x * e).toFixed(1) + 'px)';
+          p.gl.style.opacity = (s.g.x * .8).toFixed(3);
+          p.gl.style.transform = 'translate3d(' + ((s.px - .5) * 46).toFixed(1) + 'px,' + ((s.py - .5) * 36).toFixed(1) + 'px,0)';
+          p.sh.style.opacity = (.3 + s.g.x * .4).toFixed(3);
+          p.sh.style.transform = 'translate3d(0,' + (6 + s.g.x * 14).toFixed(1) + 'px,0) scale(' + (.94 + s.g.x * .08).toFixed(3) + ')';
+          scn[i].set(seen && e > .75);
+          scn[i].tilt(mob ? 0 : (s.px - .5) * (i === act ? 1 : .25), mob ? 0 : (s.py - .45) * (i === act ? 1 : .25));
+          mv = scn[i].tick(snap ? 0 : dt) || mv;
+          c.classList.toggle('on', i === act);
+        });
+        return mv;
+      }
+    };
+  }
+
+  /* ---------- 5. «Объёмные панели» ----------
+     У каждой свёрнутой панели середину занимает объёмный объект: живое превью, короткая суть и крупная цена.
+     При наведении панель на пружине раскрывается и приподнимается, внутри — полная сцена. */
+  function V5(){
+    var root = el('div', 'f5');
+    var ps = D.map(function(d){
+      var p = el('div', 'f5-p c-' + d.c + (d.main ? ' main' : ''),
+        '<div class="f5-s"><span class="f5-hd"><span class="f5-dot"></span>' + (d.main ? BADGE : '') + '</span><h3>' + d.t + '</h3>' +
+        '<div class="f5-obj"><div class="f5-mini"></div><div class="f5-deck"><span class="f5-es">' + d.tag + '</span>' +
+        '<b>' + fmt(d.p) + '\u00A0₽</b><span class="f5-sub">от' + (d.u ? ' ' + d.u : '') + (d.ex ? ' · пример' : '') + '</span></div></div></div>' +
+        '<div class="f5-x"><div class="f5-sc"></div><div class="f5-tx"><div class="f5-th"><h3>' + d.t + '</h3>' + (d.main ? BADGE : '<span class="f5-t2">' + d.tag + '</span>') + '</div><p>' + d.l + '</p>' +
+        '<div class="f5-pr"><small>от</small><b>' + fmt(d.p) + '\u00A0₽</b><span class="f5-m">' + meta(d) + '</span></div></div></div>');
+      p.tabIndex = 0; p.setAttribute('role', 'button');
+      root.appendChild(p);
+      return p;
+    });
+    stage.appendChild(root);
+    var big = ps.map(function(p, i){ var s = S.make(D[i].s); p.querySelector('.f5-sc').appendChild(s.el); return s; });
+    var mini = ps.map(function(p, i){ var s = S.make(D[i].s, true, K.mobile() ? false : 400); p.querySelector('.f5-mini').appendChild(s.el); return s; });
+    var act = 0, seenAt = -1, xin = 0, pad = 0, GROW = 2.55, ft = 0, fitted = false;
+    var A = ps.map(function(p, i){ return i === act ? 1 : 0; });
+    var W = ps.map(function(p, i){ return K.sp(i === act ? 1 : 0); });
+    var E = ps.map(function(){ return K.sp(0); });
+    var Q = ps.map(function(p, i){ return K.sp(i === act ? 1 : 0); });
+    var X = ps.map(function(p){ return { s: p.querySelector('.f5-s'), x: p.querySelector('.f5-x'), c: p.querySelector('.f5-sc') }; });
+    var nat = [];
+    function fitSoon(){ clearTimeout(ft); ft = setTimeout(function(){ big.forEach(function(s){ s.fit(); }); mini.forEach(function(s){ s.fit(); }); }, 460); }
+    function pick(i){ if(i === act) return; act = i; ps.forEach(function(p, j){ p.classList.toggle('on', j === i); p.setAttribute('aria-expanded', j === i ? 'true' : 'false'); }); fitSoon(); go(); }
+    ps.forEach(function(p, i){
+      var timer;
+      p.addEventListener('mouseenter', function(){ if(K.mobile()) return; clearTimeout(timer); timer = setTimeout(function(){ pick(i); }, 90); });
+      p.addEventListener('mouseleave', function(){ clearTimeout(timer); big[i].tilt(0, 0); go(); });
+      p.addEventListener('mousemove', function(e){
+        if(K.mobile() || i !== act) return;
+        var r = p.getBoundingClientRect();
+        if(!r.width) return;
+        big[i].tilt(Math.max(-1, Math.min(1, (e.clientX - r.left) / r.width * 2 - 1)), Math.max(-1, Math.min(1, (e.clientY - r.top) / r.height * 2 - 1)));
+        go();
+      });
+      p.addEventListener('click', function(){ pick(i); });
+      p.addEventListener('focus', function(){ pick(i); });
+    });
+    function relayout(){
+      ps.forEach(function(p, i){ p.style.flexGrow = ''; X[i].x.style.width = ''; X[i].x.style.height = ''; });
+      if(K.mobile()){
+        nat = X.map(function(o){ o.x.style.height = 'auto'; var h = o.x.scrollHeight; o.x.style.height = ''; return h; });
+      } else {
+        var gap = parseFloat(getComputedStyle(root).columnGap) || 0, tot = root.clientWidth - gap * (N - 1);
+        var xw = tot * GROW / (GROW + N - 1), cs = getComputedStyle(ps[0]);
+        pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+        xin = xw - pad - parseFloat(cs.borderLeftWidth) * 2;
+        X.forEach(function(o){ o.x.style.width = xin + 'px'; });
+      }
+      big.forEach(function(s){ s.fit(); });
+      mini.forEach(function(s){ s.fit(); });
+    }
+    ps[0].classList.add('on');
+    ps.forEach(function(p, j){ p.setAttribute('aria-expanded', j === act ? 'true' : 'false'); });
+    relayout();
+    return {
+      relayout: relayout, live: true,
+      frame: function(dt, t, seen, snap){
+        if(seen && seenAt < 0) seenAt = t;
+        if(!seen) seenAt = -1;
+        var el0 = seenAt < 0 ? -1 : t - seenAt, mob = K.mobile();
+        E.forEach(function(e, i){ e.t = el0 >= i * .08 ? 1 : 0; });
+        A.forEach(function(a, i){
+          var on = i === act && (!mob || W[i].x > .97);
+          A[i] = snap ? (on ? 1 : 0) : K.clamp(a + (on ? 1 : -1) * dt / .16);
+          W[i].t = i === act || mob && A[i] > .001 ? 1 : 0;
+          Q[i].t = i === act && (mob ? A[i] > .5 : W[i].x > .55) ? 1 : 0;
+        });
+        var mv = stepAll(W, 150, 19, dt, snap) || el0 >= 0 && el0 < .6 || A.some(function(a){ return a > 0 && a < 1; });
+        mv = stepAll(E, 120, 15, dt, snap) || mv;
+        mv = stepAll(Q, 170, 15, dt, snap) || mv;
+        ps.forEach(function(p, i){
+          var w = W[i].x, o = K.clamp(w), e = E[i].x, q = Q[i].x, x = X[i];
+          var op = K.clamp(e * 1.8);
+          p.style.opacity = op > .999 ? '' : op.toFixed(3);
+          big[i].set(seen && i === act && q > .6);
+          mini[i].set(seen && i !== act && o < .35);
+          mv = big[i].tick(snap ? 0 : dt) || mv;
+          mv = mini[i].tick(snap ? 0 : dt) || mv;
+          x.c.style.transform = 'translate3d(0,' + ((1 - q) * 16).toFixed(2) + 'px,' + (q * 28).toFixed(1) + 'px)';
+          x.c.style.opacity = K.clamp(q * 1.4).toFixed(3);
+          if(mob){
+            p.style.flexGrow = '';
+            x.x.style.height = (Math.max(0, w) * (nat[i] || 0)).toFixed(2) + 'px';
+            x.x.style.opacity = A[i].toFixed(3);
+            x.x.style.transform = '';
+            p.style.transform = '';
+            return;
+          }
+          p.style.flexGrow = Math.max(.7, 1 + (GROW - 1) * w).toFixed(4);
+          var sc = xin ? Math.min(1, Math.max(0, p.clientWidth - pad - 8) / xin) : 1;
+          x.s.style.opacity = (1 - K.clamp(o * 2.2)).toFixed(3);
+          x.x.style.opacity = K.clamp((o - .45) / .55).toFixed(3);
+          x.x.style.transform = 'translateY(' + ((1 - K.clamp((o - .35) / .65)) * 12).toFixed(2) + 'px) scale(' + sc.toFixed(4) + ')';
+          var lift = o * e;
+          p.style.transform = 'translate3d(0,' + ((1 - e) * 40 - lift * 8).toFixed(2) + 'px,' + (lift * 30).toFixed(1) + 'px) rotateX(' + ((1 - e) * 12).toFixed(2) + 'deg)';
+        });
+        if(!fitted && el0 > .9 && ps.every(function(p, i){ return Math.abs(W[i].x - (i === act ? 1 : 0)) < .04; })){
+          fitted = true;
+          mini.forEach(function(s){ s.fit(); });
+          big.forEach(function(s){ s.fit(); });
+        }
+        return mv;
+      }
+    };
+  }
+
+  /* ---------- 6. «Тактильная витрина» ----------
+     Карточки с видимой толщиной корпуса. При наведении корпус приподнимается, мини-сцена вылетает вперёд.
+     «Маркетинг под ключ» — оранжевый, с живым свечением. Пустых зон нет: сцена занимает середину. */
+  function V6(){
+    var root = el('div', 'f6'), row = el('div', 'f6-row');
+    var cards = D.map(function(d){
+      var c = el('article', 'f6-c c-' + d.c + (d.main ? ' main' : ''),
+        (d.main ? '<i class="f6-aura"></i>' : '') +
+        '<div class="f6-body"><i class="f6-lip"></i><i class="f6-side"></i><div class="f6-face">' +
+        '<div class="f6-top">' + (d.main ? BADGE : '') + '<span class="f6-tg">' + d.tag + '</span></div>' +
+        '<div class="f6-well"><div class="f6-fly"><div class="f6-sc"></div></div></div>' +
+        '<h3>' + d.t + '</h3>' +
+        '<div class="f6-pr"><small>от</small><b>' + fmt(d.p) + '\u00A0₽</b><span class="f6-m">' + meta(d) + '</span></div>' +
+        '</div></div>');
+      c.tabIndex = 0;
+      c.setAttribute('aria-label', d.t + ', от ' + fmt(d.p) + ' ₽');
+      row.appendChild(c);
+      return c;
+    });
+    root.appendChild(row);
+    stage.appendChild(root);
+    var scn = cards.map(function(c, i){ var s = S.make(D[i].s, true, K.mobile() ? false : 400); c.querySelector('.f6-sc').appendChild(s.el); return s; });
+    var part = cards.map(function(c){ return { body: c.querySelector('.f6-body'), fly: c.querySelector('.f6-fly') }; });
+    var act = 0, seenAt = -1;
+    var C = cards.map(function(){ return { rx: K.sp(0), ry: K.sp(0), z: K.sp(0), y: K.sp(0), e: K.sp(0), px: .5, py: .45 }; });
+    function pick(i){ if(i !== act) act = i; go(); }
+    cards.forEach(function(c, i){
+      c.addEventListener('pointerenter', function(e){ if(e.pointerType === 'mouse' && !K.mobile()) pick(i); });
+      c.addEventListener('pointermove', function(e){
+        if(K.mobile() || e.pointerType !== 'mouse') return;
+        var r = c.getBoundingClientRect();
+        C[i].px = K.clamp((e.clientX - r.left) / r.width);
+        C[i].py = K.clamp((e.clientY - r.top) / r.height);
+        if(i !== act) pick(i);
+        go();
+      });
+      c.addEventListener('pointerleave', function(){ C[i].px = .5; C[i].py = .45; });
+      c.addEventListener('click', function(){ pick(i); });
+      c.addEventListener('focus', function(){ pick(i); });
+    });
+    row.addEventListener('pointerleave', function(){ if(!K.mobile()) pick(0); });
+    function relayout(){ scn.forEach(function(s){ s.fit(); }); }
+    relayout();
+    return {
+      relayout: relayout, live: true,
+      frame: function(dt, t, seen, snap){
+        if(seen && seenAt < 0) seenAt = t;
+        if(!seen) seenAt = -1;
+        var el0 = seenAt < 0 ? -1 : t - seenAt, mob = K.mobile(), all = [];
+        cards.forEach(function(c, i){
+          var s = C[i], on = i === act && !mob;
+          s.e.t = el0 >= i * .07 ? 1 : 0;
+          s.rx.t = on ? (s.py - .45) * -10 : (D[i].main && !mob ? -3 : 0);
+          s.ry.t = on ? (s.px - .5) * 12 : 0;
+          s.z.t = on ? 46 : (D[i].main && !mob ? 16 : 0);
+          s.y.t = on ? -14 : (D[i].main && !mob ? -4 : 0);
+          all.push(s.rx, s.ry, s.z, s.y);
+        });
+        var mv = stepAll(all, 160, 15, dt, snap);
+        mv = stepAll(C.map(function(s){ return s.e; }), 100, 14, dt, snap) || mv;
+        cards.forEach(function(c, i){
+          var s = C[i], e = s.e.x, p = part[i];
+          var op = K.clamp(e * 2.2);
+          c.style.opacity = op > .999 ? '' : op.toFixed(3);
+          p.body.style.transform = 'rotateX(' + (s.rx.x * e).toFixed(2) + 'deg) rotateY(' + (s.ry.x * e).toFixed(2) + 'deg) translateY(' + K.lerp(32, s.y.x, e).toFixed(2) + 'px)';
+          p.fly.style.transform = 'translate3d(0,' + (-s.z.x * .18 * e).toFixed(1) + 'px,' + (s.z.x * e).toFixed(1) + 'px) scale(' + (1 + s.z.x * e * .0016).toFixed(4) + ')';
+          scn[i].set(seen && e > .75);
+          scn[i].tilt(mob ? 0 : (s.px - .5), mob ? 0 : (s.py - .45));
+          mv = scn[i].tick(snap ? 0 : dt) || mv;
+          c.classList.toggle('on', i === act);
+        });
+        return mv;
+      }
+    };
+  }
+
   /* ---------- общий цикл ---------- */
-  var VS = { '2': V2, '3': V3 }, DEF = '3';
+  var VS = { '2': V2, '3': V3, '4': V4, '5': V5, '6': V6 }, DEF = '4';
   var q = new URLSearchParams(location.search);
   var v = VS[q.get('prices')] ? q.get('prices') : DEF;
   var mod = null, raf = 0, last = 0, seen = false, fresh = true;

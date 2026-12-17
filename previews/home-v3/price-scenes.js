@@ -417,23 +417,55 @@
   var BIG = { feed: feed, serp: serp, map: map, site: site, all: all };
   var MINI = { feed: mFeed, serp: mSerp, map: mMap, site: mSite, all: mAll };
 
+  /* Высокий холст для карточек 4–6: живая сцена в середине, сверху и снизу — продолжение того же экрана. */
+  var TALL = {
+    feed:
+      '<div class="ps-pad">' +
+      '<i class="tp-bar"><i class="tp-av"></i><b></b><b class="s"></b></i>' +
+      '<i class="tp-card"><i class="tp-av"></i><b></b><b class="s"></b><i class="tp-im"></i></i>' +
+      '<i class="tp-card bot"><i class="tp-av"></i><b></b><b class="s"></b><i class="tp-im g"></i><i class="tp-dots"><i></i><i></i><i></i></i></i>' +
+      '</div>',
+    serp:
+      '<div class="ps-pad">' +
+      '<i class="tp-ya"><b>Я</b><i></i></i>' +
+      '<i class="tp-row"><i></i><b></b><b class="s"></b></i><i class="tp-row r2"><i></i><b></b><b class="s"></b></i>' +
+      '<i class="tp-row r3"><i></i><b></b><b class="s"></b></i><i class="tp-row r4"><i></i><b></b><b class="s"></b></i>' +
+      '</div>',
+    map:
+      '<div class="ps-pad tp-map"><i class="tp-road h"></i><i class="tp-road h2"></i><i class="tp-road v"></i><i class="tp-park"></i><i class="tp-park p2"></i>' +
+      '<i class="tp-place"><b></b><b class="s"></b><i></i></i></div>',
+    site:
+      '<div class="ps-pad">' +
+      '<i class="tp-bro"><i></i><i></i><i></i><b></b></i>' +
+      '<i class="tp-hero"></i><i class="tp-line"></i><i class="tp-line s"></i>' +
+      '<i class="tp-block"></i><i class="tp-line b"></i><i class="tp-line b s"></i>' +
+      '</div>',
+    all:
+      '<div class="ps-pad tp-hub"><i class="tp-chip a"></i><i class="tp-chip b"></i><i class="tp-chip c"></i>' +
+      '<i class="tp-rep"><b></b><i></i><i></i><i></i></i></div>'
+  };
+
   /* ---------- оболочка сцены: вписывание, наклон за курсором, своё время ---------- */
   window.KPS = {
-    make: function(kind, mini){
-      var W = mini ? 200 : 360, H = mini ? 120 : 220;
-      var root = el('div', 'ps ps-' + kind + (mini ? ' ps-m' : '')), d3 = el('div', 'ps-3d'), win = el('div', 'ps-win'), fl = el('div', 'ps-fl');
+    make: function(kind, mini, tall){
+      var W = mini ? 200 : 360, H = tall ? (typeof tall === 'number' ? tall : 400) : (mini ? 120 : 220);
+      var root = el('div', 'ps ps-' + kind + (mini ? ' ps-m' : '') + (tall ? ' ps-tall' : '')), d3 = el('div', 'ps-3d'), win = el('div', 'ps-win'), fl = el('div', 'ps-fl');
+      if(tall) d3.insertAdjacentHTML('afterbegin', TALL[kind] || '');
       d3.appendChild(win); d3.appendChild(fl); root.appendChild(d3);
       var sc = (mini ? MINI : BIG)[kind](win, fl);
-      var k = 1, t = sc.hero, on = false, RX = K.sp(0), RY = K.sp(0), drawn = false;
+      var k = 1, t = sc.hero, on = false, cover = false, RX = K.sp(0), RY = K.sp(0), drawn = false;
       function place(){
         var v = 'translate(-50%,-50%) scale(' + k.toFixed(4) + ') perspective(760px) rotateX(' + RX.x.toFixed(2) + 'deg) rotateY(' + RY.x.toFixed(2) + 'deg)';
         if(d3._t !== v){ d3.style.transform = v; d3._t = v; }
       }
       var o = {
         el: root,
-        fit: function(){
+        /* cover — сцена заполняет окно целиком (края обрезаются скруглением), иначе вписывается */
+        fit: function(mode){
+          if(mode === 'cover') cover = true;
+          if(mode === 'contain') cover = false;
           var w = root.clientWidth, h = root.clientHeight;
-          if(w && h){ k = Math.min(w/W, h/H); place(); }
+          if(w && h){ k = (cover ? Math.max : Math.min)(w/W, h/H); place(); }
         },
         /* курсор над панелью: px, py от -1 до 1 */
         tilt: function(px, py){ RX.t = -py*5; RY.t = px*7; },

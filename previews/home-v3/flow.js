@@ -5,44 +5,17 @@
   var FLOWS = {
     /* сначала показать работу, цена — когда уже доверяют */
     '1': {
-      order: ['problems', 'process', 'how', 'guarantee', 'about', 'offer', 'faq', 'lead'],
-      k: {
-        process: 'Как это выглядит изнутри',
-        how: 'А теперь — по шагам',
-        guarantee: 'Что обещаем, а что нет',
-        about: 'Кто за это отвечает',
-        offer: 'Что можно заказать и сколько стоит',
-        faq: 'Если остались вопросы',
-        lead: 'Первый шаг — бесплатный'
-      }
+      order: ['problems', 'process', 'how', 'guarantee', 'about', 'offer', 'faq', 'lead']
     },
     /* ориентир цены звучит рано и мягко, полный блок с ценами — ближе к концу */
     '2': {
       order: ['problems', 'how', 'process', 'about', 'offer', 'guarantee', 'faq', 'lead'],
-      k: {
-        how: 'Что мы с этим делаем',
-        process: 'Как это выглядит изнутри',
-        about: 'Кто за это отвечает',
-        offer: 'Все услуги и цены',
-        guarantee: 'Что гарантируем за эти деньги',
-        faq: 'Перед стартом обычно спрашивают',
-        lead: 'Первый шаг — бесплатный'
-      },
       hint: 'how',
       office: {to: 'about', p: 'Теперь — кто за это отвечает.', btn: 'Команда KLIQ ↓'}
     },
     /* сначала люди, потом их работа и процесс; цена видна прямо в карточке услуги */
     '3': {
-      order: ['problems', 'about', 'process', 'how', 'offer', 'guarantee', 'faq', 'lead'],
-      k: {
-        about: 'Кто будет работать над вашим проектом',
-        process: 'Команда в работе',
-        how: 'Что будет после первого сообщения',
-        offer: 'Выберите задачу — цена сразу в карточке',
-        guarantee: 'Что гарантируем',
-        faq: 'Ответы до разговора',
-        lead: 'Первый шаг — бесплатный'
-      }
+      order: ['problems', 'about', 'process', 'how', 'offer', 'guarantee', 'faq', 'lead']
     }
   };
 
@@ -67,16 +40,6 @@
 
   var foot = document.querySelector('body > footer');
   flow.order.forEach(function(id){ var e = $(id); if(e) document.body.insertBefore(e, foot); });
-
-  var total = flow.order.length;
-  flow.order.forEach(function(id, i){
-    var t = flow.k[id], sec = $(id), h = sec && sec.querySelector('.h2');
-    if(!t || !h) return;
-    var k = document.createElement('span');
-    k.className = 'fl-k';
-    k.innerHTML = '<b>' + String(i + 1).padStart(2, '0') + '</b><span>' + t + '</span><i>/ ' + String(total).padStart(2, '0') + '</i>';
-    h.insertBefore(k, h.firstChild);
-  });
 
   if(flow.hint){
     var w = $(flow.hint).querySelector('.wrap'), d = document.createElement('a');

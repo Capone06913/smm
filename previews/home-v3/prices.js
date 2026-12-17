@@ -30,6 +30,29 @@
     });
     return mv;
   }
+  /* Бегущая кромка только у карточки под курсором: угол градиента едет сам и доворачивается к указателю.
+     Пять таких градиентов сразу не держат 60 кадров, поэтому у соседей кромка стоит на своём месте. */
+  function edge(rim, on, s, dt, snap, u, v){
+    if(!on || snap) return;
+    s.ang = ((s.ang || 0) + dt * .32) % 1;
+    s.em = (s.em || 0) + dt;
+    if(!s.ew || s.em > .25){
+      s.em = 0;
+      var host = rim.parentElement;
+      if(host && host.clientWidth){ s.ew = host.clientWidth; s.eh = host.clientHeight; }
+    }
+    if(!s.ew || !s.eh) return;
+    var aim = (Math.atan2(v, u) / (Math.PI * 2) + .5) % 1;
+    /* центр лампы идёт по контуру с отступом, чтобы полоска не вылезала за карточку и не раздвигала страницу */
+    var w = Math.max(8, s.ew - 4), h = Math.max(8, s.eh - 4);
+    var d = ((s.ang * .82 + aim * .18) % 1) * 2 * (w + h), x, y, rot;
+    if(d < w){ x = 2 + d; y = 2; rot = 0; }
+    else if(d < w + h){ x = 2 + w; y = 2 + (d - w); rot = 90; }
+    else if(d < w * 2 + h){ x = 2 + w - (d - w - h); y = 2 + h; rot = 180; }
+    else { x = 2; y = 2 + h - (d - w * 2 - h); rot = 90; }
+    var val = 'translate3d(' + (x - 38).toFixed(1) + 'px,' + (y - 2).toFixed(1) + 'px,8px) rotate(' + rot + 'deg)';
+    if(rim._t !== val){ rim.style.transform = val; rim._t = val; }
+  }
   var tr = function(x, y, z, rx, ry, rz, s){
     return 'perspective(1200px) translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,' + (z || 0).toFixed(1) + 'px) rotateX(' + (rx || 0).toFixed(2) +
       'deg) rotateY(' + (ry || 0).toFixed(2) + 'deg) rotateZ(' + (rz || 0).toFixed(2) + 'deg) scale(' + (s == null ? 1 : s).toFixed(4) + ')';
@@ -327,41 +350,48 @@
   }
 
   /* ---------- 4. «3D-слои» ----------
-     Пять карточек. Курсор наклоняет карточку на пружине, живая сцена приподнимается над слоями подложки,
-     под карточкой мягкая тень и блик. Середину занимает сцена, цена крупная. */
+     Три независимых слоя: подложка, живая сцена, передний план (метка, название, цена).
+     Свет и стеклянный блик едут за курсором, кромка бежит по контуру.
+     Пружина дышит, при отпускании возвращается с затуханием, соседи расступаются. */
   function V4(){
     var root = el('div', 'f4'), row = el('div', 'f4-row');
-    var cards = D.map(function(d){
+    var cards = D.map(function(d, i){
       var c = el('article', 'f4-c c-' + d.c + (d.main ? ' main' : ''),
         '<div class="f4-tilt"><i class="f4-sh"></i><div class="f4-face">' +
         '<div class="f4-top">' + (d.main ? BADGE : '') + '<span class="f4-tg">' + d.tag + '</span></div>' +
         '<div class="f4-stage"><i class="f4-pl a"></i><i class="f4-pl b"></i><div class="f4-lift"><div class="f4-sc"></div></div></div>' +
         '<h3>' + d.t + '</h3>' +
         '<div class="f4-pr"><small>от</small><b>' + fmt(d.p) + '\u00A0₽</b><span class="f4-m">' + meta(d) + '</span></div>' +
-        '</div><i class="f4-clip"><i class="f4-gl"></i></i></div>');
+        '<i class="d5-veil"></i><i class="d5-spot"></i><i class="d5-glass"></i><i class="d5-rim"></i>' +
+        '</div></div>');
       c.tabIndex = 0;
       c.setAttribute('aria-label', d.t + ', от ' + fmt(d.p) + ' ₽');
+      c.querySelector('.d5-rim').style.transform = 'translate3d(' + (18 + i * 16) + 'px,2px,8px)';
       row.appendChild(c);
       return c;
     });
     root.appendChild(row);
     stage.appendChild(root);
     var scn = cards.map(function(c, i){ var s = S.make(D[i].s, true, K.mobile() ? false : 400); c.querySelector('.f4-sc').appendChild(s.el); return s; });
-    var part = cards.map(function(c){ return { tilt: c.querySelector('.f4-tilt'), lift: c.querySelector('.f4-lift'), gl: c.querySelector('.f4-gl'), sh: c.querySelector('.f4-sh') }; });
+    var part = cards.map(function(c){
+      return { tilt: c.querySelector('.f4-tilt'), lift: c.querySelector('.f4-lift'), sh: c.querySelector('.f4-sh'),
+        top: c.querySelector('.f4-top'), title: c.querySelector('h3'), price: c.querySelector('.f4-pr'),
+        pla: c.querySelector('.f4-pl.a'), plb: c.querySelector('.f4-pl.b'),
+        spot: c.querySelector('.d5-spot'), glass: c.querySelector('.d5-glass'), veil: c.querySelector('.d5-veil'), rim: c.querySelector('.d5-rim') };
+    });
     var act = 0, seenAt = -1;
-    var C = cards.map(function(){ return { rx: K.sp(0), ry: K.sp(0), z: K.sp(0), y: K.sp(0), e: K.sp(0), g: K.sp(0), px: .5, py: .45 }; });
+    var C = cards.map(function(){ return { rx: K.sp(0), ry: K.sp(0), z: K.sp(0), y: K.sp(0), x: K.sp(0), e: K.sp(0), g: K.sp(0), dim: K.sp(0), px: K.sp(.5), py: K.sp(.45), mx: .5, my: .45 }; });
     function pick(i){ if(i !== act){ act = i; } go(); }
     cards.forEach(function(c, i){
       c.addEventListener('pointerenter', function(e){ if(e.pointerType === 'mouse' && !K.mobile()) pick(i); });
       c.addEventListener('pointermove', function(e){
         if(K.mobile() || e.pointerType !== 'mouse') return;
         var r = c.getBoundingClientRect();
-        C[i].px = K.clamp((e.clientX - r.left) / r.width);
-        C[i].py = K.clamp((e.clientY - r.top) / r.height);
+        C[i].mx = K.clamp((e.clientX - r.left) / r.width);
+        C[i].my = K.clamp((e.clientY - r.top) / r.height);
         if(i !== act) pick(i);
         go();
       });
-      c.addEventListener('pointerleave', function(){ C[i].px = .5; C[i].py = .45; });
       c.addEventListener('click', function(){ pick(i); });
       c.addEventListener('focus', function(){ pick(i); });
     });
@@ -373,33 +403,62 @@
       frame: function(dt, t, seen, snap){
         if(seen && seenAt < 0) seenAt = t;
         if(!seen) seenAt = -1;
-        var el0 = seenAt < 0 ? -1 : t - seenAt, mob = K.mobile(), all = [];
+        var el0 = seenAt < 0 ? -1 : t - seenAt, mob = K.mobile(), all = [], ptr = [];
         cards.forEach(function(c, i){
           var s = C[i], on = i === act && !mob;
           s.e.t = el0 >= i * .07 ? 1 : 0;
-          s.rx.t = on ? (s.py - .45) * -16 : 2;
-          s.ry.t = on ? (s.px - .5) * 18 : (i - 2) * -1.4;
-          s.z.t = on ? 48 : 12;
-          s.y.t = on ? -18 : 0;
-          s.g.t = on ? 1 : 0;
-          all.push(s.rx, s.ry, s.z, s.y, s.g);
+          s.px.t = on ? s.mx : .5;
+          s.py.t = on ? s.my : .45;
+          ptr.push(s.px, s.py);
         });
-        var mv = stepAll(all, 170, 16, dt, snap);
+        var mv = stepAll(ptr, 150, 12, dt, snap);
+        cards.forEach(function(c, i){
+          var s = C[i], on = i === act && !mob, br = (snap || mob) ? 0 : Math.sin(t * 1.25 + i * .85) * (on ? 1.2 : 3.4);
+          s.rx.t = on ? (s.py.x - .45) * -12 : 1.5;
+          s.ry.t = on ? (s.px.x - .5) * 12 : (i - 2) * -1.6;
+          s.z.t = on ? 58 : 14;
+          s.y.t = (on ? -16 : 0) + br;
+          s.x.t = on || mob ? 0 : Math.sign(i - act) * 6;
+          s.g.t = on ? 1 : .35;
+          s.dim.t = on || mob ? 0 : .34;
+          all.push(s.rx, s.ry, s.z, s.y, s.x, s.g, s.dim);
+        });
+        mv = stepAll(all, 100, 9, dt, snap) || mv;
         mv = stepAll(C.map(function(s){ return s.e; }), 100, 14, dt, snap) || mv;
         cards.forEach(function(c, i){
-          var s = C[i], e = s.e.x, p = part[i];
+          var s = C[i], e = s.e.x, p = part[i], on = i === act;
           var op = K.clamp(e * 2.2);
           c.style.opacity = op > .999 ? '' : op.toFixed(3);
-          p.tilt.style.transform = 'rotateX(' + (s.rx.x * e).toFixed(2) + 'deg) rotateY(' + (s.ry.x * e).toFixed(2) + 'deg) translateY(' + K.lerp(36, s.y.x, e).toFixed(2) + 'px)';
-          p.lift.style.transform = 'translateZ(' + (s.z.x * e).toFixed(1) + 'px)';
-          p.gl.style.opacity = (s.g.x * .8).toFixed(3);
-          p.gl.style.transform = 'translate3d(' + ((s.px - .5) * 46).toFixed(1) + 'px,' + ((s.py - .5) * 36).toFixed(1) + 'px,0)';
-          p.sh.style.opacity = (.3 + s.g.x * .4).toFixed(3);
-          p.sh.style.transform = 'translate3d(0,' + (6 + s.g.x * 14).toFixed(1) + 'px,0) scale(' + (.94 + s.g.x * .08).toFixed(3) + ')';
+          if(mob){
+            p.tilt.style.transform = '';
+            p.lift.style.transform = '';
+            p.top.style.transform = '';
+            p.title.style.transform = '';
+            p.price.style.transform = '';
+            p.veil.style.opacity = '0';
+          } else {
+            var u = s.px.x - .5, v = s.py.x - .45;
+            p.tilt.style.transform = 'translateX(' + s.x.x.toFixed(2) + 'px) rotateX(' + (s.rx.x * e).toFixed(2) + 'deg) rotateY(' + (s.ry.x * e).toFixed(2) + 'deg) translateY(' + K.lerp(36, s.y.x, e).toFixed(2) + 'px)';
+            p.pla.style.transform = 'translate3d(' + (u * -14).toFixed(1) + 'px,' + (v * -10).toFixed(1) + 'px,0)';
+            p.plb.style.transform = 'translate3d(' + (6 + u * -22).toFixed(1) + 'px,' + (7 + v * -16).toFixed(1) + 'px,0)';
+            p.lift.style.transform = 'translate3d(' + (u * 12).toFixed(1) + 'px,' + (v * 9).toFixed(1) + 'px,' + (s.z.x * e).toFixed(1) + 'px)';
+            p.top.style.transform = 'translate3d(' + (u * 8).toFixed(1) + 'px,' + (v * 6).toFixed(1) + 'px,72px)';
+            p.title.style.transform = 'translate3d(' + (u * 10).toFixed(1) + 'px,' + (v * 7).toFixed(1) + 'px,84px)';
+            p.price.style.transform = 'translate3d(' + (u * 12).toFixed(1) + 'px,' + (v * 8).toFixed(1) + 'px,100px)';
+            p.spot.style.opacity = (.28 + s.g.x * .55).toFixed(3);
+            p.spot.style.transform = 'translate(-50%,-50%) translate3d(' + (u * 90).toFixed(1) + 'px,' + (v * 70).toFixed(1) + 'px,110px)';
+            p.glass.style.opacity = (.25 + s.g.x * .6).toFixed(3);
+            p.glass.style.transform = 'translate3d(' + ((s.px.x * 70) - 10).toFixed(1) + 'px,' + (v * 24).toFixed(1) + 'px,120px) rotate(8deg)';
+            p.veil.style.opacity = s.dim.x.toFixed(3);
+            p.rim.style.opacity = on ? '1' : '.62';
+            edge(p.rim, on, s, dt, snap, u, v);
+            p.sh.style.opacity = (.28 + s.g.x * .45).toFixed(3);
+            p.sh.style.transform = 'translate3d(' + (u * 10).toFixed(1) + 'px,' + (8 + s.g.x * 16).toFixed(1) + 'px,0) scale(' + (.92 + s.g.x * .1).toFixed(3) + ')';
+          }
           scn[i].set(seen && e > .75);
-          scn[i].tilt(mob ? 0 : (s.px - .5) * (i === act ? 1 : .25), mob ? 0 : (s.py - .45) * (i === act ? 1 : .25));
+          scn[i].tilt(mob ? 0 : (s.px.x - .5) * (on ? 2.2 : .3), mob ? 0 : (s.py.x - .45) * (on ? 2.2 : .3));
           mv = scn[i].tick(snap ? 0 : dt) || mv;
-          c.classList.toggle('on', i === act);
+          c.classList.toggle('on', on);
         });
         return mv;
       }
@@ -407,17 +466,19 @@
   }
 
   /* ---------- 5. «Объёмные панели» ----------
-     У каждой свёрнутой панели середину занимает объёмный объект: живое превью, короткая суть и крупная цена.
-     При наведении панель на пружине раскрывается и приподнимается, внутри — полная сцена. */
+     Свёрнутая панель: подложка, живое превью, цена на переднем слое. Раскрытая: сцена в середине, текст и цена впереди.
+     Свет, кромка и пружина — как у остальных 5D-карточек. Пустой середины нет. */
   function V5(){
     var root = el('div', 'f5');
-    var ps = D.map(function(d){
+    var ps = D.map(function(d, i){
       var p = el('div', 'f5-p c-' + d.c + (d.main ? ' main' : ''),
         '<div class="f5-s"><span class="f5-hd"><span class="f5-dot"></span>' + (d.main ? BADGE : '') + '</span><h3>' + d.t + '</h3>' +
         '<div class="f5-obj"><div class="f5-mini"></div><div class="f5-deck"><span class="f5-es">' + d.tag + '</span>' +
         '<b>' + fmt(d.p) + '\u00A0₽</b><span class="f5-sub">от' + (d.u ? ' ' + d.u : '') + (d.ex ? ' · пример' : '') + '</span></div></div></div>' +
         '<div class="f5-x"><div class="f5-sc"></div><div class="f5-tx"><div class="f5-th"><h3>' + d.t + '</h3>' + (d.main ? BADGE : '<span class="f5-t2">' + d.tag + '</span>') + '</div><p>' + d.l + '</p>' +
-        '<div class="f5-pr"><small>от</small><b>' + fmt(d.p) + '\u00A0₽</b><span class="f5-m">' + meta(d) + '</span></div></div></div>');
+        '<div class="f5-pr"><small>от</small><b>' + fmt(d.p) + '\u00A0₽</b><span class="f5-m">' + meta(d) + '</span></div></div></div>' +
+        '<i class="d5-veil"></i><i class="d5-spot"></i><i class="d5-glass"></i><i class="d5-rim"></i>');
+      p.querySelector('.d5-rim').style.transform = 'translate3d(' + (18 + i * 14) + 'px,2px,8px)';
       p.tabIndex = 0; p.setAttribute('role', 'button');
       root.appendChild(p);
       return p;
@@ -430,19 +491,25 @@
     var W = ps.map(function(p, i){ return K.sp(i === act ? 1 : 0); });
     var E = ps.map(function(){ return K.sp(0); });
     var Q = ps.map(function(p, i){ return K.sp(i === act ? 1 : 0); });
-    var X = ps.map(function(p){ return { s: p.querySelector('.f5-s'), x: p.querySelector('.f5-x'), c: p.querySelector('.f5-sc') }; });
+    var X = ps.map(function(p){
+      return { s: p.querySelector('.f5-s'), x: p.querySelector('.f5-x'), c: p.querySelector('.f5-sc'),
+        obj: p.querySelector('.f5-obj'), deck: p.querySelector('.f5-deck'), tx: p.querySelector('.f5-tx'), hd: p.querySelector('.f5-s h3'),
+        spot: p.querySelector('.d5-spot'), glass: p.querySelector('.d5-glass'), veil: p.querySelector('.d5-veil'), rim: p.querySelector('.d5-rim') };
+    });
+    var P = ps.map(function(){ return { rx: K.sp(0), ry: K.sp(0), x: K.sp(0), dim: K.sp(0), px: K.sp(.5), py: K.sp(.45), mx: .5, my: .45 }; });
     var nat = [];
     function fitSoon(){ clearTimeout(ft); ft = setTimeout(function(){ big.forEach(function(s){ s.fit(); }); mini.forEach(function(s){ s.fit(); }); }, 460); }
     function pick(i){ if(i === act) return; act = i; ps.forEach(function(p, j){ p.classList.toggle('on', j === i); p.setAttribute('aria-expanded', j === i ? 'true' : 'false'); }); fitSoon(); go(); }
     ps.forEach(function(p, i){
       var timer;
       p.addEventListener('mouseenter', function(){ if(K.mobile()) return; clearTimeout(timer); timer = setTimeout(function(){ pick(i); }, 90); });
-      p.addEventListener('mouseleave', function(){ clearTimeout(timer); big[i].tilt(0, 0); go(); });
+      p.addEventListener('mouseleave', function(){ clearTimeout(timer); go(); });
       p.addEventListener('mousemove', function(e){
-        if(K.mobile() || i !== act) return;
+        if(K.mobile()) return;
         var r = p.getBoundingClientRect();
         if(!r.width) return;
-        big[i].tilt(Math.max(-1, Math.min(1, (e.clientX - r.left) / r.width * 2 - 1)), Math.max(-1, Math.min(1, (e.clientY - r.top) / r.height * 2 - 1)));
+        P[i].mx = K.clamp((e.clientX - r.left) / r.width);
+        P[i].my = K.clamp((e.clientY - r.top) / r.height);
         go();
       });
       p.addEventListener('click', function(){ pick(i); });
@@ -478,34 +545,76 @@
           W[i].t = i === act || mob && A[i] > .001 ? 1 : 0;
           Q[i].t = i === act && (mob ? A[i] > .5 : W[i].x > .55) ? 1 : 0;
         });
-        var mv = stepAll(W, 150, 19, dt, snap) || el0 >= 0 && el0 < .6 || A.some(function(a){ return a > 0 && a < 1; });
+        var ptr = [];
+        P.forEach(function(s, i){
+          var on = i === act && !mob;
+          s.px.t = on ? s.mx : .5;
+          s.py.t = on ? s.my : .45;
+          ptr.push(s.px, s.py);
+        });
+        var mv = stepAll(ptr, 150, 12, dt, snap) || el0 >= 0 && el0 < .6 || A.some(function(a){ return a > 0 && a < 1; });
+        P.forEach(function(s, i){
+          var on = i === act && !mob;
+          s.rx.t = on ? (s.py.x - .5) * -10 : 0;
+          s.ry.t = on ? (s.px.x - .5) * 12 : 0;
+          s.x.t = on || mob ? 0 : Math.sign(i - act) * 6;
+          s.dim.t = on || mob ? 0 : .3;
+          ptr.push(s.rx, s.ry, s.x, s.dim);
+        });
+        mv = stepAll(W, 110, 9, dt, snap) || mv;
         mv = stepAll(E, 120, 15, dt, snap) || mv;
-        mv = stepAll(Q, 170, 15, dt, snap) || mv;
+        mv = stepAll(Q, 120, 10, dt, snap) || mv;
+        mv = stepAll(P.reduce(function(a, s){ return a.concat(s.rx, s.ry, s.x, s.dim); }, []), 100, 9, dt, snap) || mv;
         ps.forEach(function(p, i){
-          var w = W[i].x, o = K.clamp(w), e = E[i].x, q = Q[i].x, x = X[i];
+          var w = W[i].x, o = K.clamp(w), e = E[i].x, q = Q[i].x, x = X[i], s = P[i];
           var op = K.clamp(e * 1.8);
           p.style.opacity = op > .999 ? '' : op.toFixed(3);
+          var u = s.px.x - .5, v = s.py.x - .5, on = i === act;
           big[i].set(seen && i === act && q > .6);
           mini[i].set(seen && i !== act && o < .35);
+          big[i].tilt(mob || !on ? 0 : u * 2.2, mob || !on ? 0 : v * 2.2);
+          mini[i].tilt(mob || on ? 0 : u * 1.6, mob || on ? 0 : v * 1.6);
           mv = big[i].tick(snap ? 0 : dt) || mv;
           mv = mini[i].tick(snap ? 0 : dt) || mv;
-          x.c.style.transform = 'translate3d(0,' + ((1 - q) * 16).toFixed(2) + 'px,' + (q * 28).toFixed(1) + 'px)';
-          x.c.style.opacity = K.clamp(q * 1.4).toFixed(3);
           if(mob){
             p.style.flexGrow = '';
             x.x.style.height = (Math.max(0, w) * (nat[i] || 0)).toFixed(2) + 'px';
             x.x.style.opacity = A[i].toFixed(3);
             x.x.style.transform = '';
             p.style.transform = '';
+            x.obj.style.transform = '';
+            x.deck.style.transform = '';
+            x.hd.style.transform = '';
+            x.tx.style.transform = '';
+            x.c.style.transform = '';
+            x.veil.style.opacity = '0';
             return;
           }
-          p.style.flexGrow = Math.max(.7, 1 + (GROW - 1) * w).toFixed(4);
-          var sc = xin ? Math.min(1, Math.max(0, p.clientWidth - pad - 8) / xin) : 1;
-          x.s.style.opacity = (1 - K.clamp(o * 2.2)).toFixed(3);
-          x.x.style.opacity = K.clamp((o - .45) / .55).toFixed(3);
+          var fg = Math.max(.7, 1 + (GROW - 1) * w).toFixed(4);
+          if(p._fg !== fg){ p.style.flexGrow = fg; p._fg = fg; }
+          /* ширина нужна только пока панель ещё едет; чтение clientWidth каждый кадр ломает 60 fps */
+          var sc = i === act && Math.abs(w - 1) < .02 ? 1 : (p._sc == null || Math.abs(w - (i === act ? 1 : 0)) > .02
+            ? (p._sc = xin ? Math.min(1, Math.max(0, p.clientWidth - pad - 8) / xin) : 1)
+            : p._sc);
+          var so = 1 - K.clamp(o * 2.2), xo = K.clamp((o - .45) / .55);
+          x.s.style.opacity = so > .999 ? '' : so.toFixed(3);
+          x.x.style.opacity = xo > .999 ? '' : xo.toFixed(3);
           x.x.style.transform = 'translateY(' + ((1 - K.clamp((o - .35) / .65)) * 12).toFixed(2) + 'px) scale(' + sc.toFixed(4) + ')';
-          var lift = o * e;
-          p.style.transform = 'translate3d(0,' + ((1 - e) * 40 - lift * 8).toFixed(2) + 'px,' + (lift * 30).toFixed(1) + 'px) rotateX(' + ((1 - e) * 12).toFixed(2) + 'deg)';
+          var lift = o * e, br = snap ? 0 : Math.sin(t * 1.2 + i * .8) * (on ? 1.2 : 2.6);
+          p.style.transform = 'translate3d(' + s.x.x.toFixed(2) + 'px,' + ((1 - e) * 40 - lift * 10 + br).toFixed(2) + 'px,' + (lift * 36).toFixed(1) + 'px) rotateX(' + (s.rx.x + (1 - e) * 10).toFixed(2) + 'deg) rotateY(' + s.ry.x.toFixed(2) + 'deg)';
+          x.obj.style.transform = 'translate3d(' + (u * -8).toFixed(1) + 'px,' + (v * -6).toFixed(1) + 'px,18px)';
+          x.hd.style.transform = 'translate3d(' + (u * 10).toFixed(1) + 'px,' + (v * 6).toFixed(1) + 'px,28px)';
+          x.deck.style.transform = 'translate3d(' + (u * 12).toFixed(1) + 'px,' + (v * 8).toFixed(1) + 'px,36px)';
+          x.c.style.transform = 'translate3d(' + (u * 8).toFixed(1) + 'px,' + ((1 - q) * 16 + v * 6).toFixed(1) + 'px,' + (q * 28).toFixed(1) + 'px)';
+          x.c.style.opacity = '';
+          x.tx.style.transform = 'translate3d(' + (u * 14).toFixed(1) + 'px,' + (v * 8).toFixed(1) + 'px,48px)';
+          x.spot.style.opacity = (on ? .85 : .4).toFixed(3);
+          x.spot.style.transform = 'translate(-50%,-50%) translate3d(' + (u * 80).toFixed(1) + 'px,' + (v * 60).toFixed(1) + 'px,120px)';
+          x.glass.style.opacity = (on ? .8 : .3).toFixed(3);
+          x.glass.style.transform = 'translate3d(' + ((s.px.x * 60) - 8).toFixed(1) + 'px,' + (v * 16).toFixed(1) + 'px,130px) rotate(8deg)';
+          x.veil.style.opacity = s.dim.x.toFixed(3);
+          x.rim.style.opacity = on ? '1' : '.58';
+          edge(x.rim, on, s, dt, snap, u, v);
         });
         if(!fitted && el0 > .9 && ps.every(function(p, i){ return Math.abs(W[i].x - (i === act ? 1 : 0)) < .04; })){
           fitted = true;
@@ -518,11 +627,11 @@
   }
 
   /* ---------- 6. «Тактильная витрина» ----------
-     Карточки с видимой толщиной корпуса. При наведении корпус приподнимается, мини-сцена вылетает вперёд.
-     «Маркетинг под ключ» — оранжевый, с живым свечением. Пустых зон нет: сцена занимает середину. */
+     Толщина корпуса — задний слой, сцена вылетает средним, цена и бейдж парят спереди.
+     Свет следует за курсором, кромка бежит, соседи отходят и приглушаются. Главная карточка светится. */
   function V6(){
     var root = el('div', 'f6'), row = el('div', 'f6-row');
-    var cards = D.map(function(d){
+    var cards = D.map(function(d, i){
       var c = el('article', 'f6-c c-' + d.c + (d.main ? ' main' : ''),
         (d.main ? '<i class="f6-aura"></i>' : '') +
         '<div class="f6-body"><i class="f6-lip"></i><i class="f6-side"></i><div class="f6-face">' +
@@ -530,30 +639,35 @@
         '<div class="f6-well"><div class="f6-fly"><div class="f6-sc"></div></div></div>' +
         '<h3>' + d.t + '</h3>' +
         '<div class="f6-pr"><small>от</small><b>' + fmt(d.p) + '\u00A0₽</b><span class="f6-m">' + meta(d) + '</span></div>' +
+        '<i class="d5-veil"></i><i class="d5-spot"></i><i class="d5-glass"></i><i class="d5-rim"></i>' +
         '</div></div>');
       c.tabIndex = 0;
       c.setAttribute('aria-label', d.t + ', от ' + fmt(d.p) + ' ₽');
+      c.querySelector('.d5-rim').style.transform = 'translate3d(' + (18 + i * 16) + 'px,2px,8px)';
       row.appendChild(c);
       return c;
     });
     root.appendChild(row);
     stage.appendChild(root);
     var scn = cards.map(function(c, i){ var s = S.make(D[i].s, true, K.mobile() ? false : 400); c.querySelector('.f6-sc').appendChild(s.el); return s; });
-    var part = cards.map(function(c){ return { body: c.querySelector('.f6-body'), fly: c.querySelector('.f6-fly') }; });
+    var part = cards.map(function(c){
+      return { body: c.querySelector('.f6-body'), fly: c.querySelector('.f6-fly'),
+        top: c.querySelector('.f6-top'), title: c.querySelector('h3'), price: c.querySelector('.f6-pr'),
+        spot: c.querySelector('.d5-spot'), glass: c.querySelector('.d5-glass'), veil: c.querySelector('.d5-veil'), rim: c.querySelector('.d5-rim') };
+    });
     var act = 0, seenAt = -1;
-    var C = cards.map(function(){ return { rx: K.sp(0), ry: K.sp(0), z: K.sp(0), y: K.sp(0), e: K.sp(0), px: .5, py: .45 }; });
+    var C = cards.map(function(){ return { rx: K.sp(0), ry: K.sp(0), z: K.sp(0), y: K.sp(0), x: K.sp(0), e: K.sp(0), g: K.sp(0), dim: K.sp(0), px: K.sp(.5), py: K.sp(.45), mx: .5, my: .45 }; });
     function pick(i){ if(i !== act) act = i; go(); }
     cards.forEach(function(c, i){
       c.addEventListener('pointerenter', function(e){ if(e.pointerType === 'mouse' && !K.mobile()) pick(i); });
       c.addEventListener('pointermove', function(e){
         if(K.mobile() || e.pointerType !== 'mouse') return;
         var r = c.getBoundingClientRect();
-        C[i].px = K.clamp((e.clientX - r.left) / r.width);
-        C[i].py = K.clamp((e.clientY - r.top) / r.height);
+        C[i].mx = K.clamp((e.clientX - r.left) / r.width);
+        C[i].my = K.clamp((e.clientY - r.top) / r.height);
         if(i !== act) pick(i);
         go();
       });
-      c.addEventListener('pointerleave', function(){ C[i].px = .5; C[i].py = .45; });
       c.addEventListener('click', function(){ pick(i); });
       c.addEventListener('focus', function(){ pick(i); });
     });
@@ -565,28 +679,58 @@
       frame: function(dt, t, seen, snap){
         if(seen && seenAt < 0) seenAt = t;
         if(!seen) seenAt = -1;
-        var el0 = seenAt < 0 ? -1 : t - seenAt, mob = K.mobile(), all = [];
+        var el0 = seenAt < 0 ? -1 : t - seenAt, mob = K.mobile(), all = [], ptr = [];
         cards.forEach(function(c, i){
           var s = C[i], on = i === act && !mob;
           s.e.t = el0 >= i * .07 ? 1 : 0;
-          s.rx.t = on ? (s.py - .45) * -10 : (D[i].main && !mob ? -3 : 0);
-          s.ry.t = on ? (s.px - .5) * 12 : 0;
-          s.z.t = on ? 46 : (D[i].main && !mob ? 16 : 0);
-          s.y.t = on ? -14 : (D[i].main && !mob ? -4 : 0);
-          all.push(s.rx, s.ry, s.z, s.y);
+          s.px.t = on ? s.mx : .5;
+          s.py.t = on ? s.my : .45;
+          ptr.push(s.px, s.py);
         });
-        var mv = stepAll(all, 160, 15, dt, snap);
+        var mv = stepAll(ptr, 150, 12, dt, snap);
+        cards.forEach(function(c, i){
+          var s = C[i], on = i === act && !mob, br = (snap || mob) ? 0 : Math.sin(t * 1.2 + i * .9) * (on ? 1.1 : 3);
+          s.rx.t = on ? (s.py.x - .45) * -10 : (D[i].main && !mob ? -3 : 0);
+          s.ry.t = on ? (s.px.x - .5) * 10 : 0;
+          s.z.t = on ? 34 : (D[i].main && !mob ? 12 : 4);
+          s.y.t = (on ? -14 : (D[i].main && !mob ? -4 : 0)) + br;
+          s.x.t = on || mob ? 0 : Math.sign(i - act) * 6;
+          s.g.t = on ? 1 : (D[i].main ? .55 : .3);
+          s.dim.t = on || mob ? 0 : .32;
+          all.push(s.rx, s.ry, s.z, s.y, s.x, s.g, s.dim);
+        });
+        mv = stepAll(all, 96, 8, dt, snap) || mv;
         mv = stepAll(C.map(function(s){ return s.e; }), 100, 14, dt, snap) || mv;
         cards.forEach(function(c, i){
-          var s = C[i], e = s.e.x, p = part[i];
+          var s = C[i], e = s.e.x, p = part[i], on = i === act;
           var op = K.clamp(e * 2.2);
           c.style.opacity = op > .999 ? '' : op.toFixed(3);
-          p.body.style.transform = 'rotateX(' + (s.rx.x * e).toFixed(2) + 'deg) rotateY(' + (s.ry.x * e).toFixed(2) + 'deg) translateY(' + K.lerp(32, s.y.x, e).toFixed(2) + 'px)';
-          p.fly.style.transform = 'translate3d(0,' + (-s.z.x * .18 * e).toFixed(1) + 'px,' + (s.z.x * e).toFixed(1) + 'px) scale(' + (1 + s.z.x * e * .0016).toFixed(4) + ')';
+          if(mob){
+            p.body.style.transform = '';
+            p.fly.style.transform = '';
+            p.top.style.transform = '';
+            p.title.style.transform = '';
+            p.price.style.transform = '';
+            p.veil.style.opacity = '0';
+          } else {
+            var u = s.px.x - .5, v = s.py.x - .45, z = s.z.x * e;
+            p.body.style.transform = 'translateX(' + s.x.x.toFixed(2) + 'px) rotateX(' + (s.rx.x * e).toFixed(2) + 'deg) rotateY(' + (s.ry.x * e).toFixed(2) + 'deg) translateY(' + K.lerp(32, s.y.x, e).toFixed(2) + 'px)';
+            p.fly.style.transform = 'translate3d(' + (u * 12).toFixed(1) + 'px,' + (v * 8).toFixed(1) + 'px,' + z.toFixed(1) + 'px)';
+            p.top.style.transform = 'translate3d(' + (u * 8).toFixed(1) + 'px,' + (v * 6).toFixed(1) + 'px,78px)';
+            p.title.style.transform = 'translate3d(' + (u * 10).toFixed(1) + 'px,' + (v * 7).toFixed(1) + 'px,90px)';
+            p.price.style.transform = 'translate3d(' + (u * 12).toFixed(1) + 'px,' + (v * 8).toFixed(1) + 'px,108px)';
+            p.spot.style.opacity = (.3 + s.g.x * .55).toFixed(3);
+            p.spot.style.transform = 'translate(-50%,-50%) translate3d(' + (u * 90).toFixed(1) + 'px,' + (v * 70).toFixed(1) + 'px,120px)';
+            p.glass.style.opacity = (.22 + s.g.x * .6).toFixed(3);
+            p.glass.style.transform = 'translate3d(' + ((s.px.x * 70) - 10).toFixed(1) + 'px,' + (v * 20).toFixed(1) + 'px,130px) rotate(8deg)';
+            p.veil.style.opacity = s.dim.x.toFixed(3);
+            p.rim.style.opacity = on ? '1' : '.6';
+            edge(p.rim, on, s, dt, snap, u, v);
+          }
           scn[i].set(seen && e > .75);
-          scn[i].tilt(mob ? 0 : (s.px - .5), mob ? 0 : (s.py - .45));
+          scn[i].tilt(mob ? 0 : (s.px.x - .5) * (on ? 2.2 : .35), mob ? 0 : (s.py.x - .45) * (on ? 2.2 : .35));
           mv = scn[i].tick(snap ? 0 : dt) || mv;
-          c.classList.toggle('on', i === act);
+          c.classList.toggle('on', on);
         });
         return mv;
       }

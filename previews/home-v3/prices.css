@@ -119,9 +119,26 @@
 #offer .f3-m i{font-style:normal}
 #offer .f3-p.main .f3-pr small,#offer .f3-p.main .f3-m{color:rgba(255,255,255,.88)}
 
+/* ---------- общий 5D-слой: свет, стекло, бегущая кромка, вуаль соседей ----------
+   Свет и стекло едут трансформацией. Кромка — только угол градиента, без размытия. */
+#offer .d5-spot{
+  position:absolute;z-index:4;left:50%;top:42%;width:240px;height:240px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,255,255,.8),rgba(255,186,140,.38) 42%,rgba(11,62,233,.16) 64%,transparent 74%);
+}
+#offer .d5-glass{
+  position:absolute;z-index:4;left:-30%;top:-10%;width:46%;height:120%;pointer-events:none;border-radius:40%;
+  background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.55) 48%,rgba(255,214,180,.22) 58%,transparent 76%);
+}
+/* узкая лампа по контуру: её двигает скрипт. Полный градиент на всю карточку не держит 60 кадров. */
+#offer .d5-rim{
+  position:absolute;z-index:5;left:0;top:0;width:76px;height:4px;border-radius:3px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,#fff 26%,#FF5B02 64%,rgba(11,62,233,.9),transparent);
+}
+#offer .d5-veil{position:absolute;z-index:3;inset:0;border-radius:inherit;pointer-events:none;background:rgba(246,242,236,.55);opacity:0}
+
 /* ---------- 4 «3D-слои» ----------
-   Карточка наклоняется за курсором, сцена на своём слое приподнимается над двумя подложками. */
-#offer .f4{height:100%;perspective:1400px}
+   Три глубины: подложка, сцена, передний текст. Свет и кромка живут отдельно. */
+#offer .f4{height:100%;perspective:1100px}
 #offer .f4-row{display:flex;gap:clamp(8px,1vw,14px);height:100%;align-items:stretch}
 #offer .f4-c{position:relative;flex:1 1 0;min-width:0;height:100%;outline:0;cursor:pointer}
 #offer .f4-tilt{position:relative;height:100%;transform-style:preserve-3d}
@@ -133,6 +150,7 @@
   background:linear-gradient(180deg,#fff,#F7F2EA);box-shadow:4px 4px 0 var(--ink);transform-style:preserve-3d;
 }
 #offer .f4-c.on .f4-face{box-shadow:6px 6px 0 var(--ink)}
+#offer .f4-top,#offer .f4-face > h3,#offer .f4-pr{position:relative;z-index:2;transform-style:preserve-3d}
 #offer .f4-top{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 #offer .f4-tg{display:inline-block;padding:4px 8px;border-radius:999px;background:rgba(12,13,15,.06);font:700 12px/1.15 Inter,sans-serif;color:#55585E}
 #offer .f4-c.main .f4-tg{background:rgba(255,255,255,.22);color:#fff}
@@ -159,14 +177,14 @@
 
 /* ---------- 5 «Объёмные панели» ----------
    Свёрнутая панель целиком занята объектом: превью, суть, цена. Раскрытая приподнимается и показывает полную сцену. */
-#offer .f5{display:flex;gap:clamp(8px,1vw,12px);height:100%;perspective:1500px;transform-style:preserve-3d}
+#offer .f5{display:flex;gap:clamp(8px,1vw,12px);height:100%;perspective:1100px;transform-style:preserve-3d}
 #offer .f5-p{
-  position:relative;flex:1 1 0;min-width:0;height:100%;overflow:hidden;border:2.5px solid var(--ink);border-radius:22px;background:#EFE9DF;
+  position:relative;flex:1 1 0;min-width:0;height:100%;overflow:visible;border:2.5px solid var(--ink);border-radius:22px;background:#EFE9DF;
   box-shadow:4px 4px 0 var(--ink);cursor:pointer;outline:0;transform-style:preserve-3d;
 }
 #offer .f5-p.on{background:#fff;cursor:default}
 #offer .f5-p.main.on{background:linear-gradient(160deg,#FF7A2E,#FF5B02 55%,#F24E00)}
-#offer .f5-s,#offer .f5-x{position:absolute;inset:12px 12px 14px;display:flex;flex-direction:column;min-height:0;transform-origin:0 0}
+#offer .f5-s,#offer .f5-x{position:absolute;inset:12px 12px 14px;display:flex;flex-direction:column;min-height:0;transform-origin:0 0;transform-style:preserve-3d}
 #offer .f5-hd{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:22px}
 #offer .f5-dot{width:12px;height:12px;border-radius:50%;background:var(--c);border:2px solid var(--ink);flex:none}
 #offer .f5-p.main .f5-dot{background:#fff}
@@ -174,11 +192,11 @@
 #offer .f5-obj{
   flex:1 1 auto;min-height:0;display:flex;flex-direction:column;margin-top:8px;
   background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:16px;
-  box-shadow:6px 7px 0 #E4DDD2,7px 8px 0 var(--ink);overflow:hidden;
+  box-shadow:6px 7px 0 #E4DDD2,7px 8px 0 var(--ink);overflow:visible;transform-style:preserve-3d;
 }
 #offer .f5-p.main .f5-obj{box-shadow:6px 7px 0 rgba(255,255,255,.45),7px 8px 0 rgba(120,32,0,.35)}
 #offer .f5-mini{flex:1 1 auto;min-height:0;width:100%;overflow:hidden;background:transparent}
-#offer .f5-deck{flex:none;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:8px 8px 9px;background:#fff;border-top:1.5px solid rgba(12,13,15,.08)}
+#offer .f5-deck{position:relative;z-index:2;flex:none;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:8px 8px 9px;background:#fff;border-top:1.5px solid rgba(12,13,15,.08);transform-style:preserve-3d}
 #offer .f5-es{font:700 11px/1.2 Inter,sans-serif;color:#6B6E75}
 #offer .f5-deck b{font:900 clamp(16px,calc(2.4vh / var(--z,1)),22px)/1 Montserrat,sans-serif;letter-spacing:-.03em;color:var(--ink)}
 #offer .f5-p.c-bl .f5-deck b{color:var(--bl)}
@@ -201,7 +219,7 @@
 
 /* ---------- 6 «Тактильная витрина» ----------
    У корпуса видна толщина снизу и справа. При наведении сцена вылетает вперёд, главная карточка светится. */
-#offer .f6{height:100%;perspective:1400px}
+#offer .f6{height:100%;perspective:1100px}
 #offer .f6-row{display:flex;gap:clamp(8px,1vw,14px);height:100%;align-items:stretch}
 #offer .f6-c{position:relative;flex:1 1 0;min-width:0;height:100%;outline:0;cursor:pointer}
 #offer .f6-aura{position:absolute;z-index:0;inset:8% -4% -6%;border-radius:30px;pointer-events:none;background:radial-gradient(closest-side,rgba(255,91,2,.55),rgba(255,91,2,0) 74%);animation:f6glow 2.8s ease-in-out infinite}
@@ -212,10 +230,11 @@
   border:2.5px solid var(--ink);border-radius:22px;background:#fff;transform-style:preserve-3d;
   box-shadow:4px 4px 0 var(--ink);
 }
-#offer .f6-lip{position:absolute;left:2px;right:2px;bottom:0;height:12px;border-radius:0 0 18px 18px;background:#E4DDD2;border:2.5px solid var(--ink);border-top:0;transform:translateY(8px)}
+#offer .f6-lip{position:absolute;left:2px;right:2px;bottom:0;height:12px;border-radius:0 0 18px 18px;background:#E4DDD2;border:2.5px solid var(--ink);border-top:0;transform:translate3d(0,8px,-18px)}
 #offer .f6-c.main .f6-lip{background:#E24E00}
-#offer .f6-side{position:absolute;top:8px;bottom:14px;right:0;width:10px;border-radius:0 10px 10px 0;background:#D9D1C4;border:2.5px solid var(--ink);border-left:0;transform:translateX(8px)}
+#offer .f6-side{position:absolute;top:8px;bottom:14px;right:0;width:10px;border-radius:0 10px 10px 0;background:#D9D1C4;border:2.5px solid var(--ink);border-left:0;transform:translate3d(8px,0,-14px)}
 #offer .f6-c.main .f6-side{background:#C24100}
+#offer .f6-top,#offer .f6-face > h3,#offer .f6-pr{position:relative;z-index:2;transform-style:preserve-3d}
 #offer .f6-top{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 #offer .f6-tg{display:inline-block;padding:4px 8px;border-radius:999px;background:rgba(12,13,15,.06);font:700 12px/1.15 Inter,sans-serif;color:#55585E}
 #offer .f6-c.main .f6-tg{background:rgba(255,255,255,.22);color:#fff}
@@ -233,7 +252,7 @@
 #offer .f6-c.main .f6-pr small,#offer .f6-c.main .f6-m{color:rgba(255,255,255,.9)}
 
 @media (prefers-reduced-motion:reduce){
-  #offer .f2-c.main .f2-f:after,#offer .f3-p.main:after,#offer .f4-c.main .f4-face:after,#offer .f6-c.main .f6-face:after,#offer .f6-aura{animation:none}
+  #offer .f2-c.main .f2-f:after,#offer .f3-p.main:after,#offer .f4-c.main .f4-face:after,#offer .f6-c.main .f6-face:after,#offer .f6-aura,#offer .d5-rim{animation:none}
 }
 
 /* переключатель формата цен для превью */
@@ -249,6 +268,8 @@
 
 @media (min-width:1024px){
   body.home > section#offer.sec > .wrap.pr{height:100%;box-sizing:border-box}
+  /* наклон крайних карточек остаётся внутри экрана и не даёт горизонтальной прокрутки */
+  body.home > section#offer{overflow-x:clip}
 }
 @media (max-width:1023px){
   .prswitch{right:10px;bottom:102px}
@@ -298,6 +319,7 @@
   #offer .f4-face,#offer .f6-face{height:auto;padding:16px}
   #offer .f4-stage,#offer .f6-well{flex:none;height:auto;aspect-ratio:200/120;margin:12px 0}
   #offer .f4-pl{display:none}
+  #offer .d5-spot,#offer .d5-glass,#offer .d5-rim{display:none}
   #offer .f4-lift,#offer .f6-fly{inset:0}
   #offer .f4-face > h3,#offer .f6-face > h3{font-size:22px}
   #offer .f4-pr b,#offer .f6-pr b{font-size:28px}

@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316256B'/%3E%3Cpath d='M9 7l7 18 2.8-5.8 5.2 5.2 3-3-5.2-5.2 5.8-2.2z' fill='%23FF5B00'/%3E%3C/svg%3E">
+  <title>KLIQ · КЛИК — Монументальный маркетинг под ключ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Onest:wght@400;500;600;700;800&family=Sofia+Sans+Extra+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F4F1EA;
+      --surface: #FFFFFF;
+      --indigo: #16256B;
+      --indigo-deep: #121E58;
+      --cobalt: #2E44FF;
+      --orange: #FF5B00;
+      --gold: #FFD400;
+      --ink: #16256B;
+      --muted: #525B7A;
+      --line: rgba(22, 37, 107, 0.12);
+      --line-light: rgba(244, 241, 234, 0.18);
+      --dial-accent: #FF5B00;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Floema Chapter Progress Bar */
+    .chapter-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(22, 37, 107, 0.08);
+      z-index: 140;
+    }
+    .chapter-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--orange);
+      transition: width 0.12s linear;
+    }
+
+    /* Header */
+    .hdr {
+      position: fixed;
+      top: 3px;
+      left: 0;
+      right: 0;
+      z-index: 110;
+      padding: 16px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(244, 241, 234, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+    }
+    .hdr.on-indigo {
+      background: rgba(22, 37, 107, 0.90);
+      color: #F4F1EA;
+      border-bottom-color: var(--line-light);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand svg { height: 24px; width: auto; display: block; }
+    .brand-sep { width: 1px; height: 18px; background: currentColor; opacity: 0.28; }
+    .brand-ru {
+      font-family: 'Sofia Sans Extra Condensed', sans-serif;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      line-height: 1;
+    }
+    .hdr-chapters {
+      display: flex;
+      gap: 24px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .hdr-chapters a {
+      text-decoration: none;
+      color: inherit;
+      opacity: 0.66;
+      transition: opacity 0.2s ease;
+    }
+    .hdr-chapters a:hover,
+    .hdr-chapters a.active { opacity: 1; }
+    .hdr-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-family: 'Onest', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.25s var(--ease), background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .btn-indigo {
+      background: var(--indigo);
+      color: #FFFFFF;
+      box-shadow: 0 12px 26px rgba(22, 37, 107, 0.20);
+    }
+    .btn-indigo:hover { background: var(--cobalt); transform: translateY(-2px); }
+    .btn-orange {
+      background: var(--orange);
+      color: #FFFFFF;
+      box-shadow: 0 12px 26px rgba(255, 91, 0, 0.24);
+    }
+    .btn-orange:hover { background: #E35000; transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      color: inherit;
+      border: 1px solid currentColor;
+      opacity: 0.9;
+    }
+    .btn-outline:hover { opacity: 1; transform: translateY(-1px); }
+
+    /* Fullscreen Red Collar Style Overlay Menu */
+    .rc-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      background: var(--indigo);
+      color: #F4F1EA;
+      display: grid;
+      grid-template-columns: 40% 60%;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s var(--ease);
+    }
+    .rc-menu.open { opacity: 1; pointer-events: auto; }
+    .rc-left {
+      padding: 40px 48px;
+      border-right: 1px solid var(--line-light);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .rc-art {
+      flex: 1;
+      margin: 28px 0;
+      border-radius: 22px;
+      background: var(--indigo-deep);
+      border: 1px solid var(--line-light);
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      text-align: center;
+    }
+    .rc-art-big {
+      font-family: 'Sofia Sans Extra Condensed', sans-serif;
+      font-size: clamp(72px, 10vw, 130px);
+      font-weight: 900;
+      line-height: 0.85;
+      color: var(--gold);
+      letter-spacing: -0.02em;
+    }
+    .rc-right {
+      padding: 40px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .rc-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .rc-links a {
+      font-family: 'Sofia Sans Extra Condensed', sans-serif;
+      font-size: clamp(44px, 6.4vw, 86px);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 0.94;
+      color: #F4F1EA;
+      text-decoration: none;
+      display: inline-block;
+      transition: color 0.25s ease, transform 0.3s var(--ease);
+    }
+    .rc-links a:hover { color: var(--gold); transform: translateX(14px); }
+
+    .wrap {
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* ACT 1: RISE2 MONUMENTAL HERO (Display type intersecting live showreel window) */
+    .act-hero {
+      padding: 112px 0 64px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 32px;
+    }
+    .rise-stack {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    .rise-title {
+      margin: 0;
+      font-family: 'Sofia Sans Extra Condensed', sans-serif;
+      font-size: clamp(64px, 11vw, 152px);
+      font-weight: 900;
+      line-height: 0.86;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+      color: var(--indigo);
+      position: relative;
+      z-index: 3;
+    }
+    .rise-title .accent-word { color: var(--orange); }
+
+    .rise-reel-wrap {
+      margin-top: -28px;
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 28px;
+      align-items: end;
+    }
+    .rise-reel {
+      background: var(--indigo);
+      color: #F4F1EA;
+      border-radius: 26px;
+      padding: 32px;
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 26px 56px rgba(22, 37, 107, 0.16);
+    }
+    .reel-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.9;
+    }
+    .reel-overlay {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      min-height: 246px;
+    }
+    .reel-top {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: rgba(244, 241, 234, 0.78);
+    }
+    .reel-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .reel-caption {
+      font-family: 'Sofia Sans Extra Condensed', sans-serif;
+      font-size: clamp(28px, 3.2vw, 44px);
+      font-weight: 800;
+      line-height: 0.96;
+      text-transform: uppercase;
+      max-width: 18ch;
+    }
+
+    .rise-side {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .rise-side p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Kinetic Orange Ribbon (Never Black!) */
+    .ribbon {
+      background: var(--orange);
+      color: #FFFFFF;
+      padding: 13px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      font-family: 'Sofia Sans Extra Condensed', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .ribbon-track {
+      display: inline-block;
+      animation: marquee 24s linear infinite;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ACT 2: DEEP INDIGO 28K DIAL (Interactive rotary selector for all 7 channels) */
+    .act-dial {
+      background: var(--indigo);
+      color: #F4F1EA;
+      padding: 96px 0;
+      transition: border-color 0.4s ease;
+    }
+    .act-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 32px;
+      margin-bottom: 48px;
+    }
+    .act-title {
+      margin: 0;
+      font-family: 'Sofia Sans Extra Condensed', sans-serif;
+      font-size: clamp(46px, 6.2vw, 88px);
+      font-weight: 900;
+      line-height: 0.9;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+    }
+    .act-sub {
+      margin: 0;
+      font-size: 16px;
+      max-width: 44ch;
+      opacity: 0.78;
+    }
+
+    .dial-layout {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .dial-box {
+      background: var(--indigo-deep);
+      border: 1px solid var(--line-light);
+      border-radius: 28px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+    }
+    .dial-wheel {
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      border: 1px solid var(--line-light);
+      position: relative;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .dial-needle {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      border: 1px dashed rgba(244, 241, 234, 0.25);
+      transition: transform 0.65s var(--ease);
+    }
+    .dial-needle::after {
+      content: '';
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--dial-accent);
+      box-shadow: 0 0 18px var(--dial-accent);
+    }
+    .dial-center {
+      text-align: center;
+      z-index: 2;
+    }
+    .dial-index {
+      font-family: 'Sofia Sans Extra Condensed', sans-serif;
+      font-size: 62px;
+      font-weight: 900;
+      line-height: 0.9;
+      color: var(--dial-accent);
+      font-variant-numeric: tabular-nums;
+      transition: color 0.35s ease;
+    }
+    .dial-total {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      opacity: 0.68;
+      letter-spacing: 0.08em;
+    }
+    .dial-controls {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+    }
+    .dial-nav-btn {
+      flex: 1;
+      background: rgba(244, 241, 234, 0.08);
+      color: #F4F1EA;
+      border: 1px solid var(--line-light);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-family: 'Onest', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .dial-nav-btn:hover { background: rgba(244, 241, 234, 0.16); }
+
+    .dial-pills {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .dial-pill {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--line-light);
+      color: rgba(244, 241, 234, 0.68);
+      padding: 10px 6px;
+      font-family: 'Onest', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      transition: color 0.2s ease, padding-left 0.25s var(--ease);
+    }
+    .dial-pill:last-child { border-bottom: none; }
+    .dial-pill.active,
+    .dial-pill:hover { color: #FFFFFF; padding-left: 8px; }
+    .dial-pill.active { color: var(--dial-accent); }
+
+    .dial-stage {
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 28px;
+      padding: 34px;
+      min-height: 490px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.22);
+    }
+    .dial-accent-bar {
+      height: 4px;
+      width: 72px;
+      border-radius: 99px;
+      background: var(--dial-accent);
+      margin-bottom: 14px;
+      transition: background 0.35s ease;
+    }
+    .d-scene {
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+      height: 100%;
+      animation: dIn 0.38s var(--ease);
+    }
+    .d-scene.active { display: flex; }
+    @keyframes dIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d-scene h3 {
+      margin: 0 0 6px;
+      font-family: 'Sofia Sans Extra Condensed', sans-serif;
+      font-size: 42px;
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 0.94;
+      color: var(--indigo);
+    }
+    .d-scene p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 56ch;
+    }
+    .d-box {
+      flex: 1;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Live scenes inside Act 2 */
+    .v3-serp { position: relative; height: 184px; margin-top: 12px; }
+    .v3-row {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 52px;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: transform 0.8s var(--ease), border-color 0.3s ease;
+    }
+    .v3-row.win {
+      border-color: var(--cobalt);
+      background: #EEF1FF;
+      z-index: 3;
+    }
+    .v3-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .v3-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .v3-tile {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* ACT 3: CLEAN PAPER HONEST PACKAGES (Floema editorial rhythm) */
+    .act-packages {
+      background: var(--paper);
+      padding: 96px 0;
+    }
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .pkg-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      transition: transform 0.3s var(--ease), box-shadow 0.3s ease;
+    }
+    .pkg-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 48px rgba(22, 37, 107, 0.08);
+    }
+    .pkg-card.main-pkg {
+      background: var(--indigo);
+      color: #F4F1EA;
+      border-color: transparent;
+    }
+    .pkg-card h3 {
+      margin: 0 0 8px;
+      font-family: 'Sofia Sans Extra Condensed', sans-serif;
+      font-size: 38px;
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 0.94;
+    }
+    .pkg-card p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .pkg-card.main-pkg p { color: rgba(244, 241, 234, 0.78); }
+    .pkg-scene {
+      height: 112px;
+      border-radius: 16px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .pkg-card.main-pkg .pkg-scene {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--line-light);
+    }
+    .pkg-foot {
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .pkg-card.main-pkg .pkg-foot { border-top-color: var(--line-light); }
+    .pkg-price {
+      font-family: 'Onest', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--indigo);
+    }
+    .pkg-card.main-pkg .pkg-price { color: var(--gold); }
+
+    /* ACT 4: FLOEMA WARM GOLD BLUEPRINT FINALE */
+    .act-finale {
+      background: var(--gold);
+      color: var(--indigo);
+      padding: 96px 0 56px;
+      background-image:
+        linear-gradient(to right, rgba(22, 37, 107, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(22, 37, 107, 0.08) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .finale-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 44px;
+      align-items: center;
+      padding-bottom: 56px;
+      border-bottom: 1px solid rgba(22, 37, 107, 0.22);
+    }
+    .finale-title {
+      margin: 0 0 16px;
+      font-family: 'Sofia Sans Extra Condensed', sans-serif;
+      font-size: clamp(52px, 7.2vw, 104px);
+      font-weight: 900;
+      line-height: 0.88;
+      text-transform: uppercase;
+    }
+    .finale-lead {
+      margin: 0 0 28px;
+      font-size: 17px;
+      max-width: 48ch;
+      color: rgba(22, 37, 107, 0.85);
+    }
+    .msg-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .msg-a {
+      display: inline-flex;
+      align-items: center;
+      padding: 15px 26px;
+      border-radius: 999px;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      transition: transform 0.25s var(--ease);
+    }
+    .msg-a:hover { transform: translateY(-2px); }
+    .qr-box {
+      background: #FFFFFF;
+      border: 1px solid rgba(22, 37, 107, 0.16);
+      border-radius: 22px;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .qr-box svg { width: 112px; height: 112px; flex-shrink: 0; }
+    .finale-foot {
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    @media (max-width: 1024px) {
+      .rise-reel-wrap, .dial-layout, .pkg-grid, .finale-grid { grid-template-columns: 1fr; }
+      .rise-reel-wrap { margin-top: 12px; }
+      .hdr-chapters { display: none; }
+      .rc-menu { grid-template-columns: 1fr; }
+      .rc-left { display: none; }
+    }
+    @media (max-width: 768px) {
+      .wrap { padding: 0 20px; }
+      .hdr { padding: 14px 20px; }
+      .hdr-right .btn-indigo { display: none; }
+      .act-hero { padding: 92px 0 42px; min-height: auto; }
+      .act-head { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .v3-two, .v3-three { grid-template-columns: 1fr; }
+      .dial-stage { padding: 22px 18px; min-height: auto; }
+      .pkg-card { padding: 24px 20px; }
+      .qr-box { display: none; }
+      .rc-right { padding: 28px 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="chapter-progress"><div class="chapter-progress-fill" id="ch-fill"></div></div>
+
+  <header class="hdr" id="hdr">
+    <a class="brand" href="#act1" aria-label="KLIQ · КЛИК">
+      <svg viewBox="0 0 450 165" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g transform="translate(20 30)">
+          <mask id="kliqMaskV3" maskUnits="userSpaceOnUse" x="-40" y="-40" width="500" height="240">
+            <rect x="-40" y="-40" width="500" height="240" fill="white"/>
+            <path d="M341.25 63.76 L362.22 117.53 L370.09 100.68 L386.24 116.68 L395.74 107.10 L379.80 91.63 L396.80 85.47 Z" fill="black" stroke="black" stroke-width="9" stroke-linejoin="round"/>
+          </mask>
+          <g mask="url(#kliqMaskV3)" fill="currentColor">
+            <path d="M8.64 100V0H39.47V75.6L31.47 69.07L84.64 0H117.25L36.75 100ZM56.56 53.15L79.31 34.83L118.61 100H83.44Z M152.61 0V86.27L138.67 72.37H213.25V100H121.57V0Z M219.84 0H250.88V100H219.84Z"/>
+            <path d="M327.49 102.29Q309.47 102.29 295.95 95.76Q282.43 89.23 274.91 77.45Q267.39 65.68 267.39 50Q267.39 34.32 274.91 22.55Q282.43 10.77 295.95 4.24Q309.47 -2.29 327.49 -2.29Q345.52 -2.29 359.04 4.24Q372.56 10.77 380.08 22.55Q387.6 34.32 387.6 50Q387.6 65.68 380.08 77.45Q372.56 89.23 359.04 95.76Q345.52 102.29 327.49 102.29ZM327.49 74.61Q336.43 74.61 342.88 71.65Q349.33 68.69 352.81 63.17Q356.29 57.65 356.29 50Q356.29 42.35 352.81 36.83Q349.33 31.31 342.88 28.35Q336.43 25.39 327.49 25.39Q318.59 25.39 312.12 28.35Q305.65 31.31 302.17 36.83Q298.69 42.35 298.69 50Q298.69 57.65 302.17 63.17Q305.65 68.69 312.12 71.65Q318.59 74.61 327.49 74.61Z"/>
+          </g>
+          <path d="M341.25 63.76 L362.22 117.53 L370.09 100.68 L386.24 116.68 L395.74 107.10 L379.80 91.63 L396.80 85.47 Z" fill="#FF5B00"/>
+        </g>
+      </svg>
+      <span class="brand-sep"></span>
+      <span class="brand-ru">КЛИК</span>
+    </a>
+
+    <nav class="hdr-chapters" aria-label="Главы страницы">
+      <a href="#act1" class="active">I · Старт</a>
+      <a href="#act2">II · 7 каналов</a>
+      <a href="#act3">III · Пакеты</a>
+      <a href="#act4">IV · Разбор</a>
+    </nav>
+
+    <div class="hdr-right">
+      <a class="btn btn-indigo" href="#act4">Разбор за 24 часа</a>
+      <button class="btn btn-outline" id="rc-open" type="button">Меню</button>
+    </div>
+  </header>
+
+  <!-- Fullscreen Red Collar Menu -->
+  <div class="rc-menu" id="rc-menu" aria-hidden="true">
+    <div class="rc-left">
+      <div class="brand-ru">KLIQ · КЛИК</div>
+      <div class="rc-art">
+        <div>
+          <div class="rc-art-big">7→1</div>
+          <div style="font-size:14px;opacity:0.8;margin-top:10px">Семь каналов маркетинга в одной управляемой системе</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="msg-a" style="padding:10px 18px;font-size:13px;background:#2AABEE" href="https://t.me/kliq_agency" target="_blank" rel="noopener">Telegram</a>
+        <a class="msg-a" style="padding:10px 18px;font-size:13px;background:#0077FF" href="https://vk.com/kliq_agency" target="_blank" rel="noopener">ВКонтакте</a>
+        <a class="msg-a" style="padding:10px 18px;font-size:13px;background:#0092FC" href="https://max.ru/" target="_blank" rel="noopener">MAX</a>
+      </div>
+    </div>
+    <div class="rc-right">
+      <div style="display:flex;justify-content:flex-end">
+        <button class="btn btn-outline" id="rc-close" type="button">Закрыть ✕</button>
+      </div>
+      <ul class="rc-links">
+        <li><a href="#act1" class="rc-a">Главная</a></li>
+        <li><a href="#act2" class="rc-a">7 каналов KLIQ</a></li>
+        <li><a href="#act3" class="rc-a">Пакеты и цены</a></li>
+        <li><a href="#act4" class="rc-a">Бесплатный разбор</a></li>
+      </ul>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;opacity:0.65">
+        КОМАНДА KLIQ · МОСКВА И ВСЯ РОССИЯ
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ACT 1: RISE2 MONUMENTAL HERO -->
+    <section class="act-hero" id="act1">
+      <div class="wrap">
+        <div class="rise-stack">
+          <h1 class="rise-title">МАРКЕТИНГ, КОТОРЫЙ <span class="accent-word">ДВИГАЕТ</span> БИЗНЕС</h1>
+          <div class="rise-reel-wrap">
+            <div class="rise-reel">
+              <canvas class="reel-canvas" id="reel-canvas" aria-hidden="true"></canvas>
+              <div class="reel-overlay">
+                <div class="reel-top">
+                  <span>KLIQ · КЛИК · ШОУРИЛ СИСТЕМЫ</span>
+                  <span>ОРГАНИКА → РЕКЛАМА</span>
+                </div>
+                <div class="reel-bottom">
+                  <div class="reel-caption">Поиск · Карты · Соцсети · PR · Авито · Сайт · Брендбук</div>
+                  <a class="btn btn-orange" href="#act2">Крутить циферблат 7 каналов ↓</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="rise-side">
+              <p>Собираем все точки контакта клиента в единую систему. Сначала бесплатная органика, затем масштабирование — с отчётом каждую неделю и без лишних созвонов.</p>
+              <a class="btn btn-indigo" href="#act4">Получить разбор за 24 часа</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ribbon" aria-hidden="true">
+      <div class="ribbon-track">
+        ЯНДЕКС ПОИСК ВЫШЕ КОНКУРЕНТОВ · ЯНДЕКС КАРТЫ 5.0 · ЖИВЫЕ СОЦСЕТИ ВК, ДЗЕН, TELEGRAM · PR И ГОЛОС В СМИ · АВИТО ПОД КЛЮЧ · АВТОРСКИЙ САЙТ И БРЕНДБУК ·&nbsp;
+        ЯНДЕКС ПОИСК ВЫШЕ КОНКУРЕНТОВ · ЯНДЕКС КАРТЫ 5.0 · ЖИВЫЕ СОЦСЕТИ ВК, ДЗЕН, TELEGRAM · PR И ГОЛОС В СМИ · АВИТО ПОД КЛЮЧ · АВТОРСКИЙ САЙТ И БРЕНДБУК ·&nbsp;
+      </div>
+    </div>
+
+    <!-- ACT 2: DEEP INDIGO 28K DIAL (ALL 7 CHANNELS) -->
+    <section class="act-dial" id="act2">
+      <div class="wrap">
+        <div class="act-head">
+          <h2 class="act-title">СЕМЬ КАНАЛОВ НА ОДНОМ ЦИФЕРБЛАТЕ</h2>
+          <p class="act-sub">Переключайте каналы на колесе слева — сцена и цветовой акцент меняются синхронно, показывая живую механику каждой услуги.</p>
+        </div>
+
+        <div class="dial-layout">
+          <div class="dial-box">
+            <div class="dial-wheel">
+              <div class="dial-needle" id="dial-needle"></div>
+              <div class="dial-center">
+                <div class="dial-index" id="dial-index">1</div>
+                <div class="dial-total">ИЗ 7 КАНАЛОВ</div>
+              </div>
+            </div>
+            <div class="dial-controls">
+              <button class="dial-nav-btn" id="dial-prev" type="button">← Назад</button>
+              <button class="dial-nav-btn" id="dial-next" type="button">Дальше →</button>
+            </div>
+            <div class="dial-pills" role="tablist">
+              <button class="dial-pill active" data-i="0" type="button"><span>Яндекс Поиск (SEO)</span><span>→</span></button>
+              <button class="dial-pill" data-i="1" type="button"><span>Яндекс Карты</span><span>→</span></button>
+              <button class="dial-pill" data-i="2" type="button"><span>Соцсети: ВК, Дзен, TG</span><span>→</span></button>
+              <button class="dial-pill" data-i="3" type="button"><span>PR и голос в СМИ</span><span>→</span></button>
+              <button class="dial-pill" data-i="4" type="button"><span>Авито под ключ</span><span>→</span></button>
+              <button class="dial-pill" data-i="5" type="button"><span>Сайт под ключ</span><span>→</span></button>
+              <button class="dial-pill" data-i="6" type="button"><span>Брендбук и упаковка</span><span>→</span></button>
+            </div>
+          </div>
+
+          <div class="dial-stage">
+            <div class="dial-accent-bar"></div>
+
+            <!-- 0: SEO -->
+            <div class="d-scene active" data-d="0">
+              <div>
+                <h3>Яндекс Поиск: обгон конкурентов</h3>
+                <p>Дорабатываем страницы и выпускаем экспертные статьи под реальный спрос. Цель — поднять ваш сайт выше конкурентов в органической выдаче Яндекса.</p>
+              </div>
+              <div class="d-box">
+                <div style="font-size:13px;font-weight:700;color:var(--indigo)">Запрос в Яндексе: «ремонт и дизайн квартир под ключ»</div>
+                <div class="v3-serp" id="v3-serp">
+                  <div class="v3-row" style="transform:translateY(0px)"><strong>#1 Конкурент А</strong><span style="font-size:12px;color:var(--muted)">обычная карточка</span></div>
+                  <div class="v3-row" style="transform:translateY(62px)"><strong>#2 Конкурент Б</strong><span style="font-size:12px;color:var(--muted)">−1 позиция</span></div>
+                  <div class="v3-row win" style="transform:translateY(124px)"><strong>#3 Ваш бренд · KLIQ</strong><span style="font-size:12px;font-weight:700;color:var(--orange)" id="v3-serp-tag">↑ обгон</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 1: Maps -->
+            <div class="d-scene" data-d="1">
+              <div>
+                <h3>Яндекс Карты: 5.0 и маршруты</h3>
+                <p>Оформляем карточку организации, публикуем живые фото и акции, бережно отвечаем на отзывы. Клиенты выбирают вас прямо на карте.</p>
+              </div>
+              <div class="d-box">
+                <div class="v3-two">
+                  <div class="v3-tile">
+                    <div style="font-size:34px;font-weight:800;font-variant-numeric:tabular-nums">5.0 <span style="color:#EAB308;font-size:20px">★★★★★</span></div>
+                    <div style="font-size:13px;color:var(--muted)">208 проверенных отзывов · Средний ответ за 2 часа</div>
+                  </div>
+                  <div class="v3-tile" style="background:var(--indigo);color:#FFFFFF;justify-content:center;align-items:center;text-align:center">
+                    <strong style="font-size:18px">Построено маршрутов</strong>
+                    <span style="font-size:32px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums" class="v3-num" data-base="340">340</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2: Socials -->
+            <div class="d-scene" data-d="2">
+              <div>
+                <h3>Соцсети: живой контент и охваты</h3>
+                <p>Готовим публикации и визуалы для ВКонтакте, Дзена и Telegram. Растут лайки, репосты, сохранения и доверие к бренду.</p>
+              </div>
+              <div class="d-box">
+                <div class="v3-three">
+                  <div class="v3-tile">
+                    <strong style="color:var(--cobalt)">ВКонтакте</strong>
+                    <span style="font-size:13px">Кейс и разбор ошибок</span>
+                    <span style="font-size:13px;font-weight:700">♥ <span class="v3-num" data-base="215">215</span> · ↗ 52</span>
+                  </div>
+                  <div class="v3-tile">
+                    <strong style="color:var(--orange)">Дзен</strong>
+                    <span style="font-size:13px">Экспертная статья</span>
+                    <span style="font-size:13px;font-weight:700">Прочтений <span class="v3-num" data-base="2840">2840</span></span>
+                  </div>
+                  <div class="v3-tile">
+                    <strong style="color:var(--indigo)">Telegram</strong>
+                    <span style="font-size:13px">Полезный пост команды</span>
+                    <span style="font-size:13px;font-weight:700">Реакции <span class="v3-num" data-base="128">128</span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3: PR -->
+            <div class="d-scene" data-d="3">
+              <div>
+                <h3>PR и голос в СМИ</h3>
+                <p>Отправляем экспертные ответы на запросы редакций. Бренд появляется в профильных медиа и формирует авторитет на рынке.</p>
+              </div>
+              <div class="d-box">
+                <div class="v3-two">
+                  <div class="v3-tile">
+                    <strong style="font-size:12px;color:var(--orange)">ДЕЛОВОЕ СМИ</strong>
+                    <strong>Комментарий компании в материале о рынке услуг</strong>
+                    <span style="font-size:12px;color:var(--muted)">Упоминание бренда и экспертный вес</span>
+                  </div>
+                  <div class="v3-tile">
+                    <strong style="font-size:12px;color:var(--cobalt)">ПРОФИЛЬНОЕ ИЗДАНИЕ</strong>
+                    <strong>Колонка с практическими советами клиентам</strong>
+                    <span style="font-size:12px;color:var(--muted)">Рост узнаваемости по брендовым запросам</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4: Avito -->
+            <div class="d-scene" data-d="4">
+              <div>
+                <h3>Авито под ключ</h3>
+                <p>Собираем спрос, пишем точные заголовки и оформляем карточки объявлений — чтобы вы получали горячие сообщения из поиска Авито.</p>
+              </div>
+              <div class="d-box">
+                <div class="v3-two">
+                  <div class="v3-tile">
+                    <strong>15–60 карточек под спрос</strong>
+                    <span style="font-size:13px;color:var(--muted)">Просмотров: <strong class="v3-num" data-base="1520">1520</strong> · В избранном: 118</span>
+                  </div>
+                  <div class="v3-tile" style="background:#FFF4EC;border-color:rgba(255,91,0,0.28)">
+                    <strong style="color:var(--orange)">Входящее сообщение</strong>
+                    <span style="font-size:13px">«Здравствуйте, подскажите сроки и расчёт под наш объект?»</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5: Site -->
+            <div class="d-scene" data-d="5">
+              <div>
+                <h3>Сайт под ключ</h3>
+                <p>Проектируем сильную структуру, пишем ясные тексты без воды и собираем быстрый адаптивный сайт, с которого удобно написать в один клик.</p>
+              </div>
+              <div class="d-box">
+                <div class="v3-two">
+                  <div class="v3-tile">
+                    <strong>Прототип и тексты</strong>
+                    <span style="font-size:13px;color:var(--muted)">Оффер понятен за 3 секунды, живые сцены вместо скучных блоков.</span>
+                  </div>
+                  <div class="v3-tile">
+                    <strong>Скорость и адаптив</strong>
+                    <span style="font-size:13px;color:var(--muted)">Мгновенная загрузка на телефоне 390px и ПК 1440px.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 6: Brandbook -->
+            <div class="d-scene" data-d="6">
+              <div>
+                <h3>Брендбук и упаковка</h3>
+                <p>Создаём узнаваемый знак, палитру, типографику и правила оформления для всех носителей бизнеса — от сайта до печати.</p>
+              </div>
+              <div class="d-box">
+                <div class="v3-two">
+                  <div class="v3-tile">
+                    <strong>Палитра и знак</strong>
+                    <div style="display:flex;gap:8px;margin-top:4px">
+                      <div style="flex:1;height:44px;border-radius:8px;background:#16256B"></div>
+                      <div style="flex:1;height:44px;border-radius:8px;background:#FF5B00"></div>
+                      <div style="flex:1;height:44px;border-radius:8px;background:#FFD400"></div>
+                    </div>
+                  </div>
+                  <div class="v3-tile">
+                    <strong>Единый гайд</strong>
+                    <span style="font-size:13px;color:var(--muted)">Логотип · Шрифты · Соцсети · Печатные носители</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 3: CLEAN PAPER HONEST PACKAGES -->
+    <section class="act-packages" id="act3">
+      <div class="wrap">
+        <div class="act-head">
+          <h2 class="act-title">ЧЕСТНЫЕ ПАКЕТЫ И ЦЕНЫ</h2>
+          <p class="act-sub">Четыре понятных формата работы: состав соответствует цене без скрытых доплат и обещания лишнего.</p>
+        </div>
+
+        <div class="pkg-grid">
+          <article class="pkg-card">
+            <div>
+              <h3>Один канал на выбор</h3>
+              <p>Яндекс Поиск, Яндекс Карты, Авито или Голос в СМИ — точечное ведение.</p>
+            </div>
+            <div class="pkg-scene">
+              <span style="font-size:13px;color:var(--muted)">Выбранный канал · Контент и доработки · Отчёт раз в неделю</span>
+              <strong style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cobalt)">1 КАНАЛ</strong>
+            </div>
+            <div class="pkg-foot">
+              <div class="pkg-price">от 49 900 ₽ <span style="font-size:14px;font-weight:500;opacity:0.7">/ мес</span></div>
+              <a class="btn btn-indigo" href="#act4">Выбрать канал</a>
+            </div>
+          </article>
+
+          <article class="pkg-card">
+            <div>
+              <h3>Соцсети под ключ</h3>
+              <p>Две ключевые площадки под ваш тип бизнеса: ВКонтакте, Дзен или Telegram.</p>
+            </div>
+            <div class="pkg-scene">
+              <span style="font-size:13px;color:var(--muted)">Стратегия · Публикации и дизайн · Вовлечение · Отчёт</span>
+              <strong style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cobalt)">2 ПЛОЩАДКИ</strong>
+            </div>
+            <div class="pkg-foot">
+              <div class="pkg-price">от 52 900 ₽ <span style="font-size:14px;font-weight:500;opacity:0.7">/ мес</span></div>
+              <a class="btn btn-indigo" href="#act4">Обсудить соцсети</a>
+            </div>
+          </article>
+
+          <article class="pkg-card main-pkg">
+            <div>
+              <h3>Маркетинг под ключ · Главное</h3>
+              <p>Соцсети, Поиск или Карты, PR и Авито в одной управляемой связке.</p>
+            </div>
+            <div class="pkg-scene">
+              <span style="font-size:13px;opacity:0.86">Площадки + Поиск или Карты · Стратегия раз в месяц · Еженедельный отчёт</span>
+              <strong style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--gold)">СИСТЕМА</strong>
+            </div>
+            <div class="pkg-foot">
+              <div class="pkg-price">от 71 900 ₽ <span style="font-size:14px;font-weight:500;opacity:0.8">/ мес</span></div>
+              <a class="btn btn-orange" href="#act4">Разобрать мою задачу</a>
+            </div>
+          </article>
+
+          <article class="pkg-card">
+            <div>
+              <h3>Сайт под ключ и Брендбук</h3>
+              <p>Разовый проект упаковки: авторский сайт с текстами и фирменный стиль.</p>
+            </div>
+            <div class="pkg-scene">
+              <span style="font-size:13px;color:var(--muted)">Прототип · Авторский дизайн · Адаптив · Брендбук по задаче</span>
+              <strong style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cobalt)">ПРОЕКТ</strong>
+            </div>
+            <div class="pkg-foot">
+              <div class="pkg-price">от 150 000 ₽ <span style="font-size:14px;font-weight:500;opacity:0.7">разово</span></div>
+              <a class="btn btn-indigo" href="#act4">Заказать упаковку</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 4: FLOEMA WARM GOLD BLUEPRINT FINALE -->
+    <section class="act-finale" id="act4">
+      <div class="wrap">
+        <div class="finale-grid">
+          <div>
+            <h2 class="finale-title">БЕСПЛАТНЫЙ РАЗБОР ЗА 24 ЧАСА</h2>
+            <p class="finale-lead">Пришлите ссылку на сайт или соцсети в любой удобный мессенджер. Команда KLIQ разберёт текущие точки роста и пришлёт понятный письменный план без навязчивых звонков.</p>
+            <div class="msg-row">
+              <a class="msg-a" style="background:#2AABEE" href="https://t.me/kliq_agency" target="_blank" rel="noopener">Написать в Telegram</a>
+              <a class="msg-a" style="background:#0077FF" href="https://vk.com/kliq_agency" target="_blank" rel="noopener">ВКонтакте</a>
+              <a class="msg-a" style="background:#0092FC" href="https://max.ru/" target="_blank" rel="noopener">Написать в MAX</a>
+            </div>
+          </div>
+
+          <div class="qr-box">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="QR-код Telegram KLIQ">
+              <rect width="100" height="100" fill="#FFFFFF"/>
+              <rect x="8" y="8" width="26" height="26" rx="4" stroke="#16256B" stroke-width="6"/>
+              <rect x="16" y="16" width="10" height="10" rx="2" fill="#16256B"/>
+              <rect x="66" y="8" width="26" height="26" rx="4" stroke="#16256B" stroke-width="6"/>
+              <rect x="74" y="16" width="10" height="10" rx="2" fill="#16256B"/>
+              <rect x="8" y="66" width="26" height="26" rx="4" stroke="#16256B" stroke-width="6"/>
+              <rect x="16" y="74" width="10" height="10" rx="2" fill="#16256B"/>
+              <rect x="44" y="12" width="10" height="10" rx="2" fill="#16256B"/>
+              <rect x="44" y="30" width="10" height="18" rx="2" fill="#FF5B00"/>
+              <rect x="12" y="44" width="18" height="10" rx="2" fill="#16256B"/>
+              <rect x="42" y="54" width="16" height="16" rx="3" fill="#2E44FF"/>
+              <rect x="66" y="44" width="24" height="10" rx="2" fill="#16256B"/>
+              <rect x="66" y="64" width="10" height="24" rx="2" fill="#16256B"/>
+              <rect x="82" y="64" width="10" height="10" rx="2" fill="#FF5B00"/>
+              <rect x="82" y="80" width="10" height="12" rx="2" fill="#16256B"/>
+              <rect x="44" y="78" width="14" height="12" rx="2" fill="#16256B"/>
+            </svg>
+            <div>
+              <strong style="display:block;font-size:15px;margin-bottom:4px">Откройте с телефона</strong>
+              <span style="font-size:13px;color:var(--muted)">Наведите камеру — откроется чат с Командой KLIQ в Telegram.</span>
+            </div>
+          </div>
+        </div>
+
+        <footer class="finale-foot">
+          <span>© 2026 Команда KLIQ · КЛИК · Москва и вся Россия</span>
+          <span>Гарантируем график, объём и отчёт раз в неделю. Рост — цель работы.</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Scroll progress & Header Indigo switch
+      const chFill = document.getElementById('ch-fill');
+      const hdr = document.getElementById('hdr');
+      const act2 = document.getElementById('act2');
+      const chLinks = document.querySelectorAll('.hdr-chapters a');
+      const acts = ['act1', 'act2', 'act3', 'act4'].map((id) => document.getElementById(id));
+
+      function onScroll() {
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        if (chFill) chFill.style.width = Math.min(100, (window.scrollY / max) * 100) + '%';
+        if (hdr && act2) {
+          const r = act2.getBoundingClientRect();
+          hdr.classList.toggle('on-indigo', r.top <= 72 && r.bottom >= 72);
+        }
+        acts.forEach((sec, i) => {
+          if (!sec) return;
+          const r = sec.getBoundingClientRect();
+          if (r.top <= 180 && r.bottom >= 180) {
+            chLinks.forEach((a, idx) => a.classList.toggle('active', idx === i));
+          }
+        });
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // Red Collar Fullscreen Menu
+      const rcMenu = document.getElementById('rc-menu');
+      const rcOpen = document.getElementById('rc-open');
+      const rcClose = document.getElementById('rc-close');
+      function setRc(open) {
+        if (!rcMenu) return;
+        rcMenu.classList.toggle('open', open);
+        rcMenu.setAttribute('aria-hidden', String(!open));
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+      if (rcOpen) rcOpen.addEventListener('click', () => setRc(true));
+      if (rcClose) rcClose.addEventListener('click', () => setRc(false));
+      document.querySelectorAll('.rc-a').forEach((a) => a.addEventListener('click', () => setRc(false)));
+      window.addEventListener('keydown', (e) => { if (e.key === 'Escape') setRc(false); });
+
+      // Hero Kinetic Showreel Canvas
+      const reelCanvas = document.getElementById('reel-canvas');
+      if (reelCanvas) {
+        const ctx = reelCanvas.getContext('2d');
+        let t = 0;
+        function drawReel() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const w = reelCanvas.clientWidth;
+          const h = reelCanvas.clientHeight;
+          if (reelCanvas.width !== w * dpr || reelCanvas.height !== h * dpr) {
+            reelCanvas.width = w * dpr;
+            reelCanvas.height = h * dpr;
+          }
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.fillStyle = '#16256B';
+          ctx.fillRect(0, 0, w, h);
+
+          // Architectural flowing kinetic lines + rising bars
+          ctx.strokeStyle = 'rgba(244, 241, 234, 0.14)';
+          ctx.lineWidth = 1;
+          for (let i = 0; i < 7; i++) {
+            ctx.beginPath();
+            for (let x = 0; x <= w; x += 24) {
+              const y = h * 0.25 + i * 26 + Math.sin(x * 0.008 + t + i * 0.55) * 18;
+              if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          }
+
+          // Floating kinetic brand blocks
+          const colors = ['#FF5B00', '#FFD400', '#2E44FF'];
+          for (let k = 0; k < 3; k++) {
+            const bx = w * (0.28 + k * 0.24) + Math.cos(t * 0.9 + k * 2) * 28;
+            const by = h * 0.28 + Math.sin(t * 1.1 + k * 1.7) * 14;
+            ctx.globalAlpha = 0.72;
+            ctx.fillStyle = colors[k];
+            ctx.beginPath();
+            ctx.roundRect(bx - 34, by - 18, 68, 36, 18);
+            ctx.fill();
+            ctx.globalAlpha = 1;
+          }
+          t += 0.018;
+          if (!reduced) requestAnimationFrame(drawReel);
+        }
+        drawReel();
+      }
+
+      // 28K Rotary Dial for 7 Channels + Synchronous Accent Shift
+      const accents = ['#FF5B00', '#FFD400', '#2E44FF', '#0EA5A4', '#FF7A1A', '#3B82F6', '#F59E0B'];
+      let current = 0;
+      const needle = document.getElementById('dial-needle');
+      const idxEl = document.getElementById('dial-index');
+      const pills = document.querySelectorAll('.dial-pill');
+      const scenes = document.querySelectorAll('.d-scene');
+
+      function setDial(i) {
+        current = (i + 7) % 7;
+        const deg = Math.round((current / 7) * 360);
+        document.documentElement.style.setProperty('--dial-accent', accents[current]);
+        if (needle) needle.style.transform = 'rotate(' + deg + 'deg)';
+        if (idxEl) idxEl.textContent = String(current + 1);
+        pills.forEach((p, k) => p.classList.toggle('active', k === current));
+        scenes.forEach((s, k) => s.classList.toggle('active', k === current));
+      }
+      pills.forEach((p) => {
+        p.addEventListener('click', () => setDial(parseInt(p.getAttribute('data-i') || '0', 10)));
+      });
+      const prevBtn = document.getElementById('dial-prev');
+      const nextBtn = document.getElementById('dial-next');
+      if (prevBtn) prevBtn.addEventListener('click', () => setDial(current - 1));
+      if (nextBtn) nextBtn.addEventListener('click', () => setDial(current + 1));
+      setDial(0);
+
+      // Live SERP overtaking + numbers
+      if (!reduced) {
+        const rows = document.querySelectorAll('#v3-serp .v3-row');
+        const tag = document.getElementById('v3-serp-tag');
+        const orders = [[0, 1, 2], [0, 2, 1], [2, 0, 1], [2, 0, 1]];
+        let step = 0;
+        setInterval(() => {
+          if (rows.length !== 3) return;
+          step = (step + 1) % orders.length;
+          orders[step].forEach((idx, slot) => {
+            rows[idx].style.transform = 'translateY(' + (slot * 62) + 'px)';
+          });
+          if (tag) tag.textContent = step >= 2 ? '★ #1 В ВЫДАЧЕ' : (step === 1 ? '↑ #2 обгон' : '↑ рост');
+        }, 1850);
+
+        setInterval(() => {
+          document.querySelectorAll('.v3-num').forEach((el) => {
+            const base = parseInt(el.getAttribute('data-base') || '0', 10);
+            const cur = parseInt(el.textContent || '0', 10);
+            el.textContent = String(cur - base > 18 ? base : cur + Math.floor(Math.random() * 3 + 1));
+          });
+        }, 2300);
+      }
+    })();
+  </script>
+</body>
+</html>

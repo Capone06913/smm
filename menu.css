@@ -1,0 +1,33 @@
+/* Меню «Услуги ▾»: 6 ключевых услуг + «Все услуги и цены →» (17.12.2026) */
+.mega.mk{padding:18px 0 16px}
+.mega.mk > .wrap{max-width:1180px;margin:0 auto}
+.mega.mk .mk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px}
+.mega.mk a.mk-i{position:relative;display:flex;align-items:flex-start;gap:12px;padding:12px 34px 12px 12px;border:0;border-radius:14px;color:#0C0D0F;text-decoration:none;font-weight:400;line-height:1.3;transition:background-color .25s,transform .3s cubic-bezier(.3,1.6,.5,1)}
+.mega.mk a.mk-i:hover{background:#F6F2EC;transform:none}
+.mega.mk a.mk-i:active{transform:scale(.985)}
+.mega.mk .mk-ib{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#F6F2EC;color:#0C0D0F;box-shadow:inset 0 0 0 1px rgba(12,13,15,.07);transition:background-color .25s,color .25s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.mega.mk .mk-ib svg{width:19px;height:19px}
+.mega.mk a.mk-i:hover .mk-ib{background:#0B3EE9;color:#fff;transform:translateY(-1px)}
+.mega.mk .mk-main .mk-ib{background:#FF5B02;color:#fff;box-shadow:none}
+.mega.mk .mk-main:hover .mk-ib{background:#FF5B02}
+.mega.mk .mk-tx{display:flex;flex-direction:column;gap:3px;min-width:0}
+.mega.mk .mk-tx b{display:flex;align-items:center;gap:7px;font:800 15px/1.2 Montserrat,sans-serif;letter-spacing:-.01em}
+.mega.mk .mk-tx b em{font:800 10px/1 Montserrat,sans-serif;font-style:normal;padding:4px 7px;border-radius:999px;background:#FF5B02;color:#fff}
+.mega.mk .mk-tx > span{font:500 13px/1.35 Inter,sans-serif;color:#5E6168}
+.mega.mk .mk-ar{position:absolute;right:12px;top:14px;font:800 15px/1 Montserrat,sans-serif;color:#0B3EE9;opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .3s cubic-bezier(.3,1.6,.5,1)}
+.mega.mk a.mk-i:hover .mk-ar{opacity:1;transform:none}
+.mega.mk .mk-ft{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:10px 12px 0;padding-top:12px;border-top:1px solid rgba(12,13,15,.09)}
+.mega.mk .mk-ft > span{font:500 13px/1.35 Inter,sans-serif;color:#7A7D83}
+.mega.mk a.mk-all{display:inline-flex;align-items:center;gap:6px;border:0;padding:8px 0;margin:0;font:800 14px/1 Montserrat,sans-serif;color:#0B3EE9;white-space:nowrap}
+.mega.mk a.mk-all:hover{background:none;transform:none}
+.mega.mk a.mk-all span{display:inline-block;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.mega.mk a.mk-all:hover span{transform:translateX(4px)}
+/* телефонное меню */
+.mob.mv3m .mv3m-i{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid rgba(12,13,15,.08)}
+.mob.mv3m .mv3-ib{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#F6F2EC;color:#0C0D0F}
+.mob.mv3m .mv3-ic{width:18px;height:18px}
+.mob.mv3m .mv3-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mob.mv3m .mv3m-t{font:800 15px/1.2 Montserrat,sans-serif;color:#0C0D0F;text-decoration:none}
+.mob.mv3m .mv3m-in{font:500 12.5px/1.35 Inter,sans-serif;color:#5E6168}
+.mob.mv3m .mk-mall{display:block;padding:12px 0 4px;font:800 14px/1 Montserrat,sans-serif;color:#0B3EE9;text-decoration:none}
+@media (prefers-reduced-motion:reduce){.mega.mk a.mk-i,.mega.mk .mk-ib,.mega.mk .mk-ar,.mega.mk a.mk-all span{transition:none}}

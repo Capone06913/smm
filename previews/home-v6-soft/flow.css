@@ -1,0 +1,82 @@
+/* Порядок блоков (?flow=1/2/3): связки между блоками и общий блок «Услуги и цены». */
+
+#about .h2{margin:0 0 4px}
+#about .h2 .mark{font-size:inherit}
+
+/* общий блок: цена прямо в карточке услуги */
+.ofr .card{position:relative}
+.ofr .top{gap:6px}
+.ofr .top .tag{white-space:nowrap}
+.ofr .ft .pr{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:0 5px;margin:0;
+  font:900 21px/1.1 Montserrat,sans-serif;letter-spacing:-.01em;white-space:nowrap;color:inherit;
+}
+.ofr .ft .pr small{font:700 13px/1 Inter,sans-serif;color:var(--mut)}
+.ofr .ft .pr em{flex-basis:100%;margin-bottom:3px;font:700 12px/1.2 Inter,sans-serif;font-style:normal;color:var(--mut);white-space:normal}
+.ofr .card.main .pr small,.ofr .card.main .pr em{color:#dfe5ff}
+.ofr .ft .go{font:800 14px/1 Montserrat,sans-serif;color:inherit;text-decoration:none}
+.ofr .go:hover{color:var(--or)}
+.ofr .card.main .go:hover{color:#fff;text-decoration:underline}
+.ofr-hd{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:end}
+.ofr-hd > div{display:contents}
+.ofr-hd .h2{grid-column:1;grid-row:1}
+.ofr-hd .btn{grid-column:2;grid-row:1;align-self:end;margin-bottom:clamp(6px,1vh,12px)}
+.ofr-hd .lead{grid-column:1/-1;grid-row:2;margin-bottom:0}
+
+/* ранний мягкий ориентир цены (вариант 2) — ведёт к общему блоку ниже, а не на страницы услуг */
+.fl-hint{
+  display:flex;align-items:center;gap:14px;width:max-content;max-width:100%;margin-top:16px;padding:10px 12px 10px 16px;
+  background:#fff;border:2px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink);
+  color:var(--ink);text-decoration:none;font:600 14px/1.3 Inter,sans-serif;
+}
+.fl-hint > span:first-child{color:var(--mut)}
+.fl-hint b{font:900 20px/1 Montserrat,sans-serif;white-space:nowrap}
+.fl-hint b small{font:700 13px/1 Inter,sans-serif;color:var(--mut)}
+.fl-hint em{
+  font:800 13px/1 Montserrat,sans-serif;font-style:normal;color:#fff;background:var(--or);
+  padding:7px 10px;border-radius:8px;border:2px solid var(--ink);white-space:nowrap;
+}
+.fl-hint:hover em{background:var(--bl)}
+
+@media (min-width:1024px){
+  body.home .ofr{margin-top:clamp(10px,calc(1.4vh / var(--z,1)),18px)}
+  body.home .ofr .card{gap:clamp(6px,calc(.7vh / var(--z,1)),10px)}
+  body.home .ofr .card p{min-height:0}
+  body.home #offer > .wrap{padding:0 48px}
+  body.home .ofr{gap:12px}
+  body.home .ofr .chk{gap:3px}
+  body.home .ofr .chk li{font-size:14px;line-height:1.22}
+  body.home .ofr .card p{font-size:14px;line-height:1.3}
+  body.home .ofr .card{padding:clamp(12px,calc(1.4vh / var(--z,1)),20px)}
+  body.home .ofr .ft{gap:8px}
+  body.home .ofr .top .tag{font-size:12px;padding:6px 9px}
+  body.home .ofr-hd .lead{font-size:15px}
+  body.home .ofr-hd .btn{padding:12px 18px}
+  body.home .ofr-note{margin-top:clamp(8px,calc(1.2vh / var(--z,1)),14px)}
+}
+
+@media (max-width:1023px){
+  .ofr .ft .pr{font-size:22px}
+  .ofr-hd{display:flex;flex-direction:column;align-items:flex-start;gap:0}
+  .ofr-hd .btn{order:3;margin:16px 0 0}
+  .fl-hint{flex-wrap:wrap;gap:6px 10px;width:auto}
+}
+
+/* переключатель порядка для превью */
+.flowswitch{
+  position:fixed;right:14px;bottom:62px;z-index:60;display:flex;align-items:center;gap:2px;
+  padding:5px 6px 5px 12px;background:#fff;border:2px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink);
+}
+.flowswitch span{font:800 11px/1 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-right:4px}
+.flowswitch a{
+  min-width:30px;height:30px;padding:0 8px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;
+  font:800 13px/1 Montserrat,sans-serif;color:var(--ink);text-decoration:none;box-sizing:border-box;
+}
+.flowswitch a.on{background:var(--bl);color:#fff}
+@media (max-width:1023px){
+  .flowswitch{right:10px;bottom:56px}
+}
+
+@media (min-width:1024px){
+  body.home #about .name{font-size:clamp(22px,calc(2.8vh / var(--z,1)),30px);margin:4px 0 6px}
+}

@@ -1,0 +1,2150 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>KLIQ («КЛИК») — Маркетинг, который бережно растит ваш бизнес</title>
+<meta name="description" content="Команда KLIQ («КЛИК»): Яндекс Поиск, соцсети, PR в СМИ, Карты и сайты под ключ для бизнеса по всей России. Бесплатный письменный разбор за 24 часа.">
+<link rel="icon" type="image/svg+xml" href="assets/kliq-favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Onest:wght@400;500;600;700;800&family=Sofia+Sans:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FBF9F6;
+  --bg-soft: #F4F0EA;
+  --surface: rgba(255, 255, 255, 0.88);
+  --surface-solid: #FFFFFF;
+  --surface-tint: #F7F3EC;
+  --ink: #1D1B2A;
+  --ink-2: #575468;
+  --ink-muted: #848096;
+  --accent: #D95D4E;
+  --accent-hover: #C24B3D;
+  --accent-soft: #FBECE9;
+  --sage: #4F8570;
+  --sage-soft: #E9F3EE;
+  --indigo: #6A6EC7;
+  --indigo-soft: #EFEFFA;
+  --amber: #C98A3A;
+  --amber-soft: #FBF3E6;
+  --line: rgba(29, 27, 42, 0.09);
+  --line-strong: rgba(29, 27, 42, 0.16);
+  --shadow-soft: 0 18px 46px -18px rgba(29, 27, 42, 0.10), 0 4px 14px -4px rgba(29, 27, 42, 0.04);
+  --shadow-hover: 0 28px 64px -20px rgba(29, 27, 42, 0.15), 0 8px 22px -6px rgba(217, 93, 78, 0.12);
+  --tg: #2AABEE;
+  --vk: #0077FF;
+  --mx: #0092FC;
+  --radius-xl: 28px;
+  --radius-lg: 22px;
+  --radius-md: 14px;
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-display: 'Sofia Sans', system-ui, sans-serif;
+  --font-body: 'Onest', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  position: relative;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+.wrap {
+  width: min(1240px, calc(100% - 48px));
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* Soft ambient studio glow (light-only, editorial porcelain) */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(88px);
+  opacity: 0.42;
+}
+.ambient-orb--1 {
+  width: 540px; height: 540px;
+  top: -160px; right: -100px;
+  background: #F6DDD6;
+}
+.ambient-orb--2 {
+  width: 480px; height: 480px;
+  top: 42%; left: -160px;
+  background: #E2EFE9;
+}
+.ambient-orb--3 {
+  width: 520px; height: 520px;
+  bottom: -140px; right: 12%;
+  background: #E6E7F8;
+}
+
+/* Scroll-driven SVG thread (Active Theory / Kovalweb inspiration) */
+.scroll-thread {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1320px, 100vw);
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.55;
+}
+.scroll-thread path.track {
+  fill: none;
+  stroke: rgba(29, 27, 42, 0.055);
+  stroke-width: 1.25;
+}
+.scroll-thread path.active {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0.65;
+}
+.scroll-thread circle.node {
+  fill: var(--bg);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  transition: r 0.35s var(--ease-spring), fill 0.35s ease;
+}
+.scroll-thread circle.node.lit {
+  fill: var(--accent);
+}
+
+/* Header */
+.hdr {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  padding: 14px 0;
+  background: rgba(251, 249, 246, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+  transition: transform 0.38s var(--ease-spring), background 0.3s ease;
+}
+.hdr.is-hidden { transform: translateY(-100%); }
+.hdr-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.brand img {
+  height: 30px;
+  width: auto;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav a, .nav-trigger {
+  padding: 9px 14px;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  transition: color 0.22s ease, background 0.22s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav a:hover, .nav-trigger:hover, .nav-trigger[aria-expanded="true"] {
+  color: var(--ink);
+  background: rgba(29, 27, 42, 0.045);
+}
+.nav-trigger .chev {
+  width: 14px; height: 14px;
+  transition: transform 0.35s var(--ease-spring);
+}
+.nav-trigger[aria-expanded="true"] .chev {
+  transform: rotate(180deg);
+}
+.hdr-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background 0.25s ease, transform 0.25s var(--ease-spring), box-shadow 0.25s ease;
+  box-shadow: 0 8px 20px -8px rgba(217, 93, 78, 0.45);
+}
+.hdr-cta:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -8px rgba(217, 93, 78, 0.55);
+}
+.burger {
+  display: none;
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface-solid);
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+}
+.burger span {
+  width: 18px; height: 1.6px;
+  background: var(--ink);
+  border-radius: 2px;
+  transition: transform 0.3s var(--ease-spring), opacity 0.2s ease;
+}
+.burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.6px) rotate(45deg); }
+.burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.6px) rotate(-45deg); }
+
+/* Red Collar / 28K inspired Spring Overlay Menu */
+.menu-overlay {
+  position: fixed;
+  inset: 65px 0 0 0;
+  z-index: 55;
+  background: rgba(251, 249, 246, 0.96);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-top: 1px solid var(--line);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-16px) scale(0.99);
+  transition: opacity 0.36s var(--ease-spring), transform 0.44s var(--ease-spring), visibility 0.36s;
+  overflow-y: auto;
+  padding: 40px 0 56px;
+}
+.menu-overlay.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+.menu-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 48px;
+  align-items: start;
+}
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  transition: background 0.28s var(--ease-spring), transform 0.32s var(--ease-spring), border-color 0.28s ease;
+}
+.menu-item:hover, .menu-item.active {
+  background: var(--surface-solid);
+  border-color: var(--line);
+  transform: translateX(8px);
+  box-shadow: var(--shadow-soft);
+}
+.menu-item-l {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+.menu-idx {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+.menu-title {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.menu-arrow {
+  color: var(--accent);
+  font-size: 1.2rem;
+  opacity: 0.4;
+  transform: translateX(-4px);
+  transition: opacity 0.25s ease, transform 0.3s var(--ease-spring);
+}
+.menu-item:hover .menu-arrow, .menu-item.active .menu-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+.menu-preview {
+  background: var(--surface-solid);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  box-shadow: var(--shadow-soft);
+  position: sticky;
+  top: 24px;
+}
+.menu-preview-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.menu-preview h3 {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 800;
+  margin: 0 0 12px;
+  line-height: 1.12;
+}
+.menu-preview p {
+  color: var(--ink-2);
+  margin: 0 0 22px;
+  font-size: 0.98rem;
+}
+.menu-preview-price {
+  font-size: 1.25rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  margin-bottom: 22px;
+}
+
+/* Section base */
+section {
+  position: relative;
+  z-index: 2;
+}
+.sec-pad { padding: 84px 0; }
+.sec-soft { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+.h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.55rem, 4.9vw, 4.45rem);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+  margin: 0 0 20px;
+  text-wrap: balance;
+}
+.h1 em {
+  font-style: normal;
+  color: var(--accent);
+}
+.h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.5vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.024em;
+  margin: 0 0 14px;
+  text-wrap: balance;
+}
+.lead {
+  font-size: clamp(1.02rem, 1.3vw, 1.16rem);
+  color: var(--ink-2);
+  max-width: 54ch;
+  margin: 0;
+}
+
+/* HERO */
+.hero {
+  padding: 56px 0 68px;
+  min-height: calc(100vh - 76px);
+  display: flex;
+  align-items: center;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.06fr 0.94fr;
+  gap: 52px;
+  align-items: center;
+}
+.hero-lead {
+  margin-bottom: 30px;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 34px;
+}
+
+/* Resn Hold-to-Start CTA Button */
+.hold-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 26px 15px 18px;
+  min-height: 56px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 1rem;
+  box-shadow: 0 16px 34px -12px rgba(217, 93, 78, 0.52);
+  transition: transform 0.28s var(--ease-spring), background 0.25s ease, box-shadow 0.28s ease;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+.hold-btn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 22px 40px -12px rgba(217, 93, 78, 0.62);
+}
+.hold-btn.is-holding {
+  transform: scale(0.975);
+}
+.hold-btn.is-done {
+  background: var(--sage);
+  box-shadow: 0 16px 34px -12px rgba(79, 133, 112, 0.5);
+}
+.hold-ring {
+  width: 28px; height: 28px;
+  position: relative;
+  flex-shrink: 0;
+}
+.hold-ring svg {
+  width: 28px; height: 28px;
+  transform: rotate(-90deg);
+}
+.hold-ring circle.bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.28);
+  stroke-width: 2.4;
+}
+.hold-ring circle.fg {
+  fill: none;
+  stroke: #FFFFFF;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 69.115;
+  stroke-dashoffset: 69.115;
+  transition: stroke-dashoffset 0.06s linear;
+}
+.hold-ring-dot {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 0.72rem;
+}
+.hold-hint {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  opacity: 0.86;
+  line-height: 1.15;
+}
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 15px 22px;
+  min-height: 54px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.96rem;
+  transition: border-color 0.25s ease, transform 0.28s var(--ease-spring), background 0.25s ease;
+}
+.btn-ghost:hover {
+  border-color: var(--accent);
+  background: var(--surface-solid);
+  transform: translateY(-1px);
+}
+
+.hero-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.hero-fact strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.15;
+}
+.hero-fact span {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--ink-2);
+  margin-top: 3px;
+}
+
+/* 3D Perspective Tilt Wrapper */
+.tilt-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.45s var(--ease-spring), box-shadow 0.4s ease;
+  position: relative;
+  will-change: transform;
+}
+.tilt-3d .sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.55), transparent 65%);
+  z-index: 4;
+}
+.tilt-3d:hover .sheen { opacity: 1; }
+
+/* Hero 3D Composition */
+.hero-stage-wrap {
+  perspective: 1200px;
+}
+.hero-stage {
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  padding: 26px;
+  box-shadow: var(--shadow-soft);
+  position: relative;
+  overflow: hidden;
+}
+.hero-stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.stage-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--ink);
+}
+.demo-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
+}
+.hero-mosaic {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  transform-style: preserve-3d;
+}
+.mini-tile {
+  background: var(--surface-solid);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 10px 26px -14px rgba(29, 27, 42, 0.12);
+  transform: translateZ(20px);
+  transition: transform 0.35s var(--ease-spring), border-color 0.25s ease;
+}
+.mini-tile:hover {
+  transform: translateZ(34px) translateY(-2px);
+  border-color: rgba(217, 93, 78, 0.28);
+}
+.mini-tile-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.mini-tile-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.mini-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+}
+.mini-val {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+.mini-sub {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+.mini-bar {
+  margin-top: 12px;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--bg-soft);
+  overflow: hidden;
+}
+.mini-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  animation: barPulse 4.2s ease-in-out infinite alternate;
+}
+@keyframes barPulse {
+  0% { transform: scaleX(0.76); transform-origin: left; }
+  100% { transform: scaleX(1); transform-origin: left; }
+}
+.hero-stage-foot {
+  margin-top: 16px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: var(--surface-tint);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.84rem;
+}
+.hero-stage-foot strong { color: var(--sage); font-weight: 700; }
+
+/* SECTION 2: 3D SHOWCASE OF ALL 4 SERVICES (Arthur's feedback) */
+.showcase-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+.showcase-layout {
+  display: grid;
+  grid-template-columns: 0.86fr 1.14fr;
+  gap: 32px;
+  align-items: stretch;
+  perspective: 1300px;
+}
+.showcase-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.stab {
+  text-align: left;
+  padding: 18px 20px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.56);
+  transition: background 0.3s ease, border-color 0.3s ease, transform 0.35s var(--ease-spring), box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.stab:hover {
+  background: var(--surface-solid);
+  transform: translateX(4px);
+}
+.stab.active {
+  background: var(--surface-solid);
+  border-color: rgba(217, 93, 78, 0.38);
+  box-shadow: var(--shadow-soft);
+  transform: translateX(6px);
+}
+.stab-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+.stab-title {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+.stab-num {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+.stab.active .stab-num { color: var(--accent); font-weight: 600; }
+.stab-desc {
+  font-size: 0.88rem;
+  color: var(--ink-2);
+  margin: 0;
+  line-height: 1.42;
+}
+.stab-progress {
+  position: absolute;
+  left: 0; bottom: 0;
+  height: 2px;
+  width: 0%;
+  background: var(--accent);
+}
+.stab.active .stab-progress {
+  width: 100%;
+  transition: width 6.5s linear;
+}
+
+.showcase-stage {
+  background: var(--surface-solid);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  box-shadow: var(--shadow-soft);
+  min-height: 440px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+.scene-pane {
+  display: none;
+  flex-direction: column;
+  gap: 18px;
+  height: 100%;
+  animation: sceneIn 0.48s var(--ease-spring) both;
+}
+.scene-pane.active { display: flex; }
+@keyframes sceneIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.scene-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.scene-bar-title {
+  font-weight: 700;
+  font-size: 0.96rem;
+}
+
+/* Scene 1: Yandex Search */
+.serp-box {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+.serp-list {
+  position: relative;
+  height: 214px;
+}
+.serp-row {
+  position: absolute;
+  left: 0; right: 0;
+  height: 62px;
+  padding: 11px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface-solid);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: transform 0.9s var(--ease-spring), border-color 0.5s ease, box-shadow 0.5s ease;
+}
+.serp-row.yours {
+  border-color: rgba(79, 133, 112, 0.45);
+  background: var(--sage-soft);
+  box-shadow: 0 12px 26px -14px rgba(79, 133, 112, 0.4);
+  z-index: 3;
+  animation: serpRise 5.2s var(--ease-spring) infinite;
+}
+.serp-row.comp-1 {
+  z-index: 2;
+  animation: serpDrop1 5.2s var(--ease-spring) infinite;
+}
+.serp-row.comp-2 {
+  z-index: 1;
+  animation: serpDrop2 5.2s var(--ease-spring) infinite;
+}
+@keyframes serpRise {
+  0%, 18% { transform: translateY(144px); }
+  45%, 84% { transform: translateY(0px); }
+  100% { transform: translateY(144px); }
+}
+@keyframes serpDrop1 {
+  0%, 18% { transform: translateY(0px); }
+  45%, 84% { transform: translateY(72px); }
+  100% { transform: translateY(0px); }
+}
+@keyframes serpDrop2 {
+  0%, 18% { transform: translateY(72px); }
+  45%, 84% { transform: translateY(144px); }
+  100% { transform: translateY(72px); }
+}
+.serp-rank {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  width: 40px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.serp-row.yours .serp-rank { color: var(--sage); }
+.serp-meta { flex: 1; min-width: 0; }
+.serp-meta b { display: block; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.serp-meta span { font-size: 0.76rem; color: var(--ink-2); }
+.serp-delta {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--sage);
+}
+
+/* Scene 2: Social Media Feed */
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.social-post {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+.social-ch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.social-ch img { width: 20px; height: 20px; border-radius: 5px; }
+.social-copy {
+  font-size: 0.82rem;
+  color: var(--ink-2);
+  line-height: 1.4;
+}
+.social-visual {
+  height: 76px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--surface-solid);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.sv-line { height: 7px; border-radius: 99px; background: var(--bg-soft); }
+.sv-line.w70 { width: 70%; background: var(--accent-soft); }
+.sv-line.w50 { width: 50%; background: var(--sage-soft); }
+.sv-line.w85 { width: 85%; background: var(--indigo-soft); }
+.social-stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-2);
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.social-stats strong { color: var(--accent); }
+
+/* Scene 3: PR & Media */
+.pr-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.pr-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pr-item {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+  animation: prGlow 4.6s ease-in-out infinite;
+}
+.pr-item:nth-child(2) { animation-delay: 1.4s; }
+.pr-item:nth-child(3) { animation-delay: 2.8s; }
+@keyframes prGlow {
+  0%, 100% { border-color: var(--line); background: var(--bg); }
+  50% { border-color: rgba(106, 110, 199, 0.36); background: var(--indigo-soft); }
+}
+.pr-outlet {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--indigo);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.pr-headline { font-size: 0.84rem; font-weight: 600; color: var(--ink); line-height: 1.35; }
+.pr-chart-card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.pr-metric {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--indigo);
+  font-variant-numeric: tabular-nums;
+}
+.pr-svg { width: 100%; height: 118px; }
+.pr-path {
+  fill: none;
+  stroke: var(--indigo);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+  animation: drawLine 4.2s var(--ease-spring) infinite;
+}
+@keyframes drawLine {
+  0% { stroke-dashoffset: 320; }
+  65%, 90% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 320; }
+}
+
+/* Scene 4: Yandex Maps & Avito */
+.maps-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 14px;
+}
+.maps-card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.maps-rating {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.maps-score {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.maps-stars {
+  color: var(--amber);
+  letter-spacing: 2px;
+  font-size: 1rem;
+}
+.maps-pin-stage {
+  height: 118px;
+  border-radius: 12px;
+  background: var(--surface-solid);
+  border: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.maps-pin-ring {
+  width: 68px; height: 68px;
+  border-radius: 50%;
+  background: rgba(217, 93, 78, 0.14);
+  display: grid;
+  place-items: center;
+  animation: pinBeat 2.4s ease-in-out infinite;
+}
+.maps-pin-core {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 18px -4px rgba(217, 93, 78, 0.55);
+}
+@keyframes pinBeat {
+  0%, 100% { transform: scale(0.92); }
+  50% { transform: scale(1.1); }
+}
+.review-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.rev-item {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 0.82rem;
+  color: var(--ink-2);
+}
+.rev-item b { display: block; color: var(--ink); margin-bottom: 3px; font-size: 0.84rem; }
+
+.scene-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 0.84rem;
+  color: var(--ink-2);
+}
+.scene-foot strong { color: var(--ink); }
+
+/* SECTION 3: SERVICES & PRICES — STRICTLY 4 CLEAN ELEMENTS PER CARD */
+.cards-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  perspective: 1300px;
+}
+.pcard {
+  background: var(--surface-solid);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  overflow: hidden;
+}
+.pcard--main {
+  background: #FFFBF9;
+  border-color: rgba(217, 93, 78, 0.38);
+  box-shadow: 0 22px 54px -20px rgba(217, 93, 78, 0.22), 0 6px 18px -6px rgba(29, 27, 42, 0.06);
+}
+/* Element 1: Large Heading */
+.pcard-title {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: var(--ink);
+}
+/* Element 2: One short line */
+.pcard-line {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--ink-2);
+  line-height: 1.42;
+  min-height: 2.84em;
+}
+/* Element 3: Live animated scene */
+.pcard-scene {
+  height: 224px;
+  border-radius: 18px;
+  background: var(--surface-tint);
+  border: 1px solid var(--line);
+  padding: 16px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.pcard--main .pcard-scene {
+  background: var(--accent-soft);
+  border-color: rgba(217, 93, 78, 0.18);
+}
+
+/* Card 1 Scene: 1 Focused Channel */
+.c1-switch {
+  display: flex;
+  gap: 8px;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+.c1-opt {
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--surface-solid);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+}
+.c1-opt.on {
+  border-color: rgba(79, 133, 112, 0.45);
+  color: var(--sage);
+  background: var(--sage-soft);
+}
+.c1-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 102px;
+  padding: 6px 2px 0;
+}
+.c1-bars span {
+  flex: 1;
+  border-radius: 8px 8px 4px 4px;
+  background: rgba(79, 133, 112, 0.22);
+  transition: height 0.5s ease;
+}
+.c1-bars span:nth-child(1) { height: 34%; }
+.c1-bars span:nth-child(2) { height: 48%; }
+.c1-bars span:nth-child(3) { height: 58%; }
+.c1-bars span:nth-child(4) { height: 74%; background: rgba(79, 133, 112, 0.52); }
+.c1-bars span:nth-child(5) { height: 94%; background: var(--sage); animation: barGrow 3.4s ease-in-out infinite alternate; }
+@keyframes barGrow {
+  0% { height: 68%; }
+  100% { height: 96%; }
+}
+.c1-cap {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-2);
+}
+
+/* Card 2 Scene: Website Turnkey (Desktop + Mobile, NO brandbook) */
+.c2-stage {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.c2-desk {
+  flex: 1.35;
+  height: 100%;
+  background: var(--surface-solid);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.c2-dots { display: flex; gap: 4px; }
+.c2-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--line-strong); display: block; }
+.c2-hero-block {
+  height: 62px;
+  border-radius: 8px;
+  background: var(--bg-soft);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+}
+.c2-hero-block b { height: 8px; width: 72%; border-radius: 4px; background: var(--ink); opacity: 0.78; display: block; }
+.c2-hero-block span { height: 6px; width: 48%; border-radius: 4px; background: var(--accent); opacity: 0.75; display: block; }
+.c2-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; flex: 1; }
+.c2-cols div { border-radius: 8px; background: var(--bg); border: 1px solid var(--line); }
+.c2-mob {
+  flex: 0.65;
+  height: 86%;
+  background: var(--surface-solid);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 12px 24px -12px rgba(29, 27, 42, 0.16);
+  animation: mobFloat 4s ease-in-out infinite alternate;
+}
+@keyframes mobFloat {
+  0% { transform: translateY(4px); }
+  100% { transform: translateY(-5px); }
+}
+.c2-mob-top { height: 34px; border-radius: 7px; background: var(--indigo-soft); }
+.c2-mob-row { height: 14px; border-radius: 5px; background: var(--bg-soft); }
+.c2-mob-cta { margin-top: auto; height: 22px; border-radius: 99px; background: var(--accent); opacity: 0.9; }
+.c2-cursor {
+  position: absolute;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 6px rgba(217, 93, 78, 0.18);
+  animation: curMove 4.8s var(--ease-spring) infinite;
+}
+@keyframes curMove {
+  0%, 100% { top: 28%; left: 26%; }
+  50% { top: 64%; left: 74%; }
+}
+
+/* Card 3 Scene: Turnkey Marketing (4 channels -> unified inquiries) */
+.c3-flow {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 48px 1fr;
+  align-items: center;
+  gap: 6px;
+}
+.c3-nodes {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.c3-node {
+  background: var(--surface-solid);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.c3-node i { width: 7px; height: 7px; border-radius: 50%; display: block; flex-shrink: 0; }
+.c3-svg { width: 48px; height: 150px; }
+.c3-svg path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+  animation: dashFlow 1.8s linear infinite;
+}
+@keyframes dashFlow {
+  to { stroke-dashoffset: -20; }
+}
+.c3-hub {
+  background: var(--surface-solid);
+  border: 1px solid rgba(217, 93, 78, 0.34);
+  border-radius: 16px;
+  padding: 14px 12px;
+  text-align: center;
+  box-shadow: 0 12px 26px -14px rgba(217, 93, 78, 0.32);
+}
+.c3-hub strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: var(--accent);
+  line-height: 1.1;
+}
+.c3-hub span {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--ink-2);
+  margin-top: 4px;
+}
+
+/* Element 4: Compact bottom block — Price + Expressive Button */
+.pcard-foot {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.pcard-price {
+  font-family: var(--font-body);
+  font-size: 1.65rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.1;
+}
+.pcard-price small {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.pcard-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 20px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 0.94rem;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--ink);
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.28s var(--ease-spring);
+}
+.pcard-btn:hover {
+  background: var(--ink);
+  color: #FFFFFF;
+  border-color: var(--ink);
+  transform: translateY(-1px);
+}
+.pcard--main .pcard-btn {
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: var(--accent);
+  box-shadow: 0 12px 26px -10px rgba(217, 93, 78, 0.55);
+}
+.pcard--main .pcard-btn:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+/* SECTION 4: HOW WE WORK + TEAM */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 36px;
+}
+.step-card {
+  background: var(--surface-solid);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: var(--shadow-soft);
+}
+.step-num {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.step-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 800;
+  margin: 0 0 8px;
+  line-height: 1.15;
+}
+.step-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}
+.honest-note {
+  margin-top: 28px;
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: var(--surface-solid);
+  border: 1px solid var(--line);
+  font-size: 0.92rem;
+  color: var(--ink-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.honest-note strong { color: var(--ink); }
+
+/* FAQ */
+.faq-list {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.faq-item {
+  background: var(--surface-solid);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px 22px;
+}
+.faq-item summary {
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: "+";
+  font-family: var(--font-mono);
+  color: var(--accent);
+  font-size: 1.2rem;
+  font-weight: 500;
+  transition: transform 0.25s ease;
+}
+.faq-item[open] summary::after { transform: rotate(45deg); }
+.faq-item p {
+  margin: 12px 0 0;
+  font-size: 0.92rem;
+  color: var(--ink-2);
+}
+
+/* CONTACT SECTION */
+.contact-box {
+  background: var(--surface-solid);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  padding: 44px;
+  box-shadow: var(--shadow-soft);
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 40px;
+  align-items: center;
+}
+.contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 22px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.contact-list li {
+  font-size: 0.95rem;
+  color: var(--ink-2);
+  padding-left: 22px;
+  position: relative;
+}
+.contact-list li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 9px;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--sage);
+}
+.contact-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.msg-btns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.msg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.92rem;
+  transition: transform 0.28s var(--ease-spring), filter 0.2s ease;
+}
+.msg-btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
+.msg-btn img { width: 20px; height: 20px; border-radius: 4px; }
+.msg-btn--tg { background: var(--tg); }
+.msg-btn--vk { background: var(--vk); }
+.msg-btn--mx { background: var(--mx); }
+
+.qr-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.qr-card img {
+  width: 96px; height: 96px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  padding: 4px;
+  border: 1px solid var(--line);
+  flex-shrink: 0;
+}
+.qr-card b { display: block; font-size: 0.95rem; margin-bottom: 4px; }
+.qr-card span { display: block; font-size: 0.84rem; color: var(--ink-2); }
+
+/* FOOTER (100% light) */
+.foot {
+  padding: 42px 0 52px;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+.foot-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.foot-note {
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Responsive */
+@media (max-width: 1040px) {
+  .hero-grid, .showcase-layout, .contact-box, .menu-grid {
+    grid-template-columns: 1fr;
+  }
+  .cards-grid { grid-template-columns: 1fr; }
+  .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .faq-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .wrap { width: min(100% - 32px, 1240px); }
+  .nav, .hdr-cta, .qr-card, .scroll-thread { display: none; }
+  .burger { display: inline-flex; }
+  .hero { padding: 32px 0 44px; min-height: auto; }
+  .sec-pad { padding: 56px 0; }
+  .hero-facts { grid-template-columns: 1fr; gap: 12px; }
+  .hero-mosaic, .social-grid, .pr-layout, .maps-grid, .steps-grid, .msg-btns {
+    grid-template-columns: 1fr;
+  }
+  .contact-box { padding: 26px 20px; }
+  .hold-btn, .btn-ghost { width: 100%; justify-content: center; }
+  .menu-preview { display: none; }
+  .pcard { padding: 22px; }
+}
+</style>
+</head>
+<body>
+
+<div class="ambient-bg" aria-hidden="true">
+  <div class="ambient-orb ambient-orb--1"></div>
+  <div class="ambient-orb ambient-orb--2"></div>
+  <div class="ambient-orb ambient-orb--3"></div>
+</div>
+
+<!-- Scroll-driven SVG thread (Active Theory / Kovalweb) -->
+<svg class="scroll-thread" viewBox="0 0 1320 900" preserveAspectRatio="none" aria-hidden="true">
+  <path class="track" d="M 38 40 C 38 220, 1282 260, 1282 440 C 1282 620, 38 660, 38 860"/>
+  <path class="active" id="threadPath" d="M 38 40 C 38 220, 1282 260, 1282 440 C 1282 620, 38 660, 38 860"/>
+  <circle class="node" id="node1" cx="38" cy="40" r="4.5"/>
+  <circle class="node" id="node2" cx="1282" cy="440" r="4.5"/>
+  <circle class="node" id="node3" cx="38" cy="860" r="4.5"/>
+</svg>
+
+<header class="hdr" id="siteHeader">
+  <div class="wrap hdr-in">
+    <a class="brand" href="#top" aria-label="KLIQ КЛИК — на главную">
+      <img src="assets/kliq-horizontal.svg" alt="KLIQ КЛИК">
+    </a>
+    <nav class="nav" aria-label="Основное меню">
+      <button class="nav-trigger" id="menuToggle" type="button" aria-expanded="false" aria-controls="menuOverlay">
+        Услуги
+        <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+      </button>
+      <a href="#showcase">Все каналы</a>
+      <a href="#prices">Цены</a>
+      <a href="#how">Как работаем</a>
+      <a href="#contact">Команда KLIQ</a>
+    </nav>
+    <a class="hdr-cta" href="#contact">Разбор за 24 часа</a>
+    <button class="burger" id="burgerBtn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menuOverlay">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Red Collar / 28K Spring Overlay Menu -->
+<div class="menu-overlay" id="menuOverlay" aria-hidden="true">
+  <div class="wrap menu-grid">
+    <div class="menu-list" id="menuList">
+      <a class="menu-item active" href="#showcase" data-preview="search">
+        <span class="menu-item-l"><span class="menu-idx">01</span><span class="menu-title">Яндекс Поиск</span></span>
+        <span class="menu-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="menu-item" href="#showcase" data-preview="social">
+        <span class="menu-item-l"><span class="menu-idx">02</span><span class="menu-title">Соцсети (ВК, Telegram, Дзен)</span></span>
+        <span class="menu-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="menu-item" href="#showcase" data-preview="pr">
+        <span class="menu-item-l"><span class="menu-idx">03</span><span class="menu-title">PR и публикации в СМИ</span></span>
+        <span class="menu-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="menu-item" href="#showcase" data-preview="maps">
+        <span class="menu-item-l"><span class="menu-idx">04</span><span class="menu-title">Яндекс Карты и Авито</span></span>
+        <span class="menu-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="menu-item" href="#prices" data-preview="site">
+        <span class="menu-item-l"><span class="menu-idx">05</span><span class="menu-title">Сайт под ключ</span></span>
+        <span class="menu-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="menu-item" href="#prices" data-preview="turnkey">
+        <span class="menu-item-l"><span class="menu-idx">06</span><span class="menu-title">Маркетинг под ключ</span></span>
+        <span class="menu-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+    <aside class="menu-preview" id="menuPreview" aria-live="polite">
+      <div class="menu-preview-kicker">Живой обзор услуги</div>
+      <h3 id="mpTitle">Яндекс Поиск</h3>
+      <p id="mpDesc">Поднимаем сайт выше конкурентов в органической выдаче за счёт структуры, полезных материалов и регулярных обновлений.</p>
+      <div class="menu-preview-price" id="mpPrice">от 49 900 ₽ / мес</div>
+      <a class="hdr-cta" href="#contact" id="mpCta">Запросить разбор за 24 ч →</a>
+    </aside>
+  </div>
+</div>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1 class="h1">Маркетинг, который <em>бережно растит</em> ваш бизнес</h1>
+      <p class="lead hero-lead">Выводим сайт выше конкурентов в&nbsp;Яндексе, ведём живые соцсети, собираем публикации в&nbsp;СМИ и&nbsp;усиливаем Карты. Сначала бесплатная органика и&nbsp;доверие — потом реклама.</p>
+      <div class="hero-actions">
+        <button class="hold-btn" id="holdCta" type="button">
+          <span class="hold-ring" aria-hidden="true">
+            <svg viewBox="0 0 28 28">
+              <circle class="bg" cx="14" cy="14" r="11"/>
+              <circle class="fg" id="holdCircle" cx="14" cy="14" r="11"/>
+            </svg>
+            <span class="hold-ring-dot">●</span>
+          </span>
+          <span>
+            Получить разбор за 24 часа
+            <span class="hold-hint">Удерживайте или нажмите</span>
+          </span>
+        </button>
+        <a class="btn-ghost" href="#showcase">Смотреть все 4 канала ↓</a>
+      </div>
+      <div class="hero-facts">
+        <div class="hero-fact">
+          <strong>24 часа</strong>
+          <span>Письменный разбор без звонков</span>
+        </div>
+        <div class="hero-fact">
+          <strong>Раз в неделю</strong>
+          <span>Короткий отчёт только фактами</span>
+        </div>
+        <div class="hero-fact">
+          <strong>Вся Россия</strong>
+          <span>Москва и регионы, 100% на русском</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-stage-wrap">
+      <div class="hero-stage tilt-3d" data-tilt="7">
+        <div class="sheen" aria-hidden="true"></div>
+        <div class="hero-stage-top">
+          <span class="stage-title">Четыре канала роста в одной системе</span>
+          <span class="demo-tag">демо</span>
+        </div>
+        <div class="hero-mosaic">
+          <div class="mini-tile">
+            <div class="mini-tile-head">
+              <span class="mini-tile-name">Яндекс Поиск</span>
+              <span class="mini-dot" style="background:var(--sage)"></span>
+            </div>
+            <div class="mini-val" style="color:var(--sage)">#1 ↑</div>
+            <div class="mini-sub">Выше конкурентов в выдаче</div>
+            <div class="mini-bar"><span style="width:88%;background:var(--sage)"></span></div>
+          </div>
+          <div class="mini-tile">
+            <div class="mini-tile-head">
+              <span class="mini-tile-name">Соцсети</span>
+              <span class="mini-dot" style="background:var(--accent)"></span>
+            </div>
+            <div class="mini-val" style="color:var(--accent)">+412</div>
+            <div class="mini-sub">Лайки, репосты, охваты</div>
+            <div class="mini-bar"><span style="width:76%;background:var(--accent)"></span></div>
+          </div>
+          <div class="mini-tile">
+            <div class="mini-tile-head">
+              <span class="mini-tile-name">PR и СМИ</span>
+              <span class="mini-dot" style="background:var(--indigo)"></span>
+            </div>
+            <div class="mini-val" style="color:var(--indigo)">×2,4</div>
+            <div class="mini-sub">Рост узнаваемости бренда</div>
+            <div class="mini-bar"><span style="width:82%;background:var(--indigo)"></span></div>
+          </div>
+          <div class="mini-tile">
+            <div class="mini-tile-head">
+              <span class="mini-tile-name">Карты и Авито</span>
+              <span class="mini-dot" style="background:var(--amber)"></span>
+            </div>
+            <div class="mini-val" style="color:var(--amber)">5,0 ★</div>
+            <div class="mini-sub">Отзывы и маршруты клиентов</div>
+            <div class="mini-bar"><span style="width:92%;background:var(--amber)"></span></div>
+          </div>
+        </div>
+        <div class="hero-stage-foot">
+          <span>Все каналы работают на доверие и заявки</span>
+          <strong>Цель, не обещание</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: 3D INTERACTIVE SHOWCASE OF ALL 4 SERVICES -->
+<section class="sec-pad sec-soft" id="showcase">
+  <div class="wrap">
+    <div class="showcase-head">
+      <div>
+        <h2 class="h2">Показываем весь маркетинг целиком</h2>
+        <p class="lead">Не только Карты — вы видите, как работает каждый из&nbsp;четырёх каналов привлечения и&nbsp;узнаваемости бренда.</p>
+      </div>
+    </div>
+
+    <div class="showcase-layout">
+      <div class="showcase-tabs" role="tablist" aria-label="Каналы маркетинга">
+        <button class="stab active" type="button" role="tab" aria-selected="true" data-scene="search">
+          <div class="stab-top">
+            <span class="stab-title">Яндекс Поиск</span>
+            <span class="stab-num">01 / 04</span>
+          </div>
+          <p class="stab-desc">Ваш сайт постепенно поднимается выше конкурентов по целевым запросам клиентов.</p>
+          <span class="stab-progress"></span>
+        </button>
+
+        <button class="stab" type="button" role="tab" aria-selected="false" data-scene="social">
+          <div class="stab-top">
+            <span class="stab-title">Соцсети</span>
+            <span class="stab-num">02 / 04</span>
+          </div>
+          <p class="stab-desc">Регулярные публикации в ВК, Telegram и Дзене, которые собирают реакции и прогревают к покупке.</p>
+          <span class="stab-progress"></span>
+        </button>
+
+        <button class="stab" type="button" role="tab" aria-selected="false" data-scene="pr">
+          <div class="stab-top">
+            <span class="stab-title">PR и медиа</span>
+            <span class="stab-num">03 / 04</span>
+          </div>
+          <p class="stab-desc">Комментарии и статьи в профильных СМИ — о бренде узнают и начинают искать вас по имени.</p>
+          <span class="stab-progress"></span>
+        </button>
+
+        <button class="stab" type="button" role="tab" aria-selected="false" data-scene="maps">
+          <div class="stab-top">
+            <span class="stab-title">Яндекс Карты и Авито</span>
+            <span class="stab-num">04 / 04</span>
+          </div>
+          <p class="stab-desc">Аккуратная карточка, живые отзывы и понятные объявления приводят клиентов рядом.</p>
+          <span class="stab-progress"></span>
+        </button>
+      </div>
+
+      <div class="showcase-stage tilt-3d" data-tilt="5" id="showcaseStage">
+        <div class="sheen" aria-hidden="true"></div>
+
+        <!-- Pane 1: Yandex Search -->
+        <div class="scene-pane active" data-pane="search">
+          <div class="scene-bar">
+            <span class="scene-bar-title">Органическая выдача · Яндекс Поиск</span>
+            <span class="demo-tag">демо</span>
+          </div>
+          <div class="serp-box">
+            <span>студия дизайна интерьера москва</span>
+            <span class="demo-tag">Найти</span>
+          </div>
+          <div class="serp-list">
+            <div class="serp-row comp-1">
+              <span class="serp-rank">#2</span>
+              <div class="serp-meta">
+                <b>Конкурент А · классическая студия</b>
+                <span>competitor-a.ru</span>
+              </div>
+              <span class="demo-tag">−1 поз.</span>
+            </div>
+            <div class="serp-row comp-2">
+              <span class="serp-rank">#3</span>
+              <div class="serp-meta">
+                <b>Конкурент Б · каталог услуг</b>
+                <span>competitor-b.ru</span>
+              </div>
+              <span class="demo-tag">−1 поз.</span>
+            </div>
+            <div class="serp-row yours">
+              <span class="serp-rank">#1 ↑</span>
+              <div class="serp-meta">
+                <b>Ваш сайт — чистая структура и ответы клиенту</b>
+                <span>vash-brand.ru · органический переход</span>
+              </div>
+              <span class="serp-delta">+184% визитов</span>
+            </div>
+          </div>
+          <div class="scene-foot">
+            <span>Работаем со структурой, текстами и пользой страниц</span>
+            <strong>Рост органики — цель, не обещание</strong>
+          </div>
+        </div>
+
+        <!-- Pane 2: Social Media -->
+        <div class="scene-pane" data-pane="social">
+          <div class="scene-bar">
+            <span class="scene-bar-title">Живые публикации во всех соцсетях</span>
+            <span class="demo-tag">пример</span>
+          </div>
+          <div class="social-grid">
+            <div class="social-post">
+              <div class="social-ch"><img src="assets/logos/vk-app.svg" alt="ВКонтакте">ВКонтакте</div>
+              <div class="social-visual">
+                <div class="sv-line w70"></div>
+                <div class="sv-line"></div>
+                <div class="sv-line w50"></div>
+              </div>
+              <div class="social-copy">Разбор частой ошибки клиента и понятный шаг к заявке.</div>
+              <div class="social-stats">
+                <span>♥ <strong>148</strong></span>
+                <span>↗ 34</span>
+                <span>💬 19</span>
+              </div>
+            </div>
+            <div class="social-post">
+              <div class="social-ch"><img src="assets/logos/telegram-app.svg" alt="Telegram">Telegram</div>
+              <div class="social-visual">
+                <div class="sv-line w85"></div>
+                <div class="sv-line w50"></div>
+                <div class="sv-line"></div>
+              </div>
+              <div class="social-copy">Короткий пост о закулисье работы и реальной пользе услуги.</div>
+              <div class="social-stats">
+                <span>♥ <strong>216</strong></span>
+                <span>↗ 62</span>
+                <span>👁 2,8к</span>
+              </div>
+            </div>
+            <div class="social-post">
+              <div class="social-ch"><img src="assets/logos/dzen.png" alt="Дзен">Дзен</div>
+              <div class="social-visual">
+                <div class="sv-line w50"></div>
+                <div class="sv-line w85"></div>
+                <div class="sv-line w70"></div>
+              </div>
+              <div class="social-copy">Статья-гайд с дочитываниями из рекомендательной ленты.</div>
+              <div class="social-stats">
+                <span>♥ <strong>94</strong></span>
+                <span>↗ 28</span>
+                <span>👁 4,1к</span>
+              </div>
+            </div>
+          </div>
+          <div class="scene-foot">
+            <span>Единый контент-план без «воды» и провалов в графике</span>
+            <strong>Охваты и реакции на виду</strong>
+          </div>
+        </div>
+
+        <!-- Pane 3: PR & Media -->
+        <div class="scene-pane" data-pane="pr">
+          <div class="scene-bar">
+            <span class="scene-bar-title">Упоминания в СМИ и узнаваемость бренда</span>
+            <span class="demo-tag">пример</span>
+          </div>
+          <div class="pr-layout">
+            <div class="pr-feed">
+              <div class="pr-item">
+                <div class="pr-outlet">Деловое издание · комментарий эксперта</div>
+                <div class="pr-headline">«Как выбрать подрядчика и не потерять бюджет на старте»</div>
+              </div>
+              <div class="pr-item">
+                <div class="pr-outlet">Профильный портал · колонка</div>
+                <div class="pr-headline">«Пять признаков качественного сервиса в вашей нише»</div>
+              </div>
+              <div class="pr-item">
+                <div class="pr-outlet">Городской медиа-обзор · подборка</div>
+                <div class="pr-headline">«Компании, которым доверяют клиенты в 2026 году»</div>
+              </div>
+            </div>
+            <div class="pr-chart-card">
+              <div>
+                <div class="demo-tag">Брендовые запросы</div>
+                <div class="pr-metric">+142%</div>
+              </div>
+              <svg class="pr-svg" viewBox="0 0 240 110" aria-hidden="true">
+                <path class="pr-path" d="M 8 96 C 48 92, 72 78, 108 62 C 144 46, 178 36, 232 14"/>
+              </svg>
+              <div class="demo-tag">Люди ищут вас по названию</div>
+            </div>
+          </div>
+          <div class="scene-foot">
+            <span>Системный выход в СМИ без рекламного бюджета</span>
+            <strong>Доверие до первого сообщения</strong>
+          </div>
+        </div>
+
+        <!-- Pane 4: Yandex Maps & Avito -->
+        <div class="scene-pane" data-pane="maps">
+          <div class="scene-bar">
+            <span class="scene-bar-title">Карточка на Яндекс Картах и витрина Авито</span>
+            <span class="demo-tag">демо</span>
+          </div>
+          <div class="maps-grid">
+            <div class="maps-card">
+              <div class="maps-rating">
+                <span class="maps-score">5,0</span>
+                <span class="maps-stars" aria-label="5 из 5">★★★★★</span>
+              </div>
+              <div class="maps-pin-stage">
+                <div class="maps-pin-ring">
+                  <div class="maps-pin-core">№1</div>
+                </div>
+              </div>
+              <div class="demo-tag">+64 построения маршрута за месяц</div>
+            </div>
+            <div class="review-stack">
+              <div class="rev-item">
+                <b>Отзыв клиента · 5 ★</b>
+                «Быстро нашли по Картам, всё понятно по ценам ещё до обращения. Рекомендую.»
+              </div>
+              <div class="rev-item">
+                <b>Авито · объявление в топе</b>
+                Аккуратные фото, честный заголовок и понятный ответ в чате за 5 минут.
+              </div>
+            </div>
+          </div>
+          <div class="scene-foot">
+            <span>Приводим тёплых клиентов, которые уже ищут услугу рядом</span>
+            <strong>Оформление и регулярные обновления</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: SERVICES & PRICES — STRICTLY 4 ELEMENTS PER CARD -->
+<section class="sec-pad" id="prices">
+  <div class="wrap">
+    <div class="cards-head">
+      <div>
+        <h2 class="h2">Услуги и честные цены</h2>
+        <p class="lead">Три понятных формата работы. Без скрытых доплат и смешивания разных услуг под одной минимальной ценой.</p>
+      </div>
+    </div>
+
+    <div class="cards-grid">
+      <!-- Card 1 -->
+      <article class="pcard tilt-3d" data-tilt="5">
+        <div class="sheen" aria-hidden="true"></div>
+        <h3 class="pcard-title">1 канал на выбор</h3>
+        <p class="pcard-line">Соцсети или выход в&nbsp;Яндекс Поиск — фокус на&nbsp;одном источнике заявок.</p>
+        <div class="pcard-scene" aria-hidden="true">
+          <div class="c1-switch">
+            <span class="c1-opt on">Соцсети</span>
+            <span class="c1-opt">или Яндекс Поиск</span>
+          </div>
+          <div class="c1-bars">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="c1-cap">
+            <span>Старт</span>
+            <span>Стабильный ритм · демо</span>
+          </div>
+        </div>
+        <div class="pcard-foot">
+          <div class="pcard-price">от 49 900 ₽ <small>/ мес</small></div>
+          <a class="pcard-btn" href="#contact">Обсудить канал →</a>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="pcard tilt-3d" data-tilt="5">
+        <div class="sheen" aria-hidden="true"></div>
+        <h3 class="pcard-title">Сайт под ключ</h3>
+        <p class="pcard-line">Продающий сайт для&nbsp;компьютера и&nbsp;телефона — готов к&nbsp;Яндексу.</p>
+        <div class="pcard-scene" aria-hidden="true">
+          <div class="c2-stage">
+            <div class="c2-desk">
+              <div class="c2-dots"><i></i><i></i><i></i></div>
+              <div class="c2-hero-block"><b></b><span></span></div>
+              <div class="c2-cols"><div></div><div></div></div>
+            </div>
+            <div class="c2-mob">
+              <div class="c2-mob-top"></div>
+              <div class="c2-mob-row"></div>
+              <div class="c2-mob-row"></div>
+              <div class="c2-mob-cta"></div>
+            </div>
+            <i class="c2-cursor"></i>
+          </div>
+        </div>
+        <div class="pcard-foot">
+          <div class="pcard-price">от 150 000 ₽</div>
+          <a class="pcard-btn" href="#contact">Заказать сайт →</a>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="pcard pcard--main tilt-3d" data-tilt="5">
+        <div class="sheen" aria-hidden="true"></div>
+        <h3 class="pcard-title">Маркетинг под ключ</h3>
+        <p class="pcard-line">Все каналы в&nbsp;одной системе — заявки сходятся в&nbsp;одно место.</p>
+        <div class="pcard-scene" aria-hidden="true">
+          <div class="c3-flow">
+            <div class="c3-nodes">
+              <span class="c3-node"><i style="background:var(--accent)"></i>Яндекс Поиск</span>
+              <span class="c3-node"><i style="background:var(--sage)"></i>Соцсети</span>
+              <span class="c3-node"><i style="background:var(--tg)"></i>PR и СМИ</span>
+              <span class="c3-node"><i style="background:var(--vk)"></i>Карты</span>
+            </div>
+            <svg class="c3-svg" viewBox="0 0 48 150"><path d="M0 18 C 30 18, 20 75, 48 75"/><path d="M0 56 C 30 56, 20 75, 48 75"/><path d="M0 94 C 30 94, 20 75, 48 75"/><path d="M0 132 C 30 132, 20 75, 48 75"/></svg>
+            <div class="c3-hub"><strong>1 поток</strong><span>заявок · демо</span></div>
+          </div>
+        </div>
+        <div class="pcard-foot">
+          <div class="pcard-price">от 108 900 ₽ <small>/ мес</small></div>
+          <a class="pcard-btn" href="#contact">Получить план →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec-pad sec-soft" id="how">
+  <div class="wrap">
+    <h2 class="h2">Как мы работаем</h2>
+    <div class="steps-grid">
+      <div class="step-card"><div class="step-num">01</div><h3>Разбор за 24 часа</h3><p>Бесплатно смотрим соцсети, сайт и Карты. Показываем, где теряются клиенты.</p></div>
+      <div class="step-card"><div class="step-num">02</div><h3>Ясный план</h3><p>Понятные шаги и объём работ до старта.</p></div>
+      <div class="step-card"><div class="step-num">03</div><h3>Работа по плану</h3><p>Всё письменно, без лишних созвонов.</p></div>
+      <div class="step-card"><div class="step-num">04</div><h3>Отчёт раз в неделю</h3><p>Простыми словами: что сделано и что дальше.</p></div>
+    </div>
+    <div class="honest-note"><span><strong>Сначала органика,</strong> потом реклама — только если есть бюджет.</span><a class="pcard-btn" style="width:auto" href="#contact">Получить разбор →</a></div>
+  </div>
+</section>
+
+<section class="sec-pad" id="faq">
+  <div class="wrap">
+    <h2 class="h2">Частые вопросы</h2>
+    <div class="faq-list">
+      <details class="faq-item"><summary>Сколько стоит разбор?</summary><p>Разбор бесплатный, ответ — в течение 24 часов.</p></details>
+      <details class="faq-item"><summary>Нужны ли созвоны?</summary><p>Нет, работаем письменно в мессенджере. Созвон — только когда нужно что-то заключать.</p></details>
+      <details class="faq-item"><summary>Нужен ли рекламный бюджет?</summary><p>Нет. Начинаем с бесплатной органики, рекламу подключаем по желанию.</p></details>
+      <details class="faq-item"><summary>Есть ли скрытые доплаты?</summary><p>Нет. Каждая цена соответствует своей услуге.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec-pad sec-soft" id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <div>
+        <h2 class="h2">Получите бесплатный разбор</h2>
+        <ul class="contact-list"><li>Ответ в течение 24 часов</li><li>Письменно, без звонков</li><li>План шагов под ваш бизнес</li></ul>
+      </div>
+      <div class="contact-right">
+        <div class="msg-btns">
+          <a class="msg-btn msg-btn--tg" href="#contact"><img src="assets/logos/telegram-app.svg" alt="">Telegram</a>
+          <a class="msg-btn msg-btn--vk" href="#contact"><img src="assets/logos/vk-app.svg" alt="">ВКонтакте</a>
+          <a class="msg-btn msg-btn--mx" href="#contact"><img src="assets/logos/max.png" alt="">MAX</a>
+        </div>
+        <div class="qr-card"><img src="assets/qr-telegram.png" alt="QR Telegram"><div><b>Наведите камеру</b><span>и напишите в Telegram</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <img src="assets/kliq-horizontal.svg" alt="KLIQ КЛИК" style="height:28px">
+    <span class="foot-note">© 2026 KLIQ · Маркетинг по всей России</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+  var overlay=$('#menuOverlay'), toggles=[$('#menuToggle'),$('#burgerBtn')].filter(Boolean);
+  function setMenu(open){ if(!overlay) return; overlay.classList.toggle('open',open); overlay.setAttribute('aria-hidden',String(!open)); toggles.forEach(function(t){t.setAttribute('aria-expanded',String(open))}); }
+  toggles.forEach(function(t){ t.addEventListener('click',function(){ setMenu(!overlay.classList.contains('open')); }); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') setMenu(false); });
+  var P={search:['Яндекс Поиск','Поднимаем сайт выше конкурентов в органической выдаче.','от 49 900 ₽ / мес'],social:['Соцсети','Живые ВК, Telegram и Дзен по графику.','от 49 900 ₽ / мес'],pr:['PR и публикации в СМИ','Голос бренда в отраслевых медиа.','цена по запросу'],maps:['Яндекс Карты и Авито','Карточка, отзывы и объявления, которые находят.','цена по запросу'],site:['Сайт под ключ','Продающий сайт для компьютера и телефона.','от 150 000 ₽'],turnkey:['Маркетинг под ключ','Все каналы в одной системе.','от 108 900 ₽ / мес']};
+  $$('.menu-item').forEach(function(a){
+    a.addEventListener('mouseenter',function(){ var d=P[a.dataset.preview]; if(!d) return; $$('.menu-item').forEach(function(x){x.classList.toggle('active',x===a)}); $('#mpTitle').textContent=d[0]; $('#mpDesc').textContent=d[1]; $('#mpPrice').textContent=d[2]; });
+    a.addEventListener('click',function(){ setMenu(false); });
+  });
+  $$('.stab').forEach(function(b){ b.addEventListener('click',function(){ var s=b.dataset.scene; $$('.stab').forEach(function(x){var on=x===b; x.classList.toggle('active',on); x.setAttribute('aria-selected',String(on));}); $$('.scene-pane').forEach(function(p){p.classList.toggle('active',p.dataset.pane===s)}); }); });
+  if(window.matchMedia('(hover:hover)').matches){
+    $$('.tilt-3d').forEach(function(el){ var m=+el.dataset.tilt||5;
+      el.addEventListener('mousemove',function(e){ var r=el.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height; el.style.transform='rotateX('+((0.5-y)*m)+'deg) rotateY('+((x-0.5)*m)+'deg)'; el.style.setProperty('--mx',x*100+'%'); el.style.setProperty('--my',y*100+'%'); });
+      el.addEventListener('mouseleave',function(){ el.style.transform=''; });
+    });
+  }
+  var hb=$('#holdCta'), hc=$('#holdCircle'), L=69.115, t0=0, raf=0;
+  function go(){ hb.classList.add('is-done'); var c=$('#contact'); if(c) c.scrollIntoView({behavior:'smooth'}); }
+  if(hb&&hc){
+    function step(ts){ var p=Math.min((ts-t0)/700,1); hc.style.strokeDashoffset=L*(1-p); if(p<1) raf=requestAnimationFrame(step); else go(); }
+    hb.addEventListener('pointerdown',function(){ hb.classList.add('is-holding'); t0=performance.now(); raf=requestAnimationFrame(step); });
+    ['pointerup','pointerleave','pointercancel'].forEach(function(ev){ hb.addEventListener(ev,function(){ cancelAnimationFrame(raf); hb.classList.remove('is-holding'); hc.style.strokeDashoffset=L; }); });
+    hb.addEventListener('click',go);
+  }
+  var path=$('#threadPath'), hdr=$('#siteHeader'), last=0;
+  var len=path&&path.getTotalLength?path.getTotalLength():0;
+  if(path){ path.style.strokeDasharray=len; path.style.strokeDashoffset=len; }
+  function onScroll(){ var y=window.scrollY, max=document.documentElement.scrollHeight-innerHeight, p=max>0?y/max:0;
+    if(path){ path.style.strokeDashoffset=len*(1-p); ['node1','node2','node3'].forEach(function(id,i){ var n=document.getElementById(id); if(n) n.classList.toggle('lit',p>=i/2-0.001); }); }
+    if(hdr){ hdr.classList.toggle('is-hidden',y>last&&y>200&&!(overlay&&overlay.classList.contains('open'))); } last=y; }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+})();
+</script>
+</body>
+</html>

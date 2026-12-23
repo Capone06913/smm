@@ -1,0 +1,180 @@
+/* «Услуги и цены» (?prices=2 «Дуга», 3 «Панели» — по умолчанию).
+   Один общий блок ближе к концу. У каждой услуги одинаковый набор: метка, название, одна фраза, цена «от».
+   «Маркетинг под ключ» — оранжевый, с бейджем «Главное». Живые сцены услуг — в price-scenes.css. */
+#offer .pr{display:flex;flex-direction:column;min-height:0}
+#offer .pr-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 32px;flex-wrap:wrap}
+#offer .pr-hd .h2{margin:0}
+#offer .pr-sub{max-width:25em;margin:0 0 .3em}
+#offer .pr-sub .lead{margin:0;max-width:none}
+#offer .pr-sub .pr-note{margin-top:6px}
+#offer .pr-stage{position:relative;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;margin-top:clamp(14px,calc(2.4vh / var(--z,1)),28px)}
+#offer .pr-ft{display:flex;align-items:center;justify-content:flex-start;gap:10px 24px;flex-wrap:wrap;margin-top:clamp(12px,calc(2.2vh / var(--z,1)),26px)}
+#offer .pr-note{margin:0;font:500 13px/1.35 Inter,sans-serif;color:#7a7d83}
+#offer .pr-btns{display:flex;gap:12px;flex-wrap:wrap}
+#offer .pr-btns .btn{padding:13px 20px;font-size:15px}
+#offer .pr-calc{background:#fff}
+#offer .c-or{--c:var(--or);--ct:#fff}
+#offer .c-bl{--c:var(--bl);--ct:#fff}
+#offer .c-wh{--c:#fff;--ct:var(--ink)}
+#offer .c-ink{--c:var(--ink);--ct:#fff}
+#offer .pr-ex{
+  display:inline-block;margin-left:8px;padding:4px 7px 5px;border:1.5px dashed rgba(12,13,15,.35);border-radius:6px;
+  font:700 11px/1 Inter,sans-serif;font-style:normal;letter-spacing:.04em;color:#6B6E75;white-space:nowrap;vertical-align:middle;
+}
+#offer .pr-badge{
+  display:inline-block;flex:none;width:max-content;padding:5px 9px 6px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--or);
+  font:800 12px/1 Montserrat,sans-serif;letter-spacing:.01em;white-space:nowrap;box-shadow:2px 2px 0 var(--ink);
+}
+#offer h3{margin:0;font-family:Montserrat,sans-serif;font-weight:900;letter-spacing:-.02em}
+/* у сайта есть общие .f2, .f3 (плашки героя) со смещениями — здесь они не нужны */
+#offer .f2,#offer .f3{inset:auto;animation:none}
+/* оранжевая заливка «Маркетинга под ключ» и проходящий по ней свет */
+#offer .f2-c.main .f2-f,#offer .f3-p.main{background:linear-gradient(160deg,#FF7A2E,#FF5B02 55%,#F24E00);color:#fff}
+#offer .f2-c.main .f2-f:after,#offer .f3-p.main:after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.3) 45%,transparent 60%);background-size:260% 100%;
+  animation:prsheen 5.5s ease-in-out infinite;
+}
+@keyframes prsheen{0%,55%{background-position:120% 0}100%{background-position:-60% 0}}
+#offer .main .pr-ex{color:#fff;border-color:rgba(255,255,255,.65)}
+
+/* ---------- 2 «Дуга» ----------
+   Карточки стоят по дуге; JS раскладывает их пружинами. Тень (.f2-sh), блик (.f2-gl) и проход света (.f2-sw)
+   двигаются только трансформацией и прозрачностью. */
+#offer .f2{height:100%;display:flex;flex-direction:column}
+#offer .f2-row{position:relative;flex:1 1 auto;min-height:0}
+#offer .f2-c{position:absolute;left:0;top:0;box-sizing:border-box;outline:0;cursor:pointer;transform-origin:50% 92%}
+#offer .f2-sh{position:absolute;z-index:-1;left:-14%;right:-14%;top:4%;bottom:-16%;background:radial-gradient(closest-side,rgba(12,13,15,.42),rgba(12,13,15,.2) 52%,rgba(12,13,15,.06) 78%,rgba(12,13,15,0));will-change:transform,opacity}
+#offer .f2-c.main .f2-sh{background:radial-gradient(closest-side,rgba(214,64,0,.5),rgba(214,64,0,.24) 52%,rgba(214,64,0,.07) 78%,rgba(214,64,0,0))}
+#offer .f2-f{
+  position:relative;box-sizing:border-box;height:100%;display:flex;flex-direction:column;align-items:flex-start;
+  padding:clamp(12px,calc(1.8vh / var(--z,1)),16px) 14px clamp(12px,calc(1.8vh / var(--z,1)),16px);
+  border:2.5px solid var(--ink);border-radius:22px;background:linear-gradient(180deg,#fff,#F7F2EA);box-shadow:4px 4px 0 var(--ink);
+}
+#offer .f2-c.on .f2-f{box-shadow:6px 6px 0 var(--ink)}
+#offer .f2-c:focus-visible .f2-f{box-shadow:4px 4px 0 var(--ink),0 0 0 4px var(--bl)}
+#offer .f2-clip{position:absolute;z-index:3;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+#offer .f2-gl{position:absolute;left:0;top:0;width:150%;aspect-ratio:1;margin:-75% 0 0 -75%;opacity:0;
+  background:radial-gradient(closest-side,rgba(255,255,255,.62),rgba(255,240,228,.22) 45%,rgba(255,255,255,0) 72%)}
+#offer .f2-c.main .f2-gl{background:radial-gradient(closest-side,rgba(255,255,255,.5),rgba(255,255,255,.12) 45%,rgba(255,255,255,0) 72%)}
+#offer .f2-sw{position:absolute;top:-10%;bottom:-10%;left:0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(-160%) skewX(-16deg)}
+#offer .f2-top{display:flex;align-items:center;flex-wrap:wrap;gap:6px;width:100%}
+#offer .f2-tg{display:inline-block;padding:5px 9px;border-radius:999px;background:rgba(12,13,15,.06);font:700 12px/1.15 Inter,sans-serif;color:#55585E;white-space:nowrap}
+#offer .f2-c.main .f2-tg{background:rgba(255,255,255,.2);color:#fff}
+#offer .f2-sc{position:relative;width:100%;flex:1 1 auto;min-height:64px;margin:clamp(8px,calc(1.4vh / var(--z,1)),12px) 0}
+#offer .f2-f > h3{font-size:clamp(17px,calc(2.4vh / var(--z,1)),20px);line-height:1.08}
+#offer .f2-f > p{margin:6px 0 0;font:500 13px/1.35 Inter,sans-serif;color:#3d4046}
+#offer .f2-c.main .f2-f > p{color:#fff}
+#offer .f2.f2-short .f2-f > p{display:none}
+#offer .f2-pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px;margin-top:clamp(8px,calc(1.2vh / var(--z,1)),12px)}
+#offer .f2-pr small{font:800 13px/1 Montserrat,sans-serif;color:var(--mut)}
+#offer .f2-pr b{font:900 clamp(20px,calc(2.8vh / var(--z,1)),24px)/1 Montserrat,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+#offer .f2-m{flex-basis:100%;display:flex;align-items:center;gap:6px;min-height:20px;font:700 13px/1 Inter,sans-serif;color:var(--mut)}
+#offer .f2-m i{font-style:normal}
+#offer .f2-m .pr-ex{margin-left:0}
+#offer .f2-c.main .f2-pr small,#offer .f2-c.main .f2-m{color:rgba(255,255,255,.88)}
+#offer .f2-nav{display:none}
+
+/* ---------- 3 «Панели» ----------
+   Ряд панелей; выбранная раскрывается на пружине, в ней — живая сцена услуги. На телефоне — раскрывающийся список. */
+#offer .f3{display:flex;gap:clamp(8px,1vw,12px);height:100%;max-height:410px}
+#offer .f3-p{
+  position:relative;flex:1 1 0;min-width:0;overflow:hidden;border:2.5px solid var(--ink);border-radius:22px;background:#EFE9DF;
+  padding:clamp(14px,calc(2.2vh / var(--z,1)),22px) clamp(14px,1.4vw,20px);cursor:pointer;outline:0;
+  box-shadow:4px 4px 0 var(--ink);transition:background-color .35s;will-change:transform,flex-grow;
+}
+#offer .f3-p.on{background:#fff;cursor:default}
+#offer .f3-p.main.on{background:linear-gradient(160deg,#FF7A2E,#FF5B02 55%,#F24E00)}
+#offer .f3-p:before{
+  content:"";position:absolute;right:-30%;top:-45%;width:90%;aspect-ratio:1;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,var(--c),transparent);opacity:0;transition:opacity .45s;
+}
+#offer .f3-p.c-wh:before{background:radial-gradient(closest-side,rgba(12,13,15,.3),transparent)}
+#offer .f3-p.main:before{background:radial-gradient(closest-side,rgba(255,255,255,.7),transparent)}
+#offer .f3-p.on:before{opacity:.16}
+#offer .f3-p:focus-visible{box-shadow:4px 4px 0 var(--ink),0 0 0 4px var(--bl)}
+#offer .f3-s{position:absolute;inset:clamp(14px,calc(2.2vh / var(--z,1)),22px) clamp(14px,1.4vw,20px);display:flex;flex-direction:column;gap:10px}
+#offer .f3-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:26px}
+#offer .f3-dot{width:14px;height:14px;border-radius:50%;background:var(--c);border:2px solid var(--ink)}
+#offer .f3-p.main .f3-dot{background:#fff}
+#offer .f3-s h3{font-size:clamp(16px,calc(2.3vh / var(--z,1)),19px);line-height:1.1}
+#offer .f3-tg{font:600 13px/1.3 Inter,sans-serif;color:#6B6E75}
+#offer .f3-v{margin-top:auto;display:flex;flex-direction:column;gap:2px;font:900 clamp(16px,calc(2.3vh / var(--z,1)),19px)/1.05 Montserrat,sans-serif;white-space:nowrap}
+#offer .f3-v small{font:800 12px/1 Montserrat,sans-serif;color:var(--mut)}
+#offer .f3-p.main .f3-tg,#offer .f3-p.main .f3-v small{color:rgba(255,255,255,.88)}
+#offer .f3-x{position:absolute;left:clamp(14px,1.4vw,20px);bottom:clamp(14px,calc(2.2vh / var(--z,1)),22px);top:clamp(14px,calc(2.2vh / var(--z,1)),22px);display:flex;flex-direction:column;transform-origin:0 100%}
+#offer .f3-sc{position:relative;flex:1 1 auto;min-height:0;margin-bottom:clamp(10px,calc(1.8vh / var(--z,1)),18px);transform-origin:50% 100%}
+#offer .f3-tx{display:flex;flex-direction:column;align-items:flex-start}
+#offer .f3-th{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
+#offer .f3-t2{display:inline-block;padding:4px 8px 5px;border-radius:999px;background:rgba(12,13,15,.06);font:700 12px/1.15 Inter,sans-serif;color:#55585E;white-space:nowrap}
+#offer .f3-th h3{font-size:clamp(22px,calc(3.3vh / var(--z,1)),30px);line-height:1.04}
+#offer .f3-tx > p{margin:6px 0 0;font:500 clamp(13px,calc(1.8vh / var(--z,1)),16px)/1.35 Inter,sans-serif;color:#3d4046;max-width:26em}
+#offer .f3-p.main .f3-tx > p{color:#fff}
+#offer .f3-pr{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 6px;margin-top:clamp(6px,calc(1.4vh / var(--z,1)),14px)}
+#offer .f3-pr small{font:800 15px/1 Montserrat,sans-serif;color:var(--mut)}
+#offer .f3-pr b{font:900 clamp(26px,calc(4.4vh / var(--z,1)),40px)/1 Montserrat,sans-serif;letter-spacing:-.03em;white-space:nowrap;color:var(--ink)}
+#offer .f3-p.c-bl .f3-pr b{color:var(--bl)}
+#offer .f3-p.main .f3-pr b{color:#fff}
+#offer .f3-m{display:inline-flex;align-items:center;font:700 14px/1 Inter,sans-serif;color:var(--mut)}
+#offer .f3-m i{font-style:normal}
+#offer .f3-p.main .f3-pr small,#offer .f3-p.main .f3-m{color:rgba(255,255,255,.88)}
+
+@media (prefers-reduced-motion:reduce){
+  #offer .f2-c.main .f2-f:after,#offer .f3-p.main:after{animation:none;opacity:0}
+}
+
+/* переключатель формата цен для превью */
+.prswitch{
+  position:fixed;right:14px;bottom:110px;z-index:60;display:flex;align-items:center;gap:4px;
+  padding:5px 6px 5px 12px;background:#fff;border:2px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink);
+}
+.prswitch span{font:800 11px/1 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-right:4px}
+.prswitch button{width:30px;height:30px;border:0;border-radius:50%;background:transparent;font:800 14px/1 Montserrat,sans-serif;cursor:pointer;color:var(--ink)}
+.prswitch button.on{background:var(--ink);color:#fff}
+.pdock{position:fixed;right:14px;bottom:14px;z-index:60;display:flex;align-items:center;gap:8px}
+.pdock > .prswitch,.pdock > .flowswitch,.pdock > .pswitch{position:static}
+
+@media (min-width:1024px){
+  body.home > section#offer.sec > .wrap.pr{height:100%;box-sizing:border-box}
+}
+@media (max-width:1023px){
+  .prswitch{right:10px;bottom:102px}
+  .pdock{right:10px;bottom:10px;flex-direction:column;align-items:flex-end;gap:6px}
+  #offer .pr-hd{gap:10px}
+  #offer .pr-stage{margin-top:16px;flex:none}
+  #offer .pr-ft{flex-direction:column;align-items:stretch;gap:12px}
+  #offer .pr-btns{flex-direction:column}
+  #offer .pr-btns .btn{width:100%;box-sizing:border-box}
+
+  /* «Дуга» на телефоне: стопка, верхняя карточка — целиком на ширину экрана; улетающая карточка не даёт прокрутки вбок */
+  body.home > section#offer{overflow-x:clip}
+  #offer .f2{height:auto}
+  #offer .f2-row{flex:none}
+  #offer .f2-c{touch-action:pan-y;transform-origin:50% 0}
+  #offer .f2-f{padding:16px;border-radius:20px}
+  #offer .f2-sc{flex:none;height:auto;aspect-ratio:200/120;margin:14px 0}
+  #offer .f2-f > h3{font-size:22px}
+  #offer .f2-f > p{font-size:14px}
+  #offer .f2-pr b{font-size:26px}
+  #offer .f2-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:14px}
+  #offer .f2-ar{width:42px;height:42px;padding:0;border:2px solid var(--ink);border-radius:50%;background:#fff;box-shadow:2px 2px 0 var(--ink);font:800 17px/1 Montserrat,sans-serif;color:var(--ink);cursor:pointer}
+  #offer .f2-ar:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+  #offer .f2-dots{display:flex;align-items:center;gap:7px}
+  #offer .f2-dots button{width:8px;height:8px;padding:0;border:0;border-radius:4px;background:rgba(12,13,15,.2);cursor:pointer;transition:width .3s,background-color .3s}
+  #offer .f2-dots button.on{width:22px;background:var(--ink)}
+
+  #offer .f3{flex-direction:column;gap:10px;height:auto;max-height:none}
+  #offer .f3-p{flex:none;padding:14px 16px;border-radius:18px;box-shadow:3px 3px 0 var(--ink)}
+  #offer .f3-tg,#offer .f3-hd .pr-badge{display:none}
+  #offer .f3-hd{min-height:0}
+  #offer .f3-s{position:static;flex-direction:row;align-items:center;gap:10px}
+  #offer .f3-s h3{font-size:17px;flex:1}
+  #offer .f3-v{margin:0;flex-direction:row;align-items:baseline;gap:4px;font-size:16px}
+  #offer .f3-x{position:static;height:0;overflow:hidden;width:auto !important}
+  #offer .f3-sc{flex:none;height:auto;aspect-ratio:360/220;margin:14px 0 12px}
+  #offer .f3-th h3{display:none}
+  #offer .f3-th{margin-bottom:8px}
+  #offer .f3-th:empty{display:none}
+  #offer .f3-tx > p{margin:0;font-size:15px}
+  #offer .f3-pr b{font-size:32px}
+}

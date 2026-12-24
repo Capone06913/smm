@@ -1,0 +1,51 @@
+/* Масштаб главной на ПК: при зуме браузера 100% страница выглядит как раньше на 125%.
+   Увеличение через zoom по элементам, а не на html: скрипты блоков (офис, змейка, проблемы)
+   меряют страницу в обычных px. Значения vh/vw внутри увеличенных блоков делятся на --z
+   (см. fit-viewport.css, v3.css), иначе zoom увеличил бы и их. */
+
+@media (min-width:1024px){
+  body.home{
+    --zh:1.25;
+    --zs:1.375;
+    /* шапка 72px × 1.25 + рамка 3px (толщина рамки при zoom округляется вниз) */
+    --hdr:93px;
+    --slot:calc((100svh - var(--hdr)) / var(--zs));
+  }
+
+  body.home .hdr{zoom:var(--zh);--z:var(--zh)}
+  body.home .hdr > .wrap{height:72px;padding:0 28px}
+  body.home .hdr .logo img.bb{height:33px}
+  body.home .hdr .nav{gap:24px}
+  body.home .hdr .tools{gap:16px}
+  body.home .hdr .btn{padding:12px 18px}
+
+  body.home .hero{zoom:var(--zh);--z:var(--zh);height:calc((100svh - var(--hdr)) / var(--zh))}
+
+  body.home > section.sec:not(.kof-sec):not(#problems),
+  body.home > footer.foot{zoom:var(--zs);--z:var(--zs)}
+  body.home > section#problems{--z:1}
+  /* змейка с курсором идёт в 26–52px от края экрана: контент начинается дальше */
+  body.home > section.sec:not(.kof-sec):not(#problems) > .wrap,
+  body.home > footer.foot > .wrap{padding:0 56px}
+
+  /* офис: сцена считает раскладку по своей ширине в px, поэтому сама не увеличивается;
+     крупнее становится колонка с заголовком и кнопкой */
+  body.home > section.kof-sec{--z:1}
+  body.home > section.kof-sec > .wrap{
+    grid-template-columns:clamp(300px,24vw,440px) minmax(0,1fr);
+    padding-left:max(66px,calc(3vw + 24px));
+    padding-right:24px;
+  }
+  body.home > section.kof-sec .kof-cta .btn{padding:12px 16px;font-size:14px}
+  body.home > section.kof-sec > .wrap > .h2,
+  body.home > section.kof-sec > .wrap > .lead,
+  body.home > section.kof-sec > .wrap > .kof-note,
+  body.home > section.kof-sec > .wrap > .kof-cta{zoom:var(--zs);--z:var(--zs)}
+  body.home > section.kof-sec .kof-cta p{font-size:clamp(14px,calc(1.05vw / var(--z,1)),16px)}
+}
+
+/* «Бесплатный разбор» в шапке: на крупной шапке не помещается в одну строку рядом с меню,
+   кнопка расчёта и блок разбора внизу остаются */
+@media (min-width:1024px) and (max-width:1599px){
+  body.home .hdr .tl{display:none}
+}

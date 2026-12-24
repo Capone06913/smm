@@ -361,9 +361,9 @@
     });
 
     if('IntersectionObserver' in window){
-      new IntersectionObserver(function(es){ visible = es[0].isIntersecting; if(visible) kick(); }, { threshold: 0.25 }).observe(sec);
+      new IntersectionObserver(function(es){ visible = es[0].isIntersecting; if(visible) kick(); else if(mod){ mod.frame(0, performance.now()/1000, 1/60); } }, { threshold: 0.2 }).observe(sec);
     }
-    window.addEventListener('scroll', kick, {passive: true});
+    /* Автономный цикл управляется IntersectionObserver без конфликта со скроллом */
     var rt;
     function relayout(){ if(mod){ mod.layout(); mod.frame(cur, performance.now()/1000, 1/60); } kick(); }
     window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(relayout, 120); });

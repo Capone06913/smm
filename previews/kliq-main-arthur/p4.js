@@ -171,7 +171,7 @@
     function frame(p0, t, dt){
       if(!A.length) return;
       var live = !K.reduce;
-      if(inViewport25() && live) cycT += dt;
+      var inV = inViewport25(); if(inV && live) cycT += dt; else if(!inV && live && cycT > 0){ cycT = 0; qs = 0; }
       ptr.vx *= Math.pow(.02, dt); ptr.vy *= Math.pow(.02, dt);
       var qt = scene();
       if(qs < 0 || !live || !onScreen()) qs = qt;

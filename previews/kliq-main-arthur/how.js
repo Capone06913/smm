@@ -55,12 +55,16 @@
   function idle(n){ return n ? (rest || restOf(n - 1)) : home; }
   var inView = false, howCyc = 0;
   function visible(){ return inView; }
+  /* Полный обратимый цикл: шаги 1→2→3→4 открываются (по 1.1с), пауза на чтение 3.2с,
+     затем курсор плавно закрывает шаги обратно 4→3→2→1→0 (по 0.85с) без сбоев и залипаний. */
   function target(){
     if(K.reduce) return N;
-    var STEP = 1.35, HOLD = 2.8, RESET = 0.9, TOT = N * STEP + HOLD + RESET;
+    var FWD = 1.1, HOLD = 3.2, REV = 0.85, PAUSE0 = 0.6;
+    var tFwd = N * FWD, tHold = tFwd + HOLD, tRev = tHold + N * REV, TOT = tRev + PAUSE0;
     var c = howCyc % TOT;
-    if(c < N * STEP) return Math.min(N, Math.floor(c / STEP) + 1);
-    if(c < N * STEP + HOLD) return N;
+    if(c < tFwd) return Math.min(N, Math.floor(c / FWD) + 1);
+    if(c < tHold) return N;
+    if(c < tRev) return Math.max(0, N - 1 - Math.floor((c - tHold) / REV));
     return 0;
   }
 
@@ -222,7 +226,18 @@
   function kick(){ if(!raf) raf = requestAnimationFrame(tick); }
   function relayout(){ layout(); fresh = !visible(); kick(); }
   var rt, lastH = sec.offsetHeight;
-  if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ inView = !!(es[0] && es[0].isIntersecting); if(inView){ lastT = 0; kick(); } }, { threshold: 0.25 }).observe(sec); } else { inView = true; }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      var nowIn = !!(es[0] && es[0].isIntersecting);
+      if(nowIn && !inView){
+        inView = true; howCyc = 0; want = 0; fresh = true; lastT = 0;
+        snap(); render(0); kick();
+      } else if(!nowIn && inView){
+        inView = false; howCyc = 0; want = 0; busy = null;
+        snap(); render(0);
+      }
+    }, { threshold: 0.2 }).observe(sec);
+  } else { inView = true; }
   window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(relayout, 120); });
   layout();
   kick();

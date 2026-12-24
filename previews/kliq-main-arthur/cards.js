@@ -333,87 +333,136 @@
   function q1(c, s){ return c.querySelector(s); }
   function qAll(c, s){ return [].slice.call(c.querySelectorAll(s)); }
 
+  /* Сцена 4: Яндекс Карты — маршрут, пульсирующий пин 5,0★, смена отзывов и счётчик маршрутов */
   function scene4(c){
-    var pin = q1(c, '.p4m-pin'), pulse = q1(c, '.p4m-pulse'), rev = q1(c, '.p4m-rev');
-    var stat = q1(c, '.p4m-stat strong'), rPath = q1(c, '.p4m-rpath');
-    return { L: 6.4, demo: 3.4, frame: function(t){
-      var cyc = t % 6.4;
-      var bounce = Math.sin(cyc * Math.PI * 1.25) * 4;
-      if(pin) setTx(pin, 'translate3d(0,' + f(-Math.abs(bounce)) + 'px,0) scale(' + f(1 + Math.max(0, Math.sin(cyc * 2.4)) * 0.05) + ')');
-      var pq = (cyc % 2.1) / 2.1;
-      if(pulse){ setTx(pulse, 'scale(' + f(0.8 + pq * 3.4) + ')'); setOp(pulse, Math.max(0, 1 - pq)); }
-      var rv = cl((cyc - 0.8) / 0.55) * (1 - cl((cyc - 5.5) / 0.55));
-      if(rev){ setTx(rev, 'translate3d(0,' + f((1 - out(rv)) * -12) + 'px,0)'); setOp(rev, out(rv)); }
-      if(rPath){
-        var dash = cl((cyc - 0.3) / 1.4);
-        rPath.style.strokeDashoffset = f(260 * (1 - out(dash)));
+    var pin = q1(c, '.ym-pin'), p1 = q1(c, '.ym-p1'), p2 = q1(c, '.ym-p2');
+    var rev = q1(c, '.ym-rev'), revTx = q1(c, '.ym-rev p'), rPath = q1(c, '.ym-rpath');
+    var kpi = q1(c, '.ym-kpi strong'), sheet = q1(c, '.ym-sheet');
+    var revs = [
+      '«Нашли на Картах, записались в тот же день»',
+      '«Удобный маршрут, всё чётко и без задержек»'
+    ];
+    return { L: 7.2, demo: 3.6, frame: function(t){
+      var cyc = t % 7.2;
+      var drop = out(cl(cyc / 0.45));
+      var bob = Math.sin(cyc * 3.2) * 3.5;
+      if(pin){
+        setTx(pin, 'translate3d(0,' + f((1 - drop) * -20 - Math.abs(bob)) + 'px,0) scale(' + f(0.85 + 0.15 * drop) + ')');
+        setOp(pin, drop);
       }
-      if(stat){
-        var n = 14 + Math.floor(cl((cyc - 0.8) / 4.2) * 19);
-        stat.textContent = '+' + n;
+      [p1, p2].forEach(function(el, i){
+        if(!el) return;
+        var pq = ((cyc + i * 1.05) % 2.1) / 2.1;
+        setTx(el, 'scale(' + f(0.8 + pq * 3.8) + ')');
+        setOp(el, Math.max(0, (1 - pq) * 0.9));
+      });
+      if(rPath){
+        var dq = out(cl((cyc - 0.35) / 1.5)) * (1 - cl((cyc - 6.6) / 0.45));
+        rPath.style.strokeDashoffset = f(260 * (1 - dq));
+      }
+      var idx = cyc < 3.6 ? 0 : 1;
+      var rl = (cyc % 3.6) / 3.6;
+      var rv = out(cl((rl - 0.12) / 0.18)) * (1 - cl((rl - 0.85) / 0.15));
+      if(revTx) revTx.textContent = revs[idx];
+      if(rev){ setTx(rev, 'translate3d(0,' + f((1 - rv) * -10) + 'px,0)'); setOp(rev, rv); }
+      if(sheet){
+        var sh = out(cl(cyc / 0.55));
+        setTx(sheet, 'translate3d(0,' + f((1 - sh) * 14) + 'px,0)');
+        setOp(sheet, sh);
+      }
+      if(kpi){
+        var n = 18 + Math.floor(out(cl((cyc - 0.5) / 5.0)) * 24);
+        kpi.textContent = '+' + n;
       }
     }};
   }
 
+  /* Сцена 5: Соцсети под ключ — переключение ВК / Telegram / Дзен, живые лайки/репосты, летающие сердечки и входящее */
   function scene5(c){
-    var post = q1(c, '.p5s-post'), chs = qAll(c, '.p5s-ch span'), bars = qAll(c, '.p5s-bars i');
-    var lk = q1(c, '.p5s-m.lk b'), rp = q1(c, '.p5s-m.rp b'), reach = q1(c, '.p5s-clbl strong');
+    var tabs = qAll(c, '.sm-tab'), post = q1(c, '.sm-post'), dm = q1(c, '.sm-dm');
+    var pWho = q1(c, '.sm-p-who small'), pCov = q1(c, '.sm-p-cov b'), pTag = q1(c, '.sm-p-cov em');
+    var pTxt = q1(c, '.sm-p-txt'), lk = q1(c, '.sm-btn.lk b'), rp = q1(c, '.sm-btn.rp b'), cm = q1(c, '.sm-btn.cm b');
+    var hearts = qAll(c, '.sm-float-h'), bars = qAll(c, '.sm-bars i'), reach = q1(c, '.sm-flbl strong');
     var posts = [
-      { ch: 0, title: 'ВКонтакте · пост', txt: 'Как мы переупаковали карточку и получили стабильный поток обращений за 3 недели.' },
-      { ch: 1, title: 'Дзен · статья', txt: 'Разбор 5 ошибок, из-за которых сайт теряет клиентов прямо на первом экране.' },
-      { ch: 2, title: 'Telegram · канал', txt: 'Еженедельный разбор: откуда приходят заявки без лишнего рекламного бюджета.' }
+      { who: 'ВКонтакте · пост', cov: 'Как получать заявки из ленты без слива бюджета', tag: 'ВК', txt: 'Разобрали 3 шага упаковки сообщества, которые сразу повышают доверие к бренду.' },
+      { who: 'Telegram · канал', cov: 'Разбор воронки: откуда приходят целевые клиенты', tag: 'TG', txt: 'Еженедельные кейсы и короткие посты, которые читают и пересылают коллегам.' },
+      { who: 'Дзен · статья', cov: '5 ошибок первого экрана, из-за которых уходят клиенты', tag: 'Дзен', txt: 'Полезные статьи под поиск Яндекса приводят тёплых читателей месяцами.' }
     ];
-    var pMeta = q1(c, '.p5s-meta small'), pTxt = q1(c, '.p5s-txt');
-    var heights = [.38, .52, .48, .66, .74, .88, 1];
-    return { L: 7.5, demo: 3.2, frame: function(t){
-      var cyc = t % 7.5;
-      var idx = Math.floor(cyc / 2.5) % 3;
-      var local = (cyc % 2.5) / 2.5;
-      chs.forEach(function(el, i){ el.classList.toggle('on', i === idx); });
-      if(pMeta) pMeta.textContent = posts[idx].title;
+    var bh = [.36, .48, .54, .68, .76, .88, 1];
+    return { L: 9.0, demo: 3.4, frame: function(t){
+      var cyc = t % 9.0;
+      var idx = Math.floor(cyc / 3.0) % 3;
+      var loc = (cyc % 3.0) / 3.0;
+      tabs.forEach(function(el, i){ el.classList.toggle('on', i === idx); });
+      if(pWho) pWho.textContent = posts[idx].who;
+      if(pCov) pCov.textContent = posts[idx].cov;
+      if(pTag) pTag.textContent = posts[idx].tag;
       if(pTxt) pTxt.textContent = posts[idx].txt;
-      var enter = out(cl(local / 0.22));
-      var exit = 1 - cl((local - 0.86) / 0.14);
-      if(post){ setTx(post, 'translate3d(0,' + f((1 - enter) * 14 - (1 - exit) * 8) + 'px,0)'); setOp(post, enter * exit); }
-      var grow = out(cl((local - 0.15) / 0.65));
-      if(lk) lk.textContent = String(84 + idx * 36 + Math.round(grow * 42));
-      if(rp) rp.textContent = String(19 + idx * 11 + Math.round(grow * 17));
-      if(reach) reach.textContent = String((4.2 + idx * 1.9 + grow * 1.4).toFixed(1)).replace('.', ',') + 'К';
+      var ent = out(cl(loc / 0.18)), ex = 1 - cl((loc - 0.88) / 0.12);
+      if(post){ setTx(post, 'translate3d(0,' + f((1 - ent) * 12 - (1 - ex) * 8) + 'px,0)'); setOp(post, ent * ex); }
+      var grow = out(cl((loc - 0.12) / 0.68));
+      if(lk) lk.textContent = String(118 + idx * 44 + Math.round(grow * 68));
+      if(rp) rp.textContent = String(24 + idx * 12 + Math.round(grow * 26));
+      if(cm) cm.textContent = String(11 + idx * 5 + Math.round(grow * 13));
+      hearts.forEach(function(h, i){
+        var hq = cl((loc - 0.2 - i * 0.16) / 0.42);
+        setTx(h, 'translate3d(' + f(Math.sin(hq * 5 + i) * 8 + i * 7) + 'px,' + f(-hq * 34) + 'px,0) scale(' + f(0.7 + Math.sin(hq * Math.PI) * 0.5) + ')');
+        setOp(h, hq > 0 && hq < 1 ? Math.sin(hq * Math.PI) : 0);
+      });
+      var dmq = out(cl((loc - 0.42) / 0.15)) * (1 - cl((loc - 0.84) / 0.12));
+      if(dm){ setTx(dm, 'translate3d(' + f((1 - dmq) * 18) + 'px,0,0)'); setOp(dm, dmq); }
+      if(reach) reach.textContent = String((6.2 + idx * 2.1 + grow * 1.6).toFixed(1)).replace('.', ',') + 'К';
       bars.forEach(function(b, i){
-        var h = heights[i] * (0.55 + 0.45 * out(cl((cyc - i * 0.18) / 1.6)));
+        var h = bh[i] * (0.5 + 0.5 * out(cl((cyc - i * 0.2) / 1.8)));
         setTx(b, 'scaleY(' + f(h) + ')');
       });
     }};
   }
 
+  /* Сцена 6: PR и голос в СМИ — поочерёдный выход 3 публикаций в деловых медиа и шкала доверия */
   function scene6(c){
-    var items = qAll(c, '.p6p-item'), bar = q1(c, '.p6p-bar i'), val = q1(c, '.p6p-tr-h strong');
-    return { L: 6.6, demo: 3.8, frame: function(t){
-      var cyc = t % 6.6;
-      items.forEach(function(el, i){
-        var q = out(cl((cyc - i * 0.55) / 0.5)) * (1 - cl((cyc - 5.9) / 0.5));
-        setTx(el, 'translate3d(' + f((1 - q) * -14) + 'px,0,0)');
+    var arts = qAll(c, '.pr-art'), bar = q1(c, '.pr-tr-bar i'), val = q1(c, '.pr-tr-h strong');
+    return { L: 7.4, demo: 4.2, frame: function(t){
+      var cyc = t % 7.4;
+      var fade = 1 - cl((cyc - 6.7) / 0.5);
+      arts.forEach(function(el, i){
+        var q = out(cl((cyc - (0.25 + i * 0.65)) / 0.55)) * fade;
+        setTx(el, 'translate3d(' + f((1 - q) * -16) + 'px,0,0)');
         setOp(el, q);
       });
-      var bq = out(cl((cyc - 0.5) / 3.2)) * (1 - cl((cyc - 5.9) / 0.5));
-      if(bar) setTx(bar, 'scaleX(' + f(0.25 + 0.7 * bq) + ')');
-      if(val) val.textContent = '+' + Math.round(18 + bq * 64) + '% к доверию';
+      var bq = out(cl((cyc - 0.4) / 3.8)) * fade;
+      if(bar) setTx(bar, 'scaleX(' + f(0.18 + 0.78 * bq) + ')');
+      if(val) val.textContent = '+' + Math.round(22 + bq * 62) + '% к доверию';
     }};
   }
 
+  /* Сцена 7: Авито под ключ — фирменный значок, живые просмотры и пошаговая переписка с клиентом */
   function scene7(c){
-    var msgs = qAll(c, '.p7a-msg'), views = q1(c, '.p7a-views'), fav = q1(c, '.p7a-fav'), kpi = q1(c, '.p7a-kpi strong');
-    return { L: 6.8, demo: 3.6, frame: function(t){
-      var cyc = t % 6.8;
-      var g = out(cl(cyc / 4.8));
-      if(views) views.textContent = String(1180 + Math.round(g * 1460)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
-      if(fav) fav.textContent = String(42 + Math.round(g * 54));
-      if(kpi) kpi.textContent = '+' + (8 + Math.round(g * 19)) + ' обращений';
+    var views = q1(c, '.av-views'), fav = q1(c, '.av-fav'), badge = q1(c, '.av-badge');
+    var msgs = qAll(c, '.av-m'), typ = q1(c, '.av-typing'), won = q1(c, '.av-won');
+    return { L: 8.0, demo: 5.4, frame: function(t){
+      var cyc = t % 8.0;
+      var fade = 1 - cl((cyc - 7.3) / 0.5);
+      var g = out(cl(cyc / 5.4));
+      if(views) views.textContent = String(1420 + Math.round(g * 1760)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+      if(fav) fav.textContent = String(54 + Math.round(g * 64));
+      var times = [0.4, 2.35, 3.85];
       msgs.forEach(function(m, i){
-        var q = out(cl((cyc - (0.7 + i * 1.15)) / 0.48)) * (1 - cl((cyc - 6.0) / 0.5));
-        setTx(m, 'translate3d(0,' + f((1 - q) * 12) + 'px,0)');
+        var q = out(cl((cyc - times[i]) / 0.45)) * fade;
+        setTx(m, 'translate3d(0,' + f((1 - q) * 12) + 'px,0) scale(' + f(0.95 + 0.05 * q) + ')');
         setOp(m, q);
       });
+      var showTyp = cyc > 1.25 && cyc < 2.35;
+      if(typ){
+        setOp(typ, showTyp ? 1 : 0);
+        var dots = qAll(typ, 'i');
+        dots.forEach(function(d, i){
+          setTx(d, 'translate3d(0,' + f(Math.sin(cyc * 9 + i * 1.4) * -2.5) + 'px,0)');
+        });
+      }
+      var wq = out(cl((cyc - 4.7) / 0.45)) * fade;
+      if(won){ setTx(won, 'translate3d(0,' + f((1 - wq) * 10) + 'px,0) scale(' + f(0.94 + 0.06 * wq) + ')'); setOp(won, wq); }
+      if(badge){ setOp(badge, 0.35 + 0.65 * wq); }
     }};
   }
 

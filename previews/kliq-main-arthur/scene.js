@@ -1,7 +1,7 @@
-/* Автономные цикличные сцены блоков (#guarantee, #about):
-   При попадании в экран (IntersectionObserver, threshold 0.25) фазы плавно проходят 0 -> N,
-   держат финал ~2.8 с, чтобы спокойно всё прочитать, и мягко повторяются по кругу.
-   За пределами экрана цикл ставится на паузу. */
+/* Автономные обратимые цикличные сцены (#guarantee, #about):
+   При попадании в экран фазы плавно проходят 0 -> N, держат финал ~3.0с, затем плавно
+   откатываются назад N -> 0 и повторяются. При уходе с экрана (скролл вниз или вверх)
+   чисто сбрасываются, чтобы при возврате всегда начинаться без залипаний. */
 (function(){
   var K = window.KP;
   if(!K) return;
@@ -10,16 +10,21 @@
     var steps = (Array.isArray(o.td) ? o.td.length : 3);
     var want = 0, ph = 0, raf = 0, last = 0, fresh = true, rate = o.rate || 1.9;
     var visible = false, elapsed = 0;
-    var STEP_DUR = 1.25;   /* секунд на каждую фазу */
-    var HOLD_END = 2.8;    /* пауза в финале для чтения */
-    var RESET_DUR = 0.7;   /* мягкий возврат к началу */
-    var totalDur = steps * STEP_DUR + HOLD_END + RESET_DUR;
+    var STEP_FWD = 1.15;
+    var HOLD_END = 3.0;
+    var STEP_REV = 0.7;
+    var PAUSE0 = 0.55;
+    var tFwd = steps * STEP_FWD;
+    var tHold = tFwd + HOLD_END;
+    var tRev = tHold + steps * STEP_REV;
+    var totalDur = tRev + PAUSE0;
 
     function cycleTarget(t){
       if(K.reduce) return steps;
       var c = t % totalDur;
-      if(c < steps * STEP_DUR) return Math.min(steps, Math.floor(c / STEP_DUR) + 1);
-      if(c < steps * STEP_DUR + HOLD_END) return steps;
+      if(c < tFwd) return Math.min(steps, Math.floor(c / STEP_FWD) + 1);
+      if(c < tHold) return steps;
+      if(c < tRev) return Math.max(0, steps - 1 - Math.floor((c - tHold) / STEP_REV));
       return 0;
     }
 
@@ -44,9 +49,15 @@
 
     if('IntersectionObserver' in window){
       new IntersectionObserver(function(es){
-        visible = !!(es[0] && es[0].isIntersecting);
-        if(visible){ last = 0; kick(); }
-      }, { threshold: 0.25 }).observe(sec);
+        var nowIn = !!(es[0] && es[0].isIntersecting);
+        if(nowIn && !visible){
+          visible = true; elapsed = 0; ph = 0; want = 0; fresh = true; last = 0;
+          kick();
+        } else if(!nowIn && visible){
+          visible = false; elapsed = 0; ph = 0; want = 0;
+          o.frame(0, 1, performance.now()/1000, true);
+        }
+      }, { threshold: 0.2 }).observe(sec);
     } else {
       visible = true;
     }

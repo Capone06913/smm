@@ -57,9 +57,11 @@
   function visible(){ return inView; }
   /* Полный обратимый цикл: шаги 1→2→3→4 открываются (по 1.1с), пауза на чтение 3.2с,
      затем курсор плавно закрывает шаги обратно 4→3→2→1→0 (по 0.85с) без сбоев и залипаний. */
+  /* Своевременное раскрытие: за ~1.4с курсор бодро открывает ВСЕ 4 шага прямо при входе на блок,
+     держит все 4 шага открытыми 4.2с для спокойного чтения, затем плавно закрывает обратно 4→0. */
   function target(){
     if(K.reduce) return N;
-    var FWD = 1.1, HOLD = 3.2, REV = 0.85, PAUSE0 = 0.6;
+    var FWD = 0.35, HOLD = 4.2, REV = 0.42, PAUSE0 = 0.45;
     var tFwd = N * FWD, tHold = tFwd + HOLD, tRev = tHold + N * REV, TOT = tRev + PAUSE0;
     var c = howCyc % TOT;
     if(c < tFwd) return Math.min(N, Math.floor(c / FWD) + 1);
@@ -114,7 +116,7 @@
   function fire(j){
     on[j] = !on[j];
     if(on[j]){
-      flipAt[j] = T + .11;
+      flipAt[j] = T + .04;
       var s = fb[j]; s.classList.remove('gl'); void s.offsetWidth; s.classList.add('gl');
     } else { ang[j].t = 0; rv[j].t = 0; flipAt[j] = -1; }
     bump[j].v += 190;
@@ -134,8 +136,8 @@
     if(busy && busy.press < 0 && !needed(busy.j)) busy = null;
     if(!busy && n !== want) busy = { j: want > n ? n : n - 1, t0: T, press: -1, fired: false };
 
-    var tg, k = 150;
-    if(busy){ tg = C[busy.j]; if(Math.abs(want - n) > 1) k = 260; }
+    var tg, k = 340;
+    if(busy){ tg = C[busy.j]; if(Math.abs(want - n) > 1) k = 480; }
     else tg = idle(n);
     flyTo(tg);
     var ox = pos.x;
@@ -144,13 +146,13 @@
 
     if(busy && busy.press < 0){
       var d = Math.hypot(pos.x - tg.x, pos.y - tg.y);
-      if((d < 5 && Math.abs(u.v) < .9) || T - busy.t0 > 1.3) busy.press = T;
+      if((d < 9 && Math.abs(u.v) < 1.8) || T - busy.t0 > 0.32) busy.press = T;
     }
     if(busy && busy.press >= 0){
       var pt = T - busy.press;
       if(!busy.fired){ cs.t = .74; cr.t = -12; }
-      if(pt >= .085 && !busy.fired){ busy.fired = true; fire(busy.j); cs.t = 1; cr.t = 0; }
-      if(pt >= .27){ rest = restOf(on[busy.j] ? busy.j : busy.j - 1); busy = null; }
+      if(pt >= .045 && !busy.fired){ busy.fired = true; fire(busy.j); cs.t = 1; cr.t = 0; }
+      if(pt >= .13){ rest = restOf(on[busy.j] ? busy.j : busy.j - 1); busy = null; }
     }
     for(var i = 0; i < N; i++){
       if(flipAt[i] >= 0 && T >= flipAt[i]){ ang[i].t = 180; flipAt[i] = -1; }
@@ -236,7 +238,7 @@
         inView = false; howCyc = 0; want = 0; busy = null;
         snap(); render(0);
       }
-    }, { threshold: 0.2 }).observe(sec);
+    }, { threshold: 0.1 }).observe(sec);
   } else { inView = true; }
   window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(relayout, 120); });
   layout();

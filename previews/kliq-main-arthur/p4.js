@@ -20,7 +20,7 @@
     var SC_D = [[.07,.15,-62],[.93,.11,78],[.13,.93,-115],[.86,.92,44],[.3,.05,128],[.97,.5,-76],[.03,.5,96],[.56,.95,-38]];
     var SC_M = [[.08,.1,-62],[.92,.1,78],[.08,.92,-115],[.92,.92,44],[.27,.11,128],[.64,.93,-76],[.36,.93,96],[.73,.11,-38]];
     /* время сцены в конце каждой фазы; пороги фаз и длина прокрутки секции в px */
-    var PH = [0, .4, .82, 1], T_D = [8, 110, 220], T_M = [8, 130, 260], RUN_D = 330, RUN_M = 390, VMAX = .8;
+    var PH = [0, .4, .82, 1], T_D = [8, 110, 220], T_M = [8, 130, 260], RUN_D = 330, RUN_M = 390, VMAX = 2.1;
     var FROT = [1.2, -.7, -1.1, .9, -.6];
     var qs = -1, ph = 0, i, k;
 
@@ -150,20 +150,23 @@
     /* Автономный плавный цикл без привязки к прокрутке:
        0..1.7с «ПРОБЛЕМЫ» → 1.7..4.9с боли → 4.9..6.7с «РЕШЕНИЯ» на плашке KLIQ → 6.7..10.4с решения (пауза на чтение) → 10.4..11.4с возврат */
     var secEl = el.closest('section') || el;
-    var cycT = 0, CYC_TOTAL = 11.0;
+    var cycT = 0, CYC_TOTAL = 6.4;
     function inViewport25(){
       var r = secEl.getBoundingClientRect();
       var ov = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
-      return ov >= Math.min(r.height, innerHeight) * 0.25;
+      return ov >= Math.min(r.height, innerHeight) * 0.12;
     }
 
+    /* Своевременный живой цикл: сразу при входе на блок влетают боли (0.2..2.0с),
+       затем быстрый переворот в KLIQ / РЕШЕНИЯ (2.0..2.7с) и чёткие решения (2.7..6.5с) —
+       пользователь успевает увидеть ВСЁ до начала следующего блока! */
     function scene(){
       if(K.reduce) return PH[3];
       var c = cycT % CYC_TOTAL;
-      if(c < 1.3) return PH[0];
-      if(c < 4.5) return PH[1];
-      if(c < 6.3) return PH[2];
-      if(c < 10.0) return PH[3];
+      if(c < 0.16) return PH[0];
+      if(c < 1.15) return PH[1];
+      if(c < 1.55) return PH[2];
+      if(c < 5.6) return PH[3];
       return PH[0];
     }
     function onScreen(){ var r = secEl.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }

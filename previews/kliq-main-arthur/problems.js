@@ -361,7 +361,7 @@
     });
 
     if('IntersectionObserver' in window){
-      new IntersectionObserver(function(es){ visible = es[0].isIntersecting; if(visible) kick(); else if(mod){ mod.frame(0, performance.now()/1000, 1/60); } }, { threshold: 0.2 }).observe(sec);
+      new IntersectionObserver(function(es){ visible = es[0].isIntersecting; if(visible) kick(); else if(mod){ mod.frame(0, performance.now()/1000, 1/60); } }, { threshold: 0.12 }).observe(sec);
     }
     /* Автономный цикл управляется IntersectionObserver без конфликта со скроллом */
     var rt;

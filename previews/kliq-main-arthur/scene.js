@@ -8,11 +8,11 @@
 
   window.KS = function(sec, o){
     var steps = (Array.isArray(o.td) ? o.td.length : 3);
-    var want = 0, ph = 0, raf = 0, last = 0, fresh = true, rate = o.rate || 1.9;
+    var want = 0, ph = 0, raf = 0, last = 0, fresh = true, rate = Math.max(3.6, o.rate || 3.6);
     var visible = false, elapsed = 0;
-    var STEP_FWD = 1.15;
-    var HOLD_END = 3.0;
-    var STEP_REV = 0.7;
+    var STEP_FWD = 0.28;
+    var HOLD_END = 4.2;
+    var STEP_REV = 0.38;
     var PAUSE0 = 0.55;
     var tFwd = steps * STEP_FWD;
     var tHold = tFwd + HOLD_END;
@@ -57,7 +57,7 @@
           visible = false; elapsed = 0; ph = 0; want = 0;
           o.frame(0, 1, performance.now()/1000, true);
         }
-      }, { threshold: 0.2 }).observe(sec);
+      }, { threshold: 0.1 }).observe(sec);
     } else {
       visible = true;
     }

@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316256B'/%3E%3Cpath d='M10 8l14 6-6 3 4 7-3 2-4-7-5 4V8z' fill='%232E44FF'/%3E%3C/svg%3E" />
+  <title>KLIQ | КЛИК — Маркетинг, который двигает бизнес</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <!-- Act 0: Cinematic Preloader with L-shutter -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-shutter preloader-shutter--left"></div>
+    <div class="preloader-shutter preloader-shutter--right"></div>
+    <div class="preloader-center">
+      <svg class="preloader-mark" viewBox="0 0 64 64" width="64" height="64" fill="none">
+        <rect x="8" y="8" width="16" height="48" rx="4" fill="#FFFFFF" />
+        <rect x="24" y="40" width="32" height="16" rx="4" fill="#2E44FF" />
+      </svg>
+    </div>
+    <div class="preloader-counter" id="preloaderCounter">000</div>
+  </div>
+
+  <!-- Custom Magnetic Cursor (Desktop only) -->
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true">
+    <span class="cursor-label" id="cursorLabel"></span>
+  </div>
+
+  <!-- Fixed Header (Lusion style, adapts to dark/light acts) -->
+  <header class="site-header" id="siteHeader">
+    <a href="#hero" class="brand-logo" aria-label="KLIQ КЛИК — на главную">
+      <svg class="brand-svg" viewBox="0 0 184 32" width="184" height="32" fill="none" aria-hidden="true">
+        <text x="0" y="24" font-family="Montserrat, sans-serif" font-weight="800" font-size="24" letter-spacing="0.06em" fill="currentColor">KLIQ</text>
+        <path d="M74 18L84 22L79.5 24L82.5 29.5L80 30.8L77 25.2L74 28.5V18Z" fill="#2E44FF" />
+        <line x1="94" y1="7" x2="94" y2="25" stroke="currentColor" stroke-opacity="0.28" stroke-width="1" />
+        <text x="104" y="23" font-family="Onest, sans-serif" font-weight="600" font-size="16" letter-spacing="0.14em" fill="currentColor" fill-opacity="0.82">КЛИК</text>
+      </svg>
+    </a>
+
+    <div class="header-actions">
+      <a href="#finale" class="pill-btn pill-btn--dark magnetic" data-cursor="РАЗБОР">
+        <span>ОБСУДИТЬ ПРОЕКТ</span>
+        <span class="pill-dot" aria-hidden="true"></span>
+      </a>
+      <button type="button" class="pill-btn pill-btn--light magnetic" id="menuToggle" aria-expanded="false" aria-controls="navDrawer">
+        <span>МЕНЮ</span>
+        <span class="pill-dots" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Right-hand Slide-out Menu Drawer (Lusion style) -->
+  <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
+  <aside class="nav-drawer" id="navDrawer" aria-hidden="true">
+    <div class="nav-drawer-top">
+      <span class="nav-drawer-kicker">KLIQ · КЛИК</span>
+      <button type="button" class="nav-close" id="menuClose" aria-label="Закрыть меню">✕</button>
+    </div>
+    <nav class="nav-links" aria-label="Основная навигация">
+      <a href="#hero" class="nav-link">Главная</a>
+      <a href="#reel" class="nav-link">Шоурил и подход</a>
+      <a href="#channels" class="nav-link">7 каналов роста</a>
+      <a href="#tunnel" class="nav-link">Как работает система</a>
+      <a href="#packages" class="nav-link">Пакеты и цены</a>
+      <a href="#finale" class="nav-link">Бесплатный разбор</a>
+    </nav>
+    <div class="nav-drawer-footer">
+      <p class="nav-drawer-note">Бесплатный письменный разбор вашего бизнеса за 24 часа.</p>
+      <div class="nav-messengers">
+        <a href="https://t.me/kliq_team" target="_blank" rel="noopener noreferrer" class="msg-chip msg-chip--tg">Telegram</a>
+        <a href="https://vk.com/kliq_team" target="_blank" rel="noopener noreferrer" class="msg-chip msg-chip--vk">ВКонтакте</a>
+        <a href="https://max.ru/" target="_blank" rel="noopener noreferrer" class="msg-chip msg-chip--max">MAX</a>
+      </div>
+    </div>
+  </aside>
+
+  <main id="smooth-content">
+    <!-- ================================================================ -->
+    <!-- ACT 1: HERO WITH STUDIO-LIT 3D PHYSICAL MASS (Lusion sec_022)    -->
+    <!-- ================================================================ -->
+    <section id="hero" class="act-hero" data-theme="light">
+      <div class="hero-top">
+        <h1 class="hero-lead">
+          Помогаем бизнесу расти через 7 живых каналов — сначала бесплатная органика, затем реклама.
+        </h1>
+      </div>
+
+      <div class="hero-stage-wrap" id="heroStageWrap">
+        <div class="hero-stage" id="heroStage" data-cursor="ДВИГАЙТЕ">
+          <canvas id="heroCanvas" class="hero-canvas"></canvas>
+          <div class="hero-stage-hint">Проведите курсором по сцене</div>
+        </div>
+      </div>
+
+      <div class="hero-bottom-bar" aria-hidden="true">
+        <span>+</span>
+        <span>+</span>
+        <span class="hero-scroll-text">ПРОКРУТИТЕ ВНИЗ</span>
+        <span>+</span>
+        <span>+</span>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- ACT 2: BOLD IDEAS + PLAY REEL SHOWREEL (Lusion sec_090, sec_100) -->
+    <!-- ================================================================ -->
+    <section id="reel" class="act-reel" data-theme="light">
+      <div class="container">
+        <div class="bold-ideas-grid">
+          <div class="bold-ideas-left">
+            <h2 class="display-xl">Смелые идеи,<br />которые приводят<br />клиентов</h2>
+          </div>
+          <div class="bold-ideas-right">
+            <p class="editorial-copy">
+              Вместо разрозненных подрядчиков собираем маркетинг в единую систему:
+              <strong>приводим клиентов</strong> из Поиска, Карт, Соцсетей, PR и Авито,
+              а параллельно <strong>упаковываем бизнес</strong> в сильный сайт и брендбук.
+            </p>
+            <a href="#packages" class="text-action-btn magnetic">
+              <span>Смотреть пакеты и цены</span>
+              <span class="arrow">→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Curved ultramarine connector line (Lusion signature) -->
+        <div class="connector-curve" aria-hidden="true">
+          <svg viewBox="0 0 1200 110" fill="none" preserveAspectRatio="none">
+            <path id="connectorPath" d="M 80 10 C 320 10, 440 102, 600 102 C 760 102, 880 14, 1120 14" stroke="#2E44FF" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <!-- Full-width rounded Showreel Video Window -->
+        <div class="reel-card" id="reelCard" data-cursor="ШОУРИЛ">
+          <video
+            id="showreelVideo"
+            class="reel-video"
+            src="./assets/video/hero-showreel.mp4"
+            poster="./assets/posters/hero-showreel.webp"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+            width="1280"
+            height="720"
+          ></video>
+          <button type="button" class="reel-overlay" id="openReelModal" aria-label="Открыть шоурил на весь экран">
+            <span class="reel-word">СМОТРЕТЬ</span>
+            <span class="reel-play-pill" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="#16256B"><path d="M8 5.5v13l11-6.5z" /></svg>
+            </span>
+            <span class="reel-word">ШОУРИЛ</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- ACT 3: 2-COLUMN VIDEO SHOWCASE OF ALL 7 CHANNELS (Featured Work) -->
+    <!-- ================================================================ -->
+    <section id="channels" class="act-channels" data-theme="light">
+      <div class="container">
+        <div class="channels-header">
+          <h2 class="display-xl">7 каналов роста</h2>
+          <p class="channels-sub">
+            Закрываем весь маркетинг целиком: от выхода в Яндекс Поиск и Карты до живых соцсетей, публикаций в СМИ, Авито, сайта и брендбука.
+          </p>
+        </div>
+
+        <div class="work-grid">
+          <!-- Left Column -->
+          <div class="work-col work-col--left">
+            <article class="work-card" data-cursor="ПОИСК">
+              <div class="work-media">
+                <video
+                  class="work-video"
+                  src="./assets/video/ch-search.mp4"
+                  poster="./assets/posters/ch-search.webp"
+                  autoplay muted loop playsinline preload="metadata"
+                  width="1280" height="720"
+                ></video>
+              </div>
+              <div class="work-meta">
+                <div class="work-kicker">ЯНДЕКС ПОИСК · ОРГАНИЧЕСКАЯ ВЫДАЧА</div>
+                <h3 class="work-title">Сайт встаёт выше конкурентов в поиске</h3>
+              </div>
+            </article>
+
+            <article class="work-card" data-cursor="СОЦСЕТИ">
+              <div class="work-media">
+                <video
+                  class="work-video"
+                  src="./assets/video/ch-social.mp4"
+                  poster="./assets/posters/ch-social.webp"
+                  autoplay muted loop playsinline preload="metadata"
+                  width="1280" height="720"
+                ></video>
+              </div>
+              <div class="work-meta">
+                <div class="work-kicker">ВКОНТАКТЕ · ДЗЕН · TELEGRAM</div>
+                <h3 class="work-title">Живые посты, вовлечение и рост охватов</h3>
+              </div>
+            </article>
+
+            <article class="work-card" data-cursor="АВИТО">
+              <div class="work-media">
+                <video
+                  class="work-video"
+                  src="./assets/video/ch-avito.mp4"
+                  poster="./assets/posters/ch-avito.webp"
+                  autoplay muted loop playsinline preload="metadata"
+                  width="1280" height="720"
+                ></video>
+              </div>
+              <div class="work-meta">
+                <div class="work-kicker">АВИТО ПОД КЛЮЧ · ВИТРИНА И ЗАЯВКИ</div>
+                <h3 class="work-title">Упакованные карточки и поток обращений</h3>
+              </div>
+            </article>
+          </div>
+
+          <!-- Right Column (Staggered Parallax) -->
+          <div class="work-col work-col--right">
+            <article class="work-card" data-cursor="КАРТЫ">
+              <div class="work-media">
+                <video
+                  class="work-video"
+                  src="./assets/video/ch-maps.mp4"
+                  poster="./assets/posters/ch-maps.webp"
+                  autoplay muted loop playsinline preload="metadata"
+                  width="1280" height="720"
+                ></video>
+              </div>
+              <div class="work-meta">
+                <div class="work-kicker">ЯНДЕКС КАРТЫ · РЕЙТИНГ 5.0 ★</div>
+                <h3 class="work-title">Маршруты, отзывы и клиенты рядом с вами</h3>
+              </div>
+            </article>
+
+            <article class="work-card" data-cursor="PR И СМИ">
+              <div class="work-media">
+                <video
+                  class="work-video"
+                  src="./assets/video/ch-pr.mp4"
+                  poster="./assets/posters/ch-pr.webp"
+                  autoplay muted loop playsinline preload="metadata"
+                  width="1280" height="720"
+                ></video>
+              </div>
+              <div class="work-meta">
+                <div class="work-kicker">PR И ГОЛОС В СМИ · УЗНАВАЕМОСТЬ</div>
+                <h3 class="work-title">Публикации в деловых медиа и доверие к бренду</h3>
+              </div>
+            </article>
+
+            <article class="work-card" data-cursor="УПАКОВКА">
+              <div class="work-media">
+                <video
+                  class="work-video"
+                  src="./assets/video/ch-site-brand.mp4"
+                  poster="./assets/posters/ch-site-brand.webp"
+                  autoplay muted loop playsinline preload="metadata"
+                  width="1280" height="720"
+                ></video>
+              </div>
+              <div class="work-meta">
+                <div class="work-kicker">САЙТ ПОД КЛЮЧ · БРЕНДБУК</div>
+                <h3 class="work-title">Эстетичная упаковка и единый стиль бренда</h3>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- ACT 4: DARK ACT + 3D COLOR-CHANGING SCROLL TUNNEL (Lusion core!) -->
+    <!-- ================================================================ -->
+    <section id="tunnel" class="act-tunnel" data-theme="dark">
+      <div class="tunnel-sticky" id="tunnelSticky">
+        <canvas id="tunnelCanvas" class="tunnel-canvas"></canvas>
+
+        <div class="tunnel-hud" aria-hidden="true">
+          <div class="tunnel-phase-indicator">
+            <span class="tunnel-dot"></span>
+            <span id="tunnelPhaseLabel">СИСТЕМА KLIQ · ОРГАНИКА</span>
+          </div>
+          <div class="tunnel-progress-track">
+            <div class="tunnel-progress-fill" id="tunnelProgressFill"></div>
+          </div>
+        </div>
+
+        <div class="tunnel-slides">
+          <div class="tunnel-slide is-active" data-slide="0">
+            <p class="tunnel-eyebrow">ПРИНЦИП РАБОТЫ</p>
+            <h2 class="tunnel-headline">Сначала бесплатная<br />органика, затем реклама</h2>
+            <p class="tunnel-desc">Выстраиваем устойчивый поток клиентов до того, как вы вкладываете бюджет в платные показы.</p>
+          </div>
+          <div class="tunnel-slide" data-slide="1">
+            <p class="tunnel-eyebrow">ОПОРА 1 · ПРИВЕСТИ КЛИЕНТОВ</p>
+            <h2 class="tunnel-headline">Поиск, Карты, Соцсети,<br />PR и Авито в связке</h2>
+            <p class="tunnel-desc">Клиент видит ваш бренд везде, где ищет решение — от первой строки Яндекса до деловых СМИ.</p>
+          </div>
+          <div class="tunnel-slide" data-slide="2">
+            <p class="tunnel-eyebrow">ОПОРА 2 · УПАКОВАТЬ БИЗНЕС</p>
+            <h2 class="tunnel-headline">Эстетика, которой<br />доверяют с первого взгляда</h2>
+            <p class="tunnel-desc">Чистый сайт, выверенный брендбук и спокойный современный визуал без лишнего шума.</p>
+          </div>
+          <div class="tunnel-slide" data-slide="3">
+            <p class="tunnel-eyebrow">ПРОЗРАЧНЫЙ РЕЗУЛЬТАТ</p>
+            <h2 class="tunnel-headline">Всё в одних руках<br />и отчёт каждую неделю</h2>
+            <p class="tunnel-desc">Фиксированный график публикаций, понятные цифры и один ответственный за всю систему.</p>
+          </div>
+        </div>
+
+        <div class="tunnel-flash" id="tunnelFlash" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- ACT 5: BLUE 3D ROOM OF PACKAGES & HONEST PRICES (Lusion sec_313) -->
+    <!-- ================================================================ -->
+    <section id="packages" class="act-packages" data-theme="dark">
+      <canvas id="blueRoomCanvas" class="blueroom-canvas" aria-hidden="true"></canvas>
+      <div class="container packages-inner">
+        <div class="packages-header">
+          <p class="packages-kicker">ЧЕСТНЫЙ ПРАЙС БЕЗ СКРЫТЫХ ДОПЛАТ</p>
+          <h2 class="display-xl packages-title">Пакеты и цены</h2>
+          <p class="packages-lead">
+            Каждая услуга честно соответствует своему объёму — без обещания всего сразу за минимальную цену.
+          </p>
+        </div>
+
+        <div class="packages-grid">
+          <article class="pkg-card">
+            <div class="pkg-top">
+              <span class="pkg-cat">ПРИВЕСТИ КЛИЕНТОВ</span>
+              <h3 class="pkg-name">Соцсети и площадки</h3>
+              <p class="pkg-desc">2 площадки из набора под ваш тип бизнеса (ВК, Дзен, Telegram), 8 тем в месяц, дизайн и отчёт раз в неделю.</p>
+            </div>
+            <div class="pkg-bottom">
+              <div class="pkg-price">от 52 900 ₽<span> / мес</span></div>
+              <a href="#finale" class="pkg-btn">Подобрать площадки →</a>
+            </div>
+          </article>
+
+          <article class="pkg-card">
+            <div class="pkg-top">
+              <span class="pkg-cat">ПОИСКОВАЯ ВЫДАЧА</span>
+              <h3 class="pkg-name">Сайт в Яндексе</h3>
+              <p class="pkg-desc">Вывод готового сайта выше конкурентов: статьи, доработка страниц, проверка сайта и еженедельный отчёт.</p>
+            </div>
+            <div class="pkg-bottom">
+              <div class="pkg-price">от 49 900 ₽<span> / мес</span></div>
+              <div class="pkg-subprice">к любому пакету — от 17 900 ₽ / мес</div>
+              <a href="#finale" class="pkg-btn">Обсудить сайт →</a>
+            </div>
+          </article>
+
+          <article class="pkg-card">
+            <div class="pkg-top">
+              <span class="pkg-cat">УСИЛЕНИЕ К ПАКЕТУ</span>
+              <h3 class="pkg-name">Карты · Авито · PR в СМИ</h3>
+              <p class="pkg-desc">Яндекс Карты от 9 900 ₽, PR и ответы журналистам от 11 900 ₽, Авито от 18 900 ₽ — подключаем к пакету.</p>
+            </div>
+            <div class="pkg-bottom">
+              <div class="pkg-price">от 9 900 ₽<span> / мес</span></div>
+              <div class="pkg-subprice">при подключении к основному пакету</div>
+              <a href="#finale" class="pkg-btn">Собрать связку →</a>
+            </div>
+          </article>
+
+          <article class="pkg-card pkg-card--flagship">
+            <div class="pkg-top">
+              <span class="pkg-cat pkg-cat--accent">ГЛАВНЫЙ ПАКЕТ · ВСЁ В ОДНИХ РУКАХ</span>
+              <h3 class="pkg-name">Маркетинг под ключ</h3>
+              <p class="pkg-desc">Поиск, Карты, Соцсети, PR и реклама в одной системе. Три уровня под масштаб бизнеса: «Ход», «Разгон» и «Полный ход».</p>
+            </div>
+            <div class="pkg-bottom">
+              <div class="pkg-price">от 71 900 ₽<span> / мес</span></div>
+              <div class="pkg-subprice">до 206 900 ₽ / мес на полном объёме</div>
+              <a href="#finale" class="pkg-btn pkg-btn--accent">Получить расчёт →</a>
+            </div>
+          </article>
+
+          <article class="pkg-card pkg-card--wide">
+            <div class="pkg-top">
+              <span class="pkg-cat">УПАКОВАТЬ БИЗНЕС</span>
+              <h3 class="pkg-name">Сайт под ключ и Брендбук</h3>
+              <p class="pkg-desc">Разработка современного сайта с живыми сценами, текстами и адаптацией под телефон. Брендбук с нуля или обновление текущего стиля рассчитываем отдельно под задачу.</p>
+            </div>
+            <div class="pkg-bottom pkg-bottom--row">
+              <div>
+                <div class="pkg-price">от 150 000 ₽<span> разово</span></div>
+                <div class="pkg-subprice">Брендбук — расчёт на бесплатном разборе</div>
+              </div>
+              <a href="#finale" class="pkg-btn">Обсудить упаковку →</a>
+            </div>
+          </article>
+        </div>
+
+        <p class="packages-footnote">
+          Гарантируем процесс, график публикаций, правки и еженедельный отчёт. Рост заявок и позиций — наша цель, а не пустое обещание.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- ACT 6: 3D FINALE "LET'S WORK TOGETHER!" (Lusion sec_364)         -->
+    <!-- ================================================================ -->
+    <section id="finale" class="act-finale" data-theme="dark">
+      <canvas id="finaleCanvas" class="finale-canvas" aria-hidden="true"></canvas>
+
+      <div class="container finale-inner">
+        <p class="finale-kicker">БЕСПЛАТНЫЙ ПИСЬМЕННЫЙ РАЗБОР ЗА 24 ЧАСА</p>
+        <h2 class="finale-title">Обсудим<br />ваш проект!</h2>
+        <p class="finale-sub">
+          Разберём ваш сайт, соцсети и точки роста, покажем, с каких каналов выгоднее начать. Письменно, спокойно и без навязчивых звонков.
+        </p>
+
+        <div class="finale-contacts">
+          <div class="messenger-row">
+            <a href="https://t.me/kliq_team" target="_blank" rel="noopener noreferrer" class="messenger-btn messenger-btn--tg magnetic" data-cursor="TELEGRAM">
+              <span>Написать в Telegram</span>
+              <span class="arrow">↗</span>
+            </a>
+            <a href="https://vk.com/kliq_team" target="_blank" rel="noopener noreferrer" class="messenger-btn messenger-btn--vk magnetic" data-cursor="ВК">
+              <span>Написать во ВКонтакте</span>
+              <span class="arrow">↗</span>
+            </a>
+            <a href="https://max.ru/" target="_blank" rel="noopener noreferrer" class="messenger-btn messenger-btn--max magnetic" data-cursor="MAX">
+              <span>Написать в MAX</span>
+              <span class="arrow">↗</span>
+            </a>
+          </div>
+
+          <div class="qr-card" aria-label="QR-код для быстрого перехода в Telegram с телефона">
+            <svg class="qr-svg" viewBox="0 0 120 120" width="96" height="96" fill="none" aria-hidden="true">
+              <rect width="120" height="120" rx="12" fill="#FFFFFF" />
+              <rect x="12" y="12" width="30" height="30" rx="4" stroke="#16256B" stroke-width="6" />
+              <rect x="21" y="21" width="12" height="12" rx="2" fill="#16256B" />
+              <rect x="78" y="12" width="30" height="30" rx="4" stroke="#16256B" stroke-width="6" />
+              <rect x="87" y="21" width="12" height="12" rx="2" fill="#16256B" />
+              <rect x="12" y="78" width="30" height="30" rx="4" stroke="#16256B" stroke-width="6" />
+              <rect x="21" y="87" width="12" height="12" rx="2" fill="#16256B" />
+              <rect x="52" y="14" width="8" height="8" fill="#16256B" />
+              <rect x="64" y="24" width="8" height="8" fill="#2E44FF" />
+              <rect x="52" y="36" width="8" height="16" fill="#16256B" />
+              <rect x="14" y="52" width="16" height="8" fill="#16256B" />
+              <rect x="38" y="54" width="22" height="12" rx="3" fill="#2E44FF" />
+              <rect x="66" y="52" width="14" height="8" fill="#16256B" />
+              <rect x="88" y="52" width="20" height="8" fill="#16256B" />
+              <rect x="52" y="72" width="10" height="18" fill="#16256B" />
+              <rect x="68" y="72" width="14" height="10" fill="#2E44FF" />
+              <rect x="90" y="74" width="16" height="14" fill="#16256B" />
+              <rect x="52" y="96" width="24" height="10" fill="#16256B" />
+              <rect x="84" y="96" width="22" height="10" fill="#2E44FF" />
+            </svg>
+            <div class="qr-meta">
+              <strong>Открыть с телефона</strong>
+              <span>Наведите камеру — сразу откроется чат для разбора</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- WHITE FOOTER CURTAIN (Lusion sec_371)                            -->
+    <!-- ================================================================ -->
+    <footer class="site-footer" data-theme="light">
+      <div class="container footer-top">
+        <div class="footer-col">
+          <div class="footer-brand">KLIQ | КЛИК</div>
+          <p class="footer-address">Москва и вся Россия<br />Маркетинг, который двигает бизнес</p>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-col-title">Разделы</div>
+          <a href="#reel" class="footer-link">Шоурил</a>
+          <a href="#channels" class="footer-link">7 каналов роста</a>
+          <a href="#tunnel" class="footer-link">Как работает система</a>
+          <a href="#packages" class="footer-link">Пакеты и цены</a>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-col-title">Связь</div>
+          <a href="https://t.me/kliq_team" target="_blank" rel="noopener noreferrer" class="footer-link">Telegram</a>
+          <a href="https://vk.com/kliq_team" target="_blank" rel="noopener noreferrer" class="footer-link">ВКонтакте</a>
+          <a href="https://max.ru/" target="_blank" rel="noopener noreferrer" class="footer-link">MAX</a>
+        </div>
+
+        <div class="footer-col footer-col--cta">
+          <div class="footer-cta-title">Бесплатный разбор<br />за 24 часа</div>
+          <p class="footer-cta-sub">Пришлите ссылку на сайт или соцсети — вернёмся с понятным планом роста.</p>
+          <a href="#finale" class="footer-up-btn" id="scrollTopBtn" aria-label="Наверх страницы">↑</a>
+        </div>
+      </div>
+
+      <div class="footer-dark-strip">
+        <div class="container footer-strip-inner">
+          <div class="footer-strip-label">КОМАНДА KLIQ · КЛИК</div>
+          <div class="footer-strip-big">МАРКЕТИНГ ПОД КЛЮЧ</div>
+          <div class="footer-strip-pluses" aria-hidden="true">
+            <span>+</span><span>+</span><span>+</span><span>+</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Fullscreen Showreel Modal -->
+  <div class="reel-modal" id="reelModal" aria-hidden="true" role="dialog" aria-label="Шоурил KLIQ">
+    <button type="button" class="reel-modal-close" id="closeReelModal" aria-label="Закрыть видео">✕</button>
+    <div class="reel-modal-inner">
+      <video id="modalReelVideo" src="./assets/video/hero-showreel.mp4" controls playsinline loop class="reel-modal-video"></video>
+    </div>
+  </div>
+
+  <!-- Local vendored libraries for 100% reliable preview loading -->
+  <script src="./js/vendor/three.min.js"></script>
+  <script src="./js/vendor/gsap.min.js"></script>
+  <script src="./js/vendor/ScrollTrigger.min.js"></script>
+  <script src="./js/vendor/lenis.min.js"></script>
+  <script src="./js/scene3d.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

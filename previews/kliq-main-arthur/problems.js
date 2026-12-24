@@ -324,7 +324,8 @@
       var r = sec.getBoundingClientRect();
       var hdr = parseFloat(getComputedStyle(stage).top) || 0;
       var run = sec.offsetHeight - stage.offsetHeight;
-      return run > 0 ? clamp((hdr - r.top)/run) : 0;
+      var lead = Math.round(stage.offsetHeight * 0.34);
+      return run > 0 ? clamp((hdr + lead - r.top) / (run + lead)) : 0;
     }
     var cur = target(), raf = 0, visible = true, lastT = 0;
     function tick(now){

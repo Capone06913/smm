@@ -2,8 +2,8 @@
   var sec = document.getElementById('offer');
   if(!sec) return;
   function refit(){
-    if(sec.__kcRefit) sec.__kcRefit();
-    setTimeout(function(){ if(sec.__kcRefit) sec.__kcRefit(); if(window.KliqLenta) KliqLenta.rebuild(); }, 80);
+    if(sec.__kcRefit) sec.__kcRefit(); if(window.KliqV6Scenes) KliqV6Scenes.refit();
+    setTimeout(function(){ if(sec.__kcRefit) sec.__kcRefit(); if(window.KliqV6Scenes) KliqV6Scenes.refit(); if(window.KliqLenta) KliqLenta.rebuild(); }, 80);
   }
   // Variant 1: Interactive Showcase
   if(sec.classList.contains('v5-showcase')){

@@ -20,7 +20,7 @@
     var SC_D = [[.07,.15,-62],[.93,.11,78],[.13,.93,-115],[.86,.92,44],[.3,.05,128],[.97,.5,-76],[.03,.5,96],[.56,.95,-38]];
     var SC_M = [[.08,.1,-62],[.92,.1,78],[.08,.92,-115],[.92,.92,44],[.27,.11,128],[.64,.93,-76],[.36,.93,96],[.73,.11,-38]];
     /* время сцены в конце каждой фазы; пороги фаз и длина прокрутки секции в px */
-    var PH = [0, .4, .82, 1], T_D = [8, 110, 220], T_M = [8, 130, 260], RUN_D = 330, RUN_M = 390, VMAX = 2.1;
+    var PH = [0, .4, .82, 1], T_D = [4, 75, 165], T_M = [4, 90, 195], RUN_D = 330, RUN_M = 390, VMAX = .8;
     var FROT = [1.2, -.7, -1.1, .9, -.6];
     var qs = -1, ph = 0, i, k;
 
@@ -147,36 +147,21 @@
       L.forEach(function(l, j){ if(!l.init){ l.x.x = l.x.t = A[j].x; l.y.x = l.y.t = A[j].y; l.init = true; } });
     }
 
-    /* Автономный плавный цикл без привязки к прокрутке:
-       0..1.7с «ПРОБЛЕМЫ» → 1.7..4.9с боли → 4.9..6.7с «РЕШЕНИЯ» на плашке KLIQ → 6.7..10.4с решения (пауза на чтение) → 10.4..11.4с возврат */
-    var secEl = el.closest('section') || el;
-    var cycT = 0, CYC_TOTAL = 6.4;
-    function inViewport25(){
-      var r = secEl.getBoundingClientRect();
-      var ov = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
-      return ov >= Math.min(r.height, innerHeight) * 0.12;
+    /* прокрутка → фаза; небольшой гистерезис, чтобы медленный тачпад у порога не дёргал фазу туда-обратно */
+    function scene(p){
+      var m = K.mobile(), T = m ? T_M : T_D, u = p*(m ? RUN_M : RUN_D);
+      while(ph < T.length && u > T[ph] + 6) ph++;
+      while(ph > 0 && u < T[ph - 1] - 6) ph--;
+      return PH[ph];
     }
-
-    /* Своевременный живой цикл: сразу при входе на блок влетают боли (0.2..2.0с),
-       затем быстрый переворот в KLIQ / РЕШЕНИЯ (2.0..2.7с) и чёткие решения (2.7..6.5с) —
-       пользователь успевает увидеть ВСЁ до начала следующего блока! */
-    function scene(){
-      if(K.reduce) return PH[3];
-      var c = cycT % CYC_TOTAL;
-      if(c < 0.16) return PH[0];
-      if(c < 1.15) return PH[1];
-      if(c < 1.55) return PH[2];
-      if(c < 5.6) return PH[3];
-      return PH[0];
-    }
-    function onScreen(){ var r = secEl.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }
+    function onScreen(){ var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }
 
     function frame(p0, t, dt){
       if(!A.length) return;
       var live = !K.reduce;
-      var inV = inViewport25(); if(inV && live) cycT += dt; else if(!inV && live && cycT > 0){ cycT = 0; qs = 0; }
       ptr.vx *= Math.pow(.02, dt); ptr.vy *= Math.pow(.02, dt);
-      var qt = scene();
+      /* фаза доигрывается плавно: не быстрее VMAX в секунду, с мягким доездом; появление решений чуть спокойнее */
+      var qt = scene(p0);
       if(qs < 0 || !live || !onScreen()) qs = qt;
       else {
         var d = qt - qs, vm = VMAX*(qs > .8 && qt > .8 ? .55 : 1)*dt;

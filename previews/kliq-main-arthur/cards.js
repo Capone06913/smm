@@ -329,7 +329,6 @@
     }};
   }
 
-  
   function q1(c, s){ return c.querySelector(s); }
   function qAll(c, s){ return [].slice.call(c.querySelectorAll(s)); }
 
@@ -582,4 +581,28 @@
   window.addEventListener('load', function(){ fit(); go(); });
   go();
 
-  })();
+  /* превью-переключатели — в один ряд внизу справа */
+  var dock = document.createElement('div');
+  dock.className = 'pdock';
+  ['.flowswitch', '.pswitch'].forEach(function(s){ var e = document.querySelector(s); if(e) dock.appendChild(e); });
+  if(dock.children.length) document.body.appendChild(dock);
+  /* v5: если строка состава переносится, прячем разделитель «·» в конце строки */
+  function kcSep(){
+    document.querySelectorAll('#offer .kc-inc').forEach(function(ul){
+      var its = ul.querySelectorAll('.kc-it');
+      its.forEach(function(it, k){
+        var sep = it.querySelector('i'); if(!sep) return;
+        sep.style.visibility = '';
+        var nx = its[k + 1] || it.nextElementSibling;
+        if(nx && nx.getBoundingClientRect().top > it.getBoundingClientRect().top + 2) sep.style.visibility = 'hidden';
+      });
+    });
+  }
+  kcSep();
+  window.addEventListener('load', kcSep);
+  window.addEventListener('resize', function(){ setTimeout(kcSep, 160); });
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(kcSep);
+  dock.addEventListener('click', function(e){
+    if(e.target.closest('button')) setTimeout(function(){ if(window.KliqLenta) KliqLenta.rebuild(); }, 400);
+  });
+})();

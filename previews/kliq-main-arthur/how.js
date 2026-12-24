@@ -16,7 +16,7 @@
   /* пороги в px прокрутки от момента, когда блок встал под шапку; ход секции — в how.css.
      На ПК шаг между порогами равен щелчку колеса (120px): каждый щелчок открывает ровно один шаг,
      шаг 2 открывается щелчком, который приводит блок на место, шаг 4 — пока блок ещё закреплён. */
-  var T_D = [-150, -10, 110, 230], T_M = [-130, 8, 135, 265], HYS = 6;
+  var T_D = [-180, -45, 65, 175], T_M = [-150, -20, 90, 200], HYS = 6;
 
   var C = [], AR = [], BR = [], home = {x: 0, y: 0}, z = 1;
   var pos = {x: 0, y: 0}, fl = null, u = K.sp(1), cs = K.sp(1), cr = K.sp(0), tilt = K.sp(0);
@@ -53,21 +53,14 @@
   }
   function needed(j){ return on[j] ? j >= want : j < want; }
   function idle(n){ return n ? (rest || restOf(n - 1)) : home; }
-  var inView = false, howCyc = 0;
-  function visible(){ return inView; }
-  /* Полный обратимый цикл: шаги 1→2→3→4 открываются (по 1.1с), пауза на чтение 3.2с,
-     затем курсор плавно закрывает шаги обратно 4→3→2→1→0 (по 0.85с) без сбоев и залипаний. */
-  /* Своевременное раскрытие: за ~1.4с курсор бодро открывает ВСЕ 4 шага прямо при входе на блок,
-     держит все 4 шага открытыми 4.2с для спокойного чтения, затем плавно закрывает обратно 4→0. */
+  function visible(){ var r = sec.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }
+  function hdr(){ return parseFloat(getComputedStyle(document.body).getPropertyValue('--hdr')) || 0; }
   function target(){
     if(K.reduce) return N;
-    var FWD = 0.35, HOLD = 4.2, REV = 0.42, PAUSE0 = 0.45;
-    var tFwd = N * FWD, tHold = tFwd + HOLD, tRev = tHold + N * REV, TOT = tRev + PAUSE0;
-    var c = howCyc % TOT;
-    if(c < tFwd) return Math.min(N, Math.floor(c / FWD) + 1);
-    if(c < tHold) return N;
-    if(c < tRev) return Math.max(0, N - 1 - Math.floor((c - tHold) / REV));
-    return 0;
+    var th = K.mobile() ? T_M : T_D, y = hdr() - sec.getBoundingClientRect().top, w = want;
+    while(w < N && y > th[w] + HYS) w++;
+    while(w > 0 && y < th[w - 1] - HYS) w--;
+    return w;
   }
 
   /* полёт по квадратичной дуге: контрольная точка поднята над серединой пути */
@@ -116,7 +109,7 @@
   function fire(j){
     on[j] = !on[j];
     if(on[j]){
-      flipAt[j] = T + .04;
+      flipAt[j] = T + .11;
       var s = fb[j]; s.classList.remove('gl'); void s.offsetWidth; s.classList.add('gl');
     } else { ang[j].t = 0; rv[j].t = 0; flipAt[j] = -1; }
     bump[j].v += 190;
@@ -136,8 +129,8 @@
     if(busy && busy.press < 0 && !needed(busy.j)) busy = null;
     if(!busy && n !== want) busy = { j: want > n ? n : n - 1, t0: T, press: -1, fired: false };
 
-    var tg, k = 340;
-    if(busy){ tg = C[busy.j]; if(Math.abs(want - n) > 1) k = 480; }
+    var tg, k = 150;
+    if(busy){ tg = C[busy.j]; if(Math.abs(want - n) > 1) k = 260; }
     else tg = idle(n);
     flyTo(tg);
     var ox = pos.x;
@@ -146,13 +139,13 @@
 
     if(busy && busy.press < 0){
       var d = Math.hypot(pos.x - tg.x, pos.y - tg.y);
-      if((d < 9 && Math.abs(u.v) < 1.8) || T - busy.t0 > 0.32) busy.press = T;
+      if((d < 5 && Math.abs(u.v) < .9) || T - busy.t0 > 1.3) busy.press = T;
     }
     if(busy && busy.press >= 0){
       var pt = T - busy.press;
       if(!busy.fired){ cs.t = .74; cr.t = -12; }
-      if(pt >= .045 && !busy.fired){ busy.fired = true; fire(busy.j); cs.t = 1; cr.t = 0; }
-      if(pt >= .13){ rest = restOf(on[busy.j] ? busy.j : busy.j - 1); busy = null; }
+      if(pt >= .085 && !busy.fired){ busy.fired = true; fire(busy.j); cs.t = 1; cr.t = 0; }
+      if(pt >= .27){ rest = restOf(on[busy.j] ? busy.j : busy.j - 1); busy = null; }
     }
     for(var i = 0; i < N; i++){
       if(flipAt[i] >= 0 && T >= flipAt[i]){ ang[i].t = 180; flipAt[i] = -1; }
@@ -220,26 +213,14 @@
     raf = 0;
     var dt = lastT ? Math.min(.05, (now - lastT)/1000) : 1/60;
     lastT = now;
-    if(inView && !K.reduce) howCyc += dt;
     frame(dt);
-    if(inView && !K.reduce) raf = requestAnimationFrame(tick);
+    if(live && !K.reduce) raf = requestAnimationFrame(tick);
     else lastT = 0;
   }
   function kick(){ if(!raf) raf = requestAnimationFrame(tick); }
   function relayout(){ layout(); fresh = !visible(); kick(); }
   var rt, lastH = sec.offsetHeight;
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es){
-      var nowIn = !!(es[0] && es[0].isIntersecting);
-      if(nowIn && !inView){
-        inView = true; howCyc = 0; want = 0; fresh = true; lastT = 0;
-        snap(); render(0); kick();
-      } else if(!nowIn && inView){
-        inView = false; howCyc = 0; want = 0; busy = null;
-        snap(); render(0);
-      }
-    }, { threshold: 0.1 }).observe(sec);
-  } else { inView = true; }
+  window.addEventListener('scroll', kick, {passive: true});
   window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(relayout, 120); });
   layout();
   kick();

@@ -21,7 +21,7 @@
   var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   var reduce = !!(mq && mq.matches);
 
-  var STEP = 4, HW = 0.6, LINE = 0.74, HSSTEP = 8;
+  var STEP = 4, HW = 0.6, LINE = 0.68, HSSTEP = 8;
   var PAPER = '#F6F2EC', ORANGE = '#FF5B02', EDGE = 'rgba(150,42,0,.5)', SHADOW = '100,32,0';
   var LIGHT = [-0.45, -0.89];
   var CURSOR = new Path2D('M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z');
@@ -248,10 +248,7 @@
 
     var addCross = function(j, yMin){
       var a = C[j], b = C[j+1] || (ft ? content(ft) : null);
-      var lo = a.b, hi = b ? b.t : a.sec.b + 80;
-      /* Строго по линии стыка конца предыдущего блока и начала следующего */
-      var seam = b ? (a.sec.b + b.sec.t) / 2 : a.sec.b;
-      var y = seam;
+      var lo = a.b, hi = b ? b.t : a.sec.b + 80, y = (j === 0 && b) ? a.sec.b : (lo + hi)/2;
       if(yMin && y < yMin) y = Math.min(yMin, hi - hw - g - 20);
       var c = {y: y, lo: lo, hi: hi, room: 0};
       cross.push(c);
@@ -273,7 +270,7 @@
         c.y = (y1 + y2)/2; c.room = Math.max(0, Math.min(6, (bot - top - dS)/2 - rB));
       } else {
         var from = side[j], to = side[j+1];
-        var f1 = bendFit(roomS[from], Math.max(8, c.y - c.lo - hw - g), R0), f2 = bendFit(roomS[to], Math.max(8, c.hi - c.y - hw - g), R0);
+        var f1 = bendFit(roomS[from], c.y - c.lo - hw - g, R0), f2 = bendFit(roomS[to], c.hi - c.y - hw - g, R0);
         if(j === 0) P.push({x: to ? -40 : VW + 40, y: c.y});
         else P.push({x: xs[from], y: c.y, r: f1.r});
         P.push({x: xs[to], y: c.y, r: f2.r});
@@ -287,7 +284,7 @@
       P.push({x: xs[0], y: cF.y, r: Math.max(hw*1.15, Math.min(R0, cF.y - cF.lo - hw - g))});
       P.push({x: xs[1], y: cF.y, r: 14});
     } else {
-      var fF = bendFit(roomS[sl], Math.max(8, cF.y - cF.lo - hw - g), R0);
+      var fF = bendFit(roomS[sl], cF.y - cF.lo - hw - g, R0);
       P.push({x: xs[sl], y: cF.y, r: fF.r});
       cF.r = fF.r;
     }
@@ -467,25 +464,14 @@
     return lo;
   }
 
-  /* Кусочно-монотонная привязка по реальной Y-координате фокуса (scrollY + VH*LINE):
-     как только фокус подходит к линии стыка секций (seamY - 24px), вся горизонталь стыка
-     уже пройдена и голова ленты ведёт пользователя вниз по боковому краю активного блока
-     строго в такт с прокруткой (и точно так же откатывается назад при скролле вверх). */
   function target(){
-    if(!ready || !N) return 0;
-    if(scrollY <= 4) return 0;
     var y = scrollY + VH*LINE;
-    // Если фокус подошёл вплотную к горизонтальному стыку, сдвигаем чуть ниже стыка,
-    // чтобы вся горизонтальная линия стыка была нарисована полностью до входа на блок.
-    for(var k = 0; k < cross.length; k++){
-      var sy = cross[k].y;
-      if(y >= sy - 28 && y < sy + 6){ y = sy + 6; break; }
-    }
-    var idx = idxAtY(y);
-    var t = idx * STEP;
-    // В самом низу страницы плавно доводим до конца (курсор в подвале)
-    var eb = smooth((scrollY - (maxS - VH*0.28))/(VH*0.28));
-    t += Math.max(0, TOTAL - t) * eb;
+    var c = Math.max(0, Math.min(HS.length - 1, (y + VH*0.1 - HS0)/HSSTEP)), c0 = Math.floor(c), c1 = Math.min(HS.length - 1, c0 + 1);
+    var hs = HS[c0] + (HS[c1] - HS[c0])*(c - c0);
+    if(y + hs <= K0[0]) return 0;
+    var t = idxAtK(y + hs)*STEP;
+    // у самого низа страницы лента дотягивается до конца
+    var eb = smooth((scrollY - (maxS - VH*0.3))/(VH*0.3)); t += Math.max(0, TOTAL - t)*eb;
     return t;
   }
 
@@ -732,10 +718,10 @@
     if(reduce){ head = TOTAL; wob = 0; amp = 0; }
     else {
       var tg = target();
-      var K = 240, Cd = 2*Math.sqrt(K);
+      var K = 140, Cd = 2*Math.sqrt(K);
       vel += (K*(tg - head) - Cd*vel)*dt; head += vel*dt;
       // при быстрой прокрутке голова не отстаёт за верх экрана — лента всё время в кадре
-      var lag = tg - VH*0.18;
+      var lag = tg - VH*0.42;
       if(head < lag){ head = lag; vel = Math.max(vel, 0); }
       if(head < 0){ head = 0; vel = 0; }
       if(head > TOTAL){ head = TOTAL; vel = 0; }
@@ -791,17 +777,6 @@
   window.addEventListener('load', rebuildSoon);
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(rebuildSoon);
   window.addEventListener('scroll', kick, {passive: true});
-  window.KliqLenta = {rebuild: build, debug: function(){ var hi = Math.min(N-1, Math.max(0, Math.floor(head/STEP))); return { head: Math.round(head), total: Math.round(TOTAL), headY: Y ? Math.round(Y[hi]) : 0, focusY: Math.round(scrollY + VH*LINE) }; }};
+  window.KliqLenta = {rebuild: build, debug: function(){ var hi = Math.min(N-1, Math.max(0, Math.floor(head/STEP))); var minX = Infinity, maxX = -Infinity; for(var i=0;i<=hi;i++){ if(Y[i]>=scrollY && Y[i]<=scrollY+VH){ minX=Math.min(minX,X[i]-hw); maxX=Math.max(maxX,X[i]+hw); } } return { head: Math.round(head), headY: Y ? Math.round(Y[hi]) : 0, minX: isFinite(minX)?Math.round(minX):null, maxX: isFinite(maxX)?Math.round(maxX):null, vw: VW }; }};
   build();
-
-  if('ResizeObserver' in window){
-    var roT = 0, lastH = 0;
-    new ResizeObserver(function(){
-      var h = document.documentElement.scrollHeight;
-      if(Math.abs(h - lastH) < 2) return;
-      lastH = h;
-      clearTimeout(roT);
-      roT = setTimeout(function(){ if(window.KliqLenta && KliqLenta.rebuild) KliqLenta.rebuild(); }, 90);
-    }).observe(document.body);
-  }
 })();

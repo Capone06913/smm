@@ -1,19 +1,17 @@
 /* ==========================================================================
-   KLIQ · Доработки основного сайта main по замечаниям Саши (t286u, t287u) и Артура:
-   1. Первый экран увеличен ~на 25% (как масштаб 125%) на ПК без обрезки в 100svh.
-   2. Сняты длинные sticky-ловушки (+330/+360/+390px) — 1 экран = 1 чистый обратимый блок.
-   3. Блок «Услуги и цены» (#offer) расширен до 7 полноценных Retina-карточек (400x352 сцены)
-      в 100% фирменном стиле main: 3 + 3 отдельных услуг + 1 широкий оранжевый флагман.
-   4. Исправлен рендер счётчика .p3-dg на флагманской карточке (ноль обрезки цифр).
+   KLIQ · Изолированные хирургические доработки поверх чистого main:
+   1. ТОЛЬКО первый экран (body.home .hero) +25% на ПК — ноль влияния на другие секции.
+   2. ТОЛЬКО секция #offer («Услуги и цены» — 7 Retina-карточек 400x352).
+   3. Скрытие временных dev-переключателей (.pdock, .pswitch, .flowswitch).
    ========================================================================== */
 
-.pdock, .pswitch, .flowswitch, .p4-hint { display: none !important; }
+.pdock, .pswitch, .flowswitch { display: none !important; }
 
-/* Исправляем обрезку цифр одометра на флагманской карточке p3 */
+/* Исправление ширины цифр одометра только в флагманской карточке #offer */
 #offer .kc-st .p3-dg { width: 26px !important; }
 #offer .kc-st .p3-col i { font-size: 30px !important; line-height: 36px !important; }
 
-/* 1. ГЛАВНЫЙ ЭКРАН: +25% масштаб на ПК (1440x900), 100% помещается в первый экран */
+/* 1. ИЗОЛИРОВАННО: ТОЛЬКО ПЕРВЫЙ ЭКРАН (.hero) +25% на ПК (1440x900) */
 @media (min-width: 1024px) {
   body.home .hero { overflow: hidden; }
   body.home .hero-in { padding: clamp(6px, 1vh, 18px) 32px !important; }
@@ -30,25 +28,14 @@
   body.home .hero .ic { width: clamp(60px, 8.8vh, 96px) !important; height: clamp(60px, 8.8vh, 96px) !important; border-radius: 19px !important; }
   body.home .hero .ic .txt { font-size: clamp(17px, 2vh, 24px) !important; }
 
-  /* 2. УБИРАЕМ STICKY-ЛОВУШКИ: каждый блок = ровно 1 чистый экран */
-  body.home > section#problems.sec[data-v="4"] { height: calc(100svh - var(--hdr)) !important; }
-  body.home > section#how.sec { height: var(--slot) !important; }
-  body.home > section#guarantee.sec { height: var(--slot) !important; }
-  body.home > section#problems.sec .p-pin,
-  body.home > section#how.sec > .wrap,
-  body.home > section#guarantee.sec > .wrap { position: relative !important; top: 0 !important; height: 100% !important; }
-
-  /* 3. БЛОК «УСЛУГИ И ЦЕНЫ» (#offer): свободная высота под 7 карточек */
-  body.home > section#offer.sec { height: auto !important; min-height: var(--slot); padding: 36px 0 44px !important; display: block !important; }
+  /* 2. ИЗОЛИРОВАННО: ТОЛЬКО #offer имеет свободную высоту под 7 карточек */
+  body.home > section#offer.sec {
+    height: auto !important;
+    min-height: var(--slot);
+    padding: 36px 0 44px !important;
+    display: block !important;
+  }
   body.home > section#offer.sec > .wrap.kc { height: auto !important; }
-}
-
-@media (max-width: 1023px) {
-  body.home > section#problems.sec[data-v="4"] { height: calc(100svh - var(--hdr)) !important; min-height: 540px; }
-  body.home > section#how.sec,
-  body.home > section#guarantee.sec { height: auto !important; padding: 48px 0 !important; }
-  body.home > section#how.sec > .wrap,
-  body.home > section#guarantee.sec > .wrap { position: relative !important; top: 0 !important; height: auto !important; }
 }
 
 /* ==========================================================================
@@ -380,3 +367,4 @@
   font: 800 10.5px/1.15 Montserrat, sans-serif;
   display: flex; align-items: center; justify-content: space-between;
 }
+

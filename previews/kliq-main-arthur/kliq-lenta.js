@@ -21,7 +21,7 @@
   var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   var reduce = !!(mq && mq.matches);
 
-  var STEP = 4, HW = 0.6, LINE = 0.68, HSSTEP = 8;
+  var STEP = 4, HW = 0.6, LINE = 0.72, HSSTEP = 8;
   var PAPER = '#F6F2EC', ORANGE = '#FF5B02', EDGE = 'rgba(150,42,0,.5)', SHADOW = '100,32,0';
   var LIGHT = [-0.45, -0.89];
   var CURSOR = new Path2D('M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z');
@@ -248,9 +248,11 @@
 
     var addCross = function(j, yMin){
       var a = C[j], b = C[j+1] || (ft ? content(ft) : null);
-      var lo = a.b, hi = b ? b.t : a.sec.b + 80, y = (j === 0 && b) ? a.sec.b : (lo + hi)/2;
+      var lo = a.b, hi = b ? b.t : a.sec.b + 80, seam = a.sec.b, y = seam;
+      var minSafe = lo + hw + g, maxSafe = hi - hw - g;
+      if(minSafe < maxSafe){ if(y < minSafe) y = minSafe; else if(y > maxSafe) y = maxSafe; }
       if(yMin && y < yMin) y = Math.min(yMin, hi - hw - g - 20);
-      var c = {y: y, lo: lo, hi: hi, room: 0};
+      var c = {y: y, seam: seam, lo: lo, hi: hi, room: 0};
       cross.push(c);
       return c;
     };
@@ -718,10 +720,10 @@
     if(reduce){ head = TOTAL; wob = 0; amp = 0; }
     else {
       var tg = target();
-      var K = 140, Cd = 2*Math.sqrt(K);
+      var K = 360, Cd = 2*Math.sqrt(K);
       vel += (K*(tg - head) - Cd*vel)*dt; head += vel*dt;
       // при быстрой прокрутке голова не отстаёт за верх экрана — лента всё время в кадре
-      var lag = tg - VH*0.42;
+      var lag = tg - VH*0.18;
       if(head < lag){ head = lag; vel = Math.max(vel, 0); }
       if(head < 0){ head = 0; vel = 0; }
       if(head > TOTAL){ head = TOTAL; vel = 0; }
@@ -777,6 +779,6 @@
   window.addEventListener('load', rebuildSoon);
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(rebuildSoon);
   window.addEventListener('scroll', kick, {passive: true});
-  window.KliqLenta = {rebuild: build, debug: function(){ var hi = Math.min(N-1, Math.max(0, Math.floor(head/STEP))); var minX = Infinity, maxX = -Infinity; for(var i=0;i<=hi;i++){ if(Y[i]>=scrollY && Y[i]<=scrollY+VH){ minX=Math.min(minX,X[i]-hw); maxX=Math.max(maxX,X[i]+hw); } } return { head: Math.round(head), headY: Y ? Math.round(Y[hi]) : 0, minX: isFinite(minX)?Math.round(minX):null, maxX: isFinite(maxX)?Math.round(maxX):null, vw: VW }; }};
+  window.KliqLenta = {rebuild: build, debug: function(){ var hi = Math.min(N-1, Math.max(0, Math.floor(head/STEP))); var minX = Infinity, maxX = -Infinity; for(var i=0;i<=hi;i++){ if(Y[i]>=scrollY && Y[i]<=scrollY+VH){ minX=Math.min(minX,X[i]-hw); maxX=Math.max(maxX,X[i]+hw); } } return { head: Math.round(head), headY: Y ? Math.round(Y[hi]) : 0, minX: isFinite(minX)?Math.round(minX):null, maxX: isFinite(maxX)?Math.round(maxX):null, vw: VW, cross: cross.map(function(c, idx){ return { j: idx, seam: Math.round(c.seam || 0), y: Math.round(c.y), delta: Math.round(c.y - (c.seam || c.y)) }; }) }; }};
   build();
 })();

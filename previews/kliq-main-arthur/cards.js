@@ -481,7 +481,7 @@
       if(!cw || !ch) return;
       var s = Math.min(cw/W, ch/H);
       o.st.style.transform = 'translate(' + f(-W*s/2) + 'px,' + f(-H*s/2) + 'px) scale(' + s.toFixed(4) + ')';
-      o.dx = (row.offsetWidth/2) - (o.c.offsetLeft + o.c.offsetWidth/2);
+      o.dx = sec.classList.contains('v5-offer') ? 0 : (row.offsetWidth/2) - (o.c.offsetLeft + o.c.offsetWidth/2);
     });
   }
 
@@ -574,6 +574,7 @@
   } else { visible = true; entered = true; go(); }
 
   sec.__kcSeek = function(i, t){ if(S[i]) S[i].t = t; };
+  sec.__kcRefit = function(){ fit(); kcSep(); go(); };
   fit();
   var rt;
   window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ fit(); go(); }, 120); });

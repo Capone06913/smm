@@ -467,7 +467,7 @@
 
   var makers = { '1': scene1, '2': scene2, '3': scene3, '4': scene4, '5': scene5, '6': scene6, '7': scene7 };
   var S = cards.map(function(c){
-    var m = c.querySelector('.v6-scene') ? null : makers[c.getAttribute('data-s')];
+    var m = (c.querySelector('.v6-scene') || c.querySelector('.v7-scene')) ? null : makers[c.getAttribute('data-s')];
     var o = { c: c, sc: $(c, '.kc-sc'), st: $(c, '.kc-st'), m: m ? m(c) : null, t: 0, sp: sp(1), hov: false,
       rx: sp(0), ry: sp(0), ly: sp(0), en: sp(reduce ? 1 : 0), dx: 0,
       px: sp(0), py: sp(0), gx: sp(0), gy: sp(0), go: $(c, '.kc-go'), main: c.classList.contains('kc-main') };
@@ -481,7 +481,7 @@
       if(!cw || !ch) return;
       var s = Math.min(cw/W, ch/H);
       o.st.style.transform = 'translate(' + f(-W*s/2) + 'px,' + f(-H*s/2) + 'px) scale(' + s.toFixed(4) + ')';
-      o.dx = sec.classList.contains('v5-offer') ? 0 : (row.offsetWidth/2) - (o.c.offsetLeft + o.c.offsetWidth/2);
+      o.dx = (sec.classList.contains('v5-offer') || sec.classList.contains('v7-offer')) ? 0 : (row.offsetWidth/2) - (o.c.offsetLeft + o.c.offsetWidth/2);
     });
   }
 

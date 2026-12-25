@@ -1,1369 +1,661 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <link rel="icon" href="kliq-mark.svg" type="image/svg+xml">
-  <title>Соцсети под ключ — KLIQ (КЛИК)</title>
-  <style id="svc-smm-inline">
-/* KLIQ · Соцсети под ключ (эталонная сжатая посадочная страница) */
-@font-face{font-family:'Inter';src:url('assets/fonts/inter.woff2') format('woff2');font-weight:400 800;font-style:normal;font-display:swap}
-@font-face{font-family:'Montserrat';src:url('assets/fonts/montserrat.woff2') format('woff2');font-weight:600 900;font-style:normal;font-display:swap}
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="assets/cursor.svg" type="image/svg+xml">
+<title>Соцсети под ключ (7/0) · KLIQ («КЛИК»)</title>
+<meta name="description" content="Ежедневное ведение ВКонтакте, Telegram, MAX, Одноклассников и SEO-статьи в Дзене с честным выбором видеоформата.">
+<style>
+@font-face{font-family:'Montserrat';src:url('assets/fonts/montserrat.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Inter';src:url('assets/fonts/inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
 :root{
-  --bg:#FAFAF7;
-  --surface:#FFFFFF;
-  --ink:#0D0D0D;
-  --muted:#5E626B;
-  --line:rgba(13,13,13,.085);
-  --line-strong:rgba(13,13,13,.15);
-  --or:#FF5500;
-  --or-dark:#E04900;
-  --or-soft:rgba(255,85,0,.09);
-  --bl:#0044FF;
-  --bl-soft:rgba(0,68,255,.08);
-  --shadow-sm:0 1px 2px rgba(13,13,13,.04), 0 6px 18px rgba(13,13,13,.045);
-  --shadow-md:0 2px 6px rgba(13,13,13,.04), 0 16px 38px rgba(13,13,13,.07);
-  --r-xl:22px;
-  --r-lg:16px;
-  --r-md:12px;
+  --bg:#F6F2EC;--bg2:#FBF9F6;--w:#FFFFFF;--ink:#0C0D0F;--mut:#6B6E75;
+  --or:#FF5B02;--or2:#FF772E;--bl:#0B3EE9;--line:rgba(12,13,15,.09);
+  --line2:rgba(12,13,15,.15);--rad:22px;--rad-s:14px;
+  --sh:0 12px 34px rgba(12,13,15,.055);
 }
-
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;background:var(--bg);color:var(--ink)}
-body{
-  margin:0;
-  font-family:'Inter',system-ui,-apple-system,sans-serif;
-  font-size:15px;
-  line-height:1.5;
-  color:var(--ink);
-  background-color:var(--bg);
-  background-image:
-    linear-gradient(to right, rgba(13,13,13,.032) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(13,13,13,.032) 1px, transparent 1px);
-  background-size:48px 48px;
-  overflow-x:hidden;
-  -webkit-font-smoothing:antialiased;
-}
-
-h1,h2,h3,h4,.num-font{font-family:'Montserrat','Inter',sans-serif;margin:0;letter-spacing:-0.025em}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15.5px/1.55 'Inter',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
-button{font-family:inherit;cursor:pointer}
-img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
 
-.wrap{max-width:1280px;margin:0 auto;padding:0 28px}
-
-/* ===== HEADER (единый стиль KLIQ V17) ===== */
-.hdr{
-  position:sticky;top:0;z-index:80;
-  background:rgba(250,250,247,.92);
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--line);
-}
-.hdr-in{
-  display:flex;align-items:center;justify-content:space-between;gap:20px;
-  height:66px;
-}
+/* Header */
+.hdr{position:sticky;top:0;z-index:60;background:rgba(246,242,236,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
 .logo{display:inline-flex;align-items:center;gap:10px;flex-shrink:0}
-.logo img.bb{height:28px;width:auto}
-.nav{display:flex;align-items:center;gap:22px;font-size:14px;font-weight:500;color:var(--ink)}
-.nav a{transition:color .18s}
-.nav a:hover{color:var(--or)}
-.dd{position:relative}
-.dd-b{
-  display:inline-flex;align-items:center;gap:5px;
-  background:none;border:0;padding:6px 2px;
-  font-size:14px;font-weight:600;color:var(--or);
-}
-.dd-b::after{content:'▾';font-size:11px;transition:transform .2s}
-.hdr.dd-open .dd-b::after{transform:rotate(180deg)}
-
-.tools{display:flex;align-items:center;gap:14px;flex-shrink:0}
-.tl{font-size:13.5px;font-weight:600;color:var(--ink);padding:8px 4px;transition:color .18s}
+.logo .bb{height:28px;width:auto}
+.nav{display:flex;align-items:center;gap:22px;font-size:14px;font-weight:500;color:#2A2D33}
+.nav a:hover,.dd-b:hover{color:var(--or)}
+.dd-b{background:none;border:0;padding:8px 0;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.dd-b::after{content:'';width:6px;height:6px;border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.hdr.is-open .dd-b::after{transform:rotate(-135deg) translateY(-1px)}
+.tools{display:flex;align-items:center;gap:12px}
+.tl{font-size:13.5px;font-weight:600;color:var(--ink);padding:8px 10px;border-radius:10px}
 .tl:hover{color:var(--or)}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:10px 18px;border-radius:12px;border:0;
-  font-family:'Montserrat','Inter',sans-serif;font-size:13.5px;font-weight:700;
-  transition:transform .16s ease, box-shadow .16s ease, background .16s ease;
-}
-.btn.or{
-  background:var(--or);color:#fff;
-  box-shadow:0 6px 18px rgba(255,85,0,.24);
-}
-.btn.or:hover{background:var(--or-dark);transform:translateY(-1px);box-shadow:0 10px 24px rgba(255,85,0,.32)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:12px;font-size:14px;font-weight:600;border:1px solid transparent;transition:transform .16s,background .16s,box-shadow .16s;white-space:nowrap}
+.btn.or{background:var(--or);color:#fff;box-shadow:0 8px 20px rgba(255,91,2,.24)}
+.btn.or:hover{background:#E85000;transform:translateY(-1px)}
+.btn.gh{background:var(--w);color:var(--ink);border-color:var(--line2)}
+.btn.gh:hover{border-color:var(--or);color:var(--or)}
+.mob-tog{display:none;background:var(--w);border:1px solid var(--line2);border-radius:10px;width:40px;height:40px;align-items:center;justify-content:center}
 
-/* Mega menu dropdown */
-.mega{
-  display:none;position:absolute;left:0;right:0;top:100%;
-  background:#fff;border-bottom:1px solid var(--line);
-  box-shadow:0 22px 48px rgba(13,13,13,.1);
-  padding:18px 0 22px;
-}
-.hdr.dd-open .mega{display:block}
-.mk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.mk-i{
-  display:flex;align-items:center;gap:12px;padding:12px 14px;
-  border-radius:14px;border:1px solid var(--line);background:var(--bg);
-  transition:border-color .16s, background .16s, transform .16s;
-}
-.mk-i:hover,.mk-i.is-cur{border-color:var(--or);background:#fff;transform:translateY(-1px)}
-.mk-i.is-cur{box-shadow:0 6px 18px rgba(255,85,0,.1)}
-.mk-ib{
-  width:36px;height:36px;border-radius:10px;background:#fff;border:1px solid var(--line);
-  display:flex;align-items:center;justify-content:center;color:var(--or);flex-shrink:0;
-}
-.mk-i.is-cur .mk-ib{background:var(--or-soft);border-color:rgba(255,85,0,.25)}
-.mk-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
-.mk-tx b{font-size:14px;font-weight:700;color:var(--ink)}
-.mk-tx span{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mk-ar{margin-left:auto;color:var(--muted);font-weight:700}
+/* Mega menu */
+.mega{display:none;position:absolute;left:0;right:0;top:100%;background:var(--w);border-bottom:1px solid var(--line2);box-shadow:0 24px 48px rgba(12,13,15,.09);padding:20px 0 24px}
+.hdr.is-open .mega{display:block}
+.mk-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mk-i{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);transition:border-color .16s,background .16s}
+.mk-i:hover,.mk-i.is-cur{border-color:rgba(255,91,2,.45);background:#FFF6F0}
+.mk-ib{width:36px;height:36px;border-radius:10px;background:var(--w);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--or);flex-shrink:0}
+.mk-tx{display:flex;flex-direction:column;min-width:0}
+.mk-tx b{font-size:13.5px;font-weight:700;line-height:1.25}
+.mk-tx span{font-size:12px;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-ar{margin-left:auto;color:var(--mut);font-size:14px}
 
-/* ===== HERO + WORKSPACE (1-й экран) ===== */
-.hero-sec{padding:18px 0 26px}
-.crumbs{
-  display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);
-  margin-bottom:10px;
-}
-.crumbs a:hover{color:var(--or)}
-.crumbs .cur{color:var(--ink);font-weight:600}
+/* Hero & Section spacing (dense, wide 1240px) */
+.hero-sec{padding:26px 0 28px}
+.crumb{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);margin-bottom:12px;flex-wrap:wrap}
+.crumb a:hover{color:var(--or)}
+.hero-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:20px;flex-wrap:wrap}
+.h1{font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(28px,3.6vw,44px);line-height:1.08;letter-spacing:-.025em;margin:0 0 8px}
+.h1 .ac{color:var(--or)}
+.lead{margin:0;max-width:720px;font-size:16px;color:#3A3D45;line-height:1.5}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px}
+.meta-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:var(--w);border:1px solid var(--line);font-size:12.5px;font-weight:600;color:#23262C}
+.meta-dot{width:8px;height:8px;border-radius:50%;background:var(--or);flex-shrink:0}
+.meta-dot.bl{background:var(--bl)}
 
-.hero-top{
-  display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
-  margin-bottom:18px;
-}
-.hero-title{
-  font-size:clamp(28px, 3.1vw, 42px);
-  font-weight:900;line-height:1.08;color:var(--ink);
-  max-width:760px;
-}
-.hero-title .accent{color:var(--or)}
-.hero-sub{
-  margin:8px 0 0;font-size:15px;color:var(--muted);max-width:650px;line-height:1.48;
-}
-.hero-meta{
-  display:flex;align-items:center;gap:10px;flex-shrink:0;
-}
-.meta-pill{
-  display:inline-flex;align-items:center;gap:7px;
-  padding:8px 13px;border-radius:12px;background:#fff;
-  border:1px solid var(--line);box-shadow:var(--shadow-sm);
-  font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap;
-}
-.meta-dot{width:8px;height:8px;border-radius:50%;background:var(--or);box-shadow:0 0 0 3px var(--or-soft)}
-.meta-dot.bl{background:var(--bl);box-shadow:0 0 0 3px var(--bl-soft)}
+/* Block 1: Interactive Configurator + Visual/Chart */
+.studio-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:18px;align-items:stretch}
+.panel{background:var(--w);border:1px solid var(--line);border-radius:var(--rad);padding:22px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:16px;min-width:0}
+.cfg-block{display:flex;flex-direction:column;gap:9px}
+.cfg-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cfg-title{font-family:'Montserrat',sans-serif;font-weight:700;font-size:14.5px;color:var(--ink)}
+.cfg-sub{font-size:12.5px;color:var(--mut)}
 
-/* 2-Column Configurator + Animated Chart */
-.studio-grid{
-  display:grid;
-  grid-template-columns:minmax(430px, 0.94fr) minmax(500px, 1.06fr);
-  gap:20px;
-  align-items:stretch;
-}
-.panel{
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:var(--r-xl);
-  box-shadow:var(--shadow-md);
-  padding:22px 24px;
-  display:flex;flex-direction:column;
-}
+/* Chips / Platform / Mode toggles */
+.chip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chip-grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chip-grid.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.chip{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:13px;border:1px solid var(--line2);background:var(--bg2);text-align:left;transition:border-color .15s,background .15s,box-shadow .15s;min-width:0}
+.chip:hover{border-color:rgba(255,91,2,.5)}
+.chip.is-on{background:#FFF5EE;border-color:var(--or);box-shadow:inset 0 0 0 1px var(--or)}
+.chip .ch-ico{width:28px;height:28px;border-radius:8px;background:var(--w);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.chip .ch-ico img{width:20px;height:20px;object-fit:contain}
+.chip .ch-txt{display:flex;flex-direction:column;min-width:0}
+.chip .ch-n{font-size:13.5px;font-weight:700;line-height:1.2}
+.chip .ch-d{font-size:11.5px;color:var(--mut);line-height:1.25;margin-top:2px}
+.chip .ch-p{margin-left:auto;font-size:12px;font-weight:700;color:var(--bl);white-space:nowrap;padding-left:6px}
+.chip.is-on .ch-p{color:var(--or)}
 
-/* Configurator blocks */
-.cfg-block{margin-bottom:16px}
-.cfg-block:last-of-type{margin-bottom:14px}
-.cfg-head{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  margin-bottom:9px;
-}
-.cfg-label{font-family:'Montserrat',sans-serif;font-size:13.5px;font-weight:800;color:var(--ink)}
-.cfg-hint{font-size:12px;color:var(--muted)}
+/* Segmented pills */
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.seg.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.seg.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg-b{padding:10px 10px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);font-size:13px;font-weight:600;text-align:center;transition:all .15s;display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center}
+.seg-b small{font-size:11px;font-weight:500;color:var(--mut)}
+.seg-b:hover{border-color:rgba(255,91,2,.5)}
+.seg-b.is-on{background:var(--or);border-color:var(--or);color:#fff;box-shadow:0 6px 16px rgba(255,91,2,.22)}
+.seg-b.is-on small{color:rgba(255,255,255,.88)}
 
-/* Platform switches */
-.pl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.pl-btn{
-  display:flex;align-items:center;gap:10px;
-  padding:10px 12px;border-radius:14px;
-  background:var(--bg);border:1.5px solid var(--line);
-  text-align:left;transition:all .18s cubic-bezier(.2,.8,.2,1);
-  position:relative;
-}
-.pl-btn:hover{border-color:rgba(255,85,0,.45);background:#fff}
-.pl-btn.is-on{
-  background:#fff;border-color:var(--or);
-  box-shadow:0 6px 18px rgba(255,85,0,.11);
-}
-.pl-ico{
-  width:30px;height:30px;border-radius:9px;overflow:hidden;flex-shrink:0;
-  display:flex;align-items:center;justify-content:center;background:#fff;
-  box-shadow:0 1px 4px rgba(13,13,13,.08);
-}
-.pl-ico img{width:24px;height:24px;object-fit:contain}
-.pl-txt{display:flex;flex-direction:column;gap:1px;min-width:0}
-.pl-name{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.2}
-.pl-desc{font-size:11.5px;color:var(--muted);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Range slider */
+.slider-box{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.sl-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.sl-name{font-family:'Montserrat',sans-serif;font-weight:700;font-size:15px}
+.sl-hint{font-size:12.5px;color:var(--mut)}
+input[type=range].k-range{width:100%;accent-color:var(--or);height:6px;cursor:pointer}
+.sl-stops{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:6px;font-weight:600}
 
-/* Tactile toggle switch pill */
-.sw{
-  margin-left:auto;width:34px;height:20px;border-radius:999px;
-  background:rgba(13,13,13,.14);position:relative;flex-shrink:0;
-  transition:background .18s ease;
-}
-.sw::after{
-  content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;
-  border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.22);
-  transition:transform .2s cubic-bezier(.2,.8,.2,1);
-}
-.pl-btn.is-on .sw{background:var(--or)}
-.pl-btn.is-on .sw::after{transform:translateX(14px)}
+/* Toggle switch row */
+.tog-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:14px;border:1px solid var(--line2);background:var(--bg2);cursor:pointer;transition:border-color .15s,background .15s}
+.tog-row.is-on{background:#FFF5EE;border-color:var(--or)}
+.tog-sw{width:42px;height:24px;border-radius:999px;background:#D3D5DC;position:relative;flex-shrink:0;transition:background .18s}
+.tog-sw::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.15);transition:transform .18s}
+.tog-row.is-on .tog-sw{background:var(--or)}
+.tog-row.is-on .tog-sw::after{transform:translateX(18px)}
 
-/* Segmented pills (Video & Pace) */
-.seg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.seg-btn{
-  display:flex;flex-direction:column;align-items:flex-start;gap:2px;
-  padding:9px 11px;border-radius:13px;
-  background:var(--bg);border:1.5px solid var(--line);
-  text-align:left;transition:all .18s ease;
-}
-.seg-btn:hover{border-color:rgba(0,68,255,.35);background:#fff}
-.seg-btn.is-on{
-  background:#fff;border-color:var(--bl);
-  box-shadow:0 6px 16px rgba(0,68,255,.11);
-}
-.seg-t{font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.2}
-.seg-s{font-size:11px;color:var(--muted);line-height:1.2}
-.seg-btn.is-on .seg-t{color:var(--bl)}
+/* Price summary bar */
+.sum-box{margin-top:auto;padding:16px 18px;border-radius:16px;background:var(--bg2);border:1px solid var(--line2);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.sum-price{font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(24px,2.5vw,32px);color:var(--bl);line-height:1.05;letter-spacing:-.02em}
+.sum-unit{font-size:14px;font-weight:600;color:var(--mut);margin-left:4px}
+.sum-note{font-size:12.5px;color:#42464F;margin-top:4px;line-height:1.35}
+.sum-breakdown{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.bd-tag{font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:8px;background:var(--w);border:1px solid var(--line);color:#2D3038}
 
-/* Price footer inside configurator */
-.price-box .btn{white-space:nowrap;flex-shrink:0;padding:11px 16px}
-.price-box{
-  margin-top:auto;
-  padding:15px 16px;border-radius:16px;
-  background:linear-gradient(135deg, #FFF8F4 0%, #F7F9FF 100%);
-  border:1px solid rgba(255,85,0,.18);
-  display:flex;align-items:center;justify-content:space-between;gap:14px;
-}
-.price-left{display:flex;flex-direction:column;gap:2px}
-.price-val{
-  font-family:'Montserrat',sans-serif;font-size:28px;font-weight:900;
-  color:var(--ink);line-height:1.05;letter-spacing:-0.03em;
-  display:flex;align-items:baseline;gap:5px;
-}
-.price-val .per{font-size:14px;font-weight:700;color:var(--muted)}
-.price-sub{font-size:12px;color:var(--muted);line-height:1.3}
-.price-meta{font-size:12px;font-weight:600;color:var(--or);margin-top:2px}
+/* Transparent notice box (e.g. Pressfeed / Dzen) */
+.notice-box{padding:12px 14px;border-radius:14px;background:#FFF7F2;border:1px solid rgba(255,91,2,.28);font-size:13px;line-height:1.45;color:#2E2620}
+.notice-box b{color:var(--ink)}
 
-/* ===== RIGHT PANEL: ANIMATED CHART ===== */
-.chart-head{
-  display:flex;align-items:flex-start;justify-content:space-between;gap:14px;
-  margin-bottom:12px;
-}
-.chart-title{font-size:17px;font-weight:800;color:var(--ink);line-height:1.2}
-.chart-sub{font-size:12.5px;color:var(--muted);margin-top:3px}
-.kpi-row{display:flex;gap:10px;flex-shrink:0}
-.kpi{
-  padding:8px 12px;border-radius:13px;background:var(--bg);
-  border:1px solid var(--line);min-width:118px;
-}
-.kpi.or{background:rgba(255,85,0,.06);border-color:rgba(255,85,0,.2)}
-.kpi.bl{background:rgba(0,68,255,.055);border-color:rgba(0,68,255,.18)}
-.kpi-lbl{font-size:11px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:5px}
-.kpi-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
-.kpi-dot.or{background:var(--or)}
-.kpi-dot.bl{background:var(--bl)}
-.kpi-num{
-  font-family:'Montserrat',sans-serif;font-size:19px;font-weight:900;
-  color:var(--ink);margin-top:2px;line-height:1.1;
-}
-.kpi.or .kpi-num{color:var(--or)}
-.kpi.bl .kpi-num{color:var(--bl)}
+/* Chart / Live visual panel */
+.chart-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.chart-title{font-family:'Montserrat',sans-serif;font-weight:700;font-size:16px;margin:0}
+.chart-sub{font-size:12.5px;color:var(--mut);margin:3px 0 0}
+.chart-kpi-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kpi{padding:11px 12px;border-radius:13px;background:var(--bg2);border:1px solid var(--line)}
+.kpi b{display:block;font-family:'Montserrat',sans-serif;font-weight:800;font-size:19px;color:var(--ink);line-height:1.15}
+.kpi b.or{color:var(--or)}
+.kpi b.bl{color:var(--bl)}
+.kpi span{display:block;font-size:11.5px;color:var(--mut);margin-top:3px;line-height:1.25}
+.canvas-wrap{position:relative;width:100%;height:230px;border-radius:15px;background:var(--bg2);border:1px solid var(--line);overflow:hidden}
+.canvas-wrap canvas{width:100%;height:100%;display:block}
+.chart-foot{font-size:12px;color:var(--mut);line-height:1.4}
 
-.chart-stage{
-  position:relative;flex:1;min-height:275px;
-  border-radius:16px;background:linear-gradient(180deg, #FCFBF8 0%, #FFFFFF 100%);
-  border:1px solid var(--line);overflow:hidden;
-}
-#smmChart{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:crosshair}
-.chart-stage{height:330px;flex:1 1 330px;min-height:300px}
-
-.chart-tip{
-  position:absolute;pointer-events:none;z-index:10;
-  background:rgba(255,255,255,.97);
-  border:1px solid rgba(13,13,13,.12);
-  box-shadow:0 12px 28px rgba(13,13,13,.14);
-  border-radius:13px;padding:10px 13px;
-  min-width:210px;max-width:240px;
-  opacity:0;transform:translateY(4px);
-  transition:opacity .15s ease, transform .15s ease;
-}
-.chart-tip.is-show{opacity:1;transform:translateY(0)}
-.tip-m{font-family:'Montserrat',sans-serif;font-size:12px;font-weight:800;color:var(--ink);margin-bottom:3px}
-.tip-stage{font-size:11.5px;color:var(--muted);line-height:1.3;margin-bottom:7px}
-.tip-row{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;margin-top:3px}
-.tip-row .c-or{color:var(--or)}
-.tip-row .c-bl{color:var(--bl)}
-
-.chart-foot{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  margin-top:11px;padding-top:10px;border-top:1px solid var(--line);
-}
-.chart-legend{display:flex;align-items:center;gap:14px;font-size:12px;font-weight:600;color:var(--ink)}
-.leg-i{display:inline-flex;align-items:center;gap:6px}
-.leg-line{width:14px;height:3px;border-radius:3px}
-.leg-line.or{background:var(--or)}
-.leg-line.bl{background:var(--bl)}
-.chart-note{font-size:11.5px;color:var(--muted)}
-
-/* ===== SECTION RHYTHM (СЖАТАЯ ПЛОТНАЯ КОМПОНОВКА: 36px вместо 220px!) ===== */
+/* Sections 2, 3, 4 */
 .sec{padding:28px 0}
-.sec-head{
-  display:flex;align-items:flex-end;justify-content:space-between;gap:20px;
-  margin-bottom:18px;
-}
-.sec-h2{font-size:clamp(22px, 2.3vw, 30px);font-weight:900;line-height:1.12;color:var(--ink)}
-.sec-h2 .accent{color:var(--or)}
-.sec-h2 .accent-bl{color:var(--bl)}
-.sec-lead{font-size:14px;color:var(--muted);max-width:460px;margin:0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.h2{font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(22px,2.5vw,32px);line-height:1.12;letter-spacing:-.02em;margin:0}
+.h2 .ac{color:var(--or)}
+.sec-sub{margin:6px 0 0;font-size:15px;color:#454952;max-width:680px}
 
-/* ===== SECTION 2: ЧТО ВХОДИТ (3x2 компактная сетка) ===== */
-.inc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.inc-card{
-  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
-  padding:18px 20px;box-shadow:var(--shadow-sm);
-  display:flex;flex-direction:column;gap:8px;
-  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
-}
-.inc-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);border-color:rgba(255,85,0,.28)}
-.inc-top{display:flex;align-items:center;gap:11px}
-.inc-ico{
-  width:38px;height:38px;border-radius:11px;flex-shrink:0;
-  display:flex;align-items:center;justify-content:center;
-  background:var(--or-soft);color:var(--or);
-}
-.inc-ico.bl{background:var(--bl-soft);color:var(--bl)}
-.inc-card h3{font-size:15.5px;font-weight:800;line-height:1.2;color:var(--ink)}
-.inc-card p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.45}
+/* Block 2: 6 Cards of real work */
+.work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.w-card{background:var(--w);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:0 6px 20px rgba(12,13,15,.035);display:flex;flex-direction:column;gap:8px}
+.w-ico{width:38px;height:38px;border-radius:11px;background:#FFF5EE;color:var(--or);display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,91,2,.18)}
+.w-card h3{font-family:'Montserrat',sans-serif;font-weight:700;font-size:16px;margin:2px 0 0;line-height:1.25}
+.w-card p{margin:0;font-size:13.8px;color:#424650;line-height:1.48}
+.w-tag{margin-top:auto;padding-top:6px;font-size:12px;font-weight:600;color:var(--bl)}
 
-/* ===== SECTION 3: КАК ВЫГЛЯДИТ ЛЕНТА (живой превью для широких ниш) ===== */
-.niche-tabs{display:flex;gap:8px;flex-wrap:wrap}
-.niche-btn{
-  padding:8px 14px;border-radius:11px;border:1px solid var(--line);
-  background:#fff;font-size:13px;font-weight:700;color:var(--muted);
-  transition:all .16s ease;
-}
-.niche-btn:hover{border-color:var(--or);color:var(--ink)}
-.niche-btn.is-on{
-  background:var(--or);border-color:var(--or);color:#fff;
-  box-shadow:0 6px 16px rgba(255,85,0,.22);
-}
+/* Block 3: Why turnkey / examples / animation */
+.why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.why-grid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.y-card{background:var(--w);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.y-card.hi{background:#FFF8F3;border-color:rgba(255,91,2,.32)}
+.y-card h3{font-family:'Montserrat',sans-serif;font-weight:700;font-size:16.5px;margin:0;line-height:1.25}
+.y-card p{margin:0;font-size:14px;color:#3E424B;line-height:1.5}
+.y-stat{font-family:'Montserrat',sans-serif;font-weight:800;font-size:22px;color:var(--bl);line-height:1.1}
+.y-stat.or{color:var(--or)}
 
-.feed-card{
-  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);
-  box-shadow:var(--shadow-md);padding:20px 22px;
-  display:grid;grid-template-columns:1.12fr 0.88fr;gap:22px;align-items:center;
-}
-.post-mock{
-  background:var(--bg);border:1px solid var(--line);border-radius:16px;
-  padding:16px 18px;display:flex;flex-direction:column;gap:12px;
-}
-.post-top{display:flex;align-items:center;gap:11px}
-.post-ava{
-  width:40px;height:40px;border-radius:12px;flex-shrink:0;
-  display:flex;align-items:center;justify-content:center;
-  font-family:'Montserrat',sans-serif;font-weight:900;font-size:15px;color:#fff;
-  background:linear-gradient(135deg,#FF5500,#FF8533);
-}
-.post-ava.coffee{background:linear-gradient(135deg,#A45C2E,#D98A4E)}
-.post-ava.decor{background:linear-gradient(135deg,#0044FF,#3D72FF)}
-.post-who b{display:block;font-size:14px;font-weight:700;color:var(--ink)}
-.post-who span{font-size:12px;color:var(--muted)}
-.post-plat{
-  margin-left:auto;display:inline-flex;align-items:center;gap:6px;
-  padding:5px 10px;border-radius:9px;background:#fff;border:1px solid var(--line);
-  font-size:11.5px;font-weight:700;color:var(--ink);
-}
-.post-plat img{width:15px;height:15px}
-.post-body{display:grid;grid-template-columns:168px 1fr;gap:14px;align-items:center}
-.post-vis{
-  height:132px;border-radius:12px;overflow:hidden;position:relative;
-  border:1px solid var(--line);background:#fff;
-}
-.post-vis img{width:100%;height:100%;object-fit:cover}
-.post-vis-badge{
-  position:absolute;left:8px;bottom:8px;padding:4px 8px;border-radius:7px;
-  background:rgba(255,255,255,.94);font-size:11px;font-weight:800;color:var(--ink);
-  box-shadow:0 2px 8px rgba(0,0,0,.1);
-}
-.post-copy h4{font-size:14.5px;font-weight:800;color:var(--ink);margin-bottom:5px;line-height:1.25}
-.post-copy p{margin:0;font-size:13px;color:var(--muted);line-height:1.45}
-.post-foot{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding-top:10px;border-top:1px solid var(--line);
-}
-.post-stats{display:flex;gap:14px;font-size:12.5px;font-weight:700;color:var(--muted)}
-.post-stats span b{color:var(--ink)}
-.post-cta{
-  padding:6px 12px;border-radius:9px;background:var(--or-soft);color:var(--or);
-  font-size:12px;font-weight:800;
-}
+/* Timeline (Brandbook & Site) */
+.tl-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.tl-step{background:var(--w);border:1px solid var(--line);border-radius:16px;padding:15px 16px}
+.tl-day{font-family:'Montserrat',sans-serif;font-weight:800;font-size:12.5px;color:var(--or);text-transform:uppercase;letter-spacing:.03em}
+.tl-step b{display:block;font-size:14.5px;margin:5px 0 4px}
+.tl-step p{margin:0;font-size:13px;color:#4A4E57;line-height:1.42}
 
-.feed-points{display:flex;flex-direction:column;gap:11px}
-.fp-item{
-  display:flex;align-items:flex-start;gap:11px;padding:11px 13px;
-  border-radius:13px;background:var(--bg);border:1px solid var(--line);
-}
-.fp-check{
-  width:22px;height:22px;border-radius:7px;background:var(--or);color:#fff;
-  display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;
-  font-size:12px;font-weight:900;
-}
-.fp-item b{display:block;font-size:13.5px;font-weight:700;color:var(--ink)}
-.fp-item span{font-size:12.5px;color:var(--muted);line-height:1.38}
+/* SEO Live Indexing Animation */
+.seo-anim{background:var(--w);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--sh);margin-bottom:16px;overflow:hidden}
+.seo-stage{display:grid;grid-template-columns:1fr 64px 1fr 64px 1.2fr;align-items:center;gap:8px}
+.seo-col{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.seo-col h4{font-family:'Montserrat',sans-serif;font-weight:700;font-size:13.5px;margin:0;color:var(--ink)}
+.seo-file{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;background:var(--w);border:1px solid var(--line);font-size:12.5px;font-weight:600}
+.seo-file .st{font-size:11px;font-weight:700;color:var(--bl);background:#EEF3FF;padding:2px 7px;border-radius:999px}
+.seo-arrow{display:flex;align-items:center;justify-content:center;position:relative;height:36px}
+.seo-track{width:100%;height:3px;background:rgba(255,91,2,.2);border-radius:99px;position:relative;overflow:hidden}
+.seo-pulse{position:absolute;top:0;left:-35%;width:35%;height:100%;background:var(--or);border-radius:99px;animation:seoFlow 2.4s linear infinite}
+@keyframes seoFlow{0%{left:-35%}100%{left:105%}}
+.serp-card{background:var(--w);border:1px solid var(--line);border-radius:11px;padding:9px 11px;display:flex;flex-direction:column;gap:3px;transition:transform .3s}
+.serp-card.lit{border-color:rgba(255,91,2,.45);background:#FFF9F5;animation:serpGlow 3.2s ease-in-out infinite}
+@keyframes serpGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,91,2,0)}50%{box-shadow:0 6px 18px rgba(255,91,2,.14)}}
+.serp-url{font-size:11px;color:var(--mut)}
+.serp-t{font-size:12.8px;font-weight:700;color:var(--bl);line-height:1.25}
+.serp-d{font-size:11.5px;color:#4C5059;line-height:1.3}
 
-.rhythm-bar{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:10px 13px;border-radius:13px;background:#fff;border:1px solid var(--line);
-  margin-top:2px;
-}
-.rhythm-lbl{font-size:12px;font-weight:700;color:var(--ink)}
-.rhythm-days{display:flex;gap:5px}
-.r-day{
-  padding:4px 8px;border-radius:7px;font-size:11.5px;font-weight:700;
-  background:var(--bg);color:var(--muted);border:1px solid var(--line);
-}
-.r-day.is-on{background:var(--bl);color:#fff;border-color:var(--bl)}
+/* Block 4: Killer KLIQ Advantage */
+.uniq-box{background:var(--w);border:1px solid rgba(255,91,2,.25);border-radius:24px;padding:26px;box-shadow:var(--sh)}
+.uniq-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
+.u-card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:7px}
+.u-badge{display:inline-flex;align-self:flex-start;padding:4px 10px;border-radius:999px;background:#FFF3EB;color:var(--or);font-family:'Montserrat',sans-serif;font-weight:800;font-size:12px}
+.u-card h3{font-family:'Montserrat',sans-serif;font-weight:700;font-size:15.5px;margin:2px 0 0;line-height:1.25}
+.u-card p{margin:0;font-size:13.3px;color:#444852;line-height:1.45}
 
-/* ===== SECTION 4: FAQ (компактная 2-колоночная сетка) ===== */
-.faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;align-items:start}
-.faq-i{
-  background:var(--surface);border:1px solid var(--line);border-radius:15px;
-  box-shadow:var(--shadow-sm);overflow:hidden;
-  transition:border-color .16s ease;
-}
-.faq-i.is-open{border-color:rgba(255,85,0,.35)}
-.faq-q{
-  width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:15px 18px;background:none;border:0;text-align:left;
-  font-family:'Montserrat','Inter',sans-serif;font-size:14.5px;font-weight:800;color:var(--ink);
-}
-.faq-ic{
-  width:24px;height:24px;border-radius:8px;background:var(--bg);
-  display:flex;align-items:center;justify-content:center;flex-shrink:0;
-  color:var(--or);font-weight:900;font-size:16px;transition:transform .18s ease, background .18s;
-}
-.faq-i.is-open .faq-ic{background:var(--or);color:#fff;transform:rotate(45deg)}
-.faq-a{
-  display:none;padding:0 18px 15px;font-size:13.5px;color:var(--muted);line-height:1.5;
-}
-.faq-i.is-open .faq-a{display:block}
-
-/* ===== SECTION 5: FINAL CTA (БЕСПЛАТНЫЙ РАЗБОР ЗА 24 ЧАСА) ===== */
-.lead-sec{padding:24px 0 38px}
-.lead-card{
-  background:var(--surface);border:1px solid rgba(255,85,0,.22);
-  border-radius:24px;box-shadow:var(--shadow-md);
-  padding:26px 30px;
-  display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;
-  position:relative;overflow:hidden;
-}
-.lead-card::before{
-  content:'';position:absolute;top:0;left:0;right:0;height:4px;
-  background:linear-gradient(90deg, var(--or) 0%, #FF8A3D 55%, var(--bl) 100%);
-}
-.lead-h2{font-size:clamp(22px, 2.4vw, 30px);font-weight:900;line-height:1.12;color:var(--ink)}
+/* Lead & Footer */
+.lead-sec{padding:26px 0 38px}
+.lead-card{background:var(--w);border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--sh);display:grid;grid-template-columns:minmax(0,1.25fr) auto;gap:24px;align-items:center}
+.lead-h2{font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(22px,2.5vw,32px);line-height:1.12;margin:0 0 8px}
 .lead-h2 .accent{color:var(--or)}
-.lead-p{margin:8px 0 16px;font-size:14.5px;color:var(--muted);max-width:620px;line-height:1.48}
+.lead-p{margin:0 0 18px;font-size:15px;color:#424650;max-width:620px}
 .msg-row{display:flex;flex-wrap:wrap;gap:10px}
-.msg-btn{
-  display:inline-flex;align-items:center;gap:9px;
-  padding:12px 20px;border-radius:13px;color:#fff;
-  font-family:'Montserrat','Inter',sans-serif;font-size:14px;font-weight:800;
-  transition:transform .16s ease, box-shadow .16s ease, filter .16s ease;
-}
-.msg-btn svg{width:19px;height:19px;flex-shrink:0;fill:currentColor}
-.msg-btn img{width:20px;height:20px;object-fit:contain}
-.msg-btn.tg{background:#2AABEE;box-shadow:0 8px 20px rgba(42,171,238,.28)}
-.msg-btn.vk{background:#0077FF;box-shadow:0 8px 20px rgba(0,119,255,.28)}
-.msg-btn.mx{background:#0092FC;box-shadow:0 8px 20px rgba(0,146,252,.28)}
-.msg-btn.mx img{filter:none;border-radius:5px}
-.msg-btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.msg-btn{display:inline-flex;align-items:center;gap:9px;padding:12px 18px;border-radius:13px;font-weight:700;font-size:14px;color:#fff;transition:transform .15s,opacity .15s}
+.msg-btn:hover{transform:translateY(-1px);opacity:.95}
+.msg-btn svg,.msg-btn img{width:19px;height:19px;fill:currentColor;object-fit:contain}
+.msg-btn.tg{background:#2AABEE}
+.msg-btn.vk{background:#0077FF}
+.msg-btn.mx{background:#0092FC}
+.qr-box{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:var(--bg2);border:1px solid var(--line)}
+.qr-box img{width:84px;height:84px;border-radius:10px;background:#fff;padding:4px}
+.qr-txt{display:flex;flex-direction:column;gap:3px;max-width:170px}
+.qr-txt b{font-size:13.5px}
+.qr-txt span{font-size:12px;color:var(--mut);line-height:1.35}
 
-.qr-box{
-  display:flex;align-items:center;gap:14px;
-  padding:12px 15px;border-radius:16px;background:var(--bg);border:1px solid var(--line);
-}
-.qr-box img{width:84px;height:84px;border-radius:10px;background:#fff;padding:4px;border:1px solid var(--line)}
-.qr-txt b{display:block;font-size:13.5px;font-weight:800;color:var(--ink)}
-.qr-txt span{display:block;font-size:12px;color:var(--muted);margin-top:3px;max-width:165px;line-height:1.35}
-
-/* ===== FOOTER ===== */
-.foot{
-  background:#fff;border-top:1px solid var(--line);
-  padding:28px 0 22px;font-size:13px;color:var(--muted);
-}
-.foot-g{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:24px;margin-bottom:18px}
-.foot h4{font-size:12.5px;font-weight:800;color:var(--ink);margin-bottom:10px;text-transform:uppercase;letter-spacing:.04em}
+.foot{border-top:1px solid var(--line);background:var(--bg2);padding:28px 0 32px;font-size:13.5px;color:#494D56}
+.foot-g{display:grid;grid-template-columns:1.3fr 1fr 1fr .9fr;gap:22px}
+.foot h4{font-family:'Montserrat',sans-serif;font-weight:700;font-size:13.5px;color:var(--ink);margin:0 0 10px}
 .foot p{margin:0 0 6px}
 .foot a:hover{color:var(--or)}
-.foot-bt{
-  display:flex;justify-content:space-between;align-items:center;gap:16px;
-  padding-top:14px;border-top:1px solid var(--line);font-size:12px;
-}
+.foot-b{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--mut)}
 
-/* s2 */
-.pace-note{margin:8px 0 0;font-size:12px;color:var(--muted);line-height:1.35}
-.kpi-sub{font-size:11px;color:var(--muted);margin-top:2px;font-weight:600}
-.kpi.bl .kpi-num{color:#5C6B8A}
-.kpi-dot.bl{background:#6E7C99}
-.leg-line.gy{background:repeating-linear-gradient(90deg,#6E7C99 0 6px,transparent 6px 10px);height:3px}
-.chart-badge{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;margin:10px 0 10px;padding:6px 11px;border-radius:999px;background:rgba(255,77,0,.09);border:1px solid rgba(255,77,0,.25);color:#D84300;font-size:12px;font-weight:700}
-.chart-badge::before{content:'';width:7px;height:7px;border-radius:50%;background:#FF4D00}
-.leg-line.or{background:#FF4D00}
-.kpi.or{background:rgba(255,77,0,.06);border-color:rgba(255,77,0,.22)}
-.kpi.or .kpi-num{color:#FF4D00}
-.kpi-dot.or{background:#FF4D00}
-.seg-btn.is-on{border-color:#FF4D00;background:rgba(255,77,0,.08);box-shadow:0 0 0 2px rgba(255,77,0,.18)}
-.seg-btn.is-on .seg-t{color:#D84300}
-.pl-btn.is-on{border-color:#FF4D00;background:rgba(255,77,0,.07);box-shadow:0 0 0 2px rgba(255,77,0,.16)}
-.chart-tip{position:absolute;transform:translate(-50%,0) !important;pointer-events:none;background:#fff;border:1px solid rgba(13,13,13,.1);border-radius:12px;box-shadow:0 10px 28px rgba(13,13,13,.12);padding:9px 12px;min-width:230px;opacity:0;transition:opacity .15s;z-index:3}
-.chart-tip.is-show{opacity:1}
-@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-.pl-btn.shake{animation:shake .28s ease}
-@media (prefers-reduced-motion: reduce){.pl-btn.shake{animation:none}}
-
-.chart-head{flex-direction:column;gap:10px;margin-bottom:8px}
-.chart-head .kpi-row{width:100%}
-.chart-head .kpi{flex:1}
-.chart-title{font-size:19px}
-.chart-badge{margin:0 0 10px}
-.chart-tip{min-width:250px;max-width:280px;background:rgba(255,255,255,.97)}
-.price-meta{max-width:330px}
-
-/* mobile & tablet fixes */
-.mk-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media (max-width:1060px){
-  .studio-grid,.lead-card,.fact-grid,.inc-grid,.foot-g{grid-template-columns:1fr !important}
+/* Responsive 390px: zero horizontal overflow */
+@media (max-width:1024px){
   .mk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hero-top{flex-direction:column;align-items:flex-start}
+  .studio-grid{grid-template-columns:1fr}
+  .work-grid,.why-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .uniq-grid,.tl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .seo-stage{grid-template-columns:1fr;gap:10px}
+  .seo-arrow{height:22px;transform:rotate(90deg);width:48px;margin:0 auto}
+  .lead-card{grid-template-columns:1fr}
 }
 @media (max-width:720px){
-  .wrap{padding:0 16px !important}
-  .nav,.tools .tl{display:none !important}
-  .hdr-in{height:58px;gap:10px}
-  .tools .btn{padding:8px 12px;font-size:12.5px}
-  .mk-grid,.pl-grid,.seg-row,.vid-grid,.kpi-row,.msg-row{grid-template-columns:1fr !important}
-  .kpi-row{display:grid !important;grid-template-columns:1fr 1fr !important;gap:8px !important}
-  .hero-meta{flex-wrap:wrap;gap:6px}
-  .meta-i{white-space:normal;font-size:12px}
-  .price-box{flex-direction:column;align-items:stretch !important;gap:12px}
-  .price-val{font-size:26px !important}
-  .price-meta{max-width:100%}
-  .chart-tip{min-width:190px;max-width:240px}
-  .msg-row{display:flex;flex-wrap:wrap}
-  .msg-btn{flex:1 1 130px;justify-content:center}
-  .qr-box{flex-direction:row;width:100%}
-  .foot-bt{flex-direction:column;align-items:flex-start;gap:6px}
-  .panel,.lead-card,.fact,.inc-card{padding:16px !important}
-  html,body{overflow-x:hidden !important;max-width:100vw !important}
+  .wrap{padding:0 14px}
+  .nav,.tools .tl{display:none}
+  .mob-tog{display:inline-flex}
+  .hdr-in{height:60px}
+  .tools .btn{padding:9px 12px;font-size:13px}
+  .mk-grid{grid-template-columns:1fr}
+  .chip-grid,.chip-grid.c3,.chip-grid.c4{grid-template-columns:1fr}
+  .seg,.seg.s3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chart-kpi-row{grid-template-columns:1fr}
+  .work-grid,.why-grid,.why-grid.g2,.uniq-grid,.tl-grid,.foot-g{grid-template-columns:1fr}
+  .panel,.uniq-box,.lead-card{padding:16px}
+  .sum-box{flex-direction:column;align-items:stretch}
+  .sum-box .btn{width:100%}
+  .qr-box{display:none}
+  .msg-row{flex-direction:column}
+  .msg-btn{justify-content:center}
 }
-
+@media (prefers-reduced-motion:reduce){
+  .seo-pulse,.serp-card.lit{animation:none}
+}
 </style>
 </head>
 <body>
-
-<header class="hdr">
+<header class="hdr" id="hdr">
   <div class="wrap hdr-in">
     <a class="logo" href="offer-v1-showcase.html"><img class="bb" src="assets/kliq-horizontal.svg" alt="KLIQ КЛИК"></a>
     <nav class="nav">
-      <div class="dd"><button class="dd-b" type="button">Услуги</button></div>
+      <div class="dd"><button class="dd-b" type="button" id="ddBtn">Услуги</button></div>
       <a href="uslugi.html">Все услуги и цены</a>
       <a href="offer-v1-showcase.html#how">Как работаем</a>
-      <a href="blog.html">Блог</a>
       <a href="offer-v1-showcase.html#about">Команда KLIQ</a>
     </nav>
     <div class="tools">
-      <a class="tl" href="razbor.html">Бесплатный разбор</a>
+      <a class="tl" href="#lead">Бесплатный разбор</a>
       <a class="btn or" href="#lead">Обсудить соцсети</a>
+      <button class="mob-tog" type="button" id="mobTog" aria-label="Меню услуг">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
   </div>
   <div class="mega">
     <div class="wrap">
-      <div class="mk-grid">
-        <a class="mk-i is-cur" href="uslugi-socseti.html">
-          <span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 4 12.5z"/></svg></span>
-          <span class="mk-tx"><b>Соцсети под ключ</b><span>Ежедневный ритм 7/0 от 24 600 ₽</span></span>
-          <span class="mk-ar">→</span>
-        </a>
-        <a class="mk-i" href="uslugi-yandex-poisk.html">
-          <span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span>
-          <span class="mk-tx"><b>Яндекс Поиск (SEO)</b><span>Статьи и доработка от 39 400 ₽</span></span>
-          <span class="mk-ar">→</span>
-        </a>
-        <a class="mk-i" href="uslugi-yandex-karty.html">
-          <span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span>
-          <span class="mk-tx"><b>Яндекс Карты</b><span>Карточка и отзывы от 24 400 ₽</span></span>
-          <span class="mk-ar">→</span>
-        </a>
-        <a class="mk-i" href="uslugi-avito.html">
-          <span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span>
-          <span class="mk-tx"><b>Авито под ключ</b><span>Объявления и чат от 24 800 ₽</span></span>
-          <span class="mk-ar">→</span>
-        </a>
-        <a class="mk-i" href="uslugi-pr-smi.html">
-          <span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5h11a2 2 0 0 1 2 2v12H7a2 2 0 0 1-2-2V5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg></span>
-          <span class="mk-tx"><b>PR и голос в СМИ</b><span>Публикации в СМИ от 58 400 ₽</span></span>
-          <span class="mk-ar">→</span>
-        </a>
-        <a class="mk-i" href="uslugi-brandbook.html">
-          <span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19h16M7 15l5-10 5 10M9 12h6"/></svg></span>
-          <span class="mk-tx"><b>Брендбук за 7 дней</b><span>Паспорт бренда от 48 600 ₽</span></span>
-          <span class="mk-ar">→</span>
-        </a>
-        <a class="mk-i" href="uslugi-site.html">
-          <span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18M7 13h6"/></svg></span>
-          <span class="mk-tx"><b>Сайт под ключ</b><span>С базовым SEO от 148 000 ₽</span></span>
-          <span class="mk-ar">→</span>
-        </a>
-        <a class="mk-i" href="uslugi-marketing.html">
-          <span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/></svg></span>
-          <span class="mk-tx"><b>Маркетинг под ключ</b><span>Все каналы от 108 400 ₽</span></span>
-          <span class="mk-ar">→</span>
-        </a>
-      </div>
+      <div class="mk-grid"><a class="mk-i is-cur" href="uslugi-socseti.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 4 12.5z"/></svg></span><span class="mk-tx"><b>Соцсети под ключ</b><span>Ежедневный ритм 7/0 от 24 600 ₽</span></span><span class="mk-ar">→</span></a><a class="mk-i" href="uslugi-yandex-poisk.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span><span class="mk-tx"><b>Яндекс Поиск (SEO)</b><span>Статьи и доработка от 39 400 ₽</span></span><span class="mk-ar">→</span></a><a class="mk-i" href="uslugi-yandex-karty.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><span class="mk-tx"><b>Яндекс Карты</b><span>Карточка и отзывы от 24 400 ₽</span></span><span class="mk-ar">→</span></a><a class="mk-i" href="uslugi-avito.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span><span class="mk-tx"><b>Авито под ключ</b><span>Упаковка и объявления от 38 400 ₽</span></span><span class="mk-ar">→</span></a><a class="mk-i" href="uslugi-pr-smi.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5h11a2 2 0 0 1 2 2v12H7a2 2 0 0 1-2-2V5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg></span><span class="mk-tx"><b>PR и голос в СМИ</b><span>Публикации в СМИ от 58 400 ₽</span></span><span class="mk-ar">→</span></a><a class="mk-i" href="uslugi-brandbook.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19h16M7 15l5-10 5 10M9 12h6"/></svg></span><span class="mk-tx"><b>Брендбук за 7 дней</b><span>Паспорт бренда от 48 600 ₽</span></span><span class="mk-ar">→</span></a><a class="mk-i" href="uslugi-site.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18M7 13h6"/></svg></span><span class="mk-tx"><b>Сайт под ключ</b><span>С базовым SEO от 148 000 ₽</span></span><span class="mk-ar">→</span></a><a class="mk-i" href="uslugi-marketing.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/></svg></span><span class="mk-tx"><b>Маркетинг под ключ</b><span>Все каналы от 92 400 ₽</span></span><span class="mk-ar">→</span></a></div>
     </div>
   </div>
 </header>
-
 <main>
-  <!-- 1. HERO + КОНФИГУРАТОР + АНИМИРОВАННЫЙ ГРАФИК -->
-  <section class="hero-sec" id="top">
-    <div class="wrap">
-      <div class="crumbs">
-        <a href="offer-v1-showcase.html">Главная</a><span>/</span>
-        <a href="uslugi.html">Услуги</a><span>/</span>
-        <span class="cur">Соцсети под ключ</span>
+<section class="hero-sec">
+  <div class="wrap">
+    <div class="crumb"><a href="offer-v1-showcase.html">Главная</a><span>/</span><a href="uslugi.html">Услуги и цены</a><span>/</span><span>Соцсети под ключ</span></div>
+    <div class="hero-top">
+      <div>
+        <h1 class="h1">Соцсети под ключ в ритме <span class="ac">7/0</span></h1>
+        <p class="lead">Ведём ВКонтакте, Telegram, MAX, Одноклассники и Дзен без выходных и пропусков. Подбираем форматы под алгоритмы каждой площадки, а видео вы подключаете только если оно действительно нужно.</p>
       </div>
+      <div class="meta-row"><span class="meta-pill"><span class="meta-dot "></span>Ежедневный ритм 7/0 без выходных</span><span class="meta-pill"><span class="meta-dot bl"></span>Дзен как долгосрочный SEO-актив</span></div>
+    </div>
+    <div class="studio-grid">
+  <div class="panel" aria-label="Конфигуратор услуги Соцсети под ключ">
+    <div class="cfg-block">
+      <div class="cfg-head"><span class="cfg-title">1. Где публикуем</span><span class="cfg-sub">Выберите от 1 до 5 площадок</span></div>
+      <div class="chip-grid" id="socPlGrid">
+        <button type="button" class="chip is-on" data-pl="vk"><span class="ch-ico"><img src="assets/logos/vk-app.svg" alt=""></span><span class="ch-txt"><span class="ch-n">ВКонтакте</span><span class="ch-d">Посты, карточки, клипы</span></span></button>
+        <button type="button" class="chip is-on" data-pl="tg"><span class="ch-ico"><img src="assets/logos/telegram-app.svg" alt=""></span><span class="ch-txt"><span class="ch-n">Telegram</span><span class="ch-d">Канал, разборы, прогрев</span></span></button>
+        <button type="button" class="chip" data-pl="mx"><span class="ch-ico"><img src="assets/logos/max.png" alt=""></span><span class="ch-txt"><span class="ch-n">MAX</span><span class="ch-d">Новая российская аудитория</span></span></button>
+        <button type="button" class="chip" data-pl="ok"><span class="ch-ico"><img src="assets/logos/odnoklassniki-app.svg" alt=""></span><span class="ch-txt"><span class="ch-n">Одноклассники</span><span class="ch-d">Регионы и тёплая лента</span></span></button>
+        <button type="button" class="chip" data-pl="dz" style="grid-column:1/-1"><span class="ch-ico"><img src="assets/logos/dzen.png" alt=""></span><span class="ch-txt"><span class="ch-n">Яндекс Дзен · SEO-статьи</span><span class="ch-d">Полноценные статьи от ~1 000 ₽ с брендированными фото и ссылками на сайт</span></span><span class="ch-p" id="dzBadge">+31 600 ₽</span></button>
+      </div>
+    </div>
 
-      <div class="hero-top">
+    <div class="cfg-block">
+      <div class="cfg-head"><span class="cfg-title">2. Ритм публикаций на каждую площадку</span><span class="cfg-sub" id="socFreqSub">Каждый день 7/0 без выходных</span></div>
+      <div class="seg" id="socFreq">
+        <button type="button" class="seg-b" data-f="8">8 постов<small>2 раза/нед</small></button>
+        <button type="button" class="seg-b" data-f="12">12 постов<small>3 раза/нед</small></button>
+        <button type="button" class="seg-b" data-f="20">20 постов<small>5 раз/нед</small></button>
+        <button type="button" class="seg-b is-on" data-f="30">30 постов<small>7/0 каждый день</small></button>
+      </div>
+    </div>
+
+    <div class="cfg-block">
+      <div class="cfg-head"><span class="cfg-title">3. Формат медиа и видео</span><span class="cfg-sub">Честный выбор без навязанных роликов</span></div>
+      <div class="seg s3" id="socVidMode">
+        <button type="button" class="seg-b is-on" data-vm="none">Без видео<small>Посты, фото, статьи (+0 ₽)</small></button>
+        <button type="button" class="seg-b" data-vm="ready">Ваши ролики<small>Монтаж, обложки, выкладка</small></button>
+        <button type="button" class="seg-b" data-vm="full">Ролики с нуля<small>Сценарии и производство</small></button>
+      </div>
+      <div id="socVidCountWrap" style="display:none;margin-top:6px">
+        <div class="cfg-head" style="margin-bottom:6px"><span class="cfg-sub">Сколько коротких роликов в месяц:</span></div>
+        <div class="seg" id="socVidCount">
+          <button type="button" class="seg-b" data-vc="4">4 ролика</button>
+          <button type="button" class="seg-b is-on" data-vc="8">8 роликов</button>
+          <button type="button" class="seg-b" data-vc="12">12 роликов</button>
+          <button type="button" class="seg-b" data-vc="20">20 роликов</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sum-box">
+      <div>
+        <div><span class="sum-price" id="socPrice">57 400 ₽</span><span class="sum-unit">/ мес</span></div>
+        <div class="sum-note" id="socNote">2 площадки · 60 публикаций в месяц · ритм 7/0 без выходных</div>
+        <div class="sum-breakdown" id="socBreak"></div>
+      </div>
+      <a class="btn or" href="#lead">Запросить разбор →</a>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="chart-head">
+      <div>
+        <h2 class="chart-title">Честная арифметика присутствия в ленте</h2>
+        <p class="chart-sub">Объём публикаций и касаний в месяц — за что платите, то и видите в каналах</p>
+      </div>
+    </div>
+    <div class="chart-kpi-row">
+      <div class="kpi"><b class="or" id="socKpiPub">60</b><span>публикаций в месяц</span></div>
+      <div class="kpi"><b class="bl" id="socKpiUnit">957 ₽</b><span>средняя цена 1 выхода</span></div>
+      <div class="kpi"><b id="socKpiVid">0</b><span>видеороликов в месяц</span></div>
+    </div>
+    <div class="canvas-wrap"><canvas id="socCanvas"></canvas></div>
+    <div class="notice-box">
+      <b>Почему Дзен считается отдельно (от ~1 000 ₽/статья):</b> это не репост на 5 строк, а полноценная SEO-статья под поиск Яндекса с фирменными иллюстрациями в стиле вашего бренда и нативными ссылками на сайт. Такая статья индексируется Яндексом и работает на узнаваемость годами, даже после паузы в ведении.
+    </div>
+    <div class="chart-foot">Мы не обещаем выдуманных охватов (38-ФЗ) — гарантируем точный график публикаций, подбор форматов под алгоритмы площадок и еженедельный отчёт со ссылками.</div>
+  </div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="scope">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2 class="h2">Что входит в <span class="ac">ежемесячное ведение</span></h2>
+        <p class="sec-sub">Каждую площадку ведём с учётом её формата и читателей — без слепого копирования одного текста под копирку.</p>
+      </div>
+    </div>
+    <div class="work-grid"><div class="w-card"><div class="w-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></div><h3>Контент-план и рубрикатор</h3><p>Собираем темы из реальных вопросов ваших клиентов: разборы, ответы на возражения, закулисье, кейсы и мягкие приглашения к заявке.</p><div class="w-tag">Согласуем за 48 часов</div></div><div class="w-card"><div class="w-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div><h3>Тексты голосом вашего бренда</h3><p>Пишем просто, живо и без канцелярита. Для каждой площадки адаптируем длину, подачу и призыв к действию.</p><div class="w-tag">Живой русский язык</div></div><div class="w-card"><div class="w-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5-8 8"/></svg></div><h3>Фирменные обложки и визуалы</h3><p>Оформляем карточки, подборки и фото в едином стиле компании с логотипом и акцентом на ваш продукт, чтобы ленту узнавали с первого взгляда.</p><div class="w-tag">Единый визуальный код</div></div><div class="w-card"><div class="w-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6Z"/><path d="M9 12h6M9 16h4"/></svg></div><h3>Дзен как вечный SEO-актив</h3><p>Полноценные статьи от ~1 000 ₽ с брендированными иллюстрациями и ссылками на сайт/соцсети. Статьи индексируются Яндексом и работают годами.</p><div class="w-tag">Открытая статистика</div></div><div class="w-card"><div class="w-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg></div><h3>3 честных режима по видео</h3><p>Работаем без видео (только посты и статьи), аккуратно монтируем и выкладываем ваши готовые ролики или делаем короткие ролики с нуля под ключ.</p><div class="w-tag">Без лишних переплат</div></div><div class="w-card"><div class="w-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Проверка по 38-ФЗ и отчёт 1 раз в неделю</h3><p>Следим за корректностью формулировок и маркировкой рекламы. Каждую неделю присылаем отчёт со всеми ссылками и цифрами.</p><div class="w-tag">Полная прозрачность</div></div></div>
+  </div>
+</section>
+
+<section class="sec" id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2 class="h2">Почему ведение под ключ <span class="ac">выгоднее и надёжнее</span></h2>
+        <p class="sec-sub">Наглядная разница между разовыми публикациями «когда есть время» и системным ритмом KLIQ.</p>
+      </div>
+    </div>
+    
+    <div class="why-grid"><div class="y-card hi"><div class="y-stat or">30 выходов</div><h3>Студия красоты или кофейня в ленте каждый день</h3><p>Пока конкуренты выкладывают 1 пост раз в две недели, ваши новинки, свободные окна и атмосфера мелькают перед клиентами ежедневно.</p></div><div class="y-card"><div class="y-stat bl">3–5 лет</div><h3>Статьи в Дзене работают даже после паузы</h3><p>Обычный пост живёт в ленте сутки. Статья в Дзене остаётся в поиске Яндекса и продолжает приводить читателей и переходы на сайт годами.</p></div><div class="y-card"><div class="y-stat ">1 окно</div><h3>Вместо поиска 3 разных фрилансеров</h3><p>Не нужно отдельно контролировать копирайтера, дизайнера и монтажёра — одна команда отвечает за весь график и качество.</p></div></div>
+  </div>
+</section>
+
+<section class="sec" id="unique">
+  <div class="wrap">
+    <div class="uniq-box">
+      <div class="sec-head" style="margin-bottom:0">
         <div>
-          <h1 class="hero-title">Соцсети под ключ: публикуем <span class="accent">каждый день, 7/0</span></h1>
-          <p class="hero-sub">Работаем ежедневно, без выходных, болезней и отпусков. Форматы, тексты, фото и время выхода подбираем под алгоритмы каждой площадки. За что заплатили — ровно столько публикаций и роликов вы видите в ленте и в отчёте.</p>
-        </div>
-        <div class="hero-meta">
-          <span class="meta-pill"><span class="meta-dot"></span>Каждый день, 7/0 без выходных</span>
-          <span class="meta-pill"><span class="meta-dot bl"></span>Отчёт каждую неделю · письменно</span>
+          <h2 class="h2">Почему такой сервис <span class="ac">делаем только мы</span></h2>
+          <p class="sec-sub">Мы работаем не ради красивой презентации на старте, а на системный ежедневный результат для клиентов, которые ценят качество и прозрачность.</p>
         </div>
       </div>
-
-      <div class="studio-grid">
-        <!-- ЛЕВАЯ КОЛОНКА: ЖИВОЙ КОНФИГУРАТОР -->
-        <div class="panel" aria-label="Конфигуратор услуги Соцсети под ключ">
-          <div class="cfg-block">
-            <div class="cfg-head">
-              <span class="cfg-label">Где публикуем</span>
-              <span class="cfg-hint">Можно выбрать от 1 до 4 площадок</span>
-            </div>
-            <div class="pl-grid">
-              <button class="pl-btn is-on" type="button" data-pl="vk" aria-pressed="true">
-                <span class="pl-ico"><img src="assets/logos/vk-app.svg" alt=""></span>
-                <span class="pl-txt"><span class="pl-name">ВКонтакте</span><span class="pl-desc">Сообщество и заявки</span></span>
-                <span class="sw" aria-hidden="true"></span>
-              </button>
-              <button class="pl-btn is-on" type="button" data-pl="tg" aria-pressed="true">
-                <span class="pl-ico"><img src="assets/logos/telegram-app.svg" alt=""></span>
-                <span class="pl-txt"><span class="pl-name">Telegram</span><span class="pl-desc">Канал, который читают</span></span>
-                <span class="sw" aria-hidden="true"></span>
-              </button>
-              <button class="pl-btn" type="button" data-pl="dz" aria-pressed="false">
-                <span class="pl-ico"><img src="assets/logos/dzen.png" alt=""></span>
-                <span class="pl-txt"><span class="pl-name">Дзен</span><span class="pl-desc">Статьи и поиск Яндекса</span></span>
-                <span class="sw" aria-hidden="true"></span>
-              </button>
-              <button class="pl-btn" type="button" data-pl="ok" aria-pressed="false">
-                <span class="pl-ico"><img src="assets/logos/odnoklassniki-app.svg" alt=""></span>
-                <span class="pl-txt"><span class="pl-name">Одноклассники</span><span class="pl-desc">Взрослая аудитория</span></span>
-                <span class="sw" aria-hidden="true"></span>
-              </button>
-            </div>
-          </div>
-
-          <div class="cfg-block">
-            <div class="cfg-head">
-              <span class="cfg-label">Есть ли ваши фото и видео</span>
-              <span class="cfg-hint">Подстроимся под ваши материалы</span>
-            </div>
-            <div class="seg-grid">
-              <button class="seg-btn is-on" type="button" data-video="own" aria-pressed="true">
-                <span class="seg-t">Есть свои</span>
-                <span class="seg-s">Оформим и выложим</span>
-              </button>
-              <button class="seg-btn" type="button" data-video="plan" aria-pressed="false">
-                <span class="seg-t">По короткому плану</span>
-                <span class="seg-s">+4 ролика/мес</span>
-              </button>
-              <button class="seg-btn" type="button" data-video="zero" aria-pressed="false">
-                <span class="seg-t">Собираем с нуля</span>
-                <span class="seg-s">+8 роликов/мес</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="cfg-block">
-            <div class="cfg-head">
-              <span class="cfg-label">Тариф и объём</span>
-              <span class="cfg-hint">Публикаций в месяц на каждую площадку</span>
-            </div>
-            <div class="seg-grid">
-              <button class="seg-btn" type="button" data-posts="12" aria-pressed="false">
-                <span class="seg-t">12 публикаций</span>
-                <span class="seg-s">3 раза в неделю</span>
-              </button>
-              <button class="seg-btn" type="button" data-posts="20" aria-pressed="false">
-                <span class="seg-t">20 публикаций</span>
-                <span class="seg-s">5 раз в неделю</span>
-              </button>
-              <button class="seg-btn is-on" type="button" data-posts="30" aria-pressed="true">
-                <span class="seg-t">30 публикаций · 7/0</span>
-                <span class="seg-s">каждый день, без выходных</span>
-              </button>
-            </div>
-            <p class="pace-note">По умолчанию — ежедневный ритм 7/0. Чем выше тариф, тем больше публикаций выходит на каждой площадке.</p>
-          </div>
-
-          <div class="price-box">
-            <div class="price-left">
-              <div class="price-val"><span id="cfgPrice">57 400 ₽</span><span class="per">/ мес</span></div>
-              <div class="price-meta" id="cfgMeta">2 площадки · 30 публикаций на площадку (каждый день, 7/0) · 60 выходов в месяц</div>
-              <div class="price-sub">Цена по прайсу · точный состав подтвердим на бесплатном разборе</div>
-            </div>
-            <a class="btn or" href="#lead">Разобрать проект →</a>
-          </div>
+      <div class="uniq-grid">
+        <div class="u-card">
+          <span class="u-badge">Старт за 2 дня</span>
+          <h3>Запуск процессов без раскачки</h3>
+          <p>Не тратим недели на созвоны и согласования. Через 48 часов после брифа готовы структура, план публикаций и первые материалы в работе.</p>
         </div>
-
-        <!-- ПРАВАЯ КОЛОНКА: АНИМИРОВАННЫЙ ГРАФИК РОСТА -->
-        <div class="panel" aria-label="Анимированный график динамики соцсетей">
-          <div class="chart-head">
-            <div>
-              <h2 class="chart-title">Сколько публикаций выйдет за 6 месяцев</h2>
-              <div class="chart-sub">Честный подсчёт: площадки × объём тарифа × месяцы. Наведите на любой месяц.</div>
-            </div>
-            <div class="kpi-row">
-              <div class="kpi or">
-                <div class="kpi-lbl"><span class="kpi-dot or"></span>KLIQ за 6 мес</div>
-                <div class="kpi-num" id="kpiKliq">360</div>
-                <div class="kpi-sub" id="kpiKliqM">60 в месяц · 2 площадки</div>
-              </div>
-              <div class="kpi bl">
-                <div class="kpi-lbl"><span class="kpi-dot bl"></span>Обычное ведение за 6 мес</div>
-                <div class="kpi-num" id="kpiOrd">120</div>
-                <div class="kpi-sub" id="kpiOrdM">20 в месяц · ~10 на площадку</div>
-              </div>
-            </div>
-          </div>
-          <div class="chart-badge" id="chartBadge">Фактический объём по договору · 7/0 без выходных и пауз</div>
-
-          <div class="chart-stage">
-            <canvas id="smmChart" aria-label="Накопленное число публикаций и роликов за 6 месяцев: KLIQ в ритме 7/0 и обычное ведение 2–3 поста в неделю"></canvas>
-            <div class="chart-tip" id="chartTip" role="tooltip"></div>
-          </div>
-
-          <div class="chart-foot">
-            <div class="chart-legend">
-              <span class="leg-i"><span class="leg-line or"></span><span id="legKliq">KLIQ · ритм 7/0 без выходных</span></span>
-              <span class="leg-i"><span class="leg-line gy"></span>Обычное ведение · 2–3 поста в неделю</span>
-            </div>
-            <span class="chart-note">Считаем только количество выходов в ленте. Охваты и обращения зависят от ниши и не обещаются.</span>
-          </div>
-        
+        <div class="u-card">
+          <span class="u-badge">Ритм 7/0</span>
+          <h3>Без выходных, отпусков и больничных</h3>
+          <p>Каналы обновляются каждый день по графику. Конкуренты пропадают в праздники и по выходным, а ваш бизнес остаётся в ленте стабильно.</p>
+        </div>
+        <div class="u-card">
+          <span class="u-badge">Брендбук за 7 дней</span>
+          <h3>Стиль и визуал в одном окне</h3>
+          <p>Если нет фирменного стиля, собираем полный паспорт бренда за неделю вместо трёх месяцев, чтобы тексты, фото и сайт работали на одну узнаваемость.</p>
+        </div>
+        <div class="u-card">
+          <span class="u-badge">Прозрачность и закон</span>
+          <h3>Еженедельный отчёт и проверка по 38-ФЗ</h3>
+          <p>Каждую неделю присылаем письменный отчёт с живыми ссылками на каждую работу и открытой статистикой. Проверяем тексты по 38-ФЗ и 152-ФЗ.</p>
         </div>
       </div>
     </div>
-  </section>
-
-  <!-- 2. ЧТО ВХОДИТ В ВЕДЕНИЕ (КОМПАКТНАЯ СЕТКА 3x2) -->
-  <section class="sec" id="inside">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 class="sec-h2">Что входит в <span class="accent">ведение</span></h2>
-        <p class="sec-lead">Своя команда и современные инструменты. Берём на себя весь цикл — от тем и текстов до оформления и еженедельной сводки.</p>
-      </div>
-
-      <div class="inc-grid">
-        <article class="inc-card">
-          <div class="inc-top">
-            <span class="inc-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></span>
-            <h3>Контент-план на месяц</h3>
-          </div>
-          <p>Составляем рубрики под вопросы ваших клиентов и согласуем темы заранее в одном удобном списке.</p>
-        </article>
-
-        <article class="inc-card">
-          <div class="inc-top">
-            <span class="inc-ico bl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h12M4 18h8"/></svg></span>
-            <h3>Тексты без воды</h3>
-          </div>
-          <p>Пишем живым языком о вашем деле, ценах и результатах — без штампов и с проверкой по требованиям рекламы.</p>
-        </article>
-
-        <article class="inc-card">
-          <div class="inc-top">
-            <span class="inc-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></span>
-            <h3>Оформление и обложки</h3>
-          </div>
-          <p>Собираем единый аккуратный стиль: шапка сообщества, меню, карточки постов и визуалы под каждую площадку.</p>
-        </article>
-
-        <article class="inc-card">
-          <div class="inc-top">
-            <span class="inc-ico bl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-            <h3>Каждый день, 7/0</h3>
-          </div>
-          <p>Публикуем ежедневно, без выходных, болезней и отпусков. Формат и время выхода подбираем под алгоритмы каждой площадки.</p>
-        </article>
-
-        <article class="inc-card">
-          <div class="inc-top">
-            <span class="inc-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 1 1 21 11.5z"/></svg></span>
-            <h3>Ответы и вовлечение</h3>
-          </div>
-          <p>Следим за комментариями под постами, поддерживаем живой диалог и сразу передаём горячие обращения вам.</p>
-        </article>
-
-        <article class="inc-card">
-          <div class="inc-top">
-            <span class="inc-ico bl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19h16M7 16v-5M12 16V8M17 16v-9"/></svg></span>
-            <h3>Отчёт раз в неделю</h3>
-          </div>
-          <p>Каждую неделю короткая сводка в цифрах: что вышло, какие посты зашли лучше всего и что усиливаем дальше.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. КАК БУДЕТ ВЫГЛЯДЕТЬ ВАША ЛЕНТА (ЖИВОЙ ПРИМЕР ДЛЯ ШИРОКИХ НИШ) -->
-  <section class="sec" id="preview">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <h2 class="sec-h2">Как будет выглядеть <span class="accent-bl">ваша лента</span></h2>
-        </div>
-        <div class="niche-tabs" role="tablist" aria-label="Примеры ниш">
-          <button class="niche-btn is-on" type="button" data-niche="beauty">Студия красоты</button>
-          <button class="niche-btn" type="button" data-niche="coffee">Кофейня и пекарня</button>
-          <button class="niche-btn" type="button" data-niche="decor">Интерьер и декор</button>
+  </div>
+</section>
+<section class="lead-sec" id="lead">
+  <div class="wrap">
+    <div class="lead-card">
+      <div>
+        <h2 class="lead-h2">Бесплатный разбор ваших соцсетей <span class="accent">за 24 часа</span></h2>
+        <p class="lead-p">Пришлите ссылку на сообщество или канал — ответим письменно: что сейчас тормозит отклик, какие форматы усилить и точный расчёт под ваши площадки.</p>
+        <div class="msg-row">
+          <a class="msg-btn tg" href="https://t.me/USERNAME?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%20%D1%81%D0%BE%D1%86%D1%81%D0%B5%D1%82%D0%B5%D0%B9.%20%D0%A1%D1%81%D1%8B%D0%BB%D0%BA%D0%B0%3A%20" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg>Telegram
+          </a>
+          <a class="msg-btn vk" href="https://vk.me/GROUP" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.48 2.708 7.376 2.708z"/></svg>ВКонтакте
+          </a>
+          <a class="msg-btn mx" href="#lead">
+            <img src="assets/office/max.png" alt="">MAX
+          </a>
         </div>
       </div>
-
-      <div class="feed-card">
-        <div class="post-mock">
-          <div class="post-top">
-            <div class="post-ava" id="mockAva">Л</div>
-            <div class="post-who">
-              <b id="mockName">Студия ухода «Лаванда»</b>
-              <span id="mockMeta">ВКонтакте · сегодня в 11:20</span>
-            </div>
-            <span class="post-plat"><img id="mockPlatIcon" src="assets/logos/vk-app.svg" alt=""><span id="mockPlatName">ВКонтакте</span></span>
-          </div>
-
-          <div class="post-body">
-            <div class="post-vis">
-              <img id="mockImg" src="assets/v8-social-case.webp" alt="Пример оформления поста">
-              <span class="post-vis-badge" id="mockBadge">Уход · Запись на неделю</span>
-            </div>
-            <div class="post-copy">
-              <h4 id="mockTitle">Как подготовить кожу к зиме за 15 минут в неделю</h4>
-              <p id="mockText">Собрали короткую памятку без лишних баночек: 3 шага дома и какие процедуры реально дают эффект с первого визита.</p>
-            </div>
-          </div>
-
-          <div class="post-foot">
-            <div class="post-stats">
-              <span>❤ <b id="mockLikes">184</b></span>
-              <span>💬 <b id="mockComments">27</b></span>
-              <span>↗ <b id="mockShares">41</b></span>
-            </div>
-            <span class="post-cta" id="mockCta">Записаться →</span>
-          </div>
-        </div>
-
-        <div class="feed-points">
-          <div class="fp-item">
-            <span class="fp-check">✓</span>
-            <div>
-              <b>Единый стиль с первого взгляда</b>
-              <span>Человек сразу понимает, чем вы полезны, и доверяет бренду ещё до первого сообщения.</span>
-            </div>
-          </div>
-          <div class="fp-item">
-            <span class="fp-check">✓</span>
-            <div>
-              <b>Понятный шаг в конце каждого поста</b>
-              <span>Не просто «красивый текст», а мягкий повод написать, узнать цену или записаться.</span>
-            </div>
-          </div>
-          <div class="fp-item">
-            <span class="fp-check">✓</span>
-            <div>
-              <b>За что заплатили — то и в ленте</b>
-              <span>Объём публикаций и роликов записан в договоре. Ровно столько вы видите в ленте и в еженедельном отчёте.</span>
-            </div>
-          </div>
-          <div class="rhythm-bar">
-            <span class="rhythm-lbl" id="rhythmLbl">Ритм 7/0: выходим каждый день</span>
-            <div class="rhythm-days" id="rhythmDays">
-              <span class="r-day is-on">Пн</span>
-              <span class="r-day is-on">Вт</span>
-              <span class="r-day is-on">Ср</span>
-              <span class="r-day is-on">Чт</span>
-              <span class="r-day is-on">Пт</span>
-              <span class="r-day is-on">Сб</span>
-              <span class="r-day is-on">Вс</span>
-            </div>
-          </div>
+      <div class="qr-box">
+        <img src="assets/qr-telegram.png" alt="QR-код для перехода в Telegram">
+        <div class="qr-txt">
+          <b>Наведите камеру</b>
+          <span>Откроется чат в Telegram · отвечаем лично и письменно</span>
         </div>
       </div>
     </div>
-  </section>
-
-  <!-- 4. КОРОТКИЙ FAQ ИМЕННО ПРО СОЦСЕТИ -->
-  <section class="sec" id="faq">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 class="sec-h2">Частые вопросы по <span class="accent">соцсетям</span></h2>
-        <p class="sec-lead">Коротко и честно о материалах, созвонах и том, как устроена работа.</p>
-      </div>
-
-      <div class="faq-grid">
-        <div class="faq-i is-open">
-          <button class="faq-q" type="button">У меня мало своих фото и видео — сможете вести?<span class="faq-ic">+</span></button>
-          <div class="faq-a">Да. Если материалов мало, даём короткий список на 15 минут съёмки на обычный телефон или полностью собираем графику, карточки и короткие ролики сами.</div>
-        </div>
-        <div class="faq-i">
-          <button class="faq-q" type="button">Нужно ли часто созваниваться и всё проверять?<span class="faq-ic">+</span></button>
-          <div class="faq-a">Нет. Вся работа идёт письменно в удобном мессенджере: раз в неделю согласуем план и присылаем короткую сводку. Звонок нужен только по вашему желанию.</div>
-        </div>
-        <div class="faq-i">
-          <button class="faq-q" type="button">Гарантируете ли вы конкретное число заявок?<span class="faq-ic">+</span></button>
-          <div class="faq-a">Честно: гарантируем объём публикаций, соблюдение графика, оформление и еженедельный отчёт. Рост охватов и заявок — цель, которую мы системно докручиваем по статистике.</div>
-        </div>
-        <div class="faq-i">
-          <button class="faq-q" type="button">Зачем вести сразу 2–3 площадки, а не только одну?<span class="faq-ic">+</span></button>
-          <div class="faq-a">Люди читают там, где привыкли: одни ищут в ВКонтакте, другие читают Telegram, третьи приходят из поиска Яндекса через Дзен. Один контент-план адаптируется под все выбранные площадки без двойной цены.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. ФИНАЛ: БЕСПЛАТНЫЙ РАЗБОР ЗА 24 ЧАСА -->
-  <section class="lead-sec" id="lead">
-    <div class="wrap">
-      <div class="lead-card">
-        <div>
-          <h2 class="lead-h2">Бесплатный разбор ваших соцсетей <span class="accent">за 24 часа</span></h2>
-          <p class="lead-p">Пришлите ссылку на сообщество или канал — ответим письменно: что сейчас мешает заявкам, какие рубрики стоит усилить и точный расчёт под ваш объём.</p>
-          <div class="msg-row">
-            <a class="msg-btn tg" href="https://t.me/USERNAME?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%20%D1%81%D0%BE%D1%86%D1%81%D0%B5%D1%82%D0%B5%D0%B9.%20%D0%A1%D1%81%D1%8B%D0%BB%D0%BA%D0%B0%3A%20" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg>Telegram
-            </a>
-            <a class="msg-btn vk" href="https://vk.me/GROUP" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.48 2.708 7.376 2.708z"/></svg>ВКонтакте
-            </a>
-            <a class="msg-btn mx" href="#max-placeholder">
-              <img src="assets/office/max.png" alt="">MAX
-            </a>
-          </div>
-        </div>
-        <div class="qr-box">
-          <img src="assets/qr-telegram.png" alt="QR-код для перехода в Telegram">
-          <div class="qr-txt">
-            <b>Наведите камеру</b>
-            <span>Откроется чат в Telegram · отвечаем лично и письменно</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  </div>
+</section>
 </main>
-
 <footer class="foot">
   <div class="wrap">
     <div class="foot-g">
       <div>
         <a class="logo" href="offer-v1-showcase.html"><img class="bb" src="assets/kliq-horizontal.svg" alt="KLIQ КЛИК"></a>
-        <p style="margin-top:10px;max-width:280px">Маркетинг, который двигает бизнес. Работаем по всей России.</p>
+        <p style="margin-top:10px;max-width:290px">Маркетинг, который двигает бизнес. Команда KLIQ («КЛИК»). Работаем по всей России.</p>
       </div>
       <div>
-        <h4>Услуги</h4>
-        <p><a href="uslugi-socseti.html">Соцсети под ключ</a></p>
-        <p><a href="uslugi.html">Яндекс Поиск</a></p>
-        <p><a href="uslugi.html">Яндекс Карты</a></p>
-        <p><a href="razbor.html">Маркетинг под ключ</a></p>
+        <h4>Основные услуги</h4>
+        <p><a href="uslugi-marketing.html">Маркетинг под ключ</a></p>
+        <p><a href="uslugi-socseti.html">Соцсети под ключ (7/0)</a></p>
+        <p><a href="uslugi-yandex-poisk.html">Яндекс Поиск (SEO)</a></p>
+        <p><a href="uslugi-yandex-karty.html">Яндекс Карты</a></p>
       </div>
       <div>
-        <h4>Компания</h4>
-        <p><a href="offer-v1-showcase.html#how">Как работаем</a></p>
-        <p><a href="offer-v1-showcase.html#about">Команда KLIQ</a></p>
-        <p><a href="blog.html">Блог</a></p>
-        <p><a href="razbor.html">Бесплатный разбор</a></p>
+        <h4>Упаковка и рост</h4>
+        <p><a href="uslugi-pr-smi.html">PR и голос в СМИ</a></p>
+        <p><a href="uslugi-brandbook.html">Брендбук за 7 дней</a></p>
+        <p><a href="uslugi-site.html">Сайт под ключ</a></p>
+        <p><a href="uslugi-avito.html">Авито под ключ</a></p>
       </div>
       <div>
-        <h4>Связь (письменно)</h4>
-        <p>Telegram</p>
-        <p>ВКонтакте</p>
-        <p>MAX</p>
+        <h4>Навигация</h4>
+        <p><a href="offer-v1-showcase.html">Главная KLIQ</a></p>
+        <p><a href="uslugi.html">Каталог и подбор</a></p>
+        <p><a href="#lead">Бесплатный разбор</a></p>
       </div>
     </div>
-    <div class="foot-bt">
-      <span>© 2026 Команда KLIQ · КЛИК</span>
-      <span>Отвечаем письменно в мессенджере</span>
+    <div class="foot-b">
+      <span>© 2026 Команда KLIQ («КЛИК»). Цены носят сметный характер, финальный объём фиксируем в договоре.</span>
+      <span>Работаем письменно · Telegram · ВКонтакте · MAX</span>
     </div>
   </div>
 </footer>
-
-<script id="xvol-inline">
-window.X={"soc":{"1-8":24600,"1-12":29400,"1-20":36800,"1-30":44600,"2-8":31400,"2-12":38100,"2-20":47600,"2-30":57400,"3-8":38200,"3-12":46800,"3-20":58400,"3-30":70200,"4-8":45000,"4-12":55400,"4-20":69200,"4-30":83000,"5-8":51800,"5-12":64200,"5-20":80000,"5-30":95800,"6-8":58600,"6-12":72800,"6-20":90800,"6-30":108600,"7-8":65400,"7-12":81600,"7-20":101600,"7-30":121400,"8-8":72200,"8-12":90300,"8-20":112400,"8-30":134200,"9-8":79000,"9-12":99000,"9-20":123200,"9-30":147000,"10-8":85800,"10-12":107700,"10-20":134000,"10-30":159800},"vid":{"0":0,"4":6800,"8":11600,"12":15400,"20":23200},"pr":{"1":58400,"2":78600,"3":108400},"full":[{"p":108400,"sep":136800,"pub":90},{"p":138600,"sep":174200,"pub":150},{"p":168400,"sep":218400,"pub":240}],"pl":[["vk","ВКонтакте","VK","#0077FF"],["tg","Telegram","TG","#2AABEE"],["mx","MAX","MAX","#0092FC"],["ok","Одноклассники","ОК","#EE8208"],["dz","Дзен","ДЗ","#0C0D0F"],["tc","TenChat","TC","#0C0D0F"],["vc","VC.ru","VC","#0C0D0F"],["pk","Пикабу","П","#4D9C2C"],["hb","Хабр","Х","#5D8BA6"],["st","Сетка","С","#D6001C"]],"posts":[8,12,20,30],"week":["2 раза в неделю","3 раза в неделю","5 раз в неделю","каждый день"],"maps":[{"p":24400,"u":[[1,"филиал"],[4,"публикации"],[40,"ответов на отзывы, до"],[4,"отчёта"]]},{"p":29600,"u":[[2,"филиала"],[8,"публикаций"],[80,"ответов на отзывы, до"],[4,"отчёта"]]},{"p":39200,"u":[[3,"филиала и больше"],[16,"публикаций"],[150,"ответов на отзывы, до"],[4,"отчёта"]]}],"site":[{"p":39400,"u":[[4,"экспертные статьи"],[6,"страниц доработаем"],[1,"техаудит и проверка"],[4,"отчёта"]]},{"p":49200,"u":[[8,"экспертных статей"],[12,"страниц доработаем"],[1,"настройка метрик"],[4,"отчёта"]]},{"p":68600,"u":[[14,"экспертных статей"],[20,"страниц доработаем"],[1,"полное сопровождение"],[4,"отчёта"]]}],"avito":[{"p":24800,"u":[[15,"объявлений в работе"],[1,"город"],[1,"упаковка аккаунта"],[4,"отчёта"]]},{"p":34400,"u":[[35,"объявлений в работе"],[3,"города"],[1,"сценарии быстрых ответов"],[4,"отчёта"]]},{"p":44200,"u":[[60,"объявлений в работе"],[5,"городов и шире"],[1,"аналитика выдачи"],[4,"отчёта"]]}],"brandbook":{"refresh":48600,"full":84600,"days":7,"pages":150},"siteBuild":{"from":148000,"seoIncluded":true}};
-</script>
-<script id="svc-smm-inline-js">
-/* KLIQ · Соцсети под ключ · конфигуратор + честный график объёма выходов (встроен в страницу) */
+<script>
 (function(){
-  'use strict';
-  var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* Цены: assets/xvol.js (window.X). Если файл не загрузился — встроенная копия тех же цифр. */
-  var FALLBACK_X = {"soc":{"1-8":24600,"1-12":29400,"1-20":36800,"1-30":44600,"2-8":31400,"2-12":38100,"2-20":47600,"2-30":57400,"3-8":38200,"3-12":46800,"3-20":58400,"3-30":70200,"4-8":45000,"4-12":55400,"4-20":69200,"4-30":83000,"5-8":51800,"5-12":64200,"5-20":80000,"5-30":95800,"6-8":58600,"6-12":72800,"6-20":90800,"6-30":108600,"7-8":65400,"7-12":81600,"7-20":101600,"7-30":121400,"8-8":72200,"8-12":90300,"8-20":112400,"8-30":134200,"9-8":79000,"9-12":99000,"9-20":123200,"9-30":147000,"10-8":85800,"10-12":107700,"10-20":134000,"10-30":159800},"vid":{"0":0,"4":6800,"8":11600,"12":15400,"20":23200},"pr":{"1":58400,"2":78600,"3":108400},"full":[{"p":108400,"sep":136800,"pub":90},{"p":138600,"sep":174200,"pub":150},{"p":168400,"sep":218400,"pub":240}],"pl":[["vk","ВКонтакте","VK","#0077FF"],["tg","Telegram","TG","#2AABEE"],["mx","MAX","MAX","#0092FC"],["ok","Одноклассники","ОК","#EE8208"],["dz","Дзен","ДЗ","#0C0D0F"],["tc","TenChat","TC","#0C0D0F"],["vc","VC.ru","VC","#0C0D0F"],["pk","Пикабу","П","#4D9C2C"],["hb","Хабр","Х","#5D8BA6"],["st","Сетка","С","#D6001C"]],"posts":[8,12,20,30],"week":["2 раза в неделю","3 раза в неделю","5 раз в неделю","каждый день"],"maps":[{"p":24400,"u":[[1,"филиал"],[4,"публикации"],[40,"ответов на отзывы, до"],[4,"отчёта"]]},{"p":29600,"u":[[2,"филиала"],[8,"публикаций"],[80,"ответов на отзывы, до"],[4,"отчёта"]]},{"p":39200,"u":[[3,"филиала и больше"],[16,"публикаций"],[150,"ответов на отзывы, до"],[4,"отчёта"]]}],"site":[{"p":39400,"u":[[4,"экспертные статьи"],[6,"страниц доработаем"],[1,"техаудит и проверка"],[4,"отчёта"]]},{"p":49200,"u":[[8,"экспертных статей"],[12,"страниц доработаем"],[1,"настройка метрик"],[4,"отчёта"]]},{"p":68600,"u":[[14,"экспертных статей"],[20,"страниц доработаем"],[1,"полное сопровождение"],[4,"отчёта"]]}],"avito":[{"p":24800,"u":[[15,"объявлений в работе"],[1,"город"],[1,"упаковка аккаунта"],[4,"отчёта"]]},{"p":34400,"u":[[35,"объявлений в работе"],[3,"города"],[1,"сценарии быстрых ответов"],[4,"отчёта"]]},{"p":44200,"u":[[60,"объявлений в работе"],[5,"городов и шире"],[1,"аналитика выдачи"],[4,"отчёта"]]}],"brandbook":{"refresh":48600,"full":84600,"days":7,"pages":150},"siteBuild":{"from":148000,"seoIncluded":true}};
-  var X = (window.X && window.X.soc && window.X.vid) ? window.X : FALLBACK_X;
-
-  var VIDEO = { own:{v:0,label:'ваши фото и видео'}, plan:{v:4,label:'+4 ролика по короткому плану'}, zero:{v:8,label:'+8 роликов собираем с нуля'} };
-  var PACE_TXT = { 12:'3 раза в неделю', 20:'5 раз в неделю', 30:'каждый день, 7/0' };
-  var ORDINARY_PER_MONTH = 10; /* 2–3 поста в неделю ≈ 8–12 публикаций в месяц на площадку, берём середину: 10 */
-  var MONTHS = 6, DAYS = 180;
-
-  var state = { pl:{vk:true,tg:true,dz:false,ok:false}, video:'own', posts:30 };
-
-  function fmt(n){ return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u2009'); }
-  function plural(n,a,b,c){ var m=n%10,h=n%100; return (m===1&&h!==11)?a:((m>=2&&m<=4&&(h<10||h>=20))?b:c); }
-  function nPl(){ var n=0; for (var k in state.pl) if (state.pl[k]) n++; return n; }
-  function calc(){
-    var n = nPl(), v = VIDEO[state.video].v;
-    var base = X.soc[n + '-' + state.posts];
-    var add = X.vid[String(v)] || 0;
-    var perMonth = n * (state.posts + v);
-    return { n:n, v:v, price:(base||0)+add, base:base, add:add, perMonth:perMonth, six:perMonth*MONTHS,
-             ordMonth:n*ORDINARY_PER_MONTH, ordSix:n*ORDINARY_PER_MONTH*MONTHS };
+  var hdr=document.getElementById('hdr');
+  var dd=document.getElementById('ddBtn');
+  var mt=document.getElementById('mobTog');
+  function toggle(e){e.stopPropagation();hdr.classList.toggle('is-open');}
+  if(dd)dd.addEventListener('click',toggle);
+  if(mt)mt.addEventListener('click',toggle);
+  document.addEventListener('click',function(e){if(hdr&&!hdr.contains(e.target))hdr.classList.remove('is-open');});
+})();
+function fmtRub(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₽';}
+function drawBarChart(canvasId, items, unitLabel){
+  var c=document.getElementById(canvasId); if(!c)return;
+  var rect=c.parentElement.getBoundingClientRect();
+  var w=Math.max(260, Math.floor(rect.width)), h=Math.max(190, Math.floor(rect.height));
+  var dpr=Math.min(window.devicePixelRatio||1, 2);
+  c.width=w*dpr; c.height=h*dpr;
+  var ctx=c.getContext('2d'); ctx.scale(dpr,dpr);
+  ctx.clearRect(0,0,w,h);
+  var padL=18, padR=18, padT=26, padB=38;
+  var gw=w-padL-padR, gh=h-padT-padB;
+  var maxV=1;
+  items.forEach(function(it){if(it.v>maxV)maxV=it.v;});
+  // subtle grid
+  ctx.strokeStyle='rgba(12,13,15,0.07)'; ctx.lineWidth=1;
+  for(var g=0;g<=3;g++){
+    var gy=padT+gh*(g/3);
+    ctx.beginPath(); ctx.moveTo(padL,gy); ctx.lineTo(w-padR,gy); ctx.stroke();
   }
-
-  /* ---------- меню ---------- */
-  var hdr = document.querySelector('.hdr'), ddBtn = document.querySelector('.dd-b');
-  if (hdr && ddBtn) {
-    ddBtn.addEventListener('click', function(e){ e.stopPropagation(); hdr.classList.toggle('dd-open'); });
-    document.addEventListener('click', function(e){ if (!hdr.contains(e.target)) hdr.classList.remove('dd-open'); });
-  }
-
-  /* ---------- числа с плавным переходом ---------- */
-  function tweenNum(el, target, suffix){
-    if (!el) return; suffix = suffix || '';
-    var from = typeof el._val === 'number' ? el._val : 0;
-    if (el._target === target && el._done) return;
-    el._target = target; el._done = false;
-    cancelAnimationFrame(el._raf);
-    if (RM) { el._val = target; el._done = true; el.textContent = fmt(target) + suffix; return; }
-    var t0 = performance.now();
-    (function step(now){
-      var p = Math.min(1, (now - t0) / 520), e = 1 - Math.pow(1 - p, 3);
-      var v = from + (target - from) * e;
-      el._val = v; el.textContent = fmt(v) + suffix;
-      if (p < 1) el._raf = requestAnimationFrame(step); else { el._val = target; el._done = true; }
-    })(t0);
-  }
-
-  /* ---------- график ---------- */
-  var canvas = document.getElementById('smmChart');
-  var stage = canvas ? canvas.parentElement : null;
-  var tip = document.getElementById('chartTip');
-  var ctx = canvas ? canvas.getContext('2d', {willReadFrequently:true}) : null;
-  var curK = null, curO = null, tgtK = null, tgtO = null;
-  var hoverMonth = -1, animStart = 0, intro = 0, W = 0, H = 0, dpr = 1;
-
-  function series(){
-    var c = calc(), k = [], o = [];
-    var kDay = c.perMonth / 30;
-    var oRun = 0, wdCount = 0;
-    /* обычное ведение: 10 публикаций в месяц на площадку, только по будням (пн–пт), выходные — пауза */
-    for (var d = 0; d <= DAYS; d++) {
-      k.push(kDay * d);
-      if (d > 0) {
-        var dow = (d - 1) % 7; /* 0=пн */
-        var mStart = Math.floor((d - 1) / 30) * 30, weekdaysInMonth = 0;
-        for (var q = 0; q < 30; q++) if (((mStart + q) % 7) < 5) weekdaysInMonth++;
-        if (dow < 5) oRun += c.ordMonth / weekdaysInMonth;
-      }
-      o.push(oRun);
-    }
-    return { k:k, o:o, c:c };
-  }
-
-  function resize(){
-    if (!canvas) return;
-    var r = stage.getBoundingClientRect();
-    W = Math.max(10, Math.round(r.width)); H = Math.max(10, Math.round(r.height));
-    dpr = Math.min(window.devicePixelRatio || 1, 3);
-    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-    canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
-  }
-
-  var PAD = { l:52, r:22, t:22, b:34 };
-  function geom(maxV){
-    var pw = W - PAD.l - PAD.r, ph = H - PAD.t - PAD.b;
-    return {
-      x:function(d){ return PAD.l + pw * d / DAYS; },
-      y:function(v){ return PAD.t + ph * (1 - v / maxV); },
-      pw:pw, ph:ph
-    };
-  }
-  function niceMax(v){
-    var steps = [50,100,150,200,250,300,400,500,600,800,1000,1200,1500,2000,2500,3000];
-    for (var i=0;i<steps.length;i++) if (steps[i] >= v) return steps[i];
-    return Math.ceil(v/1000)*1000;
-  }
-  function smoothPath(g, arr, upto){
-    var pts = [], n = Math.floor(upto);
-    for (var d = 0; d <= n; d++) pts.push([g.x(d), g.y(arr[d])]);
-    if (upto > n && n < DAYS) { var f = upto - n; pts.push([g.x(upto), g.y(arr[n] + (arr[n+1]-arr[n]) * f)]); }
+  var n=items.length, gap=Math.min(20, Math.max(8, gw*0.04));
+  var bw=(gw - gap*(n-1))/n;
+  items.forEach(function(it,i){
+    var x=padL+i*(bw+gap);
+    var bh=Math.max(8, (it.v/maxV)*gh);
+    var y=padT+gh-bh;
+    var r=Math.min(10, bw/4);
+    ctx.fillStyle=it.color||'#FF5B02';
     ctx.beginPath();
-    if (!pts.length) return pts;
-    ctx.moveTo(pts[0][0], pts[0][1]);
-    for (var i = 1; i < pts.length; i++) {
-      var p0 = pts[i-1], p1 = pts[i], mx = (p0[0]+p1[0])/2;
-      ctx.bezierCurveTo(mx, p0[1], mx, p1[1], p1[0], p1[1]);
-    }
-    return pts;
-  }
+    ctx.moveTo(x, y+bh);
+    ctx.lineTo(x, y+r);
+    ctx.quadraticCurveTo(x, y, x+r, y);
+    ctx.lineTo(x+bw-r, y);
+    ctx.quadraticCurveTo(x+bw, y, x+bw, y+r);
+    ctx.lineTo(x+bw, y+bh);
+    ctx.closePath();
+    ctx.fill();
+    // Value label
+    ctx.fillStyle='#0C0D0F';
+    ctx.font='700 12px Montserrat, Inter, sans-serif';
+    ctx.textAlign='center';
+    ctx.fillText(it.valText || (it.v + (unitLabel?' '+unitLabel:'')), x+bw/2, y-7);
+    // Axis label
+    ctx.fillStyle='#5A5E66';
+    ctx.font='600 11px Inter, sans-serif';
+    ctx.fillText(it.label, x+bw/2, h-14);
+  });
+}
 
-  function draw(now){
-    if (!ctx || !curK) return;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, W, H);
-    var maxV = niceMax(Math.max(tgtK[DAYS], tgtO[DAYS], curK[DAYS]) * 1.12);
-    var g = geom(maxV);
-    var prog = RM ? 1 : Math.min(1, (now - animStart) / 1100);
-    prog = 1 - Math.pow(1 - prog, 3);
-    intro = prog;
-    var upto = Math.max(1, DAYS * prog);
 
-    /* сетка */
-    ctx.font = '600 11px Inter, sans-serif';
-    ctx.fillStyle = '#8A8E97'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
-    var rows = 4;
-    for (var i = 0; i <= rows; i++) {
-      var v = maxV * i / rows, y = g.y(v);
-      ctx.strokeStyle = 'rgba(13,13,13,.07)'; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(PAD.l, y); ctx.lineTo(W - PAD.r, y); ctx.stroke();
-      ctx.fillText(fmt(v), PAD.l - 8, y);
-    }
-    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-    for (var m = 1; m <= MONTHS; m++) {
-      var x = g.x(m * 30);
-      ctx.fillStyle = (hoverMonth === m) ? '#FF4D00' : '#6B6E75';
-      ctx.font = (hoverMonth === m ? '800 ' : '600 ') + '11.5px Inter, sans-serif';
-      ctx.fillText(m + ' мес', x, H - PAD.b + 12);
-      if (hoverMonth === m) {
-        ctx.strokeStyle = 'rgba(255,77,0,.35)'; ctx.setLineDash([4,4]); ctx.lineWidth = 1.2;
-        ctx.beginPath(); ctx.moveTo(x, PAD.t); ctx.lineTo(x, H - PAD.b); ctx.stroke(); ctx.setLineDash([]);
+(function(){
+  var REGULAR_BASE = {8:24600, 12:29400, 20:36800, 30:44600};
+  var REGULAR_2ND  = {8:6800,  12:8700,  20:10800, 30:12800};
+  var REGULAR_34   = {8:9800,  12:12400, 20:15600, 30:18600};
+  var DZEN_ADD     = {8:9600,  12:14400, 20:22800, 30:31600};
+  var DZEN_SOLO    = {8:29400, 12:36800, 20:48600, 30:62400};
+  var VID_READY    = {4:6800,  8:11600,  12:15400, 20:23200};
+  var VID_FULL     = {4:16400, 8:26800,  12:38400, 20:54600};
+  var FREQ_TXT     = {8:'2 раза в неделю',12:'3 раза в неделю',20:'5 раз в неделю',30:'Каждый день 7/0 без выходных'};
+
+  var state = {pls:['vk','tg'], freq:30, vmode:'none', vcnt:8};
+
+  function calc(){
+    var hasDz = state.pls.indexOf('dz') !== -1;
+    var regCount = state.pls.filter(function(p){return p!=='dz';}).length;
+    var f = state.freq;
+    var basePrice = 0;
+    var parts = [];
+    if(regCount === 0 && hasDz){
+      basePrice = DZEN_SOLO[f];
+      parts.push('Дзен соло: '+fmtRub(DZEN_SOLO[f]));
+    } else {
+      if(regCount >= 1){
+        var rp = REGULAR_BASE[f];
+        if(regCount >= 2) rp += REGULAR_2ND[f];
+        if(regCount >= 3) rp += (regCount - 2) * REGULAR_34[f];
+        basePrice += rp;
+        parts.push(regCount+' площ.: '+fmtRub(rp));
+      }
+      if(hasDz){
+        basePrice += DZEN_ADD[f];
+        parts.push('Дзен SEO-статьи: +'+fmtRub(DZEN_ADD[f]));
       }
     }
-    ctx.save(); ctx.translate(13, PAD.t + g.ph/2); ctx.rotate(-Math.PI/2);
-    ctx.fillStyle = '#8A8E97'; ctx.font = '600 10.5px Inter, sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
-    ctx.fillText('выходов в ленте, накопительно', 0, 0); ctx.restore();
-
-    /* обычное ведение */
-    var po = smoothPath(g, curO, upto);
-    ctx.save();
-    ctx.strokeStyle = '#6E7C99'; ctx.lineWidth = 2.4; ctx.setLineDash([7,6]); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    ctx.stroke(); ctx.restore();
-
-    /* KLIQ: заливка + объёмная линия */
-    var pk = smoothPath(g, curK, upto);
-    if (pk.length) {
-      var last = pk[pk.length-1];
-      ctx.lineTo(last[0], g.y(0)); ctx.lineTo(pk[0][0], g.y(0)); ctx.closePath();
-      var grd = ctx.createLinearGradient(0, PAD.t, 0, g.y(0));
-      grd.addColorStop(0, 'rgba(255,77,0,.34)'); grd.addColorStop(0.6, 'rgba(255,77,0,.10)'); grd.addColorStop(1, 'rgba(255,77,0,0)');
-      ctx.fillStyle = grd; ctx.fill();
+    var vPrice = 0, vNum = 0;
+    if(state.vmode === 'ready'){
+      vPrice = VID_READY[state.vcnt]; vNum = state.vcnt;
+      parts.push('Ваши ролики ('+vNum+'): +'+fmtRub(vPrice));
+    } else if(state.vmode === 'full'){
+      vPrice = VID_FULL[state.vcnt]; vNum = state.vcnt;
+      parts.push('Ролики с нуля ('+vNum+'): +'+fmtRub(vPrice));
     }
-    smoothPath(g, curK, upto);
-    ctx.save();
-    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    ctx.shadowColor = 'rgba(160,40,0,.28)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 6;
-    ctx.strokeStyle = '#C93A00'; ctx.lineWidth = 6; ctx.stroke();
-    ctx.shadowColor = 'rgba(255,77,0,.45)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 0;
-    var lg = ctx.createLinearGradient(PAD.l, 0, W - PAD.r, 0);
-    lg.addColorStop(0, '#FF7A33'); lg.addColorStop(1, '#FF4D00');
-    ctx.strokeStyle = lg; ctx.lineWidth = 4; ctx.stroke();
-    ctx.restore();
-    /* блик сверху линии */
-    ctx.save(); ctx.translate(0, -1.2); smoothPath(g, curK, upto);
-    ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 1.2; ctx.stroke(); ctx.restore();
+    var total = basePrice + vPrice;
+    var totalPubs = state.pls.length * f;
+    var perPub = Math.round(total / Math.max(1, totalPubs + vNum));
 
-    /* точки по месяцам */
-    for (var mm = 1; mm <= MONTHS; mm++) {
-      var dd = mm * 30; if (dd > upto) break;
-      var kx = g.x(dd), ky = g.y(curK[dd]);
-      ctx.beginPath(); ctx.arc(kx, ky, hoverMonth===mm ? 6 : 4.2, 0, Math.PI*2);
-      ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 2.4; ctx.strokeStyle = '#FF4D00'; ctx.stroke();
-      var ox = g.x(dd), oy = g.y(curO[dd]);
-      ctx.beginPath(); ctx.arc(ox, oy, hoverMonth===mm ? 5 : 3.4, 0, Math.PI*2);
-      ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#6E7C99'; ctx.stroke();
-    }
+    document.getElementById('dzBadge').textContent = (regCount===0 && hasDz) ? fmtRub(DZEN_SOLO[f]) : '+'+fmtRub(DZEN_ADD[f]);
+    document.getElementById('socFreqSub').textContent = FREQ_TXT[f];
+    document.getElementById('socPrice').textContent = fmtRub(total);
+    document.getElementById('socNote').textContent = state.pls.length+' площ. · '+totalPubs+' публикаций в месяц'+(vNum?' + '+vNum+' роликов':'')+' · '+FREQ_TXT[f];
+    document.getElementById('socBreak').innerHTML = parts.map(function(s){return '<span class="bd-tag">'+s+'</span>';}).join('');
+    document.getElementById('socKpiPub').textContent = totalPubs;
+    document.getElementById('socKpiUnit').textContent = fmtRub(perPub);
+    document.getElementById('socKpiVid').textContent = vNum;
+    document.getElementById('socVidCountWrap').style.display = state.vmode === 'none' ? 'none' : 'block';
 
-    /* живая пульсирующая точка на конце KLIQ */
-    if (pk && pk.length) {
-      var e = pk[pk.length-1];
-      var t = RM ? 0 : ((now % 1600) / 1600);
-      ctx.beginPath(); ctx.arc(e[0], e[1], 6 + 12 * t, 0, Math.PI*2);
-      ctx.fillStyle = 'rgba(255,77,0,' + (0.28 * (1 - t)).toFixed(3) + ')'; ctx.fill();
-      ctx.beginPath(); ctx.arc(e[0], e[1], 6, 0, Math.PI*2);
-      ctx.fillStyle = '#FF4D00'; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = '#fff'; ctx.stroke();
-    }
+    var bars = [
+      {label:'Обычный SMM', v:12, color:'#D5D8E0', valText:'12/мес'},
+      {label:'Ваш ритм KLIQ', v:totalPubs, color:'#FF5B02', valText:totalPubs+'/мес'},
+      {label:'За квартал', v:totalPubs*3, color:'#0B3EE9', valText:(totalPubs*3)+''}
+    ];
+    if(vNum > 0) bars.push({label:'Ролики/кв', v:vNum*3, color:'#16256B', valText:(vNum*3)+' вид.'});
+    drawBarChart('socCanvas', bars, '');
   }
 
-  function loop(now){
-    if (!curK) return;
-    var moving = false;
-    for (var d = 0; d <= DAYS; d++) {
-      var a = tgtK[d] - curK[d], b = tgtO[d] - curO[d];
-      if (Math.abs(a) > 0.05) { curK[d] += a * 0.12; moving = true; } else curK[d] = tgtK[d];
-      if (Math.abs(b) > 0.05) { curO[d] += b * 0.12; moving = true; } else curO[d] = tgtO[d];
-    }
-    draw(now);
-    if (!RM || moving) requestAnimationFrame(loop);
-  }
-  function retarget(restart){
-    var s = series();
-    tgtK = s.k; tgtO = s.o;
-    if (!curK) { curK = s.k.slice(); curO = s.o.slice(); }
-    if (restart) animStart = performance.now();
-    if (RM) { curK = tgtK.slice(); curO = tgtO.slice(); draw(performance.now()); }
-  }
-
-  if (canvas && stage) {
-    resize();
-    window.addEventListener('resize', function(){ resize(); draw(performance.now()); });
-    if (window.ResizeObserver) new ResizeObserver(function(){ resize(); draw(performance.now()); }).observe(stage);
-    function onMove(ev){
-      var r = canvas.getBoundingClientRect();
-      var px = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left;
-      var maxV = niceMax(Math.max(tgtK[DAYS], tgtO[DAYS]) * 1.12);
-      var g = geom(maxV);
-      var best = -1, bd = 1e9;
-      for (var m = 1; m <= MONTHS; m++) { var dx = Math.abs(g.x(m*30) - px); if (dx < bd) { bd = dx; best = m; } }
-      if (px < PAD.l - 10 || px > W - PAD.r + 10) best = -1;
-      hoverMonth = best;
-      if (best < 0) { tip.classList.remove('is-show'); if (RM) draw(performance.now()); return; }
-      var c = calc(), d = best * 30;
-      var kv = Math.round(curK[d]), ov = Math.round(curO[d]);
-      tip.innerHTML = '<div class="tip-m">' + best + '-й месяц</div>' +
-        '<div class="tip-row"><span>KLIQ · ' + (state.posts===30 ? '7/0 без выходных' : PACE_TXT[state.posts]) + '</span><b class="c-or">' + fmt(kv) + '</b></div>' +
-        '<div class="tip-row"><span>Обычное ведение · 2–3 поста/нед</span><b class="c-bl">' + fmt(ov) + '</b></div>' +
-        '<div class="tip-stage">' + c.n + ' ' + plural(c.n,'площадка','площадки','площадок') + ' · ' + (c.perMonth/c.n) + ' ' + plural(c.perMonth/c.n,'выход','выхода','выходов') + ' в месяц на площадку</div>';
-      var tx = Math.min(Math.max(g.x(d), 120), W - 120);
-      tip.style.left = tx + 'px';
-      tip.style.top = '10px';
-      tip.classList.add('is-show');
-      if (RM) draw(performance.now());
-    }
-    canvas.addEventListener('mousemove', onMove);
-    canvas.addEventListener('touchstart', onMove, {passive:true});
-    canvas.addEventListener('mouseleave', function(){ hoverMonth = -1; tip.classList.remove('is-show'); if (RM) draw(performance.now()); });
-  }
-
-  /* ---------- отрисовка состояния ---------- */
-  function render(first){
-    var c = calc();
-    document.querySelectorAll('.pl-btn').forEach(function(b){
-      var on = !!state.pl[b.getAttribute('data-pl')];
-      b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    document.querySelectorAll('[data-video]').forEach(function(b){
-      var on = b.getAttribute('data-video') === state.video;
-      b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    document.querySelectorAll('[data-posts]').forEach(function(b){
-      var on = +b.getAttribute('data-posts') === state.posts;
-      b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    var pe = document.getElementById('cfgPrice');
-    if (pe) pe.textContent = fmt(c.price) + ' ₽';
-    var pm = document.getElementById('cfgMeta');
-    if (pm) {
-      var per = c.posts = state.posts;
-      pm.textContent = c.n + ' ' + plural(c.n,'площадка','площадки','площадок') + ' · ' + state.posts + ' ' + plural(state.posts,'публикация','публикации','публикаций') + ' на площадку (' + PACE_TXT[state.posts] + ')' + (c.v ? ' · +' + c.v + ' ' + plural(c.v,'ролик','ролика','роликов') : '') + ' · ' + c.perMonth + ' ' + plural(c.perMonth,'выход','выхода','выходов') + ' в месяц';
-    }
-    tweenNum(document.getElementById('kpiKliq'), c.six);
-    tweenNum(document.getElementById('kpiOrd'), c.ordSix);
-    var km = document.getElementById('kpiKliqM'), om = document.getElementById('kpiOrdM');
-    if (km) km.textContent = fmt(c.perMonth) + ' в месяц · ' + c.n + ' ' + plural(c.n,'площадка','площадки','площадок');
-    if (om) om.textContent = fmt(c.ordMonth) + ' в месяц · ~10 на площадку';
-    var badge = document.getElementById('chartBadge');
-    if (badge) badge.textContent = state.posts === 30 ? 'Фактический объём по договору · 7/0 без выходных и пауз' : 'Фактический объём по договору · ' + state.posts + ' ' + plural(state.posts,'публикация','публикации','публикаций') + ' в месяц на площадку';
-    var lg = document.getElementById('legKliq');
-    if (lg) lg.textContent = state.posts === 30 ? 'KLIQ · ритм 7/0 без выходных' : 'KLIQ · ' + state.posts + ' публикаций в месяц на площадку';
-    var rb = document.getElementById('rhythmDays');
-    if (rb) {
-      var on = state.posts === 30 ? [1,1,1,1,1,1,1] : (state.posts === 20 ? [1,1,1,1,1,0,0] : [1,0,1,0,1,0,0]);
-      rb.querySelectorAll('.r-day').forEach(function(el, i){ el.classList.toggle('is-on', !!on[i]); });
-      var rl = document.getElementById('rhythmLbl');
-      if (rl) rl.textContent = state.posts === 30 ? 'Ритм 7/0: выходим каждый день' : 'Ритм выбранного тарифа: ' + PACE_TXT[state.posts];
-    }
-    retarget(!!first);
-    window.__kliqSmm = { state: JSON.parse(JSON.stringify(state)), calc: c, seriesK: tgtK ? tgtK.slice() : null, seriesO: tgtO ? tgtO.slice() : null };
-  }
-
-  document.querySelectorAll('.pl-btn').forEach(function(b){
-    b.addEventListener('click', function(){
-      var k = b.getAttribute('data-pl');
-      if (state.pl[k] && nPl() === 1) { b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); return; }
-      state.pl[k] = !state.pl[k];
-      render(false);
-    });
-  });
-  document.querySelectorAll('[data-video]').forEach(function(b){
-    b.addEventListener('click', function(){ state.video = b.getAttribute('data-video'); render(false); });
-  });
-  document.querySelectorAll('[data-posts]').forEach(function(b){
-    b.addEventListener('click', function(){ state.posts = +b.getAttribute('data-posts'); render(false); });
-  });
-
-  /* ---------- примеры ленты ---------- */
-  var NICHES = {
-    beauty:{ava:'Л',cls:'',name:'Студия ухода «Лаванда»',meta:'ВКонтакте · сегодня в 11:20',icon:'assets/logos/vk-app.svg',plat:'ВКонтакте',badge:'Уход · запись на неделю',title:'Как подготовить кожу к зиме за 15 минут в неделю',text:'Собрали короткую памятку без лишних баночек: 3 шага дома и какие процедуры дают заметный эффект уже с первого визита.',cta:'Записаться →'},
-    coffee:{ava:'К',cls:'coffee',name:'Кофейня «Тёплый угол»',meta:'Telegram · сегодня в 08:40',icon:'assets/logos/telegram-app.svg',plat:'Telegram',badge:'Новинка · зимнее меню',title:'Пряный латте и свежие булочки с корицей — уже на витрине',text:'Рассказываем, из чего собран новый напиток, и зовём заглянуть утром за тёплым завтраком по пути на работу.',cta:'Посмотреть меню →'},
-    decor:{ava:'И',cls:'decor',name:'Интерьерная студия «Уют»',meta:'Дзен · сегодня в 19:10',icon:'assets/logos/dzen.png',plat:'Дзен',badge:'До и после · гостиная',title:'Как сделать маленькую гостиную светлее без ремонта',text:'Показываем 4 приёма с текстилем, светом и цветом стен на реальном примере квартиры — с фото до и после.',cta:'Читать статью →'}
-  };
-  function setT(id, v){ var el = document.getElementById(id); if (el) el.textContent = v; }
-  function renderNiche(key){
-    var d = NICHES[key]; if (!d) return;
-    setT('mockAva', d.ava); var av = document.getElementById('mockAva'); if (av) av.className = 'post-ava' + (d.cls ? ' ' + d.cls : '');
-    setT('mockName', d.name); setT('mockMeta', d.meta); setT('mockPlatName', d.plat);
-    var ic = document.getElementById('mockPlatIcon'); if (ic) ic.src = d.icon;
-    setT('mockBadge', d.badge); setT('mockTitle', d.title); setT('mockText', d.text); setT('mockCta', d.cta);
-  }
-  document.querySelectorAll('.niche-btn').forEach(function(btn){
+  document.querySelectorAll('#socPlGrid .chip').forEach(function(btn){
     btn.addEventListener('click', function(){
-      document.querySelectorAll('.niche-btn').forEach(function(b){ b.classList.remove('is-on'); });
-      btn.classList.add('is-on'); renderNiche(btn.getAttribute('data-niche'));
+      var pl = btn.getAttribute('data-pl');
+      var idx = state.pls.indexOf(pl);
+      if(idx !== -1){
+        if(state.pls.length <= 1) return;
+        state.pls.splice(idx, 1);
+        btn.classList.remove('is-on');
+      } else {
+        state.pls.push(pl);
+        btn.classList.add('is-on');
+      }
+      calc();
     });
   });
-
-  /* ---------- FAQ ---------- */
-  document.querySelectorAll('.faq-q').forEach(function(q){
-    q.addEventListener('click', function(){ q.parentElement.classList.toggle('is-open'); });
+  document.querySelectorAll('#socFreq .seg-b').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('#socFreq .seg-b').forEach(function(b){b.classList.remove('is-on');});
+      btn.classList.add('is-on');
+      state.freq = parseInt(btn.getAttribute('data-f'), 10);
+      calc();
+    });
   });
-
-  render(true);
-  if (canvas && !RM) requestAnimationFrame(loop);
-  document.documentElement.setAttribute('data-smm-ready', '1');
+  document.querySelectorAll('#socVidMode .seg-b').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('#socVidMode .seg-b').forEach(function(b){b.classList.remove('is-on');});
+      btn.classList.add('is-on');
+      state.vmode = btn.getAttribute('data-vm');
+      calc();
+    });
+  });
+  document.querySelectorAll('#socVidCount .seg-b').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('#socVidCount .seg-b').forEach(function(b){b.classList.remove('is-on');});
+      btn.classList.add('is-on');
+      state.vcnt = parseInt(btn.getAttribute('data-vc'), 10);
+      calc();
+    });
+  });
+  window.addEventListener('resize', calc);
+  calc();
 })();
 </script>
 </body>

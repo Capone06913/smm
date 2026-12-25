@@ -134,7 +134,7 @@
   background: linear-gradient(90deg, #FF4D00, #FF914D);
 }
 #offer.v7-v1 .v7-nav-btn.is-on .v7-prog i {
-  animation: v7-prog-run 6.4s linear infinite;
+  animation: v7-prog-run 11s linear infinite;
 }
 @keyframes v7-prog-run { from { width: 0%; } to { width: 100%; } }
 
@@ -404,3 +404,7 @@
 #offer.v7-v2 .v7-gcard .kc-sc { height: 208px !important; }
 #offer.v7-v2 .v7-gfoot { flex-direction: column !important; align-items: stretch !important; gap: 10px !important; }
 #offer.v7-v2 .v7-gcard:not(.v7-gfull) .kc-go { width: 100% !important; justify-content: space-between !important; height: 40px !important; padding: 0 16px !important; }
+
+#offer.v7-v1.is-paused .v7-prog i { animation-play-state: paused !important; }
+
+#offer.v7-v1 { scroll-margin-top: 72px; }

@@ -590,3 +590,173 @@
 }
 .v7-s7-ev b { font-weight: 700; color: #FFFFFF; }
 .v7-s7-ev span { font-size: 10.5px; color: rgba(255,255,255,.55); font-variant-numeric: tabular-nums; }
+
+/* ==========================================================================
+   V8 UPGRADES:
+   - Scene 2 (Yandex Maps): unified 900x675 SVG coordinate space (0px drift!)
+   - Scene 3 (Avito): zero-delay real dialogue + right-side typing + clean badge
+   - Scene 4 (Social): COMPLETELY REBUILT real business feed + reach card + TG DM
+   ========================================================================== */
+
+/* Scene 2: unified SVG map + route + tangent arrow + 3D pin */
+.v8-s2-wrap {
+  position: absolute; inset: 12px; border-radius: 20px; overflow: hidden;
+  border: 1px solid rgba(20,20,19,.1);
+  box-shadow: 0 22px 48px -20px rgba(20,20,19,.24);
+  background: #ECE6DB;
+}
+.v8-s2-svg {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+}
+.v8-s2-rglow {
+  fill: none; stroke: rgba(29,78,216,.32); stroke-width: 18;
+  stroke-linecap: round; stroke-linejoin: round;
+  filter: drop-shadow(0 4px 10px rgba(29,78,216,.4));
+}
+.v8-s2-route {
+  fill: none; stroke: #1D4ED8; stroke-width: 9;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.v8-s2-route-hi {
+  fill: none; stroke: rgba(255,255,255,.55); stroke-width: 2.5;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.v8-s2-pin-g {
+  transition: transform .65s cubic-bezier(.34, 1.56, .64, 1), opacity .35s ease;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+.v8-s2-ripple {
+  fill: rgba(255,77,0,.18); stroke: #FF4D00; stroke-width: 3;
+  transform-box: fill-box; transform-origin: center;
+  animation: v8-s2-rip 2.4s cubic-bezier(.22, 1, .36, 1) infinite;
+}
+.v8-s2-ripple.r2 { animation-delay: 1s; }
+@keyframes v8-s2-rip {
+  0% { transform: scale(.35); opacity: .9; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+
+/* Scene 3: Avito right-side typing + double checkmarks + clean badge */
+.v7-typ-out {
+  align-self: flex-end; background: rgba(29,78,216,.12);
+}
+.v7-typ-out i { background: #1D4ED8; }
+.v7-msg-chk {
+  display: inline-block; margin-left: 5px; font-size: 10px; opacity: .82;
+}
+.v8-s3-ok {
+  padding: 10px 13px; border-radius: 11px;
+  background: linear-gradient(135deg, #16A34A, #15803D); color: #fff;
+  font: 700 11.5px/1.2 'Montserrat', sans-serif;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  white-space: nowrap;
+  transform: translateY(8px) scale(.95); opacity: 0;
+  transition: transform .52s cubic-bezier(.34, 1.4, .64, 1), opacity .38s ease;
+}
+.v8-s3-ok.is-on { transform: translateY(0) scale(1); opacity: 1; }
+.v7-s3-topb.is-pulse { box-shadow: 0 0 0 4px rgba(134,239,172,.38); }
+
+/* Scene 4: COMPLETELY REBUILT Real Business Social Feed (VK / Telegram / Дзен) */
+.v8-s4-phone {
+  position: absolute; left: 174px; top: 18px; width: 256px; height: 364px;
+  border-radius: 26px; padding: 10px;
+  background: #181817;
+  box-shadow:
+    0 2px 6px rgba(20,20,19,.12),
+    0 26px 54px -18px rgba(20,20,19,.36);
+  transform: translateZ(20px);
+}
+.v8-s4-screen {
+  width: 100%; height: 100%; border-radius: 19px; overflow: hidden;
+  background: #FFFFFF; display: flex; flex-direction: column;
+}
+.v8-s4-notch {
+  width: 68px; height: 12px; border-radius: 0 0 10px 10px;
+  background: #181817; margin: 0 auto 6px; flex-shrink: 0;
+}
+.v8-s4-chhd {
+  display: flex; align-items: center; gap: 8px; padding: 4px 12px 8px;
+}
+.v8-s4-av {
+  width: 28px; height: 28px; border-radius: 9px;
+  background: linear-gradient(135deg, #FF6A1A, #FF4D00); color: #fff;
+  font: 900 11px/1 'Montserrat', sans-serif; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.v8-s4-chhd b { display: block; font: 800 12px/1.15 'Montserrat', sans-serif; color: #141413; }
+.v8-s4-chhd span { font-size: 10px; color: #7C8089; }
+.v8-s4-photo {
+  position: relative; margin: 0 10px; height: 162px; border-radius: 13px; overflow: hidden;
+}
+.v8-s4-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.v8-s4-case {
+  padding: 10px 12px 6px;
+  font: 800 12.5px/1.28 'Montserrat', sans-serif; color: #141413; letter-spacing: -.015em;
+}
+.v8-s4-sub {
+  padding: 0 12px 8px; font-size: 10.5px; line-height: 1.35; color: #5E6168;
+}
+.v8-s4-bar {
+  margin-top: auto; padding: 9px 12px 11px; border-top: 1px solid rgba(20,20,19,.07);
+  display: flex; align-items: center; gap: 11px;
+  font: 700 11px/1 'Inter', sans-serif; color: #4A4D55; font-variant-numeric: tabular-nums;
+}
+.v8-s4-lk { color: #E11D48; position: relative; }
+
+/* Left floating 3D Reach & Platforms glass card */
+.v8-s4-reach {
+  position: absolute; left: 16px; bottom: 26px; width: 186px; padding: 13px 14px;
+  transform: translate3d(0, 14px, 44px); opacity: 0; z-index: 8;
+  transition: transform .72s cubic-bezier(.22, 1, .36, 1), opacity .52s ease;
+}
+.v8-s4-reach.is-on { transform: translate3d(0, 0, 44px); opacity: 1; }
+.v8-s4-rl { font-size: 10.5px; color: #6B6E75; font-weight: 600; }
+.v8-s4-rv {
+  display: flex; align-items: baseline; gap: 7px; margin: 4px 0 8px;
+}
+.v8-s4-rv b { font: 900 20px/1 'Montserrat', sans-serif; color: #141413; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.v8-s4-rv em { font-style: normal; font: 800 11px/1 'Montserrat', sans-serif; color: #15803D; background: #DCFCE7; padding: 3px 6px; border-radius: 6px; }
+.v8-s4-svg { width: 100%; height: 34px; display: block; overflow: visible; margin-bottom: 9px; }
+.v8-s4-path {
+  fill: none; stroke: #FF4D00; stroke-width: 2.5; stroke-linecap: round;
+  stroke-dasharray: 180; stroke-dashoffset: 180;
+  transition: stroke-dashoffset 1.35s cubic-bezier(.22, 1, .36, 1);
+}
+.v8-s4-reach.is-on .v8-s4-path { stroke-dashoffset: 0; }
+.v8-s4-plats { display: flex; gap: 5px; }
+.v8-s4-plats i {
+  font-style: normal; font: 800 9.5px/1 'Montserrat', sans-serif;
+  padding: 4px 7px; border-radius: 6px; color: #fff;
+}
+
+/* Right floating 3D Telegram/VK Lead Notification */
+.v8-s4-dm {
+  position: absolute; right: 14px; top: 34px; width: 214px; padding: 12px 13px;
+  display: flex; align-items: flex-start; gap: 9px; z-index: 10;
+  transform: translate3d(14px, -10px, 50px); opacity: 0;
+  transition: transform .72s cubic-bezier(.22, 1, .36, 1), opacity .52s ease;
+}
+.v8-s4-dm.is-on { transform: translate3d(0, 0, 50px); opacity: 1; }
+.v8-s4-dmic {
+  width: 28px; height: 28px; border-radius: 9px; background: #0088CC; color: #fff;
+  font: 800 10.5px/1 'Montserrat', sans-serif; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.v8-s4-dm b { display: block; font: 700 11px/1.2 'Montserrat', sans-serif; color: #141413; margin-bottom: 3px; }
+.v8-s4-dm span { display: block; font-size: 11px; line-height: 1.34; color: #4A4D55; }
+
+/* V8.1 Surgical Polish: Avito 3-msg clean fit + Social 0px overlap */
+.v7-typ { display: none; }
+.v7-typ.is-on { display: flex; }
+.v7-s3-msgs { gap: 6px; padding-bottom: 4px; }
+.v7-msg { padding: 7.5px 10.5px; font-size: 10.8px; line-height: 1.32; }
+.v8-s3-ok { padding: 9px 11px; font-size: 11px; }
+
+.v8-s4-phone { left: 198px; top: 18px; width: 232px; height: 364px; }
+.v8-s4-photo { height: 150px; }
+.v8-s4-case { padding: 8px 11px 5px; font-size: 12px; }
+.v8-s4-sub { padding: 0 11px 6px; font-size: 10.2px; }
+.v8-s4-bar { padding: 8px 11px 10px; gap: 9px; font-size: 10.5px; }
+.v8-s4-reach { left: 10px; bottom: 26px; width: 176px; padding: 12px 12px; }
+.v8-s4-rv b { font-size: 18px; }
+.v8-s4-dm { right: 10px; top: 26px; width: 184px; padding: 10px 11px; }
+.v8-s4-dm span { font-size: 10.3px; }

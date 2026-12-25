@@ -1,7 +1,8 @@
-/* KLIQ V7 · 3-Act 3D Showreel Choreography for all 7 Services */
+/* KLIQ V8 · Calm Cinema Tempo (6.8s) + Pixel-Exact 3D Map Road Route + Zero-Delay Avito + Real Business Social */
 (function(){
   'use strict';
   var W = 600, H = 400;
+  function fmtNum(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
   var reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   var TEMPLATES = {
@@ -26,17 +27,33 @@
         + '    <circle class="v7-s1-dot" cx="192" cy="4" r="4.5" fill="#FF4D00" stroke="#fff" stroke-width="2"/></svg></div>';
     },
     '4': function(){
-      return '<div class="v7-s2-wrap" data-s2-wrap>'
-        + '<img class="v7-s2-bg" src="assets/v7-3d-map.webp" alt="">'
-        + '<div class="v7-s2-vign"></div>'
-        + '<svg class="v7-s2-svg" viewBox="0 0 572 372" preserveAspectRatio="none">'
-        + '  <path class="v7-s2-route-glow" data-s2-rg d="M98 278 L192 222 L276 258 L374 148"/>'
-        + '  <path class="v7-s2-route" data-s2-r d="M98 278 L192 222 L276 258 L374 148"/>'
-        + '  <circle cx="98" cy="278" r="7" fill="#1D4ED8" stroke="#fff" stroke-width="3"/>'
-        + '  <circle class="v7-s2-car" data-s2-car cx="98" cy="278" r="7.5"/>'
+      // Unified 900x675 SVG coordinate system: image + exact road centerline + rounded Q-beziers + tangent navigator + 3D pin
+      return '<div class="v8-s2-wrap" data-s2-wrap>'
+        + '<svg class="v8-s2-svg" viewBox="0 0 900 675" preserveAspectRatio="xMidYMid slice">'
+        + '  <defs>'
+        + '    <linearGradient id="v8pinG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF7828"/><stop offset="100%" stop-color="#E63E00"/></linearGradient>'
+        + '    <filter id="v8pinSh" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="10" stdDeviation="6" flood-color="#141413" flood-opacity=".35"/></filter>'
+        + '  </defs>'
+        + '  <image href="assets/v7-3d-map.webp" x="0" y="0" width="900" height="675" preserveAspectRatio="none"/>'
+        + '  <path class="v8-s2-rglow" data-s2-rg d="M 153 196 L 424 357 Q 441 371 457 355 L 510 312 Q 523 302 542 301 L 738 300"/>'
+        + '  <path class="v8-s2-route" data-s2-r d="M 153 196 L 424 357 Q 441 371 457 355 L 510 312 Q 523 302 542 301 L 738 300"/>'
+        + '  <path class="v8-s2-route-hi" data-s2-rh d="M 153 196 L 424 357 Q 441 371 457 355 L 510 312 Q 523 302 542 301 L 738 300"/>'
+        + '  <circle cx="153" cy="196" r="10" fill="#1D4ED8" stroke="#fff" stroke-width="4.5"/>'
+        + '  <g data-s2-nav transform="translate(153,196) rotate(31)">'
+        + '    <circle r="15" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="4"/>'
+        + '    <polygon points="8,0 -5,-6 -2,0 -5,6" fill="#1D4ED8"/>'
+        + '  </g>'
+        + '  <g data-s2-pin-wrap style="opacity:0;transition:opacity .35s ease">'
+        + '    <ellipse cx="738" cy="302" rx="18" ry="7" fill="rgba(20,20,19,.28)"/>'
+        + '    <circle class="v8-s2-ripple" cx="738" cy="300" r="24"/>'
+        + '    <circle class="v8-s2-ripple r2" cx="738" cy="300" r="24"/>'
+        + '    <g class="v8-s2-pin-g" data-s2-pin filter="url(#v8pinSh)" transform="translate(738,300)">'
+        + '      <path d="M 0 0 C -18 -24, -28 -36, -28 -52 A 28 28 0 1 1 28 -52 C 28 -36, 18 -24, 0 0 Z" fill="url(#v8pinG)" stroke="#fff" stroke-width="3.5"/>'
+        + '      <circle cx="0" cy="-52" r="10.5" fill="#FFFFFF"/>'
+        + '    </g>'
+        + '  </g>'
         + '</svg>'
-        + '<div class="v7-s2-pin" data-s2-pin><span class="v7-s2-shadow"></span><span class="v7-s2-radar"></span><span class="v7-s2-radar r2"></span><div class="v7-s2-pin-body"><i></i></div></div>'
-        + '<div class="v7-glass v7-s2-toast" data-s2-toast><i></i><span>+1 новый маршрут прямо сейчас</span></div>'
+        + '<div class="v7-glass v7-s2-toast" data-s2-toast><i></i><span>+1 клиент построил маршрут</span></div>'
         + '<div class="v7-glass v7-s2-card" data-s2-card><div class="v7-s2-av">ВК</div>'
         + '  <div class="v7-s2-info"><div class="v7-s2-name">Ваша компания</div><div class="v7-s2-sub"><b>★★★★★</b> 5,0 (142) · <em>Открыто</em> · 4 мин</div></div>'
         + '  <div class="v7-s2-go">Маршрут →</div></div></div>';
@@ -44,7 +61,7 @@
     '7': function(){
       return '<div class="v7-surf v7-s3-left">'
         + '  <div class="v7-s3-brand"><div class="v7-s3-bl"><span class="v7-av-logo"><i></i><i></i><i></i><i></i></span><span>Авито</span></div><span class="v7-s3-x3">×3 просмотров</span></div>'
-        + '  <div class="v7-s3-photo"><img src="assets/v7-3d-avito-cover.webp" alt=""><span class="v7-s3-topb">● В топе выдачи</span></div>'
+        + '  <div class="v7-s3-photo"><img src="assets/v7-3d-avito-cover.webp" alt=""><span class="v7-s3-topb" data-s3-top>● В топе выдачи</span></div>'
         + '  <div class="v7-s3-ttl">Ремонт и дизайн квартир под ключ</div>'
         + '  <div class="v7-s3-price">от 18 900 ₽</div>'
         + '  <div class="v7-s3-ver">✓ Документы проверены</div>'
@@ -52,27 +69,43 @@
         + '<div class="v7-surf v7-s3-chat">'
         + '  <div class="v7-s3-chd"><div class="v7-s3-cav">АН</div><div><b>Анна · клиент</b><em>● онлайн</em></div></div>'
         + '  <div class="v7-s3-msgs">'
-        + '    <div class="v7-typ" data-s3-typ><i></i><i></i><i></i></div>'
-        + '    <div class="v7-msg v7-msg-in" data-s3-m1>Добрый день! Можно записаться на замер на завтра?</div>'
-        + '    <div class="v7-msg v7-msg-out" data-s3-m2>Здравствуйте! Да, свободно в 14:00. Закрепить за вами?</div>'
-        + '    <div class="v7-msg v7-msg-in" data-s3-m3>Отлично, жду завтра в 14:00!</div>'
+        + '    <div class="v7-msg v7-msg-in" data-s3-m1>Добрый день! Нужен ремонт под ключ, когда можно на замер?</div>'
+        + '    <div class="v7-typ v7-typ-out" data-s3-t1><i></i><i></i><i></i></div>'
+        + '    <div class="v7-msg v7-msg-out" data-s3-m2>Здравствуйте! Свободно завтра в 14:00. Расчёт сделаем на месте<span class="v7-msg-chk">✓✓</span></div>'
+        + '    <div class="v7-typ" data-s3-t2><i></i><i></i><i></i></div>'
+        + '    <div class="v7-msg v7-msg-in" data-s3-m3>Отлично, записывайте на 14:00! Адрес скинула</div>'
         + '  </div>'
-        + '  <div class="v7-s3-ok" data-s3-ok><span>✓ Запись подтверждена</span><span>Завтра 14:00</span></div></div>';
+        + '  <div class="v8-s3-ok" data-s3-ok>✓ Замер подтверждён · Завтра в 14:00</div></div>';
     },
     '5': function(){
-      return '<div class="v7-s4-bk v7-s4-bk1"><div class="v7-s4-pl"><i style="background:#0077FF">VK</i> ВКонтакте</div></div>'
-        + '<div class="v7-s4-bk v7-s4-bk2"><div class="v7-s4-pl"><i style="background:#141413">Д</i> Яндекс Дзен</div></div>'
-        + '<div class="v7-surf v7-s4-card">'
-        + '  <div class="v7-s4-hd"><div class="v7-s4-av">ВК</div><div><b>Ваш бренд</b><span>Опубликовано · 2 мин назад</span></div>'
-        + '    <div class="v7-s4-ch"><i style="background:#0077FF">VK</i><i style="background:#0088CC">TG</i><i style="background:#141413">Дзен</i></div></div>'
-        + '  <div class="v7-s4-vis"><img src="assets/v7-3d-social-visual.webp" alt=""><div class="v7-s4-cap">Как сильная упаковка увеличивает заявки без роста бюджета</div></div>'
-        + '  <div class="v7-s4-bar">'
-        + '    <span class="v7-s4-lk">♥ <em style="font-style:normal" data-s4-lk>384</em><span class="v7-s4-pt" data-s4-pt>♥</span></span>'
-        + '    <span>🔥 <em style="font-style:normal" data-s4-fr>92</em></span>'
-        + '    <span>↗ <em style="font-style:normal" data-s4-sh>74</em></span>'
-        + '    <span style="margin-left:auto;color:#7C8089">👁 <em style="font-style:normal" data-s4-vw>9 420</em></span>'
-        + '  </div></div>'
-        + '<div class="v7-glass v7-s4-dm" data-s4-dm><div class="v7-s4-dm-ic">TG</div><div><b>Новое сообщение</b><span>Хочу заказать у вас разбор проекта…</span></div></div>';
+      return '<div class="v8-s4-phone">'
+        + '  <div class="v8-s4-screen">'
+        + '    <div class="v8-s4-notch"></div>'
+        + '    <div class="v8-s4-chhd"><div class="v8-s4-av">ВК</div><div><b>Ваш бренд · Студия</b><span>Сегодня · кейс недели</span></div></div>'
+        + '    <div class="v8-s4-photo"><img src="assets/v8-social-case.webp" alt=""></div>'
+        + '    <div class="v8-s4-case">Как мы сделали ремонт за 21 день: смета и результат</div>'
+        + '    <div class="v8-s4-sub">Показали этапы, материалы и итоговую стоимость — пост собрал 14 обращений за сутки.</div>'
+        + '    <div class="v8-s4-bar">'
+        + '      <span class="v8-s4-lk">♥ <em style="font-style:normal" data-s4-lk>412</em><span class="v7-s4-pt" data-s4-pt>♥</span></span>'
+        + '      <span>💬 <em style="font-style:normal" data-s4-cm>38</em></span>'
+        + '      <span>↗ <em style="font-style:normal" data-s4-sh>86</em></span>'
+        + '      <span style="margin-left:auto;color:#7C8089">👁 <em style="font-style:normal" data-s4-vw>18 400</em></span>'
+        + '    </div>'
+        + '  </div>'
+        + '</div>'
+        + '<div class="v7-glass v8-s4-reach" data-s4-reach>'
+        + '  <div class="v8-s4-rl">Охват за неделю</div>'
+        + '  <div class="v8-s4-rv"><b data-s4-rch>18 400</b><em>+64%</em></div>'
+        + '  <svg class="v8-s4-svg" viewBox="0 0 156 34"><defs><linearGradient id="v8g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF4D00" stop-opacity=".26"/><stop offset="100%" stop-color="#FF4D00" stop-opacity="0"/></linearGradient></defs>'
+        + '    <path d="M2 30 C32 28, 56 22, 86 16 C114 11, 134 6, 154 3 L154 34 L2 34 Z" fill="url(#v8g4)"/>'
+        + '    <path class="v8-s4-path" d="M2 30 C32 28, 56 22, 86 16 C114 11, 134 6, 154 3"/>'
+        + '    <circle cx="154" cy="3" r="3.5" fill="#FF4D00"/></svg>'
+        + '  <div class="v8-s4-plats"><i style="background:#0077FF">VK</i><i style="background:#0088CC">Telegram</i><i style="background:#141413">Дзен</i></div>'
+        + '</div>'
+        + '<div class="v7-glass v8-s4-dm" data-s4-dm>'
+        + '  <div class="v8-s4-dmic">TG</div>'
+        + '  <div><b>Анна · Telegram</b><span>Здравствуйте! Увидела ваш кейс, сколько стоит под ключ?</span></div>'
+        + '</div>';
     },
     '6': function(){
       return '<div class="v7-s5-bk v7-s5-bk1" data-s5-b1><div class="v7-s5-bkhd"><span>VC.RU · КОЛОНКА</span><em>Опубликовано</em></div></div>'
@@ -111,10 +144,10 @@
         + '  <path class="v7-s7-wire" d="M0 252 C48 252, 48 178, 92 178"/>'
         + '  <path class="v7-s7-wire" d="M0 326 C48 326, 48 178, 92 178"/>'
         + '  <path class="v7-s7-pulse" d="M0 30 C48 30, 48 178, 92 178"/>'
-        + '  <path class="v7-s7-pulse" style="animation-delay:.4s" d="M0 104 C48 104, 48 178, 92 178"/>'
-        + '  <path class="v7-s7-pulse" style="animation-delay:.8s" d="M0 178 L92 178"/>'
-        + '  <path class="v7-s7-pulse" style="animation-delay:1.2s" d="M0 252 C48 252, 48 178, 92 178"/>'
-        + '  <path class="v7-s7-pulse" style="animation-delay:1.6s" d="M0 326 C48 326, 48 178, 92 178"/>'
+        + '  <path class="v7-s7-pulse" style="animation-delay:.45s" d="M0 104 C48 104, 48 178, 92 178"/>'
+        + '  <path class="v7-s7-pulse" style="animation-delay:.9s" d="M0 178 L92 178"/>'
+        + '  <path class="v7-s7-pulse" style="animation-delay:1.35s" d="M0 252 C48 252, 48 178, 92 178"/>'
+        + '  <path class="v7-s7-pulse" style="animation-delay:1.8s" d="M0 326 C48 326, 48 178, 92 178"/>'
         + '</svg>'
         + '<div class="v7-s7-hub">'
         + '  <div class="v7-s7-top"><div class="v7-s7-num"><span data-s7-n>54</span><em>заявок / нед</em></div><span class="v7-s7-up">+38%</span></div>'
@@ -130,19 +163,24 @@
     }
   };
 
-  function animateScene(root, id){
+  function startScene(root, id){
     if(id === '3') root.classList.add('is-dark');
+    if(root._v8Stop) root._v8Stop();
+    var timers = [], rafId = 0;
+    function later(fn, ms){ var t = setTimeout(fn, ms); timers.push(t); return t; }
+    function every(fn, ms){ var t = setInterval(fn, ms); timers.push(t); return t; }
+    root._v8Stop = function(){
+      timers.forEach(function(t){ clearTimeout(t); clearInterval(t); });
+      timers = [];
+      if(rafId) cancelAnimationFrame(rafId);
+      rafId = 0;
+    };
 
-    // Scene 1: 3-Act Yandex Search showreel (cursor -> type -> overtake #1 + blur rivals -> +184% glass widget)
+    // Scene 1: Yandex Search — calm 6.8s cinema tempo
     if(id === '1'){
-      var qEl = root.querySelector('[data-s1-q]');
-      var btn = root.querySelector('[data-s1-btn]');
-      var r0 = root.querySelector('[data-s1-r="0"]');
-      var r1 = root.querySelector('[data-s1-r="1"]');
-      var r2 = root.querySelector('[data-s1-r="2"]');
-      var cur = root.querySelector('[data-s1-cur]');
-      var rip = root.querySelector('[data-s1-rip]');
-      var stat = root.querySelector('[data-s1-stat]');
+      var qEl = root.querySelector('[data-s1-q]'), btn = root.querySelector('[data-s1-btn]');
+      var r0 = root.querySelector('[data-s1-r="0"]'), r1 = root.querySelector('[data-s1-r="1"]'), r2 = root.querySelector('[data-s1-r="2"]');
+      var cur = root.querySelector('[data-s1-cur]'), rip = root.querySelector('[data-s1-rip]'), stat = root.querySelector('[data-s1-stat]');
       var fullQ = 'ремонт квартир под ключ';
       function play1(){
         r0.classList.remove('is-dim'); r1.classList.remove('is-dim');
@@ -153,171 +191,176 @@
         qEl.textContent = '';
         cur.style.opacity = '1';
         cur.style.transform = 'translate(340px, 230px)';
-        setTimeout(function(){ cur.style.transform = 'translate(206px, 48px)'; }, 80);
-        setTimeout(function(){
+        later(function(){ cur.style.transform = 'translate(206px, 48px)'; }, 120);
+        later(function(){
           rip.classList.remove('is-pop'); void rip.offsetWidth; rip.classList.add('is-pop');
           var k = 0;
-          var ti = setInterval(function(){
+          var ti = every(function(){
             k++; qEl.textContent = fullQ.slice(0, k);
             if(k >= fullQ.length){
               clearInterval(ti);
               cur.style.transform = 'translate(464px, 50px)';
-              setTimeout(function(){
+              later(function(){
                 btn.classList.add('is-hit');
-                setTimeout(function(){ btn.classList.remove('is-hit'); cur.style.opacity = '0'; }, 160);
-                // Act 2: overtake #1 in 3D + blur competitors
+                later(function(){ btn.classList.remove('is-hit'); cur.style.opacity = '0'; }, 180);
                 r2.style.transform = 'translate3d(0,0,30px) scale(1.02)';
                 r0.style.transform = 'translate3d(0,88px,-10px) scale(.97)';
                 r1.style.transform = 'translate3d(0,172px,-10px) scale(.97)';
                 r0.classList.add('is-dim'); r1.classList.add('is-dim');
-                setTimeout(function(){ r2.classList.add('is-sheen'); }, 220);
-                // Act 3: glass analytics widget
-                setTimeout(function(){ stat.classList.add('is-on'); }, 520);
-              }, 260);
+                later(function(){ r2.classList.add('is-sheen'); }, 280);
+                later(function(){ stat.classList.add('is-on'); }, 650);
+              }, 320);
             }
-          }, 42);
-        }, 620);
+          }, 52);
+        }, 760);
       }
       if(reduce){
         r2.style.transform = 'translate3d(0,0,30px)'; r0.style.transform = 'translate3d(0,88px,0)'; r1.style.transform = 'translate3d(0,172px,0)';
         r0.classList.add('is-dim'); r1.classList.add('is-dim'); stat.classList.add('is-on'); cur.style.opacity = '0';
-      } else {
-        play1();
-        setInterval(play1, 6400);
-      }
+      } else { play1(); every(play1, 6800); }
     }
 
-    // Scene 2: 3-Act Yandex Maps 3D City Showreel (JS rAF route draw + moving marker + 3D pin drop + glass cards!)
+    // Scene 2: Yandex Maps — pixel-exact road route + tangent arrow + 3D pin (calm 7.0s cycle)
     if(id === '4'){
-      var wrap = root.querySelector('[data-s2-wrap]');
       var path = root.querySelector('[data-s2-r]');
       var glow = root.querySelector('[data-s2-rg]');
-      var car = root.querySelector('[data-s2-car]');
+      var hi = root.querySelector('[data-s2-rh]');
+      var nav = root.querySelector('[data-s2-nav]');
+      var pinWrap = root.querySelector('[data-s2-pin-wrap]');
       var pin = root.querySelector('[data-s2-pin]');
       var card = root.querySelector('[data-s2-card]');
       var toast = root.querySelector('[data-s2-toast]');
       var len = path.getTotalLength();
-      path.style.strokeDasharray = len; glow.style.strokeDasharray = len;
+      path.style.strokeDasharray = len; glow.style.strokeDasharray = len; hi.style.strokeDasharray = len;
 
       if(reduce){
-        path.style.strokeDashoffset = '0'; glow.style.strokeDashoffset = '0';
-        var pe = path.getPointAtLength(len); car.setAttribute('cx', pe.x); car.setAttribute('cy', pe.y);
-        pin.classList.add('is-drop'); card.classList.add('is-on'); toast.classList.add('is-on');
+        path.style.strokeDashoffset = '0'; glow.style.strokeDashoffset = '0'; hi.style.strokeDashoffset = '0';
+        var pe = path.getPointAtLength(len); nav.setAttribute('transform', 'translate(' + pe.x + ',' + pe.y + ') rotate(0)');
+        pinWrap.style.opacity = '1'; card.classList.add('is-on'); toast.classList.add('is-on');
       } else {
-        var CYCLE = 6000, t0 = performance.now();
+        var CYCLE = 7000, t0 = performance.now();
         function stepMap(now){
           var e = (now - t0) % CYCLE;
-          // 0..2000ms: draw route & move car along 3D city roads
-          var p = Math.min(1, Math.max(0, (e - 180) / 1850));
+          // 0..2900ms: smooth drive strictly along the 3D city roads & bridge
+          var p = Math.min(1, Math.max(0, (e - 150) / 2750));
           var ease = p < .5 ? 2*p*p : 1 - Math.pow(-2*p + 2, 2)/2;
-          var off = len * (1 - ease);
-          path.style.strokeDashoffset = off.toFixed(1);
-          glow.style.strokeDashoffset = off.toFixed(1);
-          var pt = path.getPointAtLength(len * ease);
-          car.setAttribute('cx', pt.x.toFixed(1));
-          car.setAttribute('cy', pt.y.toFixed(1));
-          wrap.classList.toggle('is-drift', e > 200 && e < 5600);
-          // Act 2: pin drop at 1800ms
-          pin.classList.toggle('is-drop', e > 1750 && e < 5650);
-          // Act 3: glass org card + toast at 2200ms
-          card.classList.toggle('is-on', e > 2150 && e < 5650);
-          toast.classList.toggle('is-on', e > 2450 && e < 5650);
-          requestAnimationFrame(stepMap);
+          var dist = len * ease;
+          var off = (len - dist).toFixed(1);
+          path.style.strokeDashoffset = off;
+          glow.style.strokeDashoffset = off;
+          hi.style.strokeDashoffset = off;
+          var p1 = path.getPointAtLength(dist);
+          var p2 = path.getPointAtLength(Math.min(len, dist + 6));
+          var ang = Math.atan2(p2.y - p1.y, p2.x - p1.x) * 180 / Math.PI;
+          nav.setAttribute('transform', 'translate(' + p1.x.toFixed(1) + ',' + p1.y.toFixed(1) + ') rotate(' + ang.toFixed(1) + ')');
+          // 2700ms: 3D pin lands with gentle spring bounce on right-bank building
+          var pinOn = e > 2650 && e < 6600;
+          pinWrap.style.opacity = pinOn ? '1' : '0';
+          pin.setAttribute('transform', pinOn ? 'translate(738,300) scale(1)' : 'translate(738,266) scale(.75)');
+          // 3050ms: glass org card & toast glide in calmly
+          card.classList.toggle('is-on', e > 3000 && e < 6600);
+          toast.classList.toggle('is-on', e > 3350 && e < 6600);
+          rafId = requestAnimationFrame(stepMap);
         }
-        requestAnimationFrame(stepMap);
+        rafId = requestAnimationFrame(stepMap);
       }
     }
 
-    // Scene 3: Avito 3-Act (typing -> 3 messages -> confirmed appointment + live views)
+    // Scene 3: Avito — ZERO dead pause, fast real dialogue (6.8s cycle)
     if(id === '7'){
-      var typ = root.querySelector('[data-s3-typ]');
-      var m1 = root.querySelector('[data-s3-m1]');
-      var m2 = root.querySelector('[data-s3-m2]');
-      var m3 = root.querySelector('[data-s3-m3]');
-      var ok = root.querySelector('[data-s3-ok]');
-      var vw = root.querySelector('[data-s3-v]');
+      var m1 = root.querySelector('[data-s3-m1]'), m2 = root.querySelector('[data-s3-m2]'), m3 = root.querySelector('[data-s3-m3]');
+      var t1 = root.querySelector('[data-s3-t1]'), t2 = root.querySelector('[data-s3-t2]');
+      var ok = root.querySelector('[data-s3-ok]'), vw = root.querySelector('[data-s3-v]'), topB = root.querySelector('[data-s3-top]');
       var views = 1420;
       function play3(){
-        [m1, m2, m3, ok].forEach(function(e){ e.classList.remove('is-on'); });
-        typ.classList.add('is-on');
-        setTimeout(function(){ typ.classList.remove('is-on'); m1.classList.add('is-on'); }, 650);
-        setTimeout(function(){ m2.classList.add('is-on'); }, 1550);
-        setTimeout(function(){ m3.classList.add('is-on'); }, 2400);
-        setTimeout(function(){
+        [m1, m2, m3, ok, t1, t2].forEach(function(e){ e.classList.remove('is-on'); });
+        if(topB) topB.classList.remove('is-pulse');
+        later(function(){ m1.classList.add('is-on'); }, 150);
+        later(function(){ t1.classList.add('is-on'); }, 950);
+        later(function(){ t1.classList.remove('is-on'); m2.classList.add('is-on'); }, 1680);
+        later(function(){ t2.classList.add('is-on'); }, 3050);
+        later(function(){ t2.classList.remove('is-on'); m3.classList.add('is-on'); }, 3680);
+        later(function(){
           ok.classList.add('is-on');
-          views += 18;
-          vw.textContent = '↑ ' + String(views).replace(/B(?=(d{3})+(?!d))/g, ' ');
-        }, 3050);
+          if(topB) topB.classList.add('is-pulse');
+          views += 16;
+          vw.textContent = '↑ ' + fmtNum(views);
+        }, 4650);
       }
       if(reduce){ [m1, m2, m3, ok].forEach(function(e){ e.classList.add('is-on'); }); }
-      else { play3(); setInterval(play3, 6200); }
+      else { play3(); every(play3, 6800); }
     }
 
-    // Scene 4: Social 3D fan + flying reaction particles + Telegram DM
+    // Scene 4: Real Business Social Feed — calm 6.8s cycle
     if(id === '5'){
+      var rchCard = root.querySelector('[data-s4-reach]');
       var dm = root.querySelector('[data-s4-dm]');
-      var lk = root.querySelector('[data-s4-lk]');
-      var fr = root.querySelector('[data-s4-fr]');
-      var sh = root.querySelector('[data-s4-sh]');
-      var vw4 = root.querySelector('[data-s4-vw]');
-      var pt = root.querySelector('[data-s4-pt]');
-      var nLk = 384, nFr = 92, nSh = 74, nVw = 9420, icons = ['♥', '🔥', '♥'];
-      var ci = 0;
-      setTimeout(function(){ dm.classList.add('is-on'); }, 400);
-      if(!reduce){
-        setInterval(function(){
-          nLk += 4; nFr += 1; nSh += 2; nVw += 65;
-          lk.textContent = nLk; fr.textContent = nFr; sh.textContent = nSh;
-          vw4.textContent = String(nVw).replace(/B(?=(d{3})+(?!d))/g, ' ');
-          pt.textContent = icons[ci++ % icons.length];
+      var lk = root.querySelector('[data-s4-lk]'), cm = root.querySelector('[data-s4-cm]'), sh = root.querySelector('[data-s4-sh]');
+      var vw4 = root.querySelector('[data-s4-vw]'), rchN = root.querySelector('[data-s4-rch]'), pt = root.querySelector('[data-s4-pt]');
+      var nLk = 412, nCm = 38, nSh = 86, nVw = 18400;
+      function play4(){
+        rchCard.classList.remove('is-on'); dm.classList.remove('is-on');
+        later(function(){ rchCard.classList.add('is-on'); }, 320);
+        later(function(){
+          nLk += 5; nCm += 1; nSh += 2; nVw += 120;
+          lk.textContent = nLk; cm.textContent = nCm; sh.textContent = nSh;
+          var fmt = fmtNum(nVw);
+          vw4.textContent = fmt; rchN.textContent = fmt;
           pt.classList.remove('is-fly'); void pt.offsetWidth; pt.classList.add('is-fly');
-        }, 2100);
+        }, 1600);
+        later(function(){ dm.classList.add('is-on'); }, 2200);
+        later(function(){
+          nLk += 4; nSh += 1;
+          lk.textContent = nLk; sh.textContent = nSh;
+          pt.classList.remove('is-fly'); void pt.offsetWidth; pt.classList.add('is-fly');
+        }, 4400);
       }
+      if(reduce){ rchCard.classList.add('is-on'); dm.classList.add('is-on'); }
+      else { play4(); every(play4, 6800); }
     }
 
-    // Scene 5: PR Editorial Spread + Animated Highlighter + Background cards
+    // Scene 5: PR Editorial Spread — calm 6.8s cycle
     if(id === '6'){
-      var b1 = root.querySelector('[data-s5-b1]');
-      var b2 = root.querySelector('[data-s5-b2]');
-      var hl = root.querySelector('[data-s5-hl]');
-      var rd = root.querySelector('[data-s5-rd]');
+      var b1 = root.querySelector('[data-s5-b1]'), b2 = root.querySelector('[data-s5-b2]');
+      var hl = root.querySelector('[data-s5-hl]'), rd = root.querySelector('[data-s5-rd]');
       var reads = 14820, flip = 0;
       function play5(){
         hl.classList.remove('is-on');
-        setTimeout(function(){ hl.classList.add('is-on'); }, 260);
+        later(function(){ hl.classList.add('is-on'); }, 550);
         flip = 1 - flip;
         b1.classList.toggle('is-hi', flip === 0);
         b2.classList.toggle('is-hi', flip === 1);
-        reads += 40;
-        rd.textContent = String(reads).replace(/B(?=(d{3})+(?!d))/g, ' ');
+        reads += 45;
+        rd.textContent = fmtNum(reads);
       }
       if(reduce){ hl.classList.add('is-on'); }
-      else { play5(); setInterval(play5, 4200); }
+      else { play5(); every(play5, 6800); }
     }
 
-    // Scene 6: Scrolling Site + 3D Brandbook Mockup
+    // Scene 6: Site & Brandbook — calm 6.8s cycle
     if(id === '2'){
       var pg = root.querySelector('[data-s6-pg]');
       var down = false;
       if(!reduce){
-        setInterval(function(){ down = !down; pg.classList.toggle('is-sc', down); }, 2800);
+        later(function(){ down = true; pg.classList.add('is-sc'); }, 1400);
+        every(function(){ down = !down; pg.classList.toggle('is-sc', down); }, 3400);
       }
     }
 
-    // Scene 7: Dark 3D Command Hub
+    // Scene 7: Turnkey Dark 3D Command Hub — calm 6.8s rhythm
     if(id === '3'){
       var items = [].slice.call(root.querySelectorAll('[data-s7-c]'));
       var evs = [].slice.call(root.querySelectorAll('[data-s7-ev]'));
       var num = root.querySelector('[data-s7-n]');
       var idx = 0, total = 54;
       if(!reduce){
-        setInterval(function(){
+        every(function(){
           items.forEach(function(e, i){ e.classList.toggle('is-hi', i === idx); });
           evs.forEach(function(e, i){ e.classList.toggle('is-new', i === (idx % evs.length)); });
           idx = (idx + 1) % items.length;
           total = total >= 62 ? 54 : total + 1;
           num.textContent = total;
-        }, 1450);
+        }, 1650);
       }
     }
   }
@@ -338,15 +381,15 @@
     var nodes = document.querySelectorAll('.v7-scene[data-v7]');
     for(var i = 0; i < nodes.length; i++){
       var el = nodes[i];
-      if(el._v7Mounted) continue;
-      el._v7Mounted = true;
+      if(el._v8Mounted) continue;
+      el._v8Mounted = true;
       var id = el.getAttribute('data-v7');
       var tpl = TEMPLATES[id];
       if(!tpl) continue;
       el.innerHTML = '<div class="v7-stage"><div class="v7-layer">' + tpl() + '</div></div>';
-      animateScene(el, id);
+      startScene(el, id);
 
-      var card = el.closest('.kc-c, .v7-stage-shell');
+      var card = el.closest('.kc-c');
       if(card && !reduce){
         (function(c, l){
           c.addEventListener('pointermove', function(e){
@@ -366,7 +409,14 @@
     fitAll();
   }
 
-  window.KliqV7Scenes = { mount: mount, refit: fitAll };
+  // Restart a specific scene cleanly from t=0 when user selects its tab!
+  function restartPanel(panel){
+    if(!panel) return;
+    var el = panel.querySelector('.v7-scene[data-v7]');
+    if(el) startScene(el, el.getAttribute('data-v7'));
+  }
+
+  window.KliqV7Scenes = { mount: mount, refit: fitAll, restartPanel: restartPanel };
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
   window.addEventListener('resize', function(){ setTimeout(fitAll, 80); });

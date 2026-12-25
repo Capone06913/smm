@@ -123,6 +123,7 @@
   body.home > section#guarantee.sec {
     height: calc((100svh - var(--hdr) + 540px) / var(--z, 1)) !important;
     min-height: 0 !important;
+    max-height: none !important;
     padding-top: 0 !important;
     padding-bottom: 0 !important;
     display: block !important;
@@ -193,9 +194,10 @@
     display: flex !important;
     flex-direction: column !important;
     justify-content: stretch !important;
-    /* Safe >=21px clearance from 52px ribbons on all 4 sides */
-    padding: calc(70px / var(--z, 1)) calc(78px / var(--z, 1)) calc(70px / var(--z, 1)) !important;
+    /* Safe >=26px top/bot and >=31px left/right clearance from 52px ribbons on all 4 sides (1280/1440/1920) */
+    padding: calc(80px / var(--z, 1)) calc(86px / var(--z, 1)) calc(80px / var(--z, 1)) !important;
     box-sizing: border-box !important;
+    overflow: hidden !important;
   }
   body.home > section#offer.v7-v1 .v7-hd {
     margin-bottom: clamp(8px, 1.1vh, 14px) !important;
@@ -218,6 +220,7 @@
     grid-template-columns: minmax(225px, 28fr) minmax(0, 72fr) !important;
     gap: clamp(14px, 1.4vw, 22px) !important;
     align-items: stretch !important;
+    overflow: hidden !important;
   }
   body.home > section#offer.v7-v1 .v7-nav {
     display: flex !important;

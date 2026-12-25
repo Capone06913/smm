@@ -1,63 +1,88 @@
-/* KLIQ V8 · Calm Cinema Tempo (6.8s) + Pixel-Exact 3D Map Road Route + Zero-Delay Avito + Real Business Social */
+/* KLIQ V9 · Studio-Grade 100% Light Scenes · Live rAF Counters · 4-Act Real Yandex Maps · Full-Width 3-Col Social · Clear PR · Luxury Brandbook · Light Turnkey Hub */
 (function(){
   'use strict';
-  var W = 600, H = 400;
-  function fmtNum(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+  var STAGE_SIZES = {
+    '1': [780, 380],
+    '4': [800, 380],
+    '7': [600, 400],
+    '5': [820, 380],
+    '6': [820, 380],
+    '2': [820, 380],
+    '3': [820, 380]
+  };
+  function fmtNum(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
   var reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   var TEMPLATES = {
+    // 1. ЯНДЕКС ПОИСК (780x380) — живой счётчик % и заявок синхронно с ростом кривой
     '1': function(){
-      return '<div class="v7-glow v7-s1-glow"></div>'
-        + '<div class="v7-surf v7-s1-win">'
-        + '  <div class="v7-s1-top"><div class="v7-s1-dots"><i></i><i></i><i></i></div>'
-        + '    <div class="v7-s1-bar"><span class="v7-s1-ya">Я</span><span class="v7-s1-q"><span data-s1-q>ремонт квартир под ключ</span><i class="v7-s1-car"></i></span><span class="v7-s1-btn" data-s1-btn>Найти</span></div></div>'
-        + '  <div class="v7-s1-list">'
-        + '    <div class="v7-s1-row" data-s1-r="0"><div class="v7-s1-fav">М24</div><div class="v7-s1-meta"><div class="v7-s1-url">masterskaya24.ru</div><div class="v7-s1-ttl">Мастерская 24 · ремонт квартир</div><div class="v7-s1-stars"><b>★★★★★</b> 4,6 · 214 отзывов</div></div><span class="v7-s1-rk">#2</span></div>'
-        + '    <div class="v7-s1-row" data-s1-r="1"><div class="v7-s1-fav">РО</div><div class="v7-s1-meta"><div class="v7-s1-url">remont-otdelka.ru</div><div class="v7-s1-ttl">Ремонт и отделка в вашем районе</div><div class="v7-s1-stars"><b>★★★★☆</b> 4,4 · 98 отзывов</div></div><span class="v7-s1-rk">#3</span></div>'
-        + '    <div class="v7-s1-row is-me" data-s1-r="2"><div class="v7-s1-fav">ВК</div><div class="v7-s1-meta"><div class="v7-s1-url">vasha-kompaniya.ru</div><div class="v7-s1-ttl">Ваша компания · расчёт за 15 мин</div><div class="v7-s1-stars"><b>★★★★★</b> 5,0 · 142 отзыва</div></div><span class="v7-s1-rk">ТОП-1</span></div>'
+      return '<div class="v7-glow v9-s1-glow"></div>'
+        + '<div class="v7-surf v9-s1-win">'
+        + '  <div class="v9-s1-top"><div class="v9-s1-dots"><i></i><i></i><i></i></div>'
+        + '    <div class="v9-s1-bar"><span class="v9-s1-ya">Я</span><span class="v9-s1-q"><span data-s1-q>ремонт квартир под ключ</span><i class="v9-s1-car"></i></span><span class="v9-s1-btn" data-s1-btn>Найти</span></div></div>'
+        + '  <div class="v9-s1-list">'
+        + '    <div class="v9-s1-row" data-s1-r="0"><div class="v9-s1-fav">М24</div><div class="v9-s1-meta"><div class="v9-s1-url">masterskaya24.ru</div><div class="v9-s1-ttl">Мастерская 24 · ремонт квартир</div><div class="v9-s1-stars"><b>★★★★★</b> 4,6 · 214 отзывов</div></div><span class="v9-s1-rk">#2</span></div>'
+        + '    <div class="v9-s1-row" data-s1-r="1"><div class="v9-s1-fav">РО</div><div class="v9-s1-meta"><div class="v9-s1-url">remont-otdelka.ru</div><div class="v9-s1-ttl">Ремонт и отделка в вашем районе</div><div class="v9-s1-stars"><b>★★★★☆</b> 4,4 · 98 отзывов</div></div><span class="v9-s1-rk">#3</span></div>'
+        + '    <div class="v9-s1-row is-me" data-s1-r="2"><div class="v9-s1-fav">ВК</div><div class="v9-s1-meta"><div class="v9-s1-url">vasha-kompaniya.ru</div><div class="v9-s1-ttl">Ваша компания · расчёт за 15 мин</div><div class="v9-s1-stars"><b>★★★★★</b> 5,0 · 142 отзыва</div></div><span class="v9-s1-rk">ТОП-1</span></div>'
         + '  </div>'
         + '</div>'
-        + '<div class="v7-ripple" data-s1-rip style="left:210px;top:52px"></div>'
-        + '<svg class="v7-cursor" data-s1-cur viewBox="0 0 24 24" style="left:0;top:0"><path d="M4 3 L4 19 L8.5 14.8 L11.8 21 L14.6 19.6 L11.4 13.4 L17.6 13.1 Z" fill="#141413" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>'
-        + '<div class="v7-glass v7-s1-stat" data-s1-stat>'
-        + '  <div class="v7-s1-sv">+184%</div><div class="v7-s1-sl">переходов · 38 заявок/мес</div>'
-        + '  <svg class="v7-s1-svg" viewBox="0 0 196 46"><defs><linearGradient id="v7g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF4D00" stop-opacity=".28"/><stop offset="100%" stop-color="#FF4D00" stop-opacity="0"/></linearGradient></defs>'
-        + '    <path d="M2 42 C42 39, 72 30, 108 22 C142 15, 168 8, 192 4 L192 46 L2 46 Z" fill="url(#v7g1)"/>'
-        + '    <path class="v7-s1-path" d="M2 42 C42 39, 72 30, 108 22 C142 15, 168 8, 192 4"/>'
-        + '    <circle class="v7-s1-dot" cx="192" cy="4" r="4.5" fill="#FF4D00" stroke="#fff" stroke-width="2"/></svg></div>';
+        + '<div class="v9-ripple" data-s1-rip style="left:506px;top:44px"></div>'
+        + '<svg class="v9-cursor" data-s1-cur viewBox="0 0 24 24" style="left:0;top:0"><path d="M4 3 L4 19 L8.5 14.8 L11.8 21 L14.6 19.6 L11.4 13.4 L17.6 13.1 Z" fill="#141413" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>'
+        + '<div class="v7-surf v9-s1-stat" data-s1-stat>'
+        + '  <div class="v9-s1-st-hd"><span class="v9-s1-st-tag">Рост из поиска</span><span class="v9-s1-st-live"><i></i>Вверх</span></div>'
+        + '  <div class="v9-s1-sv" data-s1-pct>+0%</div>'
+        + '  <div class="v9-s1-sl">переходов · <b data-s1-leads>0</b> заявок/мес</div>'
+        + '  <svg class="v9-s1-svg" viewBox="0 0 212 58">'
+        + '    <defs><linearGradient id="v9g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF4D00" stop-opacity=".26"/><stop offset="100%" stop-color="#FF4D00" stop-opacity="0"/></linearGradient></defs>'
+        + '    <path class="v9-s1-area" data-s1-area d="M2 52 C44 48, 78 37, 116 26 C152 16, 180 9, 208 4 L208 58 L2 58 Z" fill="url(#v9g1)"/>'
+        + '    <path class="v9-s1-path" data-s1-path d="M2 52 C44 48, 78 37, 116 26 C152 16, 180 9, 208 4"/>'
+        + '    <circle class="v9-s1-dot" data-s1-dot cx="208" cy="4" r="4.5" fill="#FF4D00" stroke="#fff" stroke-width="2.2"/>'
+        + '  </svg>'
+        + '</div>';
     },
+
+    // 2. ЯНДЕКС КАРТЫ (800x380) — 4-актный сценарий как в реальных Яндекс Картах (точные координаты 900x675 сохранены!)
     '4': function(){
-      // Unified 900x675 SVG coordinate system: image + exact road centerline + rounded Q-beziers + tangent navigator + 3D pin
-      return '<div class="v8-s2-wrap" data-s2-wrap>'
-        + '<svg class="v8-s2-svg" viewBox="0 0 900 675" preserveAspectRatio="xMidYMid slice">'
+      return '<div class="v9-s2-wrap" data-s2-wrap>'
+        + '<svg class="v9-s2-svg" viewBox="0 0 900 675" preserveAspectRatio="xMidYMid slice">'
         + '  <defs>'
         + '    <linearGradient id="v8pinG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF7828"/><stop offset="100%" stop-color="#E63E00"/></linearGradient>'
         + '    <filter id="v8pinSh" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="10" stdDeviation="6" flood-color="#141413" flood-opacity=".35"/></filter>'
         + '  </defs>'
         + '  <image href="assets/v7-3d-map.webp" x="0" y="0" width="900" height="675" preserveAspectRatio="none"/>'
-        + '  <path class="v8-s2-rglow" data-s2-rg d="M 153 196 L 424 357 Q 441 371 457 355 L 510 312 Q 523 302 542 301 L 738 300"/>'
-        + '  <path class="v8-s2-route" data-s2-r d="M 153 196 L 424 357 Q 441 371 457 355 L 510 312 Q 523 302 542 301 L 738 300"/>'
-        + '  <path class="v8-s2-route-hi" data-s2-rh d="M 153 196 L 424 357 Q 441 371 457 355 L 510 312 Q 523 302 542 301 L 738 300"/>'
-        + '  <circle cx="153" cy="196" r="10" fill="#1D4ED8" stroke="#fff" stroke-width="4.5"/>'
-        + '  <g data-s2-nav transform="translate(153,196) rotate(31)">'
+        + '  <path class="v9-s2-rglow" data-s2-rg d="M 153 196 L 424 357 Q 441 371 457 355 L 510 312 Q 523 302 542 301 L 738 300"/>'
+        + '  <path class="v9-s2-route" data-s2-r d="M 153 196 L 424 357 Q 441 371 457 355 L 510 312 Q 523 302 542 301 L 738 300"/>'
+        + '  <path class="v9-s2-route-hi" data-s2-rh d="M 153 196 L 424 357 Q 441 371 457 355 L 510 312 Q 523 302 542 301 L 738 300"/>'
+        + '  <circle data-s2-start cx="153" cy="196" r="10" fill="#1D4ED8" stroke="#fff" stroke-width="4.5" style="opacity:0;transition:opacity .3s ease"/>'
+        + '  <g data-s2-nav transform="translate(153,196) rotate(31)" style="opacity:0;transition:opacity .25s ease">'
         + '    <circle r="15" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="4"/>'
         + '    <polygon points="8,0 -5,-6 -2,0 -5,6" fill="#1D4ED8"/>'
         + '  </g>'
         + '  <g data-s2-pin-wrap style="opacity:0;transition:opacity .35s ease">'
         + '    <ellipse cx="738" cy="302" rx="18" ry="7" fill="rgba(20,20,19,.28)"/>'
-        + '    <circle class="v8-s2-ripple" cx="738" cy="300" r="24"/>'
-        + '    <circle class="v8-s2-ripple r2" cx="738" cy="300" r="24"/>'
-        + '    <g class="v8-s2-pin-g" data-s2-pin filter="url(#v8pinSh)" transform="translate(738,300)">'
+        + '    <circle class="v9-s2-ripple" cx="738" cy="300" r="24"/>'
+        + '    <circle class="v9-s2-ripple r2" cx="738" cy="300" r="24"/>'
+        + '    <g class="v9-s2-pin-g" data-s2-pin filter="url(#v8pinSh)" transform="translate(738,300)">'
         + '      <path d="M 0 0 C -18 -24, -28 -36, -28 -52 A 28 28 0 1 1 28 -52 C 28 -36, 18 -24, 0 0 Z" fill="url(#v8pinG)" stroke="#fff" stroke-width="3.5"/>'
         + '      <circle cx="0" cy="-52" r="10.5" fill="#FFFFFF"/>'
         + '    </g>'
         + '  </g>'
         + '</svg>'
-        + '<div class="v7-glass v7-s2-toast" data-s2-toast><i></i><span>+1 клиент построил маршрут</span></div>'
-        + '<div class="v7-glass v7-s2-card" data-s2-card><div class="v7-s2-av">ВК</div>'
-        + '  <div class="v7-s2-info"><div class="v7-s2-name">Ваша компания</div><div class="v7-s2-sub"><b>★★★★★</b> 5,0 (142) · <em>Открыто</em> · 4 мин</div></div>'
-        + '  <div class="v7-s2-go">Маршрут →</div></div></div>';
+        + '<div class="v9-s2-search" data-s2-search>'
+        + '  <span class="v9-s2-ypin"><svg viewBox="0 0 20 20" width="16" height="16"><path d="M10 1.5C6.4 1.5 3.5 4.4 3.5 8c0 4.6 6.5 10.5 6.5 10.5S16.5 12.6 16.5 8c0-3.6-2.9-6.5-6.5-6.5zm0 8.8a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6z" fill="#FF3B30"/></svg></span>'
+        + '  <span class="v9-s2-sq"><span data-s2-q></span><i class="v9-s2-car"></i></span>'
+        + '  <span class="v9-s2-mag"><svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="#6B6E75" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="5.5"/><path d="M13.5 13.5L17 17"/></svg></span>'
+        + '</div>'
+        + '<div class="v9-s2-navpill" data-s2-navpill><i></i><span>Маршрут построен · <b>4 мин · 1,8 км</b></span></div>'
+        + '<div class="v9-s2-toast" data-s2-toast><i></i><span>+1 клиент едет к вам</span></div>'
+        + '<div class="v9-s2-card" data-s2-card>'
+        + '  <div class="v9-s2-av">ВК</div>'
+        + '  <div class="v9-s2-info"><div class="v9-s2-name">Ваша компания</div><div class="v9-s2-sub"><b>★★★★★</b> 5,0 (142) · <em>Открыто</em></div></div>'
+        + '  <div class="v9-s2-go" data-s2-gobtn>Маршрут →</div>'
+        + '</div></div>';
     },
+
+    // 3. АВИТО ПОД КЛЮЧ (600x400) — НЕ ТРОГАТЬ! Идеально утверждено Сашей
     '7': function(){
       return '<div class="v7-surf v7-s3-left">'
         + '  <div class="v7-s3-brand"><div class="v7-s3-bl"><span class="v7-av-logo"><i></i><i></i><i></i><i></i></span><span>Авито</span></div><span class="v7-s3-x3">×3 просмотров</span></div>'
@@ -77,196 +102,349 @@
         + '  </div>'
         + '  <div class="v8-s3-ok" data-s3-ok>✓ Замер подтверждён · Завтра в 14:00</div></div>';
     },
+
+    // 4. СОЦСЕТИ ПОД КЛЮЧ (820x380) — 3-колоночная студийная композиция на всю ширину без пустых полей
     '5': function(){
-      return '<div class="v8-s4-phone">'
-        + '  <div class="v8-s4-screen">'
-        + '    <div class="v8-s4-notch"></div>'
-        + '    <div class="v8-s4-chhd"><div class="v8-s4-av">ВК</div><div><b>Ваш бренд · Студия</b><span>Сегодня · кейс недели</span></div></div>'
-        + '    <div class="v8-s4-photo"><img src="assets/v8-social-case.webp" alt=""></div>'
-        + '    <div class="v8-s4-case">Как мы сделали ремонт за 21 день: смета и результат</div>'
-        + '    <div class="v8-s4-sub">Показали этапы, материалы и итоговую стоимость — пост собрал 14 обращений за сутки.</div>'
-        + '    <div class="v8-s4-bar">'
-        + '      <span class="v8-s4-lk">♥ <em style="font-style:normal" data-s4-lk>412</em><span class="v7-s4-pt" data-s4-pt>♥</span></span>'
-        + '      <span>💬 <em style="font-style:normal" data-s4-cm>38</em></span>'
-        + '      <span>↗ <em style="font-style:normal" data-s4-sh>86</em></span>'
-        + '      <span style="margin-left:auto;color:#7C8089">👁 <em style="font-style:normal" data-s4-vw>18 400</em></span>'
+      return '<div class="v9-s4-grid">'
+        + '  <div class="v9-s4-col">'
+        + '    <div class="v7-surf v9-s4-card v9-s4-dzen" data-s4-c1>'
+        + '      <div class="v9-s4-chd"><span class="v9-s4-bdg v9-b-dz">Дзен</span><span class="v9-s4-sub">Статья</span><span class="v9-s4-grn">+41%</span></div>'
+        + '      <div class="v9-s4-dttl">Сколько стоит ремонт в 2026</div>'
+        + '      <div class="v9-s4-dmet"><b data-s4-reads>0</b><span>дочитываний</span></div>'
+        + '    </div>'
+        + '    <div class="v7-surf v9-s4-card v9-s4-reach" data-s4-c2>'
+        + '      <div class="v9-s4-rl">Охват за неделю</div>'
+        + '      <div class="v9-s4-rv"><b data-s4-reach>11 600</b><em>+64%</em></div>'
+        + '      <svg class="v9-s4-svg" viewBox="0 0 184 36">'
+        + '        <defs><linearGradient id="v9g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF4D00" stop-opacity=".22"/><stop offset="100%" stop-color="#FF4D00" stop-opacity="0"/></linearGradient></defs>'
+        + '        <path d="M2 31 C36 29, 64 23, 98 18 C132 13, 158 7, 180 3 L180 36 L2 36 Z" fill="url(#v9g4)"/>'
+        + '        <path class="v9-s4-path" data-s4-path d="M2 31 C36 29, 64 23, 98 18 C132 13, 158 7, 180 3"/>'
+        + '        <circle cx="180" cy="3" r="3.5" fill="#FF4D00" stroke="#fff" stroke-width="1.8"/>'
+        + '      </svg>'
+        + '      <div class="v9-s4-plats"><i style="background:#0077FF">VK</i><i style="background:#2AABEE">Telegram</i><i style="background:#141413">Дзен</i></div>'
         + '    </div>'
         + '  </div>'
-        + '</div>'
-        + '<div class="v7-glass v8-s4-reach" data-s4-reach>'
-        + '  <div class="v8-s4-rl">Охват за неделю</div>'
-        + '  <div class="v8-s4-rv"><b data-s4-rch>18 400</b><em>+64%</em></div>'
-        + '  <svg class="v8-s4-svg" viewBox="0 0 156 34"><defs><linearGradient id="v8g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF4D00" stop-opacity=".26"/><stop offset="100%" stop-color="#FF4D00" stop-opacity="0"/></linearGradient></defs>'
-        + '    <path d="M2 30 C32 28, 56 22, 86 16 C114 11, 134 6, 154 3 L154 34 L2 34 Z" fill="url(#v8g4)"/>'
-        + '    <path class="v8-s4-path" d="M2 30 C32 28, 56 22, 86 16 C114 11, 134 6, 154 3"/>'
-        + '    <circle cx="154" cy="3" r="3.5" fill="#FF4D00"/></svg>'
-        + '  <div class="v8-s4-plats"><i style="background:#0077FF">VK</i><i style="background:#0088CC">Telegram</i><i style="background:#141413">Дзен</i></div>'
-        + '</div>'
-        + '<div class="v7-glass v8-s4-dm" data-s4-dm>'
-        + '  <div class="v8-s4-dmic">TG</div>'
-        + '  <div><b>Анна · Telegram</b><span>Здравствуйте! Увидела ваш кейс, сколько стоит под ключ?</span></div>'
+        + '  <div class="v9-s4-phone" data-s4-phone>'
+        + '    <div class="v9-s4-notch"></div>'
+        + '    <div class="v9-s4-phd"><div class="v9-s4-pav">ВБ</div><div class="v9-s4-pinfo"><b>Ваш бренд · Студия</b><span>2 часа назад · кейс</span></div><span class="v9-s4-pchk">✓</span></div>'
+        + '    <div class="v9-s4-photo"><img src="assets/v8-social-case.webp" alt=""><span class="v9-s4-ptag">Кейс · 21 день</span></div>'
+        + '    <div class="v9-s4-pcap">Как мы сделали ремонт за 21 день: смета и результат</div>'
+        + '    <div class="v9-s4-pstats">'
+        + '      <span class="is-like">♥ <b data-s4-lk>0</b></span>'
+        + '      <span>💬 <b data-s4-cm>0</b></span>'
+        + '      <span>↗ <b data-s4-rp>0</b></span>'
+        + '      <span class="v9-s4-vw">👁 <b data-s4-vw>0</b></span>'
+        + '    </div>'
+        + '  </div>'
+        + '  <div class="v9-s4-col">'
+        + '    <div class="v7-surf v9-s4-card v9-s4-tg" data-s4-c3>'
+        + '      <div class="v9-s4-chd"><span class="v9-s4-tgic">TG</span><b>Telegram-канал</b></div>'
+        + '      <div class="v9-s4-tgsub"><b data-s4-subs>+0</b> <span>подписчиков за неделю</span></div>'
+        + '      <div class="v9-s4-reac"><span>🔥 <b data-s4-r1>48</b></span><span>👍 <b data-s4-r2>31</b></span></div>'
+        + '    </div>'
+        + '    <div class="v7-surf v9-s4-card v9-s4-lead" data-s4-c4>'
+        + '      <div class="v9-s4-lhd"><span class="v9-s4-lav">АН</span><div><b>Анна · Telegram</b><span>только что</span></div></div>'
+        + '      <p class="v9-s4-ltxt">Здравствуйте! Увидела ваш кейс, сколько стоит под ключ?</p>'
+        + '      <div class="v9-s4-lok">✓ Заявка из контента</div>'
+        + '    </div>'
+        + '  </div>'
         + '</div>';
     },
+
+    // 5. PR И ГОЛОС В СМИ (820x380) — кристально ясная история: 3 шага слева + деловая статья + входящий запрос
     '6': function(){
-      return '<div class="v7-s5-bk v7-s5-bk1" data-s5-b1><div class="v7-s5-bkhd"><span>VC.RU · КОЛОНКА</span><em>Опубликовано</em></div></div>'
-        + '<div class="v7-s5-bk v7-s5-bk2" data-s5-b2><div class="v7-s5-bkhd"><span>РБК · КОММЕНТАРИЙ</span><em>Опубликовано</em></div></div>'
-        + '<div class="v7-surf v7-s5-main">'
-        + '  <div class="v7-s5-mast"><b>ДЕЛОВОЕ ИЗДАНИЕ · БИЗНЕС</b><span>СЕГОДНЯ</span></div>'
-        + '  <div class="v7-s5-h">Как выстроить стабильный поток клиентов без переплат за рекламу</div>'
-        + '  <div class="v7-s5-quote"><b>Мнение эксперта</b><p>«<span class="v7-hl" data-s5-hl>Публикации в деловых СМИ повышают доверие к бренду ещё до первого звонка</span> и напрямую ускоряют сделку».</p></div>'
-        + '  <div class="v7-s5-ft"><span>Прочтений: <b data-s5-rd>14 820</b></span><span class="v7-s5-badge">✓ Опубликовано в СМИ</span></div></div>';
+      return '<div class="v9-s5-grid">'
+        + '  <div class="v9-s5-steps">'
+        + '    <div class="v9-s5-line"></div>'
+        + '    <div class="v7-surf v9-s5-step" data-s5-st="0"><span class="v9-s5-num">01</span><div><b>Запрос редакции</b><span>Ищем эксперта по рынку</span></div></div>'
+        + '    <div class="v7-surf v9-s5-step" data-s5-st="1"><span class="v9-s5-num">02</span><div><b>Ваш комментарий</b><span>Готовим текст от вашего имени</span></div></div>'
+        + '    <div class="v7-surf v9-s5-step" data-s5-st="2"><span class="v9-s5-num">03</span><div><b>Выход статьи</b><span>Публикация в СМИ без оплаты рекламы</span></div></div>'
+        + '  </div>'
+        + '  <div class="v9-s5-right">'
+        + '    <div class="v7-surf v9-s5-art" data-s5-art>'
+        + '      <div class="v9-s5-mast">'
+        + '        <div class="v9-s5-pubs"><b>РБК</b><i>·</i><b>VC.ru</b><i>·</i><span>Деловые медиа</span></div>'
+        + '        <span class="v9-s5-rub">ЭКСПЕРТНОЕ МНЕНИЕ</span>'
+        + '      </div>'
+        + '      <div class="v9-s5-hl">Как малому бизнесу получать клиентов без переплат за рекламу</div>'
+        + '      <div class="v9-s5-quote" data-s5-quote>'
+        + '        <div class="v9-s5-qhd"><span class="v9-s5-qav">ВБ</span><div><b>Ваш бренд</b><span>основатель компании</span></div></div>'
+        + '        <p>«Когда бизнес системно работает с органикой и репутацией, клиенты приходят уже с доверием и не торгуются по цене».</p>'
+        + '      </div>'
+        + '      <div class="v9-s5-foot">'
+        + '        <div class="v9-s5-reads">Прочтений: <b data-s5-reads>0</b></div>'
+        + '        <span class="v9-s5-free">✓ Вышло бесплатно</span>'
+        + '      </div>'
+        + '    </div>'
+        + '    <div class="v7-surf v9-s5-lead" data-s5-lead>'
+        + '      <div class="v9-s5-lt"><i></i><b>Входящий запрос</b></div>'
+        + '      <p>Читали ваш комментарий в СМИ, хотим обсудить проект</p>'
+        + '    </div>'
+        + '  </div>'
+        + '</div>';
     },
+
+    // 6. САЙТ И БРЕНДБУК (820x380) — чистый мини-лендинг без обрезаний + новый 3D/фото брендбук + гайдлайн
     '2': function(){
-      return '<div class="v7-surf v7-s6-br">'
-        + '  <div class="v7-s6-bar"><i></i><i></i><i></i><span class="v7-s6-url">ваш-бренд.рф</span></div>'
-        + '  <div class="v7-s6-vp"><div class="v7-s6-page" data-s6-pg>'
-        + '    <div class="v7-s6-hero"><b>Бренд, которому доверяют с первого экрана</b><p>Чистая архитектура, сильные смыслы и понятный шаг к заявке.</p><span class="v7-s6-cta">Оставить заявку</span></div>'
-        + '    <div class="v7-s6-grid"><div class="v7-s6-box"><b>Портфолио</b><span>Живые кейсы</span></div><div class="v7-s6-box"><b>Отзывы 5,0 ★</b><span>Реальные клиенты</span></div></div>'
-        + '    <div class="v7-s6-hero" style="background:#141413;color:#fff"><b style="color:#fff">Готовы к запуску?</b><p style="color:rgba(255,255,255,.72)">Подготовим прототип и фирменный стиль под ключ.</p><span class="v7-s6-cta">Обсудить проект</span></div>'
-        + '  </div></div></div>'
-        + '<div class="v7-glass v7-s6-mock"><img src="assets/v7-3d-brandbook.webp" alt=""></div>'
-        + '<div class="v7-glass v7-s6-typo"><b>Aa</b><span>Montserrat · Inter</span></div>'
-        + '<div class="v7-glass v7-s6-pal"><b>Палитра бренда</b><div class="v7-s6-sw"><i style="background:#141413"></i><i style="background:#FF4D00"></i><i style="background:#F6F2EC"></i><i style="background:#1D4ED8"></i></div></div>';
+      return '<div class="v9-s6-grid">'
+        + '  <div class="v7-surf v9-s6-browser" data-s6-win>'
+        + '    <div class="v9-s6-btop">'
+        + '      <div class="v9-s6-dots"><i></i><i></i><i></i></div>'
+        + '      <div class="v9-s6-url"><span>🔒</span> ваш-бренд.рф</div>'
+        + '    </div>'
+        + '    <div class="v9-s6-page" data-s6-page>'
+        + '      <div class="v9-s6-nav">'
+        + '        <div class="v9-s6-logo"><i></i><span>ВАШ БРЕНД</span></div>'
+        + '        <div class="v9-s6-links"><span>Услуги</span><span>Кейсы</span><span>Контакты</span></div>'
+        + '      </div>'
+        + '      <div class="v9-s6-hero">'
+        + '        <div class="v9-s6-hcopy">'
+        + '          <h4>Бренд, которому доверяют с первого экрана</h4>'
+        + '          <p>Понятный сайт и единый стиль за 14 дней</p>'
+        + '          <span class="v9-s6-cta" data-s6-cta>Оставить заявку →</span>'
+        + '        </div>'
+        + '        <div class="v9-s6-himg"><img src="assets/v8-social-case.webp" alt=""></div>'
+        + '      </div>'
+        + '      <div class="v9-s6-cards">'
+        + '        <div class="v9-s6-mini"><b>Портфолио</b><span>Живые кейсы с цифрами</span></div>'
+        + '        <div class="v9-s6-mini"><b>Отзывы 5,0 ★</b><span>142 подтверждённых клиента</span></div>'
+        + '      </div>'
+        + '    </div>'
+        + '  </div>'
+        + '  <div class="v9-s6-side">'
+        + '    <div class="v7-surf v9-s6-photo" data-s6-photo>'
+        + '      <img src="assets/v9-brandbook-pro.webp" alt="">'
+        + '      <span class="v9-s6-cap">Фирменный стиль и носители</span>'
+        + '    </div>'
+        + '    <div class="v7-surf v9-s6-guide" data-s6-guide>'
+        + '      <div class="v9-s6-typo"><b>Aa</b><span>Типографика</span></div>'
+        + '      <div class="v9-s6-pal">'
+        + '        <div class="v9-s6-sw" data-s6-sw>'
+        + '          <i style="background:#141413"></i>'
+        + '          <i style="background:#FF5400"></i>'
+        + '          <i style="background:#F4EFE6"></i>'
+        + '          <i style="background:#0B3EE9"></i>'
+        + '        </div>'
+        + '        <span class="v9-s6-ok">✓ Готово к запуску</span>'
+        + '      </div>'
+        + '    </div>'
+        + '  </div>'
+        + '</div>';
     },
+
+    // 7. МАРКЕТИНГ ПОД КЛЮЧ (820x380) — 100% СВЕТЛАЯ ТЕМА! Ровный пульт 5 каналов + прямой импульс + единый поток
     '3': function(){
-      return '<div class="v7-glow v7-s7-glow"></div>'
-        + '<div class="v7-s7-ch">'
-        + '  <div class="v7-s7-item" data-s7-c="0"><span class="v7-s7-ic" style="background:#FC3F1D;color:#fff">Я</span><div><b>Яндекс Поиск</b><span>Топ выдачи</span></div></div>'
-        + '  <div class="v7-s7-item" data-s7-c="1"><span class="v7-s7-ic" style="background:rgba(255,91,2,.25);color:#FF7A2F">●</span><div><b>Яндекс Карты</b><span>Рейтинг 5,0 ★</span></div></div>'
-        + '  <div class="v7-s7-item" data-s7-c="2"><span class="v7-s7-ic" style="background:#fff"><span class="v7-av-logo" style="transform:scale(.75)"><i></i><i></i><i></i><i></i></span></span><div><b>Авито</b><span>Диалоги в чате</span></div></div>'
-        + '  <div class="v7-s7-item" data-s7-c="3"><span class="v7-s7-ic" style="background:#0077FF;color:#fff">VK</span><div><b>Соцсети</b><span>VK · TG · Дзен</span></div></div>'
-        + '  <div class="v7-s7-item" data-s7-c="4"><span class="v7-s7-ic" style="background:#fff;color:#141413;font-size:8.5px">СМИ</span><div><b>PR в СМИ</b><span>Рост доверия</span></div></div>'
-        + '</div>'
-        + '<svg class="v7-s7-flows" viewBox="0 0 92 356">'
-        + '  <path class="v7-s7-wire" d="M0 30 C48 30, 48 178, 92 178"/>'
-        + '  <path class="v7-s7-wire" d="M0 104 C48 104, 48 178, 92 178"/>'
-        + '  <path class="v7-s7-wire" d="M0 178 L92 178"/>'
-        + '  <path class="v7-s7-wire" d="M0 252 C48 252, 48 178, 92 178"/>'
-        + '  <path class="v7-s7-wire" d="M0 326 C48 326, 48 178, 92 178"/>'
-        + '  <path class="v7-s7-pulse" d="M0 30 C48 30, 48 178, 92 178"/>'
-        + '  <path class="v7-s7-pulse" style="animation-delay:.45s" d="M0 104 C48 104, 48 178, 92 178"/>'
-        + '  <path class="v7-s7-pulse" style="animation-delay:.9s" d="M0 178 L92 178"/>'
-        + '  <path class="v7-s7-pulse" style="animation-delay:1.35s" d="M0 252 C48 252, 48 178, 92 178"/>'
-        + '  <path class="v7-s7-pulse" style="animation-delay:1.8s" d="M0 326 C48 326, 48 178, 92 178"/>'
-        + '</svg>'
-        + '<div class="v7-s7-hub">'
-        + '  <div class="v7-s7-top"><div class="v7-s7-num"><span data-s7-n>54</span><em>заявок / нед</em></div><span class="v7-s7-up">+38%</span></div>'
-        + '  <svg class="v7-s7-chart" viewBox="0 0 256 80"><defs><linearGradient id="v7g7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF5B02" stop-opacity=".35"/><stop offset="100%" stop-color="#FF5B02" stop-opacity="0"/></linearGradient></defs>'
-        + '    <path d="M2 68 C48 62, 78 50, 122 42 C164 34, 202 18, 252 8 L252 78 L2 78 Z" fill="url(#v7g7)"/>'
-        + '    <path d="M2 68 C48 62, 78 50, 122 42 C164 34, 202 18, 252 8" fill="none" stroke="#FF6A1A" stroke-width="3" stroke-linecap="round"/>'
-        + '    <circle cx="252" cy="8" r="5" fill="#FF6A1A" stroke="#fff" stroke-width="2.2"/></svg>'
-        + '  <div class="v7-s7-feed">'
-        + '    <div class="v7-s7-ev is-new" data-s7-ev="0"><b>Поиск · Заявка на расчёт</b><span>10:14</span></div>'
-        + '    <div class="v7-s7-ev" data-s7-ev="1"><b>Авито · Запись на завтра</b><span>10:08</span></div>'
-        + '    <div class="v7-s7-ev" data-s7-ev="2"><b>Карты · Построен маршрут</b><span>09:52</span></div>'
-        + '  </div></div>';
+      return '<div class="v9-s7-grid">'
+        + '  <div class="v9-s7-left">'
+        + '    <div class="v7-surf v9-s7-row" data-s7-ch="0"><span class="v9-s7-ic" style="background:#EB2F06;color:#fff">Я</span><b>Яндекс Поиск</b><span class="v9-s7-cnt">+14</span></div>'
+        + '    <div class="v7-surf v9-s7-row" data-s7-ch="1"><span class="v9-s7-ic" style="background:#FF5400;color:#fff">●</span><b>Яндекс Карты</b><span class="v9-s7-cnt">+11</span></div>'
+        + '    <div class="v7-surf v9-s7-row" data-s7-ch="2"><span class="v9-s7-ic v9-s7-av"><i></i><i></i><i></i><i></i></span><b>Авито</b><span class="v9-s7-cnt">+18</span></div>'
+        + '    <div class="v7-surf v9-s7-row" data-s7-ch="3"><span class="v9-s7-ic" style="background:#0077FF;color:#fff">VK</span><b>Соцсети</b><span class="v9-s7-cnt">+9</span></div>'
+        + '    <div class="v7-surf v9-s7-row" data-s7-ch="4"><span class="v9-s7-ic" style="background:#141413;color:#fff;font-size:9.5px">СМИ</span><b>PR в СМИ</b><span class="v9-s7-cnt">+7</span></div>'
+        + '  </div>'
+        + '  <div class="v9-s7-rails">'
+        + '    <div class="v9-s7-rail" data-s7-rail="0"><i></i></div>'
+        + '    <div class="v9-s7-rail" data-s7-rail="1"><i></i></div>'
+        + '    <div class="v9-s7-rail" data-s7-rail="2"><i></i></div>'
+        + '    <div class="v9-s7-rail" data-s7-rail="3"><i></i></div>'
+        + '    <div class="v9-s7-rail" data-s7-rail="4"><i></i></div>'
+        + '  </div>'
+        + '  <div class="v7-surf v9-s7-hub">'
+        + '    <div class="v9-s7-hhd"><span class="v9-s7-htag">Единый поток заявок</span><span class="v9-s7-up">+38% за месяц</span></div>'
+        + '    <div class="v9-s7-big"><b data-s7-num>0</b><em>заявок / нед</em></div>'
+        + '    <svg class="v9-s7-svg" viewBox="0 0 340 72">'
+        + '      <defs><linearGradient id="v9g7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF5400" stop-opacity=".24"/><stop offset="100%" stop-color="#FF5400" stop-opacity="0"/></linearGradient></defs>'
+        + '      <path d="M4 64 C56 59, 98 48, 152 38 C206 28, 258 15, 332 6 L332 72 L4 72 Z" fill="url(#v9g7)"/>'
+        + '      <path class="v9-s7-path" data-s7-path d="M4 64 C56 59, 98 48, 152 38 C206 28, 258 15, 332 6"/>'
+        + '      <circle cx="332" cy="6" r="4.5" fill="#FF5400" stroke="#fff" stroke-width="2.2"/>'
+        + '    </svg>'
+        + '    <div class="v9-s7-feed">'
+        + '      <div class="v9-s7-ev" data-s7-ev="0"><span class="v9-s7-dot" style="background:#EB2F06"></span><b>Поиск</b><em>Заявка на расчёт</em><span>сейчас</span></div>'
+        + '      <div class="v9-s7-ev" data-s7-ev="1"><span class="v9-s7-dot" style="background:#00AAFF"></span><b>Авито</b><em>Запись на замер</em><span>4 мин</span></div>'
+        + '      <div class="v9-s7-ev" data-s7-ev="2"><span class="v9-s7-dot" style="background:#FF5400"></span><b>Карты</b><em>Построен маршрут</em><span>9 мин</span></div>'
+        + '    </div>'
+        + '  </div>'
+        + '</div>';
     }
   };
 
-  function startScene(root, id){
-    if(id === '3') root.classList.add('is-dark');
-    if(root._v8Stop) root._v8Stop();
-    var timers = [], rafId = 0;
-    function later(fn, ms){ var t = setTimeout(fn, ms); timers.push(t); return t; }
-    function every(fn, ms){ var t = setInterval(fn, ms); timers.push(t); return t; }
-    root._v8Stop = function(){
-      timers.forEach(function(t){ clearTimeout(t); clearInterval(t); });
-      timers = [];
-      if(rafId) cancelAnimationFrame(rafId);
-      rafId = 0;
-    };
+  function cleanupScene(root){
+    if(root._v9Timers){ root._v9Timers.forEach(clearTimeout); root._v9Timers = []; }
+    if(root._v9Ints){ root._v9Ints.forEach(clearInterval); root._v9Ints = []; }
+    if(root._v9Rafs){ root._v9Rafs.forEach(cancelAnimationFrame); root._v9Rafs = []; }
+  }
 
-    // Scene 1: Yandex Search — calm 6.8s cinema tempo
+  function startScene(root, id){
+    cleanupScene(root);
+    root._v9Timers = []; root._v9Ints = []; root._v9Rafs = [];
+    function later(fn, ms){ var t = setTimeout(fn, ms); root._v9Timers.push(t); return t; }
+    function every(fn, ms){ var t = setInterval(fn, ms); root._v9Ints.push(t); return t; }
+    function animVal(from, to, dur, onVal){
+      if(reduce){ onVal(to, 1); return; }
+      var t0 = performance.now();
+      function tick(now){
+        var p = Math.min(1, (now - t0) / dur);
+        var e = 1 - Math.pow(1 - p, 3);
+        onVal(from + (to - from) * e, e);
+        if(p < 1){
+          var rid = requestAnimationFrame(tick);
+          root._v9Rafs.push(rid);
+        }
+      }
+      var rid = requestAnimationFrame(tick);
+      root._v9Rafs.push(rid);
+    }
+
+    // 1. ЯНДЕКС ПОИСК (~6.8s) — живой счётчик +0% -> +184% и 0 -> 38 заявок/мес синхронно с кривой
     if(id === '1'){
-      var qEl = root.querySelector('[data-s1-q]'), btn = root.querySelector('[data-s1-btn]');
-      var r0 = root.querySelector('[data-s1-r="0"]'), r1 = root.querySelector('[data-s1-r="1"]'), r2 = root.querySelector('[data-s1-r="2"]');
-      var cur = root.querySelector('[data-s1-cur]'), rip = root.querySelector('[data-s1-rip]'), stat = root.querySelector('[data-s1-stat]');
-      var fullQ = 'ремонт квартир под ключ';
+      var qEl = root.querySelector('[data-s1-q]');
+      var btn = root.querySelector('[data-s1-btn]');
+      var cur = root.querySelector('[data-s1-cur]');
+      var rip = root.querySelector('[data-s1-rip]');
+      var stat = root.querySelector('[data-s1-stat]');
+      var pctEl = root.querySelector('[data-s1-pct]');
+      var leadsEl = root.querySelector('[data-s1-leads]');
+      var pathEl = root.querySelector('[data-s1-path]');
+      var rows = root.querySelectorAll('[data-s1-r]');
+      var query = 'ремонт квартир под ключ';
+      var Y = [0, 86, 172];
+      var pathLen = pathEl ? pathEl.getTotalLength() : 260;
+
+      function setOrder(o, dim){
+        for(var i = 0; i < 3; i++){
+          rows[i].style.transform = 'translateY(' + Y[o[i]] + 'px)';
+          rows[i].classList.toggle('is-dim', !!(dim && i !== 2));
+          rows[i].classList.toggle('is-shine', !!(dim && i === 2));
+        }
+      }
       function play1(){
-        r0.classList.remove('is-dim'); r1.classList.remove('is-dim');
-        r2.classList.remove('is-sheen'); stat.classList.remove('is-on');
-        r0.style.transform = 'translate3d(0,0,0)';
-        r1.style.transform = 'translate3d(0,86px,0)';
-        r2.style.transform = 'translate3d(0,172px,0)';
+        setOrder([0, 1, 2], false);
+        stat.classList.remove('is-on');
+        if(pctEl) pctEl.textContent = '+0%';
+        if(leadsEl) leadsEl.textContent = '0';
+        if(pathEl){ pathEl.style.strokeDasharray = pathLen; pathEl.style.strokeDashoffset = pathLen; }
+        cur.style.opacity = '0';
+        cur.style.transform = 'translate(380px, 118px)';
         qEl.textContent = '';
-        cur.style.opacity = '1';
-        cur.style.transform = 'translate(340px, 230px)';
-        later(function(){ cur.style.transform = 'translate(206px, 48px)'; }, 120);
+        for(var c = 1; c <= query.length; c++){
+          (function(n){ later(function(){ qEl.textContent = query.slice(0, n); }, 100 + n * 52); })(c);
+        }
+        later(function(){ cur.style.opacity = '1'; cur.style.transform = 'translate(506px, 44px)'; }, 1500);
         later(function(){
+          btn.classList.add('is-hit');
           rip.classList.remove('is-pop'); void rip.offsetWidth; rip.classList.add('is-pop');
-          var k = 0;
-          var ti = every(function(){
-            k++; qEl.textContent = fullQ.slice(0, k);
-            if(k >= fullQ.length){
-              clearInterval(ti);
-              cur.style.transform = 'translate(464px, 50px)';
-              later(function(){
-                btn.classList.add('is-hit');
-                later(function(){ btn.classList.remove('is-hit'); cur.style.opacity = '0'; }, 180);
-                r2.style.transform = 'translate3d(0,0,30px) scale(1.02)';
-                r0.style.transform = 'translate3d(0,88px,-10px) scale(.97)';
-                r1.style.transform = 'translate3d(0,172px,-10px) scale(.97)';
-                r0.classList.add('is-dim'); r1.classList.add('is-dim');
-                later(function(){ r2.classList.add('is-sheen'); }, 280);
-                later(function(){ stat.classList.add('is-on'); }, 650);
-              }, 320);
-            }
-          }, 52);
-        }, 760);
+          later(function(){ btn.classList.remove('is-hit'); }, 180);
+        }, 2050);
+        later(function(){ setOrder([1, 2, 0], true); cur.style.opacity = '0'; }, 2420);
+        later(function(){
+          stat.classList.add('is-on');
+          animVal(0, 1, 1650, function(v){
+            if(pctEl) pctEl.textContent = '+' + Math.round(v * 184) + '%';
+            if(leadsEl) leadsEl.textContent = String(Math.round(v * 38));
+            if(pathEl) pathEl.style.strokeDashoffset = (pathLen * (1 - v)).toFixed(1);
+          });
+        }, 2880);
       }
       if(reduce){
-        r2.style.transform = 'translate3d(0,0,30px)'; r0.style.transform = 'translate3d(0,88px,0)'; r1.style.transform = 'translate3d(0,172px,0)';
-        r0.classList.add('is-dim'); r1.classList.add('is-dim'); stat.classList.add('is-on'); cur.style.opacity = '0';
+        setOrder([1, 2, 0], true);
+        stat.classList.add('is-on');
+        if(pctEl) pctEl.textContent = '+184%';
+        if(leadsEl) leadsEl.textContent = '38';
+        if(pathEl) pathEl.style.strokeDashoffset = '0';
       } else { play1(); every(play1, 6800); }
     }
 
-    // Scene 2: Yandex Maps — pixel-exact road route + tangent arrow + 3D pin (calm 7.0s cycle)
+    // 2. ЯНДЕКС КАРТЫ (~7.5s) — Акт 1: запрос -> Акт 2: карточка + «Маршрут построен» -> Акт 3: дорога + пин + бейдж -> Акт 4: пауза
     if(id === '4'){
-      var path = root.querySelector('[data-s2-r]');
-      var glow = root.querySelector('[data-s2-rg]');
-      var hi = root.querySelector('[data-s2-rh]');
+      var rMain = root.querySelector('[data-s2-r]');
+      var rGlow = root.querySelector('[data-s2-rg]');
+      var rHi = root.querySelector('[data-s2-rh]');
+      var startDot = root.querySelector('[data-s2-start]');
       var nav = root.querySelector('[data-s2-nav]');
       var pinWrap = root.querySelector('[data-s2-pin-wrap]');
       var pin = root.querySelector('[data-s2-pin]');
+      var searchBar = root.querySelector('[data-s2-search]');
+      var qSpan = root.querySelector('[data-s2-q]');
+      var navPill = root.querySelector('[data-s2-navpill]');
       var card = root.querySelector('[data-s2-card]');
+      var goBtn = root.querySelector('[data-s2-gobtn]');
       var toast = root.querySelector('[data-s2-toast]');
-      var len = path.getTotalLength();
-      path.style.strokeDasharray = len; glow.style.strokeDasharray = len; hi.style.strokeDasharray = len;
+      var mapQuery = 'ремонт квартир рядом';
+      var len = rMain.getTotalLength();
+
+      [rMain, rGlow, rHi].forEach(function(p){
+        p.style.strokeDasharray = len;
+        p.style.strokeDashoffset = len;
+      });
 
       if(reduce){
-        path.style.strokeDashoffset = '0'; glow.style.strokeDashoffset = '0'; hi.style.strokeDashoffset = '0';
-        var pe = path.getPointAtLength(len); nav.setAttribute('transform', 'translate(' + pe.x + ',' + pe.y + ') rotate(0)');
-        pinWrap.style.opacity = '1'; card.classList.add('is-on'); toast.classList.add('is-on');
+        [rMain, rGlow, rHi].forEach(function(p){ p.style.strokeDashoffset = '0'; });
+        qSpan.textContent = mapQuery;
+        searchBar.classList.add('is-on');
+        navPill.classList.add('is-on');
+        card.classList.add('is-on');
+        toast.classList.add('is-on');
+        startDot.style.opacity = '1';
+        nav.style.opacity = '1';
+        pinWrap.style.opacity = '1';
+        var endPt = rMain.getPointAtLength(len);
+        nav.setAttribute('transform', 'translate(' + endPt.x.toFixed(1) + ',' + endPt.y.toFixed(1) + ') rotate(0)');
       } else {
-        var CYCLE = 7000, t0 = performance.now();
+        var CYCLE = 7500;
+        var t0 = performance.now();
         function stepMap(now){
           var e = (now - t0) % CYCLE;
-          // 0..2900ms: smooth drive strictly along the 3D city roads & bridge
-          var p = Math.min(1, Math.max(0, (e - 150) / 2750));
-          var ease = p < .5 ? 2*p*p : 1 - Math.pow(-2*p + 2, 2)/2;
-          var dist = len * ease;
-          var off = (len - dist).toFixed(1);
-          path.style.strokeDashoffset = off;
-          glow.style.strokeDashoffset = off;
-          hi.style.strokeDashoffset = off;
-          var p1 = path.getPointAtLength(dist);
-          var p2 = path.getPointAtLength(Math.min(len, dist + 6));
-          var ang = Math.atan2(p2.y - p1.y, p2.x - p1.x) * 180 / Math.PI;
-          nav.setAttribute('transform', 'translate(' + p1.x.toFixed(1) + ',' + p1.y.toFixed(1) + ') rotate(' + ang.toFixed(1) + ')');
-          // 2700ms: 3D pin lands with gentle spring bounce on right-bank building
-          var pinOn = e > 2650 && e < 6600;
+
+          // Act 1 (0..1800ms): Search bar appears and types "ремонт квартир рядом"
+          searchBar.classList.toggle('is-on', e > 80 && e < 7200);
+          var typedChars = e < 240 ? 0 : Math.min(mapQuery.length, Math.floor((e - 240) / 62));
+          if(qSpan.textContent.length !== typedChars) qSpan.textContent = mapQuery.slice(0, typedChars);
+
+          // Act 2 (1800..3000ms): Org card slides up, "Маршрут" pulses, "Маршрут построен" pill appears
+          card.classList.toggle('is-on', e > 1750 && e < 7200);
+          goBtn.classList.toggle('is-hit', e > 2350 && e < 2680);
+          navPill.classList.toggle('is-on', e > 2550 && e < 7200);
+
+          // Act 3 (3000..6200ms): Route draws strictly along calibrated roads + navigator arrow moves by tangent
+          var routeActive = e >= 2950 && e < 7200;
+          startDot.style.opacity = routeActive ? '1' : '0';
+          nav.style.opacity = routeActive ? '1' : '0';
+
+          var p = 0;
+          if(e >= 3000 && e < 5750){
+            var t = (e - 3000) / 2750;
+            p = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+          } else if(e >= 5750 && e < 7200){
+            p = 1;
+          }
+
+          var off = len * (1 - p);
+          rMain.style.strokeDashoffset = off;
+          rGlow.style.strokeDashoffset = off;
+          rHi.style.strokeDashoffset = off;
+
+          var d = p * len;
+          var pt = rMain.getPointAtLength(d);
+          var ptAhead = rMain.getPointAtLength(Math.min(len, d + 4));
+          var ptBack = rMain.getPointAtLength(Math.max(0, d - 4));
+          var ang = Math.atan2(ptAhead.y - ptBack.y, ptAhead.x - ptBack.x) * 180 / Math.PI;
+          nav.setAttribute('transform', 'translate(' + pt.x.toFixed(1) + ',' + pt.y.toFixed(1) + ') rotate(' + ang.toFixed(1) + ')');
+
+          var pinOn = e > 5300 && e < 7200;
           pinWrap.style.opacity = pinOn ? '1' : '0';
           pin.setAttribute('transform', pinOn ? 'translate(738,300) scale(1)' : 'translate(738,266) scale(.75)');
-          // 3050ms: glass org card & toast glide in calmly
-          card.classList.toggle('is-on', e > 3000 && e < 6600);
-          toast.classList.toggle('is-on', e > 3350 && e < 6600);
-          rafId = requestAnimationFrame(stepMap);
+
+          toast.classList.toggle('is-on', e > 5600 && e < 7200);
+
+          var rid = requestAnimationFrame(stepMap);
+          root._v9Rafs.push(rid);
         }
-        rafId = requestAnimationFrame(stepMap);
+        var rid0 = requestAnimationFrame(stepMap);
+        root._v9Rafs.push(rid0);
       }
     }
 
-    // Scene 3: Avito — ZERO dead pause, fast real dialogue (6.8s cycle)
+    // 3. АВИТО ПОД КЛЮЧ (6.8s) — НЕ ТРОГАТЬ!
     if(id === '7'){
       var m1 = root.querySelector('[data-s3-m1]'), m2 = root.querySelector('[data-s3-m2]'), m3 = root.querySelector('[data-s3-m3]');
       var t1 = root.querySelector('[data-s3-t1]'), t2 = root.querySelector('[data-s3-t2]');
@@ -291,87 +469,192 @@
       else { play3(); every(play3, 6800); }
     }
 
-    // Scene 4: Real Business Social Feed — calm 6.8s cycle
+    // 4. СОЦСЕТИ ПОД КЛЮЧ (~7.0s) — 3-колоночный каскад с живыми счётчиками
     if(id === '5'){
-      var rchCard = root.querySelector('[data-s4-reach]');
-      var dm = root.querySelector('[data-s4-dm]');
-      var lk = root.querySelector('[data-s4-lk]'), cm = root.querySelector('[data-s4-cm]'), sh = root.querySelector('[data-s4-sh]');
-      var vw4 = root.querySelector('[data-s4-vw]'), rchN = root.querySelector('[data-s4-rch]'), pt = root.querySelector('[data-s4-pt]');
-      var nLk = 412, nCm = 38, nSh = 86, nVw = 18400;
+      var c1 = root.querySelector('[data-s4-c1]'), c2 = root.querySelector('[data-s4-c2]');
+      var c3 = root.querySelector('[data-s4-c3]'), c4 = root.querySelector('[data-s4-c4]');
+      var phone = root.querySelector('[data-s4-phone]');
+      var readsEl = root.querySelector('[data-s4-reads]'), reachEl = root.querySelector('[data-s4-reach]');
+      var lkEl = root.querySelector('[data-s4-lk]'), cmEl = root.querySelector('[data-s4-cm]');
+      var rpEl = root.querySelector('[data-s4-rp]'), vwEl = root.querySelector('[data-s4-vw]');
+      var subsEl = root.querySelector('[data-s4-subs]');
+      var path4 = root.querySelector('[data-s4-path]');
+      var p4Len = path4 ? path4.getTotalLength() : 200;
+
       function play4(){
-        rchCard.classList.remove('is-on'); dm.classList.remove('is-on');
-        later(function(){ rchCard.classList.add('is-on'); }, 320);
+        [c1, c2, c3, c4, phone].forEach(function(el){ el.classList.remove('is-on'); });
+        readsEl.textContent = '0';
+        reachEl.textContent = '11 600';
+        lkEl.textContent = '0'; cmEl.textContent = '0'; rpEl.textContent = '0'; vwEl.textContent = '0';
+        subsEl.textContent = '+0';
+        if(path4){ path4.style.strokeDasharray = p4Len; path4.style.strokeDashoffset = p4Len; }
+
         later(function(){
-          nLk += 5; nCm += 1; nSh += 2; nVw += 120;
-          lk.textContent = nLk; cm.textContent = nCm; sh.textContent = nSh;
-          var fmt = fmtNum(nVw);
-          vw4.textContent = fmt; rchN.textContent = fmt;
-          pt.classList.remove('is-fly'); void pt.offsetWidth; pt.classList.add('is-fly');
-        }, 1600);
-        later(function(){ dm.classList.add('is-on'); }, 2200);
+          phone.classList.add('is-on');
+          animVal(0, 1, 1800, function(v){
+            lkEl.textContent = String(Math.round(v * 342));
+            cmEl.textContent = String(Math.round(v * 28));
+            rpEl.textContent = String(Math.round(v * 64));
+            vwEl.textContent = fmtNum(Math.round(v * 6840));
+          });
+        }, 120);
+
         later(function(){
-          nLk += 4; nSh += 1;
-          lk.textContent = nLk; sh.textContent = nSh;
-          pt.classList.remove('is-fly'); void pt.offsetWidth; pt.classList.add('is-fly');
-        }, 4400);
+          c1.classList.add('is-on');
+          animVal(0, 4820, 1450, function(v){ readsEl.textContent = fmtNum(v); });
+        }, 620);
+
+        later(function(){
+          c2.classList.add('is-on');
+          animVal(0, 1, 1550, function(v){
+            reachEl.textContent = fmtNum(11600 + v * 7520);
+            if(path4) path4.style.strokeDashoffset = (p4Len * (1 - v)).toFixed(1);
+          });
+        }, 1150);
+
+        later(function(){
+          c3.classList.add('is-on');
+          animVal(0, 34, 1100, function(v){ subsEl.textContent = '+' + Math.round(v); });
+        }, 1800);
+
+        later(function(){
+          c4.classList.add('is-on');
+        }, 2550);
       }
-      if(reduce){ rchCard.classList.add('is-on'); dm.classList.add('is-on'); }
-      else { play4(); every(play4, 6800); }
+
+      if(reduce){
+        [c1, c2, c3, c4, phone].forEach(function(el){ el.classList.add('is-on'); });
+        readsEl.textContent = '4 820'; reachEl.textContent = '19 120';
+        lkEl.textContent = '342'; cmEl.textContent = '28'; rpEl.textContent = '64'; vwEl.textContent = '6 840';
+        subsEl.textContent = '+34';
+        if(path4) path4.style.strokeDashoffset = '0';
+      } else { play4(); every(play4, 7000); }
     }
 
-    // Scene 5: PR Editorial Spread — calm 6.8s cycle
+    // 5. PR И ГОЛОС В СМИ (~7.2s) — 3 шага слева + выделение цитаты + счётчик прочтений + входящий запрос
     if(id === '6'){
-      var b1 = root.querySelector('[data-s5-b1]'), b2 = root.querySelector('[data-s5-b2]');
-      var hl = root.querySelector('[data-s5-hl]'), rd = root.querySelector('[data-s5-rd]');
-      var reads = 14820, flip = 0;
+      var steps = root.querySelectorAll('[data-s5-st]');
+      var art = root.querySelector('[data-s5-art]');
+      var quote = root.querySelector('[data-s5-quote]');
+      var reads5 = root.querySelector('[data-s5-reads]');
+      var lead5 = root.querySelector('[data-s5-lead]');
+
+      function setStep(idx){
+        for(var i = 0; i < steps.length; i++){
+          steps[i].classList.toggle('is-on', i === idx);
+          steps[i].classList.toggle('is-done', i < idx);
+        }
+      }
       function play5(){
-        hl.classList.remove('is-on');
-        later(function(){ hl.classList.add('is-on'); }, 550);
-        flip = 1 - flip;
-        b1.classList.toggle('is-hi', flip === 0);
-        b2.classList.toggle('is-hi', flip === 1);
-        reads += 45;
-        rd.textContent = fmtNum(reads);
+        setStep(0);
+        art.classList.remove('is-on');
+        quote.classList.remove('is-hi');
+        lead5.classList.remove('is-on');
+        reads5.textContent = '0';
+
+        later(function(){ art.classList.add('is-on'); }, 220);
+        later(function(){
+          setStep(1);
+          quote.classList.add('is-hi');
+        }, 1450);
+        later(function(){
+          setStep(2);
+          animVal(0, 14950, 1650, function(v){ reads5.textContent = fmtNum(v); });
+        }, 2850);
+        later(function(){
+          lead5.classList.add('is-on');
+        }, 3950);
       }
-      if(reduce){ hl.classList.add('is-on'); }
-      else { play5(); every(play5, 6800); }
+
+      if(reduce){
+        setStep(2); art.classList.add('is-on'); quote.classList.add('is-hi'); lead5.classList.add('is-on');
+        reads5.textContent = '14 950';
+      } else { play5(); every(play5, 7200); }
     }
 
-    // Scene 6: Site & Brandbook — calm 6.8s cycle
+    // 6. САЙТ И БРЕНДБУК (~7.0s) — живой браузер без обрезаний + фото брендбука + перебор свотчей
     if(id === '2'){
-      var pg = root.querySelector('[data-s6-pg]');
-      var down = false;
-      if(!reduce){
-        later(function(){ down = true; pg.classList.add('is-sc'); }, 1400);
-        every(function(){ down = !down; pg.classList.toggle('is-sc', down); }, 3400);
+      var cta = root.querySelector('[data-s6-cta]');
+      var page = root.querySelector('[data-s6-page]');
+      var sws = root.querySelectorAll('[data-s6-sw] i');
+      var photo = root.querySelector('[data-s6-photo]');
+      var guide = root.querySelector('[data-s6-guide]');
+
+      function setSw(idx){
+        for(var i = 0; i < sws.length; i++) sws[i].classList.toggle('is-on', i === idx);
       }
+      function play6(){
+        cta.classList.remove('is-pulse');
+        page.classList.remove('is-float');
+        photo.classList.add('is-on');
+        guide.classList.add('is-on');
+        setSw(0);
+        later(function(){ setSw(1); page.classList.add('is-float'); }, 1100);
+        later(function(){ cta.classList.add('is-pulse'); setSw(2); }, 2300);
+        later(function(){ cta.classList.remove('is-pulse'); setSw(3); }, 3700);
+        later(function(){ page.classList.remove('is-float'); setSw(1); }, 5100);
+      }
+      if(reduce){ photo.classList.add('is-on'); guide.classList.add('is-on'); setSw(1); }
+      else { play6(); every(play6, 7000); }
     }
 
-    // Scene 7: Turnkey Dark 3D Command Hub — calm 6.8s rhythm
+    // 7. МАРКЕТИНГ ПОД КЛЮЧ (~7.2s) — 100% СВЕТЛАЯ ТЕМА! Поочерёдный импульс 5 каналов + счётчик 0 -> 59 + лента заявок
     if(id === '3'){
-      var items = [].slice.call(root.querySelectorAll('[data-s7-c]'));
-      var evs = [].slice.call(root.querySelectorAll('[data-s7-ev]'));
-      var num = root.querySelector('[data-s7-n]');
-      var idx = 0, total = 54;
-      if(!reduce){
-        every(function(){
-          items.forEach(function(e, i){ e.classList.toggle('is-hi', i === idx); });
-          evs.forEach(function(e, i){ e.classList.toggle('is-new', i === (idx % evs.length)); });
-          idx = (idx + 1) % items.length;
-          total = total >= 62 ? 54 : total + 1;
-          num.textContent = total;
-        }, 1650);
+      var chs = root.querySelectorAll('[data-s7-ch]');
+      var rails = root.querySelectorAll('[data-s7-rail]');
+      var evs = root.querySelectorAll('[data-s7-ev]');
+      var numEl = root.querySelector('[data-s7-num]');
+      var path7 = root.querySelector('[data-s7-path]');
+      var p7Len = path7 ? path7.getTotalLength() : 360;
+
+      function hiChannel(idx){
+        for(var i = 0; i < chs.length; i++){
+          chs[i].classList.toggle('is-hi', i === idx);
+          rails[i].classList.toggle('is-fire', i === idx);
+        }
       }
+      function play7(){
+        hiChannel(-1);
+        for(var j = 0; j < evs.length; j++) evs[j].classList.remove('is-on');
+        numEl.textContent = '0';
+        if(path7){ path7.style.strokeDasharray = p7Len; path7.style.strokeDashoffset = p7Len; }
+
+        later(function(){
+          animVal(0, 1, 2400, function(v){
+            numEl.textContent = String(Math.round(v * 59));
+            if(path7) path7.style.strokeDashoffset = (p7Len * (1 - v)).toFixed(1);
+          });
+        }, 250);
+
+        [0, 1, 2, 3, 4].forEach(function(idx){
+          later(function(){ hiChannel(idx); }, 350 + idx * 1050);
+        });
+        later(function(){ evs[0].classList.add('is-on'); }, 900);
+        later(function(){ evs[1].classList.add('is-on'); }, 2050);
+        later(function(){ evs[2].classList.add('is-on'); }, 3200);
+      }
+
+      if(reduce){
+        hiChannel(2);
+        for(var k = 0; k < evs.length; k++) evs[k].classList.add('is-on');
+        numEl.textContent = '59';
+        if(path7) path7.style.strokeDashoffset = '0';
+      } else { play7(); every(play7, 7200); }
     }
   }
 
   function fitAll(){
-    var nodes = document.querySelectorAll('.v7-scene');
+    var nodes = document.querySelectorAll('.v7-scene[data-v7]');
     for(var i = 0; i < nodes.length; i++){
-      var sc = nodes[i], st = sc.querySelector('.v7-stage');
+      var el = nodes[i], st = el.querySelector('.v7-stage');
       if(!st) continue;
-      var cw = sc.clientWidth, ch = sc.clientHeight;
+      var id = el.getAttribute('data-v7');
+      var sz = STAGE_SIZES[id] || [600, 400];
+      var W = sz[0], H = sz[1];
+      var cw = el.clientWidth, ch = el.clientHeight;
       if(!cw || !ch) continue;
+      st.style.width = W + 'px';
+      st.style.height = H + 'px';
       var s = Math.min(cw / W, ch / H);
       st.style.transform = 'translate(' + (-W * s / 2).toFixed(2) + 'px,' + (-H * s / 2).toFixed(2) + 'px) scale(' + s.toFixed(4) + ')';
     }
@@ -381,8 +664,9 @@
     var nodes = document.querySelectorAll('.v7-scene[data-v7]');
     for(var i = 0; i < nodes.length; i++){
       var el = nodes[i];
-      if(el._v8Mounted) continue;
-      el._v8Mounted = true;
+      if(el._v9Mounted) continue;
+      el._v9Mounted = true;
+      el.classList.remove('is-dark');
       var id = el.getAttribute('data-v7');
       var tpl = TEMPLATES[id];
       if(!tpl) continue;
@@ -409,7 +693,6 @@
     fitAll();
   }
 
-  // Restart a specific scene cleanly from t=0 when user selects its tab!
   function restartPanel(panel){
     if(!panel) return;
     var el = panel.querySelector('.v7-scene[data-v7]');

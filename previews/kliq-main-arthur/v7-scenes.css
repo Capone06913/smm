@@ -580,90 +580,220 @@
 .v9-s5-lead p { margin: 0; font-size: 11.5px; line-height: 1.35; color: #4A4D55; }
 
 /* ==========================================================================
-   SCENE 6 · САЙТ И БРЕНДБУК (820x380) — Zero Clipped Text + Luxury Brandbook
+   SCENE 6 · САЙТ ПОД КЛЮЧ (820x380) — Desktop Browser + Adaptive Mobile Phone
    ========================================================================== */
-.v9-s6-grid {
+.v10-s6-grid {
   position: absolute; inset: 14px;
-  display: grid; grid-template-columns: 454px 1fr; gap: 14px; align-items: stretch;
+  display: grid; grid-template-columns: 528px 1fr; gap: 16px; align-items: stretch;
 }
-.v9-s6-browser { display: flex; flex-direction: column; overflow: hidden; }
-.v9-s6-btop {
-  height: 36px; padding: 0 13px; background: #FAF8F5;
-  border-bottom: 1px solid rgba(20, 20, 19, .07);
+.v10-s6-browser { display: flex; flex-direction: column; overflow: hidden; }
+.v10-s6-btop {
+  height: 34px; padding: 0 13px; background: #FAF8F5;
+  border-bottom: 1px solid rgba(20, 20, 19, .065);
   display: flex; align-items: center; gap: 10px; flex-shrink: 0;
 }
-.v9-s6-dots { display: flex; gap: 5px; }
-.v9-s6-dots i { width: 8px; height: 8px; border-radius: 50%; background: #E1DCD3; display: block; }
-.v9-s6-url {
-  flex: 1; height: 23px; border-radius: 7px; background: #FFFFFF;
-  border: 1px solid rgba(20, 20, 19, .08); padding: 0 10px;
+.v10-s6-dots { display: flex; gap: 5px; }
+.v10-s6-dots i { width: 8px; height: 8px; border-radius: 50%; background: #E1DCD3; display: block; }
+.v10-s6-url {
+  flex: 1; height: 22px; border-radius: 7px; background: #FFFFFF;
+  border: 1px solid rgba(20, 20, 19, .075); padding: 0 10px;
   display: flex; align-items: center; gap: 6px;
   font: 600 11px/1 'Inter', sans-serif; color: #55585F;
 }
-.v9-s6-page {
+.v10-s6-page {
   flex: 1; padding: 13px 16px 14px; background: #FFFFFF;
   display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
-  transition: transform 1.2s cubic-bezier(.22, 1, .36, 1);
+  transition: transform 1s cubic-bezier(.22, 1, .36, 1);
 }
-.v9-s6-page.is-float { transform: translateY(-3px); }
-.v9-s6-nav { display: flex; align-items: center; justify-content: space-between; }
-.v9-s6-logo { display: flex; align-items: center; gap: 7px; font: 900 11.5px/1 'Montserrat', sans-serif; color: #141413; letter-spacing: .02em; }
-.v9-s6-logo i { width: 16px; height: 16px; border-radius: 5px; background: #FF5400; display: block; }
-.v9-s6-links { display: flex; gap: 13px; font-size: 11px; font-weight: 600; color: #6B6E75; }
+.v10-s6-page.is-float { transform: translateY(-2.5px); }
+.v10-s6-nav { display: flex; align-items: center; justify-content: space-between; }
+.v10-s6-logo { display: flex; align-items: center; gap: 7px; font: 900 11.5px/1 'Montserrat', sans-serif; color: #141413; letter-spacing: .02em; }
+.v10-s6-logo i { width: 16px; height: 16px; border-radius: 5px; background: #FF5400; display: block; }
+.v10-s6-links { display: flex; gap: 14px; font-size: 11px; font-weight: 600; color: #6B6E75; }
 
-.v9-s6-hero {
-  display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 13px; align-items: center;
-  padding: 13px 14px; border-radius: 13px;
-  background: linear-gradient(135deg, #FAF7F2 0%, #F2EBE0 100%);
-  border: 1px solid rgba(20, 20, 19, .05);
+.v10-s6-hero {
+  display: grid; grid-template-columns: 1.28fr 0.85fr; gap: 14px; align-items: center;
+  padding: 14px 15px; border-radius: 14px;
+  background: linear-gradient(135deg, #FBF7F2 0%, #F2E8DC 100%);
+  border: 1px solid rgba(20, 20, 19, .045);
 }
-.v9-s6-hcopy h4 { margin: 0 0 6px; font: 900 15.5px/1.2 'Montserrat', sans-serif; letter-spacing: -.02em; color: #141413; }
-.v9-s6-hcopy p { margin: 0 0 11px; font-size: 11.5px; line-height: 1.35; color: #55585F; }
-.v9-s6-cta {
-  display: inline-block; padding: 8px 13px; border-radius: 9px;
+.v10-s6-hcopy h4 { margin: 0 0 6px; font: 900 16px/1.2 'Montserrat', sans-serif; letter-spacing: -.02em; color: #141413; }
+.v10-s6-hcopy p { margin: 0 0 12px; font-size: 11.5px; line-height: 1.38; color: #55585F; }
+.v10-s6-cta {
+  display: inline-block; padding: 8px 14px; border-radius: 10px;
   background: #FF5400; color: #fff; font: 700 11.5px/1 'Montserrat', sans-serif;
-  box-shadow: 0 8px 18px -8px rgba(255, 84, 0, .6);
+  box-shadow: 0 8px 18px -8px rgba(255, 84, 0, .58);
   transition: transform .3s ease, box-shadow .3s ease;
 }
-.v9-s6-cta.is-pulse { transform: scale(1.05); box-shadow: 0 12px 24px -6px rgba(255, 84, 0, .72); }
-.v9-s6-himg { height: 120px; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 22px -10px rgba(20, 20, 19, .24); }
-.v9-s6-himg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.v10-s6-cta.is-pulse { transform: scale(1.05); box-shadow: 0 12px 24px -6px rgba(255, 84, 0, .72); }
+.v10-s6-himg { height: 126px; border-radius: 11px; overflow: hidden; box-shadow: 0 10px 22px -10px rgba(20, 20, 19, .22); }
+.v10-s6-himg img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-.v9-s6-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.v9-s6-mini {
-  padding: 11px 12px; border-radius: 11px; background: #FAF9F6;
-  border: 1px solid rgba(20, 20, 19, .07);
+.v10-s6-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.v10-s6-mini {
+  padding: 10px 13px; border-radius: 12px; background: #FAF9F6;
+  border: 1px solid rgba(20, 20, 19, .065);
 }
-.v9-s6-mini b { display: block; font: 800 12.5px/1.2 'Montserrat', sans-serif; color: #141413; margin-bottom: 3px; }
-.v9-s6-mini span { display: block; font-size: 11px; line-height: 1.25; color: #6B6E75; }
+.v10-s6-mini b { display: block; font: 800 12.5px/1.2 'Montserrat', sans-serif; color: #141413; margin-bottom: 3px; }
+.v10-s6-mini span { display: block; font-size: 11px; line-height: 1.25; color: #6B6E75; }
 
-.v9-s6-side { display: flex; flex-direction: column; gap: 12px; }
-.v9-s6-photo {
-  position: relative; flex: 1; padding: 7px; overflow: hidden;
+/* Right Mobile Phone Column */
+.v10-s6-mobcol {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 10px;
+}
+.v10-s6-phone {
+  position: relative; width: 186px; flex: 1; border-radius: 26px; padding: 8px;
+  background: linear-gradient(160deg, #272624 0%, #161514 100%);
+  box-shadow: 0 18px 36px -14px rgba(20, 20, 19, .34), inset 0 0 0 1px rgba(255,255,255,.12);
+  display: flex; flex-direction: column;
+  transition: transform .8s cubic-bezier(.22, 1, .36, 1);
+}
+.v10-s6-phone.is-lift { transform: translateY(-4px); }
+.v10-s6-pscr {
+  flex: 1; border-radius: 19px; background: #FFFFFF; overflow: hidden;
+  display: flex; flex-direction: column; padding: 8px 10px 10px; gap: 7px;
+}
+.v10-s6-notch { width: 52px; height: 11px; border-radius: 99px; background: #181716; margin: 0 auto 2px; flex-shrink: 0; }
+.v10-s6-mhd { display: flex; align-items: center; justify-content: space-between; }
+.v10-s6-mlogo { display: flex; align-items: center; gap: 5px; font: 900 9.5px/1 'Montserrat', sans-serif; color: #141413; }
+.v10-s6-mlogo i { width: 10px; height: 10px; border-radius: 3px; background: #FF5400; display: block; }
+.v10-s6-mbur { display: flex; flex-direction: column; gap: 2.5px; }
+.v10-s6-mbur i { width: 12px; height: 1.5px; background: #141413; border-radius: 2px; display: block; }
+.v10-s6-mimg { height: 96px; border-radius: 10px; overflow: hidden; flex-shrink: 0; }
+.v10-s6-mimg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.v10-s6-mttl { font: 900 12px/1.18 'Montserrat', sans-serif; color: #141413; letter-spacing: -.02em; }
+.v10-s6-msub { font-size: 9.5px; line-height: 1.3; color: #6B6E75; }
+.v10-s6-mcta {
+  margin-top: auto; text-align: center; padding: 7px 10px; border-radius: 9px;
+  background: #FF5400; color: #fff; font: 700 10.5px/1 'Montserrat', sans-serif;
+  transition: transform .3s ease;
+}
+.v10-s6-mcta.is-pulse { transform: scale(1.04); }
+
+.v10-s6-toast {
+  position: absolute; left: -14px; right: -14px; bottom: 44px; z-index: 4;
+  padding: 9px 12px; border-radius: 13px;
+  background: rgba(255, 255, 255, .96); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid rgba(21, 128, 61, .22);
+  box-shadow: 0 14px 28px -10px rgba(20, 20, 19, .24);
+  display: flex; align-items: center; gap: 8px;
+  transform: translateY(14px) scale(.94); opacity: 0;
+  transition: transform .55s cubic-bezier(.22, 1, .36, 1), opacity .4s ease;
+}
+.v10-s6-toast.is-on { transform: translateY(0) scale(1); opacity: 1; }
+.v10-s6-tchk {
+  width: 22px; height: 22px; border-radius: 50%; background: #DCFCE7; color: #15803D;
+  display: flex; align-items: center; justify-content: center; font: 800 11px/1 'Montserrat', sans-serif; flex-shrink: 0;
+}
+.v10-s6-ttxt b { display: block; font: 800 11px/1.15 'Montserrat', sans-serif; color: #141413; }
+.v10-s6-ttxt span { display: block; font-size: 10px; color: #6B6E75; margin-top: 1px; }
+
+.v10-s6-badge {
+  width: 100%; text-align: center; padding: 8px 10px; border-radius: 11px;
+  background: #FAF8F5; border: 1px solid rgba(20, 20, 19, .07);
+  font: 700 11px/1 'Montserrat', sans-serif; color: #141413; flex-shrink: 0;
+}
+
+/* ==========================================================================
+   SCENE 8 · БРЕНДБУК (820x380) — Crystal-Clear Studio Brand Identity Showcase
+   ========================================================================== */
+.v10-s8-grid {
+  position: absolute; inset: 14px;
+  display: grid; grid-template-columns: 304px 1fr; gap: 14px; align-items: stretch;
+}
+.v10-s8-rules {
+  padding: 12px 13px; display: flex; flex-direction: column; justify-content: space-between; gap: 7px; overflow: hidden;
+}
+.v10-s8-rhd { display: flex; align-items: center; justify-content: space-between; }
+.v10-s8-rhd b { font: 800 13px/1 'Montserrat', sans-serif; color: #141413; letter-spacing: -.015em; }
+.v10-s8-rhd span {
+  font: 700 10px/1 'Montserrat', sans-serif; color: #9A4E31; background: #F5EAE1;
+  padding: 4px 8px; border-radius: 7px;
+}
+.v10-s8-blk {
+  padding: 8.5px 11px; border-radius: 12px; background: #FAF8F5;
+  border: 1px solid rgba(20, 20, 19, .065);
+  transition: border-color .35s ease, background .35s ease, box-shadow .35s ease, transform .35s ease;
+}
+.v10-s8-blk.is-on {
+  background: #FFFFFF;
+  border-color: rgba(182, 110, 80, .52);
+  box-shadow: 0 10px 24px -12px rgba(154, 78, 49, .26);
+  transform: translateX(2px);
+}
+.v10-s8-row { display: flex; align-items: center; gap: 11px; }
+.v10-s8-markbox {
+  width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
+  background: #FFFFFF; border: 1px solid rgba(20, 20, 19, .08);
+  background-image:
+    linear-gradient(to right, rgba(20,20,19,.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20,20,19,.045) 1px, transparent 1px);
+  background-size: 13px 13px;
+  display: flex; align-items: center; justify-content: center;
+}
+.v10-s8-btxt b { display: block; font: 800 12.5px/1.2 'Montserrat', sans-serif; color: #141413; margin-bottom: 2px; }
+.v10-s8-btxt span { display: block; font-size: 11px; line-height: 1.3; color: #6B6E75; }
+
+.v10-s8-palhd { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
+.v10-s8-palhd b { font: 800 12.5px/1 'Montserrat', sans-serif; color: #141413; }
+.v10-s8-palhd span { font-size: 10.5px; color: #6B6E75; }
+.v10-s8-sws { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+.v10-s8-sw {
+  height: 28px; border-radius: 8px; border: 1px solid rgba(20, 20, 19, .1);
+  transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), box-shadow .35s ease;
+}
+.v10-s8-sw.is-hi { transform: translateY(-3px) scale(1.08); box-shadow: 0 7px 14px -5px rgba(20, 20, 19, .3); }
+
+.v10-s8-aa {
+  width: 44px; height: 42px; border-radius: 10px; flex-shrink: 0;
+  background: #FFFFFF; border: 1px solid rgba(20, 20, 19, .08);
+  display: flex; align-items: center; justify-content: center;
+  font: 900 24px/1 'Montserrat', sans-serif; letter-spacing: -.04em; color: #141413;
+}
+
+/* Right Editorial Showcase Column */
+.v10-s8-right { display: flex; flex-direction: column; gap: 9px; min-height: 0; height: 100%; }
+.v10-s8-photo {
+  position: relative; flex: 1; min-height: 0; padding: 6px; overflow: hidden;
   display: flex; flex-direction: column;
 }
-.v9-s6-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 11px; display: block; }
-.v9-s6-cap {
-  position: absolute; left: 16px; bottom: 16px; padding: 6px 11px; border-radius: 9px;
-  background: rgba(255, 255, 255, .92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, .8);
-  font: 700 11px/1 'Montserrat', sans-serif; color: #141413;
+.v10-s8-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: block; }
+.v10-s8-ptop {
+  position: absolute; left: 16px; top: 16px;
+  padding: 6px 11px; border-radius: 99px;
+  background: rgba(255, 255, 255, .92); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, .85);
+  font: 800 11px/1 'Montserrat', sans-serif; color: #141413;
   box-shadow: 0 6px 16px -6px rgba(20, 20, 19, .22);
 }
-.v9-s6-guide {
-  height: 98px; padding: 12px 15px; display: flex; align-items: center; gap: 15px; flex-shrink: 0;
+.v10-s8-tags {
+  position: absolute; left: 16px; right: 16px; bottom: 15px;
+  display: flex; align-items: center; gap: 7px; flex-wrap: nowrap;
 }
-.v9-s6-typo { padding-right: 14px; border-right: 1px solid rgba(20, 20, 19, .08); }
-.v9-s6-typo b { display: block; font: 900 28px/1 'Montserrat', sans-serif; letter-spacing: -.04em; color: #141413; }
-.v9-s6-typo span { display: block; font-size: 10.5px; color: #6B6E75; font-weight: 600; margin-top: 3px; }
-.v9-s6-pal { flex: 1; display: flex; flex-direction: column; gap: 9px; }
-.v9-s6-sw { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
-.v9-s6-sw i {
-  height: 28px; border-radius: 8px; display: block; border: 1px solid rgba(20, 20, 19, .1);
-  transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), box-shadow .3s ease;
+.v10-s8-tag {
+  padding: 6px 10px; border-radius: 9px;
+  background: rgba(255, 255, 255, .9); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border: 1px solid rgba(20, 20, 19, .08);
+  font: 700 10.5px/1 'Montserrat', sans-serif; color: #262523;
+  box-shadow: 0 6px 14px -6px rgba(20, 20, 19, .22);
+  white-space: nowrap;
+  transition: background .3s ease, color .3s ease, transform .3s ease, border-color .3s ease;
 }
-.v9-s6-sw i.is-on { transform: translateY(-3px) scale(1.08); box-shadow: 0 6px 14px -4px rgba(20, 20, 19, .32); }
-.v9-s6-ok { font: 700 11px/1 'Montserrat', sans-serif; color: #15803D; }
+.v10-s8-tag.is-on {
+  background: #1C1B19; color: #FFFFFF; border-color: #1C1B19;
+  transform: translateY(-2px);
+}
+
+.v10-s8-res {
+  padding: 11px 14px; display: flex; flex-direction: column; gap: 4px; flex-shrink: 0;
+}
+.v10-s8-reshd { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.v10-s8-reshd b { font: 800 14.5px/1.15 'Montserrat', sans-serif; color: #141413; letter-spacing: -.015em; }
+.v10-s8-ok {
+  padding: 5px 10px; border-radius: 8px; background: #DCFCE7; color: #15803D;
+  font: 700 10.5px/1 'Montserrat', sans-serif; white-space: nowrap;
+}
+.v10-s8-res p { margin: 0; font-size: 11.5px; line-height: 1.38; color: #55585F; }
 
 /* ==========================================================================
    SCENE 7 · МАРКЕТИНГ ПОД КЛЮЧ (820x380) — 100% LIGHT STUDIO HUB
@@ -758,3 +888,8 @@
 .v9-s7-ev b { font: 700 12px/1 'Montserrat', sans-serif; color: #141413; }
 .v9-s7-ev em { font-style: normal; color: #55585F; flex: 1; }
 .v9-s7-ev span:last-child { font-size: 11px; color: #8A8D95; font-variant-numeric: tabular-nums; }
+
+/* V10 Avito chat & badge fit polish */
+.v7-s3-msgs { gap: 6px !important; }
+.v7-msg { padding: 7px 10px !important; font-size: 11px !important; line-height: 1.3 !important; }
+.v8-s3-ok { font-size: 10px !important; padding: 6px 8px !important; white-space: nowrap !important; }

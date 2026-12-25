@@ -152,7 +152,7 @@
       var m = K.mobile();
       if(!m){
         /* V11: строго синхронно со змейкой по всей длине блока (0.02 -> 0.96) */
-        return clamp((p - 0.02) / 0.88);
+        return clamp((p - 0.02) / 0.70);
       }
       var T = T_M, u = p*RUN_M;
       while(ph < T.length && u > T[ph] + 6) ph++;

@@ -62,7 +62,7 @@
     var th;
     if(!K.mobile() && run > 80){
       th = [];
-      for(var k = 0; k < N; k++) th.push(run * (0.08 + (N > 1 ? k / (N - 1) : 0) * 0.76));
+      for(var k = 0; k < N; k++) th.push(run * (0.04 + (N > 1 ? k / (N - 1) : 0) * 0.66));
     } else {
       th = K.mobile() ? T_M : T_D;
     }

@@ -17,7 +17,7 @@
         var run = sec.getBoundingClientRect().height - (innerHeight - hdr());
         if(run > 80 && baseT && baseT.length){
           var n = baseT.length, out = [];
-          for(var k = 0; k < n; k++) out.push(run * (0.06 + (n > 1 ? k / (n - 1) : 0) * 0.78));
+          for(var k = 0; k < n; k++) out.push(run * (0.04 + (n > 1 ? k / (n - 1) : 0) * 0.66));
           return out;
         }
       }

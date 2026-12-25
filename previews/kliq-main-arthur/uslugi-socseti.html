@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="assets/cursor.svg" type="image/svg+xml">
 <title>Соцсети под ключ в ритме 7/0 · KLIQ («КЛИК»)</title>
-<meta name="description" content="Ежедневное ведение ВКонтакте, Telegram, MAX, Одноклассников и SEO-статьи в Дзене с прозрачным расчётом цены и проверкой по 38-ФЗ.">
+<meta name="description" content="Ежедневное ведение ВКонтакте, VC.ru, MAX, Одноклассников и экспертных статей в Яндекс Дзене с прозрачным расчётом цены и проверкой каждого текста по 38-ФЗ.">
 <style>
 @font-face{font-family:'Montserrat';src:url('assets/fonts/montserrat.woff2') format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:'Inter';src:url('assets/fonts/inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
@@ -19,17 +19,20 @@
   --mut:#6E6A63;
   --or:#FF4D00;
   --or-hover:#E64500;
-  --or-soft:rgba(255,77,0,.085);
+  --or-soft:rgba(255,77,0,.08);
   --bl:#0047FF;
-  --bl-soft:rgba(0,71,255,.07);
+  --bl-soft:rgba(0,71,255,.065);
+  --ok:#15803D;
+  --ok-soft:rgba(21,128,61,.10);
   --line:rgba(18,17,16,.10);
   --line2:rgba(18,17,16,.18);
-  --rad:22px;
-  --rad-m:16px;
-  --rad-s:12px;
-  --sh:0 22px 56px rgba(18,17,16,.065);
-  --sh-sm:0 8px 24px rgba(18,17,16,.045);
+  --rad:20px;
+  --rad-m:14px;
+  --rad-s:11px;
+  --sh:0 18px 48px rgba(18,17,16,.065);
+  --sh-sm:0 6px 20px rgba(18,17,16,.045);
   --ease:cubic-bezier(.22,1,.36,1);
+  --hdr-h:68px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:clip}
@@ -37,7 +40,7 @@ body{
   margin:0;
   background:var(--bg);
   color:var(--ink);
-  font:400 clamp(17px,1.18vw,19px)/1.54 'Inter',system-ui,-apple-system,sans-serif;
+  font:400 clamp(15.5px,1.08vw,17.5px)/1.48 'Inter',system-ui,-apple-system,sans-serif;
   -webkit-font-smoothing:antialiased;
   overflow-x:clip;
 }
@@ -50,13 +53,13 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
   width:100%;
   max-width:min(1680px,94vw);
   margin:0 auto;
-  padding-inline:clamp(20px,3vw,48px);
+  padding-inline:clamp(18px,2.8vw,44px);
 }
 
 /* ================= HEADER ================= */
 .hdr{
   position:sticky;top:0;z-index:80;
-  background:rgba(250,246,240,.92);
+  background:rgba(250,246,240,.94);
   backdrop-filter:blur(18px);
   border-bottom:1px solid var(--line);
 }
@@ -66,668 +69,659 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 }
 .hdr-in{
   display:flex;align-items:center;justify-content:space-between;
-  gap:20px;height:74px;
+  gap:20px;height:var(--hdr-h);
 }
 .logo{display:inline-flex;align-items:center;gap:10px;flex-shrink:0}
-.logo .bb{height:30px;width:auto}
-.nav{display:flex;align-items:center;gap:clamp(18px,2.2vw,34px);font-size:15.5px;font-weight:500;color:var(--ink2)}
+.logo .bb{height:28px;width:auto}
+.nav{display:flex;align-items:center;gap:clamp(18px,2.2vw,32px);font-size:15px;font-weight:500;color:var(--ink2)}
 .nav a,.dd-b{transition:color .18s var(--ease)}
 .nav a:hover,.dd-b:hover{color:var(--or)}
 .dd{position:relative}
 .dd-b{display:inline-flex;align-items:center;gap:6px;padding:8px 0}
 .dd-b::after{content:'';width:6px;height:6px;border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s var(--ease)}
 .hdr.mega-open .dd-b::after{transform:rotate(-135deg) translateY(-1px)}
-.tools{display:flex;align-items:center;gap:18px}
-.tl{font-size:15px;font-weight:600;color:var(--ink2);transition:color .18s}
+.tools{display:flex;align-items:center;gap:16px}
+.tl{font-size:14.5px;font-weight:600;color:var(--ink2);transition:color .18s}
 .tl:hover{color:var(--or)}
 .btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:10px;
-  padding:13px 24px;border-radius:12px;font-weight:700;font-size:15.5px;
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:11px 22px;border-radius:11px;font-weight:700;font-size:15px;
   transition:transform .2s var(--ease),background .2s,box-shadow .2s,border-color .2s;
   white-space:nowrap;
 }
-.btn.or{background:var(--or);color:#fff;box-shadow:0 10px 26px rgba(255,77,0,.22)}
-.btn.or:hover{background:var(--or-hover);transform:translateY(-2px);box-shadow:0 14px 32px rgba(255,77,0,.28)}
-.btn.lg{padding:17px 30px;font-size:17px;border-radius:14px}
-.btn.ghost{background:var(--w);border:1px solid var(--line2);color:var(--ink)}
-.btn.ghost:hover{border-color:var(--ink);transform:translateY(-2px)}
-.mob-tog{display:none;width:44px;height:44px;border-radius:11px;border:1px solid var(--line2);background:var(--w);align-items:center;justify-content:center}
+.btn.or{background:var(--or);color:#fff;box-shadow:0 8px 22px rgba(255,77,0,.22)}
+.btn.or:hover{background:var(--or-hover);transform:translateY(-2px);box-shadow:0 12px 28px rgba(255,77,0,.28)}
+.btn.lg{padding:14px 26px;font-size:16px;border-radius:13px}
+.mob-tog{display:none;width:42px;height:42px;border-radius:10px;border:1px solid var(--line2);background:var(--w);align-items:center;justify-content:center}
 
 /* MEGA MENU */
 .mega{
   position:absolute;left:0;right:0;top:100%;
-  background:rgba(255,255,255,.98);backdrop-filter:blur(20px);
-  border-bottom:1px solid var(--line);box-shadow:0 26px 60px rgba(18,17,16,.10);
-  padding:26px 0 30px;
+  background:var(--w);border-bottom:1px solid var(--line);
+  box-shadow:0 28px 64px rgba(18,17,16,.12);
+  padding:22px 0 26px;
   opacity:0;pointer-events:none;transform:translateY(-8px);
   transition:opacity .22s var(--ease),transform .22s var(--ease);
 }
-.hdr.mega-open .mega{opacity:1;pointer-events:auto;transform:none}
-.mk-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.hdr.mega-open .mega{opacity:1;pointer-events:auto;transform:translateY(0)}
+.mk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .mk-i{
-  display:flex;align-items:center;gap:14px;padding:15px 16px;
-  border-radius:14px;border:1px solid var(--line);background:var(--bg);
+  display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:13px;
+  border:1px solid var(--line);background:var(--bg);
   transition:border-color .18s,background .18s,transform .18s var(--ease);
 }
-.mk-i:hover,.mk-i.is-cur{background:var(--w);border-color:var(--or);transform:translateY(-2px)}
-.mk-ib{
-  width:40px;height:40px;border-radius:11px;background:var(--w);border:1px solid var(--line);
-  display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--ink);
-}
-.mk-i.is-cur .mk-ib,.mk-i:hover .mk-ib{background:var(--or);color:#fff;border-color:var(--or)}
-.mk-tx{min-width:0;flex:1}
-.mk-tx b{display:block;font-size:15px;font-weight:700;line-height:1.25}
-.mk-tx span{display:block;font-size:13px;color:var(--mut);margin-top:2px}
-.mk-ar{color:var(--mut);font-weight:700;transition:transform .18s}
-.mk-i:hover .mk-ar{color:var(--or);transform:translateX(3px)}
+.mk-i:hover{border-color:var(--or);background:var(--w);transform:translateY(-2px)}
+.mk-i.is-cur{border-color:var(--or);background:#FFF6F1}
+.mk-ib{width:36px;height:36px;border-radius:10px;background:var(--w);border:1px solid var(--line);display:grid;place-items:center;flex-shrink:0;color:var(--ink)}
+.mk-i.is-cur .mk-ib{background:var(--or);border-color:var(--or);color:#fff}
+.mk-tx b{display:block;font-size:14px;font-weight:700;line-height:1.25}
+.mk-tx span{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
+.mk-ar{margin-left:auto;color:var(--mut);font-weight:700}
 
-/* ================= FULL-SCREEN SECTION ARCHITECTURE ================= */
+/* ================= ONE-SCREEN SECTIONS (NO CLIPPING!) ================= */
 .scr{
-  min-height:92vh;
-  display:flex;flex-direction:column;justify-content:center;
-  padding-block:clamp(34px,3.8vh,62px);
   position:relative;
-  scroll-margin-top:74px;
+  scroll-margin-top:var(--hdr-h);
+  padding-block:clamp(22px,2.8vh,38px);
+  border-bottom:1px solid var(--line);
 }
-.scr.scr-hero{
-  min-height:calc(100vh - 74px);
-  padding-top:clamp(18px,2vh,32px);
-  padding-bottom:clamp(26px,3vh,44px);
-}
-.scr-alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.scr-alt{background:var(--bg2)}
 
-/* TYPOGRAPHY */
-.eyebrow{
-  display:inline-flex;align-items:center;gap:12px;
-  font:700 12.5px/1 'Montserrat',sans-serif;
-  letter-spacing:.14em;text-transform:uppercase;color:var(--mut);
-  margin-bottom:14px;
-}
-.eyebrow::before{content:'';width:28px;height:2.5px;background:var(--or);display:block}
-h1,h2,h3{margin:0;font-family:'Montserrat',sans-serif;color:var(--ink)}
-h1{
-  font-size:clamp(48px,4.35vw,76px);
-  font-weight:900;line-height:1.01;letter-spacing:-.036em;
-  text-wrap:balance;
-}
-h2{
-  font-size:clamp(36px,3.25vw,56px);
-  font-weight:900;line-height:1.05;letter-spacing:-.032em;
-  text-wrap:balance;
-}
-h3{font-size:clamp(21px,1.55vw,27px);font-weight:800;line-height:1.18;letter-spacing:-.02em}
+h1,h2,h3{font-family:'Montserrat',sans-serif;letter-spacing:-.028em;margin:0;color:var(--ink)}
+h1{font-weight:900;font-size:clamp(32px,3.6vw,56px);line-height:1.05}
+h2{font-weight:900;font-size:clamp(26px,2.6vw,42px);line-height:1.08}
+h3{font-weight:800;font-size:clamp(17px,1.25vw,21px);line-height:1.22}
 .hl{color:var(--or)}
-.hl-bl{color:var(--bl)}
-.lead{
-  margin:14px 0 0;color:var(--ink2);
-  font-size:clamp(17px,1.15vw,20px);line-height:1.5;max-width:60ch;
-}
+.lead{font-size:clamp(15px,1.08vw,17.5px);color:var(--ink2);line-height:1.48;margin:8px 0 0;max-width:740px}
 
-/* ================= SCREEN 1: HERO + CONFIGURATOR ================= */
+/* SCROLL REVEAL */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.rv.is-in{opacity:1;transform:none}
+
+/* ================= SCREEN 1: HERO + CONFIGURATOR + LIVE CANVAS ================= */
+.scr-hero{padding-block:clamp(12px,1.5vh,20px)}
 .hero-top{
-  display:grid;
-  grid-template-columns:minmax(0,1.45fr) minmax(0,.95fr);
-  gap:clamp(24px,3vw,48px);
-  align-items:end;
-  margin-bottom:clamp(18px,2.2vh,28px);
+  display:flex;align-items:flex-end;justify-content:space-between;
+  gap:20px;flex-wrap:wrap;margin-bottom:clamp(10px,1.2vh,16px);
 }
-.hero-facts{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:0;border-top:1px solid var(--line2);padding-top:18px;
-}
-.hf{padding-right:18px;border-right:1px solid var(--line)}
-.hf:last-child{padding-right:0;border-right:0}
-.hf:not(:first-child){padding-left:18px}
-.hf b{
-  display:block;font-family:'Montserrat',sans-serif;
-  font-size:clamp(24px,2.1vw,34px);font-weight:900;letter-spacing:-.03em;
-  line-height:1.05;color:var(--ink);font-variant-numeric:tabular-nums;
-}
+.hero-facts{display:flex;gap:clamp(18px,2.4vw,38px);flex-wrap:wrap;align-items:flex-end}
+.hf{border-left:2px solid var(--line2);padding-left:14px}
+.hf b{display:block;font-family:'Montserrat',sans-serif;font-weight:900;font-size:clamp(22px,2vw,30px);line-height:1.05;letter-spacing:-.03em}
 .hf b em{font-style:normal;color:var(--or)}
-.hf span{display:block;font-size:13.5px;color:var(--mut);margin-top:5px;line-height:1.35}
+.hf span{display:block;font-size:13px;color:var(--mut);margin-top:3px;font-weight:500}
 
-/* WIDE 2-COL CONFIGURATOR */
 .cfg{
   display:grid;
-  grid-template-columns:1.05fr 1.15fr;
-  gap:clamp(22px,2.4vw,38px);
+  grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);
+  gap:clamp(16px,1.8vw,26px);
   align-items:stretch;
 }
 .cfg-card{
   background:var(--w);
   border:1px solid var(--line);
   border-radius:var(--rad);
-  padding:clamp(18px,1.7vw,26px);
+  padding:clamp(14px,1.4vw,20px);
   box-shadow:var(--sh);
   display:flex;flex-direction:column;justify-content:space-between;
 }
-.cfg-grp{margin-bottom:15px}
-.cfg-grp:last-child{margin-bottom:0}
+.cfg-grp{margin-bottom:10px}
+.cfg-grp:last-of-type{margin-bottom:0}
 .cfg-lbl{
   display:flex;align-items:baseline;justify-content:space-between;gap:12px;
-  margin-bottom:11px;
+  margin-bottom:8px;
 }
-.cfg-lbl b{
-  font-family:'Montserrat',sans-serif;font-size:14px;font-weight:800;
-  letter-spacing:.06em;text-transform:uppercase;color:var(--ink);
-}
-.cfg-lbl span{font-size:14px;color:var(--mut);font-weight:500}
+.cfg-lbl b{font-family:'Montserrat',sans-serif;font-weight:800;font-size:14px;color:var(--ink)}
+.cfg-lbl span{font-size:12.5px;color:var(--mut);font-weight:500}
 
-/* PLATFORM TILES */
-.pl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .pl-btn{
-  display:flex;align-items:center;gap:12px;
-  padding:10px 13px;border-radius:var(--rad-s);
+  position:relative;display:flex;align-items:center;gap:10px;
+  padding:9px 12px;border-radius:var(--rad-s);
   border:1.5px solid var(--line);background:var(--bg);
-  text-align:left;transition:border-color .18s,background .18s,transform .18s var(--ease),box-shadow .18s;
+  text-align:left;transition:border-color .18s,background .18s,transform .16s var(--ease),box-shadow .18s;
 }
 .pl-btn:hover{border-color:var(--line2);background:var(--w);transform:translateY(-1px)}
-.pl-btn.is-on{
-  border-color:var(--or);background:var(--w);
-  box-shadow:0 8px 22px rgba(255,77,0,.11);
-}
-.pl-btn.pl-wide{grid-column:1 / -1;justify-content:space-between}
-.pl-main{display:flex;align-items:center;gap:12px;min-width:0}
-.pl-ic{width:28px;height:28px;border-radius:7px;object-fit:contain;flex-shrink:0}
-.pl-tx{min-width:0}
-.pl-tx strong{display:block;font-size:15.5px;font-weight:700;line-height:1.2;color:var(--ink)}
-.pl-tx small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px;line-height:1.25}
+.pl-btn.is-on{border-color:var(--or);background:#FFF8F4;box-shadow:0 6px 16px rgba(255,77,0,.10)}
+.pl-ic{width:28px;height:28px;border-radius:8px;object-fit:cover;flex-shrink:0}
+.pl-tx strong{display:block;font-size:14px;font-weight:700;line-height:1.18}
+.pl-tx small{display:block;font-size:12px;color:var(--mut);margin-top:1px;line-height:1.2}
 .pl-chk{
-  margin-left:auto;width:22px;height:22px;border-radius:6px;
+  margin-left:auto;width:20px;height:20px;border-radius:6px;
   border:1.5px solid var(--line2);background:var(--w);
-  display:flex;align-items:center;justify-content:center;flex-shrink:0;
-  transition:background .16s,border-color .16s;
+  display:grid;place-items:center;flex-shrink:0;color:transparent;
+  transition:background .18s,border-color .18s,color .18s;
 }
 .pl-btn.is-on .pl-chk{background:var(--or);border-color:var(--or);color:#fff}
-.pl-chk svg{opacity:0;transform:scale(.6);transition:opacity .16s,transform .16s var(--ease)}
-.pl-btn.is-on .pl-chk svg{opacity:1;transform:scale(1)}
+.pl-wide{grid-column:1 / -1;justify-content:space-between}
+.pl-wide .pl-main{display:flex;align-items:center;gap:10px}
 .dz-price{
-  font-family:'Montserrat',sans-serif;font-weight:800;font-size:15px;
-  color:var(--bl);margin-right:10px;white-space:nowrap;font-variant-numeric:tabular-nums;
+  font-family:'Montserrat',sans-serif;font-weight:800;font-size:13px;
+  color:var(--bl);background:var(--bl-soft);padding:4px 9px;border-radius:7px;
+  white-space:nowrap;margin-right:8px;
 }
 
-/* FREQUENCY SEGMENTS */
-.seg-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.seg-4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .seg-btn{
-  padding:12px 10px;border-radius:var(--rad-s);
+  padding:8px 8px;border-radius:var(--rad-s);
   border:1.5px solid var(--line);background:var(--bg);
   text-align:center;transition:all .18s var(--ease);
 }
 .seg-btn:hover{border-color:var(--line2);background:var(--w)}
-.seg-btn.is-on{
-  border-color:var(--ink);background:var(--ink);color:#fff;
-  box-shadow:0 10px 24px rgba(18,17,16,.14);
-}
-.seg-btn strong{display:block;font-family:'Montserrat',sans-serif;font-size:18px;font-weight:800;line-height:1.1}
-.seg-btn small{display:block;font-size:12px;opacity:.76;margin-top:3px}
-.seg-btn.is-on strong{color:#fff}
-.seg-btn.is-on.is-70{background:var(--or);border-color:var(--or);box-shadow:0 10px 26px rgba(255,77,0,.24)}
+.seg-btn strong{display:block;font-family:'Montserrat',sans-serif;font-weight:900;font-size:19px;line-height:1.1}
+.seg-btn small{display:block;font-size:11.5px;color:var(--mut);margin-top:2px;font-weight:500;line-height:1.2}
+.seg-btn.is-on{border-color:var(--or);background:#FFF8F4;box-shadow:0 6px 16px rgba(255,77,0,.10)}
+.seg-btn.is-on.is-70{background:var(--or);border-color:var(--or);color:#fff;box-shadow:0 8px 22px rgba(255,77,0,.26)}
+.seg-btn.is-on.is-70 small{color:rgba(255,255,255,.9)}
 
-/* VIDEO MODES */
-.vid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.vid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .vid-btn{
-  padding:12px 12px;border-radius:var(--rad-s);
-  border:1.5px solid var(--line);background:var(--bg);
-  text-align:left;transition:all .18s var(--ease);
+  padding:9px 10px;border-radius:var(--rad-s);
+  border:1.5px solid var(--line);background:var(--bg);text-align:left;
+  transition:all .18s var(--ease);
 }
 .vid-btn:hover{border-color:var(--line2);background:var(--w)}
-.vid-btn.is-on{border-color:var(--or);background:var(--w);box-shadow:0 8px 20px rgba(255,77,0,.10)}
-.vid-btn strong{display:block;font-size:14.5px;font-weight:700;line-height:1.2}
-.vid-btn small{display:block;font-size:12px;color:var(--mut);margin-top:3px;line-height:1.25}
-.vcnt-row{
-  display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;
-  margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);
-}
+.vid-btn.is-on{border-color:var(--or);background:#FFF8F4;box-shadow:0 6px 16px rgba(255,77,0,.10)}
+.vid-btn strong{display:block;font-size:13.5px;font-weight:700}
+.vid-btn small{display:block;font-size:11.5px;color:var(--mut);margin-top:2px}
+.vcnt-row{display:none;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:8px}
 .vcnt-row.is-open{display:grid}
 .vcnt-btn{
-  padding:9px 8px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);
-  font-size:13.5px;font-weight:700;text-align:center;transition:all .16s;
+  padding:7px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);
+  font-size:13px;font-weight:700;text-align:center;transition:all .16s;
 }
 .vcnt-btn.is-on{border-color:var(--bl);background:var(--bl-soft);color:var(--bl)}
 
-/* PRICE FOOTER INSIDE CONFIGURATOR */
 .cfg-foot{
-  margin-top:15px;padding-top:14px;border-top:1px solid var(--line);
-  display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  margin-top:10px;padding-top:10px;border-top:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
 }
-.price-box small{display:block;font-size:13px;color:var(--mut);font-weight:500}
+.price-box small{display:block;font-size:12.5px;color:var(--mut);font-weight:600}
 .price-val{
-  font-family:'Montserrat',sans-serif;
-  font-size:clamp(36px,3.1vw,52px);font-weight:900;letter-spacing:-.035em;
-  line-height:1.04;color:var(--bl);font-variant-numeric:tabular-nums;
-  display:inline-block;transition:transform .22s var(--ease);
+  font-family:'Montserrat',sans-serif;font-weight:900;
+  font-size:clamp(28px,2.5vw,38px);line-height:1.05;color:var(--bl);
+  letter-spacing:-.03em;display:inline-block;
+  transition:transform .22s var(--ease);
 }
 .price-val.pop{transform:scale(1.04)}
-.price-per{font-size:16px;font-weight:600;color:var(--mut);margin-left:4px}
-.price-note{display:block;font-size:13.5px;color:var(--ink2);margin-top:5px}
+.price-per{font-size:14.5px;font-weight:600;color:var(--mut);margin-left:4px}
+.price-note{display:block;font-size:12.5px;color:var(--ink2);margin-top:3px;font-weight:500}
 
-/* RIGHT PANEL: LIVE CANVAS STAGE */
+/* RIGHT: LIVE ANALYTICS PANEL */
 .chart-top{
-  display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
-  margin-bottom:18px;flex-wrap:wrap;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+  flex-wrap:wrap;margin-bottom:12px;
 }
-.chart-top h3{font-size:clamp(19px,1.4vw,24px);font-weight:800}
-.chart-sub{font-size:13.5px;color:var(--mut);margin-top:4px}
-.chart-leg{display:flex;align-items:center;gap:16px;font-size:13px;font-weight:600;color:var(--ink2)}
-.leg-i{display:inline-flex;align-items:center;gap:7px}
-.leg-sw{width:18px;height:3px;border-radius:2px;background:var(--or)}
-.leg-sw.dash{background:repeating-linear-gradient(90deg,#9A958E 0 5px,transparent 5px 9px)}
+.chart-top h3{font-size:clamp(17px,1.25vw,20px)}
+.chart-sub{font-size:12.5px;color:var(--mut);margin-top:2px;font-weight:500}
+.chart-leg{display:flex;gap:14px;align-items:center;font-size:12.5px;font-weight:600;color:var(--ink2)}
+.leg-i{display:inline-flex;align-items:center;gap:6px}
+.leg-sw{width:16px;height:3px;border-radius:3px;background:var(--or)}
+.leg-sw.dash{background:repeating-linear-gradient(90deg,#9A958D 0 5px,transparent 5px 9px)}
 
-.kpi-4{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:10px;margin-bottom:18px;
-}
+.kpi-4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
 .kpi-box{
-  padding:14px 14px 13px;border-radius:14px;
-  background:var(--bg);border:1px solid var(--line);
+  background:var(--bg);border:1px solid var(--line);border-radius:12px;
+  padding:9px 11px;
 }
 .kpi-box b{
-  display:block;font-family:'Montserrat',sans-serif;
-  font-size:clamp(22px,1.9vw,31px);font-weight:900;letter-spacing:-.03em;
-  line-height:1.05;font-variant-numeric:tabular-nums;color:var(--ink);
+  display:block;font-family:'Montserrat',sans-serif;font-weight:900;
+  font-size:clamp(18px,1.5vw,24px);line-height:1.1;color:var(--ink);
 }
 .kpi-box.is-or b{color:var(--or)}
 .kpi-box.is-bl b{color:var(--bl)}
-.kpi-box span{display:block;font-size:12.5px;color:var(--mut);margin-top:4px;line-height:1.25}
+.kpi-box span{display:block;font-size:11.5px;color:var(--mut);margin-top:2px;font-weight:500;line-height:1.2}
 
 .canvas-wrap{
-  position:relative;flex:1;min-height:290px;
-  border-radius:16px;background:linear-gradient(180deg,#FDFBF8 0%,#FAF6F0 100%);
-  border:1px solid var(--line);overflow:hidden;
+  position:relative;flex:1;min-height:245px;
+  background:linear-gradient(180deg,#FDFBF8 0%,#FFFFFF 100%);
+  border:1px solid var(--line);border-radius:14px;overflow:hidden;
 }
-.canvas-wrap canvas{display:block;width:100%;height:320px;cursor:crosshair}
+#socCanvas{display:block;width:100%;height:260px;cursor:crosshair}
 .chart-foot{
-  display:flex;align-items:center;justify-content:space-between;gap:14px;
-  margin-top:14px;font-size:13px;color:var(--mut);flex-wrap:wrap;
+  margin-top:10px;display:flex;align-items:center;justify-content:space-between;
+  gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mut);
 }
-.chart-hint{color:var(--ink2);font-weight:600}
+.chart-hint{font-weight:600;color:var(--ink2)}
 
-/* ================= SCREEN 2: PREMIUM 3D SHOWCASE ================= */
+/* ================= SCREEN 2: LIVE ANIMATED 3D SHOWCASE (FITS IN 1 SCREEN!) ================= */
 .sc-head{
-  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;
-  gap:24px;margin-bottom:18px;
+  display:flex;align-items:flex-end;justify-content:space-between;
+  gap:20px;flex-wrap:wrap;margin-bottom:14px;
 }
-.sc-head-r{display:flex;align-items:center;gap:14px;font-size:14.5px;color:var(--mut)}
+.sc-head-r{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut);font-weight:600}
 .sc-auto-btn{
-  font-weight:700;color:var(--bl);padding:8px 14px;border-radius:10px;
-  border:1px solid var(--line2);background:var(--w);transition:border-color .18s,color .18s;
+  padding:7px 14px;border-radius:9px;border:1px solid var(--line2);background:var(--w);
+  font-size:13px;font-weight:700;color:var(--ink);transition:all .18s;
 }
-.sc-auto-btn:hover{border-color:var(--bl)}
+.sc-auto-btn:hover{border-color:var(--or);color:var(--or)}
 
-/* EDITORIAL JOURNAL TAB BAR */
+/* WIDE EDITORIAL TABS */
 .sc-tabs{
-  position:relative;
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  border-bottom:1.5px solid var(--line);
-  margin-bottom:clamp(18px,2.2vh,28px);
+  position:relative;display:grid;grid-template-columns:repeat(4,1fr);
+  border-bottom:1px solid var(--line2);margin-bottom:14px;
 }
 .sc-tab{
-  position:relative;display:flex;align-items:center;gap:14px;
-  padding:12px 14px 14px;text-align:left;
-  opacity:.62;transition:opacity .22s var(--ease);
+  position:relative;display:flex;align-items:center;gap:10px;
+  padding:10px 14px;text-align:left;
+  opacity:.62;transition:opacity .22s var(--ease),background .22s;
+  border-radius:11px 11px 0 0;
 }
-.sc-tab:hover{opacity:.9}
-.sc-tab.is-on{opacity:1}
-.sc-tab img{width:34px;height:34px;border-radius:9px;object-fit:contain;flex-shrink:0}
-.sc-tab strong{display:block;font-family:'Montserrat',sans-serif;font-size:17px;font-weight:800;line-height:1.2;color:var(--ink)}
-.sc-tab small{display:block;font-size:13.5px;color:var(--mut);margin-top:2px;line-height:1.25}
+.sc-tab:hover{opacity:.9;background:rgba(255,255,255,.45)}
+.sc-tab.is-on{opacity:1;background:rgba(255,255,255,.78)}
+.sc-tab img{width:28px;height:28px;border-radius:8px;flex-shrink:0;object-fit:cover}
+.sc-tab strong{display:block;font-family:'Montserrat',sans-serif;font-weight:800;font-size:14.5px;line-height:1.15}
+.sc-tab small{display:block;font-size:12px;color:var(--mut);margin-top:2px;line-height:1.15}
 .sc-inkbar{
-  position:absolute;left:0;bottom:-1.5px;height:3px;width:25%;
-  background:var(--or);transition:transform .38s var(--ease),width .38s var(--ease);
+  position:absolute;bottom:-1px;left:0;height:3px;width:25%;
+  background:var(--or);border-radius:3px 3px 0 0;
+  transition:transform .38s var(--ease);pointer-events:none;
 }
-.sc-prog-track{
-  position:absolute;left:0;right:0;bottom:-1.5px;height:1.5px;pointer-events:none;
-}
-.sc-prog-fill{
-  height:100%;width:0;background:rgba(255,77,0,.45);
-}
+.sc-prog-track{position:absolute;bottom:-1px;left:0;right:0;height:3px;background:transparent;pointer-events:none}
+.sc-prog-fill{height:100%;width:0;background:rgba(255,77,0,.22)}
 
-/* WIDE 3D SPATIAL STAGE — 3 DEDICATED COLUMNS = 0% OVERLAP GUARANTEED */
+/* 3D STAGE */
 .sc-stage{
-  perspective:1400px;
-  position:relative;
+  perspective:1600px;
+  padding:6px 0 10px;
 }
 .sc-3d{
   display:grid;
-  grid-template-columns:280px minmax(0,1fr) 300px;
-  gap:clamp(20px,2.4vw,38px);
+  grid-template-columns:250px minmax(0,1fr) 260px;
+  gap:clamp(14px,1.8vw,24px);
   align-items:center;
   transform-style:preserve-3d;
-  transition:transform .28s var(--ease);
-}
-
-/* LEFT SATELLITE: CALENDAR 7/0 */
-.sat-card{
-  background:var(--w);border:1px solid var(--line);
-  border-radius:20px;padding:22px;box-shadow:var(--sh);
-  transform:rotateY(5deg) translateZ(18px);
-  transition:transform .35s var(--ease),box-shadow .35s;
-}
-.sat-card:hover{transform:rotateY(0deg) translateZ(28px);box-shadow:0 28px 64px rgba(18,17,16,.09)}
-.sat-title{
-  display:flex;align-items:center;justify-content:space-between;
-  font-family:'Montserrat',sans-serif;font-size:13px;font-weight:800;
-  letter-spacing:.08em;text-transform:uppercase;color:var(--mut);
-  padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:14px;
-}
-.sat-live{display:inline-flex;align-items:center;gap:6px;color:var(--or);font-weight:800;letter-spacing:.04em}
-.sat-dot{width:8px;height:8px;border-radius:50%;background:var(--or);animation:pulseDot 1.8s infinite}
-@keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(255,77,0,.45)}60%{box-shadow:0 0 0 8px rgba(255,77,0,0)}}
-.week-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-bottom:16px}
-.wk-d{
-  text-align:center;padding:8px 2px;border-radius:9px;
-  background:var(--bg);border:1px solid var(--line);
-  font-size:11.5px;font-weight:700;color:var(--ink2);
-}
-.wk-d i{display:block;width:6px;height:6px;border-radius:50%;background:var(--or);margin:5px auto 0}
-.wk-d.is-now{background:var(--or);border-color:var(--or);color:#fff}
-.wk-d.is-now i{background:#fff}
-.sat-rows{display:flex;flex-direction:column;gap:10px}
-.sat-row{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  font-size:13.5px;padding:10px 12px;border-radius:11px;background:var(--bg);
-}
-.sat-row strong{font-weight:700;color:var(--ink)}
-.sat-row span{color:var(--mut);font-size:12.5px}
-.sat-row .ok{color:var(--or);font-weight:800}
-
-/* CENTER HERO PUBLICATION CARD */
-.post-card{
-  background:var(--w);border:1px solid var(--line2);
-  border-radius:24px;padding:clamp(18px,1.8vw,24px);
-  box-shadow:0 32px 76px rgba(18,17,16,.095);
-  transform:translateZ(42px);
-  transition:opacity .26s var(--ease),transform .32s var(--ease);
-}
-.post-card.is-swap{opacity:.25;transform:translateZ(20px) translateY(8px)}
-.post-hdr{
-  display:flex;align-items:center;justify-content:space-between;gap:14px;
-  margin-bottom:18px;
-}
-.post-brand{display:flex;align-items:center;gap:13px}
-.post-ava{
-  width:46px;height:46px;border-radius:13px;
-  display:flex;align-items:center;justify-content:center;
-  font-family:'Montserrat',sans-serif;font-weight:900;font-size:20px;color:#fff;
-  flex-shrink:0;
-}
-.post-brand strong{display:block;font-family:'Montserrat',sans-serif;font-size:18px;font-weight:800;line-height:1.15}
-.post-brand span{display:block;font-size:13.5px;color:var(--mut);margin-top:2px}
-.post-plat{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:8px 13px;border-radius:10px;background:var(--bg);border:1px solid var(--line);
-  font-size:13.5px;font-weight:700;color:var(--ink2);flex-shrink:0;
-}
-.post-plat img{width:20px;height:20px;object-fit:contain}
-
-/* REAL EDITORIAL COVER ART */
-.post-cover{
-  border-radius:16px;overflow:hidden;border:1px solid var(--line);
-  margin-bottom:14px;min-height:180px;
-}
-.post-cover svg{display:block;width:100%;height:auto}
-.post-title{
-  font-family:'Montserrat',sans-serif;
-  font-size:clamp(20px,1.65vw,26px);font-weight:800;line-height:1.2;
-  letter-spacing:-.02em;color:var(--ink);margin:0 0 10px;
-}
-.post-body{
-  margin:0;font-size:16px;line-height:1.58;color:var(--ink2);
-}
-.post-foot{
-  display:flex;align-items:center;justify-content:space-between;gap:14px;
-  margin-top:20px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap;
-}
-.post-stats{display:flex;align-items:center;gap:18px;font-size:14.5px;font-weight:700;color:var(--ink2);font-variant-numeric:tabular-nums}
-.post-stat{display:inline-flex;align-items:center;gap:6px}
-.post-stat svg{color:var(--or)}
-.post-stamp{font-size:13.5px;font-weight:700;color:var(--bl)}
-
-/* RIGHT SATELLITE: KLIQ STANDARD + DEDICATED SIDE REACTION STREAM */
-.sat-right{
-  display:flex;flex-direction:column;gap:16px;
-  transform:rotateY(-5deg) translateZ(18px);
   transition:transform .35s var(--ease);
 }
-.sat-right:hover{transform:rotateY(0deg) translateZ(28px)}
-.std-card{
-  background:var(--w);border:1px solid var(--line);
-  border-radius:20px;padding:22px;box-shadow:var(--sh);
-}
-.std-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.std-list li{
-  display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.4;color:var(--ink2);
-}
-.std-list li::before{
-  content:'✓';color:var(--or);font-weight:900;flex-shrink:0;margin-top:1px;
-}
-.react-box{
-  background:var(--w);border:1px solid var(--line);
-  border-radius:18px;padding:16px 18px;box-shadow:var(--sh-sm);
-}
-.react-head{
-  font-family:'Montserrat',sans-serif;font-size:12px;font-weight:800;
-  letter-spacing:.08em;text-transform:uppercase;color:var(--mut);
-  margin-bottom:10px;
-}
-.react-feed{display:flex;flex-direction:column;gap:8px;min-height:106px}
-.react-item{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:9px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);
-  font-size:13.5px;font-weight:600;color:var(--ink);
-  animation:reactIn .45s var(--ease) both;
-}
-.react-item em{font-style:normal;color:var(--or);font-weight:800;font-variant-numeric:tabular-nums}
-@keyframes reactIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
-/* QUIET EDITORIAL RHYTHM TICKER */
-.ticker{
-  margin-top:clamp(18px,2.2vh,28px);
-  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-  overflow:hidden;padding:14px 0;
+/* SATELLITE CARDS */
+.sat-card{
+  background:var(--w);border:1px solid var(--line);border-radius:16px;
+  padding:14px 16px;box-shadow:var(--sh-sm);
+  transition:transform .45s var(--ease),box-shadow .3s;
 }
-.ticker-track{
-  display:flex;gap:42px;width:max-content;
-  font-family:'Montserrat',sans-serif;font-size:13px;font-weight:800;
-  letter-spacing:.12em;text-transform:uppercase;color:var(--mut);
-  animation:marquee 32s linear infinite;
+.sat-card:hover{box-shadow:var(--sh)}
+.sat-title{
+  font-family:'Montserrat',sans-serif;font-weight:800;font-size:11.5px;
+  letter-spacing:.05em;text-transform:uppercase;color:var(--mut);
+  margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;
 }
-.ticker-track b{color:var(--or)}
-@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.sat-live{display:inline-flex;align-items:center;gap:5px;color:var(--or);font-weight:800}
+.sat-dot{width:7px;height:7px;border-radius:50%;background:var(--or);animation:pulseDot 1.8s ease-in-out infinite}
+@keyframes pulseDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.45}}
 
-/* ================= SCREEN 3: EDITORIAL BENTO GRID ================= */
+.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:10px}
+.wk-d{
+  text-align:center;padding:6px 0;border-radius:8px;
+  background:var(--bg);font-size:11px;font-weight:700;color:var(--ink2);
+  border:1px solid var(--line);transition:all .3s var(--ease);
+}
+.wk-d i{display:block;width:5px;height:5px;border-radius:50%;background:var(--or);margin:4px auto 0}
+.wk-d.is-now{background:var(--or);color:#fff;border-color:var(--or);transform:translateY(-2px);box-shadow:0 5px 12px rgba(255,77,0,.28)}
+.wk-d.is-now i{background:#fff}
+
+.sat-rows{display:grid;gap:6px}
+.sat-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:12.5px;padding:7px 10px;border-radius:9px;background:var(--bg);
+  transition:background .3s,transform .3s;
+}
+.sat-row.is-flash{background:#FFF2EB;transform:translateX(2px)}
+.sat-row strong{font-weight:700;color:var(--ink)}
+.sat-row span{color:var(--mut);font-weight:600;white-space:nowrap}
+.sat-row span.ok{color:var(--or);font-weight:800}
+
+/* CENTERPIECE REALISTIC ANIMATED POST CARD */
+.post-card{
+  position:relative;
+  background:var(--w);border:1px solid var(--line);border-radius:20px;
+  padding:clamp(16px,1.6vw,22px);
+  box-shadow:0 24px 56px rgba(18,17,16,.10);
+  transition:opacity .28s var(--ease),transform .38s var(--ease);
+  overflow:hidden;
+}
+.post-card.is-swap{opacity:.25;transform:translateY(8px) scale(.985)}
+.post-hdr{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-bottom:12px;
+}
+.post-brand{display:flex;align-items:center;gap:10px}
+.post-ava{
+  width:40px;height:40px;border-radius:12px;
+  display:grid;place-items:center;font-family:'Montserrat',sans-serif;
+  font-weight:900;font-size:17px;color:#fff;flex-shrink:0;
+}
+.post-brand strong{display:block;font-family:'Montserrat',sans-serif;font-weight:800;font-size:15.5px;line-height:1.2}
+.post-brand span{display:block;font-size:12.5px;color:var(--mut)}
+.post-plat{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:6px 11px;border-radius:9px;background:var(--bg);border:1px solid var(--line);
+  font-size:12.5px;font-weight:700;color:var(--ink2);
+}
+.post-plat img{width:17px;height:17px;border-radius:4px;object-fit:cover}
+.post-live-dot{width:7px;height:7px;border-radius:50%;background:#16A34A;animation:pulseDot 1.6s ease-in-out infinite}
+
+/* ANIMATED VISUAL COVER */
+.post-vis{
+  position:relative;
+  border-radius:14px;overflow:hidden;border:1px solid var(--line);
+  margin-bottom:12px;background:var(--bg);
+}
+.post-vis svg{display:block;width:100%;height:auto;max-height:208px}
+.post-vis-sheen{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.55) 48%,transparent 75%);
+  transform:translateX(-120%);
+  animation:coverSheen 4.4s ease-in-out infinite;
+}
+@keyframes coverSheen{
+  0%{transform:translateX(-120%)}
+  42%,100%{transform:translateX(140%)}
+}
+.post-vis-breathe{
+  animation:visBreathe 5.5s ease-in-out infinite;
+  transform-origin:center;
+}
+@keyframes visBreathe{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.018)}
+}
+
+/* LIVE INDEXING STRIP FOR VC.RU & DZEN */
+.post-idx-bar{
+  display:none;align-items:center;justify-content:space-between;gap:10px;
+  padding:7px 12px;background:rgba(255,255,255,.94);
+  border-top:1px solid var(--line);font-size:12px;font-weight:700;color:var(--bl);
+}
+.post-idx-bar.is-show{display:flex}
+.idx-track{
+  width:110px;height:5px;border-radius:5px;background:rgba(0,71,255,.14);overflow:hidden;flex-shrink:0;
+}
+.idx-fill{
+  height:100%;width:45%;background:linear-gradient(90deg,var(--bl),var(--or));
+  border-radius:5px;animation:idxSlide 2.6s ease-in-out infinite;
+}
+@keyframes idxSlide{
+  0%{transform:translateX(-100%)}
+  100%{transform:translateX(260%)}
+}
+
+/* LIVE TYPING TEXT AREA */
+.post-body-wrap{position:relative;padding-right:48px}
+.post-title{
+  font-family:'Montserrat',sans-serif;font-weight:800;
+  font-size:clamp(16.5px,1.35vw,20px);line-height:1.25;margin-bottom:6px;
+  min-height:1.25em;
+}
+.type-caret{
+  display:inline-block;width:2.5px;height:.95em;background:var(--or);
+  vertical-align:-.12em;margin-left:3px;border-radius:2px;
+  animation:caretBlink .75s step-end infinite;
+}
+@keyframes caretBlink{0%,50%{opacity:1}51%,100%{opacity:0}}
+.post-body{font-size:14px;color:var(--ink2);line-height:1.45;margin:0}
+
+/* FLOATING REACTIONS ZONE (RIGHT FREE CORNER — NEVER OVERLAPS TEXT!) */
+.post-float-layer{
+  position:absolute;right:14px;bottom:52px;width:44px;height:125px;
+  pointer-events:none;overflow:visible;z-index:4;
+}
+.fl-react{
+  position:absolute;bottom:0;right:4px;
+  display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;border-radius:50%;
+  background:#fff;border:1px solid var(--line);
+  box-shadow:0 6px 16px rgba(18,17,16,.12);
+  animation:floatReact 1.9s var(--ease) forwards;
+}
+@keyframes floatReact{
+  0%{opacity:0;transform:translate(0,10px) scale(.6)}
+  18%{opacity:1;transform:translate(-4px,-14px) scale(1.05)}
+  75%{opacity:.95;transform:translate(6px,-78px) scale(.96)}
+  100%{opacity:0;transform:translate(-2px,-112px) scale(.75)}
+}
+
+.post-foot{
+  margin-top:12px;padding-top:10px;border-top:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  font-size:13px;font-weight:600;color:var(--mut);
+}
+.post-stats{display:flex;gap:14px;flex-wrap:wrap}
+.post-stats span{display:inline-flex;align-items:center;gap:5px;transition:color .22s,transform .22s}
+.post-stats span.is-tick{color:var(--or);transform:scale(1.04)}
+.post-stats b{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
+.post-stats span.is-tick b{color:var(--or)}
+.post-stats i{width:6px;height:6px;border-radius:50%;background:var(--or);display:inline-block}
+.post-tag{color:var(--bl);font-weight:700;font-size:12.5px}
+
+/* RIGHT SATELLITE STACK */
+.sat-stack{display:grid;gap:12px}
+.chk-list{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+.chk-list li{display:flex;align-items:flex-start;gap:7px;font-size:12.5px;color:var(--ink2);line-height:1.3}
+.chk-list li::before{content:'✓';color:var(--or);font-weight:900;flex-shrink:0}
+
+/* CLEAN MARQUEE STRIP */
+.sc-marquee{
+  margin-top:12px;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:8px 0;background:rgba(255,255,255,.55);border-radius:10px;
+}
+.sc-mq-track{
+  display:flex;gap:34px;width:max-content;
+  font-family:'Montserrat',sans-serif;font-weight:700;font-size:12px;
+  letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);
+  animation:mq 32s linear infinite;
+}
+.sc-mq-track span b{color:var(--or);font-weight:900}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ================= SCREEN 3: REAL CLIENT PAINS & BENTO (FITS IN 1 SCREEN!) ================= */
 .bento{
-  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
-  gap:clamp(16px,1.6vw,24px);
-  margin-top:clamp(20px,2.4vh,30px);
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin-top:18px;
 }
 .b-card{
   position:relative;overflow:hidden;
-  background:var(--w);border:1px solid var(--line);
-  border-radius:var(--rad);padding:clamp(20px,1.8vw,28px);
+  background:var(--w);border:1px solid var(--line);border-radius:var(--rad);
+  padding:20px 22px;
   box-shadow:var(--sh-sm);
+  display:flex;flex-direction:column;justify-content:space-between;
   transition:transform .28s var(--ease),border-color .25s,box-shadow .28s;
-  --mx:50%;--my:50%;
 }
 .b-card::before{
-  content:'';position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(420px circle at var(--mx) var(--my),rgba(255,77,0,.09),transparent 62%);
-  opacity:0;transition:opacity .28s;
+  content:'';position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(255,77,0,.075),transparent 65%);
+  transition:opacity .25s;
 }
-.b-card:hover{transform:translateY(-4px);border-color:rgba(255,77,0,.42);box-shadow:var(--sh)}
+.b-card:hover{transform:translateY(-3px);border-color:rgba(255,77,0,.35);box-shadow:var(--sh)}
 .b-card:hover::before{opacity:1}
-.b-7{grid-column:span 7}
-.b-5{grid-column:span 5}
-.b-4{grid-column:span 4}
-.b-12{grid-column:span 12;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
-.b-num{
-  font-family:'Montserrat',sans-serif;
-  font-size:clamp(42px,3.7vw,62px);font-weight:900;letter-spacing:-.04em;
-  line-height:.98;color:var(--or);margin-bottom:10px;font-variant-numeric:tabular-nums;
+.b-card.is-direct{
+  background:linear-gradient(180deg,#F7FAFF 0%,#FFFFFF 100%);
+  border-color:rgba(0,71,255,.22);
 }
-.b-card.is-bl .b-num{color:var(--bl)}
-.b-card h3{margin-bottom:10px}
-.b-card p{margin:0;color:var(--ink2);line-height:1.58}
-.b-meta{
-  display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;padding-top:16px;
-  border-top:1px solid var(--line);font-size:14px;font-weight:600;color:var(--mut);
+.b-k{
+  font-family:'Montserrat',sans-serif;font-weight:800;font-size:12px;
+  color:var(--or);margin-bottom:8px;letter-spacing:.01em;
 }
-.b-meta span::before{content:'— ';color:var(--or)}
+.b-card.is-direct .b-k{color:var(--bl)}
+.b-card h3{margin-bottom:7px;font-size:clamp(16.5px,1.2vw,19.5px)}
+.b-card p{margin:0;color:var(--ink2);font-size:14px;line-height:1.48}
+.b-quote{
+  margin-top:11px;padding:9px 11px;border-radius:10px;
+  background:var(--bl-soft);border-left:3px solid var(--bl);
+  font-size:12.5px;line-height:1.38;color:var(--ink2);font-weight:600;
+}
+.b-foot-note{
+  margin-top:11px;padding-top:9px;border-top:1px solid var(--line);
+  font-size:12.5px;font-weight:700;color:var(--ink);
+}
 
-/* ================= SCREEN 4: COMPARISON ================= */
-.cmp-grid{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:clamp(18px,2vw,28px);margin-top:clamp(28px,3.5vh,42px);
-  align-items:stretch;
+/* ================= SCREEN 4: AMERICAN SAAS COMPARISON TABLE (FITS IN 1 SCREEN!) ================= */
+.cmp-wrap{
+  margin-top:18px;
+  background:var(--w);
+  border:1px solid var(--line);
+  border-radius:var(--rad);
+  box-shadow:var(--sh);
+  overflow:hidden;
 }
-.cmp-card{
-  background:var(--w);border:1px solid var(--line);
-  border-radius:var(--rad);padding:clamp(26px,2.5vw,38px);
-  display:flex;flex-direction:column;justify-content:space-between;
+.cmp-scroll{overflow-x:auto}
+.cmp-tbl{
+  width:100%;border-collapse:collapse;table-layout:fixed;
+  min-width:780px;
 }
-.cmp-card.is-muted{background:rgba(255,255,255,.68)}
-.cmp-card.is-best{
-  background:var(--w);border:2px solid var(--or);
-  box-shadow:0 28px 64px rgba(255,77,0,.11);
-  position:relative;
+.cmp-tbl th,.cmp-tbl td{
+  padding:12px 18px;
+  border-bottom:1px solid var(--line);
+  text-align:left;vertical-align:middle;
 }
-.cmp-kicker{
-  font-family:'Montserrat',sans-serif;font-size:12.5px;font-weight:800;
-  letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:10px;
+.cmp-tbl tr:last-child td{border-bottom:0}
+.cmp-tbl thead th{
+  padding:16px 18px 14px;
+  background:#FCFBF9;
+  border-bottom:1.5px solid var(--line2);
+  vertical-align:bottom;
 }
-.cmp-card.is-best .cmp-kicker{color:var(--or)}
-.cmp-price{
-  font-family:'Montserrat',sans-serif;
-  font-size:clamp(30px,2.6vw,44px);font-weight:900;letter-spacing:-.035em;
-  line-height:1.05;margin:14px 0 22px;font-variant-numeric:tabular-nums;
+.cmp-tbl th.col-crit{width:38%}
+.cmp-tbl th.col-opt{width:19%;text-align:center}
+.cmp-tbl th.col-kliq{
+  width:24%;text-align:center;
+  background:#FFF5EE;
+  border-top:4px solid var(--or);
+  border-left:1px solid rgba(255,77,0,.22);
+  border-right:1px solid rgba(255,77,0,.22);
 }
-.cmp-card.is-best .cmp-price{color:var(--bl)}
-.cmp-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
-.cmp-list li{
-  display:flex;align-items:flex-start;gap:11px;font-size:15.5px;line-height:1.45;color:var(--ink2);
-  padding-bottom:12px;border-bottom:1px solid var(--line);
+.cmp-tbl td.cell-opt{text-align:center}
+.cmp-tbl td.cell-kliq{
+  text-align:center;
+  background:#FFF9F5;
+  border-left:1px solid rgba(255,77,0,.18);
+  border-right:1px solid rgba(255,77,0,.18);
 }
-.cmp-list li:last-child{border-bottom:0;padding-bottom:0}
-.cmp-list li i{font-style:normal;font-weight:900;flex-shrink:0;width:18px;text-align:center}
-.cmp-list li i.no{color:#A39E96}
-.cmp-list li i.yes{color:var(--or)}
-.cmp-foot{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;font-weight:600;color:var(--mut)}
-.cmp-card.is-best .cmp-foot{color:var(--ink)}
+.cmp-tbl tbody tr:hover td{background:rgba(250,246,240,.55)}
+.cmp-tbl tbody tr:hover td.cell-kliq{background:#FFF3EB}
 
-/* ================= SCREEN 5: WHY KLIQ + LEAD CTA ================= */
+.th-name{
+  display:block;font-family:'Montserrat',sans-serif;font-weight:900;
+  font-size:17px;color:var(--ink);line-height:1.15;
+}
+.col-kliq .th-name{color:var(--or)}
+.th-price{
+  display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin-top:4px;
+}
+.col-kliq .th-price{color:var(--bl);font-weight:800}
+
+.crit-txt{font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.32}
+
+.cell-in{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  font-size:13px;font-weight:600;color:var(--ink2);
+}
+.cell-kliq .cell-in{color:var(--ink);font-weight:700}
+.ic-mark{
+  width:22px;height:22px;border-radius:50%;
+  display:inline-grid;place-items:center;flex-shrink:0;
+  font-size:12.5px;font-weight:900;line-height:1;
+}
+.ic-yes{background:var(--or);color:#fff}
+.ic-ok{background:var(--ok-soft);color:var(--ok)}
+.ic-mid{background:rgba(18,17,16,.07);color:var(--mut)}
+.ic-no{background:rgba(18,17,16,.06);color:#9A958D}
+
+/* ================= SCREEN 5: WHY KLIQ + LEAD CTA (FITS IN 1 SCREEN!) ================= */
 .why-grid{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:clamp(16px,1.8vw,24px);margin:clamp(26px,3vh,38px) 0 clamp(38px,4.5vh,56px);
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0 20px;
 }
 .why-item{
-  background:var(--w);border:1px solid var(--line);border-radius:18px;
-  padding:24px;transition:transform .24s var(--ease),border-color .2s;
+  background:var(--w);border:1px solid var(--line);border-radius:var(--rad-m);
+  padding:16px 18px;box-shadow:var(--sh-sm);
 }
-.why-item:hover{transform:translateY(-3px);border-color:var(--or)}
-.why-idx{
-  font-family:'Montserrat',sans-serif;font-size:14px;font-weight:900;
-  color:var(--or);letter-spacing:.08em;margin-bottom:12px;
+.why-ic{
+  width:34px;height:34px;border-radius:10px;background:var(--or-soft);color:var(--or);
+  display:grid;place-items:center;margin-bottom:10px;
 }
-.why-item h3{font-size:19px;margin-bottom:8px}
-.why-item p{margin:0;font-size:15px;color:var(--ink2);line-height:1.5}
+.why-item h3{font-size:16px;margin-bottom:5px}
+.why-item p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.42}
 
 .lead-card{
-  background:var(--w);border:1.5px solid var(--line2);border-radius:26px;
-  padding:clamp(30px,3.2vw,52px);box-shadow:var(--sh);
-  display:grid;grid-template-columns:minmax(0,1.4fr) minmax(240px,.6fr);
-  gap:clamp(28px,3.2vw,52px);align-items:center;
+  background:var(--w);border:1px solid var(--line);border-radius:var(--rad);
+  padding:clamp(22px,2.4vw,34px);
+  box-shadow:var(--sh);
+  display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:clamp(20px,2.5vw,38px);
+  align-items:center;
 }
-.lead-pts{
-  display:flex;flex-wrap:wrap;gap:14px 26px;margin:20px 0 28px;
-  font-size:15.5px;font-weight:600;color:var(--ink2);
-}
+.lead-pts{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0 18px;font-size:14px;font-weight:600;color:var(--ink2)}
 .lead-pts span::before{content:'✓ ';color:var(--or);font-weight:900}
-.msgrs{display:flex;flex-wrap:wrap;gap:12px}
+.msgrs{display:flex;gap:10px;flex-wrap:wrap}
 .m-btn{
-  display:inline-flex;align-items:center;gap:11px;
-  padding:15px 24px;border-radius:13px;color:#fff;font-weight:700;font-size:16px;
-  transition:transform .2s var(--ease),box-shadow .2s,filter .2s;
+  display:inline-flex;align-items:center;gap:9px;
+  padding:12px 20px;border-radius:12px;font-weight:700;font-size:15px;color:#fff;
+  transition:transform .2s var(--ease),box-shadow .2s;
 }
-.m-btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
-.m-btn img{width:22px;height:22px;object-fit:contain}
-.m-tg{background:#2AABEE;box-shadow:0 10px 24px rgba(42,171,238,.25)}
-.m-vk{background:#0077FF;box-shadow:0 10px 24px rgba(0,119,255,.25)}
-.m-max{background:#0092FC;box-shadow:0 10px 24px rgba(0,146,252,.25)}
+.m-btn:hover{transform:translateY(-2px)}
+.m-btn img{width:20px;height:20px;object-fit:contain}
+.m-tg{background:#2AABEE;box-shadow:0 8px 20px rgba(42,171,238,.26)}
+.m-vk{background:#0077FF;box-shadow:0 8px 20px rgba(0,119,255,.26)}
+.m-max{background:#0092FC;box-shadow:0 8px 20px rgba(0,146,252,.26)}
 .qr-box{
-  background:var(--bg);border:1px solid var(--line);border-radius:20px;
-  padding:22px;text-align:center;
+  background:var(--bg);border:1px solid var(--line);border-radius:16px;
+  padding:14px;text-align:center;
 }
-.qr-box img{width:170px;height:170px;margin:0 auto 12px;border-radius:12px;background:#fff;padding:8px;border:1px solid var(--line)}
-.qr-box b{display:block;font-family:'Montserrat',sans-serif;font-size:15px;font-weight:800}
-.qr-box span{display:block;font-size:13px;color:var(--mut);margin-top:4px}
+.qr-box img{width:146px;height:146px;margin:0 auto 8px;border-radius:10px;background:#fff;padding:6px;border:1px solid var(--line)}
+.qr-box b{display:block;font-size:13.5px;font-weight:800}
+.qr-box span{display:block;font-size:12px;color:var(--mut);margin-top:2px}
 
-/* ================= FOOTER ================= */
-.foot{border-top:1px solid var(--line);padding:48px 0 34px;background:var(--bg)}
-.foot-g{display:grid;grid-template-columns:1.3fr 1fr 1fr .9fr;gap:28px;margin-bottom:32px}
-.foot h4{margin:0 0 12px;font-family:'Montserrat',sans-serif;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
-.foot p{margin:0 0 8px;font-size:15px;color:var(--ink2)}
+/* FOOTER */
+.foot{background:var(--bg2);padding:34px 0 26px;font-size:13.5px;color:var(--mut)}
+.foot-g{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:24px;margin-bottom:22px}
+.foot h4{font-family:'Montserrat',sans-serif;font-weight:800;font-size:13.5px;color:var(--ink);margin:0 0 8px}
+.foot p{margin:0 0 5px}
 .foot a:hover{color:var(--or)}
-.foot-b{
-  padding-top:20px;border-top:1px solid var(--line);
-  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
-  font-size:13.5px;color:var(--mut);
-}
-
-/* SCROLL REVEAL */
-.rv{opacity:0;transform:translateY(22px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
-.rv.is-in{opacity:1;transform:none}
+.foot-b{padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12.5px}
 
 /* ================= RESPONSIVE ================= */
-@media (max-width:1200px){
-  .sc-3d{grid-template-columns:1fr;gap:20px}
-  .sat-card,.sat-right{transform:none}
-  .sat-card:hover,.sat-right:hover{transform:none}
+@media(max-width:1200px){
   .cfg{grid-template-columns:1fr}
-  .hero-top{grid-template-columns:1fr;gap:20px}
-  .mk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .why-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sc-3d{grid-template-columns:1fr;gap:16px}
+  .sat-stack{grid-template-columns:1fr 1fr}
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .mk-grid{grid-template-columns:repeat(2,1fr)}
 }
-@media (max-width:900px){
+@media(max-width:900px){
   .nav,.tl{display:none}
   .mob-tog{display:inline-flex}
-  .scr,.scr.scr-hero{min-height:auto;padding-block:46px}
-  .sc-head{grid-template-columns:1fr;gap:14px}
-  .sc-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;border-bottom:0}
-  .sc-tab{border:1px solid var(--line);border-radius:12px;background:var(--w);padding:12px}
-  .sc-tab.is-on{border-color:var(--or)}
-  .sc-inkbar,.sc-prog-track{display:none}
-  .b-7,.b-5,.b-4,.b-12{grid-column:span 12}
-  .b-12{grid-template-columns:1fr}
-  .cmp-grid{grid-template-columns:1fr}
+  .sc-tabs{grid-template-columns:repeat(2,1fr)}
+  .sc-inkbar{display:none}
+  .sc-tab.is-on{border-bottom:2.5px solid var(--or)}
   .lead-card{grid-template-columns:1fr}
   .qr-box{display:none}
   .foot-g{grid-template-columns:1fr 1fr}
 }
-@media (max-width:560px){
+@media(max-width:560px){
   .wrap{max-width:100%;padding-inline:16px}
-  h1{font-size:36px}
-  h2{font-size:29px}
-  .hero-facts{grid-template-columns:1fr;gap:14px}
-  .hf{border-right:0;padding:0 0 14px;border-bottom:1px solid var(--line)}
-  .hf:not(:first-child){padding-left:0}
-  .hf:last-child{border-bottom:0;padding-bottom:0}
+  .scr{padding-block:24px}
   .pl-grid{grid-template-columns:1fr}
-  .seg-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .seg-4{grid-template-columns:repeat(2,1fr)}
   .vid-3{grid-template-columns:1fr}
-  .kpi-4{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .why-grid,.foot-g,.mk-grid{grid-template-columns:1fr}
-  .canvas-wrap canvas{height:260px}
-  .tools .btn{padding:10px 14px;font-size:13.5px}
+  .kpi-4{grid-template-columns:repeat(2,1fr)}
+  .sat-stack{grid-template-columns:1fr}
+  .bento,.why-grid,.foot-g,.mk-grid{grid-template-columns:1fr}
+  .msgrs .m-btn{width:100%;justify-content:center}
+  .post-body-wrap{padding-right:0}
+  .post-float-layer{right:8px;bottom:48px}
+  #socCanvas{height:230px}
 }
-@media (prefers-reduced-motion:reduce){
+@media(prefers-reduced-motion:reduce){
   .rv{opacity:1;transform:none;transition:none}
-  .ticker-track,.sat-dot{animation:none}
+  .sc-mq-track,.sat-dot,.post-live-dot,.post-vis-sheen,.post-vis-breathe,.idx-fill,.type-caret{animation:none}
 }
 </style>
 </head>
 <body>
 
 <header class="hdr" id="hdr">
+  <div class="hdr-prog" id="hdrProg"></div>
   <div class="wrap hdr-in">
     <a class="logo" href="offer-v1-showcase.html"><img class="bb" src="assets/kliq-horizontal.svg" alt="KLIQ КЛИК"></a>
     <nav class="nav">
@@ -753,12 +747,11 @@ h3{font-size:clamp(21px,1.55vw,27px);font-weight:800;line-height:1.18;letter-spa
         <a class="mk-i" href="uslugi-avito.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span><span class="mk-tx"><b>Авито под ключ</b><span>Упаковка и объявления от 38 400 ₽</span></span><span class="mk-ar">→</span></a>
         <a class="mk-i" href="uslugi-pr-smi.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5h11a2 2 0 0 1 2 2v12H7a2 2 0 0 1-2-2V5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg></span><span class="mk-tx"><b>PR и голос в СМИ</b><span>Публикации в СМИ от 58 400 ₽</span></span><span class="mk-ar">→</span></a>
         <a class="mk-i" href="uslugi-brandbook.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19h16M7 15l5-10 5 10M9 12h6"/></svg></span><span class="mk-tx"><b>Брендбук за 7 дней</b><span>Паспорт бренда от 48 600 ₽</span></span><span class="mk-ar">→</span></a>
-        <a class="mk-i" href="uslugi-site.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/></svg></span><span class="mk-tx"><b>Сайт под ключ</b><span>С базовым SEO от 148 000 ₽</span></span><span class="mk-ar">→</span></a>
-        <a class="mk-i" href="uslugi-marketing.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18l5-5 4 4 7-9"/><path d="M15 8h5v5"/></svg></span><span class="mk-tx"><b>Маркетинг под ключ</b><span>Все каналы от 92 400 ₽</span></span><span class="mk-ar">→</span></a>
+        <a class="mk-i" href="uslugi-site.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="15" rx="2.5"/><path d="M3 9h18"/></svg></span><span class="mk-tx"><b>Сайт под ключ</b><span>Дизайн и запуск от 68 600 ₽</span></span><span class="mk-ar">→</span></a>
+        <a class="mk-i" href="uslugi-marketing.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18l5-5 4 3 7-9"/><path d="M16 7h4v4"/></svg></span><span class="mk-tx"><b>Маркетинг под ключ</b><span>Вся система в одних руках</span></span><span class="mk-ar">→</span></a>
       </div>
     </div>
   </div>
-  <div class="hdr-prog" id="hdrProg"></div>
 </header>
 
 <main>
@@ -768,12 +761,11 @@ h3{font-size:clamp(21px,1.55vw,27px);font-weight:800;line-height:1.18;letter-spa
   <div class="wrap">
     <div class="hero-top">
       <div>
-        <div class="eyebrow">Услуга KLIQ · Ежедневное ведение</div>
         <h1>Соцсети под ключ в ритме <span class="hl">7/0</span></h1>
-        <p class="lead">Берём на себя ВКонтакте, Telegram, MAX, Одноклассники и SEO-статьи в Дзене — в едином фирменном стиле, без выходных и с проверкой каждого текста по 38-ФЗ.</p>
+        <p class="lead">Берём на себя ВКонтакте, VC.ru, MAX, Одноклассники и экспертные статьи в Яндекс Дзене — в едином фирменном стиле, без выходных и с проверкой каждого текста по 38-ФЗ.</p>
       </div>
       <div class="hero-facts">
-        <div class="hf"><b>48 <em>ч</em></b><span>запуск первых публикаций</span></div>
+        <div class="hf"><b>48 <em>часов</em></b><span>запуск первых публикаций</span></div>
         <div class="hf"><b>7 <em>/</em> 0</b><span>без выходных и пауз</span></div>
         <div class="hf"><b>5<em>+</em> лет</b><span>работает статья в Дзене</span></div>
       </div>
@@ -792,34 +784,34 @@ h3{font-size:clamp(21px,1.55vw,27px);font-weight:800;line-height:1.18;letter-spa
               <button type="button" class="pl-btn is-on" data-pl="vk">
                 <img class="pl-ic" src="assets/logos/vk-app.svg" alt="ВКонтакте">
                 <span class="pl-tx"><strong>ВКонтакте</strong><small>Посты, карточки, витрина</small></span>
-                <span class="pl-chk"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg></span>
+                <span class="pl-chk"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg></span>
               </button>
-              <button type="button" class="pl-btn is-on" data-pl="tg">
-                <img class="pl-ic" src="assets/logos/telegram-app.svg" alt="Telegram">
-                <span class="pl-tx"><strong>Telegram</strong><small>Канал, прогрев, запись</small></span>
-                <span class="pl-chk"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg></span>
+              <button type="button" class="pl-btn is-on" data-pl="vc">
+                <img class="pl-ic" src="assets/logos/vc.png" alt="VC.ru">
+                <span class="pl-tx"><strong>VC.ru</strong><small>Кейсы, экспертные статьи и заявки из поиска</small></span>
+                <span class="pl-chk"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg></span>
               </button>
               <button type="button" class="pl-btn" data-pl="max">
                 <img class="pl-ic" src="assets/logos/max.png" alt="MAX">
                 <span class="pl-tx"><strong>MAX</strong><small>Канал и каталог услуг</small></span>
-                <span class="pl-chk"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg></span>
+                <span class="pl-chk"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg></span>
               </button>
               <button type="button" class="pl-btn" data-pl="ok">
                 <img class="pl-ic" src="assets/logos/odnoklassniki-app.svg" alt="Одноклассники">
                 <span class="pl-tx"><strong>Одноклассники</strong><small>Локальная аудитория 35+</small></span>
-                <span class="pl-chk"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg></span>
+                <span class="pl-chk"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg></span>
               </button>
               <button type="button" class="pl-btn pl-wide" data-pl="dz">
                 <span class="pl-main">
                   <img class="pl-ic" src="assets/logos/dzen.png" alt="Яндекс Дзен">
                   <span class="pl-tx">
-                    <strong>Яндекс Дзен · SEO-статьи</strong>
-                    <small>Полноценные статьи с брендированными фото и ссылками на сайт · от 1 000 ₽/статья</small>
+                    <strong>Яндекс Дзен · Экспертные статьи на годы</strong>
+                    <small>Полноценные статьи с брендированными иллюстрациями и ссылками на ваш сайт</small>
                   </span>
                 </span>
                 <span style="display:inline-flex;align-items:center">
                   <span class="dz-price" id="dzBadge">+31 600 ₽</span>
-                  <span class="pl-chk"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg></span>
+                  <span class="pl-chk"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg></span>
                 </span>
               </button>
             </div>
@@ -831,10 +823,10 @@ h3{font-size:clamp(21px,1.55vw,27px);font-weight:800;line-height:1.18;letter-spa
               <span id="socFreqSub">Каждый день 7/0 без выходных</span>
             </div>
             <div class="seg-4" id="freqGrid">
-              <button type="button" class="seg-btn" data-freq="8"><strong>8</strong><small>2 раза/нед</small></button>
-              <button type="button" class="seg-btn" data-freq="12"><strong>12</strong><small>3 раза/нед</small></button>
-              <button type="button" class="seg-btn" data-freq="20"><strong>20</strong><small>5 раз/нед</small></button>
-              <button type="button" class="seg-btn is-on is-70" data-freq="30"><strong>30</strong><small>7/0 каждый день</small></button>
+              <button type="button" class="seg-btn" data-freq="8"><strong>8</strong><small>два раза в неделю</small></button>
+              <button type="button" class="seg-btn" data-freq="12"><strong>12</strong><small>три раза в неделю</small></button>
+              <button type="button" class="seg-btn" data-freq="20"><strong>20</strong><small>пять раз в неделю</small></button>
+              <button type="button" class="seg-btn is-on is-70" data-freq="30"><strong>30</strong><small>каждый день 7/0</small></button>
             </div>
           </div>
 
@@ -868,9 +860,9 @@ h3{font-size:clamp(21px,1.55vw,27px);font-weight:800;line-height:1.18;letter-spa
             <small>Сметная стоимость ведения</small>
             <div>
               <span class="price-val" id="socPrice">57 400 ₽</span>
-              <span class="price-per">/ мес</span>
+              <span class="price-per">/ месяц</span>
             </div>
-            <span class="price-note" id="socNote">2 площ. · 60 публикаций/мес · без видео</span>
+            <span class="price-note" id="socNote">2 площадки · 60 публикаций в месяц · без видео</span>
           </div>
           <a class="btn or lg" href="#lead">Бесплатный разбор →</a>
         </div>
@@ -882,7 +874,7 @@ h3{font-size:clamp(21px,1.55vw,27px);font-weight:800;line-height:1.18;letter-spa
           <div class="chart-top">
             <div>
               <h3>Накопление контента за 6 месяцев</h3>
-              <div class="chart-sub" id="socBreakdown">2 площ.: 57 400 ₽</div>
+              <div class="chart-sub" id="socBreakdown">2 площадки: 57 400 ₽</div>
             </div>
             <div class="chart-leg">
               <span class="leg-i"><i class="leg-sw"></i>KLIQ</span>
@@ -891,10 +883,10 @@ h3{font-size:clamp(21px,1.55vw,27px);font-weight:800;line-height:1.18;letter-spa
           </div>
 
           <div class="kpi-4">
-            <div class="kpi-box is-or"><b id="socKpiPub">60</b><span>публикаций в мес</span></div>
-            <div class="kpi-box is-bl"><b id="socKpiUnit">957 ₽</b><span>цена 1 выхода</span></div>
-            <div class="kpi-box"><b id="socKpi6m">360</b><span>выходов за 6 мес</span></div>
-            <div class="kpi-box"><b id="socKpiVid">0</b><span>роликов в мес</span></div>
+            <div class="kpi-box is-or"><b id="socKpiPub">60</b><span>публикаций в месяц</span></div>
+            <div class="kpi-box is-bl"><b id="socKpiUnit">957 ₽</b><span>цена одного выхода</span></div>
+            <div class="kpi-box"><b id="socKpi6m">360</b><span>выходов за 6 месяцев</span></div>
+            <div class="kpi-box"><b id="socKpiVid">0</b><span>роликов в месяц</span></div>
           </div>
         </div>
 
@@ -911,17 +903,16 @@ h3{font-size:clamp(21px,1.55vw,27px);font-weight:800;line-height:1.18;letter-spa
   </div>
 </section>
 
-<!-- ================= SCREEN 2: PREMIUM 3D SHOWCASE ================= -->
+<!-- ================= SCREEN 2: LIVE ANIMATED 3D SHOWCASE ================= -->
 <section class="scr scr-alt" id="showcase">
   <div class="wrap">
     <div class="sc-head rv">
       <div>
-        <div class="eyebrow">Живая витрина · 4 площадки</div>
         <h2>Как ваш бизнес выглядит <span class="hl">для клиентов каждый день</span></h2>
-        <p class="lead">Под каждую площадку подстраиваем длину текста, визуал и график. Никакого копипаста — цельный бренд, которому хочется написать.</p>
+        <p class="lead">Под каждую площадку подстраиваем длину текста, визуал и график. Никакого копипаста — живой бренд, которому хочется написать.</p>
       </div>
       <div class="sc-head-r">
-        <span id="scAutoLabel">Автопереключение каждые 6 сек</span>
+        <span id="scAutoLabel">Автопереключение каждые 7 секунд</span>
         <button type="button" class="sc-auto-btn" id="scAutoBtn">Пауза</button>
       </div>
     </div>
@@ -931,17 +922,17 @@ h3{font-size:clamp(21px,1.55vw,27px);font-weight:800;line-height:1.18;letter-spa
         <img src="assets/logos/vk-app.svg" alt="ВКонтакте">
         <span><strong>ВКонтакте</strong><small>Кофейня «Зерно» · Карточки</small></span>
       </button>
-      <button type="button" class="sc-tab" data-ch="tg" role="tab" aria-selected="false">
-        <img src="assets/logos/telegram-app.svg" alt="Telegram">
-        <span><strong>Telegram</strong><small>Студия «Аура» · Прогрев</small></span>
+      <button type="button" class="sc-tab" data-ch="vc" role="tab" aria-selected="false">
+        <img src="assets/logos/vc.png" alt="VC.ru">
+        <span><strong>VC.ru</strong><small>Сервис «Профиль» · Кейс</small></span>
       </button>
       <button type="button" class="sc-tab" data-ch="max" role="tab" aria-selected="false">
         <img src="assets/logos/max.png" alt="MAX">
-        <span><strong>MAX</strong><small>Бренд «Лён» · Каталог</small></span>
+        <span><strong>MAX</strong><small>Студия «Аура» · Запись</small></span>
       </button>
       <button type="button" class="sc-tab" data-ch="dz" role="tab" aria-selected="false">
         <img src="assets/logos/dzen.png" alt="Яндекс Дзен">
-        <span><strong>Яндекс Дзен</strong><small>Клиника «Основа» · SEO-статья</small></span>
+        <span><strong>Яндекс Дзен</strong><small>Клиника «Основа» · Статья</small></span>
       </button>
       <div class="sc-prog-track"><div class="sc-prog-fill" id="scProgFill"></div></div>
       <div class="sc-inkbar" id="scInkbar"></div>
@@ -967,192 +958,221 @@ h3{font-size:clamp(21px,1.55vw,27px);font-weight:800;line-height:1.18;letter-spa
           <div class="sat-rows">
             <div class="sat-row"><strong>Сегодня · 10:00</strong><span class="ok">Вышло ✓</span></div>
             <div class="sat-row"><strong>Сегодня · 18:00</strong><span>В очереди</span></div>
-            <div class="sat-row"><strong>Отчёт недели</strong><span>Пятница</span></div>
+            <div class="sat-row"><strong>Отчёт недели</strong><span>Каждую пятницу</span></div>
           </div>
         </aside>
 
-        <!-- CENTERPIECE: REALISTIC EDITORIAL POST CARD -->
+        <!-- CENTERPIECE: LIVE ANIMATED EDITORIAL POST CARD -->
         <article class="post-card" id="postCard">
           <div class="post-hdr">
             <div class="post-brand">
-              <div class="post-ava" id="postAva" style="background:#16256B">З</div>
+              <div class="post-ava" id="postAva" style="background:#0047FF">З</div>
               <div>
                 <strong id="postAuthor">Кофейня «Зерно»</strong>
                 <span id="postTime">Сегодня · 10:00 · по графику 7/0</span>
               </div>
             </div>
             <div class="post-plat" id="postPlat">
-              <img src="assets/logos/vk-app.svg" alt="">
+              <i class="post-live-dot"></i>
+              <img src="assets/logos/vk-app.svg" alt="ВКонтакте">
               <span>ВКонтакте</span>
             </div>
           </div>
 
-          <div class="post-cover" id="postCover"></div>
+          <div class="post-vis">
+            <div class="post-vis-breathe" id="postVis"></div>
+            <div class="post-vis-sheen"></div>
+            <div class="post-idx-bar" id="postIdxBar">
+              <span id="postIdxText">Индексация в Яндексе · Статья в поиске ✓</span>
+              <span class="idx-track"><span class="idx-fill"></span></span>
+            </div>
+          </div>
 
-          <h3 class="post-title" id="postTitle">3 новых лота свежей обжарки с нотами вишни и тёмного шоколада</h3>
-          <p class="post-body" id="postBody">Привезли свежую обжарку под эспрессо и воронку. Показываем профиль вкуса простыми словами и помогаем выбрать пачку домой без сложных терминов.</p>
+          <div class="post-body-wrap">
+            <div class="post-title"><span id="postTitle"></span><span class="type-caret" aria-hidden="true"></span></div>
+            <p class="post-body" id="postBody"></p>
+          </div>
+
+          <div class="post-float-layer" id="postFloatLayer" aria-hidden="true"></div>
 
           <div class="post-foot">
             <div class="post-stats" id="postStats"></div>
-            <div class="post-stamp" id="postStamp">Единый стиль · Пост №14 в месяце</div>
+            <span class="post-tag" id="postTag">Карточки · Пост 14 в месяце</span>
           </div>
         </article>
 
-        <!-- RIGHT SATELLITE: KLIQ STANDARD + CLEAN SIDE REACTIONS -->
-        <aside class="sat-right" id="satRight">
-          <div class="std-card">
+        <!-- RIGHT SATELLITE STACK -->
+        <div class="sat-stack">
+          <aside class="sat-card">
             <div class="sat-title">
               <span>Стандарт KLIQ</span>
-              <span style="color:var(--bl)" id="stdTag">ВК · Карточки</span>
+              <span style="color:var(--bl)" id="satBadge">ВКонтакте</span>
             </div>
-            <ul class="std-list" id="stdList">
-              <li>Единый фирменный стиль обложек</li>
-              <li>Проверка текста по 38-ФЗ и 168-ФЗ</li>
-              <li>Адаптация длины под ленту ВКонтакте</li>
-              <li>Выход точно по графику без пауз</li>
-            </ul>
-          </div>
-
-          <div class="react-box">
-            <div class="react-head">Отклик аудитории в ленте</div>
-            <div class="react-feed" id="reactFeed"></div>
-          </div>
-        </aside>
+            <ul class="chk-list" id="satChecks"></ul>
+          </aside>
+          <aside class="sat-card">
+            <div class="sat-title">
+              <span>Живой отклик в ленте</span>
+            </div>
+            <div class="sat-rows" id="satEvents"></div>
+          </aside>
+        </div>
       </div>
     </div>
 
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        <span><b>ПН · ВТ · СР · ЧТ · ПТ · СБ · ВС</b> — БЕЗ ВЫХОДНЫХ</span>
-        <span>ЗАПУСК ПЕРВЫХ ПУБЛИКАЦИЙ ЗА <b>48 ЧАСОВ</b></span>
-        <span>ПРОВЕРКА КАЖДОГО ПОСТА ПО <b>38-ФЗ И 168-ФЗ</b></span>
-        <span>СТАТЬИ В ДЗЕНЕ ИНДЕКСИРУЮТСЯ <b>ЯНДЕКСОМ НА ГОДЫ</b></span>
-        <span>ОТЧЁТ КАЖДУЮ ПЯТНИЦУ · <b>ПРОЗРАЧНАЯ СМЕТА</b></span>
-        <span><b>ПН · ВТ · СР · ЧТ · ПТ · СБ · ВС</b> — БЕЗ ВЫХОДНЫХ</span>
-        <span>ЗАПУСК ПЕРВЫХ ПУБЛИКАЦИЙ ЗА <b>48 ЧАСОВ</b></span>
-        <span>ПРОВЕРКА КАЖДОГО ПОСТА ПО <b>38-ФЗ И 168-ФЗ</b></span>
-        <span>СТАТЬИ В ДЗЕНЕ ИНДЕКСИРУЮТСЯ <b>ЯНДЕКСОМ НА ГОДЫ</b></span>
-        <span>ОТЧЁТ КАЖДУЮ ПЯТНИЦУ · <b>ПРОЗРАЧНАЯ СМЕТА</b></span>
+    <div class="sc-marquee" aria-hidden="true">
+      <div class="sc-mq-track">
+        <span><b>Понедельник — Воскресенье</b> без выходных</span>
+        <span>Запуск первых публикаций за <b>48 часов</b></span>
+        <span>Проверка каждого поста по <b>38-ФЗ</b></span>
+        <span>Статьи в <b>Дзене и VC.ru</b> работают годами</span>
+        <span>Отчёт со ссылками <b>один раз в неделю</b></span>
+        <span><b>Понедельник — Воскресенье</b> без выходных</span>
+        <span>Запуск первых публикаций за <b>48 часов</b></span>
+        <span>Проверка каждого поста по <b>38-ФЗ</b></span>
+        <span>Статьи в <b>Дзене и VC.ru</b> работают годами</span>
+        <span>Отчёт со ссылками <b>один раз в неделю</b></span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= SCREEN 3: EDITORIAL BENTO GRID ================= -->
+<!-- ================= SCREEN 3: REAL CLIENT PAINS + WHAT'S INCLUDED ================= -->
 <section class="scr" id="inside">
   <div class="wrap">
     <div class="rv">
-      <div class="eyebrow">Состав ежемесячной работы</div>
       <h2>Что входит в <span class="hl">ведение под ключ</span></h2>
-      <p class="lead">Закрываем весь цикл: от упаковки площадок и контент-плана до дизайна карточек, SEO-статей в Дзене и еженедельного отчёта.</p>
+      <p class="lead">Закрываем главные боли бизнеса в маркетинге — без слива бюджета, пропадающих подрядчиков и штрафов.</p>
     </div>
 
     <div class="bento" id="bentoGrid">
-      <div class="b-card b-7 rv">
-        <div class="b-num">48 ч</div>
-        <h3>Упаковка и запуск за 2 дня</h3>
-        <p>Проводим аудит текущих страниц, приводим в порядок шапки, обложки, меню, закреплённые посты и ссылки для связи. Составляем рубрикатор и план выходов на месяц вперёд — первые публикации выходят уже через 48 часов.</p>
-        <div class="b-meta">
-          <span>Оформление профилей</span>
-          <span>Рубрикатор и тон бренда</span>
-          <span>Контент-план на 30 дней</span>
-        </div>
-      </div>
-
-      <div class="b-card b-5 is-bl rv">
-        <div class="b-num">7/0</div>
-        <h3>Ежедневный ритм без пауз</h3>
-        <p>Выходим каждый день без выходных, отпусков и больничных. Под каждую площадку адаптируем длину текста, подачу и время выхода — лента всегда выглядит живой и дорогой.</p>
-        <div class="b-meta">
-          <span>Без провалов в ленте</span>
-          <span>Адаптация под площадки</span>
-        </div>
-      </div>
-
-      <div class="b-card b-4 rv">
-        <div class="b-num">1 000+ ₽</div>
-        <h3>Дзен как SEO-актив на годы</h3>
-        <p>Пишем полноценные экспертные статьи с брендированными фото в стиле вашей компании и ссылками на сайт. Статьи индексируются Яндексом и продолжают приводить читателей годами.</p>
-      </div>
-
-      <div class="b-card b-4 rv">
-        <div class="b-num">38-ФЗ</div>
-        <h3>Живые тексты без штрафов</h3>
-        <p>Пишем по-русски и по делу, без канцелярита и пустых обещаний. Каждый пост и рекламную интеграцию сверяем с 38-ФЗ, 168-ФЗ и правилами маркировки.</p>
-      </div>
-
-      <div class="b-card b-4 is-bl rv">
-        <div class="b-num">3 режима</div>
-        <h3>Честная работа с видео</h3>
-        <p>Не навязываем лишнее: ведём без видео, собираем и публикуем ваши готовые ролики или берём производство вертикальных роликов полностью на себя.</p>
-      </div>
-
-      <div class="b-card b-12 rv">
+      <div class="b-card rv">
         <div>
-          <div class="b-num" style="margin-bottom:8px">1 раз / нед</div>
-          <h3>Короткий отчёт каждую пятницу и работа письменно</h3>
+          <div class="b-k">Система вместо хаоса</div>
+          <h3>Никакого слива бюджета «в трубу»</h3>
+          <p>Бизнес часто сжигает деньги на рекламу и подрядчиков без понимания, зачем нужен прогрев, статьи и регулярная лента. Мы выстраиваем понятную систему, где каждый выход работает на доверие и запись.</p>
         </div>
+        <div class="b-foot-note">Прозрачный план выходов на 30 дней вперёд</div>
+      </div>
+
+      <div class="b-card rv">
         <div>
-          <p>Не тратим ваше время на часовые созвоны. Каждую неделю присылаем ясную сводку в чат: сколько публикаций вышло, какие темы вызвали больше откликов и что публикуем на следующей неделе.</p>
+          <div class="b-k">Ритм 7/0 · Запуск за 48 часов</div>
+          <h3>Без пропаданий, отпусков и больничных</h3>
+          <p>Ежедневный ритм 7 дней в неделю без пауз и оправданий «не успел» или «заболел». Приводим в порядок профили, обложки и ссылки — первые публикации выходят уже через 48 часов.</p>
         </div>
+        <div class="b-foot-note">Лента всегда живая — в будни, выходные и праздники</div>
+      </div>
+
+      <div class="b-card rv">
+        <div>
+          <div class="b-k">Проверка до выхода</div>
+          <h3>Защита от штрафов по 38-ФЗ и маркировке</h3>
+          <p>Каждый пост, карточку и рекламную интеграцию проверяем на запрещённые формулировки и требования 38-ФЗ, 168-ФЗ и правил маркировки до публикации.</p>
+        </div>
+        <div class="b-foot-note">Спокойный бизнес без рисков и предписаний</div>
+      </div>
+
+      <div class="b-card rv">
+        <div>
+          <div class="b-k">Долгосрочный актив в поиске</div>
+          <h3>Статьи в Дзене и VC.ru на годы вперёд</h3>
+          <p>Пишем полноценные экспертные разборы и кейсы с фирменными иллюстрациями и ссылками на ваш сайт. Статьи индексируются Яндексом и продолжают приводить читателей даже спустя годы.</p>
+        </div>
+        <div class="b-foot-note">Работает на узнаваемость и доверие годами</div>
+      </div>
+
+      <div class="b-card is-direct rv">
+        <div>
+          <div class="b-k">Честный взгляд на рекламу</div>
+          <h3>Правда про Яндекс Директ и платный трафик</h3>
+          <p>Мы можем помочь настроить и Директ, но важно понимать: реклама работает только пока вы платите. Контент, кейсы и сильные соцсети остаются активом вашего бизнеса навсегда.</p>
+          <div class="b-quote">В официальной оферте Яндекса прямо указано: площадка не гарантирует количество заявок и продаж с рекламы.</div>
+        </div>
+      </div>
+
+      <div class="b-card rv">
+        <div>
+          <div class="b-k">Каждую пятницу письменно</div>
+          <h3>Один раз в неделю — понятный отчёт со ссылками</h3>
+          <p>Не тратим ваше время на часовые созвоны. Каждую пятницу присылаем живой отчёт в чат: что вышло, какие темы вызвали лучший отклик и что делаем на следующей неделе.</p>
+        </div>
+        <div class="b-foot-note">Без воды, сложных таблиц и скрытых доплат</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= SCREEN 4: COMPARISON ================= -->
+<!-- ================= SCREEN 4: AMERICAN SAAS COMPARISON TABLE ================= -->
 <section class="scr scr-alt" id="compare">
   <div class="wrap">
     <div class="rv">
-      <div class="eyebrow">Честное сравнение</div>
       <h2>Почему под ключ выгоднее, чем <span class="hl">фрилансер или штат</span></h2>
       <p class="lead">Сравниваем не обещания, а реальные расходы, скорость запуска и стабильность выхода публикаций.</p>
     </div>
 
-    <div class="cmp-grid">
-      <div class="cmp-card is-muted rv">
-        <div>
-          <div class="cmp-kicker">Вариант 1</div>
-          <h3>Частный фрилансер</h3>
-          <div class="cmp-price">30 000 – 45 000 ₽</div>
-          <ul class="cmp-list">
-            <li><i class="no">—</i><span>Обычно 8–12 постов в месяц, выходные и праздники пустуют</span></li>
-            <li><i class="no">—</i><span>Один человек и за текст, и за дизайн — визуал часто «плавает»</span></li>
-            <li><i class="no">—</i><span>Нет системной проверки по 38-ФЗ и маркировке</span></li>
-            <li><i class="no">—</i><span>Заболел или взял крупный заказ — ваша лента встала</span></li>
-          </ul>
-        </div>
-        <div class="cmp-foot">Дешевле на старте, но нестабильно в долгую</div>
-      </div>
-
-      <div class="cmp-card is-muted rv">
-        <div>
-          <div class="cmp-kicker">Вариант 2</div>
-          <h3>Штатный SMM + дизайнер</h3>
-          <div class="cmp-price">145 000 – 195 000 ₽</div>
-          <ul class="cmp-list">
-            <li><i class="no">—</i><span>Оклады, налоги, отпускные и рабочие места каждый месяц</span></li>
-            <li><i class="no">—</i><span>От 4 до 8 недель на поиск, найм и ввод в курс дела</span></li>
-            <li><i class="no">—</i><span>Нужно самостоятельно ставить задачи и контролировать качество</span></li>
-            <li><i class="no">—</i><span>Ушёл сотрудник — весь процесс приходится собирать заново</span></li>
-          </ul>
-        </div>
-        <div class="cmp-foot">Оправдано при большом отделе, дорого для одного бренда</div>
-      </div>
-
-      <div class="cmp-card is-best rv">
-        <div>
-          <div class="cmp-kicker">Команда KLIQ · Под ключ</div>
-          <h3>Весь цикл в одних руках</h3>
-          <div class="cmp-price">от 24 600 ₽ / мес</div>
-          <ul class="cmp-list">
-            <li><i class="yes">✓</i><span>Запуск за 48 часов и ежедневный ритм 7/0 без выходных</span></li>
-            <li><i class="yes">✓</i><span>Тексты, фирменные обложки, SEO-статьи в Дзене и видео по выбору</span></li>
-            <li><i class="yes">✓</i><span>Обязательная проверка публикаций по 38-ФЗ и 168-ФЗ</span></li>
-            <li><i class="yes">✓</i><span>Фиксированный объём по договору и еженедельный отчёт письменно</span></li>
-          </ul>
-        </div>
-        <div class="cmp-foot">2 площадки 7/0 — 57 400 ₽/мес · без налогов и простоев</div>
+    <div class="cmp-wrap rv">
+      <div class="cmp-scroll">
+        <table class="cmp-tbl" aria-label="Сравнение вариантов ведения соцсетей">
+          <thead>
+            <tr>
+              <th class="col-crit"><span class="th-name">Что важно для бизнеса</span><span class="th-price">Ключевые параметры работы</span></th>
+              <th class="col-opt"><span class="th-name">Фрилансер</span><span class="th-price">30 000 – 45 000 ₽ в месяц</span></th>
+              <th class="col-opt"><span class="th-name">Штатный специалист</span><span class="th-price">от 145 000 ₽ в месяц</span></th>
+              <th class="col-kliq"><span class="th-name">Команда KLIQ</span><span class="th-price">от 24 600 ₽ в месяц</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="crit-txt">Ежедневные публикации 7 дней в неделю без выходных</td>
+              <td class="cell-opt"><span class="cell-in"><i class="ic-mark ic-no">✕</i>8–12 постов</span></td>
+              <td class="cell-opt"><span class="cell-in"><i class="ic-mark ic-mid">—</i>График 5/2</span></td>
+              <td class="cell-kliq"><span class="cell-in"><i class="ic-mark ic-yes">✓</i>Каждый день 7/0</span></td>
+            </tr>
+            <tr>
+              <td class="crit-txt">Работа без отпусков, больничных и внезапных пропаданий</td>
+              <td class="cell-opt"><span class="cell-in"><i class="ic-mark ic-no">✕</i>Нет замены</span></td>
+              <td class="cell-opt"><span class="cell-in"><i class="ic-mark ic-mid">—</i>Отпуск и больничный</span></td>
+              <td class="cell-kliq"><span class="cell-in"><i class="ic-mark ic-yes">✓</i>Без пауз круглый год</span></td>
+            </tr>
+            <tr>
+              <td class="crit-txt">Запуск первых публикаций за 48 часов</td>
+              <td class="cell-opt"><span class="cell-in"><i class="ic-mark ic-mid">—</i>1–2 недели</span></td>
+              <td class="cell-opt"><span class="cell-in"><i class="ic-mark ic-no">✕</i>Найм 4–8 недель</span></td>
+              <td class="cell-kliq"><span class="cell-in"><i class="ic-mark ic-yes">✓</i>Старт за 48 часов</span></td>
+            </tr>
+            <tr>
+              <td class="crit-txt">Проверка каждого текста по 38-ФЗ и правилам маркировки</td>
+              <td class="cell-opt"><span class="cell-in"><i class="ic-mark ic-no">✕</i>Не проверяет</span></td>
+              <td class="cell-opt"><span class="cell-in"><i class="ic-mark ic-mid">—</i>Нужен юрист</span></td>
+              <td class="cell-kliq"><span class="cell-in"><i class="ic-mark ic-yes">✓</i>Включено в работу</span></td>
+            </tr>
+            <tr>
+              <td class="crit-txt">Экспертные статьи в Дзене и VC.ru с фирменными иллюстрациями</td>
+              <td class="cell-opt"><span class="cell-in"><i class="ic-mark ic-no">✕</i>Обычно нет</span></td>
+              <td class="cell-opt"><span class="cell-in"><i class="ic-mark ic-mid">—</i>Нужен редактор</span></td>
+              <td class="cell-kliq"><span class="cell-in"><i class="ic-mark ic-yes">✓</i>В едином стиле бренда</span></td>
+            </tr>
+            <tr>
+              <td class="crit-txt">Один раз в неделю подробный отчёт со ссылками на все выходы</td>
+              <td class="cell-opt"><span class="cell-in"><i class="ic-mark ic-mid">—</i>По запросу</span></td>
+              <td class="cell-opt"><span class="cell-in"><i class="ic-mark ic-ok">✓</i>Внутри отдела</span></td>
+              <td class="cell-kliq"><span class="cell-in"><i class="ic-mark ic-yes">✓</i>Каждую пятницу в чат</span></td>
+            </tr>
+            <tr>
+              <td class="crit-txt">Единый фирменный стиль без траты вашего времени на контроль</td>
+              <td class="cell-opt"><span class="cell-in"><i class="ic-mark ic-no">✕</i>Визуал «плавает»</span></td>
+              <td class="cell-opt"><span class="cell-in"><i class="ic-mark ic-mid">—</i>Нужен дизайнер</span></td>
+              <td class="cell-kliq"><span class="cell-in"><i class="ic-mark ic-yes">✓</i>Всё в одних руках</span></td>
+            </tr>
+            <tr>
+              <td class="crit-txt">Прозрачная смета без скрытых доплат и налогов на зарплату</td>
+              <td class="cell-opt"><span class="cell-in"><i class="ic-mark ic-mid">—</i>Доплаты за правки</span></td>
+              <td class="cell-opt"><span class="cell-in"><i class="ic-mark ic-no">✕</i>+43% налоги и офис</span></td>
+              <td class="cell-kliq"><span class="cell-in"><i class="ic-mark ic-yes">✓</i>Фиксируем в договоре</span></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </div>
@@ -1162,36 +1182,34 @@ h3{font-size:clamp(21px,1.55vw,27px);font-weight:800;line-height:1.18;letter-spa
 <section class="scr" id="lead">
   <div class="wrap">
     <div class="rv">
-      <div class="eyebrow">Отличие KLIQ</div>
       <h2>Почему такой сервис <span class="hl">делаем только мы</span></h2>
     </div>
 
     <div class="why-grid">
       <div class="why-item rv">
-        <div class="why-idx">01</div>
+        <div class="why-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
         <h3>Старт за 48 часов</h3>
         <p>Не растягиваем согласования на недели — упаковываем и выходим в эфир за 2 дня.</p>
       </div>
       <div class="why-item rv">
-        <div class="why-idx">02</div>
+        <div class="why-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div>
         <h3>Дисциплина 7/0</h3>
         <p>Ваши клиенты видят живой, сильный бренд каждый день, включая выходные.</p>
       </div>
       <div class="why-item rv">
-        <div class="why-idx">03</div>
+        <div class="why-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 18l5-5 4 3 7-9"/><path d="M16 7h4v4"/></svg></div>
         <h3>Сметная прозрачность</h3>
-        <p>Точный расчёт под каждую площадку и ролик без скрытых доплат.</p>
+        <p>Точный расчёт под каждую площадку и ролик без скрытых доплат и сюрпризов.</p>
       </div>
       <div class="why-item rv">
-        <div class="why-idx">04</div>
+        <div class="why-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4V6z"/></svg></div>
         <h3>Письменно и без воды</h3>
-        <p>Согласования и отчёты раз в неделю в удобном мессенджере — экономим ваше время.</p>
+        <p>Согласования и отчёты один раз в неделю в удобном чате — бережём ваше время.</p>
       </div>
     </div>
 
     <div class="lead-card rv">
       <div>
-        <div class="eyebrow">Бесплатный старт</div>
         <h2>Бесплатный разбор ваших соцсетей за 24 часа</h2>
         <p class="lead">Пришлите ссылку на ваш сайт или аккаунты — письменно разберём упаковку, покажем точки роста и составим точную смету под ваши задачи.</p>
         <div class="lead-pts">
@@ -1228,7 +1246,7 @@ h3{font-size:clamp(21px,1.55vw,27px);font-weight:800;line-height:1.18;letter-spa
     <div class="foot-g">
       <div>
         <a class="logo" href="offer-v1-showcase.html"><img class="bb" src="assets/kliq-horizontal.svg" alt="KLIQ КЛИК"></a>
-        <p style="margin-top:12px;max-width:300px">Маркетинг, который двигает бизнес. Команда KLIQ («КЛИК»). Работаем по всей России.</p>
+        <p style="margin-top:10px;max-width:300px">Маркетинг, который двигает бизнес. Команда KLIQ («КЛИК»). Работаем по всей России.</p>
       </div>
       <div>
         <h4>Основные услуги</h4>
@@ -1281,9 +1299,15 @@ h3{font-size:clamp(21px,1.55vw,27px);font-weight:800;line-height:1.18;letter-spa
   }, {passive:true});
 })();
 
-/* ================= NUMBER FORMATTING & SPRING COUNTER ================= */
+/* ================= NUMBER FORMATTING & RUSSIAN PLURALS ================= */
 function fmtInt(n){ return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
 function fmtRub(n){ return fmtInt(n) + ' ₽'; }
+function ruPl(n, one, few, many){
+  var m10 = n % 10, m100 = n % 100;
+  if(m10 === 1 && m100 !== 11) return n + ' ' + one;
+  if(m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return n + ' ' + few;
+  return n + ' ' + many;
+}
 var animMap = new WeakMap();
 function animTextNum(el, target, fmt, animate){
   if(!el) return;
@@ -1319,13 +1343,13 @@ var SocChart = (function(){
   var hintEl = document.getElementById('chartHint');
   var ctx = canvas.getContext('2d');
   var dpr = Math.min(2, window.devicePixelRatio || 1);
-  var W = 600, H = 320;
+  var W = 600, H = 260;
   var curKliq = [60,120,180,240,300,360];
   var fromKliq = curKliq.slice();
   var targetKliq = curKliq.slice();
   var avgSeries = [10,20,30,40,50,60];
   var lerpStart = 0, lerpDur = 460;
-  var hoverMonth = -1; // 0..5 when hovered, -1 for auto-scan
+  var hoverMonth = -1;
   var smoothT = 0.35;
   var autoPhase = 0.35;
   var lastTime = performance.now();
@@ -1334,7 +1358,7 @@ var SocChart = (function(){
   function resize(){
     dpr = Math.min(2, window.devicePixelRatio || 1);
     W = Math.max(280, wrap.clientWidth);
-    H = window.innerWidth <= 560 ? 260 : 320;
+    H = window.innerWidth <= 560 ? 230 : 260;
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
     canvas.style.width = W + 'px';
@@ -1349,9 +1373,7 @@ var SocChart = (function(){
     lerpStart = performance.now();
   }
 
-  function getPad(){
-    return {l:46, r:26, t:34, b:38};
-  }
+  function getPad(){ return {l:46, r:26, t:28, b:34}; }
 
   function handlePointer(clientX){
     var rect = canvas.getBoundingClientRect();
@@ -1453,7 +1475,6 @@ var SocChart = (function(){
     var plotH = H - pad.t - pad.b;
     var maxVal = Math.max(120, Math.ceil((curKliq[5] * 1.18) / 20) * 20);
 
-    // Subtle horizontal grid + Y ticks
     ctx.font = '600 11px Inter, sans-serif';
     ctx.textAlign = 'right';
     ctx.textBaseline = 'middle';
@@ -1466,28 +1487,24 @@ var SocChart = (function(){
       ctx.fillText(fmtInt(maxVal * g / 4), pad.l - 9, gy);
     }
 
-    // Build points with gentle organic breathing
-    var breath = Math.sin(now * 0.0022) * 2.2;
     var ptsK = [], ptsA = [];
     for(var i = 0; i < 6; i++){
       var x = pad.l + (plotW * i) / 5;
-      var yK = pad.t + plotH * (1 - curKliq[i] / maxVal) + (i > 0 ? Math.sin(now * 0.0022 + i * 0.65) * 1.8 : 0);
+      var yK = pad.t + plotH * (1 - curKliq[i] / maxVal) + (i > 0 ? Math.sin(now * 0.0022 + i * 0.65) * 1.6 : 0);
       var yA = pad.t + plotH * (1 - avgSeries[i] / maxVal);
       ptsK.push({x:x, y:Math.max(pad.t + 6, Math.min(pad.t + plotH, yK))});
       ptsA.push({x:x, y:yA});
     }
 
-    // X month labels
     var activeIdx = Math.round(smoothT * 5);
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
     for(var m = 0; m < 6; m++){
-      ctx.font = m === activeIdx ? '800 12px Montserrat, sans-serif' : '600 11.5px Inter, sans-serif';
+      ctx.font = m === activeIdx ? '800 11.5px Montserrat, sans-serif' : '600 11px Inter, sans-serif';
       ctx.fillStyle = m === activeIdx ? '#FF4D00' : '#7D7870';
-      ctx.fillText('Мес ' + (m + 1), ptsK[m].x, H - pad.b + 12);
+      ctx.fillText('Месяц ' + (m + 1), ptsK[m].x, H - pad.b + 11);
     }
 
-    // Area gradient under KLIQ curve
     var grad = ctx.createLinearGradient(0, pad.t, 0, pad.t + plotH);
     grad.addColorStop(0, 'rgba(255,77,0,0.22)');
     grad.addColorStop(0.65, 'rgba(255,77,0,0.06)');
@@ -1499,7 +1516,6 @@ var SocChart = (function(){
     ctx.fillStyle = grad;
     ctx.fill();
 
-    // Dashed ordinary SMM curve
     ctx.save();
     ctx.setLineDash([6, 6]);
     traceSmooth(ptsA);
@@ -1508,7 +1524,6 @@ var SocChart = (function(){
     ctx.stroke();
     ctx.restore();
 
-    // Solid glowing KLIQ curve
     ctx.save();
     ctx.shadowColor = 'rgba(255,77,0,0.28)';
     ctx.shadowBlur = 12;
@@ -1519,7 +1534,6 @@ var SocChart = (function(){
     ctx.stroke();
     ctx.restore();
 
-    // Month nodes
     for(var n = 0; n < 6; n++){
       ctx.beginPath();
       ctx.arc(ptsK[n].x, ptsK[n].y, n === activeIdx ? 4.5 : 3.2, 0, Math.PI * 2);
@@ -1530,13 +1544,11 @@ var SocChart = (function(){
       ctx.stroke();
     }
 
-    // Scanning luminous marker
     var pos = sampleCatmull(ptsK, smoothT);
     var valK = Math.round(curKliq[0] + (curKliq[5] - curKliq[0]) * smoothT);
     var valA = Math.round(avgSeries[0] + (avgSeries[5] - avgSeries[0]) * smoothT);
     var mult = (valK / Math.max(1, valA)).toFixed(1).replace('.', ',');
 
-    // Vertical drop hairline
     ctx.save();
     ctx.setLineDash([3, 4]);
     ctx.strokeStyle = 'rgba(255,77,0,0.45)';
@@ -1544,7 +1556,6 @@ var SocChart = (function(){
     ctx.beginPath(); ctx.moveTo(pos.x, pos.y); ctx.lineTo(pos.x, pad.t + plotH); ctx.stroke();
     ctx.restore();
 
-    // Pulsing halo
     var haloR = 11 + Math.sin(now * 0.006) * 3.5;
     ctx.beginPath();
     ctx.arc(pos.x, pos.y, haloR, 0, Math.PI * 2);
@@ -1559,17 +1570,16 @@ var SocChart = (function(){
     ctx.lineWidth = 2.5;
     ctx.stroke();
 
-    // Clamped glass-white tooltip (NEVER clips!)
-    var tw = 164, th = 64;
+    var tw = 166, th = 62;
     var tx = pos.x - tw / 2;
     tx = Math.max(pad.l + 4, Math.min(W - pad.r - tw - 4, tx));
-    var ty = pos.y - th - 16;
-    if(ty < 8) ty = Math.min(pad.t + plotH - th - 8, pos.y + 18);
+    var ty = pos.y - th - 14;
+    if(ty < 6) ty = Math.min(pad.t + plotH - th - 6, pos.y + 16);
 
     ctx.save();
     ctx.shadowColor = 'rgba(18,17,16,0.13)';
-    ctx.shadowBlur = 18;
-    ctx.shadowOffsetY = 6;
+    ctx.shadowBlur = 16;
+    ctx.shadowOffsetY = 5;
     rrect(tx, ty, tw, th, 11);
     ctx.fillStyle = 'rgba(255,255,255,0.97)';
     ctx.fill();
@@ -1582,17 +1592,17 @@ var SocChart = (function(){
 
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
-    ctx.font = '800 11px Montserrat, sans-serif';
+    ctx.font = '800 10.5px Montserrat, sans-serif';
     ctx.fillStyle = '#6E6A63';
-    ctx.fillText('МЕСЯЦ ' + (activeIdx + 1) + ' · НАКОПЛЕНО', tx + 12, ty + 10);
+    ctx.fillText('МЕСЯЦ ' + (activeIdx + 1) + ' · НАКОПЛЕНО', tx + 12, ty + 9);
 
-    ctx.font = '900 16px Montserrat, sans-serif';
+    ctx.font = '900 15.5px Montserrat, sans-serif';
     ctx.fillStyle = '#121110';
-    ctx.fillText(fmtInt(valK) + ' выходов', tx + 12, ty + 26);
+    ctx.fillText(fmtInt(valK) + ' выходов', tx + 12, ty + 25);
 
-    ctx.font = '700 11.5px Inter, sans-serif';
+    ctx.font = '700 11px Inter, sans-serif';
     ctx.fillStyle = '#FF4D00';
-    ctx.fillText('в ' + mult + '× больше обычного', tx + 12, ty + 45);
+    ctx.fillText('в ' + mult + '× больше обычного', tx + 12, ty + 43);
 
     requestAnimationFrame(draw);
   }
@@ -1613,10 +1623,10 @@ var SocChart = (function(){
   var DZEN_SOLO    = {8:29400, 12:36800, 20:48600, 30:62400};
   var VID_READY    = {4:6800,  8:11600,  12:15400, 20:23200};
   var VID_FULL     = {4:16400, 8:26800,  12:38400, 20:54600};
-  var FREQ_TXT     = {8:'2 раза в неделю',12:'3 раза в неделю',20:'5 раз в неделю',30:'Каждый день 7/0 без выходных'};
+  var FREQ_TXT     = {8:'Два раза в неделю',12:'Три раза в неделю',20:'Пять раз в неделю',30:'Каждый день 7/0 без выходных'};
   var VID_TXT      = {none:'Только посты, карточки и статьи', ready:'Монтаж и публикация ваших роликов', full:'Сценарий, производство и публикация с нуля'};
 
-  var state = {pls:['vk','tg'], freq:30, vmode:'none', vcnt:8};
+  var state = {pls:['vk','vc'], freq:30, vmode:'none', vcnt:8};
   var firstRun = true;
 
   function calc(){
@@ -1627,18 +1637,18 @@ var SocChart = (function(){
     var parts = [];
     if(regCount === 0 && hasDz){
       basePrice = DZEN_SOLO[f];
-      parts.push('Дзен соло: ' + fmtRub(DZEN_SOLO[f]));
+      parts.push('Яндекс Дзен отдельно: ' + fmtRub(DZEN_SOLO[f]));
     } else {
       if(regCount >= 1){
         var rp = REGULAR_BASE[f];
         if(regCount >= 2) rp += REGULAR_2ND[f];
         if(regCount >= 3) rp += (regCount - 2) * REGULAR_34[f];
         basePrice += rp;
-        parts.push(regCount + ' площ.: ' + fmtRub(rp));
+        parts.push(ruPl(regCount, 'площадка', 'площадки', 'площадок') + ': ' + fmtRub(rp));
       }
       if(hasDz){
         basePrice += DZEN_ADD[f];
-        parts.push('Дзен SEO-статьи: +' + fmtRub(DZEN_ADD[f]));
+        parts.push('Яндекс Дзен статьи: +' + fmtRub(DZEN_ADD[f]));
       }
     }
     var vPrice = 0, vNum = 0;
@@ -1666,8 +1676,10 @@ var SocChart = (function(){
     animTextNum(document.getElementById('socKpi6m'), totalOutputs * 6, fmtInt, spring);
     animTextNum(document.getElementById('socKpiVid'), vNum, fmtInt, spring);
 
-    var vidNote = vNum > 0 ? (' + ' + vNum + ' роликов') : ' · без видео';
-    document.getElementById('socNote').textContent = state.pls.length + ' площ. · ' + totalPubs + ' публикаций/мес' + vidNote;
+    var vidNote = vNum > 0 ? (' + ' + ruPl(vNum, 'ролик', 'ролика', 'роликов')) : ' · без видео';
+    document.getElementById('socNote').textContent =
+      ruPl(state.pls.length, 'площадка', 'площадки', 'площадок') + ' · ' +
+      totalPubs + ' публикаций в месяц' + vidNote;
     document.getElementById('socBreakdown').textContent = parts.join(' + ');
 
     SocChart.setMonthlyOutputs(totalOutputs);
@@ -1718,138 +1730,211 @@ var SocChart = (function(){
   calc();
 })();
 
-/* ================= PREMIUM 3D SHOWCASE ================= */
-(function(){
-  var COVERS = {
-    vk: '<svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gVk" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F7EFE4"/><stop offset="100%" stop-color="#ECDCC8"/></linearGradient></defs><rect width="680" height="250" fill="url(#gVk)"/><circle cx="540" cy="125" r="96" fill="#FF4D00" opacity=".12"/><circle cx="540" cy="125" r="64" fill="none" stroke="#121110" stroke-width="1.5" opacity=".2"/><circle cx="540" cy="125" r="36" fill="#121110"/><circle cx="540" cy="125" r="14" fill="#FAF6F0"/><path d="M40 44h180" stroke="#FF4D00" stroke-width="3"/><text x="40" y="76" font-family="Montserrat,sans-serif" font-weight="800" font-size="13" letter-spacing="2" fill="#FF4D00">КАРТОЧКА НЕДЕЛИ · СВЕЖАЯ ОБЖАРКА</text><text x="40" y="122" font-family="Montserrat,sans-serif" font-weight="900" font-size="31" fill="#121110">Эфиопия · Колумбия</text><text x="40" y="156" font-family="Montserrat,sans-serif" font-weight="900" font-size="31" fill="#121110">Бразилия — 3 лота</text><rect x="40" y="182" width="112" height="30" rx="8" fill="#FFFFFF"/><text x="56" y="202" font-family="Inter,sans-serif" font-weight="700" font-size="13" fill="#121110">Вишня · 84%</text><rect x="162" y="182" width="128" height="30" rx="8" fill="#FFFFFF"/><text x="178" y="202" font-family="Inter,sans-serif" font-weight="700" font-size="13" fill="#121110">Тёмный какао</text><rect x="300" y="182" width="110" height="30" rx="8" fill="#121110"/><text x="316" y="202" font-family="Inter,sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">Уже на баре</text></svg>',
-    tg: '<svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gTg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F6F2EC"/><stop offset="100%" stop-color="#E8EFFD"/></linearGradient></defs><rect width="680" height="250" fill="url(#gTg)"/><path d="M410 250 C440 140, 560 110, 680 40 L680 250 Z" fill="#0047FF" opacity=".10"/><path d="M470 250 C500 170, 590 150, 680 100 L680 250 Z" fill="#FF4D00" opacity=".12"/><rect x="456" y="42" width="184" height="166" rx="16" fill="#FFFFFF" stroke="rgba(18,17,16,.12)"/><text x="476" y="76" font-family="Montserrat,sans-serif" font-weight="800" font-size="12" fill="#0047FF">СВОБОДНЫЕ ОКНА</text><text x="476" y="114" font-family="Montserrat,sans-serif" font-weight="900" font-size="24" fill="#121110">Чт · 14:30</text><text x="476" y="144" font-family="Montserrat,sans-serif" font-weight="900" font-size="24" fill="#121110">Пт · 17:00</text><rect x="476" y="164" width="144" height="28" rx="7" fill="#FF4D00"/><text x="498" y="182" font-family="Inter,sans-serif" font-weight="700" font-size="12.5" fill="#FFFFFF">Запись в 1 клик</text><text x="40" y="68" font-family="Montserrat,sans-serif" font-weight="800" font-size="13" letter-spacing="2" fill="#0047FF">СТУДИЯ «АУРА» · ПРОГРЕВ</text><text x="40" y="118" font-family="Montserrat,sans-serif" font-weight="900" font-size="30" fill="#121110">Как подготовить кожу</text><text x="40" y="152" font-family="Montserrat,sans-serif" font-weight="900" font-size="30" fill="#121110">к холодному ветру</text><text x="40" y="192" font-family="Inter,sans-serif" font-weight="600" font-size="15" fill="#4A4742">3 простых шага утром + разбор средств</text></svg>',
-    max: '<svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg"><rect width="680" height="250" fill="#F4EFE7"/><rect x="430" y="24" width="218" height="202" rx="14" fill="#FFFFFF" stroke="rgba(18,17,16,.12)"/><rect x="450" y="44" width="84" height="106" rx="10" fill="#E3D7C7"/><rect x="544" y="44" width="84" height="50" rx="10" fill="#FF4D00" opacity=".88"/><rect x="544" y="102" width="84" height="48" rx="10" fill="#121110"/><text x="450" y="176" font-family="Montserrat,sans-serif" font-weight="800" font-size="13" fill="#121110">ПАЛИТРА КАПСУЛЫ</text><text x="450" y="198" font-family="Inter,sans-serif" font-weight="600" font-size="12.5" fill="#6E6A63">Экрю · Терракота · Графит</text><text x="40" y="70" font-family="Montserrat,sans-serif" font-weight="800" font-size="13" letter-spacing="2" fill="#FF4D00">КАТАЛОГ MAX · НОВАЯ ПОСТАВКА</text><text x="40" y="120" font-family="Montserrat,sans-serif" font-weight="900" font-size="31" fill="#121110">Натуральный лён:</text><text x="40" y="156" font-family="Montserrat,sans-serif" font-weight="900" font-size="31" fill="#121110">6 базовых силуэтов</text><text x="40" y="196" font-family="Inter,sans-serif" font-weight="600" font-size="15" fill="#4A4742">Размеры XS–XL · доставка по всей России</text></svg>',
-    dz: '<svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gDz" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#F6EFE6"/></linearGradient></defs><rect width="680" height="250" fill="url(#gDz)"/><rect x="38" y="34" width="166" height="26" rx="6" fill="#0047FF"/><text x="52" y="51" font-family="Montserrat,sans-serif" font-weight="800" font-size="11.5" letter-spacing="1" fill="#FFFFFF">SEO-СТАТЬЯ · ЯНДЕКС</text><text x="38" y="102" font-family="Montserrat,sans-serif" font-weight="900" font-size="28" fill="#121110">Чек-ап спины после 30:</text><text x="38" y="136" font-family="Montserrat,sans-serif" font-weight="900" font-size="28" fill="#121110">что проверять раз в год</text><text x="38" y="172" font-family="Inter,sans-serif" font-weight="600" font-size="14.5" fill="#4A4742">Разбор врача · 4 мин чтения · прямая ссылка на сайт клиники</text><rect x="38" y="194" width="380" height="32" rx="8" fill="#FAF6F0" stroke="rgba(18,17,16,.12)"/><text x="52" y="214" font-family="Inter,sans-serif" font-weight="700" font-size="13" fill="#0047FF">osnova-clinic.ru/checkup → индексируется Яндексом</text><rect x="462" y="34" width="184" height="192" rx="14" fill="#FAF6F0" stroke="rgba(18,17,16,.10)"/><text x="482" y="68" font-family="Montserrat,sans-serif" font-weight="800" font-size="11.5" fill="#6E6A63">АКТИВ НА ГОДЫ</text><text x="482" y="114" font-family="Montserrat,sans-serif" font-weight="900" font-size="38" fill="#FF4D00">5+ лет</text><text x="482" y="144" font-family="Inter,sans-serif" font-weight="600" font-size="13" fill="#34322E">статья остаётся</text><text x="482" y="162" font-family="Inter,sans-serif" font-weight="600" font-size="13" fill="#34322E">в поиске Яндекса</text><text x="482" y="198" font-family="Inter,sans-serif" font-weight="700" font-size="12.5" fill="#0047FF">Открытая статистика</text></svg>'
+/* ================= LIVE ANIMATED 3D SHOWCASE (VK · VC.RU · MAX · DZEN) ================= */
+var ShowcaseLive = (function(){
+  var SVGS = {
+    vk: '<svg viewBox="0 0 680 230" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gvk" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF5EE"/><stop offset="100%" stop-color="#F1E6D8"/></linearGradient></defs><rect width="680" height="230" fill="url(#gvk)"/><circle cx="570" cy="40" r="105" fill="#FF4D00" opacity=".09"/><circle cx="620" cy="215" r="78" fill="#0047FF" opacity=".07"/><rect x="30" y="24" width="142" height="24" rx="7" fill="#FF4D00"/><text x="44" y="40" font-family="Montserrat,sans-serif" font-weight="800" font-size="11.5" fill="#FFFFFF">КОФЕЙНЯ «ЗЕРНО»</text><text x="30" y="92" font-family="Montserrat,sans-serif" font-weight="900" font-size="31" fill="#121110">Свежая обжарка</text><text x="30" y="128" font-family="Montserrat,sans-serif" font-weight="900" font-size="31" fill="#FF4D00">под фильтр и эспрессо</text><text x="30" y="160" font-family="Inter,sans-serif" font-weight="600" font-size="14" fill="#4A4742">3 новых лота недели · дегустация в субботу</text><rect x="30" y="178" width="148" height="26" rx="7" fill="#FFFFFF" stroke="rgba(18,17,16,.12)"/><text x="44" y="195" font-family="Inter,sans-serif" font-weight="700" font-size="12" fill="#121110">Слайд 1 из 5 · Листайте →</text><rect x="466" y="28" width="184" height="174" rx="16" fill="#FFFFFF" stroke="rgba(18,17,16,.09)"/><rect x="484" y="46" width="148" height="72" rx="10" fill="#FAF6F0"/><circle cx="558" cy="82" r="24" fill="#FF4D00" opacity=".16"/><circle cx="558" cy="82" r="14" fill="#FF4D00"/><text x="484" y="142" font-family="Montserrat,sans-serif" font-weight="800" font-size="13.5" fill="#121110">Эфиопия Гуджи</text><text x="484" y="161" font-family="Inter,sans-serif" font-weight="600" font-size="12" fill="#6E6A63">Вишня · Тёмный шоколад</text><text x="484" y="185" font-family="Montserrat,sans-serif" font-weight="800" font-size="13" fill="#0047FF">В наличии сегодня</text></svg>',
+    vc: '<svg viewBox="0 0 680 230" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gvc" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F2F6FF"/><stop offset="100%" stop-color="#FFF5EE"/></linearGradient></defs><rect width="680" height="230" fill="url(#gvc)"/><circle cx="595" cy="195" r="108" fill="#0047FF" opacity=".08"/><rect x="30" y="24" width="152" height="24" rx="7" fill="#121110"/><text x="44" y="40" font-family="Montserrat,sans-serif" font-weight="800" font-size="11.5" fill="#FFFFFF">КЕЙС НА VC.RU</text><text x="30" y="88" font-family="Montserrat,sans-serif" font-weight="900" font-size="26" fill="#121110">Как автосервис «Профиль»</text><text x="30" y="122" font-family="Montserrat,sans-serif" font-weight="900" font-size="26" fill="#0047FF">перестал сливать бюджет</text><text x="30" y="156" font-family="Inter,sans-serif" font-weight="600" font-size="14" fill="#4A4742">Честный разбор с цифрами и заявками из поиска</text><rect x="30" y="176" width="236" height="26" rx="7" fill="#FFFFFF" stroke="rgba(18,17,16,.12)"/><text x="44" y="193" font-family="Inter,sans-serif" font-weight="700" font-size="12" fill="#0047FF">vc.ru/marketing/profil-case → в поиске</text><rect x="466" y="28" width="184" height="174" rx="16" fill="#FFFFFF" stroke="rgba(18,17,16,.09)"/><text x="484" y="58" font-family="Montserrat,sans-serif" font-weight="800" font-size="11" fill="#6E6A63">ОТКЛИК НА СТАТЬЮ</text><text x="484" y="102" font-family="Montserrat,sans-serif" font-weight="900" font-size="34" fill="#FF4D00">6 420</text><text x="484" y="126" font-family="Inter,sans-serif" font-weight="600" font-size="12.5" fill="#34322E">прочтений целевой</text><text x="484" y="143" font-family="Inter,sans-serif" font-weight="600" font-size="12.5" fill="#34322E">аудиторией за 30 дней</text><rect x="484" y="160" width="148" height="26" rx="7" fill="#FFF3EB"/><text x="500" y="177" font-family="Montserrat,sans-serif" font-weight="800" font-size="12" fill="#FF4D00">В закладках: 184</text></svg>',
+    max: '<svg viewBox="0 0 680 230" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gmx" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF2F6"/><stop offset="100%" stop-color="#F1F6FF"/></linearGradient></defs><rect width="680" height="230" fill="url(#gmx)"/><circle cx="570" cy="40" r="100" fill="#FF4D00" opacity=".08"/><rect x="30" y="24" width="146" height="24" rx="7" fill="#FF4D00"/><text x="44" y="40" font-family="Montserrat,sans-serif" font-weight="800" font-size="11.5" fill="#FFFFFF">СТУДИЯ «АУРА»</text><text x="30" y="90" font-family="Montserrat,sans-serif" font-weight="900" font-size="30" fill="#121110">Уход за кожей зимой:</text><text x="30" y="126" font-family="Montserrat,sans-serif" font-weight="900" font-size="30" fill="#121110">3 простых шага утром</text><text x="30" y="158" font-family="Inter,sans-serif" font-weight="600" font-size="14" fill="#4A4742">Разбор косметолога без лишних средств</text><rect x="30" y="176" width="196" height="26" rx="7" fill="#FFFFFF" stroke="rgba(18,17,16,.12)"/><text x="44" y="193" font-family="Inter,sans-serif" font-weight="700" font-size="12" fill="#0047FF">Свободные окна на четверг →</text><rect x="466" y="28" width="184" height="174" rx="16" fill="#FFFFFF" stroke="rgba(18,17,16,.09)"/><text x="484" y="58" font-family="Montserrat,sans-serif" font-weight="800" font-size="11" fill="#0047FF">СВОБОДНЫЕ ОКНА</text><text x="484" y="96" font-family="Montserrat,sans-serif" font-weight="900" font-size="23" fill="#121110">Чт · 14:30</text><text x="484" y="128" font-family="Montserrat,sans-serif" font-weight="900" font-size="23" fill="#121110">Пт · 17:00</text><rect x="484" y="148" width="148" height="36" rx="10" fill="#FF4D00"/><text x="504" y="171" font-family="Montserrat,sans-serif" font-weight="800" font-size="13" fill="#FFFFFF">Запись в 1 клик</text></svg>',
+    dz: '<svg viewBox="0 0 680 230" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gdz" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#F6F1E9"/></linearGradient></defs><rect width="680" height="230" fill="url(#gdz)"/><circle cx="600" cy="48" r="98" fill="#FF4D00" opacity=".08"/><rect x="30" y="24" width="186" height="24" rx="7" fill="#121110"/><text x="44" y="40" font-family="Montserrat,sans-serif" font-weight="800" font-size="11.5" fill="#FFFFFF">ЭКСПЕРТНАЯ СТАТЬЯ ДЗЕН</text><text x="30" y="88" font-family="Montserrat,sans-serif" font-weight="900" font-size="28" fill="#121110">Чекап после 35 лет:</text><text x="30" y="122" font-family="Montserrat,sans-serif" font-weight="900" font-size="28" fill="#FF4D00">что проверять раз в год</text><text x="30" y="156" font-family="Inter,sans-serif" font-weight="600" font-size="14" fill="#4A4742">Разбор врача · 4 минуты чтения · ссылка на сайт</text><rect x="30" y="176" width="290" height="26" rx="7" fill="#FAF6F0" stroke="rgba(18,17,16,.12)"/><text x="44" y="193" font-family="Inter,sans-serif" font-weight="700" font-size="12" fill="#0047FF">osnova-clinic.ru/checkup → в поиске Яндекса</text><rect x="466" y="28" width="184" height="174" rx="16" fill="#FAF6F0" stroke="rgba(18,17,16,.10)"/><text x="484" y="58" font-family="Montserrat,sans-serif" font-weight="800" font-size="11" fill="#6E6A63">АКТИВ НА ГОДЫ</text><text x="484" y="102" font-family="Montserrat,sans-serif" font-weight="900" font-size="36" fill="#FF4D00">5+ лет</text><text x="484" y="130" font-family="Inter,sans-serif" font-weight="600" font-size="12.5" fill="#34322E">статья остаётся</text><text x="484" y="147" font-family="Inter,sans-serif" font-weight="600" font-size="12.5" fill="#34322E">в поиске Яндекса</text><text x="484" y="182" font-family="Inter,sans-serif" font-weight="700" font-size="12" fill="#0047FF">Открытая статистика</text></svg>'
   };
 
   var DATA = {
     vk: {
       ava:'З', avaBg:'#0047FF', author:'Кофейня «Зерно»', time:'Сегодня · 10:00 · по графику 7/0',
-      plat:'ВКонтакте', platImg:'assets/logos/vk-app.svg',
+      plat:'ВКонтакте', platImg:'assets/logos/vk-app.svg', dayIdx:3, indexed:false,
       title:'3 новых лота свежей обжарки с нотами вишни и тёмного шоколада',
       body:'Привезли свежую обжарку под эспрессо и воронку. Показываем профиль вкуса простыми словами и помогаем выбрать пачку домой без сложных терминов.',
-      stats:[['148','лайков'],['24','коммент.'],['19','репостов']],
-      stamp:'Единый стиль · Пост №14 в месяце',
-      stdTag:'ВК · Карточки',
-      std:['Единый фирменный стиль обложек','Проверка текста по 38-ФЗ и 168-ФЗ','Адаптация длины под ленту ВКонтакте','Выход точно по графику без пауз'],
-      reacts:[['Новое сохранение','+1'],['Вопрос в комментариях','Сейчас'],['Переход в каталог','+3']]
+      stats:[
+        {val:1240, label:'просмотров', step:3},
+        {val:86, label:'реакций', step:1},
+        {val:21, label:'сохранение', step:1}
+      ],
+      tag:'Карточки · Пост 14 в месяце',
+      badge:'ВКонтакте',
+      checks:['Фирменные карточки в стиле бренда','Адаптация под умную ленту ВКонтакте','Проверка формулировок по 38-ФЗ','Переход в сообщения сообщества'],
+      events:[['Сохранили в закладки','+4','ok'],['Написали в сообщения','Сейчас','ok'],['Перешли в каталог','+9','']]
     },
-    tg: {
-      ava:'А', avaBg:'#FF4D00', author:'Студия красоты «Аура»', time:'Сегодня · 11:30 · по графику 7/0',
-      plat:'Telegram', platImg:'assets/logos/telegram-app.svg',
-      title:'Как сохранить увлажнение кожи в холодный сезон: 3 шага утром',
-      body:'Короткий разбор от косметолога студии без рекламы лишних баночек. В конце — свободные окна на уход на эту неделю и запись в одно сообщение.',
-      stats:[['840','просм.'],['63','реакции'],['14','пересылок']],
-      stamp:'Прогрев и запись · Пост №19 в месяце',
-      stdTag:'TG · Канал',
-      std:['Чистая структура для быстрого чтения','Нативный переход к записи в чат','Проверка формулировок по 38-ФЗ','Еженедельный разбор лучших тем'],
-      reacts:[['Переслали подруге','+2'],['Написали на запись','Сейчас'],['Новая реакция','+5']]
+    vc: {
+      ava:'П', avaBg:'#121110', author:'Автосервис «Профиль»', time:'Сегодня · 12:15 · кейс на VC.ru',
+      plat:'VC.ru', platImg:'assets/logos/vc.png', dayIdx:4, indexed:true,
+      idxText:'Индексация в Яндексе · Статья в поиске ✓',
+      title:'Как перестали сливать бюджет в рекламу и собрали стабильный поток заявок',
+      body:'Разобрали реальные цифры за 3 месяца: почему клики с контекста не окупались без прогрева, и как системный контент закрыл запись на неделю вперёд.',
+      stats:[
+        {val:6420, label:'просмотров', step:7},
+        {val:142, label:'реакции', step:1},
+        {val:184, label:'закладки', step:1}
+      ],
+      tag:'Кейс VC.ru · Индексируется Яндексом',
+      badge:'VC.ru · Кейс',
+      checks:['Экспертный разбор на языке владельцев бизнеса','Брендированные графики и иллюстрации','Прямая ссылка на сайт и услуги','Индексация в Яндексе и Google'],
+      events:[['Добавили в закладки','+6','ok'],['Перешли на сайт','+11','ok'],['Оставили комментарий','Сейчас','']]
     },
     max: {
-      ava:'Л', avaBg:'#121110', author:'Локальный бренд «Лён»', time:'Сегодня · 13:00 · по графику 7/0',
-      plat:'MAX', platImg:'assets/logos/max.png',
-      title:'Капсула из натурального льна: 6 силуэтов на каждый день',
-      body:'Собрали базовые сочетания в оттенках экрю, терракоты и графита. Показываем посадку, состав ткани и помогаем подобрать размер прямо в переписке.',
-      stats:[['512','просм.'],['39','реакций'],['11','запросов']],
-      stamp:'Фирменный стиль · Пост №22 в месяце',
-      stdTag:'MAX · Каталог',
-      std:['Единая визуальная сетка бренда','Удобные карточки с размерами и ценой','Проверка по 38-ФЗ и 168-ФЗ','Синхронный выход с остальными каналами'],
-      reacts:[['Запрос размера в чат','Сейчас'],['Сохранили карточку','+4'],['Подписка на канал','+1']]
+      ava:'А', avaBg:'#FF4D00', author:'Студия красоты «Аура»', time:'Сегодня · 14:30 · по графику 7/0',
+      plat:'MAX', platImg:'assets/logos/max.png', dayIdx:2, indexed:false,
+      title:'Как сохранить увлажнение кожи в холодный сезон: 3 шага утром',
+      body:'Короткий разбор от косметолога студии без рекламы лишних баночек. В конце — свободные окна на уход на эту неделю и запись в одно сообщение.',
+      stats:[
+        {val:940, label:'просмотров', step:4},
+        {val:74, label:'реакции', step:1},
+        {val:19, label:'пересылок', step:1}
+      ],
+      tag:'Прогрев и запись · Пост 19 в месяце',
+      badge:'MAX · Канал',
+      checks:['Чистая структура для быстрого чтения','Нативный переход к записи в чат','Проверка формулировок по 38-ФЗ','Еженедельный разбор лучших тем'],
+      events:[['Переслали подруге','+3','ok'],['Написали на запись','Сейчас','ok'],['Новая реакция','+5','']]
     },
     dz: {
-      ava:'О', avaBg:'#0047FF', author:'Клиника «Основа»', time:'Сегодня · 09:00 · SEO-статья',
-      plat:'Яндекс Дзен', platImg:'assets/logos/dzen.png',
-      title:'Чек-ап спины после 30: какие обследования действительно нужны',
-      body:'Полноценная экспертная статья с брендированными иллюстрациями и ссылками на сайт клиники. Индексируется Яндексом и продолжает приводить читателей годами.',
-      stats:[['3 420','дочитываний'],['82%','глубина'],['94','перехода']],
-      stamp:'SEO-актив · Индексация Яндекса ✓',
-      stdTag:'Дзен · SEO',
-      std:['Индексация Яндекса на годы вперёд','Брендированные фото в стиле компании','Прямые ссылки на сайт и соцсети','Открытая статистика дочитываний'],
-      reacts:[['Переход на сайт','+6'],['Дочитали до конца','82%'],['Подписка из поиска','+2']]
+      ava:'О', avaBg:'#16256B', author:'Клиника «Основа»', time:'Опубликовано · работает в поиске Яндекса',
+      plat:'Яндекс Дзен', platImg:'assets/logos/dzen.png', dayIdx:5, indexed:true,
+      idxText:'Индексация в Яндексе · Статья в поиске ✓',
+      title:'Чекап после 35 лет: какие 6 анализов действительно нужны раз в год',
+      body:'Подробный разбор от терапевта клиники с понятной памяткой, фирменными иллюстрациями и ссылкой на запись. Статья индексируется Яндексом и работает годами.',
+      stats:[
+        {val:3890, label:'дочитываний', step:5},
+        {val:128, label:'реакций', step:1},
+        {val:92, label:'перехода на сайт', step:1}
+      ],
+      tag:'Экспертная статья · Актив на годы',
+      badge:'Дзен · Поиск',
+      checks:['Глубокая статья под поисковый спрос','Брендированные иллюстрации в стиле компании','Прямые ссылки на сайт и соцсети','Открытая статистика дочитываний'],
+      events:[['Перешли на сайт','+7','ok'],['Дочитали до конца','84%','ok'],['В поиске Яндекса','Активно','']]
     }
   };
 
-  var order = ['vk','tg','max','dz'];
-  var curIdx = 0;
-  var paused = false;
-  var cycleMs = 6000;
-  var elapsed = 0;
-  var lastTick = performance.now();
-
-  var tabsEl = document.getElementById('scTabs');
+  var order = ['vk','vc','max','dz'];
+  var curIdx = 0, curKey = 'vk', paused = false, cycleMs = 7000, elapsed = 0, lastTick = performance.now();
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.sc-tab'));
   var inkbar = document.getElementById('scInkbar');
   var progFill = document.getElementById('scProgFill');
-  var postCard = document.getElementById('postCard');
+  var card = document.getElementById('postCard');
   var autoBtn = document.getElementById('scAutoBtn');
-  var autoLabel = document.getElementById('scAutoLabel');
+  var autoLbl = document.getElementById('scAutoLabel');
+  var floatLayer = document.getElementById('postFloatLayer');
+
+  var typingTimer = null;
+  var liveStats = [];
+  var tickCount = 0;
+
+  var HEART_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="#FF3B5C"><path d="M12 21s-7.5-4.7-9.6-9.2C.9 8.6 2.8 5 6.4 5c2.1 0 3.7 1.2 4.6 2.6C11.9 6.2 13.5 5 15.6 5c3.6 0 5.5 3.6 4 6.8C17.5 16.3 12 21 12 21z"/></svg>';
+  var FLAME_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="#FF4D00"><path d="M13.2 2.2c.6 3.2-1.2 5.2-2.7 6.8-1.1 1.2-1.9 2.4-1.9 4.1 0 1.8 1.4 3.3 3.4 3.3 2.3 0 3.8-1.9 3.8-4.5 0-1.6-.6-3.1-1.3-4.3 2.8 1.4 5 4.4 5 7.9 0 4.2-3.3 7.3-7.5 7.3S4.5 19.7 4.5 15.5c0-3.2 1.8-6.1 4.4-8.3 1.5-1.3 3.2-2.7 4.3-5z"/></svg>';
+
+  function spawnFloatReaction(){
+    if(!floatLayer) return;
+    var el = document.createElement('span');
+    el.className = 'fl-react';
+    el.innerHTML = (tickCount % 2 === 0) ? HEART_SVG : FLAME_SVG;
+    el.style.right = (2 + (tickCount % 3) * 7) + 'px';
+    floatLayer.appendChild(el);
+    setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 1950);
+  }
+
+  function startTyping(fullText){
+    if(typingTimer) clearInterval(typingTimer);
+    var el = document.getElementById('postTitle');
+    if(!el) return;
+    var pos = 0;
+    el.textContent = '';
+    typingTimer = setInterval(function(){
+      pos += 2;
+      if(pos >= fullText.length){
+        el.textContent = fullText;
+        clearInterval(typingTimer);
+        typingTimer = null;
+      } else {
+        el.textContent = fullText.slice(0, pos);
+      }
+    }, 28);
+  }
+
+  function renderStats(flashIdx){
+    var box = document.getElementById('postStats');
+    if(!box) return;
+    box.innerHTML = liveStats.map(function(s, i){
+      return '<span class="' + (i === flashIdx ? 'is-tick' : '') + '"><i></i><b>' + fmtInt(s.val) + '</b> ' + s.label + '</span>';
+    }).join('');
+  }
 
   function renderChannel(key, animate){
     var d = DATA[key];
+    if(!d) return;
+    curKey = key;
     curIdx = order.indexOf(key);
-    tabsEl.querySelectorAll('.sc-tab').forEach(function(t, i){
+    elapsed = 0;
+
+    tabs.forEach(function(t, idx){
       var on = t.dataset.ch === key;
       t.classList.toggle('is-on', on);
       t.setAttribute('aria-selected', on ? 'true' : 'false');
-      if(on && inkbar){
-        inkbar.style.width = (100 / order.length) + '%';
-        inkbar.style.transform = 'translateX(' + (i * 100) + '%)';
-      }
+      if(on && inkbar) inkbar.style.transform = 'translateX(' + (idx * 100) + '%)';
     });
+
+    var days = document.querySelectorAll('#weekGrid .wk-d');
+    days.forEach(function(day, i){ day.classList.toggle('is-now', i === d.dayIdx); });
 
     function apply(){
       var ava = document.getElementById('postAva');
-      ava.textContent = d.ava; ava.style.background = d.avaBg;
+      ava.textContent = d.ava;
+      ava.style.background = d.avaBg;
       document.getElementById('postAuthor').textContent = d.author;
       document.getElementById('postTime').textContent = d.time;
-      document.getElementById('postPlat').innerHTML = '<img src="'+d.platImg+'" alt=""><span>'+d.plat+'</span>';
-      document.getElementById('postCover').innerHTML = COVERS[key];
-      document.getElementById('postTitle').textContent = d.title;
+      document.getElementById('postPlat').innerHTML =
+        '<i class="post-live-dot"></i><img src="' + d.platImg + '" alt="' + d.plat + '"><span>' + d.plat + '</span>';
+      document.getElementById('postVis').innerHTML = SVGS[key];
+      var idxBar = document.getElementById('postIdxBar');
+      idxBar.classList.toggle('is-show', !!d.indexed);
+      if(d.idxText) document.getElementById('postIdxText').textContent = d.idxText;
+
       document.getElementById('postBody').textContent = d.body;
-      document.getElementById('postStamp').textContent = d.stamp;
-      document.getElementById('stdTag').textContent = d.stdTag;
-      document.getElementById('stdList').innerHTML = d.std.map(function(s){ return '<li>'+s+'</li>'; }).join('');
-      document.getElementById('postStats').innerHTML = d.stats.map(function(st){
-        return '<span class="post-stat"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg><b>'+st[0]+'</b> '+st[1]+'</span>';
+      startTyping(d.title);
+
+      liveStats = d.stats.map(function(s){ return {val:s.val, label:s.label, step:s.step}; });
+      renderStats(-1);
+      document.getElementById('postTag').textContent = d.tag;
+      document.getElementById('satBadge').textContent = d.badge;
+      document.getElementById('satChecks').innerHTML = d.checks.map(function(c){ return '<li>' + c + '</li>'; }).join('');
+      document.getElementById('satEvents').innerHTML = d.events.map(function(ev){
+        return '<div class="sat-row"><strong>' + ev[0] + '</strong><span class="' + ev[2] + '">' + ev[1] + '</span></div>';
       }).join('');
-      document.getElementById('reactFeed').innerHTML = d.reacts.map(function(r, idx){
-        return '<div class="react-item" style="animation-delay:'+(idx*90)+'ms"><span>'+r[0]+'</span><em>'+r[1]+'</em></div>';
-      }).join('');
-      postCard.classList.remove('is-swap');
+      spawnFloatReaction();
     }
 
     if(animate){
-      postCard.classList.add('is-swap');
-      setTimeout(apply, 150);
+      card.classList.add('is-swap');
+      setTimeout(function(){ apply(); card.classList.remove('is-swap'); }, 170);
     } else {
       apply();
     }
-    elapsed = 0;
   }
 
-  tabsEl.addEventListener('click', function(e){
-    var tab = e.target.closest('.sc-tab');
-    if(!tab) return;
-    paused = true;
-    autoBtn.textContent = 'Продолжить';
-    autoLabel.textContent = 'Автопереключение на паузе';
-    if(progFill) progFill.style.width = '0%';
-    renderChannel(tab.dataset.ch, true);
-  });
+  // Live ticking counters + floating reactions every 1.15s
+  setInterval(function(){
+    if(!liveStats.length) return;
+    tickCount++;
+    var idx = tickCount % liveStats.length;
+    liveStats[idx].val += liveStats[idx].step;
+    renderStats(idx);
+    spawnFloatReaction();
+    var evRows = document.querySelectorAll('#satEvents .sat-row');
+    if(evRows.length){
+      var rIdx = tickCount % evRows.length;
+      evRows.forEach(function(r, i){ r.classList.toggle('is-flash', i === rIdx); });
+    }
+  }, 1150);
 
-  autoBtn.addEventListener('click', function(){
-    paused = !paused;
-    autoBtn.textContent = paused ? 'Продолжить' : 'Пауза';
-    autoLabel.textContent = paused ? 'Автопереключение на паузе' : 'Автопереключение каждые 6 сек';
-    elapsed = 0;
-    if(paused && progFill) progFill.style.width = '0%';
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){ renderChannel(t.dataset.ch, true); });
   });
+  if(autoBtn){
+    autoBtn.addEventListener('click', function(){
+      paused = !paused;
+      autoBtn.textContent = paused ? 'Продолжить' : 'Пауза';
+      autoLbl.textContent = paused ? 'Автопереключение на паузе' : 'Автопереключение каждые 7 секунд';
+    });
+  }
 
-  // Auto-advance progress loop
   function tick(now){
     var dt = Math.min(100, now - lastTick);
     lastTick = now;
@@ -1874,12 +1959,16 @@ var SocChart = (function(){
       var r = stage.getBoundingClientRect();
       var nx = (e.clientX - r.left) / r.width - 0.5;
       var ny = (e.clientY - r.top) / r.height - 0.5;
-      sc3d.style.transform = 'rotateY(' + (nx * 4.5).toFixed(2) + 'deg) rotateX(' + (-ny * 3.2).toFixed(2) + 'deg)';
+      sc3d.style.transform = 'rotateY(' + (nx * 4.2).toFixed(2) + 'deg) rotateX(' + (-ny * 3.0).toFixed(2) + 'deg)';
     });
     stage.addEventListener('mouseleave', function(){
       sc3d.style.transform = 'none';
     });
   }
+
+  return {
+    getLiveState: function(){ return {curKey: curKey, tickCount: tickCount, stats: liveStats.map(function(s){ return s.val; })}; }
+  };
 })();
 
 /* ================= BENTO CURSOR GLOW + SCROLL REVEAL ================= */
@@ -1901,7 +1990,7 @@ var SocChart = (function(){
           io.unobserve(en.target);
         }
       });
-    }, {threshold:0.12, rootMargin:'0px 0px -30px 0px'});
+    }, {threshold:0.08, rootMargin:'0px 0px -20px 0px'});
     els.forEach(function(el){ io.observe(el); });
   } else {
     els.forEach(function(el){ el.classList.add('is-in'); });
@@ -1909,4 +1998,3 @@ var SocChart = (function(){
 })();
 </script>
 </body>
-</html>

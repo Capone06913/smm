@@ -64,10 +64,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .h1{font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(28px,3.6vw,44px);line-height:1.08;letter-spacing:-.025em;margin:0 0 8px}
 .h1 .ac{color:var(--or)}
 .lead{margin:0;max-width:720px;font-size:16px;color:#3A3D45;line-height:1.5}
-.meta-row{display:flex;flex-wrap:wrap;gap:8px}
-.meta-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:var(--w);border:1px solid var(--line);font-size:12.5px;font-weight:600;color:#23262C}
-.meta-dot{width:8px;height:8px;border-radius:50%;background:var(--or);flex-shrink:0}
-.meta-dot.bl{background:var(--bl)}
 
 /* Block 1: Interactive Configurator + Visual/Chart */
 .studio-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:18px;align-items:stretch}
@@ -198,7 +194,6 @@ input[type=range].k-range{width:100%;accent-color:var(--or);height:6px;cursor:po
 .uniq-box{background:var(--w);border:1px solid rgba(255,91,2,.25);border-radius:24px;padding:26px;box-shadow:var(--sh)}
 .uniq-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
 .u-card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:7px}
-.u-badge{display:inline-flex;align-self:flex-start;padding:4px 10px;border-radius:999px;background:#FFF3EB;color:var(--or);font-family:'Montserrat',sans-serif;font-weight:800;font-size:12px}
 .u-card h3{font-family:'Montserrat',sans-serif;font-weight:700;font-size:15.5px;margin:2px 0 0;line-height:1.25}
 .u-card p{margin:0;font-size:13.3px;color:#444852;line-height:1.45}
 
@@ -259,6 +254,225 @@ input[type=range].k-range{width:100%;accent-color:var(--or);height:6px;cursor:po
 @media (prefers-reduced-motion:reduce){
   .seo-pulse,.serp-card.lit{animation:none}
 }
+
+
+/* === v3 Swiss Hero Split & Editorial Facts (ZERO AI-slop pills/dots) === */
+.hero-split{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:24px;align-items:center;margin-bottom:24px}
+.hero-copy{display:flex;flex-direction:column;gap:14px;min-width:0}
+.hero-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:6px;padding-top:14px;border-top:1px solid var(--line2)}
+.hf-item{padding-right:16px}
+.hf-item + .hf-item{padding-left:16px;padding-right:0;border-left:1px solid var(--line2)}
+.hf-k{display:block;font-family:'Montserrat',sans-serif;font-weight:800;font-size:15px;color:var(--ink);letter-spacing:-.015em;line-height:1.2}
+.hf-k.or{color:var(--or)}
+.hf-k.bl{color:var(--bl)}
+.hf-v{display:block;font-size:12.5px;color:var(--mut);margin-top:3px;line-height:1.35}
+
+/* === v3 Live Motion Stage Container (100% Light Theme) === */
+.stage-card{position:relative;background:var(--w);border:1px solid var(--line);border-radius:var(--rad);padding:18px;box-shadow:0 16px 40px rgba(12,13,15,.065);overflow:hidden;min-height:286px;display:flex;flex-direction:column;justify-content:space-between;background-image:radial-gradient(circle at 88% 14%, rgba(255,91,2,.07), transparent 52%), radial-gradient(circle at 12% 88%, rgba(11,62,233,.05), transparent 50%)}
+.stage-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:12px;font-size:11.5px;font-weight:700;color:var(--mut);letter-spacing:.02em;text-transform:uppercase}
+.stage-bar b{color:var(--ink);font-family:'Montserrat',sans-serif;font-size:12px;letter-spacing:-.01em;text-transform:none}
+.stage-live{font-family:'Montserrat',sans-serif;font-weight:800;font-size:11px;color:var(--or);letter-spacing:.04em}
+
+/* === v3 Scroll Reveal === */
+[data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .58s cubic-bezier(.22,1,.36,1),transform .58s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0ms)}
+[data-reveal].is-in{opacity:1;transform:none}
+
+/* === v3 Authorial Bento Grid for Block 2 === */
+.work-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.work-grid .w-card{grid-column:span 6;position:relative;background:var(--w);border:1px solid var(--line);border-radius:20px;padding:22px 24px;box-shadow:0 8px 24px rgba(12,13,15,.04);display:flex;flex-direction:column;gap:10px;transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s ease,border-color .28s ease;overflow:hidden}
+.work-grid .w-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2.5px;background:linear-gradient(90deg,var(--or),var(--or2));opacity:0;transition:opacity .25s ease}
+.work-grid .w-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(12,13,15,.085);border-color:rgba(255,91,2,.32)}
+.work-grid .w-card:hover::before{opacity:1}
+.work-grid .w-card:nth-child(1){grid-column:span 7;background:linear-gradient(155deg,#FFFFFF 0%,#FFF8F3 100%);border-color:rgba(255,91,2,.2)}
+.work-grid .w-card:nth-child(2){grid-column:span 5}
+.work-grid .w-card:nth-child(3){grid-column:span 5}
+.work-grid .w-card:nth-child(4){grid-column:span 7;background:linear-gradient(155deg,#FFFFFF 0%,#F7F9FF 100%);border-color:rgba(11,62,233,.16)}
+.work-grid .w-card:nth-child(5){grid-column:span 6}
+.work-grid .w-card:nth-child(6){grid-column:span 6}
+.work-grid .w-card:nth-child(1) h3,.work-grid .w-card:nth-child(4) h3{font-size:18px}
+.w-card .w-tag{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:12px;font-weight:700;color:var(--bl);letter-spacing:.01em}
+
+/* === v3 Upgraded Why & Unique Cards (NO oval badges) === */
+.y-card{transition:transform .26s cubic-bezier(.22,1,.36,1),box-shadow .26s ease,border-color .26s ease}
+.y-card:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(12,13,15,.07);border-color:rgba(255,91,2,.28)}
+.u-card{transition:transform .26s cubic-bezier(.22,1,.36,1),box-shadow .26s ease,border-color .26s ease}
+.u-card:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(12,13,15,.07);border-color:rgba(255,91,2,.28)}
+.u-kicker{display:inline-block;align-self:flex-start;font-family:'Montserrat',sans-serif;font-weight:900;font-size:22px;line-height:1;letter-spacing:-.03em;color:var(--or);padding-bottom:7px;margin-bottom:2px;border-bottom:2px solid rgba(255,91,2,.3)}
+.u-kicker.bl{color:var(--bl);border-bottom-color:rgba(11,62,233,.25)}
+
+/* =====================================================================
+   SCENE 1: SOCSETI (Live Feed + Floating Likes + Dzen Yandex Index)
+   ===================================================================== */
+.sc-soc{position:relative;flex:1;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.sc-soc-feed{position:relative;height:186px}
+.sc-post{position:absolute;inset:0;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;opacity:0;transform:translateY(16px) scale(.97);transition:opacity .55s ease,transform .55s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.sc-post.is-active{opacity:1;transform:translateY(0) scale(1);z-index:2;background:#fff;box-shadow:0 12px 28px rgba(12,13,15,.07);border-color:rgba(255,91,2,.24)}
+.sc-post-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sc-post-brand{display:flex;align-items:center;gap:8px}
+.sc-av{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;font-weight:800;font-size:12px;color:#fff;flex-shrink:0}
+.sc-post-brand b{font-size:13px;display:block;line-height:1.15}
+.sc-post-brand span{font-size:11px;color:var(--mut)}
+.sc-post-pl{font-size:11px;font-weight:700;color:var(--bl)}
+.sc-post-tx{font-size:13px;color:#2E3138;line-height:1.42;margin:0}
+.sc-post-ft{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding-top:8px;border-top:1px solid var(--line);font-size:12px;font-weight:700;color:#454952}
+.sc-post-reacts{display:flex;gap:12px;align-items:center}
+.sc-heart{color:var(--or)}
+.sc-idx{font-size:11.5px;font-weight:700;color:#0A7B3E}
+.sc-float-layer{position:absolute;right:18px;bottom:34px;width:90px;height:140px;pointer-events:none;z-index:5;overflow:visible}
+.sc-fl{position:absolute;bottom:0;right:10px;font-size:15px;font-weight:800;color:var(--or);opacity:0;animation:socFloat 2.1s ease-out forwards}
+@keyframes socFloat{
+  0%{opacity:0;transform:translate(0,0) scale(.7)}
+  20%{opacity:1;transform:translate(-8px,-24px) scale(1.1)}
+  100%{opacity:0;transform:translate(-22px,-115px) scale(.85)}
+}
+.sc-soc-rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.sc-soc-tab{padding:6px 8px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);font-size:11px;font-weight:700;color:var(--mut);text-align:center;transition:all .25s}
+.sc-soc-tab.is-active{background:#FFF4EC;border-color:var(--or);color:var(--or)}
+
+/* =====================================================================
+   SCENE 2: MARKETING (3D Hub synced with checkboxes + Orange Pulses)
+   ===================================================================== */
+.sc-mkt{position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.sc-mkt-svg{width:100%;height:192px;display:block}
+.sc-mkt-line{fill:none;stroke:rgba(12,13,15,.12);stroke-width:1.6}
+.sc-mkt-pulse{fill:none;stroke:#FF5B02;stroke-width:2.4;stroke-dasharray:10 110;stroke-linecap:round;opacity:0;transition:opacity .3s}
+.sc-mkt-pulse.is-on{opacity:1;animation:mktFlow 2.4s linear infinite}
+@keyframes mktFlow{from{stroke-dashoffset:120}to{stroke-dashoffset:0}}
+.sc-mkt-node{transition:opacity .25s,transform .25s}
+.sc-mkt-node rect{fill:#FBF9F6;stroke:rgba(12,13,15,.14);stroke-width:1.2;transition:fill .25s,stroke .25s}
+.sc-mkt-node text{fill:#6B6E75;font-family:'Inter',sans-serif;font-weight:700;font-size:10.5px;transition:fill .25s}
+.sc-mkt-node.is-on rect{fill:#FFF4EC;stroke:#FF5B02;stroke-width:1.6}
+.sc-mkt-node.is-on text{fill:#0C0D0F}
+.sc-mkt-core rect{fill:#FF5B02}
+.sc-mkt-core text{fill:#FFFFFF;font-family:'Montserrat',sans-serif;font-weight:900;font-size:12px}
+.sc-mkt-foot{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);font-size:12px}
+.sc-mkt-foot b{color:var(--ink)}
+.sc-mkt-foot span{color:var(--or);font-weight:700}
+
+/* =====================================================================
+   SCENE 3: YANDEX POISK (Tech Indicators + Live Typing + Organic SERP)
+   ===================================================================== */
+.sc-seo{display:flex;flex-direction:column;gap:10px;flex:1}
+.sc-seo-tech{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.sc-tech-i{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:6px 8px}
+.sc-tech-i b{display:block;font-size:10.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-tech-bar{height:4px;border-radius:4px;background:rgba(12,13,15,.08);margin-top:5px;overflow:hidden}
+.sc-tech-bar i{display:block;height:100%;width:100%;background:var(--or);transform-origin:left;animation:techGrow 6.4s ease-in-out infinite}
+@keyframes techGrow{0%,10%{transform:scaleX(.2)}35%,88%{transform:scaleX(1)}100%{transform:scaleX(.2)}}
+.sc-search-box{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--or);background:#fff;font-size:13px;font-weight:600;color:var(--ink)}
+.sc-caret{display:inline-block;width:2px;height:14px;background:var(--or);animation:blink 1s steps(1) infinite;vertical-align:middle}
+@keyframes blink{50%{opacity:0}}
+.sc-serp-list{display:flex;flex-direction:column;gap:7px}
+.sc-serp-item{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:9px 12px;opacity:.45;transform:translateY(6px);transition:all .45s ease}
+.sc-serp-item.is-lit{opacity:1;transform:none;background:#FFF7F2;border-color:rgba(255,91,2,.35)}
+.sc-serp-url{font-size:10.5px;font-weight:700;color:var(--bl)}
+.sc-serp-t{font-size:12.5px;font-weight:700;color:var(--ink);margin-top:1px}
+
+/* =====================================================================
+   SCENE 4: YANDEX KARTY (Strict Road SVG Path + Branch Card + Review)
+   ===================================================================== */
+.sc-map{display:flex;flex-direction:column;gap:9px;flex:1}
+.sc-map-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 11px;border-radius:11px;background:var(--bg2);border:1px solid var(--line);font-size:12px}
+.sc-map-top b{color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-map-rt{color:var(--or);font-weight:700;font-size:11.5px;white-space:nowrap}
+.sc-map-box{position:relative;border-radius:14px;border:1px solid var(--line);background:#F3EFE8;overflow:hidden;height:132px}
+.sc-map-svg{width:100%;height:100%;display:block}
+.sc-map-card{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 12px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);font-size:12px}
+.sc-map-card b{display:block;font-size:12.5px;color:var(--ink)}
+.sc-map-card span{font-size:11.5px;color:var(--mut)}
+.sc-map-reply{font-size:11.5px;font-weight:600;color:#0A7B3E;background:#EDF9F2;padding:5px 9px;border-radius:8px;border:1px solid rgba(10,123,62,.2);transition:opacity .4s}
+
+/* =====================================================================
+   SCENE 5: PR & SMI (Journalist Query -> Expert Comment -> Article)
+   ===================================================================== */
+.sc-pr{display:flex;flex-direction:column;gap:9px;flex:1;justify-content:center}
+.sc-pr-step{padding:11px 14px;border-radius:13px;border:1px solid var(--line);background:var(--bg2);opacity:.48;transform:translateX(-4px);transition:all .45s cubic-bezier(.22,1,.36,1)}
+.sc-pr-step.is-active{opacity:1;transform:none;background:#fff;border-color:rgba(255,91,2,.35);box-shadow:0 8px 20px rgba(12,13,15,.06)}
+.sc-pr-k{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--or)}
+.sc-pr-step b{display:block;font-size:13px;color:var(--ink);margin-top:2px;line-height:1.3}
+.sc-pr-step span{display:block;font-size:11.5px;color:var(--mut);margin-top:2px}
+.sc-pr-stamp{display:inline-block;margin-top:5px;font-size:11px;font-weight:800;color:#0A7B3E;border-bottom:1.5px solid #0A7B3E}
+
+/* =====================================================================
+   SCENE 6: BRANDBOOK (3D Floating Brand Carriers + Day 1 -> Day 7)
+   ===================================================================== */
+.sc-bb{display:flex;flex-direction:column;gap:12px;flex:1;justify-content:space-between}
+.sc-bb-3d{position:relative;height:178px;perspective:900px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;align-items:center}
+.sc-bb-obj{background:#fff;border:1px solid var(--line2);border-radius:14px;padding:11px;box-shadow:0 12px 26px rgba(12,13,15,.07);display:flex;flex-direction:column;gap:6px;animation:bbFloat 6s ease-in-out infinite}
+.sc-bb-obj:nth-child(1){transform:rotateY(10deg) rotateX(4deg);animation-delay:0s}
+.sc-bb-obj:nth-child(2){transform:translateY(-6px);border-color:rgba(255,91,2,.3);animation-delay:.9s}
+.sc-bb-obj:nth-child(3){transform:rotateY(-10deg) rotateX(4deg);animation-delay:1.8s}
+@keyframes bbFloat{
+  0%,100%{translate:0 0}
+  50%{translate:0 -7px}
+}
+.sc-bb-swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.sc-bb-sw{height:22px;border-radius:6px;border:1px solid rgba(12,13,15,.08)}
+.sc-bb-type{font-family:'Montserrat',sans-serif;font-weight:900;font-size:24px;line-height:1;color:var(--ink)}
+.sc-bb-lbl{font-size:10.5px;font-weight:700;color:var(--mut)}
+.sc-bb-prog{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.sc-bb-ptop{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;margin-bottom:6px}
+.sc-bb-ptop b{color:var(--or)}
+.sc-bb-track{height:6px;border-radius:6px;background:rgba(12,13,15,.08);overflow:hidden}
+.sc-bb-fill{height:100%;width:18%;background:linear-gradient(90deg,var(--or),var(--bl));border-radius:6px;transition:width .55s ease}
+
+/* =====================================================================
+   SCENE 7: SITE (Live Browser Assembly + Mobile Preview + SEO Checks)
+   ===================================================================== */
+.sc-site{display:flex;flex-direction:column;gap:10px;flex:1;justify-content:space-between}
+.sc-site-frames{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,.75fr);gap:10px;height:176px}
+.sc-br{background:var(--bg2);border:1px solid var(--line2);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+.sc-br-dots{display:flex;gap:4px}
+.sc-br-dots i{width:6px;height:6px;border-radius:50%;background:rgba(12,13,15,.18)}
+.sc-br-h1{height:22px;border-radius:6px;background:#fff;border:1px solid var(--line);padding:3px 8px;font-family:'Montserrat',sans-serif;font-weight:800;font-size:11px;display:flex;align-items:center;opacity:.25;transform:translateY(6px);transition:all .4s}
+.sc-br-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1}
+.sc-br-blk{border-radius:8px;background:#fff;border:1px solid var(--line);padding:6px;font-size:10px;color:var(--mut);opacity:.25;transform:scale(.96);transition:all .4s}
+.sc-br-cta{height:22px;width:54%;border-radius:7px;background:var(--or);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;opacity:.2;transition:all .4s}
+.sc-br-h1.is-on,.sc-br-blk.is-on,.sc-br-cta.is-on{opacity:1;transform:none}
+.sc-mob{background:#fff;border:1.5px solid var(--line2);border-radius:16px;padding:8px;display:flex;flex-direction:column;gap:5px}
+.sc-mob-notch{width:28px;height:3px;border-radius:3px;background:rgba(12,13,15,.18);margin:0 auto 2px}
+.sc-mob-b{border-radius:6px;background:var(--bg2);border:1px solid var(--line);flex:1;opacity:.25;transition:opacity .4s}
+.sc-mob-b.or{background:#FFF3EB;border-color:rgba(255,91,2,.35);flex:0 0 20px}
+.sc-mob-b.is-on{opacity:1}
+.sc-site-checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:11px;font-weight:700;color:var(--mut)}
+.sc-site-chk{padding:6px 8px;border-radius:9px;background:var(--bg2);border:1px solid var(--line);text-align:center;transition:all .3s}
+.sc-site-chk.is-on{background:#EDF9F2;border-color:rgba(10,123,62,.28);color:#0A7B3E}
+
+/* =====================================================================
+   SCENE 8: AVITO (Packaged Listing + Live Instant Chat)
+   ===================================================================== */
+.sc-avt{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:10px;flex:1;align-items:stretch}
+.sc-avt-card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.sc-avt-ph{height:84px;border-radius:10px;background:linear-gradient(135deg,#F3EAE0,#FFF6EE);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;font-weight:800;font-size:11px;color:var(--or);text-align:center;padding:6px}
+.sc-avt-card b{font-size:12.5px;line-height:1.2}
+.sc-avt-price{font-family:'Montserrat',sans-serif;font-weight:800;font-size:15px;color:var(--bl)}
+.sc-avt-ver{font-size:10.5px;font-weight:700;color:#0A7B3E}
+.sc-avt-chat{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:7px;justify-content:flex-end}
+.sc-msg{max-width:92%;padding:7px 10px;border-radius:11px;font-size:11.5px;line-height:1.35;opacity:0;transform:translateY(8px);transition:all .4s ease}
+.sc-msg.is-on{opacity:1;transform:none}
+.sc-msg.in{align-self:flex-start;background:#fff;border:1px solid var(--line);color:var(--ink)}
+.sc-msg.out{align-self:flex-end;background:#FFF3EB;border:1px solid rgba(255,91,2,.3);color:var(--ink);font-weight:500}
+.sc-msg small{display:block;font-size:9.5px;color:var(--mut);margin-top:2px}
+
+@media (max-width:1024px){
+  .hero-split{grid-template-columns:1fr}
+  .work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .work-grid .w-card,.work-grid .w-card:nth-child(n){grid-column:span 1}
+}
+@media (max-width:720px){
+  .hero-facts{grid-template-columns:1fr;gap:10px}
+  .hf-item + .hf-item{padding-left:0;padding-top:10px;border-left:0;border-top:1px solid var(--line)}
+  .work-grid{grid-template-columns:1fr}
+  .sc-seo-tech,.sc-soc-rail{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sc-avt,.sc-bb-3d{grid-template-columns:1fr}
+  .sc-bb-3d{height:auto}
+  .sc-site-frames{grid-template-columns:1fr;height:auto}
+  .sc-mob{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  [data-reveal]{opacity:1 !important;transform:none !important;transition:none !important}
+  .sc-fl,.sc-mkt-pulse,.sc-tech-bar i,.sc-bb-obj,.sc-caret{animation:none !important}
+}
 </style>
 </head>
 <body>
@@ -289,12 +503,39 @@ input[type=range].k-range{width:100%;accent-color:var(--or);height:6px;cursor:po
 <section class="hero-sec">
   <div class="wrap">
     <div class="crumb"><a href="offer-v1-showcase.html">Главная</a><span>/</span><a href="uslugi.html">Услуги и цены</a><span>/</span><span>Сайт под ключ</span></div>
-    <div class="hero-top">
-      <div>
+    <div class="hero-split">
+      <div class="hero-copy">
         <h1 class="h1">Сайт под ключ с <span class="ac">базовым SEO в комплекте</span></h1>
         <p class="lead">Делаем быстрые, понятные и визуально дорогие сайты, которые сразу готовы к поиску в Яндексе, рекламе и переходу из соцсетей.</p>
+        <div class="hero-facts"><div class="hf-item"><span class="hf-k or">Авторский дизайн</span><span class="hf-v">без шаблонов</span></div><div class="hf-item"><span class="hf-k bl">Базовое SEO</span><span class="hf-v">уже включено</span></div></div>
       </div>
-      <div class="meta-row"><span class="meta-pill"><span class="meta-dot "></span>Авторский дизайн без шаблонов</span><span class="meta-pill"><span class="meta-dot bl"></span>Базовое SEO уже включено</span></div>
+      <div class="stage-card" id="sceneSite" aria-label="Живая сборка сайта под ключ">
+  <div class="stage-bar"><b>Сборка сайта + базовое SEO</b><span class="stage-live">ПК + ТЕЛЕФОН</span></div>
+  <div class="sc-site">
+    <div class="sc-site-frames">
+      <div class="sc-br">
+        <div class="sc-br-dots"><i></i><i></i><i></i></div>
+        <div class="sc-br-h1 is-on" data-sb="0">Авторский сайт под задачи бизнеса</div>
+        <div class="sc-br-grid">
+          <div class="sc-br-blk" data-sb="1"><b>Интерактив</b><br>Расчёт сметы и выбор опций</div>
+          <div class="sc-br-blk" data-sb="2"><b>Кейсы и факты</b><br>Чистая вёрстка без воды</div>
+        </div>
+        <div class="sc-br-cta" data-sb="3">Получить разбор →</div>
+      </div>
+      <div class="sc-mob">
+        <div class="sc-mob-notch"></div>
+        <div class="sc-mob-b is-on" data-sm="0"></div>
+        <div class="sc-mob-b" data-sm="1"></div>
+        <div class="sc-mob-b or" data-sm="2"></div>
+      </div>
+    </div>
+    <div class="sc-site-checks">
+      <div class="sc-site-chk is-on" data-sc="0">Адаптив 390px ✓</div>
+      <div class="sc-site-chk" data-sc="1">Скорость ✓</div>
+      <div class="sc-site-chk" data-sc="2">Базовое SEO ✓</div>
+    </div>
+  </div>
+</div>
     </div>
     <div class="studio-grid">
   <div class="panel" aria-label="Конфигуратор Сайт под ключ">
@@ -347,7 +588,7 @@ input[type=range].k-range{width:100%;accent-color:var(--or);height:6px;cursor:po
         <p class="sec-sub">Вам не придётся отдельно искать копирайтера, дизайнера, верстальщика и SEO-специалиста.</p>
       </div>
     </div>
-    <div class="work-grid"><div class="w-card"><div class="w-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div><h3>Продающие тексты и структура</h3><p>Изучаем ваш бизнес и пишем понятные тексты для живых людей: чёткий оффер, честные цены, аргументы и понятный шаг к заявке.</p><div class="w-tag">Без клише</div></div><div class="w-card"><div class="w-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5-8 8"/></svg></div><h3>Индивидуальный светлый дизайн</h3><p>Собираем чистый современный интерфейс с фирменными акцентами и интерактивом под вашу аудиторию.</p><div class="w-tag">Узнаваемый образ</div></div><div class="w-card"><div class="w-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg></div><h3>Быстрая вёрстка и мобильная версия</h3><p>Сайт одинаково удобно открывается на большом мониторе и на телефоне без горизонтальных сдвигов и тяжёлых задержек.</p><div class="w-tag">Проверка 1440 и 390px</div></div><div class="w-card"><div class="w-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></div><h3>Базовое SEO уже внутри</h3><p>Сразу настраиваем мета-теги, заголовки H1–H3, sitemap.xml, robots.txt, llms.txt, микроразметку и чистые адреса страниц.</p><div class="w-tag">Готов к индексации</div></div><div class="w-card"><div class="w-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M7 15v-4M12 15V8M17 15v-7"/></svg></div><h3>Аналитика и мессенджеры</h3><p>Подключаем Яндекс Метрику, Вебмастер и удобные кнопки связи в Telegram, ВКонтакте и MAX без надоедливых окон.</p><div class="w-tag">Учёт обращений</div></div><div class="w-card"><div class="w-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Проверка по 38-ФЗ и 152-ФЗ</h3><p>Проверяем формулировки, юридические реквизиты и политику обработки данных перед публикацией.</p><div class="w-tag">Безопасный запуск</div></div></div>
+    <div class="work-grid"><div class="w-card" data-reveal style="--d:0ms"><div class="w-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div><h3>Продающие тексты и структура</h3><p>Изучаем ваш бизнес и пишем понятные тексты для живых людей: чёткий оффер, честные цены, аргументы и понятный шаг к заявке.</p><div class="w-tag">Без клише</div></div><div class="w-card" data-reveal style="--d:65ms"><div class="w-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5-8 8"/></svg></div><h3>Индивидуальный светлый дизайн</h3><p>Собираем чистый современный интерфейс с фирменными акцентами и интерактивом под вашу аудиторию.</p><div class="w-tag">Узнаваемый образ</div></div><div class="w-card" data-reveal style="--d:130ms"><div class="w-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg></div><h3>Быстрая вёрстка и мобильная версия</h3><p>Сайт одинаково удобно открывается на большом мониторе и на телефоне без горизонтальных сдвигов и тяжёлых задержек.</p><div class="w-tag">Проверка 1440 и 390px</div></div><div class="w-card" data-reveal style="--d:195ms"><div class="w-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></div><h3>Базовое SEO уже внутри</h3><p>Сразу настраиваем мета-теги, заголовки H1–H3, sitemap.xml, robots.txt, llms.txt, микроразметку и чистые адреса страниц.</p><div class="w-tag">Готов к индексации</div></div><div class="w-card" data-reveal style="--d:260ms"><div class="w-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M7 15v-4M12 15V8M17 15v-7"/></svg></div><h3>Аналитика и мессенджеры</h3><p>Подключаем Яндекс Метрику, Вебмастер и удобные кнопки связи в Telegram, ВКонтакте и MAX без надоедливых окон.</p><div class="w-tag">Учёт обращений</div></div><div class="w-card" data-reveal style="--d:325ms"><div class="w-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Проверка по 38-ФЗ и 152-ФЗ</h3><p>Проверяем формулировки, юридические реквизиты и политику обработки данных перед публикацией.</p><div class="w-tag">Безопасный запуск</div></div></div>
   </div>
 </section>
 
@@ -365,13 +606,13 @@ input[type=range].k-range{width:100%;accent-color:var(--or);height:6px;cursor:po
   <div class="tl-step"><span class="tl-day">Этап 3</span><b>Вёрстка и телефон</b><p>Собираем быстрый адаптивный код, проверяем каждую кнопку и экран на ПК (1440px) и телефоне (390px).</p></div>
   <div class="tl-step"><span class="tl-day">Этап 4</span><b>Базовое SEO и запуск</b><p>Настраиваем sitemap.xml, robots.txt, llms.txt, Метрику, Вебмастер, SSL и выкладываем на ваш домен.</p></div>
 </div>
-    <div class="why-grid"><div class="y-card hi"><div class="y-stat or">Сразу в поиск</div><h3>Не нужно переплачивать за переделку</h3><p>Большинство шаблонных сайтов приходится чинить перед SEO. Мы закладываем правильный технический фундамент с первого дня.</p></div><div class="y-card"><div class="y-stat bl">Ваша собственность</div><h3>Без привязки к дорогим конструкторам</h3><p>Передаём чистый код и все доступы — вы не зависите от чужих подписок и ограничений.</p></div><div class="y-card"><div class="y-stat ">Конверсия</div><h3>Понятный путь клиента с телефона</h3><p>Более 70% посетителей открывают сайт со смартфона — делаем мобильный экран удобным и быстрым.</p></div></div>
+    <div class="why-grid"><div class="y-card hi" data-reveal style="--d:0ms"><div class="y-stat or">Сразу в поиск</div><h3>Не нужно переплачивать за переделку</h3><p>Большинство шаблонных сайтов приходится чинить перед SEO. Мы закладываем правильный технический фундамент с первого дня.</p></div><div class="y-card" data-reveal style="--d:75ms"><div class="y-stat bl">Ваша собственность</div><h3>Без привязки к дорогим конструкторам</h3><p>Передаём чистый код и все доступы — вы не зависите от чужих подписок и ограничений.</p></div><div class="y-card" data-reveal style="--d:150ms"><div class="y-stat ">Конверсия</div><h3>Понятный путь клиента с телефона</h3><p>Более 70% посетителей открывают сайт со смартфона — делаем мобильный экран удобным и быстрым.</p></div></div>
   </div>
 </section>
 
 <section class="sec" id="unique">
   <div class="wrap">
-    <div class="uniq-box">
+    <div class="uniq-box" data-reveal>
       <div class="sec-head" style="margin-bottom:0">
         <div>
           <h2 class="h2">Почему такой сервис <span class="ac">делаем только мы</span></h2>
@@ -379,24 +620,24 @@ input[type=range].k-range{width:100%;accent-color:var(--or);height:6px;cursor:po
         </div>
       </div>
       <div class="uniq-grid">
-        <div class="u-card">
-          <span class="u-badge">Старт за 2 дня</span>
+        <div class="u-card" data-reveal style="--d:0ms">
+          <span class="u-kicker">48 ч</span>
           <h3>Запуск процессов без раскачки</h3>
           <p>Не тратим недели на созвоны и согласования. Через 48 часов после брифа готовы структура, план публикаций и первые материалы в работе.</p>
         </div>
-        <div class="u-card">
-          <span class="u-badge">Ритм 7/0</span>
+        <div class="u-card" data-reveal style="--d:70ms">
+          <span class="u-kicker bl">7/0</span>
           <h3>Без выходных, отпусков и больничных</h3>
           <p>Каналы обновляются каждый день по графику. Конкуренты пропадают в праздники и по выходным, а ваш бизнес остаётся в ленте стабильно.</p>
         </div>
-        <div class="u-card">
-          <span class="u-badge">Брендбук за 7 дней</span>
+        <div class="u-card" data-reveal style="--d:140ms">
+          <span class="u-kicker">7 дней</span>
           <h3>Стиль и визуал в одном окне</h3>
           <p>Если нет фирменного стиля, собираем полный паспорт бренда за неделю вместо трёх месяцев, чтобы тексты, фото и сайт работали на одну узнаваемость.</p>
         </div>
-        <div class="u-card">
-          <span class="u-badge">Прозрачность и закон</span>
-          <h3>Еженедельный отчёт и проверка по 38-ФЗ</h3>
+        <div class="u-card" data-reveal style="--d:210ms">
+          <span class="u-kicker bl">38-ФЗ</span>
+          <h3>Еженедельный отчёт и проверка текстов</h3>
           <p>Каждую неделю присылаем письменный отчёт с живыми ссылками на каждую работу и открытой статистикой. Проверяем тексты по 38-ФЗ и 152-ФЗ.</p>
         </div>
       </div>
@@ -523,6 +764,209 @@ function drawBarChart(canvasId, items, unitLabel){
     ctx.fillText(it.label, x+bw/2, h-14);
   });
 }
+
+
+/* === v3 Count-up Number Animator === */
+function animTextNum(el, targetVal, fmtFn){
+  if(!el) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var prev = parseFloat(el.getAttribute('data-num'));
+  el.setAttribute('data-num', String(targetVal));
+  if(reduce || isNaN(prev) || prev === targetVal){
+    el.textContent = fmtFn ? fmtFn(targetVal) : String(targetVal);
+    return;
+  }
+  if(el._raf) cancelAnimationFrame(el._raf);
+  var start = performance.now(), dur = 220;
+  function step(now){
+    var t = Math.min(1, (now - start) / dur);
+    var ease = 1 - Math.pow(1 - t, 3);
+    var cur = Math.round(prev + (targetVal - prev) * ease);
+    el.textContent = fmtFn ? fmtFn(cur) : String(cur);
+    if(t < 1){ el._raf = requestAnimationFrame(step); }
+    else { el.textContent = fmtFn ? fmtFn(targetVal) : String(targetVal); }
+  }
+  el._raf = requestAnimationFrame(step);
+}
+
+/* === v3 Scroll-Reveal Observer === */
+(function(){
+  var nodes = document.querySelectorAll('[data-reveal]');
+  if(!nodes.length) return;
+  if(!('IntersectionObserver' in window)){
+    nodes.forEach(function(n){ n.classList.add('is-in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('is-in');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.08, rootMargin:'0px 0px -24px 0px'});
+  nodes.forEach(function(n){ io.observe(n); });
+  setTimeout(function(){
+    nodes.forEach(function(n){
+      var r = n.getBoundingClientRect();
+      if(r.top < window.innerHeight * 1.15) n.classList.add('is-in');
+    });
+  }, 150);
+})();
+
+/* === v3 Live Scenes Drivers === */
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1. Socseti Feed + Floating Likes
+  var scSoc = document.getElementById('sceneSoc');
+  if(scSoc && !reduce){
+    var posts = scSoc.querySelectorAll('.sc-post');
+    var tabs = scSoc.querySelectorAll('.sc-soc-tab');
+    var flLayer = document.getElementById('socFloatLayer');
+    var icons = ['♥ +1','★','♥','💬 +1'];
+    var idx = 0;
+    function spawnLike(){
+      if(!flLayer) return;
+      var s = document.createElement('span');
+      s.className = 'sc-fl';
+      s.textContent = icons[Math.floor(Math.random()*icons.length)];
+      s.style.right = (6 + Math.random()*36) + 'px';
+      flLayer.appendChild(s);
+      setTimeout(function(){ s.remove(); }, 2150);
+    }
+    setInterval(function(){
+      idx = (idx + 1) % posts.length;
+      posts.forEach(function(p,i){ p.classList.toggle('is-active', i===idx); });
+      tabs.forEach(function(t,i){ t.classList.toggle('is-active', i===idx); });
+      spawnLike();
+    }, 2400);
+    setInterval(spawnLike, 1100);
+  }
+
+  // 2. Marketing Hub Sync helper
+  window.syncMktHub = function(activeMap){
+    var scMkt = document.getElementById('sceneMkt');
+    if(!scMkt) return;
+    var cnt = 2;
+    ['seo','avito','pr','dzen'].forEach(function(k){
+      var on = !!activeMap[k];
+      if(on) cnt++;
+      scMkt.querySelectorAll('[data-hub="'+k+'"]').forEach(function(el){
+        el.classList.toggle('is-on', on);
+      });
+    });
+    var lbl = document.getElementById('mktHubCount');
+    if(lbl) lbl.textContent = cnt + ' КАНАЛ' + (cnt===1?'':(cnt<5?'А':'ОВ')) + ' В СВЯЗКЕ';
+  };
+
+  // 3. Yandex Poisk Typing + SERP highlight
+  var scSeo = document.getElementById('sceneSeo');
+  if(scSeo && !reduce){
+    var queries = ['студия дизайна интерьера москва', 'кофейня свежая обжарка зерна', 'студия красоты окрашивание москва'];
+    var qIdx = 0, cIdx = queries[0].length, dir = 0, pause = 18;
+    var typed = document.getElementById('seoTyped');
+    var items = scSeo.querySelectorAll('.sc-serp-item');
+    var srIdx = 0;
+    setInterval(function(){
+      srIdx = (srIdx + 1) % items.length;
+      items.forEach(function(it,i){ it.classList.toggle('is-lit', i<=srIdx); });
+    }, 1800);
+    setInterval(function(){
+      if(pause > 0){ pause--; return; }
+      var q = queries[qIdx];
+      if(dir === 0){
+        cIdx--;
+        if(cIdx <= 3){ dir = 1; qIdx = (qIdx + 1) % queries.length; }
+      } else {
+        cIdx++;
+        if(cIdx >= queries[qIdx].length){ dir = 0; pause = 22; }
+      }
+      if(typed) typed.textContent = queries[qIdx].slice(0, cIdx);
+    }, 95);
+  }
+
+  // 4. Yandex Karty Strict Road Runner
+  var scMap = document.getElementById('sceneKarty');
+  if(scMap && !reduce){
+    var path = document.getElementById('kartyRoadPath');
+    var dot = document.getElementById('kartyDot');
+    var reply = document.getElementById('kartyReply');
+    if(path && dot && typeof path.getTotalLength === 'function'){
+      var totalLen = path.getTotalLength();
+      var dur = 6400;
+      var t0 = performance.now();
+      function runMap(now){
+        var p = ((now - t0) % dur) / dur;
+        var ease = p < 0.82 ? (p / 0.82) : 1;
+        var pt = path.getPointAtLength(ease * totalLen);
+        dot.setAttribute('cx', pt.x.toFixed(1));
+        dot.setAttribute('cy', pt.y.toFixed(1));
+        if(reply) reply.style.opacity = p > 0.7 ? '1' : '0.45';
+        requestAnimationFrame(runMap);
+      }
+      requestAnimationFrame(runMap);
+    }
+  }
+
+  // 5. PR 3-Stage Cycle
+  var scPr = document.getElementById('scenePr');
+  if(scPr && !reduce){
+    var steps = scPr.querySelectorAll('.sc-pr-step');
+    var pIdx = 0;
+    setInterval(function(){
+      pIdx = (pIdx + 1) % steps.length;
+      steps.forEach(function(s,i){ s.classList.toggle('is-active', i===pIdx); });
+    }, 2200);
+  }
+
+  // 6. Brandbook Day 1 -> Day 7 Progress
+  var scBb = document.getElementById('sceneBb');
+  if(scBb && !reduce){
+    var days = [
+      ['День 1 · Брифинг и ценности', '25 / 150+ стр.', '18%'],
+      ['День 3 · Логотип, палитра и шрифты', '75 / 150+ стр.', '52%'],
+      ['День 5 · Носители и шаблоны соцсетей', '120 / 150+ стр.', '80%'],
+      ['День 7 · Полный брендбук и исходники', '150+ стр. ✓', '100%']
+    ];
+    var dIdx = 0;
+    var dLbl = document.getElementById('bbDayLbl');
+    var pLbl = document.getElementById('bbPageLbl');
+    var fill = document.getElementById('bbProgFill');
+    setInterval(function(){
+      dIdx = (dIdx + 1) % days.length;
+      if(dLbl) dLbl.textContent = days[dIdx][0];
+      if(pLbl) pLbl.textContent = days[dIdx][1];
+      if(fill) fill.style.width = days[dIdx][2];
+    }, 1800);
+  }
+
+  // 7. Site Live Assembly
+  var scSite = document.getElementById('sceneSite');
+  if(scSite && !reduce){
+    var sb = scSite.querySelectorAll('[data-sb]');
+    var sm = scSite.querySelectorAll('[data-sm]');
+    var sc = scSite.querySelectorAll('[data-sc]');
+    var step = 0;
+    setInterval(function(){
+      step = (step + 1) % 4;
+      sb.forEach(function(el,i){ el.classList.toggle('is-on', i<=step); });
+      sm.forEach(function(el,i){ el.classList.toggle('is-on', i<=step); });
+      sc.forEach(function(el,i){ el.classList.toggle('is-on', i<=step); });
+    }, 1650);
+  }
+
+  // 8. Avito Live Instant Chat
+  var scAvt = document.getElementById('sceneAvito');
+  if(scAvt && !reduce){
+    var msgs = scAvt.querySelectorAll('[data-am]');
+    var mStep = 0;
+    setInterval(function(){
+      mStep = (mStep + 1) % msgs.length;
+      msgs.forEach(function(m,i){ m.classList.toggle('is-on', i<=mStep); });
+    }, 2100);
+  }
+})();
 
 
 (function(){

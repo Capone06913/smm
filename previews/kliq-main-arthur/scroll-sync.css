@@ -168,7 +168,7 @@
     margin-top: -20px !important;
   }
 
-  /* 6. #offer ("Услуги и цены", 8 services, zoomed) — 1 screen sticky + 560px runway */
+  /* 6. #offer ("Услуги и цены", 8 services, zoomed) — FULL-SCREEN WIDE inside ribbons, 1 screen sticky + 560px runway */
   body.home > section#offer.v7-v1 {
     background: var(--bg, #FBF9F6) !important;
     overflow: clip !important;
@@ -187,34 +187,52 @@
     top: calc(var(--hdr) / var(--z, 1)) !important;
     height: calc((100svh - var(--hdr)) / var(--z, 1)) !important;
     max-height: calc((100svh - var(--hdr)) / var(--z, 1)) !important;
+    width: 100% !important;
+    max-width: calc(1920px / var(--z, 1)) !important;
+    margin: 0 auto !important;
     display: flex !important;
     flex-direction: column !important;
-    justify-content: center !important;
-    padding: calc(64px / var(--z, 1)) calc(70px / var(--z, 1)) calc(62px / var(--z, 1)) !important;
+    justify-content: stretch !important;
+    /* Safe >=21px clearance from 52px ribbons on all 4 sides */
+    padding: calc(70px / var(--z, 1)) calc(78px / var(--z, 1)) calc(70px / var(--z, 1)) !important;
     box-sizing: border-box !important;
   }
   body.home > section#offer.v7-v1 .v7-hd {
-    margin-bottom: 6px !important;
-    flex-shrink: 0;
+    margin-bottom: clamp(8px, 1.1vh, 14px) !important;
+    flex-shrink: 0 !important;
+    align-items: baseline !important;
   }
   body.home > section#offer.v7-v1 .v7-hd .h2 {
-    font-size: clamp(19px, 1.9vw, 26px) !important;
+    font-size: clamp(22px, 2.2vw, 32px) !important;
     margin-bottom: 2px !important;
   }
   body.home > section#offer.v7-v1 .v7-hd .lead {
-    font-size: 11.5px !important;
+    font-size: clamp(11.5px, 1vw, 14px) !important;
+    max-width: none !important;
   }
   body.home > section#offer.v7-v1 .v7-cinema {
-    gap: 12px !important;
+    flex: 1 1 auto !important;
     min-height: 0 !important;
+    height: 100% !important;
+    display: grid !important;
+    grid-template-columns: minmax(225px, 28fr) minmax(0, 72fr) !important;
+    gap: clamp(14px, 1.4vw, 22px) !important;
+    align-items: stretch !important;
   }
   body.home > section#offer.v7-v1 .v7-nav {
-    gap: 3px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    gap: clamp(4px, 0.55vh, 7px) !important;
+    height: 100% !important;
+    min-height: 0 !important;
   }
   body.home > section#offer.v7-v1 .v7-nav-btn {
-    padding: 4.5px 9px !important;
-    border-radius: 10px !important;
-    gap: 8px !important;
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    padding: clamp(5px, 0.65vh, 9px) clamp(10px, 0.95vw, 14px) !important;
+    border-radius: 12px !important;
+    gap: 10px !important;
   }
   body.home > section#offer.v7-v1 .v7-nav-btn.is-flag.is-on {
     background: #FF5B02 !important;
@@ -224,46 +242,62 @@
   }
   body.home > section#offer.v7-v1 .v7-nav-btn.is-flag.is-on .v7-nav-txt span,
   body.home > section#offer.v7-v1 .v7-nav-btn.is-flag.is-on .v7-nav-arr {
-    color: rgba(255, 255, 255, .9) !important;
+    color: rgba(255, 255, 255, .92) !important;
   }
   body.home > section#offer.v7-v1 .v7-nav-btn.is-flag.is-on .v7-ic-full {
     background: rgba(255, 255, 255, .22) !important;
     color: #FFFFFF !important;
   }
   body.home > section#offer.v7-v1 .v7-ic {
-    width: 21px !important;
-    height: 21px !important;
-    border-radius: 7px !important;
-    font-size: 10px !important;
+    width: clamp(23px, 1.9vw, 28px) !important;
+    height: clamp(23px, 1.9vw, 28px) !important;
+    border-radius: 8px !important;
+    font-size: 11px !important;
   }
   body.home > section#offer.v7-v1 .v7-nav-txt b {
-    font-size: 11px !important;
+    font-size: clamp(11.5px, 0.95vw, 13.5px) !important;
+    line-height: 1.15 !important;
   }
   body.home > section#offer.v7-v1 .v7-nav-txt span {
-    font-size: 9.5px !important;
-    margin-top: 1px !important;
+    font-size: clamp(9.5px, 0.8vw, 11px) !important;
+    margin-top: 2px !important;
+  }
+  body.home > section#offer.v7-v1 .v7-panels {
+    height: 100% !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  body.home > section#offer.v7-v1 .v7-panel {
+    height: 100% !important;
+    min-height: 0 !important;
+    border-radius: 20px !important;
   }
   body.home > section#offer.v7-v1 .v7-panel .kc-sc {
-    min-height: 185px !important;
-    height: clamp(185px, calc((100svh - var(--hdr)) / var(--z, 1) - 235px), 285px) !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
   }
   body.home > section#offer.v7-v1 .v7-panel-bar {
-    padding: 8px 13px !important;
-    gap: 10px !important;
+    flex-shrink: 0 !important;
+    padding: clamp(10px, 1.1vh, 14px) clamp(15px, 1.4vw, 22px) !important;
+    gap: 14px !important;
   }
   body.home > section#offer.v7-v1 .v7-panel-copy h3 {
-    font-size: 15px !important;
+    font-size: clamp(16px, 1.3vw, 20px) !important;
+    margin-bottom: 2px !important;
   }
   body.home > section#offer.v7-v1 .v7-panel-copy p {
-    font-size: 11px !important;
+    font-size: clamp(11px, 0.88vw, 13px) !important;
   }
   body.home > section#offer.v7-v1 .kc-pr b {
-    font-size: 18px !important;
+    font-size: clamp(19px, 1.5vw, 24px) !important;
   }
   body.home > section#offer.v7-v1 .kc-go {
-    height: 34px !important;
-    padding: 0 14px !important;
-    font-size: 11.5px !important;
+    height: clamp(36px, 3vh, 42px) !important;
+    padding: 0 18px !important;
+    font-size: clamp(11.5px, 0.9vw, 13px) !important;
   }
 
   /* 7. #faq (zoomed) — 1 screen sticky + 520px runway, 2-COLUMN GRID, 0px overlap */

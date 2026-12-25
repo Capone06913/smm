@@ -540,6 +540,35 @@ img{display:block;max-width:100%}
 .chart-badge{margin:0 0 10px}
 .chart-tip{min-width:250px;max-width:280px;background:rgba(255,255,255,.97)}
 .price-meta{max-width:330px}
+
+/* mobile & tablet fixes */
+.mk-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1060px){
+  .studio-grid,.lead-card,.fact-grid,.inc-grid,.foot-g{grid-template-columns:1fr !important}
+  .mk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-top{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:720px){
+  .wrap{padding:0 16px !important}
+  .nav,.tools .tl{display:none !important}
+  .hdr-in{height:58px;gap:10px}
+  .tools .btn{padding:8px 12px;font-size:12.5px}
+  .mk-grid,.pl-grid,.seg-row,.vid-grid,.kpi-row,.msg-row{grid-template-columns:1fr !important}
+  .kpi-row{display:grid !important;grid-template-columns:1fr 1fr !important;gap:8px !important}
+  .hero-meta{flex-wrap:wrap;gap:6px}
+  .meta-i{white-space:normal;font-size:12px}
+  .price-box{flex-direction:column;align-items:stretch !important;gap:12px}
+  .price-val{font-size:26px !important}
+  .price-meta{max-width:100%}
+  .chart-tip{min-width:190px;max-width:240px}
+  .msg-row{display:flex;flex-wrap:wrap}
+  .msg-btn{flex:1 1 130px;justify-content:center}
+  .qr-box{flex-direction:row;width:100%}
+  .foot-bt{flex-direction:column;align-items:flex-start;gap:6px}
+  .panel,.lead-card,.fact,.inc-card{padding:16px !important}
+  html,body{overflow-x:hidden !important;max-width:100vw !important}
+}
+
 </style>
 </head>
 <body>
@@ -564,32 +593,42 @@ img{display:block;max-width:100%}
       <div class="mk-grid">
         <a class="mk-i is-cur" href="uslugi-socseti.html">
           <span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 4 12.5z"/></svg></span>
-          <span class="mk-tx"><b>Соцсети под ключ</b><span>VK, Telegram, Дзен и Одноклассники</span></span>
+          <span class="mk-tx"><b>Соцсети под ключ</b><span>Ежедневный ритм 7/0 от 24 600 ₽</span></span>
           <span class="mk-ar">→</span>
         </a>
-        <a class="mk-i" href="uslugi.html">
+        <a class="mk-i" href="uslugi-yandex-poisk.html">
           <span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span>
-          <span class="mk-tx"><b>Яндекс Поиск</b><span>Вывод сайта в топ и статьи под поиск</span></span>
+          <span class="mk-tx"><b>Яндекс Поиск (SEO)</b><span>Статьи и доработка от 39 400 ₽</span></span>
           <span class="mk-ar">→</span>
         </a>
-        <a class="mk-i" href="uslugi.html">
+        <a class="mk-i" href="uslugi-yandex-karty.html">
           <span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span>
-          <span class="mk-tx"><b>Яндекс Карты</b><span>Рейтинг 5,0 ★, отзывы и маршруты</span></span>
+          <span class="mk-tx"><b>Яндекс Карты</b><span>Карточка и отзывы от 24 400 ₽</span></span>
           <span class="mk-ar">→</span>
         </a>
-        <a class="mk-i" href="uslugi.html">
-          <span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18M7 13h6"/></svg></span>
-          <span class="mk-tx"><b>Сайт под ключ</b><span>Продающий сайт для ПК и телефона</span></span>
+        <a class="mk-i" href="uslugi-avito.html">
+          <span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span>
+          <span class="mk-tx"><b>Авито под ключ</b><span>Объявления и чат от 24 800 ₽</span></span>
           <span class="mk-ar">→</span>
         </a>
-        <a class="mk-i" href="razbor.html">
+        <a class="mk-i" href="uslugi-pr-smi.html">
+          <span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5h11a2 2 0 0 1 2 2v12H7a2 2 0 0 1-2-2V5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg></span>
+          <span class="mk-tx"><b>PR и голос в СМИ</b><span>Публикации в СМИ от 58 400 ₽</span></span>
+          <span class="mk-ar">→</span>
+        </a>
+        <a class="mk-i" href="uslugi-brandbook.html">
           <span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19h16M7 15l5-10 5 10M9 12h6"/></svg></span>
-          <span class="mk-tx"><b>Брендбук</b><span>Единый стиль, носители и соцсети</span></span>
+          <span class="mk-tx"><b>Брендбук за 7 дней</b><span>Паспорт бренда от 48 600 ₽</span></span>
           <span class="mk-ar">→</span>
         </a>
-        <a class="mk-i" href="razbor.html">
+        <a class="mk-i" href="uslugi-site.html">
+          <span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18M7 13h6"/></svg></span>
+          <span class="mk-tx"><b>Сайт под ключ</b><span>С базовым SEO от 148 000 ₽</span></span>
+          <span class="mk-ar">→</span>
+        </a>
+        <a class="mk-i" href="uslugi-marketing.html">
           <span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/></svg></span>
-          <span class="mk-tx"><b>Маркетинг под ключ</b><span>Все каналы в одних руках</span></span>
+          <span class="mk-tx"><b>Маркетинг под ключ</b><span>Все каналы от 108 400 ₽</span></span>
           <span class="mk-ar">→</span>
         </a>
       </div>
@@ -695,7 +734,7 @@ img{display:block;max-width:100%}
 
           <div class="price-box">
             <div class="price-left">
-              <div class="price-val"><span id="cfgPrice">122 900 ₽</span><span class="per">/ мес</span></div>
+              <div class="price-val"><span id="cfgPrice">57 400 ₽</span><span class="per">/ мес</span></div>
               <div class="price-meta" id="cfgMeta">2 площадки · 30 публикаций на площадку (каждый день, 7/0) · 60 выходов в месяц</div>
               <div class="price-sub">Цена по прайсу · точный состав подтвердим на бесплатном разборе</div>
             </div>
@@ -984,7 +1023,7 @@ img{display:block;max-width:100%}
 </footer>
 
 <script id="xvol-inline">
-window.X={"soc":{"1-8":52900,"1-12":61900,"1-20":81900,"1-30":106900,"2-8":57900,"2-12":68900,"2-20":92900,"2-30":122900,"3-8":62900,"3-12":74900,"3-20":103900,"3-30":138900,"4-8":66900,"4-12":81900,"4-20":114900,"4-30":153900,"5-8":71900,"5-12":88900,"5-20":124900,"5-30":169900,"6-8":76900,"6-12":95900,"6-20":135900,"6-30":185900,"7-8":81900,"7-12":102900,"7-20":146900,"7-30":201900,"8-8":86900,"8-12":108900,"8-20":157900,"8-30":217900,"9-8":90900,"9-12":115900,"9-20":168900,"9-30":233900,"10-8":95900,"10-12":122900,"10-20":179900,"10-30":249900},"vid":{"0":0,"4":6900,"8":11900,"12":15900,"20":23900},"blog":{"1":87000,"2":162000,"3":243000,"4":300000,"5":375000,"6":450000,"7":483000,"8":552000,"9":621000,"10":690000},"blogU":{"1":2900,"2":2700,"3":2700,"4":2500,"5":2500,"6":2500,"7":2300,"8":2300,"9":2300,"10":2300},"pr":{"5":34900,"10":39900,"20":49900,"30":59900},"full":[{"p":114900,"sep":154700,"pub":36},{"p":201900,"sep":235700,"pub":120},{"p":373900,"sep":399700,"pub":300}],"pl":[["vk","ВКонтакте","VK","#0077FF"],["tg","Telegram","TG","#2AABEE"],["mx","MAX","MAX","#0092FC"],["ok","Одноклассники","ОК","#EE8208"],["dz","Дзен","ДЗ","#0C0D0F"],["tc","TenChat","TC","#0C0D0F"],["vc","VC.ru","VC","#0C0D0F"],["pk","Пикабу","П","#4D9C2C"],["hb","Хабр","Х","#5D8BA6"],["st","Сетка","С","#D6001C"]],"posts":[8,12,20,30],"week":["2 раза в неделю","3 раза в неделю","5 раз в неделю","каждый день"],"maps":[{"p":34900,"u":[[1,"карточка"],[4,"публикации"],[30,"ответов на отзывы, до"],[4,"отчёта"]]},{"p":42900,"u":[[1,"карточка"],[8,"публикаций"],[60,"ответов на отзывы, до"],[4,"отчёта"]]},{"p":64900,"u":[[2,"карточки"],[24,"публикации"],[100,"ответов на отзывы, до"],[4,"отчёта"]]}],"site":[{"p":44900,"u":[[2,"статьи"],[5,"страниц доработаем"],[1,"проверка сайта"],[4,"отчёта"]]},{"p":56900,"u":[[4,"статьи"],[10,"страниц доработаем"],[1,"проверка сайта"],[4,"отчёта"]]},{"p":84900,"u":[[8,"статей"],[20,"страниц доработаем"],[1,"проверка сайта"],[4,"отчёта"]]}]};
+window.X={"soc":{"1-8":24600,"1-12":29400,"1-20":36800,"1-30":44600,"2-8":31400,"2-12":38100,"2-20":47600,"2-30":57400,"3-8":38200,"3-12":46800,"3-20":58400,"3-30":70200,"4-8":45000,"4-12":55400,"4-20":69200,"4-30":83000,"5-8":51800,"5-12":64200,"5-20":80000,"5-30":95800,"6-8":58600,"6-12":72800,"6-20":90800,"6-30":108600,"7-8":65400,"7-12":81600,"7-20":101600,"7-30":121400,"8-8":72200,"8-12":90300,"8-20":112400,"8-30":134200,"9-8":79000,"9-12":99000,"9-20":123200,"9-30":147000,"10-8":85800,"10-12":107700,"10-20":134000,"10-30":159800},"vid":{"0":0,"4":6800,"8":11600,"12":15400,"20":23200},"pr":{"1":58400,"2":78600,"3":108400},"full":[{"p":108400,"sep":136800,"pub":90},{"p":138600,"sep":174200,"pub":150},{"p":168400,"sep":218400,"pub":240}],"pl":[["vk","ВКонтакте","VK","#0077FF"],["tg","Telegram","TG","#2AABEE"],["mx","MAX","MAX","#0092FC"],["ok","Одноклассники","ОК","#EE8208"],["dz","Дзен","ДЗ","#0C0D0F"],["tc","TenChat","TC","#0C0D0F"],["vc","VC.ru","VC","#0C0D0F"],["pk","Пикабу","П","#4D9C2C"],["hb","Хабр","Х","#5D8BA6"],["st","Сетка","С","#D6001C"]],"posts":[8,12,20,30],"week":["2 раза в неделю","3 раза в неделю","5 раз в неделю","каждый день"],"maps":[{"p":24400,"u":[[1,"филиал"],[4,"публикации"],[40,"ответов на отзывы, до"],[4,"отчёта"]]},{"p":29600,"u":[[2,"филиала"],[8,"публикаций"],[80,"ответов на отзывы, до"],[4,"отчёта"]]},{"p":39200,"u":[[3,"филиала и больше"],[16,"публикаций"],[150,"ответов на отзывы, до"],[4,"отчёта"]]}],"site":[{"p":39400,"u":[[4,"экспертные статьи"],[6,"страниц доработаем"],[1,"техаудит и проверка"],[4,"отчёта"]]},{"p":49200,"u":[[8,"экспертных статей"],[12,"страниц доработаем"],[1,"настройка метрик"],[4,"отчёта"]]},{"p":68600,"u":[[14,"экспертных статей"],[20,"страниц доработаем"],[1,"полное сопровождение"],[4,"отчёта"]]}],"avito":[{"p":24800,"u":[[15,"объявлений в работе"],[1,"город"],[1,"упаковка аккаунта"],[4,"отчёта"]]},{"p":34400,"u":[[35,"объявлений в работе"],[3,"города"],[1,"сценарии быстрых ответов"],[4,"отчёта"]]},{"p":44200,"u":[[60,"объявлений в работе"],[5,"городов и шире"],[1,"аналитика выдачи"],[4,"отчёта"]]}],"brandbook":{"refresh":48600,"full":84600,"days":7,"pages":150},"siteBuild":{"from":148000,"seoIncluded":true}};
 </script>
 <script id="svc-smm-inline-js">
 /* KLIQ · Соцсети под ключ · конфигуратор + честный график объёма выходов (встроен в страницу) */
@@ -993,7 +1032,7 @@ window.X={"soc":{"1-8":52900,"1-12":61900,"1-20":81900,"1-30":106900,"2-8":57900
   var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* Цены: assets/xvol.js (window.X). Если файл не загрузился — встроенная копия тех же цифр. */
-  var FALLBACK_X = {soc:{'1-8':52900,'1-12':61900,'1-20':81900,'1-30':106900,'2-8':57900,'2-12':68900,'2-20':92900,'2-30':122900,'3-8':62900,'3-12':74900,'3-20':103900,'3-30':138900,'4-8':66900,'4-12':81900,'4-20':114900,'4-30':153900},vid:{'0':0,'4':6900,'8':11900,'12':15900,'20':23900}};
+  var FALLBACK_X = {"soc":{"1-8":24600,"1-12":29400,"1-20":36800,"1-30":44600,"2-8":31400,"2-12":38100,"2-20":47600,"2-30":57400,"3-8":38200,"3-12":46800,"3-20":58400,"3-30":70200,"4-8":45000,"4-12":55400,"4-20":69200,"4-30":83000,"5-8":51800,"5-12":64200,"5-20":80000,"5-30":95800,"6-8":58600,"6-12":72800,"6-20":90800,"6-30":108600,"7-8":65400,"7-12":81600,"7-20":101600,"7-30":121400,"8-8":72200,"8-12":90300,"8-20":112400,"8-30":134200,"9-8":79000,"9-12":99000,"9-20":123200,"9-30":147000,"10-8":85800,"10-12":107700,"10-20":134000,"10-30":159800},"vid":{"0":0,"4":6800,"8":11600,"12":15400,"20":23200},"pr":{"1":58400,"2":78600,"3":108400},"full":[{"p":108400,"sep":136800,"pub":90},{"p":138600,"sep":174200,"pub":150},{"p":168400,"sep":218400,"pub":240}],"pl":[["vk","ВКонтакте","VK","#0077FF"],["tg","Telegram","TG","#2AABEE"],["mx","MAX","MAX","#0092FC"],["ok","Одноклассники","ОК","#EE8208"],["dz","Дзен","ДЗ","#0C0D0F"],["tc","TenChat","TC","#0C0D0F"],["vc","VC.ru","VC","#0C0D0F"],["pk","Пикабу","П","#4D9C2C"],["hb","Хабр","Х","#5D8BA6"],["st","Сетка","С","#D6001C"]],"posts":[8,12,20,30],"week":["2 раза в неделю","3 раза в неделю","5 раз в неделю","каждый день"],"maps":[{"p":24400,"u":[[1,"филиал"],[4,"публикации"],[40,"ответов на отзывы, до"],[4,"отчёта"]]},{"p":29600,"u":[[2,"филиала"],[8,"публикаций"],[80,"ответов на отзывы, до"],[4,"отчёта"]]},{"p":39200,"u":[[3,"филиала и больше"],[16,"публикаций"],[150,"ответов на отзывы, до"],[4,"отчёта"]]}],"site":[{"p":39400,"u":[[4,"экспертные статьи"],[6,"страниц доработаем"],[1,"техаудит и проверка"],[4,"отчёта"]]},{"p":49200,"u":[[8,"экспертных статей"],[12,"страниц доработаем"],[1,"настройка метрик"],[4,"отчёта"]]},{"p":68600,"u":[[14,"экспертных статей"],[20,"страниц доработаем"],[1,"полное сопровождение"],[4,"отчёта"]]}],"avito":[{"p":24800,"u":[[15,"объявлений в работе"],[1,"город"],[1,"упаковка аккаунта"],[4,"отчёта"]]},{"p":34400,"u":[[35,"объявлений в работе"],[3,"города"],[1,"сценарии быстрых ответов"],[4,"отчёта"]]},{"p":44200,"u":[[60,"объявлений в работе"],[5,"городов и шире"],[1,"аналитика выдачи"],[4,"отчёта"]]}],"brandbook":{"refresh":48600,"full":84600,"days":7,"pages":150},"siteBuild":{"from":148000,"seoIncluded":true}};
   var X = (window.X && window.X.soc && window.X.vid) ? window.X : FALLBACK_X;
 
   var VIDEO = { own:{v:0,label:'ваши фото и видео'}, plan:{v:4,label:'+4 ролика по короткому плану'}, zero:{v:8,label:'+8 роликов собираем с нуля'} };

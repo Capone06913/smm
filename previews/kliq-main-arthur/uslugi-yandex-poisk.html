@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="kliq-mark.svg" type="image/svg+xml">
+<title>Яндекс Поиск (SEO) — KLIQ (КЛИК)</title>
+<meta name="description" content="Продвижение сайта в Яндексе: экспертные статьи, доработка страниц, настройка sitemap, robots.txt, llms.txt, Метрики и Вебмастера.">
+<style>@font-face{font-family:'Inter';src:url('assets/fonts/inter.woff2') format('woff2');font-weight:400 800;font-style:normal;font-display:swap}
+@font-face{font-family:'Montserrat';src:url('assets/fonts/montserrat.woff2') format('woff2');font-weight:600 900;font-style:normal;font-display:swap}
+:root{
+  --bg:#FAFAF7;--surface:#FFFFFF;--ink:#0D0D0D;--muted:#5E626B;
+  --line:rgba(13,13,13,.085);--line-strong:rgba(13,13,13,.15);
+  --or:#FF4D00;--or-dark:#E04400;--or-soft:rgba(255,77,0,.09);
+  --bl:#0B3EE9;--bl-soft:rgba(11,62,233,.08);
+  --shadow-sm:0 1px 2px rgba(13,13,13,.04),0 6px 18px rgba(13,13,13,.045);
+  --shadow-md:0 2px 6px rgba(13,13,13,.04),0 16px 38px rgba(13,13,13,.07);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg);color:var(--ink);overflow-x:hidden}
+body{margin:0;font-family:'Inter',system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5;color:var(--ink);
+  background-color:var(--bg);
+  background-image:linear-gradient(to right,rgba(13,13,13,.032) 1px,transparent 1px),linear-gradient(to bottom,rgba(13,13,13,.032) 1px,transparent 1px);
+  background-size:48px 48px;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Montserrat','Inter',sans-serif;margin:0;letter-spacing:-.025em}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1280px;margin:0 auto;padding:0 28px}
+.accent{color:var(--or)}
+.accent-bl{color:var(--bl)}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:80;background:rgba(250,250,247,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:66px}
+.logo{display:inline-flex;align-items:center;gap:10px;flex-shrink:0}
+.logo img.bb{height:28px;width:auto}
+.nav{display:flex;align-items:center;gap:22px;font-size:14px;font-weight:500}
+.nav a{transition:color .18s}
+.nav a:hover,.nav a.is-cur{color:var(--or)}
+.dd{position:relative}
+.dd-b{display:inline-flex;align-items:center;gap:5px;background:none;border:0;padding:6px 2px;font-size:14px;font-weight:700;color:var(--or)}
+.dd-b::after{content:'▾';font-size:11px;transition:transform .2s}
+.hdr.dd-open .dd-b::after{transform:rotate(180deg)}
+.tools{display:flex;align-items:center;gap:14px;flex-shrink:0}
+.tl{font-size:13.5px;font-weight:600;padding:8px 4px;transition:color .18s}
+.tl:hover{color:var(--or)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:12px;border:0;font-family:'Montserrat','Inter',sans-serif;font-size:13.5px;font-weight:700;transition:transform .16s ease,box-shadow .16s ease,background .16s ease;white-space:nowrap}
+.btn.or{background:var(--or);color:#fff;box-shadow:0 6px 18px rgba(255,77,0,.24)}
+.btn.or:hover{background:var(--or-dark);transform:translateY(-1px);box-shadow:0 10px 24px rgba(255,77,0,.32)}
+.burger{display:none;width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:#fff;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0;flex-shrink:0}
+.burger span{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
+.hdr.mob-open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hdr.mob-open .burger span:nth-child(2){opacity:0}
+.hdr.mob-open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mega{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 22px 48px rgba(13,13,13,.1);padding:16px 0 20px}
+.hdr.dd-open .mega,.hdr.mob-open .mega{display:block}
+.mk-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mk-i{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:13px;border:1px solid var(--line);background:var(--bg);transition:border-color .16s,background .16s,transform .16s}
+.mk-i:hover,.mk-i.is-cur{border-color:var(--or);background:#fff;transform:translateY(-1px)}
+.mk-ib{width:34px;height:34px;border-radius:9px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--or);flex-shrink:0}
+.mk-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mk-tx b{font-size:13.5px;font-weight:700}
+.mk-tx span{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-ar{margin-left:auto;color:var(--muted);font-weight:700}
+.mob-links{display:none}
+
+/* hero */
+.hero-sec{padding:14px 0 18px}
+.crumbs{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);margin-bottom:8px;flex-wrap:wrap}
+.crumbs a:hover{color:var(--or)}
+.crumbs .cur{color:var(--ink);font-weight:600}
+.hero-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:16px}
+.hero-title{font-size:clamp(26px,2.7vw,36px);font-weight:900;line-height:1.08;max-width:780px}
+.hero-sub{margin:7px 0 0;font-size:14.5px;color:var(--muted);max-width:700px;line-height:1.48}
+.hero-meta{display:flex;align-items:center;gap:8px;flex-shrink:0;flex-wrap:wrap}
+.meta-i{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:10px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm);font-size:12.5px;font-weight:600;white-space:nowrap}
+.meta-dot{width:8px;height:8px;border-radius:50%;background:var(--or);box-shadow:0 0 0 3px var(--or-soft)}
+.meta-dot.bl{background:var(--bl);box-shadow:0 0 0 3px var(--bl-soft)}
+
+/* studio 2-col */
+.studio-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:16px;align-items:stretch}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-md);padding:20px 22px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.cfg-block{display:flex;flex-direction:column;gap:8px}
+.cfg-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cfg-label{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.cfg-hint{font-size:12px;color:var(--or-dark);font-weight:700}
+
+/* slider */
+.eng{background:var(--bg);border:1px solid var(--line);border-radius:15px;padding:13px 15px}
+.eng-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.eng-num{display:flex;align-items:baseline;gap:8px}
+.eng-num .n{font-family:'Montserrat',sans-serif;font-size:24px;font-weight:900;color:var(--ink)}
+.eng-num .t{font-size:13.5px;font-weight:600;color:var(--muted)}
+.eng-pace{font-size:12px;font-weight:700;color:var(--or-dark);background:var(--or-soft);padding:4px 10px;border-radius:999px}
+.rng-wrap{position:relative;padding:6px 0}
+input[type="range"].k-range{width:100%;appearance:none;-webkit-appearance:none;height:8px;border-radius:999px;background:linear-gradient(90deg,var(--or) var(--pct,50%),rgba(13,13,13,.12) var(--pct,50%));outline:none;margin:0}
+input[type="range"].k-range::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--or);box-shadow:0 4px 12px rgba(255,77,0,.32);cursor:pointer;transition:transform .15s}
+input[type="range"].k-range::-webkit-slider-thumb:hover{transform:scale(1.08)}
+input[type="range"].k-range::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--or);box-shadow:0 4px 12px rgba(255,77,0,.32);cursor:pointer}
+.rng-marks{display:flex;justify-content:space-between;margin-top:8px;gap:6px}
+.rng-marks button{background:none;border:0;padding:2px 4px;font-size:12px;font-weight:600;color:var(--muted);transition:color .15s}
+.rng-marks button.is-on{color:var(--or-dark);font-weight:800}
+
+/* segmented & chips */
+.seg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seg-grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg-btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:13px;border:1.5px solid var(--line);background:var(--bg);text-align:left;transition:border-color .15s,background .15s,box-shadow .15s;min-width:0}
+.seg-btn:hover{border-color:rgba(255,77,0,.4);background:#fff}
+.seg-btn.is-on{border-color:var(--or);background:rgba(255,77,0,.07);box-shadow:0 0 0 2px rgba(255,77,0,.16)}
+.seg-btn b{font-family:'Montserrat',sans-serif;font-size:13.5px;font-weight:800;line-height:1.2}
+.seg-btn.is-on b{color:var(--or-dark)}
+.seg-btn span{font-size:11.5px;color:var(--muted);line-height:1.3}
+
+.chip-grid{display:flex;flex-wrap:wrap;gap:7px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:11px;border:1.5px solid var(--line);background:var(--bg);font-size:13px;font-weight:600;transition:border-color .15s,background .15s,box-shadow .15s}
+.chip:hover{border-color:rgba(255,77,0,.4);background:#fff}
+.chip.is-on{border-color:var(--or);background:rgba(255,77,0,.08);color:var(--or-dark);box-shadow:0 0 0 2px rgba(255,77,0,.14)}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:rgba(13,13,13,.22)}
+.chip.is-on .dot{background:var(--or)}
+
+/* toggle switch row */
+.opt-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;transition:border-color .15s,background .15s;text-align:left;width:100%}
+.opt-toggle:hover{border-color:rgba(255,77,0,.4);background:#fff}
+.opt-toggle.is-on{border-color:var(--or);background:rgba(255,77,0,.06)}
+.opt-toggle b{display:block;font-size:13.5px;font-weight:700;color:var(--ink)}
+.opt-toggle span{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.35}
+.sw{width:44px;height:24px;border-radius:999px;background:rgba(13,13,13,.16);position:relative;flex-shrink:0;transition:background .18s}
+.sw::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.18);transition:transform .18s}
+.opt-toggle.is-on .sw{background:var(--or)}
+.opt-toggle.is-on .sw::after{transform:translateX(20px)}
+
+/* price box */
+.price-box{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 17px;border-radius:16px;background:var(--bg);border:1px solid var(--line-strong)}
+.price-val{font-family:'Montserrat',sans-serif;font-size:30px;font-weight:900;line-height:1.05;letter-spacing:-.03em;color:var(--ink)}
+.price-val .per{font-size:14px;font-weight:600;color:var(--muted);margin-left:4px}
+.price-meta{font-size:12.5px;font-weight:600;color:var(--ink);margin-top:4px}
+.price-sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+
+/* right panel chart & kpi */
+.res-head{display:flex;flex-direction:column;gap:10px}
+.res-title{font-size:19px;font-weight:800;line-height:1.2}
+.res-sub{font-size:13px;color:var(--muted);margin-top:3px}
+.kpi-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{padding:11px 13px;border-radius:14px;border:1px solid var(--line);background:var(--bg)}
+.kpi.or{background:rgba(255,77,0,.06);border-color:rgba(255,77,0,.22)}
+.kpi.bl{background:rgba(11,62,233,.05);border-color:rgba(11,62,233,.18)}
+.kpi-lbl{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--muted)}
+.kpi-dot{width:7px;height:7px;border-radius:50%;background:var(--or)}
+.kpi-dot.bl{background:#6E7C99}
+.kpi-dot.blue{background:var(--bl)}
+.kpi-num{font-family:'Montserrat',sans-serif;font-size:24px;font-weight:900;margin-top:3px;line-height:1.1;color:var(--ink)}
+.kpi.or .kpi-num{color:var(--or)}
+.kpi.bl .kpi-num{color:var(--bl)}
+.kpi-sub{font-size:11.5px;color:var(--muted);margin-top:2px;font-weight:600}
+
+.chart-stage{position:relative;height:215px;width:100%;border-radius:14px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.chart-stage canvas{width:100%;height:100%;display:block}
+.chart-tip{position:absolute;top:10px;left:50%;transform:translateX(-50%);pointer-events:none;background:rgba(255,255,255,.97);border:1px solid var(--line-strong);border-radius:11px;box-shadow:0 10px 26px rgba(13,13,13,.12);padding:8px 11px;font-size:12px;opacity:0;transition:opacity .15s;z-index:3;min-width:200px;max-width:260px}
+.chart-tip.is-show{opacity:1}
+.chart-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.chart-legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12px;font-weight:600;color:var(--ink)}
+.leg-i{display:inline-flex;align-items:center;gap:6px}
+.leg-line{width:16px;height:3px;border-radius:2px;background:var(--or)}
+.leg-line.gy{background:repeating-linear-gradient(90deg,#6E7C99 0 5px,transparent 5px 8px)}
+.leg-line.bl{background:var(--bl)}
+.chart-note{font-size:11.5px;color:var(--muted)}
+
+/* includes list inside right panel */
+.inc-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:7px 14px}
+.inc-list li{display:flex;align-items:flex-start;gap:7px;font-size:12.8px;line-height:1.35}
+.inc-ck{width:17px;height:17px;border-radius:6px;background:var(--or-soft);color:var(--or);display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:11px;flex-shrink:0;margin-top:1px}
+
+/* interactive timeline (for brandbook & site) */
+.tl-wrap{display:flex;flex-direction:column;gap:10px}
+.tl-bar{height:7px;border-radius:999px;background:rgba(13,13,13,.08);overflow:hidden}
+.tl-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--or),#FF7A33);transition:width .28s ease}
+.tl-steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.tl-steps.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tl-btn{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 5px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);transition:all .16s}
+.tl-btn:hover{border-color:rgba(255,77,0,.4);background:#fff}
+.tl-btn.is-on{border-color:var(--or);background:rgba(255,77,0,.08);box-shadow:0 0 0 2px rgba(255,77,0,.15)}
+.tl-btn b{font-family:'Montserrat',sans-serif;font-size:12px;font-weight:800;color:var(--ink)}
+.tl-btn.is-on b{color:var(--or-dark)}
+.tl-btn span{font-size:10.5px;color:var(--muted);text-align:center;line-height:1.2}
+.tl-detail{padding:14px 16px;border-radius:15px;background:var(--bg);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.tl-detail h4{font-size:15.5px;font-weight:800;color:var(--ink)}
+.tl-detail p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.45}
+.tl-out{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:2px;padding:4px 10px;border-radius:8px;background:#fff;border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--or-dark)}
+
+/* sections */
+.sec{padding:26px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:14px;flex-wrap:wrap}
+.sec-h2{font-size:clamp(22px,2.2vw,28px);font-weight:900;line-height:1.12}
+.sec-lead{margin:0;font-size:14px;color:var(--muted);max-width:560px}
+.fact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.fact{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow-sm)}
+.fact-ic{width:38px;height:38px;border-radius:11px;background:var(--or-soft);color:var(--or);display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px}
+.fact-ic.bl{background:var(--bl-soft);color:var(--bl)}
+.fact h3{font-size:16px;font-weight:800;margin-bottom:6px}
+.fact p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.48}
+
+/* value callout strip */
+.val-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.val-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 17px;box-shadow:var(--shadow-sm)}
+.val-tag{display:inline-block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--or-dark);background:var(--or-soft);padding:3px 8px;border-radius:6px;margin-bottom:8px}
+.val-card h3{font-size:15px;font-weight:800;margin-bottom:5px}
+.val-card p{margin:0;font-size:13px;color:var(--muted);line-height:1.45}
+
+/* lead block */
+.lead-sec{padding:14px 0 32px}
+.lead-card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-md);padding:24px 28px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.lead-h2{font-size:clamp(22px,2.2vw,28px);font-weight:900;line-height:1.12}
+.lead-p{margin:8px 0 16px;font-size:14px;color:var(--muted);max-width:600px;line-height:1.5}
+.msg-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.msg-btn{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:13px;color:#fff;font-family:'Montserrat','Inter',sans-serif;font-size:14px;font-weight:800;transition:transform .16s,filter .16s}
+.msg-btn svg{width:19px;height:19px;fill:currentColor;flex-shrink:0}
+.msg-btn img{width:20px;height:20px;object-fit:contain;border-radius:5px}
+.msg-btn.tg{background:#2AABEE;box-shadow:0 8px 20px rgba(42,171,238,.28)}
+.msg-btn.vk{background:#0077FF;box-shadow:0 8px 20px rgba(0,119,255,.28)}
+.msg-btn.mx{background:#0092FC;box-shadow:0 8px 20px rgba(0,146,252,.28)}
+.msg-btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.qr-box{display:flex;align-items:center;gap:14px;padding:12px 15px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
+.qr-box img{width:84px;height:84px;border-radius:10px;background:#fff;padding:4px;border:1px solid var(--line)}
+.qr-txt b{display:block;font-size:13.5px;font-weight:800}
+.qr-txt span{display:block;font-size:12px;color:var(--muted);margin-top:3px;max-width:165px;line-height:1.35}
+
+/* footer */
+.foot{background:#fff;border-top:1px solid var(--line);padding:26px 0 20px;font-size:13px;color:var(--muted)}
+.foot-g{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:22px;margin-bottom:16px}
+.foot h4{font-size:12px;font-weight:800;color:var(--ink);margin-bottom:9px;text-transform:uppercase;letter-spacing:.04em}
+.foot p{margin:0 0 6px}
+.foot a:hover{color:var(--or)}
+.foot-bt{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:14px;border-top:1px solid var(--line);font-size:12px}
+
+/* responsive */
+@media (max-width:1060px){
+  .studio-grid,.lead-card,.fact-grid,.val-grid,.foot-g{grid-template-columns:1fr}
+  .mk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-top{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:720px){
+  .wrap{padding:0 16px}
+  .hdr-in{height:58px;gap:10px}
+  .nav,.tools .tl{display:none}
+  .burger{display:flex}
+  .tools .btn{padding:8px 12px;font-size:12.5px}
+  .mk-grid{grid-template-columns:1fr}
+  .mob-links{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;font-weight:600}
+  .panel,.lead-card,.fact,.val-card{padding:16px}
+  .seg-grid,.seg-grid.cols-2,.inc-list{grid-template-columns:1fr}
+  .tl-steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tl-steps.cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .price-box{flex-direction:column;align-items:stretch}
+  .price-val{font-size:26px}
+  .msg-btn{flex:1 1 130px;justify-content:center}
+  .qr-box{width:100%}
+  .foot-bt{flex-direction:column;align-items:flex-start}
+  .meta-i{white-space:normal}
+}
+</style>
+</head>
+<body>
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a class="logo" href="offer-v1-showcase.html"><img class="bb" src="assets/kliq-horizontal.svg" alt="KLIQ КЛИК"></a>
+    <nav class="nav">
+      <div class="dd"><button class="dd-b" type="button" aria-expanded="false" aria-controls="mega">Услуги</button></div>
+      <a href="uslugi.html">Все услуги и цены</a>
+      <a href="offer-v1-showcase.html#how">Как работаем</a>
+      <a href="blog.html">Блог</a>
+      <a href="offer-v1-showcase.html#about">Команда KLIQ</a>
+    </nav>
+    <div class="tools">
+      <a class="tl" href="#lead">Бесплатный разбор</a>
+      <a class="btn or" href="#lead">Обсудить SEO</a>
+      <button class="burger" type="button" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mega" id="mega">
+    <div class="wrap">
+      <div class="mk-grid"><a class="mk-i" href="uslugi-socseti.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 4 12.5z"/></svg></span><span class="mk-tx"><b>Соцсети под ключ</b><span>Ритм 7/0 от 24 600 ₽</span></span><span class="mk-ar">→</span></a><a class="mk-i is-cur" href="uslugi-yandex-poisk.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span><span class="mk-tx"><b>Яндекс Поиск (SEO)</b><span>Статьи и сайт от 39 400 ₽</span></span><span class="mk-ar">→</span></a><a class="mk-i" href="uslugi-yandex-karty.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><span class="mk-tx"><b>Яндекс Карты</b><span>Карточка и отзывы от 24 400 ₽</span></span><span class="mk-ar">→</span></a><a class="mk-i" href="uslugi-avito.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span><span class="mk-tx"><b>Авито под ключ</b><span>Объявления и чат от 24 800 ₽</span></span><span class="mk-ar">→</span></a><a class="mk-i" href="uslugi-pr-smi.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h11a2 2 0 0 1 2 2v12H7a2 2 0 0 1-2-2V5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg></span><span class="mk-tx"><b>PR и голос в СМИ</b><span>Публикации от 58 400 ₽</span></span><span class="mk-ar">→</span></a><a class="mk-i" href="uslugi-brandbook.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M7 15l5-10 5 10M9 12h6"/></svg></span><span class="mk-tx"><b>Брендбук за 7 дней</b><span>150+ стр. от 48 600 ₽</span></span><span class="mk-ar">→</span></a><a class="mk-i" href="uslugi-site.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18M7 13h6"/></svg></span><span class="mk-tx"><b>Сайт под ключ</b><span>С базовым SEO от 148 000 ₽</span></span><span class="mk-ar">→</span></a><a class="mk-i" href="uslugi-marketing.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/></svg></span><span class="mk-tx"><b>Маркетинг под ключ</b><span>Все каналы от 108 400 ₽</span></span><span class="mk-ar">→</span></a></div>
+      <div class="mob-links">
+        <a href="uslugi.html">Все услуги и цены</a>
+        <a href="offer-v1-showcase.html#how">Как работаем</a>
+        <a href="blog.html">Блог</a>
+        <a href="#lead">Бесплатный разбор</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero-sec" id="top">
+    <div class="wrap">
+      <div class="crumbs"><a href="offer-v1-showcase.html">Главная</a><span>/</span><a href="uslugi.html">Услуги и цены</a><span>/</span><span class="cur">Яндекс Поиск (SEO)</span></div>
+      <div class="hero-top">
+        <div>
+          <h1 class="hero-title">Яндекс Поиск (SEO) — <span class="accent">статьи, структура и чистая техника</span></h1>
+          <p class="hero-sub">Системно наполняем сайт полезными материалами под реальные запросы, дорабатываем посадочные страницы и настраиваем всю аналитику без обещаний «золотых гор».</p>
+        </div>
+        <div class="hero-meta">
+          <span class="meta-i"><span class="meta-dot"></span>Старт работ за 2 дня</span>
+          <span class="meta-i"><span class="meta-dot bl"></span>Статьи для блога уже вшиты в тариф</span>
+        </div>
+      </div>
+      
+      <div class="studio-grid">
+        <div class="panel" aria-label="Настройка объёма SEO">
+          <div class="cfg-block">
+            <div class="cfg-head"><span class="cfg-label">Объём работ в месяц</span><span class="cfg-hint" id="sTierName">Оптимальный</span></div>
+            <div class="eng">
+              <div class="eng-top">
+                <div class="eng-num"><span class="n" id="sTotalNum">20</span><span class="t">статей и страниц / мес</span></div>
+                <div class="eng-pace" id="sPace">8 статей + 12 страниц</div>
+              </div>
+              <div class="rng-wrap">
+                <input class="k-range" id="sRange" type="range" min="0" max="2" step="1" value="1" aria-label="Объём SEO">
+              </div>
+              <div class="rng-marks" id="sMarks">
+                <button type="button" data-i="0">Старт · 39 400 ₽</button>
+                <button type="button" data-i="1" class="is-on">Рост · 49 200 ₽</button>
+                <button type="button" data-i="2">Максимум · 68 600 ₽</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cfg-block">
+            <div class="cfg-head"><span class="cfg-label">Дополнительная настройка</span><span class="cfg-hint" id="sOptHint">Опционально</span></div>
+            <button type="button" class="opt-toggle" id="sSetupBtn" aria-pressed="false">
+              <div>
+                <b>Полная настройка счётчиков и кабинетов под ключ</b>
+                <span>sitemap.xml, robots.txt, llms.txt, Яндекс Метрика, Вебмастер, Wordstat и Google Search Console · +9 600 ₽ разово в 1-й месяц</span>
+              </div>
+              <span class="sw" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="price-box">
+            <div>
+              <div class="price-val"><span id="sPrice">49 200</span> ₽<span class="per">/ мес</span></div>
+              <div class="price-meta" id="sMeta">Входит: 8 экспертных статей + 12 страниц доработки</div>
+              <div class="price-sub" id="sSub">Точная смета по договору · 4 отчёта в месяц</div>
+            </div>
+            <a class="btn or" href="#lead">Заказать разбор →</a>
+          </div>
+        </div>
+
+        <div class="panel" aria-label="График объёма SEO за 6 месяцев">
+          <div class="res-head">
+            <div>
+              <h2 class="res-title">Накопленный объём статей и страниц за 6 месяцев</h2>
+              <div class="res-sub">Честная арифметика по договору: сколько готовых материалов и доработанных страниц появится на вашем сайте.</div>
+            </div>
+            <div class="kpi-row">
+              <div class="kpi or"><div class="kpi-lbl"><span class="kpi-dot"></span>Итого за 6 мес</div><div class="kpi-num" id="sKpiTotal">120</div><div class="kpi-sub" id="sKpiBreak">48 статей + 72 страницы</div></div>
+              <div class="kpi bl"><div class="kpi-lbl"><span class="kpi-dot blue"></span>Отчётов за 6 мес</div><div class="kpi-num">24</div><div class="kpi-sub">сводка каждую неделю</div></div>
+            </div>
+          </div>
+          <div class="chart-stage"><canvas id="sChart" role="img" aria-label="Накопленный объём SEO-материалов за 6 месяцев"></canvas><div class="chart-tip" id="sTip"></div></div>
+          <div class="chart-foot">
+            <div class="chart-legend"><span class="leg-i"><span class="leg-line"></span>KLIQ: статьи + страницы</span><span class="leg-i"><span class="leg-line gy"></span>Только редкие правки</span></div>
+            <span class="chart-note">Позиции в поиске зависят от алгоритмов Яндекса и не обещаются заранее.</span>
+          </div>
+          <ul class="inc-list" id="sInc"></ul>
+        </div>
+      </div>
+
+      <section class="sec" style="padding-bottom:6px">
+        <div class="sec-head">
+          <h2 class="sec-h2">Что делаем на сайте <span class="accent">каждый месяц</span></h2>
+          <p class="sec-lead">Работаем и с технической базой, и с живыми статьями — блог для бизнеса уже встроен в эту услугу.</p>
+        </div>
+        <div class="fact-grid">
+          <article class="fact"><span class="fact-ic">01</span><h3>Техническая база и индексация</h3><p>Проверяем и настраиваем sitemap.xml, robots.txt, llms.txt, скорость загрузки, заголовки и чистоту кодов ответа, чтобы поисковик видел каждую страницу.</p></article>
+          <article class="fact"><span class="fact-ic bl">02</span><h3>Статьи под живые запросы</h3><p>Собираем реальные вопросы клиентов через Wordstat и выпускаем понятные экспертные статьи с оформлением и перелинковкой на ваши услуги.</p></article>
+          <article class="fact"><span class="fact-ic">03</span><h3>Прозрачный отчёт каждую неделю</h3><p>Показываем ссылки на все опубликованные статьи, список доработанных страниц и динамику по Яндекс Метрике и Вебмастеру.</p></article>
+        </div>
+      </section>
+  
+    </div>
+  </section>
+
+  <section class="lead-sec" id="lead">
+    <div class="wrap">
+      <div class="lead-card">
+        <div>
+          <h2 class="lead-h2">Бесплатный технический разбор сайта <span class="accent">за 24 часа</span></h2>
+          <p class="lead-p">Пришлите адрес сайта — проверим индексацию, структуру страниц и метатеги, и письменно покажем план работ по поиску.</p>
+          <div class="msg-row">
+            <a class="msg-btn tg" href="https://t.me/USERNAME?text=%D0%A5%D0%BE%D1%87%D1%83%20%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%BF%D0%BE%D0%B4%20%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81%20%D0%9F%D0%BE%D0%B8%D1%81%D0%BA%20(SEO).%20%D0%9C%D0%BE%D0%B9%20%D1%81%D0%B0%D0%B9%D1%82%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg>Telegram</a>
+            <a class="msg-btn vk" href="https://vk.me/GROUP" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.48 2.708 7.376 2.708z"/></svg>ВКонтакте</a>
+            <a class="msg-btn mx" href="#max-placeholder"><img src="assets/office/max.png" alt="">MAX</a>
+          </div>
+        </div>
+        <div class="qr-box">
+          <img src="assets/qr-telegram.png" alt="QR-код для перехода в Telegram">
+          <div class="qr-txt"><b>Наведите камеру</b><span>Откроется чат в Telegram · отвечаем лично и письменно</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-g">
+      <div>
+        <a class="logo" href="offer-v1-showcase.html"><img class="bb" src="assets/kliq-horizontal.svg" alt="KLIQ КЛИК"></a>
+        <p style="margin-top:10px;max-width:280px">Маркетинг, который двигает бизнес. Работаем по всей России.</p>
+      </div>
+      <div><h4>Услуги</h4><p><a href="uslugi-socseti.html">Соцсети под ключ</a></p><p><a href="uslugi-yandex-poisk.html">Яндекс Поиск (SEO)</a></p><p><a href="uslugi-yandex-karty.html">Яндекс Карты</a></p><p><a href="uslugi-marketing.html">Маркетинг под ключ</a></p></div>
+      <div><h4>Ещё услуги</h4><p><a href="uslugi-pr-smi.html">PR и голос в СМИ</a></p><p><a href="uslugi-brandbook.html">Брендбук за 7 дней</a></p><p><a href="uslugi-site.html">Сайт под ключ</a></p><p><a href="uslugi-avito.html">Авито под ключ</a></p></div>
+      <div><h4>Связь (письменно)</h4><p>Telegram</p><p>ВКонтакте</p><p>MAX</p></div>
+    </div>
+    <div class="foot-bt"><span>© 2026 Команда KLIQ · КЛИК</span><span>Отвечаем письменно в мессенджере</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var hdr=document.getElementById('hdr');
+  var ddb=hdr.querySelector('.dd-b');
+  var brg=hdr.querySelector('.burger');
+  ddb.addEventListener('click',function(){var on=hdr.classList.toggle('dd-open');hdr.classList.remove('mob-open');ddb.setAttribute('aria-expanded',on?'true':'false');});
+  brg.addEventListener('click',function(){var on=hdr.classList.toggle('mob-open');hdr.classList.remove('dd-open');brg.setAttribute('aria-expanded',on?'true':'false');});
+  document.addEventListener('click',function(e){if(!hdr.contains(e.target)){hdr.classList.remove('dd-open','mob-open');ddb.setAttribute('aria-expanded','false');brg.setAttribute('aria-expanded','false');}});
+})();
+</script>
+<script>
+
+(function(){
+  'use strict';
+  
+function fmt(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');}
+function drawVolumeChart(canvas, tipEl, cfg){
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  var rect=canvas.getBoundingClientRect();
+  var W=Math.max(260,Math.round(rect.width)), H=Math.max(180,Math.round(rect.height));
+  if(canvas.width!==W*dpr||canvas.height!==H*dpr){canvas.width=W*dpr;canvas.height=H*dpr;}
+  var ctx=canvas.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,W,H);
+
+  var padL=44, padR=18, padT=20, padB=30;
+  var cw=W-padL-padR, ch=H-padT-padB;
+  var labels=cfg.labels||['1 мес','2 мес','3 мес','4 мес','5 мес','6 мес'];
+  var s1=cfg.primary; // orange series
+  var s2=cfg.secondary||null; // optional dashed gray/blue series
+  var maxV=Math.max.apply(null, s1.concat(s2||[0]))*1.14||10;
+
+  // grid
+  ctx.strokeStyle='rgba(13,13,13,.08)';
+  ctx.lineWidth=1;
+  ctx.font='600 11px Inter, sans-serif';
+  ctx.fillStyle='#5E626B';
+  for(var g=0;g<=4;g++){
+    var y=padT+ch*(1-g/4);
+    ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(W-padR,y);ctx.stroke();
+    ctx.textAlign='right';ctx.textBaseline='middle';
+    ctx.fillText(fmt(Math.round(maxV*g/4)), padL-7, y);
+  }
+  function xAt(i){return padL + (cw*(i/(labels.length-1)));}
+  function yAt(v){return padT + ch*(1 - v/maxV);}
+
+  // x labels
+  ctx.textAlign='center';ctx.textBaseline='top';ctx.fillStyle='#5E626B';
+  labels.forEach(function(lb,i){ctx.fillText(lb, xAt(i), H-padB+8);});
+
+  // secondary series (dashed)
+  if(s2){
+    ctx.save();
+    ctx.strokeStyle='#6E7C99';ctx.lineWidth=2.4;ctx.setLineDash([6,5]);
+    ctx.beginPath();
+    s2.forEach(function(v,i){if(i===0)ctx.moveTo(xAt(i),yAt(v));else ctx.lineTo(xAt(i),yAt(v));});
+    ctx.stroke();ctx.restore();
+    s2.forEach(function(v,i){
+      ctx.beginPath();ctx.arc(xAt(i),yAt(v),3.5,0,Math.PI*2);ctx.fillStyle='#6E7C99';ctx.fill();
+    });
+  }
+
+  // primary area fill
+  var grad=ctx.createLinearGradient(0,padT,0,padT+ch);
+  grad.addColorStop(0,'rgba(255,77,0,.22)');grad.addColorStop(1,'rgba(255,77,0,.01)');
+  ctx.beginPath();
+  s1.forEach(function(v,i){if(i===0)ctx.moveTo(xAt(i),yAt(v));else ctx.lineTo(xAt(i),yAt(v));});
+  ctx.lineTo(xAt(s1.length-1),padT+ch);ctx.lineTo(xAt(0),padT+ch);ctx.closePath();
+  ctx.fillStyle=grad;ctx.fill();
+
+  // primary line
+  ctx.strokeStyle='#FF4D00';ctx.lineWidth=3.2;ctx.lineJoin='round';ctx.lineCap='round';
+  ctx.beginPath();
+  s1.forEach(function(v,i){if(i===0)ctx.moveTo(xAt(i),yAt(v));else ctx.lineTo(xAt(i),yAt(v));});
+  ctx.stroke();
+
+  // points
+  var hi=cfg.hoverIdx;
+  s1.forEach(function(v,i){
+    var r=i===hi?6.5:4.2;
+    ctx.beginPath();ctx.arc(xAt(i),yAt(v),r,0,Math.PI*2);
+    ctx.fillStyle='#fff';ctx.fill();
+    ctx.lineWidth=2.6;ctx.strokeStyle='#FF4D00';ctx.stroke();
+  });
+
+  if(hi>=0 && hi<labels.length && tipEl){
+    var tx=xAt(hi);
+    ctx.save();ctx.strokeStyle='rgba(255,77,0,.35)';ctx.lineWidth=1.2;ctx.setLineDash([3,3]);
+    ctx.beginPath();ctx.moveTo(tx,padT);ctx.lineTo(tx,padT+ch);ctx.stroke();ctx.restore();
+    var html='<b>'+labels[hi]+'</b><br><span style="color:#E04400;font-weight:700">'+cfg.label1+': '+fmt(s1[hi])+' '+cfg.unit+'</span>';
+    if(s2) html+='<br><span style="color:#5E626B">'+cfg.label2+': '+fmt(s2[hi])+' '+cfg.unit+'</span>';
+    tipEl.innerHTML=html;
+    tipEl.style.left=Math.max(110,Math.min(W-110,tx))+'px';
+    tipEl.classList.add('is-show');
+  } else if(tipEl){
+    tipEl.classList.remove('is-show');
+  }
+}
+
+  var TIERS=[
+    {name:'Старт',price:39400,art:4,pages:6,inc:['4 экспертные статьи под поиск','Доработка 6 страниц сайта','Техническая проверка индексации','Сбор семантики по Wordstat','Метатеги, заголовки, структура','Еженедельный отчёт']},
+    {name:'Рост',price:49200,art:8,pages:12,inc:['8 экспертных статей в блог сайта','Доработка 12 коммерческих страниц','Контроль sitemap, robots.txt, llms.txt','Перелинковка и коммерческие блоки','Анализ выдачи по вашим услугам','Еженедельный отчёт по Метрике']},
+    {name:'Максимум',price:68600,art:14,pages:20,inc:['14 экспертных статей каждый месяц','Доработка 20 страниц и разделов','Полный техконтроль и чистка ошибок','Контент под ответы поиска и Алисы','Расширение структуры под новые запросы','Еженедельный отчёт и план работ']}
+  ];
+  var st={idx:1,setup:false,hover:-1};
+  var rng=document.getElementById('sRange'), marks=document.querySelectorAll('#sMarks button');
+  var setupBtn=document.getElementById('sSetupBtn');
+  var canvas=document.getElementById('sChart'), tip=document.getElementById('sTip');
+
+  function render(){
+    var t=TIERS[st.idx];
+    var perMo=t.art+t.pages;
+    var s1=[], s2=[];
+    for(var m=1;m<=6;m++){s1.push(perMo*m); s2.push(Math.round(perMo*0.35*m));}
+    rng.style.setProperty('--pct',(st.idx*50)+'%');
+    document.getElementById('sTierName').textContent=t.name;
+    document.getElementById('sTotalNum').textContent=perMo;
+    document.getElementById('sPace').textContent=t.art+' статей + '+t.pages+' страниц';
+    document.getElementById('sOptHint').textContent=st.setup?'Добавлено (+9 600 ₽ разово)':'Опционально';
+    setupBtn.classList.toggle('is-on',st.setup);
+    setupBtn.setAttribute('aria-pressed',st.setup?'true':'false');
+    var shownPrice=t.price + (st.setup?9600:0);
+    document.getElementById('sPrice').textContent=fmt(shownPrice);
+    document.getElementById('sMeta').textContent='Входит: '+t.art+' статей + '+t.pages+' страниц'+(st.setup?' + настройка кабинетов в 1-й мес':'');
+    document.getElementById('sSub').textContent=st.setup?'Со 2-го месяца: '+fmt(t.price)+' ₽/мес · 4 отчёта в месяц':'Точная смета по договору · 4 отчёта в месяц';
+    document.getElementById('sKpiTotal').textContent=fmt(perMo*6);
+    document.getElementById('sKpiBreak').textContent=(t.art*6)+' статей + '+(t.pages*6)+' страниц';
+    marks.forEach(function(b,i){b.classList.toggle('is-on',i===st.idx);});
+    document.getElementById('sInc').innerHTML=t.inc.map(function(x){return '<li><span class="inc-ck">✓</span><span>'+x+'</span></li>';}).join('');
+    drawVolumeChart(canvas,tip,{primary:s1,secondary:s2,label1:'KLIQ (статьи + страницы)',label2:'Разовые правки',unit:'ед.',hoverIdx:st.hover});
+  }
+  rng.addEventListener('input',function(){st.idx=+rng.value;render();});
+  marks.forEach(function(b){b.addEventListener('click',function(){st.idx=+b.dataset.i;rng.value=st.idx;render();});});
+  setupBtn.addEventListener('click',function(){st.setup=!st.setup;render();});
+  canvas.addEventListener('mousemove',function(e){
+    var r=canvas.getBoundingClientRect();
+    st.hover=Math.max(0,Math.min(5,Math.round(((e.clientX-r.left-44)/(r.width-62))*5)));render();
+  });
+  canvas.addEventListener('mouseleave',function(){st.hover=-1;render();});
+  window.addEventListener('resize',render);
+  render();
+})();
+
+</script>
+</body>
+</html>

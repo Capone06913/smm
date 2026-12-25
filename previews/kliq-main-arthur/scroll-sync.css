@@ -1,9 +1,12 @@
 /* ==========================================================================
-   KLIQ V13 · UNIFIED 1-SCREEN STICKY + SINGLE CONTINUOUS LIVING RIBBON
-   Desktop (>=980px): every content section is a scroll track with a
-   100svh - var(--hdr) sticky stage and generous safe padding (>=60px top,
-   >=64px sides, >=26px bottom) so the single kliq-lenta.js ribbon NEVER
-   touches any heading, text, or card.
+   KLIQ V14 · FULL-SCALE HERO + UNIFIED 1-SCREEN STICKY + 52PX LIVING RIBBON
+   Desktop (>=980px):
+   - Hero keeps full 100svh - var(--hdr) height with generous vertical rhythm
+     and commanding CTA placement (no bottom compression, no squeezed button).
+   - Every content section is a 100svh - var(--hdr) sticky stage with safe
+     padding (>=64px top, >=70px sides, >=62px bottom) so the native 52px
+     (hw=26) single continuous kliq-lenta.js ribbon NEVER touches any text,
+     heading, button, or card on 1440x900 or 1280x800.
    ========================================================================== */
 @media (min-width: 980px) {
   html, body.home { overflow-x: clip !important; }
@@ -15,10 +18,46 @@
     border-bottom: 0 !important;
   }
 
-  /* Hero safe bottom breathing room */
+  /* 0. HERO — full-size, spacious, balanced CTA placement (no bottom squeeze) */
   body.home .hero {
-    padding-bottom: calc(36px / var(--z, 1)) !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
     box-sizing: border-box !important;
+  }
+  body.home .hero-in {
+    padding: clamp(16px, 2.4vh, 32px) 32px !important;
+  }
+  body.home .hero .brand {
+    padding: clamp(8px, 1.1vh, 13px) clamp(16px, 1.8vw, 24px) !important;
+  }
+  body.home .hero .title {
+    margin-top: clamp(14px, 2vh, 24px) !important;
+  }
+  body.home .hero .t1 {
+    font-size: clamp(50px, 8vh, 88px) !important;
+  }
+  body.home .hero .t2 {
+    font-size: clamp(34px, 5.5vh, 62px) !important;
+  }
+  body.home .hero .t3 {
+    font-size: clamp(58px, 9.5vh, 106px) !important;
+  }
+  body.home .hero .lead {
+    margin: clamp(18px, 2.4vh, 28px) auto 0 !important;
+    font-size: clamp(18px, 2.2vh, 24px) !important;
+    line-height: 1.4 !important;
+    max-width: 35em !important;
+  }
+  body.home .hero .cta {
+    margin-top: clamp(20px, 2.8vh, 34px) !important;
+  }
+  body.home .hero .cta .btn {
+    padding: clamp(16px, 2vh, 22px) 34px !important;
+    font-size: clamp(17px, 2vh, 21px) !important;
+  }
+  body.home .hero .note-s {
+    margin-top: clamp(10px, 1.4vh, 16px) !important;
+    font-size: clamp(13.5px, 1.5vh, 16px) !important;
   }
 
   /* Hide stock photo "заглушка" badge on team photo */
@@ -39,7 +78,7 @@
     top: var(--hdr) !important;
     height: calc(100svh - var(--hdr)) !important;
     max-height: calc(100svh - var(--hdr)) !important;
-    padding: 62px 68px 28px !important;
+    padding: 64px 70px 62px !important;
     box-sizing: border-box !important;
   }
 
@@ -59,7 +98,7 @@
     max-height: calc(100svh - var(--hdr)) !important;
     display: grid !important;
     align-content: center !important;
-    padding: 62px 68px 28px !important;
+    padding: 64px 70px 62px !important;
     box-sizing: border-box !important;
   }
 
@@ -76,7 +115,7 @@
     top: calc(var(--hdr) / var(--z, 1)) !important;
     height: calc((100svh - var(--hdr)) / var(--z, 1)) !important;
     max-height: calc((100svh - var(--hdr)) / var(--z, 1)) !important;
-    padding: calc(62px / var(--z, 1)) calc(68px / var(--z, 1)) calc(28px / var(--z, 1)) !important;
+    padding: calc(64px / var(--z, 1)) calc(70px / var(--z, 1)) calc(62px / var(--z, 1)) !important;
     box-sizing: border-box !important;
   }
 
@@ -96,7 +135,7 @@
     display: flex !important;
     flex-direction: column !important;
     justify-content: center !important;
-    padding: calc(62px / var(--z, 1)) calc(68px / var(--z, 1)) calc(28px / var(--z, 1)) !important;
+    padding: calc(64px / var(--z, 1)) calc(70px / var(--z, 1)) calc(62px / var(--z, 1)) !important;
     box-sizing: border-box !important;
   }
 
@@ -117,16 +156,16 @@
     display: flex !important;
     flex-direction: column !important;
     justify-content: center !important;
-    padding: calc(60px / var(--z, 1)) calc(68px / var(--z, 1)) calc(32px / var(--z, 1)) !important;
+    padding: calc(64px / var(--z, 1)) calc(70px / var(--z, 1)) calc(62px / var(--z, 1)) !important;
     box-sizing: border-box !important;
   }
   body.home > section#about.sec .tm-ph {
     flex: 0 0 auto !important;
-    height: calc((100svh - var(--hdr) - 290px) / var(--z, 1)) !important;
-    max-height: calc((100svh - var(--hdr) - 290px) / var(--z, 1)) !important;
+    height: calc((100svh - var(--hdr) - 320px) / var(--z, 1)) !important;
+    max-height: calc((100svh - var(--hdr) - 320px) / var(--z, 1)) !important;
   }
   body.home > section#about.sec .tm-pl {
-    margin-top: -24px !important;
+    margin-top: -20px !important;
   }
 
   /* 6. #offer ("Услуги и цены", 8 services, zoomed) — 1 screen sticky + 560px runway */
@@ -151,7 +190,7 @@
     display: flex !important;
     flex-direction: column !important;
     justify-content: center !important;
-    padding: calc(60px / var(--z, 1)) calc(68px / var(--z, 1)) calc(26px / var(--z, 1)) !important;
+    padding: calc(64px / var(--z, 1)) calc(70px / var(--z, 1)) calc(62px / var(--z, 1)) !important;
     box-sizing: border-box !important;
   }
   body.home > section#offer.v7-v1 .v7-hd {
@@ -159,21 +198,21 @@
     flex-shrink: 0;
   }
   body.home > section#offer.v7-v1 .v7-hd .h2 {
-    font-size: clamp(20px, 2vw, 28px) !important;
+    font-size: clamp(19px, 1.9vw, 26px) !important;
     margin-bottom: 2px !important;
   }
   body.home > section#offer.v7-v1 .v7-hd .lead {
-    font-size: 12px !important;
+    font-size: 11.5px !important;
   }
   body.home > section#offer.v7-v1 .v7-cinema {
-    gap: 14px !important;
+    gap: 12px !important;
     min-height: 0 !important;
   }
   body.home > section#offer.v7-v1 .v7-nav {
-    gap: 3.5px !important;
+    gap: 3px !important;
   }
   body.home > section#offer.v7-v1 .v7-nav-btn {
-    padding: 5.5px 9px !important;
+    padding: 4.5px 9px !important;
     border-radius: 10px !important;
     gap: 8px !important;
   }
@@ -192,42 +231,42 @@
     color: #FFFFFF !important;
   }
   body.home > section#offer.v7-v1 .v7-ic {
-    width: 22px !important;
-    height: 22px !important;
+    width: 21px !important;
+    height: 21px !important;
     border-radius: 7px !important;
-    font-size: 10.5px !important;
+    font-size: 10px !important;
   }
   body.home > section#offer.v7-v1 .v7-nav-txt b {
-    font-size: 11.5px !important;
+    font-size: 11px !important;
   }
   body.home > section#offer.v7-v1 .v7-nav-txt span {
-    font-size: 10px !important;
+    font-size: 9.5px !important;
     margin-top: 1px !important;
   }
   body.home > section#offer.v7-v1 .v7-panel .kc-sc {
-    min-height: 205px !important;
-    height: clamp(205px, calc((100svh - var(--hdr)) / var(--z, 1) - 205px), 305px) !important;
+    min-height: 185px !important;
+    height: clamp(185px, calc((100svh - var(--hdr)) / var(--z, 1) - 235px), 285px) !important;
   }
   body.home > section#offer.v7-v1 .v7-panel-bar {
-    padding: 9px 14px !important;
-    gap: 12px !important;
+    padding: 8px 13px !important;
+    gap: 10px !important;
   }
   body.home > section#offer.v7-v1 .v7-panel-copy h3 {
-    font-size: 16px !important;
+    font-size: 15px !important;
   }
   body.home > section#offer.v7-v1 .v7-panel-copy p {
-    font-size: 11.5px !important;
+    font-size: 11px !important;
   }
   body.home > section#offer.v7-v1 .kc-pr b {
-    font-size: 19px !important;
+    font-size: 18px !important;
   }
   body.home > section#offer.v7-v1 .kc-go {
-    height: 36px !important;
-    padding: 0 15px !important;
-    font-size: 12px !important;
+    height: 34px !important;
+    padding: 0 14px !important;
+    font-size: 11.5px !important;
   }
 
-  /* 7. #faq (zoomed) — 1 screen sticky + 520px runway, RESTORED 2-COLUMN GRID */
+  /* 7. #faq (zoomed) — 1 screen sticky + 520px runway, 2-COLUMN GRID, 0px overlap */
   body.home > section#faq.sec {
     margin-top: 0 !important;
     position: relative !important;
@@ -247,26 +286,26 @@
     grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr) !important;
     grid-template-rows: 1fr auto auto 1fr !important;
     grid-template-areas: ". qs" "hd qs" "cta qs" ". qs" !important;
-    column-gap: clamp(20px, 3.2vw, 48px) !important;
+    column-gap: clamp(20px, 3vw, 44px) !important;
     align-items: center !important;
-    padding: calc(64px / var(--z, 1)) calc(68px / var(--z, 1)) calc(28px / var(--z, 1)) !important;
+    padding: calc(64px / var(--z, 1)) calc(70px / var(--z, 1)) calc(62px / var(--z, 1)) !important;
     box-sizing: border-box !important;
   }
   body.home > section#faq.sec .fq-cta {
-    margin-top: clamp(12px, 2vh, 22px) !important;
-    padding: 15px 18px 16px !important;
+    margin-top: clamp(10px, 1.5vh, 18px) !important;
+    padding: 13px 16px 14px !important;
   }
   body.home > section#faq.sec .fq-r {
-    gap: clamp(6px, 1vh, 10px) !important;
+    gap: clamp(5px, 0.8vh, 8px) !important;
   }
   body.home > section#faq.sec .fq-q {
-    padding: 8px 12px 8px 9px !important;
-    font-size: clamp(13.5px, 1.7vh, 16px) !important;
+    padding: 7px 11px 7px 9px !important;
+    font-size: clamp(12.5px, 1.5vh, 15px) !important;
   }
   body.home > section#faq.sec .fq-a {
-    margin-top: 7px !important;
-    padding: 8px 12px !important;
-    font-size: clamp(13px, 1.6vh, 14.5px) !important;
+    margin-top: 6px !important;
+    padding: 7px 11px !important;
+    font-size: clamp(12px, 1.45vh, 14px) !important;
   }
 
   /* 8. #lead (zoomed) — 1 screen sticky + 420px runway */
@@ -285,7 +324,13 @@
     display: flex !important;
     flex-direction: column !important;
     justify-content: center !important;
-    padding: calc(62px / var(--z, 1)) calc(68px / var(--z, 1)) calc(28px / var(--z, 1)) !important;
+    padding: calc(64px / var(--z, 1)) calc(70px / var(--z, 1)) calc(62px / var(--z, 1)) !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 9. footer — safe padding around 52px ribbon */
+  body.home > footer.foot > .wrap {
+    padding: calc(64px / var(--z, 1)) calc(70px / var(--z, 1)) calc(62px / var(--z, 1)) !important;
     box-sizing: border-box !important;
   }
 }

@@ -1,8 +1,7 @@
-/* KLIQ · Лента (kliq-lenta.js). Подключать на месте snake.css: тогда порядок стилей страницы тот же и липкие сцены остаются липкими.
-   Содержимое секций поднимается над нижним слоем ленты; если у секций другие обёртки, добавьте их в первое правило. */
+/* KLIQ · Лента (kliq-lenta.js V13). Одна цельная живая лента вдоль всех секций главной. */
 body.kl-lenta > section > .wrap, body.kl-lenta .hero-in, body.kl-lenta > .band, body.kl-lenta > footer{position:relative;z-index:2}
 
 .kl-lenta-cv{position:fixed;left:0;top:0;pointer-events:none;display:block}
-.kl-lenta-back{z-index:1}
-.kl-lenta-front{z-index:3}
+.kl-lenta-back{z-index:15}
+.kl-lenta-front{z-index:16}
 body.kl-lenta a.kl-lenta-hit{color:#FF5B02;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;transition:color .2s}

@@ -232,19 +232,14 @@
       var mL = Infinity, mR = Infinity;
       for(i = 0; i < list.length; i++){ side.push((i + bestP) % 2); if(i){ if(side[i]) mR = Math.min(mR, VW - C[i].r); else mL = Math.min(mL, C[i].l); } }
       if(!isFinite(mL)) mL = mR; if(!isFinite(mR)) mR = mL;
-      hw = Math.max(12, Math.min(26, Math.min(mL, mR)/2 - g - 4));
+      hw = Math.max(12, Math.min(19, Math.min(mL, mR)/2 - g - 4));
       xs = [mL/2, VW - mR/2];
       roomS = [Math.max(0, mL/2 - hw - g), Math.max(0, mR/2 - hw - g)];
     }
     fs = narrow ? Math.round(hw*1.42*2)/2 : Math.round(hw*0.72);
     // если что-то из секции (рамка, подсказка, декор) заходит в полосу ленты, на вертикали рядом с ней текста нет
-    list.forEach(function(sec, i){
-      var x0 = xs[side[i]] - hw + 1, x1 = xs[side[i]] + hw - 1;
-      secs[i].busy = [].some.call(sec.querySelectorAll('*'), function(e){
-        var r = e.getBoundingClientRect();
-        return r.width > 0 && r.height > 0 && r.width < VW*0.9 && r.right > x0 && r.left < x1;
-      });
-    });
+    // V13: надписи всегда отображаются на всех вертикальных и горизонтальных участках
+    list.forEach(function(sec, i){ secs[i].busy = false; });
 
     var addCross = function(j, yMin){
       var a = C[j], b = C[j+1] || (ft ? content(ft) : null);
@@ -281,7 +276,7 @@
         if(j === 0) P.push({x: to ? -40 : VW + 40, y: c.y});
         else P.push({x: xs[from], y: c.y, r: f1.r});
         P.push({x: xs[to], y: c.y, r: f2.r});
-        c.room = Math.max(0, Math.min(36, c.y - c.lo - hw - g - f1.depth, c.hi - c.y - hw - g - f2.depth));
+        c.room = Math.max(0, Math.min(10, c.y - c.lo - hw - g - f1.depth, c.hi - c.y - hw - g - f2.depth));
       }
     }
     if(link) fi = footInfo(ft, link);
@@ -398,7 +393,7 @@
     var ls = fs*0.08, cache = {};
     var cw = function(ch){ return cache[ch] != null ? cache[ch] : (cache[ch] = mc.measureText(ch).width + ls); };
     var stop = CUR && tags.k0 != null ? tags.k0 - Math.round(hw*1.5/STEP) : N - 1;
-    var edge = narrow ? 6 : 16, hTop = fs*0.42, gapU = fs*2.2, pad = fs*0.6;
+    var edge = narrow ? 4 : Math.min(10, Math.max(4, hw*0.4)), hTop = fs*0.42, gapU = fs*1.85, pad = fs*0.5;
     var cls = function(n){
       if(n > stop || W[n] < 0.95 || X[n] < edge || X[n] > VW - edge) return 0;
       if(HZ[n] < 0.5 && secs[SEC[n]].busy) return 0;
@@ -422,15 +417,23 @@
       }
       var slot = {a: a, b: b, f: k === 2, T: T, len: acc, units: [], slack: 0, ph: (slots.length*0.37) % 1};
       // целые фразы по теме секции; у ленты, идущей влево, текст раскладывается от конца, чтобы читался слева направо
-      var p = pad, end = acc - pad, rsv = Math.min(fs*3, (end - p)*0.15), prev = null;
+      var p = pad, end = acc - pad, rsv = Math.min(fs*1.0, (end - p)*0.06), prev = null;
       while(true){
         var tPos = p, sIdx = sAt(slot, slot.f ? acc - tPos : tPos), sec = secs[SEC[Math.round(sIdx/STEP)]];
         var pick = null, pw = 0;
-        for(var o = 0; o < sec.ph.length; o++){
-          var str = sec.ph[(sec.k + o) % sec.ph.length], wd = 0;
-          for(var q = 0; q < str.length; q++) wd += cw(str[q]);
-          wd -= ls;
-          if(str !== prev && p + wd <= end - rsv){ pick = str; pw = wd; sec.k = (sec.k + o + 1) % sec.ph.length; break; }
+        for(var pass = 0; pass < 2 && !pick; pass++){
+          for(var o = 0; o < sec.ph.length; o++){
+            var str = sec.ph[(sec.k + o) % sec.ph.length], wd = 0;
+            for(var q = 0; q < str.length; q++) wd += cw(str[q]);
+            wd -= ls;
+            if((pass === 1 || str !== prev) && p + wd <= end - rsv){ pick = str; pw = wd; sec.k = (sec.k + o + 1) % sec.ph.length; break; }
+          }
+        }
+        if(!pick && !slot.units.length){
+          var fb = 'KLIQ', fbw = 0;
+          for(var qf = 0; qf < fb.length; qf++) fbw += cw(fb[qf]);
+          fbw -= ls;
+          if(p + fbw <= end){ pick = fb; pw = fbw; }
         }
         if(!pick) break;
         var u = {off: p, w: pw, g: [], o: slot.units.length}, x0 = 0;
@@ -825,6 +828,6 @@
   window.addEventListener('load', rebuildSoon);
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(rebuildSoon);
   window.addEventListener('scroll', kick, {passive: true});
-  window.KliqLenta = {rebuild: build, debug: function(){ var hi = Math.min(N-1, Math.max(0, Math.floor(head/STEP))); var minX = Infinity, maxX = -Infinity; for(var i=0;i<=hi;i++){ if(Y[i]>=scrollY && Y[i]<=scrollY+VH){ minX=Math.min(minX,X[i]-hw); maxX=Math.max(maxX,X[i]+hw); } } return { head: Math.round(head), headY: Y ? Math.round(Y[hi]) : 0, minX: isFinite(minX)?Math.round(minX):null, maxX: isFinite(maxX)?Math.round(maxX):null, vw: VW, cross: cross.map(function(c, idx){ return { j: idx, seam: Math.round(c.seam || 0), y: Math.round(c.y), delta: Math.round(c.y - (c.seam || c.y)) }; }) }; }};
+  window.KliqLenta = {rebuild: build, debug: function(){ var hi = Math.min(N-1, Math.max(0, Math.floor(head/STEP))); var minX = Infinity, maxX = -Infinity; for(var i=0;i<=hi;i++){ if(Y[i]>=scrollY && Y[i]<=scrollY+VH){ minX=Math.min(minX,X[i]-hw); maxX=Math.max(maxX,X[i]+hw); } } return { head: Math.round(head), total: Math.round(TOTAL), headY: Y ? Math.round(Y[hi]) : 0, hw: Math.round(hw*10)/10, fs: fs, minX: isFinite(minX)?Math.round(minX):null, maxX: isFinite(maxX)?Math.round(maxX):null, vw: VW, vh: VH, hdr: Math.round(HDR), slotsCount: slots.length, slotsBySec: secs.map(function(s, si){ var cnt = 0, vert = 0; slots.forEach(function(sl){ var mid = (sl.a + sl.b) >> 1; if(SEC[mid] === si){ cnt += sl.units.length; if(HZ[mid] < 0.5) vert += sl.units.length; } }); return { si: si, units: cnt, vertUnits: vert }; }), cross: cross.map(function(c, idx){ return { j: idx, seam: Math.round(c.seam || 0), y: Math.round(c.y), top: Math.round(c.y - hw), bot: Math.round(c.y + hw), lo: Math.round(c.lo), hi: Math.round(c.hi), room: Math.round(c.room) }; }) }; }};
   build();
 })();

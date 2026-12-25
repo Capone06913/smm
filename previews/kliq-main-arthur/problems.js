@@ -323,8 +323,11 @@
       if(K.reduce) return 1;
       var r = sec.getBoundingClientRect();
       var hdr = parseFloat(getComputedStyle(stage).top) || 0;
-      var run = sec.offsetHeight - stage.offsetHeight;
-      var lead = Math.round(stage.offsetHeight * 0.34);
+      var run = r.height - stage.getBoundingClientRect().height;
+      if(!K.mobile()){
+        return run > 1 ? clamp((hdr - r.top) / run) : 0;
+      }
+      var lead = Math.round(stage.offsetHeight * 0.25);
       return run > 0 ? clamp((hdr + lead - r.top) / (run + lead)) : 0;
     }
     var cur = target(), raf = 0, visible = true, lastT = 0;

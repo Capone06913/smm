@@ -10,7 +10,19 @@
 
   window.KS = function(sec, o){
     var want = 0, ph = 0, HYS = 3, raf = 0, last = 0, fresh = true, rate = o.rate || 2.1;
-    var th = function(){ var t = K.mobile() ? o.tm : o.td; return typeof t === 'function' ? t(innerHeight) : t; };
+    var th = function(){
+      var t = K.mobile() ? o.tm : o.td;
+      var baseT = typeof t === 'function' ? t(innerHeight) : t;
+      if(!K.mobile()){
+        var run = sec.getBoundingClientRect().height - (innerHeight - hdr());
+        if(run > 80 && baseT && baseT.length){
+          var n = baseT.length, out = [];
+          for(var k = 0; k < n; k++) out.push(run * (0.06 + (n > 1 ? k / (n - 1) : 0) * 0.78));
+          return out;
+        }
+      }
+      return baseT;
+    };
     function visible(){ var r = sec.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }
     function target(){
       var t = th();

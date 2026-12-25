@@ -285,13 +285,13 @@
 
     // 8. МАРКЕТИНГ ПОД КЛЮЧ (820x380) — 100% СВЕТЛАЯ ТЕМА
     '3': function(){
-      return '<div class="v9-s7-grid">'
+      return '<div class="v9-s7-grid v11-mk">'
         + '  <div class="v9-s7-left">'
         + '    <div class="v7-surf v9-s7-row" data-s7-ch="0"><span class="v9-s7-ic" style="background:#EB2F06;color:#fff">Я</span><b>Яндекс Поиск</b><span class="v9-s7-cnt">+14</span></div>'
         + '    <div class="v7-surf v9-s7-row" data-s7-ch="1"><span class="v9-s7-ic" style="background:#FF5400;color:#fff">●</span><b>Яндекс Карты</b><span class="v9-s7-cnt">+11</span></div>'
         + '    <div class="v7-surf v9-s7-row" data-s7-ch="2"><span class="v9-s7-ic v9-s7-av"><i></i><i></i><i></i><i></i></span><b>Авито</b><span class="v9-s7-cnt">+18</span></div>'
         + '    <div class="v7-surf v9-s7-row" data-s7-ch="3"><span class="v9-s7-ic" style="background:#0077FF;color:#fff">VK</span><b>Соцсети</b><span class="v9-s7-cnt">+9</span></div>'
-        + '    <div class="v7-surf v9-s7-row" data-s7-ch="4"><span class="v9-s7-ic" style="background:#141413;color:#fff;font-size:9.5px">СМИ</span><b>PR в СМИ</b><span class="v9-s7-cnt">+7</span></div>'
+        + '    <div class="v7-surf v9-s7-row" data-s7-ch="4"><span class="v9-s7-ic" style="background:#16256B;color:#fff;font-size:9.5px">СМИ</span><b>PR в СМИ</b><span class="v9-s7-cnt">+7</span></div>'
         + '  </div>'
         + '  <div class="v9-s7-rails">'
         + '    <div class="v9-s7-rail" data-s7-rail="0"><i></i></div>'
@@ -301,18 +301,23 @@
         + '    <div class="v9-s7-rail" data-s7-rail="4"><i></i></div>'
         + '  </div>'
         + '  <div class="v7-surf v9-s7-hub">'
-        + '    <div class="v9-s7-hhd"><span class="v9-s7-htag">Единый поток · все каналы</span><span class="v9-s7-up">+38% за месяц</span></div>'
-        + '    <div class="v9-s7-big"><b data-s7-num>0</b><em>заявок / нед</em></div>'
-        + '    <svg class="v9-s7-svg" viewBox="0 0 340 72">'
-        + '      <defs><linearGradient id="v9g7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF5400" stop-opacity=".24"/><stop offset="100%" stop-color="#FF5400" stop-opacity="0"/></linearGradient></defs>'
-        + '      <path d="M4 64 C56 59, 98 48, 152 38 C206 28, 258 15, 332 6 L332 72 L4 72 Z" fill="url(#v9g7)"/>'
-        + '      <path class="v9-s7-path" data-s7-path d="M4 64 C56 59, 98 48, 152 38 C206 28, 258 15, 332 6"/>'
-        + '      <circle cx="332" cy="6" r="4.5" fill="#FF5400" stroke="#fff" stroke-width="2.2"/>'
+        + '    <div class="v9-s7-hhd"><span class="v9-s7-htag">Единый поток · все каналы</span><span class="v9-s7-up" data-s7-pct>+38% за месяц</span></div>'
+        + '    <div class="v9-s7-big"><b data-s7-num>14</b><em>заявок / нед</em></div>'
+        + '    <svg class="v9-s7-svg" viewBox="0 0 340 76">'
+        + '      <defs>'
+        + '        <linearGradient id="v11mkGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF5B02" stop-opacity=".28"/><stop offset="100%" stop-color="#FF5B02" stop-opacity=".02"/></linearGradient>'
+        + '      </defs>'
+        + '      <line x1="4" y1="68" x2="334" y2="68" stroke="rgba(20,20,19,.08)" stroke-width="1"/>'
+        + '      <line x1="4" y1="38" x2="334" y2="38" stroke="rgba(20,20,19,.06)" stroke-width="1" stroke-dasharray="3 4"/>'
+        + '      <path data-s7-area d="M4 66 L4 74 L4 74 Z" fill="url(#v11mkGrad)"/>'
+        + '      <path class="v9-s7-path" data-s7-path d="M4 66" stroke="#FF5B02" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+        + '      <circle data-s7-dot cx="4" cy="66" r="5.5" fill="#FF5B02" stroke="#FFFFFF" stroke-width="2.5"/>'
         + '    </svg>'
-        + '    <div class="v9-s7-feed">'
-        + '      <div class="v9-s7-ev" data-s7-ev="0"><span class="v9-s7-dot" style="background:#EB2F06"></span><b>Поиск</b><em>Запись в студию</em><span>сейчас</span></div>'
-        + '      <div class="v9-s7-ev" data-s7-ev="1"><span class="v9-s7-dot" style="background:#00AAFF"></span><b>Авито</b><em>Заявка на проект</em><span>4 мин</span></div>'
-        + '      <div class="v9-s7-ev" data-s7-ev="2"><span class="v9-s7-dot" style="background:#FF5400"></span><b>Карты</b><em>Построен маршрут</em><span>9 мин</span></div>'
+        + '    <div class="v9-s7-feed" data-s7-feed>'
+        + '      <div class="v9-s7-ev" data-s7-ev="0"><span class="v9-s7-pill" style="background:#FEECE8;color:#C82300">Поиск</span><em>Запись в студию красоты</em><span>сейчас</span></div>'
+        + '      <div class="v9-s7-ev" data-s7-ev="1"><span class="v9-s7-pill" style="background:#FFF0E5;color:#D94800">Карты</span><em>Маршрут в кофейню</em><span>2 мин</span></div>'
+        + '      <div class="v9-s7-ev" data-s7-ev="2"><span class="v9-s7-pill" style="background:#E6F6FF;color:#0070B8">Авито</span><em>Заявка на дизайн интерьера</em><span>4 мин</span></div>'
+        + '      <div class="v9-s7-ev" data-s7-ev="3"><span class="v9-s7-pill" style="background:#EBF3FF;color:#0057CC">Соцсети</span><em>Запрос прайса из Telegram</em><span>6 мин</span></div>'
         + '    </div>'
         + '  </div>'
         + '</div>';
@@ -676,41 +681,90 @@
       var evs = root.querySelectorAll('[data-s7-ev]');
       var numEl = root.querySelector('[data-s7-num]');
       var path7 = root.querySelector('[data-s7-path]');
-      var p7Len = path7 ? path7.getTotalLength() : 360;
+      var area7 = root.querySelector('[data-s7-area]');
+      var dot7 = root.querySelector('[data-s7-dot]');
+      var pts7 = [[4,66],[74,56],[144,44],[216,28],[278,16],[332,8]];
+      var steps7 = [
+        { total: 14, seg: 1, ev: 0 },
+        { total: 25, seg: 2, ev: 1 },
+        { total: 43, seg: 3, ev: 2 },
+        { total: 52, seg: 4, ev: 3 },
+        { total: 59, seg: 5, ev: -1 }
+      ];
+
+      function drawCurve(progressSeg){
+        var s = Math.max(0, Math.min(5, progressSeg));
+        var whole = Math.floor(s);
+        var rem = s - whole;
+        var coords = [];
+        for(var i = 0; i <= whole && i < pts7.length; i++) coords.push(pts7[i]);
+        var lastPt = pts7[Math.min(whole, pts7.length - 1)];
+        if(rem > 0.001 && whole < pts7.length - 1){
+          var a = pts7[whole], b = pts7[whole + 1];
+          lastPt = [a[0] + (b[0] - a[0]) * rem, a[1] + (b[1] - a[1]) * rem];
+          coords.push(lastPt);
+        }
+        var dLine = coords.map(function(pt, i){ return (i === 0 ? 'M' : 'L') + pt[0].toFixed(1) + ' ' + pt[1].toFixed(1); }).join(' ');
+        var dArea = dLine + ' L' + lastPt[0].toFixed(1) + ' 74 L4 74 Z';
+        if(path7) path7.setAttribute('d', dLine);
+        if(area7) area7.setAttribute('d', dArea);
+        if(dot7){ dot7.setAttribute('cx', lastPt[0].toFixed(1)); dot7.setAttribute('cy', lastPt[1].toFixed(1)); }
+      }
 
       function hiChannel(idx){
         for(var i = 0; i < chs.length; i++){
           chs[i].classList.toggle('is-hi', i === idx);
-          rails[i].classList.toggle('is-fire', i === idx);
+          chs[i].classList.toggle('is-done', idx >= 0 && i < idx);
+          rails[i].classList.remove('is-fire');
+          if(i === idx){
+            void rails[i].offsetWidth;
+            rails[i].classList.add('is-fire');
+          }
         }
       }
+
       function play7(){
         hiChannel(-1);
-        for(var j = 0; j < evs.length; j++) evs[j].classList.remove('is-on');
+        for(var j = 0; j < evs.length; j++){
+          evs[j].classList.remove('is-on');
+          evs[j].classList.remove('is-fresh');
+        }
         numEl.textContent = '0';
-        if(path7){ path7.style.strokeDasharray = p7Len; path7.style.strokeDashoffset = p7Len; }
+        drawCurve(0);
 
-        later(function(){
-          animVal(0, 1, 2400, function(v){
-            numEl.textContent = String(Math.round(v * 59));
-            if(path7) path7.style.strokeDashoffset = (p7Len * (1 - v)).toFixed(1);
-          });
-        }, 250);
-
-        [0, 1, 2, 3, 4].forEach(function(idx){
-          later(function(){ hiChannel(idx); }, 350 + idx * 1050);
+        var prevTotal = 0;
+        var prevSeg = 0;
+        steps7.forEach(function(st, idx){
+          var tFire = 120 + idx * 1000;
+          var tArrive = tFire + 360;
+          later(function(){ hiChannel(idx); }, tFire);
+          later(function(){
+            var fromVal = prevTotal, toVal = st.total;
+            var fromS = prevSeg, toS = st.seg;
+            prevTotal = toVal;
+            prevSeg = toS;
+            numEl.classList.remove('is-pop');
+            void numEl.offsetWidth;
+            numEl.classList.add('is-pop');
+            animVal(0, 1, 400, function(v){
+              numEl.textContent = String(Math.round(fromVal + (toVal - fromVal) * v));
+              drawCurve(fromS + (toS - fromS) * v);
+            });
+            for(var k = 0; k < evs.length; k++) evs[k].classList.remove('is-fresh');
+            if(st.ev >= 0 && evs[st.ev]) evs[st.ev].classList.add('is-on', 'is-fresh');
+          }, tArrive);
         });
-        later(function(){ evs[0].classList.add('is-on'); }, 900);
-        later(function(){ evs[1].classList.add('is-on'); }, 2050);
-        later(function(){ evs[2].classList.add('is-on'); }, 3200);
       }
 
       if(reduce){
-        hiChannel(2);
+        hiChannel(4);
         for(var k = 0; k < evs.length; k++) evs[k].classList.add('is-on');
         numEl.textContent = '59';
-        if(path7) path7.style.strokeDashoffset = '0';
-      } else { play7(); every(play7, 7200); }
+        drawCurve(5);
+      } else {
+        play7();
+        every(play7, 6600);
+      }
     }
   }
 

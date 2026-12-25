@@ -37,7 +37,7 @@
   var head = 0, vel = 0, wob = 0, wobV = 0, last = 0, raf = 0, ready = false;
   var amp = 0, ampV = 0, phase = 0, vs = 0, lastY = scrollY;
   var cross = [], lift = null, CUR = null, link = null, clickT = 0, cursorK = 0;
-  var slots = [], atlas = {}, secs = [];
+  var slots = [], atlas = {}, secs = [], secSegs = [];
 
   function smooth(e){ e = Math.max(0, Math.min(1, e)); return e*e*(3-2*e); }
   function abs(el){ var r = el.getBoundingClientRect(); return {l: r.left + scrollX, t: r.top + scrollY, r: r.right + scrollX, b: r.bottom + scrollY}; }
@@ -249,8 +249,13 @@
     var addCross = function(j, yMin){
       var a = C[j], b = C[j+1] || (ft ? content(ft) : null);
       var lo = a.b, hi = b ? b.t : a.sec.b + 80, seam = a.sec.b, y = seam;
-      var minSafe = lo + hw + g, maxSafe = hi - hw - g;
-      if(minSafe < maxSafe){ if(y < minSafe) y = minSafe; else if(y > maxSafe) y = maxSafe; }
+      if(!narrow && j < lastI){
+        /* V11: горизонтальная лента проходит сразу под шапкой внутри верхнего поля секции, никогда не обрезаясь шапкой */
+        y = seam + hw + 6;
+      } else {
+        var minSafe = lo + hw + g, maxSafe = hi - hw - g;
+        if(minSafe < maxSafe){ if(y < minSafe) y = minSafe; else if(y > maxSafe) y = maxSafe; }
+      }
       if(yMin && y < yMin) y = Math.min(yMin, hi - hw - g - 20);
       var c = {y: y, seam: seam, lo: lo, hi: hi, room: 0};
       cross.push(c);
@@ -304,6 +309,20 @@
     } else P.push({x: narrow ? VW + 40 : xs[1 - sl], y: cF.y});
 
     var tags = resample(rounded(P, R0));
+    secSegs = [];
+    if(!narrow){
+      for(var si2 = 1; si2 <= lastI; si2++){
+        var yS0 = cross[si2 - 1] ? (cross[si2 - 1].y + hw + 10) : secs[si2].t;
+        var yS1 = cross[si2] ? (cross[si2].y - hw - 10) : (secs[si2].b - hw);
+        if(yS1 < yS0) yS1 = yS0;
+        secSegs.push({
+          t: secs[si2].t,
+          b: secs[si2].b,
+          s0: idxAtY(yS0) * STEP,
+          s1: idxAtY(yS1) * STEP
+        });
+      }
+    }
     for(var n = 0; n < N; n++){
       var hz = smooth((Math.abs(NY[n]) - 0.55)/0.4);
       HZ[n] = hz; W[n] = 1;
@@ -467,6 +486,33 @@
   }
 
   function target(){
+    if(!narrow && secSegs.length){
+      var sy = scrollY;
+      var firstIn = Math.max(1, secSegs[0].t - HDR);
+      if(sy <= firstIn){
+        return Math.max(0, Math.min(1, sy / firstIn)) * secSegs[0].s0;
+      }
+      for(var i = 0; i < secSegs.length; i++){
+        var seg = secSegs[i];
+        var yIn = seg.t - HDR;
+        var yOut = Math.max(yIn + 1, seg.b - VH);
+        if(sy <= yOut){
+          var p = Math.max(0, Math.min(1, (sy - yIn) / (yOut - yIn)));
+          return seg.s0 + p * (seg.s1 - seg.s0);
+        }
+        if(i < secSegs.length - 1){
+          var nextIn = secSegs[i + 1].t - HDR;
+          if(sy < nextIn){
+            var q = Math.max(0, Math.min(1, (sy - yOut) / Math.max(1, nextIn - yOut)));
+            return seg.s1 + q * (secSegs[i + 1].s0 - seg.s1);
+          }
+        }
+      }
+      var lastSeg = secSegs[secSegs.length - 1];
+      var lastOut = Math.max(lastSeg.t - HDR + 1, lastSeg.b - VH);
+      var qEnd = Math.max(0, Math.min(1, (sy - lastOut) / Math.max(1, maxS - lastOut)));
+      return lastSeg.s1 + smooth(qEnd) * (TOTAL - lastSeg.s1);
+    }
     var y = scrollY + VH*LINE;
     var c = Math.max(0, Math.min(HS.length - 1, (y + VH*0.1 - HS0)/HSSTEP)), c0 = Math.floor(c), c1 = Math.min(HS.length - 1, c0 + 1);
     var hs = HS[c0] + (HS[c1] - HS[c0])*(c - c0);

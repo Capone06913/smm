@@ -57,7 +57,16 @@
   function hdr(){ return parseFloat(getComputedStyle(document.body).getPropertyValue('--hdr')) || 0; }
   function target(){
     if(K.reduce) return N;
-    var th = K.mobile() ? T_M : T_D, y = hdr() - sec.getBoundingClientRect().top, w = want;
+    var rect = sec.getBoundingClientRect(), h0 = hdr();
+    var run = rect.height - (innerHeight - h0);
+    var th;
+    if(!K.mobile() && run > 80){
+      th = [];
+      for(var k = 0; k < N; k++) th.push(run * (0.08 + (N > 1 ? k / (N - 1) : 0) * 0.76));
+    } else {
+      th = K.mobile() ? T_M : T_D;
+    }
+    var y = h0 - rect.top, w = want;
     while(w < N && y > th[w] + HYS) w++;
     while(w > 0 && y < th[w - 1] - HYS) w--;
     return w;

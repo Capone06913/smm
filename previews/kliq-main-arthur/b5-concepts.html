@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="assets/cursor.svg" type="image/svg+xml">
-<title>KLIQ · 3 визуальных концепта 5-го блока «Почему такой сервис делаем только мы»</title>
+<title>KLIQ · Доработанные концепты 5-го блока: Журнальный разворот и Живой таймлайн</title>
 <style>
 @font-face{font-family:'Montserrat';src:url('assets/fonts/montserrat.woff2') format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:'Inter';src:url('assets/fonts/inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
@@ -19,17 +19,17 @@
   --ink:#121110;
   --ink-2:#3C3A36;
   --muted:#5A5651;
-  --line:rgba(18,17,16,.12);
+  --line:rgba(18,17,16,.11);
   --line-strong:rgba(18,17,16,.20);
   --or:#FF4D00;
   --or-hover:#E64500;
-  --or-soft:rgba(255,77,0,.09);
+  --or-soft:rgba(255,77,0,.10);
   --bl:#0047FF;
-  --bl-soft:rgba(0,71,255,.08);
-  --sh-1:0 2px 10px rgba(18,17,16,.05), 0 1px 2px rgba(18,17,16,.04);
+  --bl-soft:rgba(0,71,255,.09);
+  --sh-1:0 2px 10px rgba(18,17,16,.05), 0 1px 2px rgba(18,17,16,.03);
   --sh-2:0 16px 40px rgba(18,17,16,.08), 0 3px 8px rgba(18,17,16,.04);
-  --sh-3:0 28px 68px rgba(18,17,16,.11), 0 6px 16px rgba(18,17,16,.05);
-  --sh-or:0 12px 28px rgba(255,77,0,.24);
+  --sh-3:0 30px 72px rgba(18,17,16,.12), 0 6px 18px rgba(18,17,16,.05);
+  --sh-or:0 14px 32px rgba(255,77,0,.26);
   --wrap:1760px;
   --bar-h:48px;
   --ease:cubic-bezier(.22,1,.36,1);
@@ -37,21 +37,21 @@
 
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 'Inter',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-h1,h2,h3,h4{font-family:'Montserrat',system-ui,sans-serif;margin:0;letter-spacing:-.026em;color:var(--ink)}
+h1,h2,h3,h4{font-family:'Montserrat',system-ui,sans-serif;margin:0;letter-spacing:-.028em;color:var(--ink)}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 
-.wrap{width:100%;max-width:min(96vw,var(--wrap));margin:0 auto;padding:0 clamp(14px,1.8vw,32px)}
+.wrap{width:100%;max-width:min(96vw,var(--wrap));margin:0 auto;padding:0 clamp(14px,2vw,34px)}
 
 /* ==========================================================================
-   TOP COMPACT CONCEPT SWITCHER BAR (48px)
+   TOP SWITCHER BAR (48px, 2 SELECTED VARIANTS)
    ========================================================================== */
 .top-bar{
   position:fixed;
   top:0;left:0;right:0;
   height:var(--bar-h);
-  background:rgba(250,247,242,.94);
+  background:rgba(250,247,242,.95);
   backdrop-filter:blur(10px);
   border-bottom:1px solid var(--line);
   z-index:100;
@@ -62,7 +62,7 @@ img{display:block;max-width:100%}
   width:100%;
   max-width:min(96vw,var(--wrap));
   margin:0 auto;
-  padding:0 clamp(14px,1.8vw,32px);
+  padding:0 clamp(14px,2vw,34px);
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -71,7 +71,7 @@ img{display:block;max-width:100%}
 .tb-brand{
   display:flex;
   align-items:center;
-  gap:10px;
+  gap:9px;
   font:900 13px/1 'Montserrat',sans-serif;
   letter-spacing:.04em;
   text-transform:uppercase;
@@ -83,49 +83,37 @@ img{display:block;max-width:100%}
 .tb-tabs{
   display:flex;
   align-items:center;
-  gap:6px;
+  gap:8px;
 }
 .tb-tab{
   height:34px;
-  padding:0 15px;
+  padding:0 18px;
   border-radius:8px;
   font:800 12.5px/1 'Montserrat',sans-serif;
   letter-spacing:-.01em;
   color:var(--muted);
   border:1px solid transparent;
-  transition:all .22s var(--ease);
+  transition:all .24s var(--ease);
   white-space:nowrap;
 }
 .tb-tab:hover{color:var(--ink);background:var(--bg-warm)}
 .tb-tab.is-active{
   background:var(--ink);
   color:#FFFFFF;
-  box-shadow:0 4px 12px rgba(18,17,16,.16);
+  box-shadow:0 4px 14px rgba(18,17,16,.18);
 }
-.tb-tab.is-active .tb-num{color:var(--or)}
-.tb-num{margin-right:4px;font-variant-numeric:tabular-nums}
+.tb-tab.is-active .tb-dot{color:var(--or)}
 .tb-meta{
   font:700 12px/1 'Inter',sans-serif;
   color:var(--muted);
   white-space:nowrap;
 }
 
-/* Main concept canvas container */
-.stage-host{
-  padding-top:var(--bar-h);
-  min-height:100vh;
-}
-.concept-view{
-  display:none;
-  min-height:calc(100vh - var(--bar-h));
-}
-.concept-view.is-active{
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-}
+.stage-host{padding-top:var(--bar-h);min-height:100vh}
+.concept-view{display:none;min-height:calc(100vh - var(--bar-h))}
+.concept-view.is-active{display:flex;flex-direction:column;justify-content:center}
 
-/* Shared KLIQ Brand Signature Elements */
+/* Shared Brand Signatures */
 .k-frame{
   position:relative;
   display:inline-flex;
@@ -138,1045 +126,562 @@ img{display:block;max-width:100%}
   box-shadow:0 8px 24px rgba(0,71,255,.09), 0 1px 3px rgba(0,71,255,.06);
   z-index:2;
 }
-.k-frame i{
+.k-frame i,.ed-box > i{
   position:absolute;
   width:8px;height:8px;
   background:#FFFFFF;
   border:2px solid var(--bl);
   border-radius:1.5px;
   display:block;
+  z-index:5;
 }
-.k-frame i:nth-child(1){left:-5px;top:-5px}
-.k-frame i:nth-child(2){right:-5px;top:-5px}
-.k-frame i:nth-child(3){left:-5px;bottom:-5px}
-.k-frame i:nth-child(4){right:-5px;bottom:-5px}
+.k-frame i:nth-child(1),.ed-box > i:nth-child(1){left:-5px;top:-5px}
+.k-frame i:nth-child(2),.ed-box > i:nth-child(2){right:-5px;top:-5px}
+.k-frame i:nth-child(3),.ed-box > i:nth-child(3){left:-5px;bottom:-5px}
+.k-frame i:nth-child(4),.ed-box > i:nth-child(4){right:-5px;bottom:-5px}
 
 .k-tilt{
   display:inline-flex;
   align-items:center;
   background:var(--or);
   color:#FFFFFF;
-  font:900 .78em/1 'Montserrat',sans-serif;
-  padding:6px 14px 7px;
-  border:1.5px solid rgba(18,17,16,.15);
+  font:900 12px/1 'Montserrat',sans-serif;
+  letter-spacing:.03em;
+  padding:6px 12px;
   border-radius:3px;
-  transform:translateY(-2px) rotate(.9deg);
-  box-shadow:0 3px 0 rgba(18,17,16,.14), 0 10px 22px rgba(255,77,0,.22);
+  transform:rotate(.9deg);
+  box-shadow:0 3px 0 rgba(18,17,16,.14), 0 8px 18px rgba(255,77,0,.22);
 }
 
 .k-btn{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:9px;
+  gap:10px;
   background:var(--or);
   color:#FFFFFF;
   font:800 14.5px/1 'Montserrat',sans-serif;
-  padding:15px 24px;
+  padding:15px 26px;
   border-radius:10px;
   box-shadow:var(--sh-or);
   transition:transform .24s var(--ease), background .2s ease, box-shadow .24s var(--ease);
   white-space:nowrap;
 }
-.k-btn:hover{background:var(--or-hover);transform:translateY(-2px);box-shadow:0 16px 34px rgba(255,77,0,.30)}
+.k-btn:hover{background:var(--or-hover);transform:translateY(-2px);box-shadow:0 18px 38px rgba(255,77,0,.32)}
 .k-btn .arr{transition:transform .24s var(--ease)}
-.k-btn:hover .arr{transform:translateX(3px)}
+.k-btn:hover .arr{transform:translateX(4px)}
 
 /* ==========================================================================
-   CONCEPT 1: LIVE STUDIO STAGE (DNA OF KLIQ V17)
-   ========================================================================== */
-#concept-1{
-  padding:clamp(18px,2.4vh,34px) 0;
-  background:var(--bg);
-}
-.c1-grid{
-  display:grid;
-  grid-template-columns:minmax(400px, .90fr) minmax(560px, 1.32fr);
-  gap:clamp(26px, 3.2vw, 56px);
-  align-items:center;
-}
-.c1-left{
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  gap:clamp(16px, 2.2vh, 26px);
-}
-.c1-h2{
-  font-weight:900;
-  font-size:clamp(30px, 2.85vw, 48px);
-  line-height:1.12;
-  letter-spacing:-.028em;
-}
-.c1-h2-line2{
-  display:flex;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-top:8px;
-}
-.c1-lead{
-  margin:12px 0 0;
-  font-size:clamp(15px, 1.05vw, 17px);
-  line-height:1.48;
-  color:var(--muted);
-  max-width:520px;
-}
-
-/* Zero-box interactive rows */
-.c1-rows{
-  display:flex;
-  flex-direction:column;
-  border-top:1px solid var(--line);
-}
-.c1-row{
-  position:relative;
-  text-align:left;
-  width:100%;
-  padding:clamp(12px, 1.65vh, 18px) 6px clamp(12px, 1.65vh, 18px) 0;
-  border-bottom:1px solid var(--line);
-  display:grid;
-  grid-template-columns:34px 1fr auto;
-  align-items:start;
-  gap:12px;
-  transition:color .24s var(--ease);
-}
-.c1-row::after{
-  content:'';
-  position:absolute;
-  left:0;bottom:-1px;
-  height:2.5px;
-  width:0;
-  background:var(--or);
-  transition:width .38s var(--ease);
-}
-.c1-row.is-active::after{width:100%}
-.c1-r-idx{
-  font:900 13px/1.6 'Montserrat',sans-serif;
-  font-variant-numeric:tabular-nums;
-  color:var(--muted);
-  transition:color .24s var(--ease);
-}
-.c1-row.is-active .c1-r-idx,
-.c1-row:hover .c1-r-idx{color:var(--or)}
-.c1-r-title{
-  display:block;
-  font:800 clamp(17px, 1.35vw, 22px)/1.2 'Montserrat',sans-serif;
-  letter-spacing:-.02em;
-  color:var(--ink-2);
-  transition:color .24s var(--ease), transform .24s var(--ease);
-}
-.c1-row.is-active .c1-r-title{color:var(--ink);transform:translateX(3px)}
-.c1-r-desc{
-  display:block;
-  margin-top:5px;
-  font:400 clamp(13.5px, .92vw, 15px)/1.42 'Inter',sans-serif;
-  color:var(--muted);
-  max-height:0;
-  opacity:0;
-  overflow:hidden;
-  transition:max-height .34s var(--ease), opacity .28s var(--ease), margin-top .28s var(--ease);
-}
-.c1-row.is-active .c1-r-desc{
-  max-height:120px;
-  opacity:1;
-}
-.c1-row:not(.is-active) .c1-r-desc{margin-top:0}
-.c1-r-tag{
-  font:800 12px/1 'Montserrat',sans-serif;
-  letter-spacing:.02em;
-  color:var(--muted);
-  padding-top:5px;
-  transition:color .24s var(--ease);
-  white-space:nowrap;
-}
-.c1-row.is-active .c1-r-tag{color:var(--bl)}
-
-.c1-foot{
-  display:flex;
-  align-items:center;
-  gap:20px;
-  flex-wrap:wrap;
-}
-.c1-foot-note{
-  font:600 13.5px/1.35 'Inter',sans-serif;
-  color:var(--muted);
-}
-.c1-foot-note b{color:var(--ink);font-weight:800}
-
-/* Right Studio Stage */
-.c1-stage{
-  position:relative;
-  background:var(--bg-warm);
-  background-image:radial-gradient(rgba(18,17,16,.11) 1px, transparent 1px);
-  background-size:20px 20px;
-  border:1px solid var(--line-strong);
-  border-radius:18px;
-  padding:clamp(18px, 2.2vh, 26px);
-  height:clamp(500px, 74vh, 690px);
-  display:flex;
-  flex-direction:column;
-  box-shadow:var(--sh-2);
-  overflow:hidden;
-}
-.c1-stage-bar{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  padding-bottom:14px;
-  margin-bottom:14px;
-  border-bottom:1px solid var(--line);
-  flex-shrink:0;
-}
-.c1-stage-label{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font:800 12.5px/1 'Montserrat',sans-serif;
-  letter-spacing:.04em;
-  text-transform:uppercase;
-  color:var(--ink);
-}
-.c1-stage-mark{
-  width:24px;height:3px;
-  background:var(--or);
-  border-radius:2px;
-}
-.c1-stage-dots{
-  display:flex;
-  align-items:center;
-  gap:6px;
-}
-.c1-sdot{
-  width:22px;height:4px;
-  border-radius:2px;
-  background:rgba(18,17,16,.14);
-  transition:all .3s var(--ease);
-}
-.c1-sdot.is-active{width:40px;background:var(--or)}
-
-.c1-scenes{
-  position:relative;
-  flex:1;
-  min-height:0;
-}
-.c1-scene{
-  position:absolute;
-  inset:0;
-  opacity:0;
-  transform:translateY(14px) scale(.985);
-  pointer-events:none;
-  transition:opacity .42s var(--ease), transform .46s var(--ease);
-  display:flex;
-  flex-direction:column;
-}
-.c1-scene.is-active{
-  opacity:1;
-  transform:translateY(0) scale(1);
-  pointer-events:auto;
-}
-
-/* Scene 1: 72-hour launch board */
-.s1-board{
-  display:grid;
-  grid-template-columns:1fr 1.18fr;
-  gap:18px;
-  height:100%;
-  min-height:0;
-}
-.s1-steps{
-  position:relative;
-  display:grid;
-  grid-template-rows:repeat(3, 1fr);
-  gap:14px;
-}
-.s1-steps::before{
-  content:'';
-  position:absolute;
-  left:24px;top:24px;bottom:24px;
-  width:2px;
-  background:linear-gradient(180deg, rgba(18,17,16,.16) 0%, var(--or) 65%, var(--bl) 100%);
-  pointer-events:none;
-}
-.s1-step{
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:14px 16px;
-  box-shadow:var(--sh-1);
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  gap:6px;
-  position:relative;
-  z-index:1;
-}
-.s1-step.is-focus{
-  border:2px solid var(--bl);
-  box-shadow:0 12px 28px rgba(0,71,255,.11);
-}
-.s1-step-hd{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  font:800 12px/1 'Montserrat',sans-serif;
-  text-transform:uppercase;
-  letter-spacing:.04em;
-  color:var(--muted);
-}
-.s1-step.is-focus .s1-step-hd{color:var(--bl)}
-.s1-step-t{
-  font:800 16px/1.2 'Montserrat',sans-serif;
-  color:var(--ink);
-}
-.s1-step-p{
-  font:400 13px/1.4 'Inter',sans-serif;
-  color:var(--muted);
-  margin:0;
-}
-.s1-step-stat{
-  font:800 11.5px/1 'Montserrat',sans-serif;
-  color:var(--or);
-}
-
-.s1-preview{
-  position:relative;
-  background:var(--surface);
-  border:2px solid var(--bl);
-  border-radius:14px;
-  padding:14px;
-  box-shadow:var(--sh-3);
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-}
-.s1-preview .c-dot{
-  position:absolute;
-  width:9px;height:9px;
-  background:#fff;
-  border:2px solid var(--bl);
-  border-radius:1.5px;
-}
-.s1-preview .c-dot:nth-child(1){left:-5.5px;top:-5.5px}
-.s1-preview .c-dot:nth-child(2){right:-5.5px;top:-5.5px}
-.s1-preview .c-dot:nth-child(3){left:-5.5px;bottom:-5.5px}
-.s1-preview .c-dot:nth-child(4){right:-5.5px;bottom:-5.5px}
-.s1-pv-top{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-}
-.s1-pv-brand{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  font:800 13px/1.1 'Montserrat',sans-serif;
-}
-.s1-pv-logos{display:flex;align-items:center;gap:6px}
-.s1-pv-logos img{width:20px;height:20px;border-radius:5px;object-fit:contain}
-.s1-pv-photo{
-  flex:1;
-  min-height:170px;
-  border-radius:10px;
-  overflow:hidden;
-  position:relative;
-  background:var(--bg-warm);
-}
-.s1-pv-photo img{width:100%;height:100%;object-fit:cover}
-.s1-pv-badge{
-  position:absolute;
-  left:10px;bottom:10px;
-  background:var(--or);
-  color:#fff;
-  font:800 11.5px/1 'Montserrat',sans-serif;
-  padding:7px 11px;
-  border-radius:6px;
-  box-shadow:0 6px 16px rgba(255,77,0,.32);
-}
-.s1-pv-copy{
-  font:500 13.5px/1.4 'Inter',sans-serif;
-  color:var(--ink-2);
-}
-.s1-pv-copy b{color:var(--ink);font-weight:800;display:block;margin-bottom:3px}
-.s1-cursor{
-  position:absolute;
-  right:26px;
-  bottom:52px;
-  width:38px;
-  height:44px;
-  pointer-events:none;
-  animation:kliqFloatCursor 4.2s var(--ease) infinite;
-  z-index:6;
-}
-@keyframes kliqFloatCursor{
-  0%,100%{transform:translate(0,0) rotate(-4deg)}
-  35%{transform:translate(-56px,-38px) rotate(2deg)}
-  55%{transform:translate(-56px,-38px) scale(.92)}
-  75%{transform:translate(-14px,-16px) rotate(-2deg)}
-}
-
-/* Scene 2: Written chat without calls */
-.s2-wrap{
-  display:grid;
-  grid-template-columns:1.28fr .72fr;
-  gap:18px;
-  height:100%;
-  min-height:0;
-}
-.s2-chat{
-  background:var(--surface);
-  border:1px solid var(--line-strong);
-  border-radius:14px;
-  box-shadow:var(--sh-2);
-  display:flex;
-  flex-direction:column;
-  overflow:hidden;
-}
-.s2-chat-hd{
-  padding:12px 16px;
-  background:var(--bg-soft);
-  border-bottom:1px solid var(--line);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-}
-.s2-chat-hd b{font:800 14px/1 'Montserrat',sans-serif}
-.s2-chat-hd span{font:600 12px/1 'Inter',sans-serif;color:var(--muted)}
-.s2-chat-body{
-  padding:14px 16px;
-  flex:1;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  gap:10px;
-}
-.s2-msg-in{
-  align-self:flex-start;
-  background:var(--bg-warm);
-  border-radius:12px 12px 12px 3px;
-  padding:10px 14px;
-  max-width:86%;
-  font:500 13.5px/1.4 'Inter',sans-serif;
-  color:var(--ink);
-}
-.s2-msg-in small{display:block;font:700 11px/1 'Montserrat',sans-serif;color:var(--muted);margin-bottom:4px}
-.s2-post-card{
-  background:var(--bg-soft);
-  border:1.5px solid var(--bl);
-  border-radius:12px;
-  padding:10px;
-  display:grid;
-  grid-template-columns:138px 1fr;
-  gap:12px;
-  align-items:center;
-}
-.s2-post-card img{
-  width:138px;
-  height:112px;
-  object-fit:cover;
-  border-radius:8px;
-}
-.s2-post-meta{
-  display:flex;
-  flex-direction:column;
-  gap:6px;
-}
-.s2-post-meta b{font:800 14px/1.2 'Montserrat',sans-serif;color:var(--ink)}
-.s2-post-meta p{margin:0;font:400 12.5px/1.38 'Inter',sans-serif;color:var(--muted)}
-.s2-approve{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  align-self:flex-start;
-  background:var(--or);
-  color:#fff;
-  font:800 12px/1 'Montserrat',sans-serif;
-  padding:8px 12px;
-  border-radius:7px;
-  position:relative;
-}
-.s2-msg-out{
-  align-self:flex-end;
-  background:var(--ink);
-  color:#fff;
-  border-radius:12px 12px 3px 12px;
-  padding:9px 14px;
-  font:600 13px/1.35 'Inter',sans-serif;
-}
-.s2-side{
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  gap:14px;
-}
-.s2-zero{
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:20px;
-  box-shadow:var(--sh-1);
-}
-.s2-zero-num{
-  font:900 clamp(54px, 4.4vw, 76px)/.95 'Montserrat',sans-serif;
-  letter-spacing:-.04em;
-  color:var(--ink);
-  display:inline-block;
-  position:relative;
-}
-.s2-zero-num svg{
-  position:absolute;
-  left:0;right:0;bottom:-6px;
-  width:100%;height:10px;
-}
-.s2-zero-cap{
-  margin-top:14px;
-  font:800 15px/1.25 'Montserrat',sans-serif;
-  color:var(--ink);
-}
-.s2-zero-sub{
-  margin-top:6px;
-  font:400 13px/1.4 'Inter',sans-serif;
-  color:var(--muted);
-}
-.s2-rules{
-  background:var(--bg-soft);
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:16px;
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-}
-.s2-rule{
-  display:flex;
-  align-items:flex-start;
-  gap:10px;
-  font:600 13px/1.35 'Inter',sans-serif;
-  color:var(--ink-2);
-}
-.s2-rule b{color:var(--bl);font:900 12px/1.4 'Montserrat',sans-serif}
-
-/* Scene 3: Legal scan 38-FZ / 168-FZ */
-.s3-wrap{
-  position:relative;
-  background:var(--surface);
-  border:1px solid var(--line-strong);
-  border-radius:14px;
-  padding:18px;
-  height:100%;
-  box-shadow:var(--sh-2);
-  display:grid;
-  grid-template-columns:1.05fr .95fr;
-  gap:18px;
-  overflow:hidden;
-}
-.s3-scan-beam{
-  position:absolute;
-  left:0;right:0;
-  height:2px;
-  background:linear-gradient(90deg, transparent, var(--bl), transparent);
-  box-shadow:0 0 14px rgba(0,71,255,.35);
-  animation:scanSweep 4.6s ease-in-out infinite;
-  pointer-events:none;
-  z-index:4;
-}
-@keyframes scanSweep{
-  0%{top:12%;opacity:0}
-  15%{opacity:.85}
-  85%{opacity:.85}
-  100%{top:88%;opacity:0}
-}
-.s3-post{
-  display:flex;
-  flex-direction:column;
-  gap:12px;
-  position:relative;
-}
-.s3-photo-box{
-  position:relative;
-  flex:1;
-  min-height:190px;
-  border-radius:10px;
-  overflow:hidden;
-  border:2px solid var(--bl);
-}
-.s3-photo-box img{width:100%;height:100%;object-fit:cover}
-.s3-stamp{
-  position:absolute;
-  right:12px;bottom:12px;
-  background:var(--or);
-  color:#fff;
-  font:900 11.5px/1.15 'Montserrat',sans-serif;
-  letter-spacing:.04em;
-  text-transform:uppercase;
-  padding:8px 12px;
-  border-radius:4px;
-  transform:rotate(-2.5deg);
-  box-shadow:0 8px 20px rgba(255,77,0,.32);
-}
-.s3-excerpt{
-  background:var(--bg-soft);
-  border:1.5px dashed var(--bl);
-  border-radius:10px;
-  padding:12px 14px;
-  font:500 13px/1.42 'Inter',sans-serif;
-  color:var(--ink-2);
-}
-.s3-excerpt mark{
-  background:var(--bl-soft);
-  color:var(--bl);
-  font-weight:700;
-  padding:1px 5px;
-  border-radius:3px;
-}
-.s3-checks{
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  gap:10px;
-}
-.s3-chk-hd{
-  font:900 18px/1.18 'Montserrat',sans-serif;
-  color:var(--ink);
-  padding-bottom:10px;
-  border-bottom:1px solid var(--line);
-}
-.s3-chk-item{
-  padding:10px 0;
-  border-bottom:1px solid var(--line);
-  display:flex;
-  flex-direction:column;
-  gap:4px;
-}
-.s3-chk-item:last-of-type{border-bottom:0}
-.s3-chk-top{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  font:800 14px/1.2 'Montserrat',sans-serif;
-  color:var(--ink);
-}
-.s3-chk-code{
-  font:900 11.5px/1 'Montserrat',sans-serif;
-  color:var(--bl);
-  background:var(--bl-soft);
-  padding:4px 8px;
-  border-radius:4px;
-}
-.s3-chk-item p{margin:0;font:400 12.8px/1.38 'Inter',sans-serif;color:var(--muted)}
-.s3-chk-foot{
-  background:var(--bg-warm);
-  border-radius:10px;
-  padding:11px 14px;
-  font:700 12.5px/1.35 'Inter',sans-serif;
-  color:var(--ink);
-}
-
-/* Scene 4: Friday report sheet */
-.s4-sheet{
-  background:var(--surface);
-  border:1px solid var(--line-strong);
-  border-radius:14px;
-  padding:18px 20px;
-  height:100%;
-  box-shadow:var(--sh-2);
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  gap:12px;
-}
-.s4-hd{
-  display:flex;
-  align-items:flex-end;
-  justify-content:space-between;
-  padding-bottom:12px;
-  border-bottom:2px solid var(--ink);
-}
-.s4-hd-title{
-  font:900 20px/1.1 'Montserrat',sans-serif;
-}
-.s4-hd-sub{
-  font:600 12.5px/1 'Inter',sans-serif;
-  color:var(--muted);
-  margin-top:5px;
-}
-.s4-hd-rhythm{
-  font:900 32px/1 'Montserrat',sans-serif;
-  color:var(--or);
-  letter-spacing:-.03em;
-}
-.s4-list{
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-  flex:1;
-  justify-content:center;
-}
-.s4-item{
-  display:grid;
-  grid-template-columns:56px 24px 1fr auto;
-  align-items:center;
-  gap:12px;
-  padding:8px 0;
-  border-bottom:1px solid var(--line);
-}
-.s4-item:last-child{border-bottom:0}
-.s4-thumb{
-  width:56px;height:40px;
-  border-radius:6px;
-  object-fit:cover;
-  border:1px solid var(--line);
-}
-.s4-logo{width:22px;height:22px;object-fit:contain;border-radius:5px}
-.s4-info b{display:block;font:800 13.5px/1.2 'Montserrat',sans-serif;color:var(--ink)}
-.s4-info span{font:500 12px/1.2 'Inter',sans-serif;color:var(--muted)}
-.s4-link{
-  font:800 12px/1 'Montserrat',sans-serif;
-  color:var(--bl);
-  white-space:nowrap;
-}
-.s4-foot{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding-top:10px;
-  border-top:1px solid var(--line);
-  font:700 13px/1.2 'Inter',sans-serif;
-  color:var(--ink-2);
-}
-.s4-foot b{color:var(--or);font-family:'Montserrat',sans-serif}
-
-/* ==========================================================================
-   CONCEPT 2: SWISS EDITORIAL SPREAD (PRINT-MEETS-DIGITAL, ZERO CARDS)
+   VARIANT 2: ASYMMETRIC EUROPEAN EDITORIAL SPREAD (1 HERO DOMINANT + 3 AIRY PROOFS)
    ========================================================================== */
 #concept-2{
-  padding:clamp(14px, 1.8vh, 24px) 0;
+  padding:clamp(8px, 1.2vh, 18px) 0;
   background:var(--bg);
 }
-.c2-spread{
+.v2-spread{
   border-top:2px solid var(--ink);
   border-bottom:2px solid var(--ink);
   display:flex;
   flex-direction:column;
 }
-.c2-masthead{
+.v2-masthead{
   display:grid;
   grid-template-columns:auto 1fr auto;
   align-items:center;
   gap:24px;
-  padding:clamp(12px, 1.5vh, 18px) 0;
+  padding:clamp(10px, 1.4vh, 16px) 0;
   border-bottom:1px solid var(--line-strong);
 }
-.c2-kicker{
-  font:900 12px/1 'Montserrat',sans-serif;
-  letter-spacing:.10em;
+.v2-kicker{
+  font:900 11.5px/1 'Montserrat',sans-serif;
+  letter-spacing:.12em;
   text-transform:uppercase;
   color:var(--or);
 }
-.c2-title{
-  font:900 clamp(24px, 2.35vw, 38px)/1.05 'Montserrat',sans-serif;
+.v2-title{
+  font:900 clamp(24px, 2.3vw, 38px)/1.05 'Montserrat',sans-serif;
   letter-spacing:-.03em;
   text-align:center;
 }
-.c2-issue{
-  font:800 12.5px/1 'Montserrat',sans-serif;
-  letter-spacing:.04em;
+.v2-issue{
+  font:800 12px/1 'Montserrat',sans-serif;
+  letter-spacing:.05em;
   color:var(--muted);
   text-transform:uppercase;
 }
 
-.c2-row-top{
+/* Asymmetric 1+3 Editorial Grid: Dominant Left Hero (55%) vs 3 Airy Right Strips (45%) */
+.v2-body{
   display:grid;
-  grid-template-columns:1.34fr .96fr;
-  border-bottom:1px solid var(--line-strong);
+  grid-template-columns:1.22fr .98fr;
+  height:min(calc(100vh - var(--bar-h) - 102px), 740px);
+  min-height:540px;
 }
-.c2-row-bot{
-  display:grid;
-  grid-template-columns:.84fr 1.46fr;
-}
-.c2-zone{
-  position:relative;
-  padding:clamp(18px, 2.4vh, 30px) clamp(18px, 2.2vw, 34px);
+
+/* LEFT HERO DOMINANT COLUMN */
+.v2-hero{
+  border-right:1px solid var(--line-strong);
+  padding:clamp(12px, 1.8vh, 24px) clamp(20px, 2.6vw, 38px) clamp(12px, 1.8vh, 22px) 4px;
   display:flex;
   flex-direction:column;
   justify-content:space-between;
-  transition:background .3s var(--ease);
+  gap:clamp(10px, 1.5vh, 18px);
+  min-height:0;
 }
-.c2-zone:hover{background:rgba(255,255,255,.46)}
-.c2-row-top .c2-zone:first-child,
-.c2-row-bot .c2-zone:first-child{
-  border-right:1px solid var(--line-strong);
-  padding-left:4px;
+.v2-hero-top{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:20px;
 }
-.c2-row-top .c2-zone:last-child,
-.c2-row-bot .c2-zone:last-child{
-  padding-right:4px;
-}
-
-/* Zone A: Giant 72 ч + tactile tilted photo proof */
-.c2-zA{
-  display:grid;
-  grid-template-columns:1.08fr .92fr;
-  gap:24px;
-  align-items:center;
-}
-.c2-big-num{
-  font:900 clamp(62px, 6.2vw, 112px)/.9 'Montserrat',sans-serif;
-  letter-spacing:-.045em;
+.v2-big-72{
+  font:900 clamp(64px, 6.2vw, 112px)/.86 'Montserrat',sans-serif;
+  letter-spacing:-.05em;
   color:var(--ink);
   position:relative;
   display:inline-block;
 }
-.c2-big-num .c2-stroke{
+.v2-big-72 svg{
   position:absolute;
   left:0;right:0;bottom:-8px;
-  height:11px;width:100%;
+  width:100%;height:11px;
 }
-.c2-zA-frame{
-  margin-top:16px;
-  font:800 clamp(17px, 1.35vw, 22px)/1.15 'Montserrat',sans-serif;
+.v2-hero-sub{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:10px;
+  max-width:390px;
 }
-.c2-copy{
-  margin:14px 0 0;
-  font:400 clamp(14px, .96vw, 15.5px)/1.46 'Inter',sans-serif;
+.v2-hero-sub .k-frame{font:800 clamp(16px, 1.25vw, 20px)/1.1 'Montserrat',sans-serif}
+.v2-hero-lead{
+  margin:0;
+  font:400 clamp(14px, .95vw, 15.5px)/1.45 'Inter',sans-serif;
   color:var(--muted);
-  max-width:410px;
 }
-.c2-proof{
+
+/* Interactive 3-Card Living Photo Stack (Focal Centerpiece) */
+.v2-stack-stage{
   position:relative;
+  flex:1;
+  min-height:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--bg-soft);
+  background-image:radial-gradient(rgba(18,17,16,.09) 1px, transparent 1px);
+  background-size:22px 22px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:46px 24px 18px;
+  overflow:hidden;
+}
+.v2-stack-tabs{
+  position:absolute;
+  top:14px;left:16px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  z-index:12;
+}
+.v2-stab{
+  height:30px;
+  padding:0 12px;
+  border-radius:6px;
+  font:800 11.5px/1 'Montserrat',sans-serif;
+  color:var(--muted);
+  background:rgba(255,255,255,.85);
+  border:1px solid var(--line);
+  transition:all .24s var(--ease);
+}
+.v2-stab:hover{color:var(--ink);border-color:var(--line-strong)}
+.v2-stab.is-active{
+  background:var(--ink);
+  color:#FFFFFF;
+  border-color:var(--ink);
+}
+.v2-stack-hint{
+  position:absolute;
+  top:18px;right:18px;
+  font:700 11.5px/1 'Montserrat',sans-serif;
+  color:var(--muted);
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  z-index:12;
+}
+
+.v2-deck{
+  position:relative;
+  width:min(84%, 540px);
+  height:min(94%, 290px);
+  cursor:pointer;
+}
+.v2-card{
+  position:absolute;
+  inset:0;
   background:#FFFFFF;
-  padding:10px 10px 14px;
+  padding:10px 10px 12px;
   border:1px solid var(--line-strong);
+  border-radius:10px;
+  box-shadow:var(--sh-2);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  transition:transform .56s var(--ease), opacity .42s var(--ease), box-shadow .42s var(--ease), border-color .3s ease;
+}
+.v2-card.is-front{
+  transform:translate(0, 0) rotate(-1.1deg) scale(1);
+  opacity:1;
+  z-index:5;
+  border:2px solid var(--bl);
   box-shadow:var(--sh-3);
-  transform:rotate(-2.2deg);
-  transition:transform .38s var(--ease), box-shadow .38s var(--ease);
 }
-.c2-zone:hover .c2-proof{
-  transform:rotate(0deg) translateY(-4px);
-  box-shadow:0 32px 72px rgba(18,17,16,.14);
+.v2-card.is-mid{
+  transform:translate(22px, 10px) rotate(2.4deg) scale(.95);
+  opacity:.82;
+  z-index:3;
+  background:var(--bg-soft);
 }
-.c2-proof-img{
-  width:100%;
-  height:clamp(140px, 20vh, 210px);
-  object-fit:cover;
+.v2-card.is-back{
+  transform:translate(-20px, 14px) rotate(-3.2deg) scale(.91);
+  opacity:.55;
+  z-index:1;
+  background:var(--bg-warm);
 }
-.c2-proof-bar{
+.v2-card .cd{
+  position:absolute;
+  width:8px;height:8px;
+  background:#fff;
+  border:2px solid var(--bl);
+  border-radius:1.5px;
+  opacity:0;
+  transition:opacity .3s ease;
+}
+.v2-card.is-front .cd{opacity:1}
+.v2-card .cd:nth-child(1){left:-5px;top:-5px}
+.v2-card .cd:nth-child(2){right:-5px;top:-5px}
+.v2-card .cd:nth-child(3){left:-5px;bottom:-5px}
+.v2-card .cd:nth-child(4){right:-5px;bottom:-5px}
+
+.v2-c-photo{
+  position:relative;
+  flex:1;
+  min-height:0;
+  border-radius:6px;
+  overflow:hidden;
+}
+.v2-c-photo img{width:100%;height:100%;object-fit:cover}
+.v2-c-stamp{
+  position:absolute;
+  top:10px;right:10px;
+  background:var(--or);
+  color:#FFFFFF;
+  font:900 11px/1 'Montserrat',sans-serif;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  padding:7px 11px;
+  border-radius:4px;
+  transform:rotate(1.6deg);
+  box-shadow:0 8px 18px rgba(255,77,0,.30);
+}
+.v2-c-meta{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  margin-top:10px;
-  font:800 12px/1.2 'Montserrat',sans-serif;
-  color:var(--ink);
+  gap:10px;
 }
-.c2-proof-bar span{color:var(--muted);font-weight:600}
-.c2-proof-stamp{
+.v2-c-meta b{font:800 13.5px/1.2 'Montserrat',sans-serif;color:var(--ink)}
+.v2-c-meta span{font:600 12px/1 'Inter',sans-serif;color:var(--muted)}
+
+.v2-cursor{
   position:absolute;
-  top:18px;right:-10px;
-  background:var(--or);
-  color:#fff;
-  font:900 11px/1 'Montserrat',sans-serif;
-  letter-spacing:.05em;
-  text-transform:uppercase;
-  padding:7px 11px;
-  transform:rotate(3.5deg);
-  box-shadow:0 8px 18px rgba(255,77,0,.32);
+  right:12%;
+  bottom:16%;
+  width:38px;height:44px;
+  z-index:15;
+  pointer-events:none;
+  animation:v2CursorGlide 4.2s var(--ease) infinite;
+  filter:drop-shadow(0 8px 14px rgba(18,17,16,.22));
 }
-.c2-proof-cursor{
-  position:absolute;
-  left:-14px;bottom:-14px;
-  width:34px;height:40px;
-  filter:drop-shadow(0 6px 12px rgba(18,17,16,.20));
+@keyframes v2CursorGlide{
+  0%,100%{transform:translate(0,0) rotate(-3deg)}
+  35%{transform:translate(-52px,-34px) rotate(2deg)}
+  50%{transform:translate(-52px,-34px) scale(.88)}
+  62%{transform:translate(-48px,-30px) scale(1)}
+  82%{transform:translate(-10px,-12px) rotate(-1deg)}
 }
 
-/* Zone B: Giant 0 + live written approval bubble */
-.c2-zB-top{
+.v2-hero-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.v2-hero-note{
+  font:600 13.5px/1.35 'Inter',sans-serif;
+  color:var(--muted);
+}
+.v2-hero-note b{color:var(--ink);font-weight:800}
+
+/* RIGHT EDITORIAL COLUMN: 3 LIGHT, AIRY SECONDARY STRIPS */
+.v2-rail{
+  display:grid;
+  grid-template-rows:.92fr .98fr 1.15fr;
+  min-height:0;
+}
+.v2-strip{
+  padding:clamp(8px, 1.3vh, 18px) 4px clamp(8px, 1.3vh, 18px) clamp(18px, 2.2vw, 32px);
+  border-bottom:1px solid var(--line-strong);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:clamp(6px, 1vh, 10px);
+  position:relative;
+  min-height:0;
+  transition:background .28s var(--ease);
+}
+.v2-strip:last-child{border-bottom:0}
+.v2-strip:hover{background:rgba(255,255,255,.42)}
+
+.v2-st-hd{
   display:flex;
   align-items:baseline;
-  gap:16px;
+  justify-content:space-between;
+  gap:14px;
 }
-.c2-zero{
-  font:900 clamp(68px, 6.6vw, 118px)/.86 'Montserrat',sans-serif;
-  letter-spacing:-.05em;
-  color:var(--bl);
+.v2-st-num{
+  display:flex;
+  align-items:baseline;
+  gap:10px;
 }
-.c2-zB-hd{
-  font:900 clamp(20px, 1.65vw, 27px)/1.12 'Montserrat',sans-serif;
+.v2-st-num strong{
+  font:900 clamp(34px, 3vw, 52px)/.9 'Montserrat',sans-serif;
+  letter-spacing:-.04em;
+}
+.v2-st-num strong.is-bl{color:var(--bl)}
+.v2-st-num strong.is-or{color:var(--or)}
+.v2-st-num span{
+  font:800 clamp(15px, 1.15vw, 19px)/1.15 'Montserrat',sans-serif;
   color:var(--ink);
 }
-.c2-chat-snip{
-  margin-top:16px;
+.v2-st-tag{
+  font:800 11.5px/1 'Montserrat',sans-serif;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--muted);
+  white-space:nowrap;
+}
+
+/* Strip 1: Interactive 1-click Chat Approval */
+.v2-chat-box{
+  position:relative;
   background:#FFFFFF;
   border:1px solid var(--line-strong);
   border-radius:12px;
-  padding:12px 14px;
-  box-shadow:var(--sh-2);
+  padding:10px 12px;
+  box-shadow:var(--sh-1);
   display:grid;
-  grid-template-columns:76px 1fr auto;
+  grid-template-columns:68px 1fr auto;
   align-items:center;
   gap:12px;
-  transform:rotate(.9deg);
-  transition:transform .36s var(--ease);
+  overflow:hidden;
+  transition:border-color .28s ease, box-shadow .28s ease;
 }
-.c2-zone:hover .c2-chat-snip{transform:rotate(0deg) translateY(-3px)}
-.c2-chat-snip img{width:76px;height:62px;object-fit:cover;border-radius:7px}
-.c2-chat-snip b{display:block;font:800 13.5px/1.2 'Montserrat',sans-serif}
-.c2-chat-snip span{font:500 12.5px/1.3 'Inter',sans-serif;color:var(--muted)}
-.c2-chat-snip .c2-chat-ok{
+.v2-chat-box.is-stamped{
+  border-color:var(--bl);
+  box-shadow:0 10px 26px rgba(0,71,255,.12);
+}
+.v2-chat-box img{
+  width:68px;height:54px;
+  object-fit:cover;
+  border-radius:7px;
+  transition:opacity .26s ease, transform .26s ease;
+}
+.v2-chat-txt b{display:block;font:800 13.5px/1.2 'Montserrat',sans-serif;color:var(--ink)}
+.v2-chat-txt span{display:block;margin-top:2px;font:500 12.5px/1.3 'Inter',sans-serif;color:var(--muted)}
+.v2-approve-btn{
   background:var(--or);
   color:#FFFFFF;
-  font:800 12.5px/1 'Montserrat',sans-serif;
+  font:800 12px/1 'Montserrat',sans-serif;
   padding:10px 14px;
   border-radius:7px;
-  white-space:nowrap;
   box-shadow:0 6px 14px rgba(255,77,0,.22);
+  transition:transform .2s var(--ease), background .2s ease;
+  white-space:nowrap;
 }
-
-/* Zone C: Sculptural 38-FZ */
-.c2-fz-row{
+.v2-approve-btn:hover{background:var(--or-hover);transform:translateY(-1px)}
+.v2-approve-stamp{
+  position:absolute;
+  inset:0;
+  background:rgba(255,255,255,.94);
   display:flex;
   align-items:center;
-  gap:14px;
-  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  opacity:0;
+  pointer-events:none;
+  transform:scale(.94);
+  transition:opacity .26s var(--ease), transform .26s var(--ease);
 }
-.c2-fz-num{
-  font:900 clamp(48px, 4.4vw, 76px)/.95 'Montserrat',sans-serif;
-  letter-spacing:-.04em;
-  color:var(--ink);
+.v2-chat-box.is-stamped .v2-approve-stamp{
+  opacity:1;
+  transform:scale(1);
 }
-.c2-fz-list{
-  margin-top:16px;
+.v2-stamp-badge{
+  border:2px solid var(--bl);
+  color:var(--bl);
+  background:var(--bl-soft);
+  font:900 12.5px/1 'Montserrat',sans-serif;
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  padding:8px 14px;
+  border-radius:5px;
+  transform:rotate(-1.5deg);
+}
+
+/* Strip 2: Live Blue Legal Scan 38-FZ / 168-FZ */
+.v2-scan-list{
+  position:relative;
   display:flex;
   flex-direction:column;
   border-top:1px solid var(--line);
+  overflow:hidden;
 }
-.c2-fz-line{
+.v2-scan-beam{
+  position:absolute;
+  left:0;right:0;
+  height:2px;
+  background:linear-gradient(90deg, transparent, var(--bl), transparent);
+  box-shadow:0 0 12px rgba(0,71,255,.45);
+  pointer-events:none;
+  z-index:3;
+  animation:v2ScanMove 4.5s ease-in-out infinite;
+}
+@keyframes v2ScanMove{
+  0%{top:8%;opacity:0}
+  12%{opacity:1}
+  88%{opacity:1}
+  100%{top:92%;opacity:0}
+}
+.v2-scan-row{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  padding:9px 0;
+  padding:8px 6px;
   border-bottom:1px solid var(--line);
-  font:700 13.5px/1.25 'Inter',sans-serif;
+  font:600 13px/1.25 'Inter',sans-serif;
   color:var(--ink-2);
+  transition:background .3s ease, color .3s ease;
 }
-.c2-fz-line b{
-  font:900 11.5px/1 'Montserrat',sans-serif;
-  color:var(--bl);
-  letter-spacing:.03em;
-}
-
-/* Zone D: Giant 7/0 + tilted Friday Report + CTA */
-.c2-zD{
-  display:grid;
-  grid-template-columns:.92fr 1.08fr;
-  gap:24px;
-  align-items:center;
-}
-.c2-rhythm{
-  font:900 clamp(58px, 5.4vw, 96px)/.9 'Montserrat',sans-serif;
-  letter-spacing:-.045em;
-  color:var(--or);
-}
-.c2-zD-title{
-  margin-top:10px;
-  font:800 clamp(18px, 1.45vw, 24px)/1.18 'Montserrat',sans-serif;
+.v2-scan-row.is-lit{
+  background:var(--bl-soft);
   color:var(--ink);
 }
-.c2-zD-cta{margin-top:18px}
+.v2-scan-row b{
+  font:900 11px/1 'Montserrat',sans-serif;
+  color:var(--bl);
+  letter-spacing:.04em;
+}
 
-.c2-report{
+/* Strip 3: Tactile 3D-Tilt Friday Report */
+.v2-rep-wrap{
+  perspective:900px;
+}
+.v2-rep-sheet{
   background:#FFFFFF;
   border:1px solid var(--line-strong);
-  padding:14px 16px;
-  box-shadow:var(--sh-3);
-  transform:rotate(1.4deg);
-  transition:transform .38s var(--ease);
+  border-radius:10px;
+  padding:10px 14px;
+  box-shadow:var(--sh-2);
+  transform:rotate(.8deg);
+  transition:transform .34s var(--ease), box-shadow .34s var(--ease);
 }
-.c2-zone:hover .c2-report{transform:rotate(0deg) translateY(-4px)}
-.c2-rep-hd{
+.v2-rep-hd{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  padding-bottom:8px;
-  margin-bottom:8px;
-  border-bottom:2px solid var(--ink);
-  font:900 12.5px/1 'Montserrat',sans-serif;
+  padding-bottom:6px;
+  margin-bottom:6px;
+  border-bottom:1.5px solid var(--ink);
+  font:900 11.5px/1 'Montserrat',sans-serif;
   text-transform:uppercase;
   letter-spacing:.04em;
 }
-.c2-rep-hd span{color:var(--or)}
-.c2-rep-row{
+.v2-rep-hd span{color:var(--or)}
+.v2-rep-row{
+  width:100%;
+  text-align:left;
   display:grid;
-  grid-template-columns:46px 18px 1fr auto;
+  grid-template-columns:42px 18px 1fr auto;
   align-items:center;
   gap:10px;
-  padding:6px 0;
-  border-bottom:1px solid var(--line);
+  padding:5px 6px;
+  border-radius:6px;
+  transition:background .2s ease;
 }
-.c2-rep-row:last-child{border-bottom:0}
-.c2-rep-row .th{width:46px;height:32px;object-fit:cover;border-radius:4px}
-.c2-rep-row .lg{width:18px;height:18px;object-fit:contain;border-radius:4px}
-.c2-rep-row b{display:block;font:800 12.5px/1.2 'Montserrat',sans-serif;color:var(--ink)}
-.c2-rep-row small{font:500 11.5px/1.1 'Inter',sans-serif;color:var(--muted)}
-.c2-rep-row .go{font:800 11.5px/1 'Montserrat',sans-serif;color:var(--bl)}
+.v2-rep-row:hover,.v2-rep-row.is-active{background:var(--bg-soft)}
+.v2-rep-row .th{
+  width:42px;height:28px;
+  object-fit:cover;
+  border-radius:4px;
+  border:1.5px solid transparent;
+  transition:border-color .2s ease, transform .2s ease;
+}
+.v2-rep-row.is-active .th{border-color:var(--or);transform:scale(1.06)}
+.v2-rep-row .lg{width:18px;height:18px;object-fit:contain;border-radius:4px}
+.v2-rep-row b{display:block;font:800 12.5px/1.15 'Montserrat',sans-serif;color:var(--ink)}
+.v2-rep-row small{font:500 11px/1 'Inter',sans-serif;color:var(--muted)}
+.v2-rep-row .go{font:800 11.5px/1 'Montserrat',sans-serif;color:var(--bl)}
 
 /* ==========================================================================
-   CONCEPT 3: CINEMATIC HORIZONTAL PROCESS TIMELINE
+   VARIANT 3: CINEMATIC STUDIO TIMELINE (CLEAR LEFT/RIGHT WEIGHT + LIVING ARTIFACTS)
    ========================================================================== */
 #concept-3{
-  padding:clamp(16px, 2vh, 28px) 0;
+  padding:clamp(14px, 1.8vh, 24px) 0;
   background:var(--bg);
 }
-.c3-shell{
+.v3-shell{
   display:flex;
   flex-direction:column;
   justify-content:space-between;
-  gap:clamp(16px, 2.2vh, 26px);
+  gap:clamp(14px, 2vh, 24px);
 }
-.c3-hd{
+.v3-hd{
   display:flex;
   align-items:flex-end;
   justify-content:space-between;
   gap:24px;
-  padding-bottom:14px;
+  padding-bottom:12px;
   border-bottom:1px solid var(--line);
 }
-.c3-h2{
-  font:900 clamp(28px, 2.65vw, 44px)/1.08 'Montserrat',sans-serif;
+.v3-h2{
+  font:900 clamp(26px, 2.55vw, 42px)/1.08 'Montserrat',sans-serif;
   letter-spacing:-.028em;
 }
-.c3-hl{
+.v3-hl{
   position:relative;
   display:inline-block;
   color:var(--or);
 }
-.c3-hl svg{
+.v3-hl svg{
   position:absolute;
   left:0;right:0;bottom:-6px;
   width:100%;height:9px;
 }
-.c3-hd-right{
-  display:flex;
-  align-items:center;
-  gap:20px;
-}
-.c3-hd-note{
-  font:600 14px/1.35 'Inter',sans-serif;
-  color:var(--muted);
-  text-align:right;
-  max-width:280px;
-}
+.v3-hd-right{display:flex;align-items:center;gap:18px}
+.v3-hd-note{font:600 13.5px/1.35 'Inter',sans-serif;color:var(--muted);text-align:right;max-width:260px}
 
-/* Horizontal Perspective Stage */
-.c3-stage-wrap{
+/* Widescreen Perspective Stage */
+.v3-stage{
   position:relative;
-  height:clamp(420px, 58vh, 550px);
+  height:clamp(430px, 60vh, 570px);
   display:flex;
   align-items:center;
   justify-content:center;
   overflow:hidden;
 }
-.c3-nav-btn{
+.v3-arrow{
   position:absolute;
   top:50%;
   transform:translateY(-50%);
@@ -1190,255 +695,455 @@ img{display:block;max-width:100%}
   justify-content:center;
   font:900 18px/1 'Montserrat',sans-serif;
   color:var(--ink);
-  z-index:12;
+  z-index:15;
   transition:all .22s var(--ease);
 }
-.c3-nav-btn:hover{border-color:var(--or);color:var(--or);transform:translateY(-50%) scale(1.06)}
-.c3-prev{left:8px}
-.c3-next{right:8px}
+.v3-arrow:hover{border-color:var(--or);color:var(--or);transform:translateY(-50%) scale(1.06)}
+.v3-prev{left:6px}
+.v3-next{right:6px}
 
-.c3-deck{
-  position:relative;
-  width:100%;
-  height:100%;
-}
-.c3-slide{
+.v3-deck{position:relative;width:100%;height:100%}
+.v3-slide{
   position:absolute;
   top:50%;left:50%;
-  width:min(74%, 1180px);
+  width:min(76%, 1240px);
   height:92%;
-  background:#FFFFFF;
+  background:var(--bg-soft);
   border:1px solid var(--line-strong);
   border-radius:20px;
   box-shadow:var(--sh-3);
-  padding:clamp(20px, 2.4vw, 34px);
+  padding:clamp(22px, 2.4vw, 34px);
   display:grid;
-  grid-template-columns:.88fr 1.12fr;
-  gap:clamp(20px, 2.6vw, 38px);
+  grid-template-columns:.78fr 1.22fr;
+  gap:clamp(22px, 2.8vw, 42px);
   align-items:center;
-  transition:transform .56s var(--ease), opacity .46s var(--ease), filter .46s var(--ease), border-color .3s ease;
+  transition:transform .56s var(--ease), opacity .46s var(--ease), background .36s ease;
   transform:translate(-50%,-50%) scale(.84);
   opacity:0;
   pointer-events:none;
 }
-.c3-slide.is-active{
+.v3-slide.is-active{
   transform:translate(-50%,-50%) scale(1);
   opacity:1;
   z-index:6;
   pointer-events:auto;
-  border-color:rgba(18,17,16,.22);
+  background:#FFFFFF;
 }
-.c3-slide.is-prev{
-  transform:translate(calc(-50% - 76%),-50%) scale(.86) perspective(900px) rotateY(8deg);
-  opacity:.52;
+.v3-slide.is-prev{
+  transform:translate(calc(-50% - 77%),-50%) scale(.85) perspective(950px) rotateY(8deg);
+  opacity:.48;
   z-index:3;
   pointer-events:auto;
   cursor:pointer;
   background:var(--bg-warm);
 }
-.c3-slide.is-next{
-  transform:translate(calc(-50% + 76%),-50%) scale(.86) perspective(900px) rotateY(-8deg);
-  opacity:.52;
+.v3-slide.is-next{
+  transform:translate(calc(-50% + 77%),-50%) scale(.85) perspective(950px) rotateY(-8deg);
+  opacity:.48;
   z-index:3;
   pointer-events:auto;
   cursor:pointer;
   background:var(--bg-warm);
 }
-.c3-slide.is-prev:hover,
-.c3-slide.is-next:hover{opacity:.78}
+.v3-slide.is-prev:hover,.v3-slide.is-next:hover{opacity:.78}
 
-.c3-sl-left{
+/* Left Column: Quiet, Airy, High-Hierarchy (1 punchy thought + 1 sculptural hero stat) */
+.v3-left{
   display:flex;
   flex-direction:column;
   justify-content:space-between;
   height:100%;
-  gap:14px;
+  padding:6px 0;
 }
-.c3-sl-time{
+.v3-kicker{
   display:inline-flex;
   align-items:center;
   gap:10px;
-  font:900 13px/1 'Montserrat',sans-serif;
-  letter-spacing:.05em;
+  font:900 12.5px/1 'Montserrat',sans-serif;
+  letter-spacing:.06em;
   text-transform:uppercase;
   color:var(--or);
 }
-.c3-sl-time::before{
-  content:'';
-  width:24px;height:3px;
-  background:var(--or);
-  border-radius:2px;
-}
-.c3-sl-title{
-  font:900 clamp(24px, 2.15vw, 34px)/1.1 'Montserrat',sans-serif;
-  letter-spacing:-.028em;
+.v3-kicker::before{content:'';width:24px;height:3px;background:var(--or);border-radius:2px}
+.v3-title{
+  margin-top:12px;
+  font:900 clamp(26px, 2.3vw, 38px)/1.08 'Montserrat',sans-serif;
+  letter-spacing:-.03em;
   color:var(--ink);
-  margin-top:8px;
 }
-.c3-sl-text{
-  margin:12px 0 0;
-  font:400 clamp(14.5px, 1vw, 16px)/1.5 'Inter',sans-serif;
+.v3-text{
+  margin:14px 0 0;
+  font:400 clamp(14.5px, 1vw, 16px)/1.52 'Inter',sans-serif;
+  color:var(--muted);
+  max-width:390px;
+}
+.v3-hero-metric{
+  padding-top:16px;
+  border-top:1px solid var(--line);
+  display:flex;
+  align-items:baseline;
+  gap:14px;
+}
+.v3-hm-num{
+  font:900 clamp(42px, 3.6vw, 62px)/.9 'Montserrat',sans-serif;
+  letter-spacing:-.045em;
+  color:var(--ink);
+  position:relative;
+  display:inline-block;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.v3-hm-num.is-or{color:var(--or)}
+.v3-hm-num.is-bl{color:var(--bl)}
+.v3-hm-num svg{position:absolute;left:0;right:0;bottom:-6px;width:100%;height:8px}
+.v3-hm-cap{
+  font:700 13.5px/1.3 'Inter',sans-serif;
   color:var(--muted);
 }
-.c3-sl-facts{
-  display:flex;
-  flex-direction:column;
-  border-top:1px solid var(--line);
-}
-.c3-sl-fact{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:10px 0;
-  border-bottom:1px solid var(--line);
-  font:700 13.5px/1.25 'Inter',sans-serif;
-  color:var(--ink);
-}
-.c3-sl-fact span{font:800 12px/1 'Montserrat',sans-serif;color:var(--bl)}
+.v3-hm-cap b{display:block;color:var(--ink);font:800 14.5px/1.2 'Montserrat',sans-serif}
 
-.c3-sl-art{
+/* Right Column: Dominant Living Artifact inside #0047FF 4-Dot Editor Frame */
+.ed-box{
+  position:relative;
   height:100%;
   min-height:0;
   background:var(--bg-soft);
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:16px;
+  border:2px solid var(--bl);
+  border-radius:12px;
+  padding:14px;
+  box-shadow:0 16px 40px rgba(0,71,255,.08);
   display:flex;
   flex-direction:column;
   justify-content:space-between;
-  gap:12px;
-  position:relative;
-  overflow:hidden;
+  gap:10px;
 }
-.c3-art-photo{
-  width:100%;
+.ed-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  font:800 12.5px/1 'Montserrat',sans-serif;
+  color:var(--ink);
+}
+.ed-top span{color:var(--muted);font-weight:600;font-family:'Inter',sans-serif}
+
+/* Stage 1 Artifact: Live Chat + 1-click Accept */
+.a1-photo{
+  position:relative;
   flex:1;
   min-height:175px;
-  border-radius:10px;
+  border-radius:8px;
   overflow:hidden;
-  position:relative;
 }
-.c3-art-photo img{width:100%;height:100%;object-fit:cover}
-.c3-art-bar{
+.a1-photo img{width:100%;height:100%;object-fit:cover}
+.a1-chat-overlay{
+  position:absolute;
+  left:12px;right:12px;bottom:12px;
+  background:rgba(255,255,255,.95);
+  backdrop-filter:blur(8px);
+  border:1px solid var(--line-strong);
+  border-radius:10px;
+  padding:10px 12px;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:12px;
-  font:700 13px/1.3 'Inter',sans-serif;
-  color:var(--ink-2);
+  box-shadow:var(--sh-2);
 }
-.c3-art-bar b{font-family:'Montserrat',sans-serif;color:var(--ink)}
-.c3-days{
+.a1-chat-msg b{display:block;font:800 13px/1.2 'Montserrat',sans-serif;color:var(--ink)}
+.a1-chat-msg span{font:500 12px/1.3 'Inter',sans-serif;color:var(--muted)}
+.a1-accept-btn{
+  background:var(--or);
+  color:#FFFFFF;
+  font:800 12px/1 'Montserrat',sans-serif;
+  padding:10px 14px;
+  border-radius:7px;
+  white-space:nowrap;
+  transition:all .24s var(--ease);
+  box-shadow:0 6px 14px rgba(255,77,0,.25);
+}
+.a1-accept-btn.is-done{
+  background:var(--bl);
+  box-shadow:0 6px 14px rgba(0,71,255,.25);
+}
+
+/* Stage 2 Artifact: Studio Board with Aligning Cursor + 3 Live Steps */
+.a2-board{
+  position:relative;
+  flex:1;
+  min-height:175px;
+  border-radius:8px;
+  overflow:hidden;
+}
+.a2-board img{width:100%;height:100%;object-fit:cover}
+.a2-guide-h,.a2-guide-v{
+  position:absolute;
+  pointer-events:none;
+  z-index:3;
+}
+.a2-guide-h{
+  left:0;right:0;top:24%;
+  height:1px;
+  border-top:1.5px dashed rgba(0,71,255,.65);
+}
+.a2-guide-v{
+  top:0;bottom:0;left:18%;
+  width:1px;
+  border-left:1.5px dashed rgba(0,71,255,.65);
+}
+.a2-floating-title{
+  position:absolute;
+  left:18%;top:24%;
+  background:#FFFFFF;
+  border:1.5px solid var(--bl);
+  padding:8px 14px;
+  font:900 14px/1.15 'Montserrat',sans-serif;
+  color:var(--ink);
+  box-shadow:var(--sh-2);
+  z-index:4;
+  animation:a2Align 4.2s var(--ease) infinite;
+}
+@keyframes a2Align{
+  0%,100%{transform:translate(16px,10px) rotate(-1.5deg)}
+  40%,70%{transform:translate(0,0) rotate(0deg)}
+}
+.a2-cursor{
+  position:absolute;
+  left:48%;top:36%;
+  width:34px;height:40px;
+  z-index:6;
+  pointer-events:none;
+  animation:a2CursorAlign 4.2s var(--ease) infinite;
+}
+@keyframes a2CursorAlign{
+  0%,100%{transform:translate(22px,14px)}
+  40%,70%{transform:translate(0,0)}
+}
+.a2-steps{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+}
+.a2-st{
+  background:#FFFFFF;
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:8px 10px;
+  font:700 12px/1.2 'Montserrat',sans-serif;
+  color:var(--muted);
+}
+.a2-st b{display:block;color:var(--ink);font-size:12.5px;margin-top:2px}
+.a2-st.is-now{border-color:var(--or);color:var(--or)}
+
+/* Stage 3 Artifact: 38-FZ Blue Scanner + 7/0 Glowing Days */
+.a3-photo{
+  position:relative;
+  flex:1;
+  min-height:175px;
+  border-radius:8px;
+  overflow:hidden;
+}
+.a3-photo img{width:100%;height:100%;object-fit:cover}
+.a3-scanner{
+  position:absolute;
+  left:0;right:0;
+  height:3px;
+  background:linear-gradient(90deg, transparent, var(--bl), transparent);
+  box-shadow:0 0 18px rgba(0,71,255,.7);
+  animation:a3Sweep 3.8s ease-in-out infinite;
+  z-index:4;
+}
+@keyframes a3Sweep{
+  0%{top:8%;opacity:0}
+  15%{opacity:1}
+  85%{opacity:1}
+  100%{top:92%;opacity:0}
+}
+.a3-tags{
+  position:absolute;
+  top:10px;left:10px;
+  display:flex;
+  gap:6px;
+  z-index:5;
+}
+.a3-tag{
+  background:rgba(255,255,255,.94);
+  border:1.5px solid var(--bl);
+  color:var(--bl);
+  font:900 11px/1 'Montserrat',sans-serif;
+  padding:6px 9px;
+  border-radius:5px;
+}
+.a3-stamp{
+  position:absolute;
+  right:12px;bottom:12px;
+  background:var(--or);
+  color:#FFFFFF;
+  font:900 11.5px/1 'Montserrat',sans-serif;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  padding:8px 12px;
+  border-radius:4px;
+  transform:rotate(-2deg);
+  box-shadow:0 8px 18px rgba(255,77,0,.32);
+  z-index:5;
+}
+.a3-days{
   display:grid;
   grid-template-columns:repeat(7,1fr);
   gap:6px;
 }
-.c3-day{
+.a3-day{
   background:var(--or);
-  color:#fff;
+  color:#FFFFFF;
   font:800 12px/1 'Montserrat',sans-serif;
   text-align:center;
   padding:9px 0;
   border-radius:6px;
+  animation:dayPulse 2.8s ease-in-out infinite;
+}
+.a3-day:nth-child(2){animation-delay:.2s}
+.a3-day:nth-child(3){animation-delay:.4s}
+.a3-day:nth-child(4){animation-delay:.6s}
+.a3-day:nth-child(5){animation-delay:.8s}
+.a3-day:nth-child(6){animation-delay:1s}
+.a3-day:nth-child(7){animation-delay:1.2s}
+@keyframes dayPulse{
+  0%,100%{transform:translateY(0);box-shadow:0 2px 6px rgba(255,77,0,.18)}
+  50%{transform:translateY(-2px);box-shadow:0 6px 14px rgba(255,77,0,.34)}
 }
 
-/* Bottom Orange Progress Timeline */
-.c3-timeline{
-  position:relative;
-  padding-top:16px;
+/* Stage 4 Artifact: Clickable Friday Report */
+.a4-list{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  flex:1;
+  justify-content:center;
 }
-.c3-track{
+.a4-row{
+  width:100%;
+  text-align:left;
+  background:#FFFFFF;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:9px 12px;
+  display:grid;
+  grid-template-columns:56px 20px 1fr auto;
+  align-items:center;
+  gap:12px;
+  transition:all .22s var(--ease);
+}
+.a4-row:hover,.a4-row.is-active{
+  border-color:var(--or);
+  box-shadow:0 8px 20px rgba(255,77,0,.10);
+  transform:translateX(3px);
+}
+.a4-row .th{width:56px;height:40px;object-fit:cover;border-radius:6px}
+.a4-row .lg{width:20px;height:20px;object-fit:contain;border-radius:4px}
+.a4-row b{display:block;font:800 13.5px/1.2 'Montserrat',sans-serif;color:var(--ink)}
+.a4-row small{font:500 12px/1.2 'Inter',sans-serif;color:var(--muted)}
+.a4-row .go{font:800 12px/1 'Montserrat',sans-serif;color:var(--bl)}
+.a4-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding-top:8px;
+  border-top:1px solid var(--line);
+  font:700 12.5px/1 'Inter',sans-serif;
+  color:var(--ink-2);
+}
+.a4-foot b{color:var(--or);font-family:'Montserrat',sans-serif}
+
+/* Bottom Timeline with Gliding KLIQ Cursor */
+.v3-timeline{position:relative;padding-top:18px}
+.v3-track{
   position:relative;
   height:4px;
   background:rgba(18,17,16,.12);
   border-radius:4px;
   margin-bottom:16px;
 }
-.c3-track-fill{
+.v3-fill{
   position:absolute;
   left:0;top:0;bottom:0;
   background:var(--or);
   border-radius:4px;
-  width:12.5%;
-  transition:width .48s var(--ease);
+  width:12%;
+  transition:width .52s var(--ease);
 }
-.c3-nodes{
+.v3-track-cursor{
+  position:absolute;
+  top:-10px;
+  left:12%;
+  width:24px;height:28px;
+  transform:translateX(-8px);
+  transition:left .52s var(--ease);
+  pointer-events:none;
+  z-index:6;
+  filter:drop-shadow(0 4px 8px rgba(255,77,0,.28));
+}
+.v3-nodes{
   display:grid;
   grid-template-columns:repeat(4,1fr);
   gap:14px;
 }
-.c3-node{
+.v3-node{
   position:relative;
   text-align:left;
-  padding:6px 10px 6px 0;
-  transition:opacity .24s ease;
+  padding:4px 8px 4px 0;
 }
-.c3-node::before{
+.v3-node::before{
   content:'';
   position:absolute;
   top:-25px;left:0;
-  width:14px;height:14px;
+  width:13px;height:13px;
   border-radius:50%;
   background:var(--bg);
   border:3px solid rgba(18,17,16,.24);
   transition:all .28s var(--ease);
 }
-.c3-node.is-done::before{
-  border-color:var(--or);
-  background:var(--or);
-}
-.c3-node.is-active::before{
+.v3-node.is-done::before{border-color:var(--or);background:var(--or)}
+.v3-node.is-active::before{
   border-color:var(--or);
   background:#FFFFFF;
   box-shadow:0 0 0 5px rgba(255,77,0,.18);
   transform:scale(1.15);
 }
-.c3-n-time{
-  display:block;
-  font:900 12.5px/1 'Montserrat',sans-serif;
-  letter-spacing:.03em;
-  color:var(--muted);
-  transition:color .24s ease;
-}
-.c3-node.is-active .c3-n-time{color:var(--or)}
-.c3-n-label{
-  display:block;
-  margin-top:5px;
-  font:800 clamp(14px, 1.05vw, 16.5px)/1.2 'Montserrat',sans-serif;
-  color:var(--ink-2);
-}
-.c3-node.is-active .c3-n-label{color:var(--ink)}
+.v3-nt{display:block;font:900 12px/1 'Montserrat',sans-serif;letter-spacing:.03em;color:var(--muted)}
+.v3-node.is-active .v3-nt{color:var(--or)}
+.v3-nl{display:block;margin-top:4px;font:800 clamp(14px, 1.05vw, 16.5px)/1.2 'Montserrat',sans-serif;color:var(--ink-2)}
+.v3-node.is-active .v3-nl{color:var(--ink)}
 
 /* ==========================================================================
    LAPTOP HEIGHT TUNING (1536x740 & 1440x900)
    ========================================================================== */
 @media (max-height:800px) and (min-width:1024px){
-  #concept-1{padding:14px 0}
-  .c1-stage{height:clamp(460px, 76vh, 590px);padding:16px}
-  .c1-row{padding:10px 4px 10px 0}
-  .c1-h2{font-size:clamp(28px, 2.5vw, 40px)}
-  .c1-lead{margin-top:8px;font-size:14.5px}
-  .c1-left{gap:14px}
-  .s1-step{padding:10px 13px}
-  .s1-pv-photo{min-height:140px}
+  #concept-2{padding:6px 0}
+  .v2-masthead{padding:8px 0}
+  .v2-body{height:calc(100vh - var(--bar-h) - 82px);min-height:0}
+  .v2-hero{padding:10px 24px 10px 4px;gap:10px}
+  .v2-big-72{font-size:clamp(50px, 4.6vw, 76px)}
+  .v2-stack-stage{padding:42px 16px 14px}
+  .v2-deck{height:94%}
+  .v2-strip{padding:7px 4px 7px 22px;gap:5px}
+  .v2-st-num strong{font-size:clamp(26px, 2.3vw, 36px)}
+  .v2-chat-box{padding:7px 10px}
+  .v2-chat-box img{width:56px;height:44px}
+  .v2-scan-row{padding:5px 6px;font-size:12px}
+  .v2-rep-sheet{padding:8px 12px}
+  .v2-rep-row{padding:3px 6px}
+  .v2-rep-row .th{width:38px;height:24px}
 
-  #concept-2{padding:10px 0}
-  .c2-masthead{padding:10px 0}
-  .c2-zone{padding:14px 22px}
-  .c2-big-num{font-size:clamp(54px, 5vw, 84px)}
-  .c2-zero{font-size:clamp(58px, 5.2vw, 88px)}
-  .c2-rhythm{font-size:clamp(52px, 4.6vw, 76px)}
-  .c2-proof-img{height:132px}
-  .c2-copy{margin-top:8px;font-size:13.5px}
-  .c2-zD-cta{margin-top:12px}
-
-  #concept-3{padding:12px 0}
-  .c3-shell{gap:12px}
-  .c3-hd{padding-bottom:10px}
-  .c3-stage-wrap{height:clamp(370px, 56vh, 450px)}
-  .c3-slide{padding:18px 24px}
-  .c3-art-photo{min-height:140px}
-  .c3-timeline{padding-top:12px}
+  #concept-3{padding:10px 0}
+  .v3-shell{gap:10px}
+  .v3-hd{padding-bottom:9px}
+  .v3-stage{height:clamp(385px, 58vh, 465px)}
+  .v3-slide{padding:18px 24px}
+  .v3-title{font-size:clamp(24px, 2vw, 32px)}
+  .v3-hm-num{font-size:clamp(36px, 3vw, 48px)}
+  .a1-photo,.a2-board,.a3-photo{min-height:140px}
+  .v3-timeline{padding-top:14px}
 }
 
 /* ==========================================================================
@@ -1448,44 +1153,43 @@ img{display:block;max-width:100%}
   .top-bar{height:auto;padding:8px 0}
   .top-bar-in{flex-wrap:wrap;gap:8px}
   .tb-meta{display:none}
-  .tb-tabs{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
-  .tb-tab{font-size:10.5px;padding:0 6px;height:32px;text-align:center;overflow:hidden;text-overflow:ellipsis}
-  .stage-host{padding-top:84px}
-  .concept-view{min-height:auto;padding:18px 0 36px}
+  .tb-tabs{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .tb-tab{font-size:10.5px;padding:0 6px;height:33px;text-align:center;overflow:hidden;text-overflow:ellipsis}
+  .stage-host{padding-top:86px}
+  .concept-view{min-height:auto;padding:14px 0 34px}
 
-  .c1-grid{grid-template-columns:1fr;gap:22px}
-  .c1-h2{font-size:28px}
-  .c1-stage{height:auto;min-height:520px;padding:14px}
-  .c1-scenes{position:static}
-  .c1-scene{position:static;display:none;transform:none;opacity:1}
-  .c1-scene.is-active{display:flex}
-  .s1-board,.s2-wrap,.s3-wrap{grid-template-columns:1fr;height:auto}
-  .s2-post-card{grid-template-columns:1fr}
-  .s2-post-card img{width:100%;height:150px}
-  .s4-item{grid-template-columns:46px 1fr;gap:8px}
-  .s4-logo,.s4-link{display:none}
+  .v2-masthead{grid-template-columns:1fr;text-align:left;gap:5px}
+  .v2-title{text-align:left;font-size:23px}
+  .v2-body{grid-template-columns:1fr;height:auto;min-height:auto}
+  .v2-hero{border-right:0;border-bottom:1px solid var(--line-strong);padding:18px 0}
+  .v2-hero-top{flex-direction:column;align-items:flex-start;gap:12px}
+  .v2-stack-stage{min-height:290px;padding:52px 14px 16px}
+  .v2-stack-hint{display:none}
+  .v2-deck{width:92%;height:210px;margin-top:26px}
+  .v2-rail{grid-template-rows:auto}
+  .v2-strip{padding:18px 0}
+  .v2-chat-box{grid-template-columns:56px 1fr}
+  .v2-approve-btn{grid-column:1 / -1;text-align:center}
+  .v2-rep-sheet{transform:none}
 
-  .c2-masthead{grid-template-columns:1fr;text-align:left;gap:6px}
-  .c2-title{text-align:left;font-size:24px}
-  .c2-row-top,.c2-row-bot,.c2-zA,.c2-zD{grid-template-columns:1fr}
-  .c2-row-top .c2-zone:first-child,.c2-row-bot .c2-zone:first-child{border-right:0;border-bottom:1px solid var(--line-strong);padding-left:0}
-  .c2-zone{padding:20px 0}
-  .c2-proof,.c2-chat-snip,.c2-report{transform:none}
-  .c2-chat-snip{grid-template-columns:64px 1fr}
-  .c2-chat-ok{grid-column:1 / -1;text-align:center}
-
-  .c3-hd{flex-direction:column;align-items:flex-start;gap:12px}
-  .c3-hd-right{width:100%;justify-content:space-between}
-  .c3-hd-note{text-align:left;font-size:13px}
-  .c3-stage-wrap{height:auto;overflow:visible}
-  .c3-nav-btn{display:none}
-  .c3-deck{position:static;height:auto}
-  .c3-slide{position:static;width:100%;height:auto;transform:none !important;display:none;grid-template-columns:1fr;padding:16px}
-  .c3-slide.is-active{display:grid;opacity:1}
-  .c3-nodes{grid-template-columns:1fr 1fr;gap:12px}
-  .c3-node::before{display:none}
-  .c3-node{padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff}
-  .c3-node.is-active{border-color:var(--or);background:var(--bg-soft)}
+  .v3-hd{flex-direction:column;align-items:flex-start;gap:12px}
+  .v3-hd-right{width:100%;justify-content:space-between}
+  .v3-hd-note{text-align:left;font-size:13px}
+  .v3-stage{height:auto;overflow:visible}
+  .v3-arrow{display:none}
+  .v3-deck{position:static;height:auto}
+  .v3-slide{position:static;width:100%;height:auto;transform:none !important;display:none;grid-template-columns:1fr;padding:16px;gap:18px}
+  .v3-slide.is-active{display:grid;opacity:1}
+  .a1-photo{overflow:visible;min-height:0}
+  .a1-photo img{height:185px;border-radius:8px}
+  .a1-chat-overlay{position:static;margin-top:10px;flex-direction:column;align-items:stretch}
+  .a4-row{grid-template-columns:46px 1fr;gap:8px}
+  .a4-row .lg,.a4-row .go{display:none}
+  .v3-track-cursor{display:none}
+  .v3-nodes{grid-template-columns:1fr 1fr;gap:10px}
+  .v3-node::before{display:none}
+  .v3-node{padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+  .v3-node.is-active{border-color:var(--or);background:var(--bg-soft)}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -1499,12 +1203,11 @@ img{display:block;max-width:100%}
   <div class="top-bar-in">
     <div class="tb-brand">
       <img src="assets/cursor.svg" alt="KLIQ">
-      KLIQ · КЛИК <span>5-й блок · 3 концепта</span>
+      KLIQ · КЛИК <span>5-й блок · v2</span>
     </div>
-    <nav class="tb-tabs" aria-label="Выбор концепта 5-го блока">
-      <button class="tb-tab is-active" type="button" data-concept="1"><span class="tb-num">1.</span>Живая сцена</button>
-      <button class="tb-tab" type="button" data-concept="2"><span class="tb-num">2.</span>Журнальный разворот</button>
-      <button class="tb-tab" type="button" data-concept="3"><span class="tb-num">3.</span>Живой таймлайн</button>
+    <nav class="tb-tabs" aria-label="Выбор варианта 5-го блока">
+      <button class="tb-tab is-active" type="button" data-concept="2"><span class="tb-dot">Вариант 2 ·</span> Журнальный разворот</button>
+      <button class="tb-tab" type="button" data-concept="3"><span class="tb-dot">Вариант 3 ·</span> Живой таймлайн</button>
     </nav>
     <div class="tb-meta">Палитра KLIQ · 1 экран</div>
   </div>
@@ -1513,239 +1216,173 @@ img{display:block;max-width:100%}
 <main class="stage-host">
 
   <!-- ====================================================================
-       CONCEPT 1: LIVE STUDIO STAGE (KLIQ V17 DNA)
+       VARIANT 2: ASYMMETRIC EUROPEAN EDITORIAL SPREAD (1 HERO + 3 LIGHT PROOFS)
        ==================================================================== -->
-  <section class="concept-view is-active" id="concept-1" aria-label="Концепт 1: Живая студийная сцена">
+  <section class="concept-view is-active" id="concept-2" aria-label="Вариант 2: Журнальный разворот KLIQ">
     <div class="wrap">
-      <div class="c1-grid">
-        <div class="c1-left">
-          <div>
-            <h2 class="c1-h2">
-              Почему такой сервис
-              <span class="c1-h2-line2">
-                <span class="k-frame"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>делаем только мы</span>
-                <span class="k-tilt">7/0</span>
-              </span>
-            </h2>
-            <p class="c1-lead">Не подрядчик на подхвате, а системный контент-отдел под ваш бизнес с ежедневным графиком и прозрачным процессом.</p>
-          </div>
-
-          <div class="c1-rows" role="tablist" aria-label="Преимущества процесса KLIQ">
-            <button class="c1-row is-active" type="button" role="tab" aria-selected="true" data-c1-idx="0">
-              <span class="c1-r-idx">01</span>
-              <span>
-                <span class="c1-r-title">Запуск за 72 часа</span>
-                <span class="c1-r-desc">За два дня проводим аудит, обновляем упаковку и план, а на третий день выходят первые публикации.</span>
-              </span>
-              <span class="c1-r-tag">Старт</span>
-            </button>
-            <button class="c1-row" type="button" role="tab" aria-selected="false" data-c1-idx="1">
-              <span class="c1-r-idx">02</span>
-              <span>
-                <span class="c1-r-title">Письменно без созвонов</span>
-                <span class="c1-r-desc">Один раз передаёте вводные текстом, дальше все материалы согласуете в чате в один клик.</span>
-              </span>
-              <span class="c1-r-tag">0 ч звонков</span>
-            </button>
-            <button class="c1-row" type="button" role="tab" aria-selected="false" data-c1-idx="2">
-              <span class="c1-r-idx">03</span>
-              <span>
-                <span class="c1-r-title">Проверка по 38-ФЗ и 168-ФЗ</span>
-                <span class="c1-r-desc">Каждый пост, рекламный блок и маркировка проходят проверку до выхода в ленту.</span>
-              </span>
-              <span class="c1-r-tag">Без штрафов</span>
-            </button>
-            <button class="c1-row" type="button" role="tab" aria-selected="false" data-c1-idx="3">
-              <span class="c1-r-idx">04</span>
-              <span>
-                <span class="c1-r-title">Пятничный отчёт с фактами</span>
-                <span class="c1-r-desc">Каждую пятницу присылаем живую сводку со ссылками на все выходы и планом на неделю.</span>
-              </span>
-              <span class="c1-r-tag">Раз в неделю</span>
-            </button>
-          </div>
-
-          <div class="c1-foot">
-            <a href="#lead" class="k-btn">Обсудить задачу <span class="arr" aria-hidden="true">→</span></a>
-            <div class="c1-foot-note"><b>Ритм 7/0</b> без пауз, отпусков и больничных</div>
-          </div>
+      <div class="v2-spread">
+        <div class="v2-masthead">
+          <div class="v2-kicker">KLIQ · Стандарт работы</div>
+          <h2 class="v2-title">Почему такой сервис делаем только мы</h2>
+          <div class="v2-issue">Ритм 7/0 · С 2023 года</div>
         </div>
 
-        <div class="c1-stage" aria-live="polite">
-          <div class="c1-stage-bar">
-            <div class="c1-stage-label">
-              <span class="c1-stage-mark" aria-hidden="true"></span>
-              <span id="c1-stage-title">Доска запуска · 72 часа до первых выходов</span>
+        <div class="v2-body">
+          <!-- DOMINANT LEFT HERO: 72 ч + LIVING 3-PHOTO STACK -->
+          <div class="v2-hero">
+            <div class="v2-hero-top">
+              <div class="v2-big-72">72 ч
+                <svg viewBox="0 0 180 12" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M2 9C48 3 128 2.5 178 8" stroke="#FF4D00" stroke-width="5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="v2-hero-sub">
+                <span class="k-frame"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>до первых выходов</span>
+                <p class="v2-hero-lead">Без двухнедельных презентаций: за два дня обновляем упаковку и план, на третий день ваши площадки уже живут.</p>
+              </div>
             </div>
-            <div class="c1-stage-dots" aria-hidden="true">
-              <span class="c1-sdot is-active" data-c1-dot="0"></span>
-              <span class="c1-sdot" data-c1-dot="1"></span>
-              <span class="c1-sdot" data-c1-dot="2"></span>
-              <span class="c1-sdot" data-c1-dot="3"></span>
+
+            <div class="v2-stack-stage">
+              <div class="v2-stack-tabs" role="tablist" aria-label="Дни запуска">
+                <button class="v2-stab" type="button" role="tab" data-stack-i="0">Д1 · Аудит</button>
+                <button class="v2-stab" type="button" role="tab" data-stack-i="1">Д2 · План</button>
+                <button class="v2-stab is-active" type="button" role="tab" data-stack-i="2">Д3 · В ленте</button>
+              </div>
+              <div class="v2-stack-hint">Нажмите на кадр →</div>
+
+              <div class="v2-deck" id="v2-deck" title="Перелистнуть этап запуска">
+                <article class="v2-card is-back" data-card-i="0">
+                  <i class="cd" aria-hidden="true"></i><i class="cd" aria-hidden="true"></i><i class="cd" aria-hidden="true"></i><i class="cd" aria-hidden="true"></i>
+                  <div class="v2-c-photo">
+                    <img src="img/preview/beauty-studio.jpg" alt="День 1: Аудит и упаковка студии красоты">
+                    <span class="v2-c-stamp">День 1 · 0-24 ч</span>
+                  </div>
+                  <div class="v2-c-meta">
+                    <b>Аудит и упаковка площадок</b>
+                    <span>Шапка · обложки · прайс</span>
+                  </div>
+                </article>
+
+                <article class="v2-card is-mid" data-card-i="1">
+                  <i class="cd" aria-hidden="true"></i><i class="cd" aria-hidden="true"></i><i class="cd" aria-hidden="true"></i><i class="cd" aria-hidden="true"></i>
+                  <div class="v2-c-photo">
+                    <img src="img/preview/coffee-raf.jpg" alt="День 2: Контент-план на месяц">
+                    <span class="v2-c-stamp">День 2 · 24-48 ч</span>
+                  </div>
+                  <div class="v2-c-meta">
+                    <b>План публикаций на месяц</b>
+                    <span>Рубрики · темы · ритм 7/0</span>
+                  </div>
+                </article>
+
+                <article class="v2-card is-front" data-card-i="2">
+                  <i class="cd" aria-hidden="true"></i><i class="cd" aria-hidden="true"></i><i class="cd" aria-hidden="true"></i><i class="cd" aria-hidden="true"></i>
+                  <div class="v2-c-photo">
+                    <img src="img/preview/coffee-box.jpg" alt="День 3: Первая публикация в ленте">
+                    <span class="v2-c-stamp">День 3 · Вышло</span>
+                  </div>
+                  <div class="v2-c-meta">
+                    <b>Первая публикация уже в ленте</b>
+                    <span>ВКонтакте · Telegram · 38-ФЗ</span>
+                  </div>
+                </article>
+              </div>
+
+              <img class="v2-cursor" src="assets/cursor.svg" alt="" aria-hidden="true">
+            </div>
+
+            <div class="v2-hero-foot">
+              <a href="#lead" class="k-btn">Обсудить задачу <span class="arr" aria-hidden="true">→</span></a>
+              <div class="v2-hero-note"><b>Системный контент-отдел</b> без пропаданий, пауз и отговорок</div>
             </div>
           </div>
 
-          <div class="c1-scenes">
-            <!-- Scene 1: 72 hours -->
-            <div class="c1-scene is-active" data-c1-scene="0">
-              <div class="s1-board">
-                <div class="s1-steps">
-                  <div class="s1-step">
-                    <div class="s1-step-hd"><span>День 1</span><span class="s1-step-stat">0-24 ч</span></div>
-                    <div class="s1-step-t">Аудит и упаковка</div>
-                    <p class="s1-step-p">Приводим в порядок шапку, описания, обложки и навигацию на всех выбранных площадках.</p>
-                  </div>
-                  <div class="s1-step">
-                    <div class="s1-step-hd"><span>День 2</span><span class="s1-step-stat">24-48 ч</span></div>
-                    <div class="s1-step-t">План на месяц вперёд</div>
-                    <p class="s1-step-p">Собираем рубрики, темы по вашим услугам и утверждаем график выходов 7/0 в чате.</p>
-                  </div>
-                  <div class="s1-step is-focus">
-                    <div class="s1-step-hd"><span>День 3 · В ленте</span><span class="s1-step-stat">48-72 ч</span></div>
-                    <div class="s1-step-t">Первые публикации вышли</div>
-                    <p class="s1-step-p">Материалы проверены по 38-ФЗ, оформлены в вашем стиле и уже работают на площадках.</p>
-                  </div>
+          <!-- RIGHT EDITORIAL RAIL: 3 LIGHTWEIGHT, INTERACTIVE SECONDARY PROOFS -->
+          <div class="v2-rail">
+            <!-- Strip 1: 0 hours on calls + Interactive 1-click approval -->
+            <div class="v2-strip">
+              <div class="v2-st-hd">
+                <div class="v2-st-num">
+                  <strong class="is-bl">0</strong>
+                  <span>часов на лишние созвоны</span>
                 </div>
+                <span class="v2-st-tag">В чате в 1 клик</span>
+              </div>
 
-                <div class="s1-preview">
-                  <i class="c-dot" aria-hidden="true"></i><i class="c-dot" aria-hidden="true"></i><i class="c-dot" aria-hidden="true"></i><i class="c-dot" aria-hidden="true"></i>
-                  <div class="s1-pv-top">
-                    <div class="s1-pv-brand">Кофейня «Зерно» · Выпуск #01</div>
-                    <div class="s1-pv-logos">
-                      <img src="assets/logos/vk-app.svg" alt="ВКонтакте">
-                      <img src="assets/logos/telegram-app.svg" alt="Telegram">
-                    </div>
-                  </div>
-                  <div class="s1-pv-photo">
-                    <img src="img/preview/coffee-raf.jpg" alt="Превью первой публикации с авторским рафом">
-                    <span class="s1-pv-badge">Вышло на 3-й день · 72 ч</span>
-                  </div>
-                  <div class="s1-pv-copy">
-                    <b>Сезонный цитрусовый раф уже в утреннем меню</b>
-                    Показали живой кадр из зала, состав без воды и понятный маршрут до ближайшей точки.
-                  </div>
-                  <img class="s1-cursor" src="assets/cursor.svg" alt="" aria-hidden="true">
+              <div class="v2-chat-box" id="v2-chat-box">
+                <img id="v2-chat-img" src="img/preview/beauty-studio.jpg" alt="Пост на согласовании">
+                <div class="v2-chat-txt">
+                  <b id="v2-chat-title">Уход за 45 минут и запись · Завтра 10:00</b>
+                  <span id="v2-chat-sub">Текст, живое фото и маркировка готовы к выходу</span>
+                </div>
+                <button class="v2-approve-btn" id="v2-approve-btn" type="button">В выпуск →</button>
+                <div class="v2-approve-stamp" aria-live="polite">
+                  <span class="v2-stamp-badge">Согласовано · в графике</span>
                 </div>
               </div>
             </div>
 
-            <!-- Scene 2: Written without calls -->
-            <div class="c1-scene" data-c1-scene="1">
-              <div class="s2-wrap">
-                <div class="s2-chat">
-                  <div class="s2-chat-hd">
-                    <b>Рабочий чат · Команда KLIQ</b>
-                    <span>Переписка без лишних звонков</span>
-                  </div>
-                  <div class="s2-chat-body">
-                    <div class="s2-msg-in">
-                      <small>Вы · Вводные на старте</small>
-                      Отправили прайс, фото студии и 3 главные услуги. На созвоны времени нет.
-                    </div>
-                    <div class="s2-post-card">
-                      <img src="img/preview/beauty-studio.jpg" alt="Готовая публикация для студии красоты">
-                      <div class="s2-post-meta">
-                        <b>Готовый пост на завтра · 10:00</b>
-                        <p>Разобрали процедуру ухода за 45 минут, добавили честный прайс и запись в сообщения.</p>
-                        <span class="s2-approve">Согласовано в 1 клик</span>
-                      </div>
-                    </div>
-                    <div class="s2-msg-out">
-                      Отлично, выпускаем по графику. Спасибо, что без звонка!
-                    </div>
-                  </div>
+            <!-- Strip 2: 38-FZ / 168-FZ + Live Blue Scanner -->
+            <div class="v2-strip">
+              <div class="v2-st-hd">
+                <div class="v2-st-num">
+                  <strong>38-ФЗ</strong>
+                  <span>и 168-ФЗ до выхода</span>
                 </div>
+                <span class="k-tilt">Проверено до выхода</span>
+              </div>
 
-                <div class="s2-side">
-                  <div class="s2-zero">
-                    <span class="s2-zero-num">0 ч
-                      <svg viewBox="0 0 120 12" fill="none" preserveAspectRatio="none" aria-hidden="true">
-                        <path d="M2 8.5C34 3 84 2.5 118 7.8" stroke="#FF4D00" stroke-width="4.5" stroke-linecap="round"/>
-                      </svg>
-                    </span>
-                    <div class="s2-zero-cap">на пустые созвоны</div>
-                    <div class="s2-zero-sub">Все договорённости, правки и утверждения хранятся в одной переписке.</div>
-                  </div>
-                  <div class="s2-rules">
-                    <div class="s2-rule"><b>01</b><span>Передаёте вводные один раз на старте</span></div>
-                    <div class="s2-rule"><b>02</b><span>Получаете готовые карточки постов в чате</span></div>
-                    <div class="s2-rule"><b>03</b><span>Отвечаете, когда удобно, без привязки к часу</span></div>
-                  </div>
+              <div class="v2-scan-list" id="v2-scan-list">
+                <div class="v2-scan-beam" aria-hidden="true"></div>
+                <div class="v2-scan-row is-lit" data-scan-r="0">
+                  <span>Честные факты о продукте без выдуманных обещаний</span>
+                  <b>38-ФЗ</b>
+                </div>
+                <div class="v2-scan-row" data-scan-r="1">
+                  <span>Чистые русские подписи и названия рядом с брендом</span>
+                  <b>168-ФЗ</b>
+                </div>
+                <div class="v2-scan-row" data-scan-r="2">
+                  <span>Маркировка рекламных публикаций заранее, без штрафов</span>
+                  <b>ERID</b>
                 </div>
               </div>
             </div>
 
-            <!-- Scene 3: Legal check 38-FZ & 168-FZ -->
-            <div class="c1-scene" data-c1-scene="2">
-              <div class="s3-wrap">
-                <div class="s3-scan-beam" aria-hidden="true"></div>
-                <div class="s3-post">
-                  <div class="s3-photo-box">
-                    <img src="img/preview/brand-interior.jpg" alt="Интерьер шоурума в проверяемой публикации">
-                    <div class="s3-stamp">Проверено до выхода · 38-ФЗ · 168-ФЗ</div>
-                  </div>
-                  <div class="s3-excerpt">
-                    Обновили экспозицию в шоуруме: <mark>цены и сроки указаны точно</mark>, <mark>текст на русском</mark>, <mark>рекламная маркировка</mark> внесена до публикации.
-                  </div>
+            <!-- Strip 3: 7/0 + Tactile 3D-Tilt Friday Report -->
+            <div class="v2-strip">
+              <div class="v2-st-hd">
+                <div class="v2-st-num">
+                  <strong class="is-or">7/0</strong>
+                  <span>пятничный отчёт с фактами</span>
                 </div>
-                <div class="s3-checks">
-                  <div class="s3-chk-hd">Проверка каждого выпуска до ленты</div>
-                  <div class="s3-chk-item">
-                    <div class="s3-chk-top"><span>Честные формулировки</span><span class="s3-chk-code">38-ФЗ</span></div>
-                    <p>Никаких «лучший на рынке» и выдуманных гарантий, только проверяемые факты о вашем продукте.</p>
-                  </div>
-                  <div class="s3-chk-item">
-                    <div class="s3-chk-top"><span>Чистый русский язык</span><span class="s3-chk-code">168-ФЗ</span></div>
-                    <p>Корректные названия и подписи на русском рядом с брендом, без нарушений языкового закона.</p>
-                  </div>
-                  <div class="s3-chk-item">
-                    <div class="s3-chk-top"><span>Маркировка рекламы</span><span class="s3-chk-code">ERID</span></div>
-                    <p>Если публикация рекламная, ставим пометку и данные рекламодателя заранее, до выхода.</p>
-                  </div>
-                  <div class="s3-chk-foot">Вы защищены от штрафов ещё до того, как пост увидит первый читатель.</div>
-                </div>
+                <span class="v2-st-tag" id="v2-rep-count">7 из 7 выходов</span>
               </div>
-            </div>
 
-            <!-- Scene 4: Friday report -->
-            <div class="c1-scene" data-c1-scene="3">
-              <div class="s4-sheet">
-                <div class="s4-hd">
-                  <div>
-                    <div class="s4-hd-title">Пятничный отчёт · Команда KLIQ</div>
-                    <div class="s4-hd-sub">Сводка за неделю · 7 из 7 дней без пропусков</div>
+              <div class="v2-rep-wrap" id="v2-rep-wrap">
+                <div class="v2-rep-sheet" id="v2-rep-sheet">
+                  <div class="v2-rep-hd">
+                    <b>Отчёт за неделю · Пятница</b>
+                    <span>17:00 · без пропусков</span>
                   </div>
-                  <div class="s4-hd-rhythm">7/0</div>
-                </div>
-                <div class="s4-list">
-                  <div class="s4-item">
-                    <img class="s4-thumb" src="img/preview/coffee-raf.jpg" alt="Пост ВКонтакте">
-                    <img class="s4-logo" src="assets/logos/vk-app.svg" alt="ВК">
-                    <div class="s4-info"><b>ВКонтакте · Сезонное меню и маршрут</b><span>Вышло в Пн · 10:00 · проверено 38-ФЗ</span></div>
-                    <span class="s4-link">Ссылка →</span>
-                  </div>
-                  <div class="s4-item">
-                    <img class="s4-thumb" src="img/preview/dzen-article.jpg" alt="Статья в Дзене">
-                    <img class="s4-logo" src="assets/logos/dzen.png" alt="Дзен">
-                    <div class="s4-info"><b>Яндекс Дзен · Разбор частых вопросов клиентов</b><span>Вышло в Ср · 11:30 · 4 200 знаков</span></div>
-                    <span class="s4-link">Ссылка →</span>
-                  </div>
-                  <div class="s4-item">
-                    <img class="s4-thumb" src="img/preview/vc-case.jpg" alt="Кейс на VC.ru">
-                    <img class="s4-logo" src="assets/logos/vc.png" alt="VC.ru">
-                    <div class="s4-info"><b>VC.ru · Кейс упаковки и запуска процесса</b><span>Вышло в Чт · 14:00 · живые цифры</span></div>
-                    <span class="s4-link">Ссылка →</span>
-                  </div>
-                  <div class="s4-item">
-                    <img class="s4-thumb" src="img/preview/beauty-studio.jpg" alt="Пост в Telegram">
-                    <img class="s4-logo" src="assets/logos/telegram-app.svg" alt="Telegram">
-                    <div class="s4-info"><b>Telegram · Разбор услуги и запись на выходные</b><span>Вышло в Пт · 09:30 · согласовано в чате</span></div>
-                    <span class="s4-link">Ссылка →</span>
-                  </div>
-                </div>
-                <div class="s4-foot">
-                  <span>Следующая неделя: план из 7 тем уже в чате</span>
-                  <b>Пятница · 17:00</b>
+                  <button class="v2-rep-row is-active" type="button" data-rep-i="0">
+                    <img class="th" src="img/preview/dzen-article.jpg" alt="Дзен">
+                    <img class="lg" src="assets/logos/dzen.png" alt="Дзен">
+                    <div><b>Разбор услуги в Дзене</b><small>Среда · 11:30 · проверено 38-ФЗ</small></div>
+                    <span class="go">Открыть</span>
+                  </button>
+                  <button class="v2-rep-row" type="button" data-rep-i="1">
+                    <img class="th" src="img/preview/brand-interior.jpg" alt="ВКонтакте">
+                    <img class="lg" src="assets/logos/vk-app.svg" alt="ВК">
+                    <div><b>Шоурум и прайс во ВКонтакте</b><small>Четверг · 10:00 · проверено 38-ФЗ</small></div>
+                    <span class="go">Открыть</span>
+                  </button>
+                  <button class="v2-rep-row" type="button" data-rep-i="2">
+                    <img class="th" src="img/preview/vc-case.jpg" alt="VC.ru">
+                    <img class="lg" src="assets/logos/vc.png" alt="VC.ru">
+                    <div><b>Кейс процесса на VC.ru</b><small>Пятница · 14:00 · проверено 38-ФЗ</small></div>
+                    <span class="go">Открыть</span>
+                  </button>
                 </div>
               </div>
             </div>
@@ -1756,292 +1393,221 @@ img{display:block;max-width:100%}
   </section>
 
   <!-- ====================================================================
-       CONCEPT 2: SWISS EDITORIAL SPREAD (PRINT-MEETS-DIGITAL, ZERO CARDS)
+       VARIANT 3: CINEMATIC STUDIO TIMELINE (CLEAR HIERARCHY + LIVING ARTIFACTS)
        ==================================================================== -->
-  <section class="concept-view" id="concept-2" aria-label="Концепт 2: Журнальный разворот KLIQ">
+  <section class="concept-view" id="concept-3" aria-label="Вариант 3: Живой таймлайн работы">
     <div class="wrap">
-      <div class="c2-spread">
-        <div class="c2-masthead">
-          <div class="c2-kicker">KLIQ · Стандарт работы</div>
-          <h2 class="c2-title">Почему такой сервис делаем только мы</h2>
-          <div class="c2-issue">Ритм 7/0 · С 2023 года</div>
-        </div>
-
-        <div class="c2-row-top">
-          <!-- Quadrant A: 72 ч + tilted photo proof -->
-          <div class="c2-zone">
-            <div class="c2-zA">
-              <div>
-                <div class="c2-big-num">72 ч
-                  <svg class="c2-stroke" viewBox="0 0 180 12" fill="none" preserveAspectRatio="none" aria-hidden="true">
-                    <path d="M2 9C48 3 128 2.5 178 8" stroke="#FF4D00" stroke-width="5" stroke-linecap="round"/>
-                  </svg>
-                </div>
-                <div class="c2-zA-frame">
-                  <span class="k-frame"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>до первых выходов</span>
-                </div>
-                <p class="c2-copy">Не тратим две недели на пустые презентации: за два дня проводим аудит, обновляем упаковку и план, а на третий день площадки уже живут.</p>
-              </div>
-              <div class="c2-proof">
-                <span class="c2-proof-stamp">38-ФЗ · Проверено</span>
-                <img class="c2-proof-img" src="img/preview/coffee-box.jpg" alt="Живой пример публикации KLIQ">
-                <div class="c2-proof-bar">
-                  <b>День 3 · Первая публикация</b>
-                  <span>ВК · Telegram</span>
-                </div>
-                <img class="c2-proof-cursor" src="assets/cursor.svg" alt="" aria-hidden="true">
-              </div>
-            </div>
-          </div>
-
-          <!-- Quadrant B: Giant 0 + chat snippet -->
-          <div class="c2-zone">
-            <div>
-              <div class="c2-zB-top">
-                <span class="c2-zero">0</span>
-                <div class="c2-zB-hd">часов на лишние созвоны</div>
-              </div>
-              <p class="c2-copy">Спокойная письменная работа: один раз передаёте вводные на старте, а дальше утверждаете готовые материалы в чате, когда вам удобно.</p>
-            </div>
-            <div class="c2-chat-snip">
-              <img src="img/preview/beauty-studio.jpg" alt="Миниатюра поста на согласовании">
-              <div>
-                <b>Карточка поста на завтра · 10:00</b>
-                <span>Текст, фото и маркировка готовы к выходу</span>
-              </div>
-              <span class="c2-chat-ok">В выпуск →</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="c2-row-bot">
-          <!-- Quadrant C: Sculptural 38-FZ -->
-          <div class="c2-zone">
-            <div>
-              <div class="c2-fz-row">
-                <span class="c2-fz-num">38-ФЗ</span>
-                <span class="k-tilt">168-ФЗ · маркировка</span>
-              </div>
-              <p class="c2-copy">Каждая публикация, рекламная пометка и формулировка проверяются до выхода в ленту, чтобы бизнес работал спокойно и без штрафов.</p>
-            </div>
-            <div class="c2-fz-list">
-              <div class="c2-fz-line"><span>Только проверяемые факты без обещаний роста</span><b>38-ФЗ</b></div>
-              <div class="c2-fz-line"><span>Чистые русские подписи и названия в макетах</span><b>168-ФЗ</b></div>
-              <div class="c2-fz-line"><span>Маркировка рекламных публикаций заранее</span><b>ERID</b></div>
-            </div>
-          </div>
-
-          <!-- Quadrant D: Giant 7/0 + Friday Report + CTA -->
-          <div class="c2-zone">
-            <div class="c2-zD">
-              <div>
-                <div class="c2-rhythm">7/0</div>
-                <div class="c2-zD-title">Пятничный отчёт с фактами и ссылками</div>
-                <p class="c2-copy">Работаем без выходных, отпусков и больничных. Каждую пятницу у вас в чате список всех выходов и план на следующую неделю.</p>
-                <div class="c2-zD-cta">
-                  <a href="#lead" class="k-btn">Обсудить задачу <span class="arr" aria-hidden="true">→</span></a>
-                </div>
-              </div>
-              <div class="c2-report">
-                <div class="c2-rep-hd">
-                  <b>Отчёт за неделю</b>
-                  <span>Пятница · 17:00</span>
-                </div>
-                <div class="c2-rep-row">
-                  <img class="th" src="img/preview/dzen-article.jpg" alt="Статья в Дзене">
-                  <img class="lg" src="assets/logos/dzen.png" alt="Дзен">
-                  <div><b>Разбор услуги в Дзене</b><small>Среда · 11:30 · проверено</small></div>
-                  <span class="go">Открыть</span>
-                </div>
-                <div class="c2-rep-row">
-                  <img class="th" src="img/preview/brand-interior.jpg" alt="Пост ВКонтакте">
-                  <img class="lg" src="assets/logos/vk-app.svg" alt="ВК">
-                  <div><b>Шоурум и прайс во ВКонтакте</b><small>Четверг · 10:00 · проверено</small></div>
-                  <span class="go">Открыть</span>
-                </div>
-                <div class="c2-rep-row">
-                  <img class="th" src="img/preview/vc-case.jpg" alt="Публикация VC.ru">
-                  <img class="lg" src="assets/logos/vc.png" alt="VC.ru">
-                  <div><b>Кейс процесса на VC.ru</b><small>Пятница · 14:00 · проверено</small></div>
-                  <span class="go">Открыть</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ====================================================================
-       CONCEPT 3: INTERACTIVE HORIZONTAL PROCESS TIMELINE
-       ==================================================================== -->
-  <section class="concept-view" id="concept-3" aria-label="Концепт 3: Интерактивный таймлайн работы">
-    <div class="wrap">
-      <div class="c3-shell">
-        <div class="c3-hd">
-          <h2 class="c3-h2">
+      <div class="v3-shell">
+        <div class="v3-hd">
+          <h2 class="v3-h2">
             Почему такой сервис
-            <span class="c3-hl">делаем только мы
+            <span class="v3-hl">делаем только мы
               <svg viewBox="0 0 260 10" fill="none" preserveAspectRatio="none" aria-hidden="true">
                 <path d="M2 7.5C68 2.5 186 2 258 7" stroke="#FF4D00" stroke-width="4.2" stroke-linecap="round"/>
               </svg>
             </span>
           </h2>
-          <div class="c3-hd-right">
-            <div class="c3-hd-note">От первых вводных письменно до пятничного отчёта со ссылками</div>
+          <div class="v3-hd-right">
+            <div class="v3-hd-note">Листайте этапы стрелками, кликом или свайпом</div>
             <a href="#lead" class="k-btn">Обсудить задачу <span class="arr" aria-hidden="true">→</span></a>
           </div>
         </div>
 
-        <div class="c3-stage-wrap">
-          <button class="c3-nav-btn c3-prev" type="button" aria-label="Предыдущий этап">←</button>
-          <button class="c3-nav-btn c3-next" type="button" aria-label="Следующий этап">→</button>
+        <div class="v3-stage" id="v3-stage">
+          <button class="v3-arrow v3-prev" type="button" aria-label="Предыдущий этап">←</button>
+          <button class="v3-arrow v3-next" type="button" aria-label="Следующий этап">→</button>
 
-          <div class="c3-deck">
-            <!-- Slide 0: 0-24 h -->
-            <article class="c3-slide is-active" data-c3-slide="0">
-              <div class="c3-sl-left">
+          <div class="v3-deck">
+            <!-- STAGE 01: 0-24h Written brief + 1-click accept -->
+            <article class="v3-slide is-active" data-v3-slide="0">
+              <div class="v3-left">
                 <div>
-                  <div class="c3-sl-time">Этап 01 · 0-24 часа</div>
-                  <h3 class="c3-sl-title">Вводные письменно, без созвонов</h3>
-                  <p class="c3-sl-text">Вы один раз передаёте вводные, фото и прайс в чате. Не тратим ваши часы на бесконечные созвоны и сразу фиксируем договорённости текстом.</p>
+                  <div class="v3-kicker">Этап 01 · 0-24 часа</div>
+                  <h3 class="v3-title">Вводные письменно, без созвонов</h3>
+                  <p class="v3-text">Один раз отправляете прайс, фото и пожелания в чат. Никаких часовых созвонов, всё согласуете в удобную минуту в один клик.</p>
                 </div>
-                <div class="c3-sl-facts">
-                  <div class="c3-sl-fact">Время на созвоны <span>0 часов</span></div>
-                  <div class="c3-sl-fact">Формат согласований <span>В чате в 1 клик</span></div>
-                  <div class="c3-sl-fact">Старт аудита и упаковки <span>В первый день</span></div>
+                <div class="v3-hero-metric">
+                  <span class="v3-hm-num is-bl">0 ч
+                    <svg viewBox="0 0 100 10" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                      <path d="M2 7.5C30 2.5 70 2 98 7" stroke="#0047FF" stroke-width="4" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  <div class="v3-hm-cap"><b>на лишние созвоны</b>Договорённости зафиксированы текстом</div>
                 </div>
               </div>
-              <div class="c3-sl-art">
-                <div class="c3-art-bar"><b>Рабочий чат · Передача вводных</b><span>День 1 · 10:15</span></div>
-                <div class="c3-art-photo">
-                  <img src="img/preview/beauty-studio.jpg" alt="Фото бизнеса и согласование в чате">
-                  <span class="s1-pv-badge">Согласовано письменно · 0 ч звонков</span>
+
+              <div class="ed-box">
+                <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+                <div class="ed-top">
+                  <b>Рабочий чат · Передача вводных</b>
+                  <span>День 1 · 10:15</span>
                 </div>
-                <div class="c3-art-bar">
-                  <span>«Передали фото и прайс, утверждаем текстом»</span>
-                  <b>Принято в работу</b>
+                <div class="a1-photo">
+                  <img src="img/preview/beauty-studio.jpg" alt="Интерьер студии красоты для запуска соцсетей">
+                  <div class="a1-chat-overlay">
+                    <div class="a1-chat-msg">
+                      <b>«Отправили фото салона и прайс, работаем без звонков»</b>
+                      <span id="a1-status-text">Готово к запуску аудита и упаковки сегодня</span>
+                    </div>
+                    <button class="a1-accept-btn" id="a1-accept-btn" type="button">Принять в работу в 1 клик</button>
+                  </div>
                 </div>
               </div>
             </article>
 
-            <!-- Slide 1: 24-72 h -->
-            <article class="c3-slide is-next" data-c3-slide="1">
-              <div class="c3-sl-left">
+            <!-- STAGE 02: 24-72h Packaging & First Posts + Aligning Cursor -->
+            <article class="v3-slide is-next" data-v3-slide="1">
+              <div class="v3-left">
                 <div>
-                  <div class="c3-sl-time">Этап 02 · 24-72 часа</div>
-                  <h3 class="c3-sl-title">Упаковка и первые выходы в ленту</h3>
-                  <p class="c3-sl-text">Обновляем оформление площадок, собираем план на месяц вперёд и выводим первые публикации уже на третий день после старта.</p>
+                  <div class="v3-kicker">Этап 02 · 24-72 часа</div>
+                  <h3 class="v3-title">Упаковка и первые выходы в ленту</h3>
+                  <p class="v3-text">Обновляем обложки, описания и меню, собираем контент-план на месяц и выпускаем первые публикации уже на третий день.</p>
                 </div>
-                <div class="c3-sl-facts">
-                  <div class="c3-sl-fact">Аудит и упаковка <span>За 48 часов</span></div>
-                  <div class="c3-sl-fact">Первые публикации <span>На 3-й день</span></div>
-                  <div class="c3-sl-fact">План тем и рубрик <span>На месяц вперёд</span></div>
+                <div class="v3-hero-metric">
+                  <span class="v3-hm-num is-or">72 ч
+                    <svg viewBox="0 0 110 10" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                      <path d="M2 7.5C32 2.5 78 2 108 7" stroke="#FF4D00" stroke-width="4" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  <div class="v3-hm-cap"><b>до первых публикаций</b>Без двухнедельных презентаций</div>
                 </div>
               </div>
-              <div class="c3-sl-art">
-                <div class="c3-art-bar"><b>Студийный макет · Выпуск #01</b><span>ВКонтакте · Telegram</span></div>
-                <div class="c3-art-photo" style="border:2px solid var(--bl)">
-                  <img src="img/preview/coffee-raf.jpg" alt="Первая публикация на 3-й день">
-                  <span class="s1-pv-badge">Запуск за 72 часа</span>
-                </div>
-                <div class="c3-art-bar">
-                  <span>Единый стиль обложек, фото и текстов</span>
-                  <b>В ленте</b>
-                </div>
-                <img class="s1-cursor" src="assets/cursor.svg" alt="" aria-hidden="true" style="right:24px;bottom:42px">
-              </div>
-            </article>
 
-            <!-- Slide 2: 7/0 & 38-FZ -->
-            <article class="c3-slide" data-c3-slide="2">
-              <div class="c3-sl-left">
-                <div>
-                  <div class="c3-sl-time">Этап 03 · Каждый день 7/0</div>
-                  <h3 class="c3-sl-title">Проверка 38-ФЗ, 168-ФЗ и выпуск</h3>
-                  <p class="c3-sl-text">Площадки работают каждый день без пауз, выходных и больничных. Каждый пост и рекламная маркировка проверяются до публикации.</p>
+              <div class="ed-box">
+                <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+                <div class="ed-top">
+                  <b>Студийная сборка · Выпуск #01</b>
+                  <span>ВКонтакте · Telegram</span>
                 </div>
-                <div class="c3-sl-facts">
-                  <div class="c3-sl-fact">График публикаций <span>7/0 без пауз</span></div>
-                  <div class="c3-sl-fact">Юридическая сверка <span>38-ФЗ · 168-ФЗ</span></div>
-                  <div class="c3-sl-fact">Маркировка рекламы <span>До выхода</span></div>
+                <div class="a2-board">
+                  <img src="img/preview/coffee-raf.jpg" alt="Первая публикация кофейни на 3-й день">
+                  <div class="a2-guide-h" aria-hidden="true"></div>
+                  <div class="a2-guide-v" aria-hidden="true"></div>
+                  <div class="a2-floating-title">Сезонный раф · Выпуск #01</div>
+                  <img class="a2-cursor" src="assets/cursor.svg" alt="" aria-hidden="true">
                 </div>
-              </div>
-              <div class="c3-sl-art">
-                <div class="c3-art-bar"><b>Ритм 7/0 · Все 7 дней активны</b><span>Проверка до выхода</span></div>
-                <div class="c3-art-photo" style="border:2px solid var(--bl)">
-                  <img src="img/preview/brand-interior.jpg" alt="Проверка публикации по 38-ФЗ и 168-ФЗ">
-                  <span class="s3-stamp">Проверено · 38-ФЗ · 168-ФЗ</span>
-                </div>
-                <div class="c3-days" aria-label="Активные дни публикаций">
-                  <span class="c3-day">Пн</span><span class="c3-day">Вт</span><span class="c3-day">Ср</span><span class="c3-day">Чт</span><span class="c3-day">Пт</span><span class="c3-day">Сб</span><span class="c3-day">Вс</span>
+                <div class="a2-steps">
+                  <div class="a2-st">День 1<b>Аудит и упаковка</b></div>
+                  <div class="a2-st">День 2<b>План на месяц</b></div>
+                  <div class="a2-st is-now">День 3<b>Первые выходы</b></div>
                 </div>
               </div>
             </article>
 
-            <!-- Slide 3: Friday report -->
-            <article class="c3-slide" data-c3-slide="3">
-              <div class="c3-sl-left">
+            <!-- STAGE 03: 7/0 Daily Rhythm + 38-FZ Blue Scanner -->
+            <article class="v3-slide" data-v3-slide="2">
+              <div class="v3-left">
                 <div>
-                  <div class="c3-sl-time">Этап 04 · Каждая пятница</div>
-                  <h3 class="c3-sl-title">Отчёт по фактам и ссылкам</h3>
-                  <p class="c3-sl-text">В конце каждой недели вы получаете короткую понятную сводку: что вышло, ссылки на все материалы и утверждённый план на следующую неделю.</p>
+                  <div class="v3-kicker">Этап 03 · Каждый день 7/0</div>
+                  <h3 class="v3-title">Проверка 38-ФЗ и ежедневный выпуск</h3>
+                  <p class="v3-text">Площадки работают каждый день без пауз, выходных и больничных. Каждый текст, подпись и маркировка проверяются до выхода.</p>
                 </div>
-                <div class="c3-sl-facts">
-                  <div class="c3-sl-fact">Частота отчёта <span>Каждую пятницу</span></div>
-                  <div class="c3-sl-fact">Состав сводки <span>Факты и ссылки</span></div>
-                  <div class="c3-sl-fact">План вперёд <span>Готов заранее</span></div>
+                <div class="v3-hero-metric">
+                  <span class="v3-hm-num is-or">7/0
+                    <svg viewBox="0 0 100 10" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                      <path d="M2 7.5C30 2.5 70 2 98 7" stroke="#FF4D00" stroke-width="4" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  <div class="v3-hm-cap"><b>без выходных и штрафов</b>38-ФЗ · 168-ФЗ · маркировка erid</div>
                 </div>
               </div>
-              <div class="c3-sl-art">
-                <div class="c3-art-bar"><b>Пятничный отчёт · 7 из 7 выходов</b><span>17:00</span></div>
-                <div class="s4-list" style="gap:8px">
-                  <div class="s4-item" style="padding:6px 0">
-                    <img class="s4-thumb" src="img/preview/dzen-article.jpg" alt="Дзен">
-                    <img class="s4-logo" src="assets/logos/dzen.png" alt="Дзен">
-                    <div class="s4-info"><b>Статья в Яндекс Дзене</b><span>Вышло по графику · проверено</span></div>
-                    <span class="s4-link">Ссылка →</span>
-                  </div>
-                  <div class="s4-item" style="padding:6px 0">
-                    <img class="s4-thumb" src="img/preview/vc-case.jpg" alt="VC.ru">
-                    <img class="s4-logo" src="assets/logos/vc.png" alt="VC.ru">
-                    <div class="s4-info"><b>Деловой разбор на VC.ru</b><span>Вышло по графику · проверено</span></div>
-                    <span class="s4-link">Ссылка →</span>
-                  </div>
-                  <div class="s4-item" style="padding:6px 0">
-                    <img class="s4-thumb" src="img/preview/coffee-box.jpg" alt="ВКонтакте">
-                    <img class="s4-logo" src="assets/logos/vk-app.svg" alt="ВК">
-                    <div class="s4-info"><b>Серия постов во ВКонтакте</b><span>Вышло по графику · проверено</span></div>
-                    <span class="s4-link">Ссылка →</span>
-                  </div>
+
+              <div class="ed-box">
+                <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+                <div class="ed-top">
+                  <b>Юридический скан до публикации</b>
+                  <span>Все 7 дней активны</span>
                 </div>
-                <div class="c3-art-bar"><span>Прозрачно, без воды и отговорок</span><b>Ритм 7/0</b></div>
+                <div class="a3-photo">
+                  <img src="img/preview/brand-interior.jpg" alt="Интерьер шоурума под сканером проверки 38-ФЗ">
+                  <div class="a3-scanner" aria-hidden="true"></div>
+                  <div class="a3-tags">
+                    <span class="a3-tag">38-ФЗ</span>
+                    <span class="a3-tag">168-ФЗ</span>
+                    <span class="a3-tag">ERID</span>
+                  </div>
+                  <span class="a3-stamp">Проверено до выхода</span>
+                </div>
+                <div class="a3-days" aria-label="Ритм 7 дней в неделю">
+                  <span class="a3-day">Пн</span><span class="a3-day">Вт</span><span class="a3-day">Ср</span><span class="a3-day">Чт</span><span class="a3-day">Пт</span><span class="a3-day">Сб</span><span class="a3-day">Вс</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- STAGE 04: Friday Report with Clickable Rows -->
+            <article class="v3-slide" data-v3-slide="3">
+              <div class="v3-left">
+                <div>
+                  <div class="v3-kicker">Этап 04 · Каждая пятница</div>
+                  <h3 class="v3-title">Отчёт по фактам и ссылкам</h3>
+                  <p class="v3-text">Каждую пятницу в 17:00 у вас в чате короткая сводка: все вышедшие публикации со ссылками и готовый план на следующую неделю.</p>
+                </div>
+                <div class="v3-hero-metric">
+                  <span class="v3-hm-num is-bl">7 из 7
+                    <svg viewBox="0 0 130 10" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                      <path d="M2 7.5C38 2.5 92 2 128 7" stroke="#0047FF" stroke-width="4" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  <div class="v3-hm-cap"><b>выходов за неделю</b>Прозрачно, без воды и отговорок</div>
+                </div>
+              </div>
+
+              <div class="ed-box">
+                <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+                <div class="ed-top">
+                  <b>Пятничный отчёт · Команда KLIQ</b>
+                  <span id="a4-selected-label">Пятница · 17:00</span>
+                </div>
+                <div class="a4-list">
+                  <button class="a4-row is-active" type="button" data-a4-i="0">
+                    <img class="th" src="img/preview/dzen-article.jpg" alt="Дзен">
+                    <img class="lg" src="assets/logos/dzen.png" alt="Дзен">
+                    <div><b>Статья в Яндекс Дзене</b><small>Вышло по графику · проверено 38-ФЗ</small></div>
+                    <span class="go">Ссылка →</span>
+                  </button>
+                  <button class="a4-row" type="button" data-a4-i="1">
+                    <img class="th" src="img/preview/vc-case.jpg" alt="VC.ru">
+                    <img class="lg" src="assets/logos/vc.png" alt="VC.ru">
+                    <div><b>Деловой разбор на VC.ru</b><small>Вышло по графику · проверено 38-ФЗ</small></div>
+                    <span class="go">Ссылка →</span>
+                  </button>
+                  <button class="a4-row" type="button" data-a4-i="2">
+                    <img class="th" src="img/preview/coffee-box.jpg" alt="ВКонтакте">
+                    <img class="lg" src="assets/logos/vk-app.svg" alt="ВК">
+                    <div><b>Серия постов во ВКонтакте</b><small>Вышло по графику · проверено 38-ФЗ</small></div>
+                    <span class="go">Ссылка →</span>
+                  </button>
+                </div>
+                <div class="a4-foot">
+                  <span>Следующая неделя: 7 тем уже на согласовании</span>
+                  <b>7 из 7 выходов</b>
+                </div>
               </div>
             </article>
           </div>
         </div>
 
-        <div class="c3-timeline">
-          <div class="c3-track" aria-hidden="true">
-            <div class="c3-track-fill" id="c3-fill"></div>
+        <div class="v3-timeline">
+          <div class="v3-track" aria-hidden="true">
+            <div class="v3-fill" id="v3-fill"></div>
+            <img class="v3-track-cursor" id="v3-cursor" src="assets/cursor.svg" alt="">
           </div>
-          <div class="c3-nodes" role="tablist" aria-label="Этапы таймлайна работы">
-            <button class="c3-node is-active" type="button" role="tab" aria-selected="true" data-c3-node="0">
-              <span class="c3-n-time">0-24 ч</span>
-              <span class="c3-n-label">Вводные письменно</span>
+          <div class="v3-nodes" role="tablist" aria-label="Этапы таймлайна работы">
+            <button class="v3-node is-active" type="button" role="tab" aria-selected="true" data-v3-node="0">
+              <span class="v3-nt">0-24 ч</span>
+              <span class="v3-nl">Вводные письменно</span>
             </button>
-            <button class="c3-node" type="button" role="tab" aria-selected="false" data-c3-node="1">
-              <span class="c3-n-time">24-72 ч</span>
-              <span class="c3-n-label">Первые выходы</span>
+            <button class="v3-node" type="button" role="tab" aria-selected="false" data-v3-node="1">
+              <span class="v3-nt">24-72 ч</span>
+              <span class="v3-nl">Упаковка и первые выходы</span>
             </button>
-            <button class="c3-node" type="button" role="tab" aria-selected="false" data-c3-node="2">
-              <span class="c3-n-time">7/0</span>
-              <span class="c3-n-label">Проверка 38-ФЗ и выпуск</span>
+            <button class="v3-node" type="button" role="tab" aria-selected="false" data-v3-node="2">
+              <span class="v3-nt">7/0</span>
+              <span class="v3-nl">Проверка 38-ФЗ и выпуск</span>
             </button>
-            <button class="c3-node" type="button" role="tab" aria-selected="false" data-c3-node="3">
-              <span class="c3-n-time">Пятница</span>
-              <span class="c3-n-label">Отчёт по фактам</span>
+            <button class="v3-node" type="button" role="tab" aria-selected="false" data-v3-node="3">
+              <span class="v3-nt">Пятница</span>
+              <span class="v3-nl">Отчёт по фактам</span>
             </button>
           </div>
         </div>
@@ -2053,11 +1619,11 @@ img{display:block;max-width:100%}
 
 <script>
 (function(){
-  /* Top concept switcher */
+  /* Top switcher: Variant 2 (default) & Variant 3 */
   const tabs = Array.from(document.querySelectorAll('.tb-tab'));
   const views = Array.from(document.querySelectorAll('.concept-view'));
   function setConcept(num){
-    const n = String(num);
+    const n = (String(num) === '3') ? '3' : '2';
     tabs.forEach(t => t.classList.toggle('is-active', t.dataset.concept === n));
     views.forEach(v => v.classList.toggle('is-active', v.id === 'concept-' + n));
     if(history.replaceState){
@@ -2067,93 +1633,214 @@ img{display:block;max-width:100%}
     }
   }
   tabs.forEach(t => t.addEventListener('click', () => setConcept(t.dataset.concept)));
-
   const params = new URLSearchParams(window.location.search);
-  const initC = params.get('c') || (window.location.hash.replace('#c','')) || '1';
-  if(['1','2','3'].includes(initC)) setConcept(initC);
+  const initC = params.get('c') || window.location.hash.replace('#c','') || '2';
+  setConcept(initC);
 
-  /* Concept 1 interactive rows + gentle auto-cycle */
-  const c1Titles = [
-    'Доска запуска · 72 часа до первых выходов',
-    'Рабочий чат · 0 часов на пустые созвоны',
-    'Юридический скан · 38-ФЗ, 168-ФЗ и маркировка',
-    'Пятничный отчёт · Факты и ссылки за неделю'
-  ];
-  const c1Rows = Array.from(document.querySelectorAll('[data-c1-idx]'));
-  const c1Scenes = Array.from(document.querySelectorAll('[data-c1-scene]'));
-  const c1Dots = Array.from(document.querySelectorAll('[data-c1-dot]'));
-  const c1TitleEl = document.getElementById('c1-stage-title');
-  let c1Idx = 0;
-  let c1Manual = false;
+  /* ========================================================================
+     VARIANT 2 INTERACTIVITY
+     ======================================================================== */
+  /* 1. Living 3-card photo stack (auto-flips + click + Д1/Д2/Д3 tabs) */
+  const stackCards = Array.from(document.querySelectorAll('[data-card-i]'));
+  const stackTabs = Array.from(document.querySelectorAll('[data-stack-i]'));
+  const deckEl = document.getElementById('v2-deck');
+  let stackFront = 2;
+  let stackPaused = false;
 
-  function setC1(idx){
-    c1Idx = (idx + c1Rows.length) % c1Rows.length;
-    c1Rows.forEach((r,i) => {
-      const on = i === c1Idx;
-      r.classList.toggle('is-active', on);
-      r.setAttribute('aria-selected', on ? 'true' : 'false');
+  function renderStack(frontIdx){
+    stackFront = (frontIdx + stackCards.length) % stackCards.length;
+    const midIdx = (stackFront - 1 + stackCards.length) % stackCards.length;
+    stackCards.forEach((card, i) => {
+      card.classList.remove('is-front','is-mid','is-back');
+      if(i === stackFront) card.classList.add('is-front');
+      else if(i === midIdx) card.classList.add('is-mid');
+      else card.classList.add('is-back');
     });
-    c1Scenes.forEach((s,i) => s.classList.toggle('is-active', i === c1Idx));
-    c1Dots.forEach((d,i) => d.classList.toggle('is-active', i === c1Idx));
-    if(c1TitleEl) c1TitleEl.textContent = c1Titles[c1Idx];
+    stackTabs.forEach((t, i) => t.classList.toggle('is-active', i === stackFront));
   }
-  c1Rows.forEach(r => r.addEventListener('click', () => {
-    c1Manual = true;
-    setC1(Number(r.dataset.c1Idx));
+  stackTabs.forEach(t => t.addEventListener('click', () => {
+    stackPaused = true;
+    renderStack(Number(t.dataset.stackI));
   }));
-  const c1Stage = document.querySelector('.c1-stage');
-  let c1Hover = false;
-  if(c1Stage){
-    c1Stage.addEventListener('mouseenter', () => { c1Hover = true; });
-    c1Stage.addEventListener('mouseleave', () => { c1Hover = false; });
+  if(deckEl){
+    deckEl.addEventListener('click', () => {
+      stackPaused = true;
+      renderStack(stackFront + 1);
+    });
   }
   setInterval(() => {
-    if(!c1Manual && !c1Hover && document.getElementById('concept-1').classList.contains('is-active')){
-      setC1(c1Idx + 1);
+    if(!stackPaused && document.getElementById('concept-2').classList.contains('is-active')){
+      renderStack(stackFront + 1);
     }
-  }, 6500);
+  }, 4200);
 
-  /* Concept 3 horizontal perspective timeline */
-  const c3Slides = Array.from(document.querySelectorAll('[data-c3-slide]'));
-  const c3Nodes = Array.from(document.querySelectorAll('[data-c3-node]'));
-  const c3Fill = document.getElementById('c3-fill');
-  const c3Fills = ['12.5%', '38%', '64%', '100%'];
-  let c3Idx = 0;
+  /* 2. Interactive 1-click Chat Approval cycling 3 real posts */
+  const chatPosts = [
+    { img:'img/preview/beauty-studio.jpg', title:'Уход за 45 минут и запись · Завтра 10:00', sub:'Текст, живое фото и маркировка готовы к выходу' },
+    { img:'img/preview/coffee-raf.jpg', title:'Сезонный цитрусовый раф · Среда 09:30', sub:'Пост для ВКонтакте и Telegram проверен по 38-ФЗ' },
+    { img:'img/preview/brand-interior.jpg', title:'Новая экспозиция шоурума · Четверг 12:00', sub:'Чистые русские подписи по 168-ФЗ и маршрут' }
+  ];
+  let chatIdx = 0;
+  let chatBusy = false;
+  const chatBox = document.getElementById('v2-chat-box');
+  const chatImg = document.getElementById('v2-chat-img');
+  const chatTitle = document.getElementById('v2-chat-title');
+  const chatSub = document.getElementById('v2-chat-sub');
+  const approveBtn = document.getElementById('v2-approve-btn');
 
-  function setC3(idx){
-    c3Idx = (idx + c3Slides.length) % c3Slides.length;
-    const prevIdx = (c3Idx - 1 + c3Slides.length) % c3Slides.length;
-    const nextIdx = (c3Idx + 1) % c3Slides.length;
-    c3Slides.forEach((s,i) => {
+  if(approveBtn && chatBox){
+    approveBtn.addEventListener('click', () => {
+      if(chatBusy) return;
+      chatBusy = true;
+      chatBox.classList.add('is-stamped');
+      setTimeout(() => {
+        chatIdx = (chatIdx + 1) % chatPosts.length;
+        const next = chatPosts[chatIdx];
+        if(chatImg) chatImg.src = next.img;
+        if(chatTitle) chatTitle.textContent = next.title;
+        if(chatSub) chatSub.textContent = next.sub;
+        chatBox.classList.remove('is-stamped');
+        chatBusy = false;
+      }, 950);
+    });
+  }
+
+  /* 3. Legal scan row sequential highlight synced with blue beam */
+  const scanRows = Array.from(document.querySelectorAll('[data-scan-r]'));
+  let scanIdx = 0;
+  setInterval(() => {
+    if(!document.getElementById('concept-2').classList.contains('is-active')) return;
+    scanIdx = (scanIdx + 1) % scanRows.length;
+    scanRows.forEach((r, i) => r.classList.toggle('is-lit', i === scanIdx));
+  }, 1500);
+
+  /* 4. Tactile 3D-tilt Friday report sheet + clickable rows */
+  const repWrap = document.getElementById('v2-rep-wrap');
+  const repSheet = document.getElementById('v2-rep-sheet');
+  const repRows = Array.from(document.querySelectorAll('[data-rep-i]'));
+  const repCount = document.getElementById('v2-rep-count');
+  const repLabels = ['7 из 7 выходов · Дзен', '7 из 7 выходов · ВК', '7 из 7 выходов · VC.ru'];
+  repRows.forEach(r => r.addEventListener('click', () => {
+    const idx = Number(r.dataset.repI);
+    repRows.forEach((x, i) => x.classList.toggle('is-active', i === idx));
+    if(repCount) repCount.textContent = repLabels[idx];
+  }));
+  if(repWrap && repSheet){
+    repWrap.addEventListener('mousemove', e => {
+      const rect = repWrap.getBoundingClientRect();
+      const dx = (e.clientX - rect.left) / rect.width - .5;
+      const dy = (e.clientY - rect.top) / rect.height - .5;
+      repSheet.style.transform = 'rotateX(' + (-dy * 7).toFixed(2) + 'deg) rotateY(' + (dx * 8).toFixed(2) + 'deg) translateY(-2px)';
+    });
+    repWrap.addEventListener('mouseleave', () => {
+      repSheet.style.transform = 'rotate(.8deg)';
+    });
+  }
+
+  /* ========================================================================
+     VARIANT 3 INTERACTIVITY
+     ======================================================================== */
+  const v3Slides = Array.from(document.querySelectorAll('[data-v3-slide]'));
+  const v3Nodes = Array.from(document.querySelectorAll('[data-v3-node]'));
+  const v3Fill = document.getElementById('v3-fill');
+  const v3Cursor = document.getElementById('v3-cursor');
+  const v3Stage = document.getElementById('v3-stage');
+  const v3Pos = ['8%', '36%', '64%', '96%'];
+  let v3Idx = 0;
+  let v3Manual = false;
+
+  function setV3(idx){
+    v3Idx = (idx + v3Slides.length) % v3Slides.length;
+    const prevIdx = (v3Idx - 1 + v3Slides.length) % v3Slides.length;
+    const nextIdx = (v3Idx + 1) % v3Slides.length;
+    v3Slides.forEach((s, i) => {
       s.classList.remove('is-active','is-prev','is-next');
-      if(i === c3Idx) s.classList.add('is-active');
+      if(i === v3Idx) s.classList.add('is-active');
       else if(i === prevIdx) s.classList.add('is-prev');
       else if(i === nextIdx) s.classList.add('is-next');
     });
-    c3Nodes.forEach((n,i) => {
-      n.classList.toggle('is-active', i === c3Idx);
-      n.classList.toggle('is-done', i < c3Idx);
-      n.setAttribute('aria-selected', i === c3Idx ? 'true' : 'false');
+    v3Nodes.forEach((n, i) => {
+      n.classList.toggle('is-active', i === v3Idx);
+      n.classList.toggle('is-done', i < v3Idx);
+      n.setAttribute('aria-selected', i === v3Idx ? 'true' : 'false');
     });
-    if(c3Fill) c3Fill.style.width = c3Fills[c3Idx];
+    if(v3Fill) v3Fill.style.width = v3Pos[v3Idx];
+    if(v3Cursor) v3Cursor.style.left = v3Pos[v3Idx];
   }
-  c3Nodes.forEach(n => n.addEventListener('click', () => setC3(Number(n.dataset.c3Node))));
-  c3Slides.forEach(s => s.addEventListener('click', () => {
-    const i = Number(s.dataset.c3Slide);
-    if(i !== c3Idx) setC3(i);
-  }));
-  const prevBtn = document.querySelector('.c3-prev');
-  const nextBtn = document.querySelector('.c3-next');
-  if(prevBtn) prevBtn.addEventListener('click', () => setC3(c3Idx - 1));
-  if(nextBtn) nextBtn.addEventListener('click', () => setC3(c3Idx + 1));
 
-  /* Allow setting initial sub-step via query param ?s=0..3 for testing */
-  setC3(0);
+  v3Nodes.forEach(n => n.addEventListener('click', () => {
+    v3Manual = true;
+    setV3(Number(n.dataset.v3Node));
+  }));
+  v3Slides.forEach(s => s.addEventListener('click', () => {
+    const i = Number(s.dataset.v3Slide);
+    if(i !== v3Idx){
+      v3Manual = true;
+      setV3(i);
+    }
+  }));
+  const prevBtn = document.querySelector('.v3-prev');
+  const nextBtn = document.querySelector('.v3-next');
+  if(prevBtn) prevBtn.addEventListener('click', () => { v3Manual = true; setV3(v3Idx - 1); });
+  if(nextBtn) nextBtn.addEventListener('click', () => { v3Manual = true; setV3(v3Idx + 1); });
+
+  /* Keyboard arrows support for Variant 3 */
+  document.addEventListener('keydown', e => {
+    if(!document.getElementById('concept-3').classList.contains('is-active')) return;
+    if(e.key === 'ArrowRight'){ v3Manual = true; setV3(v3Idx + 1); }
+    if(e.key === 'ArrowLeft'){ v3Manual = true; setV3(v3Idx - 1); }
+  });
+
+  /* Touch swipe support for Variant 3 */
+  if(v3Stage){
+    let touchX = null;
+    v3Stage.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive:true });
+    v3Stage.addEventListener('touchend', e => {
+      if(touchX === null) return;
+      const diff = e.changedTouches[0].clientX - touchX;
+      if(Math.abs(diff) > 40){
+        v3Manual = true;
+        setV3(diff < 0 ? v3Idx + 1 : v3Idx - 1);
+      }
+      touchX = null;
+    }, { passive:true });
+  }
+
+  /* Stage 01 1-click accept button */
+  const a1Btn = document.getElementById('a1-accept-btn');
+  const a1Status = document.getElementById('a1-status-text');
+  if(a1Btn){
+    a1Btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const done = a1Btn.classList.toggle('is-done');
+      a1Btn.textContent = done ? 'Принято · старт сегодня' : 'Принять в работу в 1 клик';
+      if(a1Status) a1Status.textContent = done ? 'Статус обновлён: аудит и упаковка запущены' : 'Готово к запуску аудита и упаковки сегодня';
+    });
+  }
+
+  /* Stage 04 clickable Friday report rows */
+  const a4Rows = Array.from(document.querySelectorAll('[data-a4-i]'));
+  const a4Label = document.getElementById('a4-selected-label');
+  const a4Titles = ['Выбрано: Статья в Дзене', 'Выбрано: Разбор на VC.ru', 'Выбрано: Серия во ВКонтакте'];
+  a4Rows.forEach(r => r.addEventListener('click', e => {
+    e.stopPropagation();
+    const idx = Number(r.dataset.a4I);
+    a4Rows.forEach((x, i) => x.classList.toggle('is-active', i === idx));
+    if(a4Label) a4Label.textContent = a4Titles[idx];
+  }));
+
+  /* Gentle auto-advance on Variant 3 until user interacts */
+  setInterval(() => {
+    if(!v3Manual && document.getElementById('concept-3').classList.contains('is-active')){
+      setV3(v3Idx + 1);
+    }
+  }, 6000);
+
+  setV3(0);
   const initS = params.get('s');
   if(initS !== null && ['0','1','2','3'].includes(initS)){
-    c1Manual = true;
-    setC1(Number(initS));
-    setC3(Number(initS));
+    v3Manual = true;
+    setV3(Number(initS));
   }
 })();
 </script>

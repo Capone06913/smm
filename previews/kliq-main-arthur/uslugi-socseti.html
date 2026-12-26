@@ -4437,48 +4437,390 @@ img{display:block;max-width:100%}
 }
 
 /* ==========================================================================
-   SCREEN 5 · WHY ONLY US (EDITORIAL MANIFEST + UNIFIED .k-idx 01-04)
+   SCREEN 5 · WHY ONLY US (v30 AUTHORIAL STUDIO MANIFEST + 2x2 GRID, STRICT KLIQ PALETTE)
    ========================================================================== */
-.why-grid{
-  display:grid;
-  grid-template-columns:minmax(0,44fr) minmax(0,56fr);
-  gap:clamp(28px,3.6vw,54px);
-  align-items:center;
-}
-.why-left p{
-  margin:14px 0 0;
-  font-size:15.5px;
-  line-height:1.58;
-  color:var(--ink-2);
-}
-.why-accent{
-  margin-top:22px;
-  padding:18px 20px;
-  border-radius:var(--r-md);
-  background:var(--surface);
-  border:1px solid rgba(255,77,0,.25);
-  border-left:4px solid var(--or);
-  box-shadow:var(--sh-2);
+#why{
+  background:
+    radial-gradient(880px 420px at 14% 18%, rgba(255,77,0,.045), transparent 62%),
+    radial-gradient(760px 420px at 88% 84%, rgba(0,71,255,.032), transparent 60%),
+    var(--bg);
+  min-height:calc(100vh - var(--hdr-h));
   display:flex;
-  flex-wrap:wrap;
-  gap:14px 22px;
+  align-items:center;
+  padding:clamp(20px, 2.6vh, 36px) 0 clamp(22px, 3vh, 40px);
 }
-.why-accent span{
-  display:inline-flex;align-items:center;gap:8px;
-  font:700 13.5px/1.2 'Montserrat',sans-serif;color:var(--ink);
-}
-.why-accent span::before{
-  content:"✓";color:var(--or);font-weight:900;
-}
-.why-list{border-top:1px solid var(--line)}
-.why-row{
-  display:flex;align-items:flex-start;gap:16px;
-  padding:18px 0;
+.why-hd{
+  display:grid;
+  grid-template-columns:minmax(0, 1.55fr) minmax(0, .85fr);
+  align-items:end;
+  gap:clamp(18px, 2.4vw, 42px);
+  padding-bottom:14px;
+  margin-bottom:20px;
   border-bottom:1px solid var(--line);
 }
-.why-row .k-idx{margin-top:3px;color:var(--or)}
-.why-row b{display:block;font:800 16.5px/1.22 'Montserrat',sans-serif;color:var(--ink);margin-bottom:5px}
-.why-row p{margin:0;font-size:14.5px;line-height:1.52;color:var(--muted)}
+.why-h2{
+  font-family:'Montserrat',system-ui,sans-serif;
+  font-weight:800;
+  font-size:clamp(26px, 2.22vw, 42px);
+  line-height:1.08;
+  letter-spacing:-.026em;
+  color:var(--ink);
+  margin:0;
+}
+.why-h2 .hl{color:var(--or)}
+.why-lead{
+  margin:9px 0 0;
+  font-size:clamp(14px, .98vw, 16px);
+  line-height:1.46;
+  color:var(--ink-2);
+  max-width:none;
+}
+
+/* Editorial marker accent in Block 5 header (zero boxes, matching Hero & Blocks 2-4) */
+.why-ed-stat{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:18px;
+  padding-bottom:2px;
+}
+.why-ed-num-wrap{
+  position:relative;
+  display:inline-flex;
+  flex-direction:column;
+  align-items:flex-start;
+  flex-shrink:0;
+  padding-bottom:6px;
+}
+.why-ed-num{
+  font-family:'Montserrat',system-ui,sans-serif;
+  font-weight:900;
+  font-size:clamp(30px, 2.4vw, 42px);
+  line-height:1;
+  letter-spacing:-.035em;
+  color:var(--ink);
+  white-space:nowrap;
+}
+.why-ed-stroke{
+  position:absolute;
+  left:-2px;
+  right:-2px;
+  bottom:-2px;
+  width:calc(100% + 4px);
+  height:11px;
+  overflow:visible;
+  pointer-events:none;
+}
+.why-ed-slash{
+  width:14px;
+  height:44px;
+  color:rgba(18,17,16,.20);
+  flex-shrink:0;
+}
+.why-ed-copy{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  max-width:340px;
+}
+.why-ed-copy b{
+  font:800 14px/1.25 'Montserrat',sans-serif;
+  color:var(--ink);
+}
+.why-ed-copy span{
+  font-size:13px;
+  line-height:1.4;
+  color:var(--muted);
+}
+
+/* Asymmetric Studio Grid: 38% Warm Manifest + 62% Tactile 2x2 Cards */
+.why-grid{
+  display:grid;
+  grid-template-columns:minmax(0, 38fr) minmax(0, 62fr);
+  gap:clamp(18px, 2vw, 28px);
+  align-items:stretch;
+}
+
+/* Left Warm Studio Manifest Card (strictly KLIQ warm palette, ZERO border-left) */
+.why-manifest{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:20px;
+  padding:clamp(22px, 2.2vw, 32px);
+  border-radius:22px;
+  background:linear-gradient(155deg, #F3EDE4 0%, #E8E0D4 100%);
+  border:1px solid rgba(18,17,16,.10);
+  box-shadow:var(--sh-2);
+  overflow:hidden;
+}
+.why-manifest::before{
+  content:"";
+  position:absolute;
+  top:-80px;
+  right:-80px;
+  width:240px;
+  height:240px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(255,77,0,.11) 0%, rgba(255,77,0,0) 70%);
+  pointer-events:none;
+}
+.why-m-top{
+  position:relative;
+  z-index:1;
+}
+.why-kicker{
+  display:inline-block;
+  font:800 11.5px/1.2 'Montserrat',sans-serif;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  color:var(--or);
+  margin-bottom:10px;
+}
+.why-m-title{
+  font-family:'Montserrat',system-ui,sans-serif;
+  font-weight:800;
+  font-size:clamp(20px, 1.48vw, 26px);
+  line-height:1.18;
+  letter-spacing:-.022em;
+  color:var(--ink);
+  margin:0 0 14px;
+}
+.why-m-copy{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.why-m-copy p{
+  margin:0;
+  font-size:clamp(14.5px, .98vw, 16px);
+  line-height:1.54;
+  color:var(--ink-2);
+}
+
+.why-m-foot{
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+/* 3-Column Typographic Facts Bar (ZERO border-left, ZERO pills) */
+.why-metrics{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  background:var(--surface);
+  border:1px solid rgba(18,17,16,.09);
+  border-radius:16px;
+  padding:14px 6px;
+  box-shadow:var(--sh-1);
+}
+.why-met{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  padding:0 10px;
+  gap:3px;
+}
+.why-met + .why-met{
+  border-left:1px solid rgba(18,17,16,.10);
+}
+.why-met b{
+  font-family:'Montserrat',system-ui,sans-serif;
+  font-weight:900;
+  font-size:clamp(17px, 1.3vw, 22px);
+  line-height:1.05;
+  letter-spacing:-.025em;
+  color:var(--ink);
+  white-space:nowrap;
+}
+.why-met.is-or b{color:var(--or)}
+.why-met.is-bl b{color:var(--bl)}
+.why-met span{
+  font-size:12px;
+  line-height:1.28;
+  color:var(--muted);
+}
+
+/* Anchor CTA inside Left Manifest */
+.why-cta{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width:100%;
+  padding:14px 22px;
+  border-radius:14px;
+  background:var(--or);
+  color:#FFFFFF;
+  font:800 15px/1 'Montserrat',sans-serif;
+  letter-spacing:-.01em;
+  box-shadow:var(--sh-or);
+  transition:background .22s var(--ease), transform .22s var(--ease), box-shadow .22s var(--ease);
+}
+.why-cta:hover{
+  background:var(--or-hover);
+  transform:translateY(-2px);
+  box-shadow:0 16px 32px rgba(255,77,0,.28);
+}
+.why-cta-arr{
+  display:inline-block;
+  transition:transform .22s var(--ease);
+}
+.why-cta:hover .why-cta-arr{
+  transform:translateX(4px);
+}
+
+/* Right 2x2 Tactile Studio Cards Grid */
+.why-cards{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  grid-template-rows:repeat(2, minmax(0, 1fr));
+  gap:clamp(14px, 1.45vw, 20px);
+}
+.why-card{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:14px;
+  padding:clamp(18px, 1.8vw, 26px);
+  border-radius:20px;
+  background:var(--surface);
+  border:1px solid rgba(18,17,16,.09);
+  box-shadow:var(--sh-1);
+  transition:transform .24s var(--ease), border-color .24s var(--ease), box-shadow .24s var(--ease);
+}
+.why-card:hover{
+  transform:translateY(-3px);
+  border-color:rgba(255,77,0,.32);
+  box-shadow:var(--sh-2);
+}
+.why-c-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:10px;
+}
+.why-num{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:40px;
+  height:40px;
+  border-radius:12px;
+  font-family:'Montserrat',system-ui,sans-serif;
+  font-weight:900;
+  font-size:14px;
+  letter-spacing:.02em;
+  font-variant-numeric:tabular-nums;
+  flex-shrink:0;
+  transition:transform .24s var(--ease);
+}
+.why-card:hover .why-num{
+  transform:scale(1.05);
+}
+.why-num.is-or{
+  background:rgba(255,77,0,.10);
+  color:var(--or);
+  border:1px solid rgba(255,77,0,.22);
+}
+.why-num.is-bl{
+  background:rgba(0,71,255,.08);
+  color:var(--bl);
+  border:1px solid rgba(0,71,255,.20);
+}
+.why-num.is-ink{
+  background:rgba(18,17,16,.06);
+  color:var(--ink);
+  border:1px solid rgba(18,17,16,.14);
+}
+.why-c-tag{
+  font:700 11.5px/1 'Montserrat',sans-serif;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.why-c-title{
+  font-family:'Montserrat',system-ui,sans-serif;
+  font-weight:800;
+  font-size:clamp(16.5px, 1.18vw, 20px);
+  line-height:1.22;
+  letter-spacing:-.02em;
+  color:var(--ink);
+  margin:0 0 8px;
+}
+.why-c-text{
+  margin:0;
+  font-size:clamp(13.8px, .92vw, 15px);
+  line-height:1.50;
+  color:var(--ink-2);
+}
+.why-c-fact{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding-top:12px;
+  border-top:1px solid var(--line);
+  font:600 13px/1.35 'Inter',sans-serif;
+  color:var(--ink);
+}
+.why-c-fact svg{
+  width:15px;
+  height:15px;
+  flex-shrink:0;
+  color:var(--or);
+}
+.why-c-fact.is-bl svg{
+  color:var(--bl);
+}
+
+/* Laptop compact height fit (1536x740 & short desktop screens) */
+@media (max-height:790px) and (min-width:1081px){
+  #why{padding:16px 0 18px}
+  .why-hd{padding-bottom:10px;margin-bottom:14px}
+  .why-h2{font-size:clamp(24px, 2vw, 34px)}
+  .why-lead{margin-top:6px;font-size:14px}
+  .why-ed-num{font-size:clamp(26px, 2.1vw, 34px)}
+  .why-manifest{padding:20px 22px;gap:14px}
+  .why-m-title{font-size:clamp(18px, 1.35vw, 22px);margin-bottom:10px}
+  .why-m-copy{gap:9px}
+  .why-m-copy p{font-size:13.8px;line-height:1.46}
+  .why-metrics{padding:10px 4px}
+  .why-met b{font-size:17px}
+  .why-met span{font-size:11.5px}
+  .why-cta{padding:12px 18px;font-size:14px}
+  .why-cards{gap:12px}
+  .why-card{padding:16px 18px;gap:10px}
+  .why-c-top{margin-bottom:6px}
+  .why-num{width:34px;height:34px;font-size:13px;border-radius:10px}
+  .why-c-title{font-size:16.5px;margin-bottom:6px}
+  .why-c-text{font-size:13.3px;line-height:1.44}
+  .why-c-fact{padding-top:9px;font-size:12.3px}
+}
+
+@media (max-width:1080px){
+  #why{min-height:0;display:block}
+  .why-hd{grid-template-columns:1fr;gap:14px}
+  .why-ed-stat{justify-content:flex-start}
+  .why-grid{grid-template-columns:1fr}
+  .why-manifest,.why-cards{height:auto}
+}
+@media (max-width:720px){
+  #why{padding:30px 0 34px}
+  .why-ed-stat{flex-wrap:wrap;gap:10px}
+  .why-ed-slash{display:none}
+  .why-cards{grid-template-columns:1fr;grid-template-rows:none}
+  .why-manifest{padding:20px 18px}
+  .why-metrics{padding:12px 4px}
+  .why-met{padding:0 6px}
+  .why-met b{font-size:16px}
+  .why-met span{font-size:11px}
+  .why-card{padding:18px}
+}
 
 /* ==========================================================================
    SCREEN 6 · FAQ (UNIFIED LIGHT EDITORIAL + .k-idx 01-06)
@@ -5811,7 +6153,7 @@ img{display:block;max-width:100%}
             <div class="cmp-cell">
               <div class="cmp-crit">
                 <span class="cmp-crit-num">03</span>
-                <span class="cmp-crit-tx">Запуск первых публикаций за 72 часа</span>
+                <span class="cmp-crit-tx">Запуск первых публикаций за 72&nbsp;часа</span>
               </div>
             </div>
             <div class="cmp-cell">
@@ -5964,51 +6306,122 @@ img{display:block;max-width:100%}
 </section>
 
 <!-- ======================================================================
-     SCREEN 5 · WHY ONLY US (UNIFIED .k-idx 01-04)
+     SCREEN 5 · WHY ONLY US (v30 AUTHORIAL STUDIO MANIFEST + 2x2 GRID)
      ====================================================================== -->
 <section class="scr" id="why">
   <div class="wrap">
+    <div class="why-hd rv">
+      <div>
+        <h2 class="why-h2">Почему такой сервис <span class="hl">делаем только мы</span></h2>
+        <p class="why-lead">Не подрядчик на подхвате, а системный контент-отдел под ваш бизнес с ежедневной дисциплиной и прозрачной сметой.</p>
+      </div>
+      <div class="why-ed-stat">
+        <div class="why-ed-num-wrap">
+          <span class="why-ed-num">7/0</span>
+          <svg class="why-ed-stroke" viewBox="0 0 120 12" fill="none" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M2 8.5C32 3.2 86 2.4 118 7.5" stroke="#FF4D00" stroke-width="4.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <svg class="why-ed-slash" viewBox="0 0 14 44" fill="none" aria-hidden="true">
+          <line x1="12" y1="2" x2="2" y2="42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        <div class="why-ed-copy">
+          <b>Системный контент-отдел под ключ</b>
+          <span>Без пропаданий, пауз, больничных и штрафов</span>
+        </div>
+      </div>
+    </div>
+
     <div class="why-grid">
-      <div class="why-left rv">
-        <h2 class="h2">Почему такой сервис <span class="hl">делаем только мы</span></h2>
-        <p>Большинство подрядчиков либо пропадают после оплаты, либо переписывают общие шаблоны раз в неделю. Мы строим системный контент-отдел под ваш бизнес с жёсткой дисциплиной и прозрачной сметой.</p>
-        <p>Работаем каждый день 7/0, без выходных, отпусков и больничных, поэтому вы видите результат в ленте, а не слушаете отговорки.</p>
-        <div class="why-accent">
-          <span>Запуск за 72 часа</span>
-          <span>Отчёт каждую неделю</span>
-          <span>Проверка по 38-ФЗ</span>
+      <div class="why-manifest rv">
+        <div class="why-m-top">
+          <span class="why-kicker">Стандарт команды KLIQ</span>
+          <h3 class="why-m-title">Вы видите результат в ленте, а не слушаете отговорки</h3>
+          <div class="why-m-copy">
+            <p>Большинство подрядчиков либо пропадают после оплаты, либо переписывают общие шаблоны раз в неделю. Мы строим системный контент-отдел под ваш бизнес с жёсткой дисциплиной и прозрачной сметой.</p>
+            <p>Работаем каждый день 7/0, без выходных, отпусков и больничных, поэтому площадки живут стабильно и приносят доверие клиентов.</p>
+          </div>
+        </div>
+
+        <div class="why-m-foot">
+          <div class="why-metrics">
+            <div class="why-met is-or">
+              <b>72 часа</b>
+              <span>до первых выходов</span>
+            </div>
+            <div class="why-met is-bl">
+              <b>7/0</b>
+              <span>ритм без пауз</span>
+            </div>
+            <div class="why-met">
+              <b>38-ФЗ</b>
+              <span>проверка до выхода</span>
+            </div>
+          </div>
+          <a href="#lead" class="why-cta">Обсудить задачу <span class="why-cta-arr" aria-hidden="true">→</span></a>
         </div>
       </div>
 
-      <div class="why-list rv rv-d1">
-        <div class="why-row">
-          <span class="k-idx">01</span>
+      <div class="why-cards rv rv-d1">
+        <article class="why-card">
           <div>
-            <b>Запуск первых публикаций за 72 часа</b>
-            <p>Не тратим две недели на пустые презентации: за два дня проводим аудит, обновляем упаковку, утверждаем план и выводим первые материалы.</p>
+            <div class="why-c-top">
+              <span class="why-num is-or">01</span>
+              <span class="why-c-tag">Быстрый старт</span>
+            </div>
+            <h3 class="why-c-title">Запуск первых публикаций за 72 часа</h3>
+            <p class="why-c-text">Не тратим две недели на пустые презентации: за два дня проводим аудит, обновляем упаковку, утверждаем план и выводим первые материалы.</p>
           </div>
-        </div>
-        <div class="why-row">
-          <span class="k-idx">02</span>
+          <div class="why-c-fact">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.4 11.8L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Аудит, упаковка и план за 2 дня, старт на 3-й</span>
+          </div>
+        </article>
+
+        <article class="why-card">
           <div>
-            <b>Спокойная письменная работа без лишних созвонов</b>
-            <p>Один раз на старте передаёте брендбук или вводные письменно, дальше все согласования идут в чате: так мы экономим ваши часы и фиксируем каждую договорённость.</p>
+            <div class="why-c-top">
+              <span class="why-num is-bl">02</span>
+              <span class="why-c-tag">Удобный формат</span>
+            </div>
+            <h3 class="why-c-title">Спокойная письменная работа без лишних созвонов</h3>
+            <p class="why-c-text">Один раз на старте передаёте брендбук или вводные письменно, дальше все согласования идут в чате: экономим ваши часы и фиксируем договорённости.</p>
           </div>
-        </div>
-        <div class="why-row">
-          <span class="k-idx">03</span>
+          <div class="why-c-fact is-bl">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.4 11.8L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Вводные один раз на старте, все правки в чате</span>
+          </div>
+        </article>
+
+        <article class="why-card">
           <div>
-            <b>Юридическая чистота каждой публикации</b>
-            <p>Каждый пост, акцию и упоминание проверяем по 38-ФЗ, 168-ФЗ и правилам маркировки рекламы до выхода, чтобы бизнес не рисковал штрафами.</p>
+            <div class="why-c-top">
+              <span class="why-num is-ink">03</span>
+              <span class="why-c-tag">Чистота по закону</span>
+            </div>
+            <h3 class="why-c-title">Юридическая чистота каждой публикации</h3>
+            <p class="why-c-text">Каждый пост, акцию и упоминание проверяем по требованиям 38-ФЗ, 152-ФЗ, 168-ФЗ и правилам маркировки рекламы до выхода, чтобы бизнес не рисковал штрафами.</p>
           </div>
-        </div>
-        <div class="why-row">
-          <span class="k-idx">04</span>
+          <div class="why-c-fact">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.4 11.8L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>38-ФЗ, 152-ФЗ, 168-ФЗ и маркировка до выхода</span>
+          </div>
+        </article>
+
+        <article class="why-card">
           <div>
-            <b>Прозрачная арифметика без скрытых доплат</b>
-            <p>Каждую неделю присылаем понятный отчёт по всем выходам и цифрам площадок. За что заплатили, то и видите в ленте.</p>
+            <div class="why-c-top">
+              <span class="why-num is-or">04</span>
+              <span class="why-c-tag">Прозрачный отчёт</span>
+            </div>
+            <h3 class="why-c-title">Прозрачная арифметика без скрытых доплат</h3>
+            <p class="why-c-text">Каждую неделю присылаем понятный отчёт по всем выходам и цифрам площадок. За что заплатили, то и видите в живой ленте без мелкого шрифта.</p>
           </div>
-        </div>
+          <div class="why-c-fact is-bl">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.4 11.8L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Пятничный отчёт со ссылками на каждый выход</span>
+          </div>
+        </article>
       </div>
     </div>
   </div>

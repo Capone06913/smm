@@ -2477,11 +2477,6 @@ img{display:block;max-width:100%}
 }
 .rhy-foot b{color:var(--ink);font-weight:700}
 
-/* Enhanced 3D subtle perspective tilt on Screen 2 Showcase Stage */
-.sc-stage{
-  transform-style:preserve-3d;
-  transition:transform .32s var(--ease), box-shadow .32s var(--ease);
-}
 
 @media (min-width:1680px) and (min-height:940px){
   :root{--wrap:1640px;--hdr-h:72px}
@@ -2623,193 +2618,686 @@ img{display:block;max-width:100%}
   .chart-foot{flex-direction:column;align-items:flex-start;gap:3px}
 }
 
-/* SCREEN 2-7 STYLES */
+/* SCREEN 2 · SHOWCASE (AUTHORIAL LIGHT STUDIO, ZERO AI SLOP) */
+#showcase{
+  background:var(--bg-alt);
+  padding:clamp(22px, 3vh, 38px) 0;
+}
+.sc-hd{
+  display:grid;
+  grid-template-columns:minmax(0, 1.35fr) minmax(0, .95fr);
+  align-items:end;
+  gap:clamp(20px, 3vw, 48px);
+  padding-bottom:18px;
+  margin-bottom:20px;
+  border-bottom:1px solid var(--line);
+}
+.sc-h2{
+  font-family:'Montserrat',system-ui,sans-serif;
+  font-weight:800;
+  font-size:clamp(26px, 2.35vw, 38px);
+  line-height:1.10;
+  letter-spacing:-.026em;
+  color:var(--ink);
+  margin:0;
+}
+.sc-hl{
+  position:relative;
+  display:inline-block;
+  color:var(--or);
+}
+.sc-lead{
+  margin:10px 0 0;
+  font-size:14.5px;
+  line-height:1.48;
+  color:var(--ink-2);
+  max-width:660px;
+}
+
+/* Editorial zero-box stat: "0 часов" with orange marker stroke */
+.sc-zero-ed{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:18px;
+  padding-bottom:2px;
+}
+.sc-zero-num-wrap{
+  position:relative;
+  display:inline-flex;
+  flex-direction:column;
+  align-items:flex-start;
+  flex-shrink:0;
+  padding-bottom:6px;
+}
+.sc-zero-num{
+  font-family:'Montserrat',system-ui,sans-serif;
+  font-weight:900;
+  font-size:clamp(30px, 2.5vw, 38px);
+  line-height:1;
+  letter-spacing:-.035em;
+  color:var(--ink);
+  white-space:nowrap;
+}
+.sc-zero-stroke{
+  position:absolute;
+  left:-2px;
+  right:-2px;
+  bottom:-2px;
+  width:calc(100% + 4px);
+  height:11px;
+  overflow:visible;
+  pointer-events:none;
+}
+.sc-zero-slash{
+  width:14px;
+  height:44px;
+  color:rgba(18,17,16,.20);
+  flex-shrink:0;
+}
+.sc-zero-copy{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  max-width:300px;
+}
+.sc-zero-copy b{
+  font:800 13.5px/1.25 'Montserrat',sans-serif;
+  color:var(--ink);
+}
+.sc-zero-copy span{
+  font-size:12.5px;
+  line-height:1.4;
+  color:var(--muted);
+}
+
+/* Two-column editorial showcase grid */
 .sc-grid{
   display:grid;
-  grid-template-columns:minmax(0,35fr) minmax(0,65fr);
-  gap:clamp(22px,2.8vw,40px);
+  grid-template-columns:minmax(0, 34fr) minmax(0, 66fr);
+  gap:clamp(20px, 2.5vw, 34px);
   align-items:stretch;
 }
 .sc-nav{
   display:flex;
   flex-direction:column;
-  justify-content:space-between;
-  gap:12px;
+  justify-content:center;
 }
 .sc-list{
   display:flex;
   flex-direction:column;
-  border-top:1px solid var(--line);
+  gap:11px;
 }
+
+/* Airy tactile switcher cards (ZERO left border stripe) */
 .sc-tab{
   position:relative;
   display:flex;
-  align-items:flex-start;
+  align-items:center;
   gap:14px;
-  padding:15px 14px 15px 12px;
+  padding:15px 16px;
   text-align:left;
-  border-bottom:1px solid var(--line);
-  transition:background .22s ease, padding-left .22s var(--ease);
+  border-radius:16px;
+  background:rgba(255,255,255,.54);
+  border:1.5px solid rgba(18,17,16,.075);
+  box-shadow:0 2px 6px rgba(18,17,16,.025);
+  overflow:hidden;
+  transition:background .24s var(--ease), border-color .24s var(--ease), box-shadow .26s var(--ease), transform .24s var(--ease);
 }
-.sc-tab::before{
-  content:"";
-  position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;
-  background:var(--or);opacity:0;transform:scaleY(.3);
-  transition:opacity .22s, transform .28s var(--ease);
+.sc-tab:hover{
+  background:rgba(255,255,255,.88);
+  border-color:rgba(18,17,16,.14);
+  transform:translateY(-1px);
+  box-shadow:0 8px 20px rgba(18,17,16,.055);
 }
-.sc-tab:hover{background:rgba(255,255,255,.55)}
 .sc-tab.is-active{
-  background:var(--surface);
-  padding-left:18px;
-  box-shadow:var(--sh-1);
+  background:#FFFFFF;
+  transform:translateY(-1px);
 }
-.sc-tab.is-active::before{opacity:1;transform:scaleY(1)}
+.sc-tab.is-active[data-sc="vk"]{
+  border-color:rgba(0,119,255,.42);
+  box-shadow:0 14px 30px rgba(0,119,255,.11), 0 2px 6px rgba(18,17,16,.04);
+}
+.sc-tab.is-active[data-sc="vc"]{
+  border-color:rgba(230,50,75,.38);
+  box-shadow:0 14px 30px rgba(230,50,75,.10), 0 2px 6px rgba(18,17,16,.04);
+}
+.sc-tab.is-active[data-sc="mx"]{
+  border-color:rgba(0,146,252,.42);
+  box-shadow:0 14px 30px rgba(0,146,252,.11), 0 2px 6px rgba(18,17,16,.04);
+}
+.sc-tab.is-active[data-sc="tc"]{
+  border-color:rgba(79,70,229,.36);
+  box-shadow:0 14px 30px rgba(79,70,229,.10), 0 2px 6px rgba(18,17,16,.04);
+}
+
+/* Brand icon badge cluster inside switcher */
+.sc-ico-wrap{
+  position:relative;
+  width:46px;
+  height:46px;
+  border-radius:13px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  transition:transform .24s var(--ease);
+}
+.sc-tab.is-active .sc-ico-wrap{transform:scale(1.04)}
+.sc-ico-wrap.is-vk{background:rgba(0,119,255,.11)}
+.sc-ico-wrap.is-vc{background:rgba(230,50,75,.10)}
+.sc-ico-wrap.is-mx{background:rgba(0,146,252,.11)}
+.sc-ico-wrap.is-tc{background:rgba(79,70,229,.10)}
+.sc-ico-single{width:26px;height:26px;object-fit:contain}
+.sc-ico-duo{display:flex;align-items:center;justify-content:center}
+.sc-ico-duo img{
+  width:21px;height:21px;object-fit:contain;border-radius:6px;
+  background:#fff;padding:1.5px;box-shadow:0 2px 5px rgba(18,17,16,.10);
+}
+.sc-ico-duo img + img{margin-left:-6px;margin-top:8px}
+.sc-ico-quad{
+  display:grid;grid-template-columns:repeat(2,16px);gap:3px;
+}
+.sc-ico-quad img{
+  width:16px;height:16px;object-fit:contain;border-radius:4px;background:#fff;padding:1px;
+}
+
 .sc-tab-tx{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
-.sc-tab-tx b{font:800 15.5px/1.2 'Montserrat',sans-serif;color:var(--ink)}
-.sc-tab-tx span{font-size:13px;line-height:1.38;color:var(--muted)}
+.sc-tab-top{display:flex;align-items:center;gap:8px}
+.sc-tab-num{
+  font:800 11px/1 'Montserrat',sans-serif;
+  letter-spacing:.04em;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.sc-tab.is-active .sc-tab-num{color:var(--ink)}
+.sc-tab-tx b{
+  font:800 15px/1.22 'Montserrat',sans-serif;
+  color:var(--ink);
+}
+.sc-tab-tx span{
+  font-size:12.5px;
+  line-height:1.36;
+  color:var(--muted);
+}
+
+.sc-tab-arr{
+  width:28px;
+  height:28px;
+  border-radius:999px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  font:700 14px/1 'Inter',sans-serif;
+  color:var(--muted);
+  background:rgba(18,17,16,.045);
+  transition:background .22s ease, color .22s ease, transform .22s var(--ease);
+}
+.sc-tab.is-active .sc-tab-arr{color:#fff;transform:translateX(2px)}
+.sc-tab.is-active[data-sc="vk"] .sc-tab-arr{background:#0077FF}
+.sc-tab.is-active[data-sc="vc"] .sc-tab-arr{background:#E6324B}
+.sc-tab.is-active[data-sc="mx"] .sc-tab-arr{background:#0092FC}
+.sc-tab.is-active[data-sc="tc"] .sc-tab-arr{background:#4F46E5}
+
+/* Subtle bottom progress hairline inset from card corners */
 .sc-prog{
-  position:absolute;left:0;bottom:0;height:2px;width:0;
-  background:var(--or);
+  position:absolute;
+  left:16px;
+  right:16px;
+  bottom:0;
+  height:2.5px;
+  border-radius:3px 3px 0 0;
+  width:0;
+  opacity:0;
 }
-.sc-tab.is-active .sc-prog{animation:scProgress 6.5s linear forwards}
+.sc-tab.is-active .sc-prog{opacity:1;animation:scProgress 6.8s linear forwards}
+.sc-tab.is-active[data-sc="vk"] .sc-prog{background:#0077FF}
+.sc-tab.is-active[data-sc="vc"] .sc-prog{background:#E6324B}
+.sc-tab.is-active[data-sc="mx"] .sc-prog{background:#0092FC}
+.sc-tab.is-active[data-sc="tc"] .sc-prog{background:#4F46E5}
 .sc-grid.is-paused .sc-tab.is-active .sc-prog{animation-play-state:paused}
-@keyframes scProgress{from{width:0}to{width:100%}}
+@keyframes scProgress{from{width:0}to{width:calc(100% - 32px)}}
 
-.sc-zero{
-  padding:13px 16px;
-  border-radius:12px;
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-left:3px solid var(--or);
-  box-shadow:var(--sh-1);
-}
-.sc-zero b{display:block;font:800 13.5px/1.25 'Montserrat',sans-serif;color:var(--ink)}
-.sc-zero span{display:block;margin-top:3px;font-size:12.5px;line-height:1.38;color:var(--muted)}
-
-/* Right: ONE large, razor-sharp native platform showcase podium */
+/* RIGHT: Contrasting Studio Stage (matching Hero .nw-studio DNA) */
 .sc-stage{
-  background:var(--surface);
-  border:1px solid rgba(18,17,16,.11);
-  border-radius:var(--r-lg);
-  box-shadow:var(--sh-3);
+  position:relative;
+  border-radius:22px;
+  padding:16px 18px 14px;
+  border:1.5px solid rgba(0,119,255,.24);
+  background:linear-gradient(135deg, #E3EEFF 0%, #CEE2FF 100%);
+  box-shadow:0 22px 50px rgba(18,17,16,.08), 0 2px 8px rgba(18,17,16,.04);
   overflow:hidden;
   display:flex;
   flex-direction:column;
-  min-height:470px;
+  justify-content:space-between;
+  transition:background .38s var(--ease), border-color .38s var(--ease);
 }
-.sc-panel{display:none;flex-direction:column;flex:1;animation:panelIn .38s var(--ease)}
-.sc-panel.is-active{display:flex}
-@keyframes panelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.sc-stage::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(640px 260px at 82% 10%, rgba(255,255,255,.68), transparent 68%);
+  pointer-events:none;
+}
+.sc-stage[data-theme="vk"]{
+  background:linear-gradient(135deg, #E3EEFF 0%, #CEE2FF 100%);
+  border-color:rgba(0,119,255,.26);
+}
+.sc-stage[data-theme="vc"]{
+  background:linear-gradient(135deg, #FFEDE9 0%, #F8D9D0 100%);
+  border-color:rgba(230,50,75,.24);
+}
+.sc-stage[data-theme="mx"]{
+  background:linear-gradient(135deg, #DFF3FF 0%, #C6E7FF 100%);
+  border-color:rgba(0,146,252,.28);
+}
+.sc-stage[data-theme="tc"]{
+  background:linear-gradient(135deg, #ECEBFF 0%, #DCD9FF 100%);
+  border-color:rgba(79,70,229,.24);
+}
 
-.sc-p-bar{
-  display:flex;align-items:center;justify-content:space-between;gap:14px;
-  padding:13px 22px;
-  border-bottom:1px solid var(--line);
+.sc-panel{
+  position:relative;
+  z-index:1;
+  display:none;
+  flex-direction:column;
+  gap:13px;
+  flex:1;
+  animation:panelIn .34s var(--ease);
 }
-.sc-p-brand{display:flex;align-items:center;gap:10px}
-.sc-p-brand img{width:24px;height:24px;object-fit:contain}
-.sc-p-brand b{display:block;font:800 14.5px/1.2 'Montserrat',sans-serif}
-.sc-p-brand span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
-.sc-p-status{
-  font:700 12px/1 'Montserrat',sans-serif;
+.sc-panel.is-active{display:flex}
+@keyframes panelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Crisp Studio Window */
+.sc-win{
+  background:#FFFFFF;
+  border:1px solid rgba(18,17,16,.10);
+  border-radius:16px;
+  box-shadow:0 16px 36px rgba(18,17,16,.10), 0 2px 6px rgba(18,17,16,.05);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+.sc-win-chrome{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:9px 14px;
+  background:#FBF9F6;
+  border-bottom:1px solid rgba(18,17,16,.08);
+}
+.sc-win-left{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+}
+.sc-win-dots{display:flex;gap:5px;flex-shrink:0}
+.sc-win-dots i{width:8px;height:8px;border-radius:50%;background:rgba(18,17,16,.14);display:block}
+.sc-win-dots i:nth-child(1){background:#FF5F56}
+.sc-win-dots i:nth-child(2){background:#FFBD2E}
+.sc-win-dots i:nth-child(3){background:#27C93F}
+.sc-win-url{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 10px;
+  border-radius:8px;
+  background:#FFFFFF;
+  border:1px solid rgba(18,17,16,.08);
+  font:600 11.5px/1 'Inter',sans-serif;
+  color:var(--ink-2);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.sc-win-url img{width:14px;height:14px;object-fit:contain;flex-shrink:0}
+.sc-win-badge{
+  font:700 11px/1 'Montserrat',sans-serif;
   color:var(--ok);
   background:var(--ok-soft);
-  padding:6px 10px;border-radius:7px;
+  padding:5px 9px;
+  border-radius:7px;
   white-space:nowrap;
+  flex-shrink:0;
 }
 
-.sc-p-body{
-  flex:1;
-  padding:22px 24px;
-  display:grid;
-  grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);
-  gap:22px;
-  align-items:center;
-}
-.sc-p-body.is-single{grid-template-columns:1fr}
-
-/* Native platform color accents (light, crisp, recognizable) */
-.sc-panel[data-pl="vk"] .sc-p-bar{background:linear-gradient(90deg,rgba(0,119,255,.10),rgba(0,119,255,.02));border-top:3px solid #0077FF}
-.sc-panel[data-pl="vc"] .sc-p-bar{background:linear-gradient(90deg,rgba(232,80,110,.10),rgba(232,80,110,.02));border-top:3px solid #E8506E}
-.sc-panel[data-pl="mx"] .sc-p-bar{background:linear-gradient(90deg,rgba(0,146,252,.11),rgba(42,171,238,.03));border-top:3px solid #0092FC}
-.sc-panel[data-pl="tc"] .sc-p-bar{background:linear-gradient(90deg,rgba(230,57,70,.09),rgba(109,93,246,.04));border-top:3px solid #E63946}
-
-/* Crisp VK native feed card */
-.nat-card{
-  background:#fff;
-  border:1px solid rgba(18,17,16,.11);
-  border-radius:16px;
-  padding:18px;
-  box-shadow:var(--sh-2);
-}
-.nat-head{display:flex;align-items:center;gap:11px;margin-bottom:12px}
-.nat-ava{
-  width:38px;height:38px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  font:800 13px/1 'Montserrat',sans-serif;color:#fff;flex-shrink:0;
-}
-.nat-meta b{display:block;font:700 14px/1.2 'Inter',sans-serif;color:var(--ink)}
-.nat-meta span{display:block;font-size:12px;color:var(--muted)}
-.nat-txt{font-size:14px;line-height:1.5;color:var(--ink-2);margin:0 0 13px}
-.nat-slide-box{
-  position:relative;
-  border-radius:12px;
+/* Window content split: live post/article + real photo */
+.sc-win-body{
   padding:16px 18px;
-  background:linear-gradient(135deg,#F0F6FF 0%, #FAF6F0 100%);
-  border:1px solid rgba(0,119,255,.16);
-  margin-bottom:12px;
+  display:grid;
+  grid-template-columns:minmax(0, 1.18fr) minmax(0, .82fr);
+  gap:18px;
+  align-items:stretch;
 }
-.nat-slide-tag{font:700 11.5px/1 'Montserrat',sans-serif;color:#0077FF;margin-bottom:6px;display:block}
-.nat-slide-box h4{font:800 16px/1.25 'Montserrat',sans-serif;color:var(--ink);margin-bottom:6px}
-.nat-slide-box p{margin:0;font-size:13px;line-height:1.45;color:var(--ink-2)}
-.nat-dots{display:flex;gap:6px;margin-top:10px}
-.nat-dots i{width:20px;height:4px;border-radius:4px;background:rgba(0,119,255,.20);transition:background .25s, width .25s}
-.nat-dots i.is-on{width:34px;background:#0077FF}
-.nat-acts{display:flex;align-items:center;gap:10px;padding-top:10px;border-top:1px solid var(--line)}
-.nat-act{
-  display:inline-flex;align-items:center;gap:6px;
-  padding:5px 11px;border-radius:999px;background:#F2F3F5;
-  font:600 12px/1 'Inter',sans-serif;color:var(--ink-2);
+.sc-win-copy{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:10px;
+  min-width:0;
+}
+.sc-author{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.sc-ava{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font:800 12.5px/1 'Montserrat',sans-serif;
+  color:#fff;
+  flex-shrink:0;
+}
+.sc-author-meta{min-width:0}
+.sc-author-meta b{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  font:700 13.5px/1.2 'Inter',sans-serif;
+  color:var(--ink);
+}
+.sc-author-meta span{
+  display:block;
+  font-size:11.5px;
+  color:var(--muted);
+  margin-top:2px;
+}
+.sc-verif{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:15px;
+  height:15px;
+  border-radius:50%;
+  background:#0077FF;
+  color:#fff;
+  font-size:9px;
+  font-weight:800;
+  flex-shrink:0;
+}
+.sc-post-h{
+  font:800 16px/1.26 'Montserrat',sans-serif;
+  color:var(--ink);
+  margin:0;
+  letter-spacing:-.018em;
+}
+.sc-post-p{
+  margin:0;
+  font-size:13.2px;
+  line-height:1.46;
+  color:var(--ink-2);
 }
 
-/* Right side explanation column inside showcase */
-.sc-notes{display:flex;flex-direction:column;gap:12px}
-.sc-note{
-  padding:13px 15px;border-radius:12px;background:var(--bg);border:1px solid var(--line);
+/* Interactive slide card inside VK window (clean, no border-left) */
+.sc-vk-slide{
+  padding:11px 13px;
+  border-radius:12px;
+  background:#F3F8FF;
+  border:1px solid rgba(0,119,255,.15);
 }
-.sc-note b{display:block;font:800 13.5px/1.25 'Montserrat',sans-serif;color:var(--ink);margin-bottom:4px}
-.sc-note p{margin:0;font-size:13px;line-height:1.42;color:var(--muted)}
+.sc-vk-tag{
+  display:block;
+  font:700 11px/1 'Montserrat',sans-serif;
+  color:#0077FF;
+  margin-bottom:4px;
+}
+.sc-vk-slide h4{
+  font:800 14px/1.24 'Montserrat',sans-serif;
+  color:var(--ink);
+  margin:0 0 4px;
+}
+.sc-vk-slide p{
+  margin:0;
+  font-size:12.3px;
+  line-height:1.4;
+  color:var(--ink-2);
+}
+.nat-dots{display:flex;gap:5px;margin-top:8px}
+.nat-dots i{width:18px;height:3.5px;border-radius:4px;background:rgba(0,119,255,.20);transition:background .25s, width .25s}
+.nat-dots i.is-on{width:30px;background:#0077FF}
 
-/* VC.ru & Dzen article native view */
-.vc-prog-bar{height:3px;background:rgba(232,80,110,.15);border-radius:3px;overflow:hidden;margin-bottom:12px}
-.vc-prog-fill{height:100%;width:64%;background:#E8506E;border-radius:3px;animation:vcRead 5s ease-in-out infinite alternate}
-@keyframes vcRead{from{width:32%}to{width:88%}}
-.vc-quote{
-  border-left:3px solid #E8506E;
-  background:#FFF7F8;
-  padding:11px 14px;
-  border-radius:0 10px 10px 0;
-  font-size:13px;line-height:1.45;color:var(--ink-2);
-  margin:10px 0 12px;
+/* Real photo frame inside window */
+.sc-media-col{
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  min-width:0;
+}
+.sc-photo-frame{
+  position:relative;
+  flex:1;
+  min-height:185px;
+  border-radius:13px;
+  overflow:hidden;
+  background:#EFECE6;
+  border:1px solid rgba(18,17,16,.08);
+}
+.sc-photo-frame img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .55s var(--ease);
+}
+.sc-win:hover .sc-photo-frame img{transform:scale(1.03)}
+
+/* Compact native context bar below photo (VK reply / Yandex Search / TG CTA / B2B comment) */
+.sc-mini-dock{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:8px 11px;
+  border-radius:11px;
+  background:#F6F8FB;
+  border:1px solid rgba(18,17,16,.08);
+  font-size:11.8px;
+  line-height:1.32;
+  color:var(--ink-2);
+}
+.sc-mini-dock b{color:var(--ink);font-weight:700}
+.sc-ya-dot{
+  width:22px;
+  height:22px;
+  border-radius:7px;
+  background:#FC3F1D;
+  color:#fff;
+  font:900 13px/1 'Montserrat',sans-serif;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+.sc-vk-msg-dot{
+  width:22px;
+  height:22px;
+  border-radius:7px;
+  background:#0077FF;
+  color:#fff;
+  font:800 11px/1 'Inter',sans-serif;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+.sc-tc-dot{
+  width:22px;
+  height:22px;
+  border-radius:7px;
+  background:#4F46E5;
+  color:#fff;
+  font:800 11px/1 'Montserrat',sans-serif;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
 }
 
-/* MAX & Telegram native bubble */
-.mx-chat{
-  background:linear-gradient(180deg,#EEF7FF 0%, #F7FBFF 100%);
-  border:1px solid rgba(0,146,252,.18);
-  border-radius:16px;padding:16px;
-  display:flex;flex-direction:column;gap:10px;
+/* Reaction bar */
+.sc-acts{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:7px;
+  padding-top:8px;
+  border-top:1px solid rgba(18,17,16,.08);
 }
-.mx-bbl{
-  background:#fff;border-radius:14px 14px 14px 4px;
-  padding:14px 16px;box-shadow:var(--sh-1);border:1px solid rgba(0,146,252,.12);
+.sc-act{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:5px 10px;
+  border-radius:999px;
+  background:#F3F4F6;
+  font:600 11.8px/1 'Inter',sans-serif;
+  color:var(--ink-2);
 }
-.mx-bbl b{display:block;font:800 14.5px/1.25 'Montserrat',sans-serif;margin-bottom:6px;color:var(--ink)}
-.mx-bbl p{margin:0 0 10px;font-size:13.5px;line-height:1.45;color:var(--ink-2)}
-.mx-cta{
-  display:inline-flex;align-items:center;justify-content:center;
-  width:100%;padding:9px 14px;border-radius:9px;
-  background:#0092FC;color:#fff;font:700 13px/1 'Montserrat',sans-serif;
+.sc-act.is-accent{
+  background:rgba(0,119,255,.10);
+  color:#005FCC;
+}
+.sc-act.is-vc{
+  background:rgba(230,50,75,.10);
+  color:#C4233B;
+}
+.sc-act.is-mx{
+  background:rgba(0,146,252,.11);
+  color:#0070C9;
+}
+.sc-act.is-tc{
+  background:rgba(79,70,229,.10);
+  color:#3F37C9;
+}
+
+/* VC reading progress bar */
+.vc-prog-bar{height:3px;background:rgba(230,50,75,.14);border-radius:3px;overflow:hidden}
+.vc-prog-fill{height:100%;width:64%;background:#E6324B;border-radius:3px;animation:vcRead 5s ease-in-out infinite alternate}
+@keyframes vcRead{from{width:30%}to{width:88%}}
+
+/* MAX / Telegram channel canvas inside window */
+.sc-win-body.is-mx{
+  background:linear-gradient(180deg, #F0F8FF 0%, #F9FCFF 100%);
+}
+.sc-mx-bubble{
+  background:#FFFFFF;
+  border:1px solid rgba(0,146,252,.15);
+  border-radius:14px 14px 14px 4px;
+  padding:13px 15px;
+  box-shadow:0 4px 12px rgba(0,146,252,.06);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.sc-mx-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  padding:9px 13px;
+  border-radius:10px;
+  background:#0092FC;
+  color:#FFFFFF;
+  font:700 12.5px/1 'Montserrat',sans-serif;
+  text-align:center;
+}
+
+/* B2B key points list inside Tab 4 */
+.sc-b2b-pts{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  margin:2px 0;
+  padding:0;
+  list-style:none;
+}
+.sc-b2b-pts li{
+  display:flex;
+  align-items:flex-start;
+  gap:7px;
+  font-size:12.5px;
+  line-height:1.38;
+  color:var(--ink-2);
+}
+.sc-b2b-pts li::before{
+  content:"";
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#4F46E5;
+  margin-top:6px;
+  flex-shrink:0;
+}
+
+/* Airy 3-column editorial strip below window (ZERO stacked beige boxes!) */
+.sc-strip{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:0;
+  padding:10px 4px 2px;
+}
+.sc-strip-item{
+  padding:2px 16px;
+}
+.sc-strip-item:first-child{padding-left:4px}
+.sc-strip-item:last-child{padding-right:4px}
+.sc-strip-item + .sc-strip-item{
+  border-left:1px solid rgba(18,17,16,.12);
+}
+.sc-strip-item b{
+  display:block;
+  font:800 13px/1.25 'Montserrat',sans-serif;
+  color:var(--ink);
+  margin-bottom:4px;
+}
+.sc-strip-item p{
+  margin:0;
+  font-size:12px;
+  line-height:1.4;
+  color:var(--ink-2);
+}
+
+/* Compact laptop height tuning (1536x740 and similar) */
+@media (max-height:790px) and (min-width:1041px){
+  #showcase{padding:16px 0 18px}
+  .sc-hd{padding-bottom:13px;margin-bottom:14px}
+  .sc-h2{font-size:clamp(24px, 2.15vw, 33px)}
+  .sc-lead{margin-top:6px;font-size:13.5px}
+  .sc-zero-num{font-size:30px}
+  .sc-list{gap:8px}
+  .sc-tab{padding:11px 14px;gap:12px}
+  .sc-ico-wrap{width:40px;height:40px;border-radius:11px}
+  .sc-tab-tx b{font-size:14px}
+  .sc-tab-tx span{font-size:12px}
+  .sc-stage{padding:13px 15px 11px}
+  .sc-panel{gap:10px}
+  .sc-win-body{padding:13px 15px;gap:14px}
+  .sc-photo-frame{min-height:160px}
+  .sc-strip{padding:6px 2px 0}
+}
+
+/* Responsive mobile & tablet for Block 2 */
+@media (max-width:1040px){
+  .sc-hd{grid-template-columns:1fr;gap:16px;align-items:start}
+  .sc-zero-ed{justify-content:flex-start}
+  .sc-grid{grid-template-columns:1fr;gap:18px}
+  .sc-win-body{grid-template-columns:1fr;gap:14px}
+  .sc-photo-frame{min-height:190px;max-height:240px}
+  .sc-strip{grid-template-columns:1fr;gap:12px;padding:10px 4px 4px}
+  .sc-strip-item{padding:0}
+  .sc-strip-item + .sc-strip-item{border-left:0;border-top:1px solid rgba(18,17,16,.11);padding-top:11px}
+}
+@media (max-width:560px){
+  .sc-zero-ed{flex-wrap:wrap;gap:10px}
+  .sc-zero-slash{display:none}
+  .sc-win-chrome{flex-wrap:wrap;gap:8px}
+  .sc-tab{padding:13px 14px;gap:12px}
+  .sc-tab-arr{display:none}
 }
 
 /* ==========================================================================
@@ -3564,243 +4052,317 @@ img{display:block;max-width:100%}
 
 <section class="scr scr-alt" id="showcase">
   <div class="wrap">
-    <div class="sec-hd rv">
+    <div class="sc-hd rv">
       <div>
-        <h2 class="h2">Вы передаёте вводные один раз, дальше <span class="hl">площадки работают сами</span></h2>
+        <h2 class="sc-h2">Вы передаёте вводные один раз, дальше <span class="sc-hl">площадки работают сами</span></h2>
+        <p class="sc-lead">На старте достаточно брендбука или короткого рассказа о бизнесе. Дальше мы сами находим темы, пишем тексты, готовим визуал и выпускаем публикации каждый день, чтобы вы спокойно занимались делом.</p>
       </div>
-      <p class="sub">На старте достаточно брендбука или короткого рассказа о бизнесе. Дальше мы сами находим темы, пишем тексты, готовим визуал и выпускаем публикации каждый день, чтобы вы спокойно занимались делом.</p>
+      <div class="sc-zero-ed" aria-label="0 часов вашего времени каждую неделю">
+        <div class="sc-zero-num-wrap">
+          <strong class="sc-zero-num">0 часов</strong>
+          <svg class="sc-zero-stroke" viewBox="0 0 132 12" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M2 8.8 C34 4.0, 90 3.2, 130 6.4" fill="none" stroke="#FF4D00" stroke-width="4.4" stroke-linecap="round"/>
+            <path d="M14 10.6 C48 7.8, 96 7.4, 124 9.0" fill="none" stroke="rgba(255,77,0,.34)" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <svg class="sc-zero-slash" viewBox="0 0 16 44" aria-hidden="true"><path d="M13 4 L3 40" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <div class="sc-zero-copy">
+          <b>вашего времени каждую неделю</b>
+          <span>Без придумывания тем, брифов и напоминаний. Отчёт каждую пятницу.</span>
+        </div>
+      </div>
     </div>
 
     <div class="sc-grid rv rv-d1" id="scGrid">
       <div class="sc-nav">
-        <div class="sc-list" id="scList">
-          <button class="sc-tab is-active" type="button" data-sc="vk">
-            <span class="k-idx">01</span>
-            <span class="sc-tab-tx">
-              <b>ВКонтакте</b>
-              <span>Сообщество и канал, витрина, регулярный постинг и сообщения</span>
+        <div class="sc-list" id="scList" role="tablist" aria-label="Группы площадок">
+          <button class="sc-tab is-active" type="button" role="tab" aria-selected="true" data-sc="vk">
+            <span class="sc-ico-wrap is-vk" aria-hidden="true">
+              <img class="sc-ico-single" src="assets/logos/vk-app.svg" alt="">
             </span>
+            <span class="sc-tab-tx">
+              <span class="sc-tab-top"><span class="sc-tab-num">01</span><b>ВКонтакте</b></span>
+              <span>Сообщество, витрина услуг, регулярный постинг и сообщения</span>
+            </span>
+            <span class="sc-tab-arr" aria-hidden="true">→</span>
             <span class="sc-prog"></span>
           </button>
-          <button class="sc-tab" type="button" data-sc="vc">
-            <span class="k-idx">02</span>
-            <span class="sc-tab-tx">
-              <b>VC.ru и Яндекс Дзен</b>
-              <span>Экспертные статьи с фирменными иллюстрациями в поиске на годы</span>
-            </span>
-            <span class="sc-prog"></span>
-          </button>
-          <button class="sc-tab" type="button" data-sc="mx">
-            <span class="k-idx">03</span>
-            <span class="sc-tab-tx">
-              <b>MAX и Telegram</b>
-              <span>Живой канал бренда с прогревом, кейсами и быстрой записью</span>
-            </span>
-            <span class="sc-prog"></span>
-          </button>
-          <button class="sc-tab" type="button" data-sc="tc">
-            <span class="k-idx">04</span>
-            <span class="sc-tab-tx">
-              <b>TenChat, Сетка, Пикабу и Хабр</b>
-              <span>Деловая репутация, экспертные разборы и обсуждения в вашей нише</span>
-            </span>
-            <span class="sc-prog"></span>
-          </button>
-        </div>
 
-        <div class="sc-zero">
-          <b>0 часов вашего времени каждую неделю</b>
-          <span>Вам не нужно придумывать темы, заполнять брифы или напоминать о постах. Работаем по единому брендбуку и присылаем отчёт каждую пятницу.</span>
+          <button class="sc-tab" type="button" role="tab" aria-selected="false" data-sc="vc">
+            <span class="sc-ico-wrap is-vc" aria-hidden="true">
+              <span class="sc-ico-duo">
+                <img src="assets/logos/vc.png" alt="">
+                <img src="assets/logos/dzen.png" alt="">
+              </span>
+            </span>
+            <span class="sc-tab-tx">
+              <span class="sc-tab-top"><span class="sc-tab-num">02</span><b>VC.ru и Яндекс Дзен</b></span>
+              <span>Экспертные статьи с живыми фото в поиске Яндекса на годы</span>
+            </span>
+            <span class="sc-tab-arr" aria-hidden="true">→</span>
+            <span class="sc-prog"></span>
+          </button>
+
+          <button class="sc-tab" type="button" role="tab" aria-selected="false" data-sc="mx">
+            <span class="sc-ico-wrap is-mx" aria-hidden="true">
+              <span class="sc-ico-duo">
+                <img src="assets/logos/max.png" alt="">
+                <img src="assets/logos/telegram-app.svg" alt="">
+              </span>
+            </span>
+            <span class="sc-tab-tx">
+              <span class="sc-tab-top"><span class="sc-tab-num">03</span><b>MAX и Telegram</b></span>
+              <span>Живой канал бренда с кейсами, прогревом и быстрой записью</span>
+            </span>
+            <span class="sc-tab-arr" aria-hidden="true">→</span>
+            <span class="sc-prog"></span>
+          </button>
+
+          <button class="sc-tab" type="button" role="tab" aria-selected="false" data-sc="tc">
+            <span class="sc-ico-wrap is-tc" aria-hidden="true">
+              <span class="sc-ico-quad">
+                <img src="assets/logos/tenchat.png" alt="">
+                <img src="assets/logos/setka.png" alt="">
+                <img src="assets/logos/pikabu.png" alt="">
+                <img src="assets/logos/habr.png" alt="">
+              </span>
+            </span>
+            <span class="sc-tab-tx">
+              <span class="sc-tab-top"><span class="sc-tab-num">04</span><b>TenChat, Сетка, Пикабу и Хабр</b></span>
+              <span>Деловая репутация, экспертные разборы и обсуждения в нише</span>
+            </span>
+            <span class="sc-tab-arr" aria-hidden="true">→</span>
+            <span class="sc-prog"></span>
+          </button>
         </div>
       </div>
 
-      <div class="sc-stage">
+      <div class="sc-stage" id="scStage" data-theme="vk">
         <!-- 01 VK -->
-        <div class="sc-panel is-active" data-pl="vk">
-          <div class="sc-p-bar">
-            <div class="sc-p-brand">
-              <img src="assets/logos/vk-app.svg" alt="ВКонтакте">
-              <div>
-                <b>ВКонтакте · Сообщество и канал</b>
-                <span>Фирменная лента и карточки услуг</span>
+        <div class="sc-panel is-active" data-pl="vk" role="tabpanel">
+          <div class="sc-win">
+            <div class="sc-win-chrome">
+              <div class="sc-win-left">
+                <span class="sc-win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="sc-win-url"><img src="assets/logos/vk-app.svg" alt="ВКонтакте">vk.com/atmosfera_beauty · Сообщество и витрина</span>
               </div>
+              <span class="sc-win-badge">Проверено по 38-ФЗ · 7/0</span>
             </div>
-            <span class="sc-p-status">Проверено по 38-ФЗ · 7/0</span>
-          </div>
-          <div class="sc-p-body">
-            <div class="nat-card">
-              <div class="nat-head">
-                <div class="nat-ava" style="background:#0077FF">КЛ</div>
-                <div class="nat-meta">
-                  <b>Стоматология «Белый свет»</b>
-                  <span>Опубликовано сегодня в 10:15 · в графике 7/0</span>
+            <div class="sc-win-body">
+              <div class="sc-win-copy">
+                <div class="sc-author">
+                  <div class="sc-ava" style="background:#0077FF">АТ</div>
+                  <div class="sc-author-meta">
+                    <b>Студия красоты «Атмосфера» <i class="sc-verif" aria-hidden="true">✓</i></b>
+                    <span>Опубликовано сегодня в 10:15 · в графике 7/0</span>
+                  </div>
+                </div>
+                <p class="sc-post-p">Разобрали три вопроса, которые гости чаще всего задают перед первым окрашиванием и уходом. Всё разложили в понятных карточках без лишних терминов.</p>
+                <div class="sc-vk-slide" id="vkSlideBox">
+                  <span class="sc-vk-tag" id="vkSlideTag">Карточка 1 из 3 · Фирменный стиль</span>
+                  <h4 id="vkSlideTitle">Сколько длится процедура и как держится цвет</h4>
+                  <p id="vkSlideDesc">Уход и окрашивание занимают около 2 часов, мастер заранее подбирает состав под тип волос и даёт понятные рекомендации.</p>
+                  <div class="nat-dots" id="vkDots"><i class="is-on"></i><i></i><i></i></div>
+                </div>
+                <div class="sc-acts">
+                  <span class="sc-act is-accent">♥ 46</span>
+                  <span class="sc-act">💬 9 вопросов</span>
+                  <span class="sc-act">↗ 14 сохранений</span>
                 </div>
               </div>
-              <p class="nat-txt">Разобрали три вопроса, которые пациенты чаще всего задают перед первой чисткой. Всё разложили в понятных карточках, без сложных терминов.</p>
-              <div class="nat-slide-box" id="vkSlideBox">
-                <span class="nat-slide-tag" id="vkSlideTag">Карточка 1 из 3 · Фирменный стиль</span>
-                <h4 id="vkSlideTitle">Сколько длится приём и больно ли это</h4>
-                <p id="vkSlideDesc">Процедура занимает 45 минут, врач заранее показывает каждый шаг и подбирает мягкий режим для чувствительных зубов.</p>
-                <div class="nat-dots" id="vkDots"><i class="is-on"></i><i></i><i></i></div>
-              </div>
-              <div class="nat-acts">
-                <span class="nat-act">♥ 46</span>
-                <span class="nat-act">💬 9 вопросов</span>
-                <span class="nat-act">↗ 14 сохранений</span>
+              <div class="sc-media-col">
+                <div class="sc-photo-frame">
+                  <img src="img/preview/beauty-studio.jpg" alt="Интерьер и витрина студии во ВКонтакте" loading="lazy">
+                </div>
+                <div class="sc-mini-dock">
+                  <span class="sc-vk-msg-dot" aria-hidden="true">ВК</span>
+                  <span><b>Сообщения сообщества:</b> подберём удобное окно на эту неделю за 10 минут без звонков.</span>
+                </div>
               </div>
             </div>
-            <div class="sc-notes">
-              <div class="sc-note">
-                <b>Темы находим сами</b>
-                <p>Собираем частые вопросы ваших клиентов, сезонные поводы и прайс, и превращаем их в понятные карточки.</p>
-              </div>
-              <div class="sc-note">
-                <b>Единый визуал бренда</b>
-                <p>Оформляем обложку, меню, услуги и каждый пост в цветах и шрифтах вашего брендбука.</p>
-              </div>
-              <div class="sc-note">
-                <b>Чистый путь к записи</b>
-                <p>В каждом материале аккуратно ведём человека в сообщения сообщества без навязчивых призывов.</p>
-              </div>
+          </div>
+          <div class="sc-strip">
+            <div class="sc-strip-item">
+              <b>Темы находим сами</b>
+              <p>Собираем частые вопросы клиентов, сезонные поводы и прайс, и превращаем их в понятные карточки.</p>
+            </div>
+            <div class="sc-strip-item">
+              <b>Единый визуал бренда</b>
+              <p>Оформляем обложку, меню, услуги и каждый пост в цветах и шрифтах вашего брендбука.</p>
+            </div>
+            <div class="sc-strip-item">
+              <b>Чистый путь к записи</b>
+              <p>В каждом материале аккуратно ведём человека в сообщения сообщества без навязчивых призывов.</p>
             </div>
           </div>
         </div>
 
         <!-- 02 VC.ru & Dzen -->
-        <div class="sc-panel" data-pl="vc">
-          <div class="sc-p-bar">
-            <div class="sc-p-brand">
-              <img src="assets/logos/vc.png" alt="VC.ru">
-              <img src="assets/logos/dzen.png" alt="Яндекс Дзен" style="margin-left:-4px">
-              <div>
-                <b>VC.ru и Яндекс Дзен · Статьи в поиск</b>
-                <span>Долгосрочный SEO актив компании</span>
+        <div class="sc-panel" data-pl="vc" role="tabpanel">
+          <div class="sc-win">
+            <div class="sc-win-chrome">
+              <div class="sc-win-left">
+                <span class="sc-win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="sc-win-url"><img src="assets/logos/vc.png" alt="VC.ru">vc.ru/forma_mebel · Яндекс Дзен</span>
               </div>
+              <span class="sc-win-badge">Индексация в Яндексе · 38-ФЗ</span>
             </div>
-            <span class="sc-p-status">Индексация в Яндексе · 38-ФЗ</span>
-          </div>
-          <div class="sc-p-body">
-            <div class="nat-card">
-              <div class="vc-prog-bar"><div class="vc-prog-fill"></div></div>
-              <div class="nat-head">
-                <div class="nat-ava" style="background:#E8506E">VC</div>
-                <div class="nat-meta">
-                  <b>Производство мебели «Форма» · Блог компании</b>
-                  <span>Экспертная статья · время чтения 4 минуты</span>
+            <div class="sc-win-body">
+              <div class="sc-win-copy">
+                <div class="vc-prog-bar"><div class="vc-prog-fill"></div></div>
+                <div class="sc-author">
+                  <div class="sc-ava" style="background:#E6324B">VC</div>
+                  <div class="sc-author-meta">
+                    <b>Производство мебели «Форма»</b>
+                    <span>Экспертная статья · время чтения 4 минуты</span>
+                  </div>
+                </div>
+                <h4 class="sc-post-h">Как выбрать кухню на заказ и не переплатить за лишнюю фурнитуру</h4>
+                <p class="sc-post-p">Показываем на реальном расчёте, какие механизмы служат годами, а на каких пунктах сметы можно спокойно сэкономить до 25 процентов бюджета без потери качества.</p>
+                <div class="sc-acts">
+                  <span class="sc-act is-vc">★ В поиске Яндекса</span>
+                  <span class="sc-act">🔖 62 закладки</span>
+                  <span class="sc-act">👁 4 820 дочитываний</span>
                 </div>
               </div>
-              <h4 style="font-size:17px;line-height:1.25;margin-bottom:8px">Как выбрать кухню на заказ и не переплатить за лишнюю фурнитуру</h4>
-              <p class="nat-txt">Показываем на реальном расчёте, какие механизмы служат годами, а на каких пунктах сметы можно спокойно сэкономить до 25 процентов бюджета.</p>
-              <div class="vc-quote">В статье стоят брендированные иллюстрации, понятная таблица сравнения материалов и аккуратная ссылка на ваш сайт и каталог.</div>
-              <div class="nat-acts">
-                <span class="nat-act">★ В поиске Яндекса</span>
-                <span class="nat-act">🔖 62 закладки</span>
+              <div class="sc-media-col">
+                <div class="sc-photo-frame">
+                  <img src="img/preview/vc-case.jpg" alt="Обложка экспертной статьи для VC.ru и Яндекс Дзена" loading="lazy">
+                </div>
+                <div class="sc-mini-dock">
+                  <span class="sc-ya-dot" aria-hidden="true">Я</span>
+                  <span><b>Выдача Яндекса:</b> статья приводит читателей по целевым запросам без оплаты за клик.</span>
+                </div>
               </div>
             </div>
-            <div class="sc-notes">
-              <div class="sc-note">
-                <b>Работает месяцами и годами</b>
-                <p>В отличие от короткого поста, статья в Дзене и на VC.ru продолжает приводить читателей из поиска Яндекса без оплаты за клик.</p>
-              </div>
-              <div class="sc-note">
-                <b>Живой человеческий язык</b>
-                <p>Пишем без канцелярита и воды, чтобы клиент сразу видел в вашей компании сильного профи.</p>
-              </div>
-              <div class="sc-note">
-                <b>Без вашей редакторской рутины</b>
-                <p>Собираем фактуру один раз на старте, дальше готовим и публикуем статьи по утверждённому плану.</p>
-              </div>
+          </div>
+          <div class="sc-strip">
+            <div class="sc-strip-item">
+              <b>Работает месяцами и годами</b>
+              <p>В отличие от короткого поста, статья в Дзене и на VC.ru продолжает приводить читателей из поиска Яндекса.</p>
+            </div>
+            <div class="sc-strip-item">
+              <b>Живой человеческий язык</b>
+              <p>Пишем без канцелярита и воды, чтобы клиент сразу видел в вашей компании сильного профи.</p>
+            </div>
+            <div class="sc-strip-item">
+              <b>Без редакционной рутины</b>
+              <p>Собираем фактуру один раз на старте, дальше готовим и публикуем статьи по утверждённому плану.</p>
             </div>
           </div>
         </div>
 
         <!-- 03 MAX & Telegram -->
-        <div class="sc-panel" data-pl="mx">
-          <div class="sc-p-bar">
-            <div class="sc-p-brand">
-              <img src="assets/logos/max.png" alt="MAX">
-              <img src="assets/logos/telegram-app.svg" alt="Telegram" style="margin-left:-4px">
-              <div>
-                <b>MAX и Telegram · Канал бренда</b>
-                <span>Регулярный контакт и быстрая запись</span>
+        <div class="sc-panel" data-pl="mx" role="tabpanel">
+          <div class="sc-win">
+            <div class="sc-win-chrome">
+              <div class="sc-win-left">
+                <span class="sc-win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="sc-win-url"><img src="assets/logos/max.png" alt="MAX">max.ru / t.me/kofeynya_zerno · Канал бренда</span>
+              </div>
+              <span class="sc-win-badge">Ежедневный выход · 38-ФЗ</span>
+            </div>
+            <div class="sc-win-body is-mx">
+              <div class="sc-win-copy">
+                <div class="sc-mx-bubble">
+                  <div class="sc-author">
+                    <div class="sc-ava" style="background:#0092FC">ЗР</div>
+                    <div class="sc-author-meta">
+                      <b>Кофейня «Зерно» · Канал бренда</b>
+                      <span>Сегодня 11:30 · 1 420 подписчиков</span>
+                    </div>
+                  </div>
+                  <h4 class="sc-post-h">Собрали подарочные наборы недели со свежей обжаркой</h4>
+                  <p class="sc-post-p">Внутри два сорта зерна под фильтр и эспрессо, набор дрипов в дорогу и фирменная открытка. Забрать можно сегодня в кофейне или оформить доставку за пару минут.</p>
+                  <span class="sc-mx-btn">Оформить заказ в сообщениях канала →</span>
+                </div>
+                <div class="sc-acts">
+                  <span class="sc-act is-mx">👍 34</span>
+                  <span class="sc-act">🔥 18</span>
+                  <span class="sc-act">💬 6 комментариев</span>
+                </div>
+              </div>
+              <div class="sc-media-col">
+                <div class="sc-photo-frame">
+                  <img src="img/preview/coffee-box.jpg" alt="Подарочный набор кофейни для поста в MAX и Telegram" loading="lazy">
+                </div>
+                <div class="sc-mini-dock">
+                  <span class="sc-vk-msg-dot" style="background:#0092FC" aria-hidden="true">TG</span>
+                  <span><b>Удобно читать с телефона:</b> свежая заметка каждый день, короткий формат на 30 секунд.</span>
+                </div>
               </div>
             </div>
-            <span class="sc-p-status">Ежедневный выход · 38-ФЗ</span>
           </div>
-          <div class="sc-p-body">
-            <div class="mx-chat">
-              <div class="mx-bbl">
-                <b>Разбор недели: почему у 7 из 10 клиентов кондиционер шумит к лету</b>
-                <p>Собрали короткий чек-лист из 4 пунктов, который можно проверить дома за 3 минуты до вызова мастера. Если нужен плановый осмотр, запись открыта на эту неделю.</p>
-                <span class="mx-cta">Записаться в сообщениях канала →</span>
-              </div>
-              <div class="nat-acts" style="border-top:0;padding-top:2px">
-                <span class="nat-act" style="background:#fff">👍 34</span>
-                <span class="nat-act" style="background:#fff">🔥 18</span>
-                <span class="nat-act" style="background:#fff">💬 6 комментариев</span>
-              </div>
+          <div class="sc-strip">
+            <div class="sc-strip-item">
+              <b>Один стиль, разные акценты</b>
+              <p>В MAX и Telegram выходят короткие ёмкие заметки, которые удобно читать с телефона за 30 секунд.</p>
             </div>
-            <div class="sc-notes">
-              <div class="sc-note">
-                <b>Один стиль, разные акценты</b>
-                <p>В MAX и Telegram выходят короткие ёмкие заметки, которые удобно читать с телефона за 30 секунд.</p>
-              </div>
-              <div class="sc-note">
-                <b>Спокойный прогрев без спама</b>
-                <p>Чередуем пользу, закулисье работы, ответы на вопросы и аккуратные приглашения на расчёт.</p>
-              </div>
-              <div class="sc-note">
-                <b>Всегда живой канал</b>
-                <p>Когда клиент переходит с сайта или карт, он видит свежую публикацию за сегодня, а не заброшенный профиль.</p>
-              </div>
+            <div class="sc-strip-item">
+              <b>Спокойный прогрев без спама</b>
+              <p>Чередуем пользу, закулисье работы, ответы на вопросы и аккуратные приглашения на расчёт.</p>
+            </div>
+            <div class="sc-strip-item">
+              <b>Всегда живой канал</b>
+              <p>Когда клиент переходит с сайта или карт, он видит свежую публикацию за сегодня, а не заброшенный профиль.</p>
             </div>
           </div>
         </div>
 
         <!-- 04 TenChat, Setka, Pikabu, Habr -->
-        <div class="sc-panel" data-pl="tc">
-          <div class="sc-p-bar">
-            <div class="sc-p-brand">
-              <img src="assets/logos/tenchat.png" alt="TenChat">
-              <img src="assets/logos/setka.png" alt="Сетка" style="margin-left:-4px">
-              <img src="assets/logos/pikabu.png" alt="Пикабу" style="margin-left:-4px">
-              <div>
-                <b>TenChat, Сетка, Пикабу и Хабр</b>
-                <span>Деловая репутация и экспертные обсуждения</span>
+        <div class="sc-panel" data-pl="tc" role="tabpanel">
+          <div class="sc-win">
+            <div class="sc-win-chrome">
+              <div class="sc-win-left">
+                <span class="sc-win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="sc-win-url"><img src="assets/logos/tenchat.png" alt="TenChat">tenchat.ru/vektor_eng · Сетка · Пикабу · Хабр</span>
               </div>
+              <span class="sc-win-badge">Репутация бренда · 38-ФЗ</span>
             </div>
-            <span class="sc-p-status">Репутация бренда · 38-ФЗ</span>
-          </div>
-          <div class="sc-p-body">
-            <div class="nat-card">
-              <div class="nat-head">
-                <div class="nat-ava" style="background:#E63946">TC</div>
-                <div class="nat-meta">
-                  <b>Инженерная компания «Вектор» · Деловая лента</b>
-                  <span>Кейс для корпоративных заказчиков</span>
+            <div class="sc-win-body">
+              <div class="sc-win-copy">
+                <div class="sc-author">
+                  <div class="sc-ava" style="background:#4F46E5">ВК</div>
+                  <div class="sc-author-meta">
+                    <b>Инженерная компания «Вектор»</b>
+                    <span>Деловая лента · Кейс для корпоративных заказчиков</span>
+                  </div>
+                </div>
+                <h4 class="sc-post-h">Как сократили простой склада на 18 процентов за счёт обновления схемы логистики</h4>
+                <ul class="sc-b2b-pts">
+                  <li>Показали исходную схему отгрузки и три главных узких места</li>
+                  <li>Разобрали экономику изменений на реальных цифрах за первый месяц</li>
+                  <li>Приложили чек-лист проверки склада для руководителей отделов</li>
+                </ul>
+                <div class="sc-acts">
+                  <span class="sc-act is-tc">⚡ Деловая лента</span>
+                  <span class="sc-act">💬 12 обсуждений</span>
+                  <span class="sc-act">🔖 21 сохранение</span>
                 </div>
               </div>
-              <h4 style="font-size:16.5px;line-height:1.25;margin-bottom:8px">Как сократили простой склада на 18 процентов за счёт обновления схемы логистики</h4>
-              <p class="nat-txt">Без лишней теории: показали исходную схему, три узких места и реальные цифры после первого месяца работы.</p>
-              <div class="nat-acts">
-                <span class="nat-act">⚡ Деловая лента</span>
-                <span class="nat-act">💬 12 обсуждений</span>
-                <span class="nat-act">↗ 21 сохранение</span>
+              <div class="sc-media-col">
+                <div class="sc-photo-frame">
+                  <img src="img/preview/dzen-article.jpg" alt="Экспертный разбор и кейс для деловых площадок" loading="lazy">
+                </div>
+                <div class="sc-mini-dock">
+                  <span class="sc-tc-dot" aria-hidden="true">B2B</span>
+                  <span><b>Обсуждение в ленте:</b> «Отличный разбор, сохранил коллегам в отдел логистики».</span>
+                </div>
               </div>
             </div>
-            <div class="sc-notes">
-              <div class="sc-note">
-                <b>Выход на деловую аудиторию</b>
-                <p>TenChat, Сетка, Хабр и LinkedIn формируют доверие у руководителей, партнёров и корпоративных клиентов.</p>
-              </div>
-              <div class="sc-note">
-                <b>Захват поисковых запросов</b>
-                <p>Посты и разборы на этих площадках отлично видны в поиске по названию вашей компании и услугам.</p>
-              </div>
-              <div class="sc-note">
-                <b>Единый контроль качества</b>
-                <p>Все площадки ведёт одна команда: тон, факты и цифры везде совпадают на 100 процентов.</p>
-              </div>
+          </div>
+          <div class="sc-strip">
+            <div class="sc-strip-item">
+              <b>Выход на деловую аудиторию</b>
+              <p>TenChat, Сетка, Хабр и Пикабу формируют доверие у руководителей, партнёров и корпоративных клиентов.</p>
+            </div>
+            <div class="sc-strip-item">
+              <b>Видимость в поиске по бренду</b>
+              <p>Посты и разборы на этих площадках отлично видны в поиске по названию вашей компании и услугам.</p>
+            </div>
+            <div class="sc-strip-item">
+              <b>Единый контроль качества</b>
+              <p>Все площадки ведёт одна команда: тон, факты и цифры везде совпадают на 100 процентов.</p>
             </div>
           </div>
         </div>
@@ -5512,11 +6074,11 @@ img{display:block;max-width:100%}
   window.addEventListener('resize', initThumbs);
   calc();
 
-  /* ---------- SCREEN 2 · SHOWCASE TABS, AUTO-CYCLE & 3D TILT ---------- */
+  /* ---------- SCREEN 2 · SHOWCASE TABS & AUTO-CYCLE ---------- */
   var scGrid = document.getElementById('scGrid');
   var scTabs = Array.prototype.slice.call(document.querySelectorAll('#scList .sc-tab'));
   var scPanels = Array.prototype.slice.call(document.querySelectorAll('.sc-panel'));
-  var scStage = document.querySelector('.sc-stage');
+  var scStage = document.getElementById('scStage');
   var scIdx = 0;
   var scPaused = false;
 
@@ -5524,11 +6086,14 @@ img{display:block;max-width:100%}
     scIdx = idx;
     var key = scTabs[idx].getAttribute('data-sc');
     scTabs.forEach(function(t, i){
-      t.classList.toggle('is-active', i === idx);
+      var active = i === idx;
+      t.classList.toggle('is-active', active);
+      t.setAttribute('aria-selected', active ? 'true' : 'false');
       var p = t.querySelector('.sc-prog');
       if(p){ p.style.animation = 'none'; void p.offsetWidth; p.style.animation = ''; }
     });
     scPanels.forEach(function(p){ p.classList.toggle('is-active', p.getAttribute('data-pl') === key); });
+    if(scStage && key){ scStage.setAttribute('data-theme', key); }
   }
   scTabs.forEach(function(tab, i){
     tab.addEventListener('click', function(){ setSc(i); });
@@ -5537,24 +6102,13 @@ img{display:block;max-width:100%}
     scGrid.addEventListener('mouseenter', function(){ scPaused = true; scGrid.classList.add('is-paused'); });
     scGrid.addEventListener('mouseleave', function(){ scPaused = false; scGrid.classList.remove('is-paused'); });
   }
-  if(scStage){
-    scStage.addEventListener('mousemove', function(e){
-      var r = scStage.getBoundingClientRect();
-      var dx = ((e.clientX - r.left) / r.width - 0.5) * 2;
-      var dy = ((e.clientY - r.top) / r.height - 0.5) * 2;
-      scStage.style.transform = 'perspective(1100px) rotateY(' + (dx * 3.2).toFixed(2) + 'deg) rotateX(' + (-dy * 2.4).toFixed(2) + 'deg)';
-    });
-    scStage.addEventListener('mouseleave', function(){
-      scStage.style.transform = '';
-    });
-  }
   setInterval(function(){
     if(!scPaused && scTabs.length) setSc((scIdx + 1) % scTabs.length);
-  }, 6500);
+  }, 6800);
 
   var vkSlides = [
-    {tag:'Карточка 1 из 3 · Фирменный стиль', title:'Сколько длится приём и больно ли это', desc:'Процедура занимает 45 минут, врач заранее показывает каждый шаг и подбирает мягкий режим для чувствительных зубов.'},
-    {tag:'Карточка 2 из 3 · Понятный прайс', title:'Что входит в стоимость без доплат', desc:'Полный осмотр, бережное снятие налёта, полировка и письменные рекомендации врача по домашнему уходу.'},
+    {tag:'Карточка 1 из 3 · Фирменный стиль', title:'Сколько длится процедура и как держится цвет', desc:'Уход и окрашивание занимают около 2 часов, мастер заранее подбирает состав под тип волос и даёт понятные рекомендации.'},
+    {tag:'Карточка 2 из 3 · Понятный прайс', title:'Что входит в стоимость без доплат', desc:'Диагностика волос, подбор оттенка, бережное окрашивание, уход и укладка с фиксированной ценой до начала работы.'},
     {tag:'Карточка 3 из 3 · Быстрая запись', title:'Свободные окна на эту неделю', desc:'Напишите в сообщения сообщества удобный день, и администратор подберёт время за 10 минут без звонков.'}
   ];
   var vkS = 0;

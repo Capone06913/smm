@@ -3958,48 +3958,553 @@ img{display:block;max-width:100%}
 }
 
 /* ==========================================================================
-   SCREEN 4 · COMPARE (CLEAN MULTI-LAYER COMPARISON TABLE)
+   SCREEN 4 · COMPARE (v28 AUTHORIAL STUDIO MATRIX, ELEVATED KLIQ CARD, ZERO AI SLOP)
    ========================================================================== */
-.cmp-wrap{
-  background:var(--surface);
-  border:1px solid rgba(18,17,16,.11);
-  border-radius:var(--r-lg);
-  box-shadow:var(--sh-3);
-  overflow:hidden;
+#compare{
+  background:
+    radial-gradient(920px 440px at 86% 14%, rgba(255,77,0,.048), transparent 62%),
+    radial-gradient(760px 420px at 12% 88%, rgba(0,71,255,.032), transparent 60%),
+    var(--bg-alt);
+  min-height:0;
+  padding:clamp(18px, 2.2vh, 30px) 0 clamp(22px, 2.8vh, 38px);
 }
-.cmp-tbl{width:100%;border-collapse:collapse;table-layout:fixed}
-.cmp-tbl th,.cmp-tbl td{
-  padding:14px 18px;
-  text-align:left;
+.cmp-hd{
+  display:grid;
+  grid-template-columns:minmax(0, 1.55fr) minmax(0, .85fr);
+  align-items:end;
+  gap:clamp(18px, 2.4vw, 42px);
+  padding-bottom:13px;
+  margin-bottom:18px;
   border-bottom:1px solid var(--line);
-  vertical-align:middle;
 }
-.cmp-tbl thead th{background:var(--bg);padding:18px}
-.cmp-tbl thead th:first-child{width:37%}
-.cmp-tbl thead th b{display:block;font:800 15px/1.2 'Montserrat',sans-serif;color:var(--ink)}
-.cmp-tbl thead th span{display:block;margin-top:3px;font:600 12.5px/1.3 'Inter',sans-serif;color:var(--muted)}
-.cmp-tbl .col-kliq{
-  background:linear-gradient(180deg,#FFF8F4 0%, #FFFFFF 100%);
-  border-left:2px solid var(--or);
+.cmp-h2{
+  font-family:'Montserrat',system-ui,sans-serif;
+  font-weight:800;
+  font-size:clamp(25px, 2.18vw, 40px);
+  line-height:1.08;
+  letter-spacing:-.026em;
+  color:var(--ink);
+  margin:0;
 }
-.cmp-tbl thead th.col-kliq{
-  background:#FFF3EC;
-  border-top:3px solid var(--or);
+.cmp-h2 .hl{color:var(--or)}
+.cmp-lead{
+  margin:9px 0 0;
+  font-size:clamp(14px, .98vw, 16px);
+  line-height:1.46;
+  color:var(--ink-2);
+  max-width:900px;
 }
-.cmp-tbl thead th.col-kliq b{color:var(--or)}
-.cmp-tbl thead th.col-kliq span{color:var(--ink);font-weight:700}
-.cmp-tbl tbody tr:last-child td{border-bottom:0}
-.cmp-tbl tbody td:first-child{font:600 14px/1.35 'Inter',sans-serif;color:var(--ink)}
-.cmp-val{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink-2)}
-.cmp-ic{
-  width:20px;height:20px;border-radius:50%;flex-shrink:0;
-  display:inline-flex;align-items:center;justify-content:center;
+
+/* Editorial marker accent in Block 4 header (zero boxes, matching Hero, Block 2 & Block 3) */
+.cmp-ed-stat{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:18px;
+  padding-bottom:2px;
+}
+.cmp-ed-num-wrap{
+  position:relative;
+  display:inline-flex;
+  flex-direction:column;
+  align-items:flex-start;
+  flex-shrink:0;
+  padding-bottom:6px;
+}
+.cmp-ed-num{
+  font-family:'Montserrat',system-ui,sans-serif;
+  font-weight:900;
+  font-size:clamp(30px, 2.4vw, 42px);
+  line-height:1;
+  letter-spacing:-.035em;
+  color:var(--ink);
+  white-space:nowrap;
+}
+.cmp-ed-stroke{
+  position:absolute;
+  left:-2px;
+  right:-2px;
+  bottom:-2px;
+  width:calc(100% + 4px);
+  height:11px;
+  overflow:visible;
+  pointer-events:none;
+}
+.cmp-ed-slash{
+  width:14px;
+  height:44px;
+  color:rgba(18,17,16,.20);
+  flex-shrink:0;
+}
+.cmp-ed-copy{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  max-width:340px;
+}
+.cmp-ed-copy b{
+  font:800 14px/1.25 'Montserrat',sans-serif;
+  color:var(--ink);
+}
+.cmp-ed-copy span{
+  font-size:13px;
+  line-height:1.4;
+  color:var(--muted);
+}
+
+/* Layered Studio Comparison Board */
+.cmp-board{
+  position:relative;
+  margin-top:10px;
+  margin-bottom:10px;
+}
+.cmp-base{
+  position:relative;
+  background:var(--surface);
+  border:1px solid rgba(18,17,16,.09);
+  border-radius:22px;
+  box-shadow:var(--sh-2);
+}
+
+/* Elevated Floating Winner Column for KLIQ (NO border-left!) */
+.cmp-kliq-plate{
+  position:absolute;
+  top:-10px;
+  bottom:-10px;
+  right:0;
+  width:24.5%;
+  border-radius:22px;
+  background:linear-gradient(180deg, #FFF4EC 0%, #FFFFFF 17%, #FFFFFF 84%, #FFF7F1 100%);
+  border:1.5px solid rgba(255,77,0,.32);
+  box-shadow:0 22px 52px rgba(255,77,0,.13), 0 6px 18px rgba(18,17,16,.06);
+  z-index:2;
+  pointer-events:none;
+}
+
+.cmp-grid{
+  position:relative;
+  z-index:3;
+}
+
+/* 4 Balanced Columns: 34% / 20.5% / 21.5% / 24% */
+.cmp-row{
+  display:grid;
+  grid-template-columns:35.5% 19.5% 20.5% 24.5%;
+  align-items:center;
+  position:relative;
+}
+.cmp-head-row{
+  border-bottom:1px solid rgba(18,17,16,.09);
+  background:linear-gradient(180deg, rgba(250,246,240,.82) 0%, rgba(250,246,240,.42) 100%);
+  border-radius:21px 21px 0 0;
+}
+.cmp-cell{
+  padding:11px 18px;
+  min-width:0;
+}
+.cmp-head-row .cmp-cell{
+  padding:15px 18px 14px;
+}
+.cmp-head-row .cmp-cell.is-kliq{
+  padding-top:10px;
+  padding-bottom:12px;
+}
+.cmp-col-title{
+  display:block;
+  font:800 15.5px/1.2 'Montserrat',sans-serif;
+  color:var(--ink);
+  letter-spacing:-.015em;
+}
+.cmp-col-price{
+  display:block;
+  margin-top:4px;
+  font:600 13px/1.3 'Inter',sans-serif;
+  color:var(--muted);
+}
+.cmp-kliq-top{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.cmp-kliq-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:3px 9px;
+  border-radius:999px;
+  background:rgba(255,77,0,.11);
+  color:var(--or);
+  font:800 10.5px/1 'Montserrat',sans-serif;
+  letter-spacing:.03em;
+  text-transform:uppercase;
+}
+.cmp-kliq-badge i{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--or);
+  display:block;
+}
+.cmp-head-row .cmp-cell.is-kliq .cmp-col-title{
+  color:var(--or);
+  font-size:17px;
+  margin-top:6px;
+}
+.cmp-head-row .cmp-cell.is-kliq .cmp-col-price{
+  color:var(--ink);
+  font-weight:700;
+  font-size:13.5px;
+}
+.cmp-head-row .cmp-cell.is-kliq .cmp-col-price small{
+  font-weight:500;
+  color:var(--muted);
+  font-size:12.5px;
+}
+
+/* Body Rows with Smooth Full-Row Hover Highlight */
+.cmp-body-row{
+  border-bottom:1px solid rgba(18,17,16,.065);
+  transition:background .18s var(--ease);
+}
+.cmp-body-row:nth-child(even){
+  background:rgba(250,246,240,.32);
+}
+.cmp-body-row:hover{
+  background:rgba(255,77,0,.048);
+}
+.cmp-body-row:hover .cmp-crit-num{
+  color:var(--or);
+  background:rgba(255,77,0,.10);
+}
+.cmp-body-row:hover .cmp-cell.is-kliq{
+  background:rgba(255,77,0,.045);
+}
+
+/* Criterion Cell */
+.cmp-crit{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.cmp-crit-num{
+  width:26px;
+  height:26px;
+  border-radius:8px;
+  background:rgba(18,17,16,.05);
+  color:var(--muted);
   font:800 11px/1 'Montserrat',sans-serif;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  transition:background .18s var(--ease), color .18s var(--ease);
 }
-.cmp-ic.ok{background:var(--ok-soft);color:var(--ok)}
-.cmp-ic.no{background:rgba(18,17,16,.07);color:var(--muted)}
-.cmp-ic.mid{background:rgba(0,71,255,.09);color:var(--bl)}
-.cmp-tbl td.col-kliq .cmp-val{font-weight:700;color:var(--ink)}
+.cmp-crit-tx{
+  font:600 14px/1.3 'Inter',sans-serif;
+  color:var(--ink);
+}
+
+/* Status Badges & Values */
+.cmp-val{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font:500 14px/1.32 'Inter',sans-serif;
+  color:var(--ink-2);
+}
+.cmp-mob-lbl{
+  display:none;
+}
+.cmp-ic{
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+.cmp-ic svg{
+  width:13px;
+  height:13px;
+  display:block;
+}
+.cmp-ic.no{
+  background:rgba(220,38,38,.11);
+  color:#DC2626;
+}
+.cmp-ic.mid{
+  background:rgba(217,119,6,.13);
+  color:#B45309;
+}
+.cmp-ic.ok-soft{
+  background:rgba(15,138,75,.14);
+  color:#0F8A4B;
+}
+.cmp-ic.ok-kliq{
+  background:#0F8A4B;
+  color:#FFFFFF;
+  box-shadow:0 4px 10px rgba(15,138,75,.24);
+}
+.cmp-cell.is-kliq .cmp-val{
+  font-weight:700;
+  color:var(--ink);
+}
+
+/* Summary Footer Row */
+.cmp-foot-row{
+  background:linear-gradient(180deg, rgba(250,246,240,.45) 0%, rgba(250,246,240,.85) 100%);
+  border-radius:0 0 21px 21px;
+}
+.cmp-foot-row .cmp-cell{
+  padding:14px 18px;
+}
+.cmp-foot-row .cmp-cell.is-kliq{
+  background:transparent;
+  padding:12px 18px 14px;
+}
+.cmp-foot-title{
+  display:block;
+  font:800 14.5px/1.2 'Montserrat',sans-serif;
+  color:var(--ink);
+}
+.cmp-foot-sub{
+  display:block;
+  margin-top:3px;
+  font:500 12.5px/1.3 'Inter',sans-serif;
+  color:var(--muted);
+}
+.cmp-score-box{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.cmp-score-pill{
+  display:inline-flex;
+  align-items:center;
+  padding:5px 11px;
+  border-radius:999px;
+  font:800 13px/1 'Montserrat',sans-serif;
+  white-space:nowrap;
+}
+.cmp-score-pill.is-no{
+  background:rgba(220,38,38,.10);
+  color:#C81E1E;
+}
+.cmp-score-pill.is-mid{
+  background:rgba(217,119,6,.13);
+  color:#B45309;
+}
+.cmp-score-note{
+  font:500 12.5px/1.25 'Inter',sans-serif;
+  color:var(--muted);
+}
+.cmp-kliq-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:nowrap;
+}
+.cmp-kliq-score{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.cmp-kliq-score b{
+  font:900 16px/1.1 'Montserrat',sans-serif;
+  color:#0F8A4B;
+}
+.cmp-kliq-score span{
+  font:600 11.5px/1.2 'Inter',sans-serif;
+  color:var(--muted);
+}
+.cmp-cta{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:10px 13px;
+  border-radius:11px;
+  background:var(--or);
+  color:#FFFFFF;
+  font:800 12px/1 'Montserrat',sans-serif;
+  box-shadow:var(--sh-or);
+  white-space:nowrap;
+  transition:transform .18s var(--ease), background .18s var(--ease), box-shadow .18s var(--ease);
+}
+.cmp-cta:hover{
+  background:var(--or-hover);
+  transform:translateY(-1px);
+  box-shadow:0 14px 30px rgba(255,77,0,.30);
+}
+
+/* Wide desktop boost for Block 4 (1920x960) */
+@media (min-width:1680px) and (min-height:860px){
+  #compare{padding:clamp(26px, 3vh, 40px) 0 clamp(32px, 3.6vh, 48px)}
+  .cmp-hd{padding-bottom:18px;margin-bottom:28px}
+  .cmp-cell{padding:15.5px 24px}
+  .cmp-head-row .cmp-cell{padding:20px 24px 18px}
+  .cmp-head-row .cmp-cell.is-kliq{padding-top:14px;padding-bottom:16px}
+  .cmp-col-title{font-size:17px}
+  .cmp-col-price{font-size:14px}
+  .cmp-head-row .cmp-cell.is-kliq .cmp-col-title{font-size:18.5px}
+  .cmp-head-row .cmp-cell.is-kliq .cmp-col-price{font-size:14.5px}
+  .cmp-crit-tx{font-size:15.5px}
+  .cmp-val{font-size:15px}
+  .cmp-ic{width:26px;height:26px}
+  .cmp-foot-row .cmp-cell{padding:18px 24px}
+  .cmp-kliq-score b{font-size:17.5px}
+  .cmp-cta{padding:11px 18px;font-size:13.5px}
+}
+
+/* Laptop compact height tuning for Block 4 (1536x740): 1 full screen without clipping */
+@media (max-height:790px) and (min-width:1041px){
+  #compare{min-height:0;padding:10px 0 14px}
+  .cmp-hd{padding-bottom:8px;margin-bottom:13px}
+  .cmp-h2{font-size:clamp(24px, 2.05vw, 33px)}
+  .cmp-lead{margin-top:5px;font-size:13.2px}
+  .cmp-ed-num{font-size:29px}
+  .cmp-ed-copy b{font-size:13px}
+  .cmp-ed-copy span{font-size:11.8px}
+  .cmp-board{margin-top:6px;margin-bottom:6px}
+  .cmp-kliq-plate{top:-7px;bottom:-7px;border-radius:18px}
+  .cmp-base{border-radius:18px}
+  .cmp-head-row{border-radius:17px 17px 0 0}
+  .cmp-foot-row{border-radius:0 0 17px 17px}
+  .cmp-cell{padding:7.5px 16px}
+  .cmp-head-row .cmp-cell{padding:11px 16px 10px}
+  .cmp-head-row .cmp-cell.is-kliq{padding-top:8px;padding-bottom:9px}
+  .cmp-col-title{font-size:14px}
+  .cmp-col-price{font-size:11.8px;margin-top:2px}
+  .cmp-head-row .cmp-cell.is-kliq .cmp-col-title{font-size:15px;margin-top:4px}
+  .cmp-head-row .cmp-cell.is-kliq .cmp-col-price{font-size:12px}
+  .cmp-kliq-badge{padding:2px 7px;font-size:9.5px}
+  .cmp-crit{gap:9px}
+  .cmp-crit-num{width:22px;height:22px;font-size:10px;border-radius:6px}
+  .cmp-crit-tx{font-size:13.2px;line-height:1.25}
+  .cmp-val{font-size:13px;gap:8px;line-height:1.24}
+  .cmp-ic{width:21px;height:21px}
+  .cmp-ic svg{width:11px;height:11px}
+  .cmp-foot-row .cmp-cell{padding:11px 16px}
+  .cmp-foot-row .cmp-cell.is-kliq{padding:10px 16px}
+  .cmp-foot-title{font-size:13.2px}
+  .cmp-foot-sub{font-size:11.5px}
+  .cmp-score-pill{padding:4px 9px;font-size:11.8px}
+  .cmp-score-note{font-size:11.5px}
+  .cmp-kliq-score b{font-size:14.5px}
+  .cmp-kliq-score span{font-size:10.8px}
+  .cmp-cta{padding:8px 13px;font-size:11.8px;border-radius:9px}
+}
+
+/* Tablet & Mobile (390px) for Block 4: crisp stacked studio cards, zero horizontal overflow */
+@media (max-width:1040px){
+  .cmp-hd{grid-template-columns:1fr;gap:14px;align-items:start}
+  .cmp-ed-stat{justify-content:flex-start}
+}
+@media (max-width:960px){
+  .cmp-board{margin:0}
+  .cmp-base{background:transparent;border:0;box-shadow:none;border-radius:0}
+  .cmp-kliq-plate{display:none}
+  .cmp-head-row{display:none}
+  .cmp-grid{display:flex;flex-direction:column;gap:12px}
+  .cmp-body-row{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    background:var(--surface) !important;
+    border:1px solid rgba(18,17,16,.09);
+    border-radius:18px;
+    box-shadow:var(--sh-1);
+    padding:14px;
+    gap:8px;
+  }
+  .cmp-body-row .cmp-cell{padding:0}
+  .cmp-body-row .cmp-cell:first-child{
+    padding-bottom:10px;
+    border-bottom:1px solid var(--line);
+    margin-bottom:2px;
+  }
+  .cmp-body-row .cmp-cell:not(:first-child){
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:7px 10px;
+    border-radius:11px;
+    background:rgba(250,246,240,.65);
+  }
+  .cmp-body-row .cmp-cell.is-kliq{
+    background:linear-gradient(90deg, #FFF3EB 0%, #FFF9F5 100%) !important;
+    border:1px solid rgba(255,77,0,.24);
+    padding:9px 10px;
+  }
+  .cmp-mob-lbl{
+    display:block;
+    font:700 11.5px/1.2 'Montserrat',sans-serif;
+    color:var(--muted);
+    flex-shrink:0;
+  }
+  .cmp-cell.is-kliq .cmp-mob-lbl{
+    color:var(--or);
+    font-weight:800;
+  }
+  .cmp-val{
+    justify-content:flex-end;
+    text-align:right;
+    font-size:13px;
+    gap:7px;
+  }
+  .cmp-foot-row{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    background:var(--surface);
+    border:1.5px solid rgba(255,77,0,.28);
+    border-radius:18px;
+    box-shadow:var(--sh-2);
+    padding:16px;
+    gap:12px;
+  }
+  .cmp-foot-row .cmp-cell{padding:0}
+  .cmp-foot-row .cmp-cell:not(:first-child):not(.is-kliq){
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:8px 10px;
+    border-radius:10px;
+    background:rgba(250,246,240,.75);
+  }
+  .cmp-foot-row .cmp-cell.is-kliq{
+    padding:12px;
+    border-radius:13px;
+    background:linear-gradient(180deg, #FFF3EB 0%, #FFFBF8 100%);
+    border:1px solid rgba(255,77,0,.22);
+  }
+  .cmp-score-box{
+    flex-direction:column;
+    align-items:flex-end;
+    gap:4px;
+    text-align:right;
+  }
+  .cmp-kliq-foot{
+    flex-direction:column;
+    align-items:stretch;
+    gap:10px;
+  }
+  .cmp-cta{
+    width:100%;
+    padding:12px 16px;
+    font-size:13.5px;
+  }
+}
+@media (max-width:640px){
+  .cmp-ed-stat{flex-wrap:wrap;gap:10px}
+  .cmp-ed-slash{display:none}
+  .cmp-crit-tx{font-size:13.5px}
+}
 
 /* ==========================================================================
    SCREEN 5 · WHY ONLY US (EDITORIAL MANIFEST + UNIFIED .k-idx 01-04)
@@ -4171,8 +4676,6 @@ img{display:block;max-width:100%}
   .mp-days,.mp-row{grid-template-columns:86px repeat(7,minmax(0,1fr));gap:3px}
   .mp-r-name{font-size:10.5px}
   .mp-cell{height:20px;font-size:9px}
-  .cmp-wrap{overflow-x:auto}
-  .cmp-tbl{min-width:640px}
   .mk-grid,.foot-g{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){
@@ -5286,74 +5789,246 @@ img{display:block;max-width:100%}
      ====================================================================== -->
 <section class="scr scr-alt" id="compare">
   <div class="wrap">
-    <div class="sec-hd rv">
+    <div class="cmp-hd rv">
       <div>
-        <h2 class="h2">Почему под ключ выгоднее, чем <span class="hl">фрилансер или штат</span></h2>
+        <h2 class="cmp-h2">Команда под ключ против <span class="hl">фрилансера и штата</span></h2>
+        <p class="cmp-lead">Сравниваем не обещания, а реальные расходы, скорость запуска и стабильность выхода публикаций.</p>
       </div>
-      <p class="sub">Сравниваем не обещания, а реальные расходы, скорость запуска и стабильность выхода публикаций.</p>
+      <div class="cmp-ed-stat">
+        <div class="cmp-ed-num-wrap">
+          <span class="cmp-ed-num">8 из 8</span>
+          <svg class="cmp-ed-stroke" viewBox="0 0 180 12" fill="none" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M2 8.5C46 3.2 128 2.4 178 7.5" stroke="#FF4D00" stroke-width="4.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <svg class="cmp-ed-slash" viewBox="0 0 14 44" fill="none" aria-hidden="true">
+          <line x1="12" y1="2" x2="2" y2="42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        <div class="cmp-ed-copy">
+          <b>Закрывает команда KLIQ</b>
+          <span>Все параметры в одном договоре без найма, пауз и скрытых доплат</span>
+        </div>
+      </div>
     </div>
 
-    <div class="cmp-wrap rv rv-d1">
-      <table class="cmp-tbl">
-        <thead>
-          <tr>
-            <th><b>Что важно для бизнеса</b><span>Ключевые параметры работы</span></th>
-            <th><b>Фрилансер</b><span>от 30 000 до 45 000 ₽ в месяц</span></th>
-            <th><b>Штатный специалист</b><span>от 145 000 ₽ в месяц</span></th>
-            <th class="col-kliq"><b>Команда KLIQ</b><span>от 48 600 ₽ в месяц · смета в калькуляторе</span></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Ежедневные публикации 7 дней в неделю без выходных</td>
-            <td><span class="cmp-val"><i class="cmp-ic no">✕</i>От 8 до 12 постов в месяц</span></td>
-            <td><span class="cmp-val"><i class="cmp-ic mid">•</i>График 5/2 без выходных</span></td>
-            <td class="col-kliq"><span class="cmp-val"><i class="cmp-ic ok">✓</i>Каждый день 7/0</span></td>
-          </tr>
-          <tr>
-            <td>Работа без отпусков, больничных и пропаданий</td>
-            <td><span class="cmp-val"><i class="cmp-ic no">✕</i>Нет замены</span></td>
-            <td><span class="cmp-val"><i class="cmp-ic mid">•</i>Отпуск и больничный</span></td>
-            <td class="col-kliq"><span class="cmp-val"><i class="cmp-ic ok">✓</i>Без пауз круглый год</span></td>
-          </tr>
-          <tr>
-            <td>Запуск первых публикаций за 72 часа</td>
-            <td><span class="cmp-val"><i class="cmp-ic mid">•</i>От 1 до 2 недель</span></td>
-            <td><span class="cmp-val"><i class="cmp-ic no">✕</i>Найм от 4 до 8 недель</span></td>
-            <td class="col-kliq"><span class="cmp-val"><i class="cmp-ic ok">✓</i>Старт за 72 часа</span></td>
-          </tr>
-          <tr>
-            <td>Не нужно каждый день присылать темы и брифы</td>
-            <td><span class="cmp-val"><i class="cmp-ic no">✕</i>Постоянно просит темы</span></td>
-            <td><span class="cmp-val"><i class="cmp-ic mid">•</i>Нужен ежедневный контроль</span></td>
-            <td class="col-kliq"><span class="cmp-val"><i class="cmp-ic ok">✓</i>Вводные один раз на старте</span></td>
-          </tr>
-          <tr>
-            <td>Проверка каждого текста по 38-ФЗ и маркировке</td>
-            <td><span class="cmp-val"><i class="cmp-ic no">✕</i>Не проверяет</span></td>
-            <td><span class="cmp-val"><i class="cmp-ic mid">•</i>Нужен отдельный юрист</span></td>
-            <td class="col-kliq"><span class="cmp-val"><i class="cmp-ic ok">✓</i>Включено в работу</span></td>
-          </tr>
-          <tr>
-            <td>Экспертные статьи в Дзене и VC.ru в стиле бренда</td>
-            <td><span class="cmp-val"><i class="cmp-ic no">✕</i>Обычно не пишет</span></td>
-            <td><span class="cmp-val"><i class="cmp-ic mid">•</i>Нужен редактор и дизайнер</span></td>
-            <td class="col-kliq"><span class="cmp-val"><i class="cmp-ic ok">✓</i>В едином стиле бренда</span></td>
-          </tr>
-          <tr>
-            <td>Подробный отчёт со ссылками раз в неделю</td>
-            <td><span class="cmp-val"><i class="cmp-ic mid">•</i>По запросу</span></td>
-            <td><span class="cmp-val"><i class="cmp-ic ok">✓</i>Внутри отдела</span></td>
-            <td class="col-kliq"><span class="cmp-val"><i class="cmp-ic ok">✓</i>Каждую пятницу в чат</span></td>
-          </tr>
-          <tr>
-            <td>Прозрачная смета без скрытых доплат и налогов на зарплату</td>
-            <td><span class="cmp-val"><i class="cmp-ic mid">•</i>Доплаты за правки</span></td>
-            <td><span class="cmp-val"><i class="cmp-ic no">✕</i>Плюс налоги и рабочее место</span></td>
-            <td class="col-kliq"><span class="cmp-val"><i class="cmp-ic ok">✓</i>Фиксируем в договоре</span></td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="cmp-board rv rv-d1">
+      <div class="cmp-base">
+        <div class="cmp-kliq-plate" aria-hidden="true"></div>
+        <div class="cmp-grid">
+          <div class="cmp-row cmp-head-row">
+            <div class="cmp-cell">
+              <b class="cmp-col-title">Что важно для бизнеса</b>
+              <span class="cmp-col-price">8 ключевых параметров работы</span>
+            </div>
+            <div class="cmp-cell">
+              <b class="cmp-col-title">Фрилансер</b>
+              <span class="cmp-col-price">от 30 000 до 45 000 ₽ в месяц</span>
+            </div>
+            <div class="cmp-cell">
+              <b class="cmp-col-title">Штатный специалист</b>
+              <span class="cmp-col-price">от 145 000 ₽ в месяц</span>
+            </div>
+            <div class="cmp-cell is-kliq">
+              <div class="cmp-kliq-top">
+                <span class="cmp-kliq-badge"><i></i>Выбор бизнеса</span>
+              </div>
+              <b class="cmp-col-title">Команда KLIQ</b>
+              <span class="cmp-col-price">от 48 600 ₽ / мес <small>· смета в калькуляторе</small></span>
+            </div>
+          </div>
+
+          <div class="cmp-row cmp-body-row">
+            <div class="cmp-cell">
+              <div class="cmp-crit">
+                <span class="cmp-crit-num">01</span>
+                <span class="cmp-crit-tx">Ежедневные публикации 7 дней в неделю без выходных</span>
+              </div>
+            </div>
+            <div class="cmp-cell">
+              <span class="cmp-mob-lbl">Фрилансер</span>
+              <span class="cmp-val"><i class="cmp-ic no" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></i><span>От 8 до 12 постов в месяц</span></span>
+            </div>
+            <div class="cmp-cell">
+              <span class="cmp-mob-lbl">Штатный специалист</span>
+              <span class="cmp-val"><i class="cmp-ic mid" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M3 7H11" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></i><span>График 5/2 без выходных</span></span>
+            </div>
+            <div class="cmp-cell is-kliq">
+              <span class="cmp-mob-lbl">Команда KLIQ</span>
+              <span class="cmp-val"><i class="cmp-ic ok-kliq" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M3 7.3L5.7 10L11 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Каждый день 7/0</span></span>
+            </div>
+          </div>
+          <div class="cmp-row cmp-body-row">
+            <div class="cmp-cell">
+              <div class="cmp-crit">
+                <span class="cmp-crit-num">02</span>
+                <span class="cmp-crit-tx">Работа без отпусков, больничных и пропаданий</span>
+              </div>
+            </div>
+            <div class="cmp-cell">
+              <span class="cmp-mob-lbl">Фрилансер</span>
+              <span class="cmp-val"><i class="cmp-ic no" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></i><span>Нет замены</span></span>
+            </div>
+            <div class="cmp-cell">
+              <span class="cmp-mob-lbl">Штатный специалист</span>
+              <span class="cmp-val"><i class="cmp-ic mid" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M3 7H11" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></i><span>Отпуск и больничный</span></span>
+            </div>
+            <div class="cmp-cell is-kliq">
+              <span class="cmp-mob-lbl">Команда KLIQ</span>
+              <span class="cmp-val"><i class="cmp-ic ok-kliq" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M3 7.3L5.7 10L11 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Без пауз круглый год</span></span>
+            </div>
+          </div>
+          <div class="cmp-row cmp-body-row">
+            <div class="cmp-cell">
+              <div class="cmp-crit">
+                <span class="cmp-crit-num">03</span>
+                <span class="cmp-crit-tx">Запуск первых публикаций за 72 часа</span>
+              </div>
+            </div>
+            <div class="cmp-cell">
+              <span class="cmp-mob-lbl">Фрилансер</span>
+              <span class="cmp-val"><i class="cmp-ic mid" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M3 7H11" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></i><span>От 1 до 2 недель</span></span>
+            </div>
+            <div class="cmp-cell">
+              <span class="cmp-mob-lbl">Штатный специалист</span>
+              <span class="cmp-val"><i class="cmp-ic no" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></i><span>Найм от 4 до 8 недель</span></span>
+            </div>
+            <div class="cmp-cell is-kliq">
+              <span class="cmp-mob-lbl">Команда KLIQ</span>
+              <span class="cmp-val"><i class="cmp-ic ok-kliq" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M3 7.3L5.7 10L11 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Старт за 72 часа</span></span>
+            </div>
+          </div>
+          <div class="cmp-row cmp-body-row">
+            <div class="cmp-cell">
+              <div class="cmp-crit">
+                <span class="cmp-crit-num">04</span>
+                <span class="cmp-crit-tx">Не нужно каждый день присылать темы и брифы</span>
+              </div>
+            </div>
+            <div class="cmp-cell">
+              <span class="cmp-mob-lbl">Фрилансер</span>
+              <span class="cmp-val"><i class="cmp-ic no" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></i><span>Постоянно просит темы</span></span>
+            </div>
+            <div class="cmp-cell">
+              <span class="cmp-mob-lbl">Штатный специалист</span>
+              <span class="cmp-val"><i class="cmp-ic mid" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M3 7H11" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></i><span>Нужен ежедневный контроль</span></span>
+            </div>
+            <div class="cmp-cell is-kliq">
+              <span class="cmp-mob-lbl">Команда KLIQ</span>
+              <span class="cmp-val"><i class="cmp-ic ok-kliq" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M3 7.3L5.7 10L11 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Вводные один раз на старте</span></span>
+            </div>
+          </div>
+          <div class="cmp-row cmp-body-row">
+            <div class="cmp-cell">
+              <div class="cmp-crit">
+                <span class="cmp-crit-num">05</span>
+                <span class="cmp-crit-tx">Проверка каждого текста по 38-ФЗ и маркировке</span>
+              </div>
+            </div>
+            <div class="cmp-cell">
+              <span class="cmp-mob-lbl">Фрилансер</span>
+              <span class="cmp-val"><i class="cmp-ic no" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></i><span>Не проверяет</span></span>
+            </div>
+            <div class="cmp-cell">
+              <span class="cmp-mob-lbl">Штатный специалист</span>
+              <span class="cmp-val"><i class="cmp-ic mid" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M3 7H11" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></i><span>Нужен отдельный юрист</span></span>
+            </div>
+            <div class="cmp-cell is-kliq">
+              <span class="cmp-mob-lbl">Команда KLIQ</span>
+              <span class="cmp-val"><i class="cmp-ic ok-kliq" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M3 7.3L5.7 10L11 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Включено в работу</span></span>
+            </div>
+          </div>
+          <div class="cmp-row cmp-body-row">
+            <div class="cmp-cell">
+              <div class="cmp-crit">
+                <span class="cmp-crit-num">06</span>
+                <span class="cmp-crit-tx">Экспертные статьи в Дзене и VC.ru в стиле бренда</span>
+              </div>
+            </div>
+            <div class="cmp-cell">
+              <span class="cmp-mob-lbl">Фрилансер</span>
+              <span class="cmp-val"><i class="cmp-ic no" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></i><span>Обычно не пишет</span></span>
+            </div>
+            <div class="cmp-cell">
+              <span class="cmp-mob-lbl">Штатный специалист</span>
+              <span class="cmp-val"><i class="cmp-ic mid" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M3 7H11" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></i><span>Нужен редактор и дизайнер</span></span>
+            </div>
+            <div class="cmp-cell is-kliq">
+              <span class="cmp-mob-lbl">Команда KLIQ</span>
+              <span class="cmp-val"><i class="cmp-ic ok-kliq" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M3 7.3L5.7 10L11 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>В едином стиле бренда</span></span>
+            </div>
+          </div>
+          <div class="cmp-row cmp-body-row">
+            <div class="cmp-cell">
+              <div class="cmp-crit">
+                <span class="cmp-crit-num">07</span>
+                <span class="cmp-crit-tx">Подробный отчёт со ссылками раз в неделю</span>
+              </div>
+            </div>
+            <div class="cmp-cell">
+              <span class="cmp-mob-lbl">Фрилансер</span>
+              <span class="cmp-val"><i class="cmp-ic mid" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M3 7H11" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></i><span>По запросу</span></span>
+            </div>
+            <div class="cmp-cell">
+              <span class="cmp-mob-lbl">Штатный специалист</span>
+              <span class="cmp-val"><i class="cmp-ic ok-soft" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M3 7.3L5.7 10L11 4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Внутри отдела</span></span>
+            </div>
+            <div class="cmp-cell is-kliq">
+              <span class="cmp-mob-lbl">Команда KLIQ</span>
+              <span class="cmp-val"><i class="cmp-ic ok-kliq" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M3 7.3L5.7 10L11 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Каждую пятницу в чат</span></span>
+            </div>
+          </div>
+          <div class="cmp-row cmp-body-row">
+            <div class="cmp-cell">
+              <div class="cmp-crit">
+                <span class="cmp-crit-num">08</span>
+                <span class="cmp-crit-tx">Прозрачная смета без скрытых доплат и налогов на зарплату</span>
+              </div>
+            </div>
+            <div class="cmp-cell">
+              <span class="cmp-mob-lbl">Фрилансер</span>
+              <span class="cmp-val"><i class="cmp-ic mid" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M3 7H11" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></i><span>Доплаты за правки</span></span>
+            </div>
+            <div class="cmp-cell">
+              <span class="cmp-mob-lbl">Штатный специалист</span>
+              <span class="cmp-val"><i class="cmp-ic no" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></i><span>Плюс налоги и рабочее место</span></span>
+            </div>
+            <div class="cmp-cell is-kliq">
+              <span class="cmp-mob-lbl">Команда KLIQ</span>
+              <span class="cmp-val"><i class="cmp-ic ok-kliq" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M3 7.3L5.7 10L11 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Фиксируем в договоре</span></span>
+            </div>
+          </div>
+
+          <div class="cmp-row cmp-foot-row">
+            <div class="cmp-cell">
+              <b class="cmp-foot-title">Итог по 8 параметрам</b>
+              <span class="cmp-foot-sub">Честное сравнение модели работы</span>
+            </div>
+            <div class="cmp-cell">
+              <span class="cmp-mob-lbl">Фрилансер</span>
+              <div class="cmp-score-box">
+                <span class="cmp-score-pill is-no">0 из 8</span>
+                <span class="cmp-score-note">Ручной контроль</span>
+              </div>
+            </div>
+            <div class="cmp-cell">
+              <span class="cmp-mob-lbl">Штатный специалист</span>
+              <div class="cmp-score-box">
+                <span class="cmp-score-pill is-mid">1 из 8</span>
+                <span class="cmp-score-note">Дорого и долгий найм</span>
+              </div>
+            </div>
+            <div class="cmp-cell is-kliq">
+              <div class="cmp-kliq-foot">
+                <div class="cmp-kliq-score">
+                  <b>8 из 8</b>
+                  <span>фикс в договоре</span>
+                </div>
+                <a class="cmp-cta" href="#lead">Бесплатный разбор →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>

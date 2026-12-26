@@ -967,436 +967,760 @@ img{display:block;max-width:100%}
 .st-chip.is-bl{color:var(--bl);font-weight:700}
 .st-chip.is-or{color:var(--or);font-weight:700}
 
-/* Layer 1: Clean Editorial KLIQ 3D Studio (Warm Paper + Soft Studio Glow + Architectural Frame + Watermark Typography + Official 3D Windows) */
-.stage-3d{
-  --stage-glow:#0077FF;
-  position:relative;
-  flex:1 1 auto;
-  min-height:296px;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  background:
-    radial-gradient(500px 290px at 50% 45%, rgba(255,255,255,.92) 0%, rgba(247,244,238,.94) 62%, rgba(241,236,227,.98) 100%);
-  overflow:hidden;
-  transition:background .45s var(--ease);
-}
-.stage-3d::before{
-  content:'';
-  position:absolute;
-  inset:0;
-  background:
-    radial-gradient(420px 250px at 50% 46%, color-mix(in srgb, var(--stage-glow) 10%, transparent) 0%, transparent 72%),
-    radial-gradient(280px 180px at 90% 10%, rgba(255,77,0,.045), transparent 72%),
-    radial-gradient(280px 180px at 10% 88%, rgba(0,71,255,.04), transparent 72%);
-  pointer-events:none;
-  z-index:0;
-  transition:opacity .4s var(--ease);
-}
-/* Thin Architectural Hairline Frame (Swiss KLIQ style) */
-.stage-frame{
-  position:absolute;
-  inset:14px 16px 46px;
-  border:1px solid rgba(18,17,16,.075);
-  border-radius:14px;
-  pointer-events:none;
-  z-index:1;
-}
-.stage-frame::before,
-.stage-frame::after{
-  content:'';
-  position:absolute;
-  width:14px;
-  height:14px;
-  pointer-events:none;
-}
-.stage-frame::before{
-  top:-1px;
-  left:-1px;
-  border-top:1.5px solid rgba(255,77,0,.55);
-  border-left:1.5px solid rgba(255,77,0,.55);
-  border-top-left-radius:14px;
-}
-.stage-frame::after{
-  bottom:-1px;
-  right:-1px;
-  border-bottom:1.5px solid rgba(0,71,255,.45);
-  border-right:1.5px solid rgba(0,71,255,.45);
-  border-bottom-right-radius:14px;
-}
-/* Monumental Semi-Transparent Studio Watermark Typography */
-.stage-watermark{
-  position:absolute;
-  inset:0 16px 38px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  pointer-events:none;
-  user-select:none;
-  -webkit-user-select:none;
-  z-index:1;
-  overflow:hidden;
-}
-.stage-watermark span{
-  font-family:'Montserrat',sans-serif;
-  font-weight:900;
-  font-size:clamp(68px, 7.6vw, 128px);
-  line-height:0.9;
-  letter-spacing:-0.045em;
-  text-transform:uppercase;
-  color:rgba(18,17,16,.046);
-  white-space:nowrap;
-  will-change:transform;
-  transition:opacity .35s var(--ease);
-}
-.stage-shadow{
-  position:absolute;
-  left:50%;
-  bottom:44px;
-  width:284px;
-  height:30px;
-  margin-left:-142px;
-  border-radius:50%;
-  background:radial-gradient(ellipse at center, color-mix(in srgb, var(--stage-glow) 18%, rgba(18,17,16,.16)) 0%, rgba(18,17,16,.05) 50%, transparent 75%);
-  filter:blur(10px);
-  pointer-events:none;
-  z-index:1;
-  will-change:transform;
-}
-/* v14/v15 micro-polish: zero text truncation on VK tile + single-line calendar footer */
+/* Layer 1: Authentic Native Browser Window Preview (v20 · 100% light KLIQ standard, zero murky bg, zero cartoon 3D) */
 .ch-tile{gap:8px;padding:8px 10px 8px 11px}
 .ch-txt span{font-size:10.3px;letter-spacing:-.012em}
 @media (min-width:1680px) and (min-height:940px){
   .ch-tile{gap:10px;padding:11px 12px 11px 13px}
   .ch-txt span{font-size:11.2px;letter-spacing:-.01em}
-  .stage-frame{inset:18px 20px 52px}
-  .stage-shadow{width:316px;margin-left:-158px;bottom:50px}
 }
 @media (max-width:1540px){
   .rhy-foot{font-size:10.5px;gap:8px}
   .rhy-foot span{white-space:nowrap}
 }
 
-/* 3D Perspective Deck for Official Social Windows */
-.soc-deck{
+.nw-studio{
   position:relative;
-  z-index:2;
   flex:1 1 auto;
+  min-height:296px;
   display:flex;
-  align-items:center;
-  justify-content:center;
-  perspective:1440px;
-  transform-style:preserve-3d;
-  padding:8px 16px 4px;
-  cursor:grab;
-  touch-action:pan-y;
-  user-select:none;
-  -webkit-user-select:none;
-}
-.soc-deck.is-dragging{cursor:grabbing}
-.soc-rig{
-  position:relative;
-  width:100%;
-  height:286px;
-  transform-style:preserve-3d;
-  transition:transform .16s ease-out;
-}
-.soc-rig.is-dragging .soc-win{transition:none !important}
-.soc-win{
-  position:absolute;
-  top:50%;
-  left:50%;
-  width:324px;
-  margin-left:-162px;
-  margin-top:-140px;
-  background:#FFFFFF;
-  border-radius:17px;
-  border:1px solid rgba(18,17,16,.10);
-  box-shadow:0 26px 52px rgba(18,17,16,.13), 0 6px 18px rgba(18,17,16,.06), inset 0 1px 0 rgba(255,255,255,.98);
-  overflow:hidden;
-  transform-style:preserve-3d;
-  transition:transform .62s cubic-bezier(.22,1,.36,1), opacity .48s var(--ease), box-shadow .48s var(--ease), border-color .35s var(--ease);
-  cursor:pointer;
-  user-select:none;
-  will-change:transform, opacity;
-}
-.soc-win::before{
-  content:'';
-  display:block;
-  height:3.5px;
-  background:var(--sw-c, #0077FF);
-}
-.soc-win.is-front{
-  z-index:30;
-  border-color:color-mix(in srgb, var(--sw-c, #0077FF) 32%, rgba(18,17,16,.12));
-  box-shadow:0 34px 68px rgba(18,17,16,.16), 0 12px 26px rgba(18,17,16,.08), 0 0 0 1px rgba(255,255,255,.92) inset;
-  cursor:default;
-}
-.soc-win.is-side{
-  z-index:20;
-  opacity:.95;
-  filter:saturate(.94);
-}
-.soc-win.is-side:hover{
-  opacity:1;
-  border-color:color-mix(in srgb, var(--sw-c, #0077FF) 42%, rgba(18,17,16,.14));
-}
-.soc-win.is-back{
-  z-index:5;
-  opacity:0;
-  pointer-events:none;
-}
-
-/* Official Window Internal Anatomy */
-.sw-head{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  padding:9px 11px 7px;
-  border-bottom:1px solid rgba(18,17,16,.06);
-  background:#FFFFFF;
-}
-.sw-brand{
-  width:24px;
-  height:24px;
-  border-radius:7px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-shrink:0;
-  background:var(--sw-c, #0077FF);
-  color:#FFFFFF;
-  box-shadow:0 3px 8px color-mix(in srgb, var(--sw-c, #0077FF) 32%, transparent);
-}
-.sw-brand.is-dz{background:#121110;color:#FFFFFF}
-.sw-brand svg{width:14px;height:14px;display:block}
-.sw-meta{min-width:0;flex:1}
-.sw-name{
-  display:flex;
-  align-items:center;
-  gap:4px;
-  font-family:'Inter',sans-serif;
-  font-size:11.5px;
-  font-weight:700;
-  color:var(--ink);
-  line-height:1.15;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-.sw-chk{width:12px;height:12px;flex-shrink:0;color:#0077FF}
-.sw-sub{
-  font-size:10px;
-  color:var(--muted);
-  margin-top:1px;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-.sw-tag{
-  font-size:9.5px;
-  font-weight:700;
-  padding:2px 6px;
-  border-radius:5px;
-  background:color-mix(in srgb, var(--sw-c, #0077FF) 10%, #FFFFFF);
-  color:var(--sw-c, #0077FF);
-  white-space:nowrap;
-  flex-shrink:0;
-}
-
-.sw-body{
-  padding:8px 11px 8px;
-  background:#FFFFFF;
-}
-.soc-win[data-pl="tg"] .sw-body{
-  background:linear-gradient(180deg, #EEF6FC 0%, #E7F2FA 100%);
-  padding:8px 10px 8px;
-}
-.tg-bubble{
-  background:#FFFFFF;
-  border-radius:11px 11px 11px 4px;
-  padding:7px 8px 6px;
-  box-shadow:0 2px 6px rgba(18,17,16,.06);
-}
-.sw-media{
-  width:100%;
-  height:102px;
-  border-radius:10px;
-  overflow:hidden;
-  margin-bottom:7px;
-  position:relative;
-  border:1px solid rgba(18,17,16,.06);
-}
-.soc-win[data-pl="tg"] .sw-media{height:84px;border-radius:8px;margin-bottom:5px}
-.sw-media svg{width:100%;height:100%;display:block}
-.sw-title{
-  font-family:'Montserrat',sans-serif;
-  font-size:11.5px;
-  font-weight:800;
-  color:var(--ink);
-  line-height:1.25;
-  margin:0 0 3px;
-}
-.sw-text{
-  font-size:10.5px;
-  line-height:1.38;
-  color:var(--ink-2);
-  margin:0;
-  display:-webkit-box;
-  -webkit-line-clamp:2;
-  -webkit-box-orient:vertical;
-  overflow:hidden;
-}
-
-/* Official Interactive Footer Bar (Likes / Comments / Reposts / Views) */
-.sw-foot{
-  display:flex;
-  align-items:center;
+  flex-direction:column;
   justify-content:space-between;
-  gap:6px;
-  padding:7px 11px 9px;
-  border-top:1px solid rgba(18,17,16,.06);
-  background:#FDFCFA;
-  position:relative;
+  gap:8px;
+  padding:11px 15px 9px;
+  background:#FAF8F4;
+  overflow:hidden;
 }
-.sw-acts{
+
+/* Realistic Light Browser / App Window (matching ya.ru/search standard) */
+.nw-browser{
+  flex:1 1 auto;
+  min-height:0;
   display:flex;
-  align-items:center;
-  gap:6px;
-}
-.sw-btn{
-  position:relative;
-  display:inline-flex;
-  align-items:center;
-  gap:4px;
-  padding:3px 7px;
-  border-radius:7px;
-  border:1px solid rgba(18,17,16,.07);
+  flex-direction:column;
   background:#FFFFFF;
-  font-family:'Inter',sans-serif;
-  font-size:10.5px;
-  font-weight:700;
-  color:var(--ink-2);
-  font-variant-numeric:tabular-nums;
-  cursor:pointer;
-  transition:transform .18s var(--ease), border-color .2s, background .2s, color .2s;
+  border:1px solid rgba(18,17,16,.11);
+  border-radius:16px;
+  box-shadow:0 12px 30px rgba(18,17,16,.07), 0 2px 6px rgba(18,17,16,.035);
+  overflow:hidden;
 }
-.sw-btn svg{width:12px;height:12px;display:block;flex-shrink:0}
-.sw-btn.is-like{color:#E02848;border-color:rgba(224,40,72,.18);background:rgba(224,40,72,.05)}
-.sw-btn.is-fire{color:#FF4D00;border-color:rgba(255,77,0,.20);background:rgba(255,77,0,.06)}
-.sw-btn.is-up{color:#0F8A4B;border-color:rgba(15,138,75,.20);background:rgba(15,138,75,.06)}
-.sw-btn.is-pop{
-  transform:scale(1.14);
-  box-shadow:0 4px 12px rgba(224,40,72,.22);
-}
-.sw-views{
-  display:inline-flex;
-  align-items:center;
-  gap:3px;
-  font-size:10px;
-  font-weight:600;
-  color:var(--muted);
-  font-variant-numeric:tabular-nums;
-  white-space:nowrap;
-}
-.sw-views svg{width:12px;height:12px;opacity:.75}
-
-/* Floating Live Reaction Particle (+1) */
-.sw-float{
-  position:absolute;
-  left:50%;
-  bottom:100%;
-  transform:translate(-50%, 4px) scale(.7);
-  display:inline-flex;
-  align-items:center;
-  gap:2px;
-  padding:2px 6px;
-  border-radius:6px;
-  background:#FFFFFF;
-  border:1px solid rgba(255,77,0,.28);
-  box-shadow:0 6px 14px rgba(18,17,16,.12);
-  font-size:10px;
-  font-weight:800;
-  color:#E02848;
-  pointer-events:none;
-  white-space:nowrap;
-  z-index:40;
-  animation:swFloatUp 1.15s cubic-bezier(.22,1,.36,1) forwards;
-}
-.sw-float.is-or{color:#FF4D00}
-.sw-float.is-bl{color:#0047FF;border-color:rgba(0,71,255,.25)}
-@keyframes swFloatUp{
-  0%{opacity:0;transform:translate(-50%, 6px) scale(.72)}
-  20%{opacity:1;transform:translate(-50%, -8px) scale(1.04)}
-  100%{opacity:0;transform:translate(-50%, -34px) scale(.92)}
-}
-
-/* Bottom Platform Switcher Dock + Swipe Hint inside 3D Stage */
-.stage-dock-row{
-  position:relative;
-  z-index:4;
+.nw-chrome{
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:10px;
-  padding:4px 16px 10px;
+  padding:7px 12px;
+  background:#F6F5F2;
+  border-bottom:1px solid rgba(18,17,16,.08);
+  flex-shrink:0;
+}
+.nw-chrome-l{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-width:0;
+  flex:1 1 auto;
+}
+.nw-dots{
+  display:flex;
+  gap:5px;
+  flex-shrink:0;
+}
+.nw-dots i{
+  width:8.5px;
+  height:8.5px;
+  border-radius:50%;
+  background:#DDD9D1;
+  display:block;
+}
+.nw-url-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:3px 11px;
+  border-radius:999px;
+  background:#FFFFFF;
+  border:1px solid rgba(18,17,16,.09);
+  font-size:11.5px;
+  font-weight:600;
+  color:#3C3A36;
+  min-width:0;
+  max-width:100%;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.nw-url-pill svg{flex-shrink:0}
+.nw-url-txt{overflow:hidden;text-overflow:ellipsis}
+.nw-chrome-r{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  flex-shrink:0;
+}
+.nw-step-cnt{
+  font-size:11px;
+  font-weight:600;
+  color:#7A7770;
+  font-variant-numeric:tabular-nums;
+  padding:0 4px;
+}
+.nw-nav-btn{
+  width:22px;
+  height:22px;
+  border-radius:999px;
+  border:1px solid rgba(18,17,16,.11);
+  background:#FFFFFF;
+  color:#3C3A36;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:13px;
+  line-height:1;
+  cursor:pointer;
+  transition:background .16s, border-color .16s, color .16s;
+}
+.nw-nav-btn:hover{
+  background:#121110;
+  border-color:#121110;
+  color:#FFFFFF;
+}
+.nw-nav-btn:disabled{
+  opacity:.35;
+  cursor:default;
+  pointer-events:none;
+}
+
+/* Interactive Swipeable Viewport inside Browser Window */
+.nw-viewport{
+  position:relative;
+  flex:1 1 auto;
+  min-height:224px;
+  display:flex;
+  flex-direction:column;
+  background:#FFFFFF;
+  overflow:hidden;
+  cursor:grab;
+  user-select:none;
+  -webkit-user-select:none;
+  touch-action:pan-y;
+}
+.nw-viewport.is-dragging{cursor:grabbing}
+.nw-screen{
+  flex:1 1 auto;
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+  will-change:opacity, transform;
+}
+.nw-screen.anim-next{animation:nwSlideNext .22s cubic-bezier(.22,1,.36,1) both}
+.nw-screen.anim-prev{animation:nwSlidePrev .22s cubic-bezier(.22,1,.36,1) both}
+.nw-screen.anim-fade{animation:nwFadeIn .22s cubic-bezier(.22,1,.36,1) both}
+@keyframes nwSlideNext{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
+@keyframes nwSlidePrev{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
+@keyframes nwFadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+/* Shared Native UI Atoms */
+.nw-topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:6px 13px;
+  border-bottom:1px solid #EBECEF;
+  background:#FFFFFF;
+  flex-shrink:0;
+  font-size:11.5px;
+}
+.nw-tb-l,.nw-tb-r{display:flex;align-items:center;gap:8px;min-width:0}
+.nw-logo{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-weight:800;
+  font-size:12.5px;
+  letter-spacing:-.02em;
+  color:#121110;
+  white-space:nowrap;
+}
+.nw-logo-badge{
+  width:20px;
+  height:20px;
+  border-radius:6px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  color:#FFFFFF;
+  flex-shrink:0;
+}
+.nw-logo-badge svg{width:12px;height:12px;display:block}
+.nw-search-mock{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:3px 10px;
+  border-radius:8px;
+  background:#F2F3F5;
+  color:#818C99;
+  font-size:10.8px;
+  font-weight:500;
+  white-space:nowrap;
+}
+.nw-av{
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Montserrat',sans-serif;
+  font-weight:800;
+  font-size:12px;
+  color:#FFFFFF;
+  flex-shrink:0;
+}
+.nw-av.sm{width:24px;height:24px;font-size:10.5px}
+.nw-av.sq{border-radius:8px}
+.nw-chk{width:13px;height:13px;flex-shrink:0;color:#0077FF;display:inline-block;vertical-align:-2px}
+.nw-btn-solid{
+  padding:4px 10px;
+  border-radius:7px;
+  font-size:10.8px;
+  font-weight:600;
+  color:#FFFFFF;
+  background:#0077FF;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.nw-btn-soft{
+  padding:4px 9px;
+  border-radius:7px;
+  font-size:10.8px;
+  font-weight:600;
+  color:#2D68C4;
+  background:#EBF2FA;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.nw-react-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-top:auto;
+  padding-top:6px;
+}
+.nw-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nw-rbtn{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:3px 8px;
+  border-radius:999px;
+  background:#F2F3F5;
+  border:1px solid transparent;
+  font-size:10.8px;
+  font-weight:600;
+  color:#515862;
+  cursor:pointer;
+  transition:transform .16s, background .16s, color .16s;
+  font-variant-numeric:tabular-nums;
+}
+.nw-rbtn:hover{background:#E8EAEE;color:#121110}
+.nw-rbtn.is-liked{background:#FFF0F2;color:#E02848;border-color:rgba(224,40,72,.16)}
+.nw-rbtn.is-warm{background:#FFF4EC;color:#E05206;border-color:rgba(255,91,2,.16)}
+.nw-rbtn.is-blue{background:#EEF5FF;color:#0066DD;border-color:rgba(0,119,255,.16)}
+.nw-rbtn.is-green{background:#EDF8F0;color:#1B7F46;border-color:rgba(27,127,70,.16)}
+.nw-rbtn.is-pop{transform:scale(1.1)}
+.nw-rbtn svg{width:11.5px;height:11.5px;display:block;flex-shrink:0}
+.nw-views{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  font-size:10.5px;
+  font-weight:500;
+  color:#818C99;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.nw-views svg{width:11.5px;height:11.5px;opacity:.75}
+
+/* 1. VK Native Interface */
+.nw-vk-canvas{
+  flex:1 1 auto;
+  background:#EDEEF0;
+  padding:8px 12px;
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  min-height:0;
+}
+.nw-vk-card{
+  background:#FFFFFF;
+  border:1px solid #DCE1E6;
+  border-radius:10px;
+  padding:8px 11px;
+}
+.nw-vk-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.nw-vk-id{display:flex;align-items:center;gap:8px;min-width:0}
+.nw-vk-name{font-size:12px;font-weight:700;color:#000000;display:flex;align-items:center;gap:4px;line-height:1.2}
+.nw-vk-sub{font-size:10.5px;color:#818C99;margin-top:1px}
+.nw-vk-tabs{
+  display:flex;
+  gap:14px;
+  margin-top:7px;
+  padding-top:6px;
+  border-top:1px solid #EFEFF2;
+  font-size:10.8px;
+  font-weight:600;
+  color:#818C99;
+}
+.nw-vk-tabs span.is-on{color:#0077FF;position:relative}
+.nw-vk-tabs span.is-on::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:2px;background:#0077FF;border-radius:2px}
+.nw-vk-post{flex:1 1 auto;display:flex;flex-direction:column;gap:6px;min-height:0}
+.nw-vk-pgrid{display:grid;grid-template-columns:minmax(0,1fr) 136px;gap:10px;align-items:center}
+.nw-vk-ptext{font-size:11.3px;line-height:1.42;color:#1D2126;margin:0}
+.nw-vk-ptext b{font-weight:700;color:#000}
+.nw-editorial-thumb{
+  border-radius:9px;
+  padding:8px 9px;
+  border:1px solid rgba(18,17,16,.08);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-height:74px;
+  position:relative;
+  overflow:hidden;
+}
+.nw-et-tag{
+  display:inline-block;
+  align-self:flex-start;
+  padding:2px 6px;
+  border-radius:4px;
+  font-size:8.8px;
+  font-weight:700;
+  letter-spacing:.03em;
+  text-transform:uppercase;
+}
+.nw-et-title{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:800;line-height:1.18;color:#121110;margin-top:4px}
+.nw-et-sub{font-size:9.3px;color:#57534C;margin-top:2px;line-height:1.25}
+
+/* 2. Telegram Native Interface */
+.nw-tg-hd{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:6px 13px;
+  background:#FFFFFF;
+  border-bottom:1px solid #E5E8EC;
+  flex-shrink:0;
+}
+.nw-tg-wall{
+  flex:1 1 auto;
+  padding:9px 14px;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(255,255,255,.55) 0%, transparent 48%),
+    radial-gradient(circle at 84% 78%, rgba(42,171,238,.12) 0%, transparent 52%),
+    linear-gradient(145deg, #E7F2E7 0%, #DFEFEF 52%, #E6EFF8 100%);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-height:0;
+}
+.nw-tg-bubble{
+  background:#FFFFFF;
+  border-radius:12px 12px 12px 4px;
+  padding:9px 11px 8px;
+  box-shadow:0 2px 8px rgba(18,38,56,.08);
+  max-width:94%;
+}
+.nw-tg-bgrid{display:grid;grid-template-columns:126px minmax(0,1fr);gap:10px;align-items:stretch}
+.nw-tg-title{font-size:12px;font-weight:700;color:#111;margin:0 0 3px;line-height:1.25}
+.nw-tg-copy{font-size:11.2px;line-height:1.4;color:#2C3137;margin:0}
+.nw-tg-meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-top:7px;
+}
+.nw-tg-foot{
+  padding:6px 12px;
+  background:#FFFFFF;
+  border-top:1px solid #E5E8EC;
+  text-align:center;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.03em;
+  color:#2AABEE;
+  flex-shrink:0;
+}
+
+/* 3. MAX Native Interface */
+.nw-max-canvas{
+  flex:1 1 auto;
+  background:#F4F7FA;
+  padding:9px 13px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-height:0;
+}
+.nw-max-card{
+  background:#FFFFFF;
+  border:1px solid #E2E9F0;
+  border-radius:13px;
+  padding:10px 12px;
+  box-shadow:0 4px 14px rgba(0,72,140,.04);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.nw-max-body{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:11px;align-items:center}
+.nw-max-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:2px 7px;
+  border-radius:999px;
+  background:#EBF6FF;
+  color:#007CE0;
+  font-size:10px;
+  font-weight:700;
+}
+
+/* 4. Yandex Dzen Native Interface */
+.nw-dz-body{
+  flex:1 1 auto;
+  background:#FFFFFF;
+  padding:10px 15px 9px;
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  min-height:0;
+}
+.nw-dz-grid{display:grid;grid-template-columns:minmax(0,1fr) 152px;gap:13px;align-items:center;flex:1 1 auto}
+.nw-dz-h{font-family:'Montserrat',sans-serif;font-size:14px;font-weight:800;line-height:1.25;color:#121110;margin:0 0 5px;letter-spacing:-.02em}
+.nw-dz-p{font-size:11.3px;line-height:1.45;color:#3E3D3A;margin:0}
+
+/* 5. OK.ru Native Interface */
+.nw-ok-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:6px 13px;
+  background:#EE8208;
+  color:#FFFFFF;
+  flex-shrink:0;
+}
+.nw-ok-search{
+  padding:2.5px 10px;
+  border-radius:999px;
+  background:rgba(255,255,255,.22);
+  font-size:10.5px;
+  color:#FFFFFF;
+}
+
+/* 6. VC.ru / Habr / TenChat / Setka / LinkedIn / Pikabu / Video clean layouts */
+.nw-feed-canvas{
+  flex:1 1 auto;
+  background:#F4F5F7;
+  padding:8px 12px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-height:0;
+}
+.nw-feed-card{
+  background:#FFFFFF;
+  border:1px solid #E4E6EB;
+  border-radius:11px;
+  padding:9px 12px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.nw-h-art{font-family:'Montserrat',sans-serif;font-size:13.2px;font-weight:800;line-height:1.26;color:#121110;margin:0;letter-spacing:-.018em}
+.nw-p-art{font-size:11.2px;line-height:1.42;color:#3C3E44;margin:0}
+.nw-kpi-strip{display:flex;gap:7px;flex-wrap:wrap}
+.nw-kpi-chip{
+  padding:3px 8px;
+  border-radius:6px;
+  background:#F5F7FA;
+  border:1px solid #E6EAEF;
+  font-size:10.4px;
+  font-weight:700;
+  color:#1D2229;
+}
+.nw-pk-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:6px 13px;
+  background:#8AC858;
+  color:#FFFFFF;
+  flex-shrink:0;
+}
+.nw-pk-wrap{
+  flex:1 1 auto;
+  background:#F4F4F4;
+  padding:8px 12px;
+  display:grid;
+  grid-template-columns:36px minmax(0,1fr);
+  gap:8px;
+  align-items:stretch;
+  min-height:0;
+}
+.nw-pk-vote{
+  background:#FFFFFF;
+  border:1px solid #E5E5E5;
+  border-radius:7px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  font-size:11.5px;
+  font-weight:800;
+  color:#589E2D;
+}
+.nw-tags{display:flex;gap:5px;flex-wrap:wrap}
+.nw-tag{
+  padding:2px 7px;
+  border-radius:4px;
+  background:#F2F3F5;
+  font-size:10px;
+  font-weight:600;
+  color:#5A606B;
+}
+
+/* 12. Video Player Native Interface (100% light editorial studio frame) */
+.nw-vid-wrap{
+  flex:1 1 auto;
+  background:#FFFFFF;
+  padding:8px 13px 8px;
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  min-height:0;
+}
+.nw-vid-stage{
+  position:relative;
+  flex:1 1 auto;
+  min-height:112px;
+  border-radius:11px;
+  background:linear-gradient(135deg, #F6EFE7 0%, #EDE2D4 55%, #E7EEF8 100%);
+  border:1px solid rgba(18,17,16,.09);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+.nw-vid-play{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:#FFFFFF;
+  color:#0077FF;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 8px 20px rgba(18,17,16,.14);
+}
+.nw-vid-play svg{width:17px;height:17px;margin-left:2px}
+.nw-vid-badge{
+  position:absolute;
+  top:8px;
+  left:10px;
+  padding:2.5px 8px;
+  border-radius:6px;
+  background:rgba(255,255,255,.92);
+  border:1px solid rgba(18,17,16,.08);
+  font-size:10px;
+  font-weight:700;
+  color:#121110;
+}
+.nw-vid-hd{
+  position:absolute;
+  top:8px;
+  right:10px;
+  padding:2px 6px;
+  border-radius:5px;
+  background:rgba(255,255,255,.92);
+  font-size:9.5px;
+  font-weight:800;
+  color:#0077FF;
+}
+.nw-vid-bar{
+  position:absolute;
+  left:10px;
+  right:10px;
+  bottom:8px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.nw-vid-track{
+  flex:1 1 auto;
+  height:4px;
+  border-radius:99px;
+  background:rgba(18,17,16,.12);
+  overflow:hidden;
+}
+.nw-vid-fill{
+  width:38%;
+  height:100%;
+  border-radius:99px;
+  background:#0077FF;
+}
+.nw-vid-time{
+  font-size:10px;
+  font-weight:700;
+  color:#3C3A36;
+  background:rgba(255,255,255,.88);
+  padding:1.5px 6px;
+  border-radius:4px;
+  font-variant-numeric:tabular-nums;
+}
+
+
+/* v20.1 Dense Authentic Native Layouts (zero empty vertical voids) */
+.nw-vk-post{justify-content:space-between;gap:8px;padding:9px 11px}
+.nw-vk-media-row{display:grid;grid-template-columns:1.25fr 1fr;gap:8px}
+.nw-et-banner{
+  border-radius:10px;
+  padding:10px 12px;
+  border:1px solid rgba(18,17,16,.08);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  position:relative;
+  overflow:hidden;
+}
+.nw-et-banner .nw-et-title{font-size:12.5px;margin-top:5px}
+.nw-et-banner .nw-et-sub{font-size:10px;margin-top:3px}
+.nw-max-canvas{justify-content:space-between;gap:8px;padding:9px 12px}
+.nw-max-pin{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:6px 10px;
+  background:#FFFFFF;
+  border:1px solid #E2E9F0;
+  border-left:3px solid #0092FC;
+  border-radius:8px;
+  font-size:10.8px;
+  color:#3C4652;
+}
+.nw-max-pin b{color:#007CE0;font-weight:700}
+.nw-max-card{flex:1 1 auto;justify-content:space-between;padding:10px 12px}
+.nw-max-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:6px 13px;
+  background:#FFFFFF;
+  border-top:1px solid #E5E9EF;
+  font-size:10.8px;
+  font-weight:600;
+  color:#007CE0;
+  flex-shrink:0;
+}
+.nw-dz-body{justify-content:space-between;gap:9px;padding:11px 15px 10px}
+.nw-dz-grid{grid-template-columns:minmax(0,1fr) 174px;gap:14px;align-items:stretch;flex:1 1 auto}
+.nw-dz-h{font-size:15.5px;line-height:1.22;margin:0 0 6px}
+.nw-dz-list{
+  margin:7px 0 0;
+  padding:0;
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  font-size:11px;
+  color:#2B2A27;
+}
+.nw-dz-list li{display:flex;align-items:center;gap:6px}
+.nw-dz-list i{
+  width:16px;height:16px;border-radius:50%;
+  background:#F4EFE8;color:#FF5B02;
+  font-style:normal;font-size:9.5px;font-weight:800;
+  display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.nw-dz-more{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:6px 10px;border-radius:8px;background:#F7F6F2;border:1px solid #ECEAE3;
+  font-size:10.6px;color:#55524B;
+}
+.nw-dz-more b{color:#121110;font-weight:700}
+.nw-feed-canvas{justify-content:space-between;gap:8px;padding:9px 12px}
+.nw-feed-card{flex:1 1 auto;justify-content:space-between;padding:11px 13px;gap:8px}
+.nw-tg-wall{justify-content:space-between;gap:7px;padding:9px 14px}
+.nw-tg-date{
+  align-self:center;padding:2px 9px;border-radius:999px;
+  background:rgba(18,38,56,.08);color:#395063;font-size:10px;font-weight:600;
+}
+.nw-tg-bubble{max-width:96%;padding:10px 12px 9px}
+
+/* Bottom Platform Switcher Dock + Swipe Hint below Browser Window */
+.stage-dock-row{
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-shrink:0;
 }
 .stage-dock{
   display:flex;
   align-items:center;
-  justify-content:center;
-  gap:6px;
+  gap:5px;
   flex-wrap:wrap;
-  flex:1 1 auto;
+  min-width:0;
 }
 .dock-hint{
-  font-size:11px;
+  font-size:10.5px;
   font-weight:600;
   color:var(--muted);
-  letter-spacing:.01em;
   white-space:nowrap;
-  padding:4px 8px;
-  border-radius:7px;
-  background:rgba(255,255,255,.62);
-  border:1px solid rgba(18,17,16,.07);
+  letter-spacing:.01em;
+  opacity:.85;
   flex-shrink:0;
 }
 .dock-btn{
   display:inline-flex;
   align-items:center;
   gap:5px;
-  padding:4px 9px;
-  border-radius:8px;
-  border:1px solid #E6E1D8;
-  background:rgba(255,255,255,.86);
-  backdrop-filter:blur(6px);
-  font-family:'Inter',sans-serif;
-  font-size:11px;
+  padding:4.5px 10px 4.5px 6px;
+  border-radius:999px;
+  background:#FFFFFF;
+  border:1px solid rgba(18,17,16,.10);
+  font-size:11.2px;
   font-weight:600;
   color:var(--ink-2);
   cursor:pointer;
-  transition:transform .18s var(--ease), border-color .2s, background .2s, color .2s, box-shadow .2s;
+  transition:all .18s var(--ease);
+  box-shadow:0 2px 6px rgba(18,17,16,.04);
 }
 .dock-btn:hover{
+  border-color:rgba(18,17,16,.24);
   transform:translateY(-1px);
-  background:#FFFFFF;
-  border-color:rgba(18,17,16,.20);
+  color:var(--ink);
 }
 .dock-btn.is-active{
-  background:#FFFFFF;
-  color:var(--ink);
-  font-weight:700;
-  border-color:var(--dk-c, #FF4D00);
-  box-shadow:0 4px 12px rgba(18,17,16,.08), inset 0 -2px 0 var(--dk-c, #FF4D00);
+  background:#121110;
+  color:#FFFFFF;
+  border-color:#121110;
+  box-shadow:0 6px 14px rgba(18,17,16,.16);
 }
 .dock-ico{
-  width:15px;
-  height:15px;
-  border-radius:4px;
+  width:16px;
+  height:16px;
+  border-radius:50%;
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  background:var(--dk-c, #0077FF);
   color:#FFFFFF;
   flex-shrink:0;
 }
@@ -1625,9 +1949,8 @@ img{display:block;max-width:100%}
   .cta-main{padding:15px 26px;font-size:15px}
   .stage-bar{padding:16px 22px 14px}
   .stage-bar-l b{font-size:15px}
-  .soc-rig{height:326px}
-  .soc-win{width:360px;margin-left:-180px;margin-top:-158px}
-  .sw-media{height:128px}
+  .nw-studio{padding:14px 18px 11px}
+  .nw-viewport{min-height:262px}
   .stage-rhythm{padding:16px 22px 14px}
   .rhy-bars{height:64px}
   .rhy-bar{width:9px}
@@ -1639,7 +1962,7 @@ img{display:block;max-width:100%}
   .hero-facts{justify-self:start}
   .hero-grid{grid-template-columns:1fr;gap:18px}
   .cfg-console,.stage-panel{height:auto}
-  .stage-3d{min-height:350px}
+  .nw-studio{min-height:320px}
 }
 @media (max-width:640px){
   .scr-hero{padding:16px 0 28px;min-height:auto}
@@ -1663,9 +1986,8 @@ img{display:block;max-width:100%}
   .cta-main{width:100%}
   .stage-bar{flex-direction:column;align-items:flex-start;gap:8px;padding:12px 14px 10px}
   .stage-metrics{flex-wrap:wrap}
-  .stage-3d{min-height:336px}
-  .soc-rig{height:278px}
-  .soc-win{width:294px;margin-left:-147px;margin-top:-134px}
+  .nw-studio{min-height:300px;padding:10px 10px 8px}
+  .nw-vk-pgrid,.nw-tg-bgrid,.nw-max-body,.nw-dz-grid{grid-template-columns:1fr}
   #kliqChart{height:146px}
   .chart-head{flex-direction:column;align-items:flex-start;gap:4px}
   .chart-leg{flex-wrap:wrap;gap:8px}
@@ -2516,16 +2838,27 @@ img{display:block;max-width:100%}
           </div>
         </div>
 
-        <!-- Layer 1: Clean Editorial KLIQ 3D Studio + Swipeable Official 3D Social Windows -->
-        <div class="stage-3d" id="stage3dWrap">
-          <div class="stage-frame" aria-hidden="true"></div>
-          <div class="stage-watermark" aria-hidden="true"><span id="stageWatermark">VKONTAKTE</span></div>
-          <div class="stage-shadow" id="stageShadow" aria-hidden="true"></div>
-          <div class="soc-deck" id="socDeck" aria-label="Перетаскивайте окна соцсетей влево или вправо">
-            <div class="soc-rig" id="socRig"></div>
+        <!-- Layer 1: Authentic Native Browser Window Preview (v20) -->
+        <div class="nw-studio" id="stage3dWrap">
+          <div class="nw-browser" id="nwBrowser" aria-label="Предпросмотр публикаций в окне выбранной площадки">
+            <div class="nw-chrome">
+              <div class="nw-chrome-l">
+                <div class="nw-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="nw-url-pill">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#137333" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                  <span class="nw-url-txt" id="nwUrlTxt">vk.com/kofeynya_zerno</span>
+                </div>
+              </div>
+              <div class="nw-chrome-r">
+                <span class="nw-step-cnt" id="nwStepCnt">1 / 2</span>
+                <button type="button" class="nw-nav-btn" id="nwPrevBtn" aria-label="Предыдущая площадка">‹</button>
+                <button type="button" class="nw-nav-btn" id="nwNextBtn" aria-label="Следующая площадка">›</button>
+              </div>
+            </div>
+            <div class="nw-viewport" id="nwViewport" aria-live="polite"></div>
           </div>
           <div class="stage-dock-row">
-            <div class="stage-dock" id="stageDock" aria-label="Выбор активного окна соцсети"></div>
+            <div class="stage-dock" id="stageDock" aria-label="Выбор активного окна площадки"></div>
             <span class="dock-hint" aria-hidden="true">← свайп →</span>
           </div>
         </div>
@@ -3392,31 +3725,16 @@ img{display:block;max-width:100%}
     thumb.style.transform = 'translateX(' + (active.offsetLeft - 3) + 'px)';
   }
 
-  /* ---------- EDITORIAL KLIQ 3D STUDIO: CLEAN WATERMARK + PARALLAX + OFFICIAL WINDOWS ---------- */
+  /* ---------- AUTHENTIC NATIVE BROWSER WINDOWS FOR ALL 12 PLATFORMS (v20) ---------- */
   var threeCtrl = (function(){
     var wrap = document.getElementById('stage3dWrap');
-    var rig = document.getElementById('socRig');
+    var viewport = document.getElementById('nwViewport');
+    var urlEl = document.getElementById('nwUrlTxt');
+    var cntEl = document.getElementById('nwStepCnt');
+    var prevBtn = document.getElementById('nwPrevBtn');
+    var nextBtn = document.getElementById('nwNextBtn');
     var dock = document.getElementById('stageDock');
-    var shadowEl = document.getElementById('stageShadow');
-    var wmEl = document.getElementById('stageWatermark');
-    var currentFreq = 30;
 
-    var STAGE_MARKS = {
-      vk:'VKONTAKTE',
-      tg:'TELEGRAM',
-      dz:'DZEN',
-      mx:'MAX',
-      ok:'OK.RU',
-      vc:'VC.RU',
-      pk:'PIKABU',
-      hb:'HABR',
-      tc:'TENCHAT',
-      st:'SETKA',
-      li:'LINKEDIN',
-      vd:'VIDEO'
-    };
-
-    /* Official Vector Icons */
     var ICONS = {
       vk:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.78 16.5c-5.46 0-8.57-3.74-8.7-9.96h2.73c.09 4.56 2.11 6.49 3.71 6.89V6.54h2.57v3.93c1.58-.17 3.24-1.96 3.8-3.93h2.57c-.43 2.43-2.23 4.22-3.51 4.96 1.28.6 3.33 2.16 4.11 5h-2.83c-.61-1.89-2.12-3.35-4.13-3.55v3.55h-.32z"/></svg>',
       tg:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.66 4.33 3.4 10.99c-1.18.47-1.17 1.13-.22 1.42l4.43 1.38 10.25-6.47c.48-.3.93-.14.56.19l-8.3 7.49-.31 4.61c.45 0 .65-.21.9-.45l2.17-2.11 4.51 3.33c.83.46 1.43.22 1.64-.77l2.97-13.99c.3-1.21-.46-1.76-1.36-1.29z"/></svg>',
@@ -3432,344 +3750,439 @@ img{display:block;max-width:100%}
       vd:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 6.4v11.2L18 12 8.5 6.4z"/></svg>'
     };
 
-    var UI_ICONS = {
-      check:'<svg class="sw-chk" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M5 8.2 7 10.2 11.2 6" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    var UI = {
+      chk:'<svg class="nw-chk" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="7"/><path d="M5 8.2 7 10.2 11.2 6" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
       heart:'<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 14s-5.5-3.4-5.5-7.4C2.5 4.4 4.2 3 6 3c1.1 0 1.8.6 2 1.3.2-.7.9-1.3 2-1.3 1.8 0 3.5 1.4 3.5 3.6C13.5 10.6 8 14 8 14z"/></svg>',
       fire:'<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8.6 1.5c.3 2.2-1.4 3.5-1.4 5.2 0 .9.7 1.5 1.4 1.5 1.2 0 2-1.2 1.9-2.8 1.9 1.3 3 3.2 3 5.2 0 2.5-2.2 4.4-5.3 4.4-3 0-5.2-1.9-5.2-4.6 0-3.2 2.7-6.1 5.6-8.9z"/></svg>',
       thumb:'<svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.2 7.2 8.6 2.6c.7 0 1.4.6 1.4 1.5v2.4h3.1c.9 0 1.5.8 1.3 1.7l-.9 4.2c-.2.9-.9 1.6-1.9 1.6H6.2V7.2zM2.2 7.2h2.7V14H2.2V7.2z"/></svg>',
-      comment:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M2.5 3.5h11v7.5H7.2L4 13.5V11H2.5V3.5z"/></svg>',
+      comm:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M2.5 3.5h11v7.5H7.2L4 13.5V11H2.5V3.5z"/></svg>',
       share:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3.5 14 8l-4.5 4.5V9.8C6 9.8 3.8 11 2.3 13c.5-3.4 2.8-6.2 7.2-6.5V3.5z"/></svg>',
       eye:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1.5 8s2.4-4 6.5-4 6.5 4 6.5 4-2.4 4-6.5 4-6.5-4-6.5-4z"/><circle cx="8" cy="8" r="1.8" fill="currentColor"/></svg>',
-      up:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3.5M4 7.5 8 3.5l4 4"/></svg>'
+      bm:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 2.5h8v11L8 10.7 4 13.5v-11z"/></svg>',
+      search:'<svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14" stroke-linecap="round"/></svg>'
     };
 
-    /* Rich Official Window Data for All 12 Platforms (Zero dark cards, zero AI mentions, zero em-dashes) */
-    var WIN_DATA = {
-      vk:{
-        short:'ВК', name:'Кофейня Зерно', sub:'ВКонтакте · сообщество и канал', tag:'Пост', color:'#0077FF',
-        title:'Зимняя карта и обновлённая витрина',
-        text:'Выложили новинки в сообщество и канал, обновили витрину напитков и отвечаем на вопросы в сообщениях.',
-        likes:148, comments:19, shares:27, views:'2,4K', actType:'like',
-        art:'<svg viewBox="0 0 280 104" preserveAspectRatio="xMinYMid slice"><defs><linearGradient id="gVk" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF5EB"/><stop offset="55%" stop-color="#F8E3CC"/><stop offset="100%" stop-color="#E7F1FF"/></linearGradient></defs><rect width="280" height="104" fill="url(#gVk)"/><circle cx="222" cy="54" r="44" fill="#FFFFFF" fill-opacity=".65"/><circle cx="222" cy="54" r="30" fill="#F0C79E" fill-opacity=".55"/><path d="M204 48h36v18a16 16 0 0 1-16 16h-4a16 16 0 0 1-16-16V48z" fill="#FFFFFF" stroke="#121110" stroke-opacity=".14" stroke-width="1.5"/><path d="M240 53h6a6 6 0 0 1 0 12h-6" fill="none" stroke="#121110" stroke-opacity=".22" stroke-width="2"/><path d="M214 38c0-4 4-4 4-8M225 38c0-4 4-4 4-8" fill="none" stroke="#FF4D00" stroke-width="1.8" stroke-linecap="round"/><rect x="14" y="16" width="84" height="18" rx="5" fill="#0077FF"/><text x="56" y="28" text-anchor="middle" fill="#FFFFFF" font-family="Inter,sans-serif" font-size="9" font-weight="700">НОВОЕ МЕНЮ</text><text x="14" y="56" fill="#121110" font-family="Montserrat,sans-serif" font-size="14" font-weight="800">Раф и облепиха</text><text x="14" y="74" fill="#3C3A36" font-family="Inter,sans-serif" font-size="10.5">Свежая обжарка каждый день</text></svg>'
-      },
-      tg:{
-        short:'Telegram', name:'Студия Эстетика · Блог', sub:'12 400 подписчиков', tag:'Канал', color:'#2AABEE',
-        title:'Чек-лист ухода на зиму',
-        text:'Три простых шага на пять минут утром, чтобы кожа оставалась спокойной и увлажнённой в мороз.',
-        likes:64, likes2:42, comments:28, views:'1,8K · 11:42', actType:'tg',
-        art:'<svg viewBox="0 0 280 86" preserveAspectRatio="xMinYMid slice"><defs><linearGradient id="gTg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#EBF6FF"/><stop offset="100%" stop-color="#FFF2E8"/></linearGradient></defs><rect width="280" height="86" fill="url(#gTg)"/><rect x="188" y="12" width="76" height="62" rx="10" fill="#FFFFFF" stroke="#2AABEE" stroke-opacity=".28"/><circle cx="226" cy="36" r="14" fill="#2AABEE" fill-opacity=".14"/><path d="M220 36l4 4 8-8" fill="none" stroke="#2AABEE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="202" y="56" width="48" height="6" rx="3" fill="#2AABEE" fill-opacity=".24"/><rect x="14" y="14" width="72" height="17" rx="5" fill="#2AABEE"/><text x="50" y="25.5" text-anchor="middle" fill="#FFFFFF" font-family="Inter,sans-serif" font-size="8.5" font-weight="700">ЧЕК-ЛИСТ</text><text x="14" y="51" fill="#121110" font-family="Montserrat,sans-serif" font-size="13" font-weight="800">3 шага за 5 минут</text><text x="14" y="67" fill="#3C3A36" font-family="Inter,sans-serif" font-size="10">Подборка средств мастера</text></svg>'
-      },
-      dz:{
-        short:'Дзен', name:'Эстетика · Разборы', sub:'Яндекс Дзен · 4 мин чтения', tag:'Статья', color:'#121110',
-        title:'Как выбрать уход на зиму: разбор мастера',
-        text:'Подробная статья с брендированными иллюстрациями и ссылками на запись. Индексируется Яндексом годами.',
-        likes:214, comments:31, shares:46, views:'3,1K', actType:'thumb',
-        art:'<svg viewBox="0 0 280 104" preserveAspectRatio="xMinYMid slice"><defs><linearGradient id="gDz" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FAF4EC"/><stop offset="100%" stop-color="#EDE4D6"/></linearGradient></defs><rect width="280" height="104" fill="url(#gDz)"/><rect x="172" y="14" width="92" height="76" rx="10" fill="#FFFFFF" stroke="#121110" stroke-opacity=".10"/><path d="M218 28c1 10 6 15 16 16-10 1-15 6-16 16-1-10-6-15-16-16 10-1 15-6 16-16z" fill="#FF4D00" fill-opacity=".85"/><rect x="188" y="68" width="60" height="7" rx="3.5" fill="#121110" fill-opacity=".12"/><rect x="14" y="16" width="84" height="18" rx="5" fill="#121110"/><text x="56" y="28" text-anchor="middle" fill="#FFFFFF" font-family="Inter,sans-serif" font-size="8.5" font-weight="700">SEO СТАТЬЯ</text><text x="14" y="55" fill="#121110" font-family="Montserrat,sans-serif" font-size="13.5" font-weight="800">Гид по уходу</text><text x="14" y="73" fill="#3C3A36" font-family="Inter,sans-serif" font-size="10">Долгий трафик из поиска</text></svg>'
-      },
-      mx:{
-        short:'MAX', name:'Кофейня Зерно · MAX', sub:'Канал бренда · 12:05', tag:'MAX', color:'#0092FC',
-        title:'Открытая дегустация новых сортов',
-        text:'В субботу с 11:00 пробуем два лота из Колумбии и Эфиопии. Вход свободный, запись в канале.',
-        likes:96, comments:14, shares:22, views:'1,5K', actType:'like',
-        art:'<svg viewBox="0 0 280 104" preserveAspectRatio="xMinYMid slice"><defs><linearGradient id="gMx" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E8F5FF"/><stop offset="100%" stop-color="#F7FAFF"/></linearGradient></defs><rect width="280" height="104" fill="url(#gMx)"/><circle cx="222" cy="52" r="36" fill="#0092FC" fill-opacity=".14"/><circle cx="222" cy="52" r="22" fill="#0092FC"/><text x="222" y="56" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat,sans-serif" font-size="11" font-weight="800">MAX</text><rect x="14" y="16" width="88" height="18" rx="5" fill="#0092FC"/><text x="58" y="28" text-anchor="middle" fill="#FFFFFF" font-family="Inter,sans-serif" font-size="8.5" font-weight="700">КАНАЛ БРЕНДА</text><text x="14" y="55" fill="#121110" font-family="Montserrat,sans-serif" font-size="13.5" font-weight="800">Субботний каппинг</text><text x="14" y="73" fill="#3C3A36" font-family="Inter,sans-serif" font-size="10">Два новых лота этой недели</text></svg>'
-      },
-      ok:{
-        short:'ОК', name:'Студия Флора', sub:'Одноклассники · 18 мин назад', tag:'Пост', color:'#EE8208',
-        title:'Букеты недели со свежей поставки',
-        text:'Собрали пять готовых сочетаний в тёплых зимних оттенках. Доставка по городу за два часа.',
-        likes:182, comments:24, shares:39, views:'2,9K', actType:'thumb',
-        art:'<svg viewBox="0 0 280 104" preserveAspectRatio="xMinYMid slice"><defs><linearGradient id="gOk" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF5E8"/><stop offset="100%" stop-color="#FDE7CC"/></linearGradient></defs><rect width="280" height="104" fill="url(#gOk)"/><circle cx="224" cy="52" r="34" fill="#EE8208" fill-opacity=".18"/><circle cx="224" cy="52" r="18" fill="#EE8208"/><rect x="14" y="16" width="76" height="18" rx="5" fill="#EE8208"/><text x="52" y="28" text-anchor="middle" fill="#FFFFFF" font-family="Inter,sans-serif" font-size="8.5" font-weight="700">ПОДБОРКА</text><text x="14" y="55" fill="#121110" font-family="Montserrat,sans-serif" font-size="13.5" font-weight="800">Пять зимних букетов</text><text x="14" y="73" fill="#3C3A36" font-family="Inter,sans-serif" font-size="10">Свежая поставка сегодня утром</text></svg>'
-      },
-      vc:{
-        short:'VC.ru', name:'Клиника Баланс', sub:'VC.ru · Маркетинг и кейсы', tag:'Кейс', color:'#1F5EFF',
-        title:'Как локальная студия подняла запись на 38%',
-        text:'Разбираем систему регулярного контента, воронку из статей и реальные цифры обращений за квартал.',
-        likes:84, comments:27, shares:33, views:'4,6K', actType:'up',
-        art:'<svg viewBox="0 0 280 104" preserveAspectRatio="xMinYMid slice"><rect width="280" height="104" fill="#F4F7FF"/><rect x="172" y="18" width="90" height="68" rx="9" fill="#FFFFFF" stroke="#1F5EFF" stroke-opacity=".22"/><rect x="184" y="56" width="12" height="20" rx="3" fill="#BFD2FF"/><rect x="202" y="44" width="12" height="32" rx="3" fill="#7CA3FF"/><rect x="220" y="34" width="12" height="42" rx="3" fill="#1F5EFF"/><rect x="238" y="26" width="12" height="50" rx="3" fill="#FF4D00"/><rect x="14" y="16" width="76" height="18" rx="5" fill="#1F5EFF"/><text x="52" y="28" text-anchor="middle" fill="#FFFFFF" font-family="Inter,sans-serif" font-size="8.5" font-weight="700">VC.RU КЕЙС</text><text x="14" y="55" fill="#121110" font-family="Montserrat,sans-serif" font-size="13.5" font-weight="800">+38% к записям</text><text x="14" y="73" fill="#3C3A36" font-family="Inter,sans-serif" font-size="10">Разбор с цифрами и шагами</text></svg>'
-      },
-      pk:{
-        short:'Пикабу', name:'Мастерская Кожи', sub:'Пикабу · Сообщество ремесла', tag:'История', color:'#4E9F3D',
-        title:'Как мы перешили посадку рюкзака за 4 дня',
-        text:'Живая история с честным разбором ошибок и фотографиями процесса: высокий органический охват.',
-        likes:312, comments:64, shares:91, views:'9,2K', actType:'up',
-        art:'<svg viewBox="0 0 280 104" preserveAspectRatio="xMinYMid slice"><rect width="280" height="104" fill="#F2F9F0"/><circle cx="222" cy="52" r="34" fill="#4E9F3D" fill-opacity=".16"/><path d="M210 54l8 8 16-18" fill="none" stroke="#4E9F3D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="14" y="16" width="84" height="18" rx="5" fill="#4E9F3D"/><text x="56" y="28" text-anchor="middle" fill="#FFFFFF" font-family="Inter,sans-serif" font-size="8.5" font-weight="700">ЖИВОЙ КЕЙС</text><text x="14" y="55" fill="#121110" font-family="Montserrat,sans-serif" font-size="13.5" font-weight="800">Опыт из практики</text><text x="14" y="73" fill="#3C3A36" font-family="Inter,sans-serif" font-size="10">Честный разбор процесса</text></svg>'
-      },
-      hb:{
-        short:'Хабр', name:'Сервис Поток', sub:'Хабр · Продукт и аналитика', tag:'Статья', color:'#5B96B3',
-        title:'Архитектура повторных продаж в сервисе',
-        text:'Технический разбор возврата клиентов, метрик удержания и логики контентных касаний.',
-        likes:47, comments:19, shares:118, views:'6,2K', actType:'up',
-        art:'<svg viewBox="0 0 280 104" preserveAspectRatio="xMinYMid slice"><rect width="280" height="104" fill="#F1F7FA"/><rect x="174" y="20" width="88" height="64" rx="9" fill="#FFFFFF" stroke="#5B96B3" stroke-opacity=".30"/><path d="M188 64l18-18 16 10 24-24" fill="none" stroke="#5B96B3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="14" y="16" width="82" height="18" rx="5" fill="#5B96B3"/><text x="55" y="28" text-anchor="middle" fill="#FFFFFF" font-family="Inter,sans-serif" font-size="8.5" font-weight="700">ХАБР СТАТЬЯ</text><text x="14" y="55" fill="#121110" font-family="Montserrat,sans-serif" font-size="13.5" font-weight="800">Система удержания</text><text x="14" y="73" fill="#3C3A36" font-family="Inter,sans-serif" font-size="10">Метрики и схемы работы</text></svg>'
-      },
-      tc:{
-        short:'TenChat', name:'Клиника Баланс', sub:'TenChat · Деловая сеть', tag:'Эксперт', color:'#E63946',
-        title:'Как упаковать предложение для B2B клиентов',
-        text:'Пять аргументов, которые сокращают срок согласования сделки и сразу показывают уровень команды.',
-        likes:129, comments:18, shares:24, views:'3,4K', actType:'like',
-        art:'<svg viewBox="0 0 280 104" preserveAspectRatio="xMinYMid slice"><rect width="280" height="104" fill="#FFF3F4"/><circle cx="224" cy="52" r="32" fill="#E63946" fill-opacity=".14"/><rect x="206" y="36" width="36" height="32" rx="7" fill="#E63946"/><text x="224" y="56" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat,sans-serif" font-size="11" font-weight="800">B2B</text><rect x="14" y="16" width="86" height="18" rx="5" fill="#E63946"/><text x="57" y="28" text-anchor="middle" fill="#FFFFFF" font-family="Inter,sans-serif" font-size="8.5" font-weight="700">ДЕЛОВАЯ СЕТЬ</text><text x="14" y="55" fill="#121110" font-family="Montserrat,sans-serif" font-size="13.5" font-weight="800">Сильный оффер</text><text x="14" y="73" fill="#3C3A36" font-family="Inter,sans-serif" font-size="10">Выход на лиц, принимающих решения</text></svg>'
-      },
-      st:{
-        short:'Сетка', name:'Команда Зерно', sub:'Сетка · Профессиональное комьюнити', tag:'Пост', color:'#0077FF',
-        title:'Что реально работает в контенте в 2026 году',
-        text:'Короткий разбор форматов, которые собирают сохранения и приводят тёплые входящие запросы.',
-        likes:88, comments:15, shares:21, views:'1,9K', actType:'like',
-        art:'<svg viewBox="0 0 280 104" preserveAspectRatio="xMinYMid slice"><rect width="280" height="104" fill="#F2F6FF"/><rect x="186" y="22" width="28" height="28" rx="6" fill="#0077FF" fill-opacity=".22"/><rect x="220" y="22" width="28" height="28" rx="6" fill="#0077FF"/><rect x="186" y="56" width="28" height="28" rx="6" fill="#FF4D00"/><rect x="220" y="56" width="28" height="28" rx="6" fill="#0077FF" fill-opacity=".35"/><rect x="14" y="16" width="68" height="18" rx="5" fill="#0077FF"/><text x="48" y="28" text-anchor="middle" fill="#FFFFFF" font-family="Inter,sans-serif" font-size="8.5" font-weight="700">СЕТКА</text><text x="14" y="55" fill="#121110" font-family="Montserrat,sans-serif" font-size="13.5" font-weight="800">Форматы с охватом</text><text x="14" y="73" fill="#3C3A36" font-family="Inter,sans-serif" font-size="10">Опыт и наблюдения команды</text></svg>'
-      },
-      li:{
-        short:'LinkedIn', name:'Balance Studio', sub:'LinkedIn · Компания', tag:'B2B', color:'#0A66C2',
-        title:'Системный контент для выхода на новые рынки',
-        text:'Как регулярные публикации экспертов укрепляют доверие партнёров и формируют входящий поток.',
-        likes:112, comments:16, shares:29, views:'2,7K', actType:'thumb',
-        art:'<svg viewBox="0 0 280 104" preserveAspectRatio="xMinYMid slice"><rect width="280" height="104" fill="#EFF6FC"/><rect x="196" y="24" width="54" height="54" rx="12" fill="#0A66C2"/><text x="223" y="58" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat,sans-serif" font-size="22" font-weight="800">in</text><rect x="14" y="16" width="76" height="18" rx="5" fill="#0A66C2"/><text x="52" y="28" text-anchor="middle" fill="#FFFFFF" font-family="Inter,sans-serif" font-size="8.5" font-weight="700">LINKEDIN</text><text x="14" y="55" fill="#121110" font-family="Montserrat,sans-serif" font-size="13.5" font-weight="800">Экспертный бренд</text><text x="14" y="73" fill="#3C3A36" font-family="Inter,sans-serif" font-size="10">Публикации для B2B партнёров</text></svg>'
-      },
-      vd:{
-        short:'Видео', name:'Студия Эстетика', sub:'VK Видео и RuTube · 02:18', tag:'Ваш ролик', color:'#FF2D55',
-        title:'Обзор новой коллекции и ответы на вопросы',
-        text:'Оформляем обложку, описание с ключами и публикуем ваши готовые ролики на видеоплощадках.',
-        likes:340, comments:42, shares:58, views:'8,7K', actType:'like',
-        art:'<svg viewBox="0 0 280 104" preserveAspectRatio="xMinYMid slice"><defs><linearGradient id="gVd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF0F3"/><stop offset="100%" stop-color="#FFE6DC"/></linearGradient></defs><rect width="280" height="104" fill="url(#gVd)"/><circle cx="140" cy="48" r="22" fill="#FF2D55"/><path d="M135 39l15 9-15 9V39z" fill="#FFFFFF"/><rect x="18" y="84" width="244" height="5" rx="2.5" fill="#121110" fill-opacity=".12"/><rect x="18" y="84" width="142" height="5" rx="2.5" fill="#FF2D55"/><rect x="224" y="12" width="42" height="17" rx="5" fill="#121110" fill-opacity=".75"/><text x="245" y="23.5" text-anchor="middle" fill="#FFFFFF" font-family="Inter,sans-serif" font-size="9" font-weight="700">02:18</text></svg>'
-      }
+    var META = {
+      vk:{ short:'ВК', color:'#0077FF', url:'vk.com/kofeynya_zerno' },
+      tg:{ short:'Telegram', color:'#2AABEE', url:'t.me/estetika_blog' },
+      mx:{ short:'MAX', color:'#0092FC', url:'max.ru/kofeynya_zerno' },
+      dz:{ short:'Дзен', color:'#121110', url:'dzen.ru/interier_razbory' },
+      ok:{ short:'ОК', color:'#EE8208', url:'ok.ru/kofeynya_zerno' },
+      vc:{ short:'VC.ru', color:'#E8336D', url:'vc.ru/marketing' },
+      pk:{ short:'Пикабу', color:'#76B846', url:'pikabu.ru/story' },
+      hb:{ short:'Хабр', color:'#548EAA', url:'habr.com/ru/companies' },
+      tc:{ short:'TenChat', color:'#FC3F1D', url:'tenchat.ru/media' },
+      st:{ short:'Сетка', color:'#1B2432', url:'setka.ru/feed' },
+      li:{ short:'LinkedIn', color:'#0A66C2', url:'linkedin.com/company' },
+      vd:{ short:'Видео', color:'#0077FF', url:'vkvideo.ru/@kofeynya_zerno' }
     };
 
-    /* 1. Lightweight Editorial 3D Studio Parallax */
-    var mouse = {x:0, y:0, tx:0, ty:0};
-    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(!reducedMotion){
-      function tick(){
-        requestAnimationFrame(tick);
-        mouse.x += (mouse.tx - mouse.x) * 0.08;
-        mouse.y += (mouse.ty - mouse.y) * 0.08;
-        if(rig){
-          rig.style.transform = 'rotateY(' + (mouse.x * 7.5).toFixed(2) + 'deg) rotateX(' + (-mouse.y * 4.8).toFixed(2) + 'deg)';
-        }
-        if(shadowEl){
-          shadowEl.style.transform = 'translate3d(' + (-mouse.x * 14).toFixed(1) + 'px, 0, 0)';
-        }
-        if(wmEl){
-          wmEl.style.transform = 'translate3d(' + (-mouse.x * 10).toFixed(1) + 'px, ' + (-mouse.y * 6).toFixed(1) + 'px, 0)';
-        }
+    function renderScreenHtml(key){
+      if(key === 'vk'){
+        return '<div class="nw-topbar">'
+          + '<div class="nw-tb-l"><span class="nw-logo"><span class="nw-logo-badge" style="background:#0077FF">' + ICONS.vk + '</span>вконтакте</span>'
+          + '<span class="nw-search-mock">' + UI.search + ' Поиск</span></div>'
+          + '<div class="nw-tb-r"><span style="font-size:10.5px;color:#818C99;font-weight:600">Сообщество и канал</span></div>'
+          + '</div>'
+          + '<div class="nw-vk-canvas">'
+          + '<div class="nw-vk-card">'
+          + '<div class="nw-vk-hd">'
+          + '<div class="nw-vk-id"><span class="nw-av" style="background:linear-gradient(135deg,#C97A40,#8F4D21)">З</span>'
+          + '<div><div class="nw-vk-name">Кофейня Зерно ' + UI.chk + '</div><div class="nw-vk-sub">Спешелти кофейня · 6 420 подписчиков</div></div></div>'
+          + '<div style="display:flex;gap:5px"><span class="nw-btn-solid">Подписаться</span><span class="nw-btn-soft">Сообщение</span></div>'
+          + '</div>'
+          + '<div class="nw-vk-tabs"><span class="is-on">Записи</span><span>Витрина</span><span>Канал</span><span>Обсуждения</span></div>'
+          + '</div>'
+          + '<div class="nw-vk-card nw-vk-post">'
+          + '<div><div style="font-size:10px;color:#818C99;margin-bottom:3px">Кофейня Зерно · сегодня в 11:20</div>'
+          + '<p class="nw-vk-ptext"><b>Обновили зимнюю карту напитков:</b> раф с облепихой, фильтр на свежей обжарке и тёплая выпечка с 08:00. Заглядывайте на дегустацию в центр.</p></div>'
+          + '<div class="nw-vk-media-row">'
+          + '<div class="nw-et-banner" style="background:linear-gradient(135deg,#FFF6EC 0%,#F3E1CC 100%);min-height:82px">'
+          + '<span class="nw-et-tag" style="background:#0077FF;color:#FFF">Новое меню</span>'
+          + '<div><div class="nw-et-title">Раф и облепиха</div><div class="nw-et-sub">Сезонные напитки и выпечка с 08:00</div></div>'
+          + '</div>'
+          + '<div class="nw-et-banner" style="background:linear-gradient(135deg,#F3F7FF 0%,#E4EEFF 100%);min-height:82px">'
+          + '<span class="nw-et-tag" style="background:#121110;color:#FFF">Витрина ВК</span>'
+          + '<div><div class="nw-et-title">Зерно домой · 3 лота</div><div class="nw-et-sub">Эфиопия, Колумбия, Бразилия</div></div>'
+          + '</div>'
+          + '</div>'
+          + '<div class="nw-react-bar" style="border-top:1px solid #EFEFF2">'
+          + '<div class="nw-acts">'
+          + '<button type="button" class="nw-rbtn is-liked" data-react="1">' + UI.heart + '<span class="nw-cnt">148</span></button>'
+          + '<button type="button" class="nw-rbtn" data-react="1">' + UI.comm + '<span class="nw-cnt">19</span></button>'
+          + '<button type="button" class="nw-rbtn" data-react="1">' + UI.share + '<span class="nw-cnt">27</span></button>'
+          + '</div>'
+          + '<span class="nw-views">' + UI.eye + ' 2,4K</span>'
+          + '</div>'
+          + '</div>'
+          + '</div>';
       }
-      tick();
+      if(key === 'tg'){
+        return '<div class="nw-tg-hd">'
+          + '<div class="nw-vk-id"><span class="nw-av" style="background:linear-gradient(135deg,#2AABEE,#1B88C9)">Э</span>'
+          + '<div><div class="nw-vk-name">Эстетика · Блог ' + UI.chk + '</div><div class="nw-vk-sub">12 400 подписчиков</div></div></div>'
+          + '<div class="nw-tb-r" style="color:#818C99">' + UI.search + '<span style="font-size:14px;line-height:1;padding-left:4px">⋮</span></div>'
+          + '</div>'
+          + '<div class="nw-tg-wall">'
+          + '<span class="nw-tg-date">Сегодня</span>'
+          + '<div class="nw-tg-bubble">'
+          + '<div class="nw-et-banner" style="background:linear-gradient(135deg,#F2F9FD 0%,#E1EFF9 100%);min-height:72px;margin-bottom:8px;flex-direction:row;align-items:center">'
+          + '<div><span class="nw-et-tag" style="background:#2AABEE;color:#FFF">Памятка · Зима</span>'
+          + '<div class="nw-et-title" style="font-size:13px">Чек-лист ухода за кожей в мороз</div></div>'
+          + '<div style="text-align:right;font-size:10px;color:#4B6375;font-weight:600">3 простых шага<br>за 5 минут утром</div>'
+          + '</div>'
+          + '<p class="nw-tg-copy">Собрали три базовых шага утром, чтобы кожа оставалась спокойной и увлажнённой всю зиму без лишних баночек. Сохраняйте себе и делитесь с подругами.</p>'
+          + '<div class="nw-tg-meta">'
+          + '<div class="nw-acts">'
+          + '<button type="button" class="nw-rbtn is-warm" data-react="1">' + UI.fire + '<span class="nw-cnt">48</span></button>'
+          + '<button type="button" class="nw-rbtn is-liked" data-react="1">' + UI.heart + '<span class="nw-cnt">92</span></button>'
+          + '<button type="button" class="nw-rbtn" data-react="1">' + UI.comm + '<span class="nw-cnt">24</span></button>'
+          + '</div>'
+          + '<span class="nw-views">' + UI.eye + ' 1,8K · 11:42</span>'
+          + '</div>'
+          + '</div>'
+          + '</div>'
+          + '<div class="nw-tg-foot">ПОДПИСАТЬСЯ НА КАНАЛ</div>';
+      }
+      if(key === 'mx'){
+        return '<div class="nw-topbar">'
+          + '<div class="nw-tb-l"><span class="nw-logo"><span class="nw-logo-badge" style="background:#0092FC">' + ICONS.mx + '</span>MAX</span>'
+          + '<span class="nw-vk-id" style="gap:6px;padding-left:6px;border-left:1px solid #E5E8EC">'
+          + '<span class="nw-av sm" style="background:linear-gradient(135deg,#C97A40,#8F4D21)">З</span>'
+          + '<span style="font-size:11.5px;font-weight:700;color:#121110">Кофейня Зерно</span>'
+          + '<span class="nw-max-pill">Канал бренда</span>'
+          + '</span></div>'
+          + '<div class="nw-tb-r"><span style="font-size:10.5px;color:#6E7885;font-weight:600">4 820 подписчиков</span></div>'
+          + '</div>'
+          + '<div class="nw-max-canvas">'
+          + '<div class="nw-max-pin"><span><b>Закреплено:</b> расписание каппингов и сезонное меню на неделю</span><span style="color:#8A94A0">1 из 3</span></div>'
+          + '<div class="nw-max-card">'
+          + '<div class="nw-et-banner" style="background:linear-gradient(135deg,#FFF7EE 0%,#F3DFC8 65%,#EBF5FF 100%);min-height:74px;flex-direction:row;align-items:center">'
+          + '<div><span class="nw-et-tag" style="background:#0092FC;color:#FFF">Суббота · 14:00</span>'
+          + '<div class="nw-et-title" style="font-size:13.5px">Дегустация свежей обжарки</div>'
+          + '<div class="nw-et-sub">Три лота из Эфиопии и Колумбии · свежие круассаны</div></div>'
+          + '<div style="text-align:right;font-size:10.5px;font-weight:700;color:#121110;background:rgba(255,255,255,.85);padding:5px 9px;border-radius:8px">12 мест<br><span style="font-weight:500;color:#6B6E75">центр города</span></div>'
+          + '</div>'
+          + '<div><div style="font-size:10px;color:#6E7885;margin-bottom:3px">Кофейня Зерно · сегодня в 12:15</div>'
+          + '<p class="nw-p-art">Разбираем вкус трёх новых лотов с шеф-бариста, подбираем зерно под домашний способ заваривания и угощаем гостей свежей выпечкой.</p></div>'
+          + '<div class="nw-react-bar" style="border-top:1px solid #EEF2F6;padding-top:7px">'
+          + '<div class="nw-acts">'
+          + '<button type="button" class="nw-rbtn is-blue" data-react="1">' + UI.thumb + '<span class="nw-cnt">86</span></button>'
+          + '<button type="button" class="nw-rbtn is-warm" data-react="1">' + UI.fire + '<span class="nw-cnt">34</span></button>'
+          + '<span class="nw-views" style="margin-left:4px">' + UI.eye + ' 1,6K</span>'
+          + '</div>'
+          + '<span class="nw-btn-solid" style="background:#0092FC;border-radius:999px;padding:4.5px 12px">Записаться в чате</span>'
+          + '</div>'
+          + '</div>'
+          + '</div>'
+          + '<div class="nw-max-foot"><span>Канал обновляется каждый день</span><span>Открыть чат бренда →</span></div>';
+      }
+      if(key === 'dz'){
+        return '<div class="nw-topbar">'
+          + '<div class="nw-tb-l"><span class="nw-logo"><span class="nw-logo-badge" style="background:#121110;border-radius:50%">' + ICONS.dz + '</span>Дзен</span>'
+          + '<span class="nw-search-mock">' + UI.search + ' Поиск в Дзене</span></div>'
+          + '<div class="nw-tb-r"><span class="nw-btn-solid" style="background:#121110;border-radius:999px">Подписаться</span></div>'
+          + '</div>'
+          + '<div class="nw-dz-body">'
+          + '<div class="nw-vk-hd">'
+          + '<div class="nw-vk-id"><span class="nw-av sm" style="background:#2A2927">И</span>'
+          + '<div><div class="nw-vk-name" style="font-size:11.5px">Интерьер · Разборы ' + UI.chk + '</div>'
+          + '<div class="nw-vk-sub">18 200 подписчиков · 4 минуты чтения</div></div></div>'
+          + '<span class="nw-tag">Статья в поиске Яндекса</span>'
+          + '</div>'
+          + '<div class="nw-dz-grid">'
+          + '<div><h3 class="nw-dz-h">Как спланировать свет в квартире: 5 частых ошибок</h3>'
+          + '<p class="nw-dz-p">Почему одна люстра по центру делает комнату плоской и как три сценария освещения меняют ощущение пространства вечером.</p>'
+          + '<ul class="nw-dz-list">'
+          + '<li><i>1</i><span>Одна точка света без зонирования отдыха и работы</span></li>'
+          + '<li><i>2</i><span>Разная температура ламп в одной комнате</span></li>'
+          + '<li><i>3</i><span>Нет мягкого вечернего сценария без потолочного света</span></li>'
+          + '</ul></div>'
+          + '<div class="nw-et-banner" style="background:linear-gradient(145deg,#FAF5EE 0%,#ECE1D2 100%)">'
+          + '<span class="nw-et-tag" style="background:#FF5B02;color:#FFF">Разбор · Дзен</span>'
+          + '<div><div class="nw-et-title" style="font-size:13px">3 сценария света</div>'
+          + '<div class="nw-et-sub">Основной · Рабочий · Вечерний</div></div>'
+          + '<div style="font-size:9.8px;color:#57534C;background:rgba(255,255,255,.78);padding:4px 7px;border-radius:6px;margin-top:6px">Схема планировки внутри статьи</div>'
+          + '</div>'
+          + '</div>'
+          + '<div class="nw-dz-more"><span><b>Далее в канале:</b> Как выбрать диван для гостиной 18 м²</span><span>Читать →</span></div>'
+          + '<div class="nw-react-bar" style="border-top:1px solid #F0EFEA">'
+          + '<div class="nw-acts">'
+          + '<button type="button" class="nw-rbtn is-warm" data-react="1">' + UI.thumb + '<span class="nw-cnt">412</span></button>'
+          + '<button type="button" class="nw-rbtn" data-react="1">' + UI.comm + '<span class="nw-cnt">64</span></button>'
+          + '<button type="button" class="nw-rbtn" data-react="1">' + UI.share + '<span>Поделиться</span></button>'
+          + '</div>'
+          + '<span class="nw-views">' + UI.eye + ' 14,2K дочитываний</span>'
+          + '</div>'
+          + '</div>';
+      }
+      if(key === 'ok'){
+        return '<div class="nw-ok-bar">'
+          + '<span class="nw-logo" style="color:#FFFFFF"><span class="nw-logo-badge" style="background:rgba(255,255,255,.22)">' + ICONS.ok + '</span>Одноклассники</span>'
+          + '<span class="nw-ok-search">Поиск на ОК</span>'
+          + '</div>'
+          + '<div class="nw-feed-canvas">'
+          + '<div class="nw-feed-card">'
+          + '<div class="nw-vk-hd">'
+          + '<div class="nw-vk-id"><span class="nw-av" style="background:#EE8208">З</span>'
+          + '<div><div class="nw-vk-name">Кофейня Зерно</div><div class="nw-vk-sub">Группа · 5 180 участников</div></div></div>'
+          + '<span class="nw-btn-solid" style="background:#EE8208">Вступить</span>'
+          + '</div>'
+          + '<div class="nw-vk-pgrid">'
+          + '<p class="nw-p-art"><b>Разыгрываем 5 наборов зерна свежей обжарки</b> среди участников группы. Напишите в комментариях, какой напиток выбираете утром.</p>'
+          + '<div class="nw-editorial-thumb" style="background:linear-gradient(145deg,#FFF7EC 0%,#FCE4C8 100%);min-height:68px">'
+          + '<span class="nw-et-tag" style="background:#EE8208;color:#FFF">Конкурс</span>'
+          + '<div class="nw-et-title">5 наборов зерна</div>'
+          + '<div class="nw-et-sub">Итоги в пятницу</div>'
+          + '</div>'
+          + '</div>'
+          + '<div class="nw-react-bar" style="border-top:1px solid #EFEFF2">'
+          + '<div class="nw-acts">'
+          + '<button type="button" class="nw-rbtn is-warm" data-react="1">' + UI.thumb + '<span>Класс!</span><span class="nw-cnt">214</span></button>'
+          + '<button type="button" class="nw-rbtn" data-react="1">' + UI.comm + '<span class="nw-cnt">41</span></button>'
+          + '<button type="button" class="nw-rbtn" data-react="1">' + UI.share + '<span class="nw-cnt">38</span></button>'
+          + '</div>'
+          + '<span class="nw-views">' + UI.eye + ' 3,9K</span>'
+          + '</div>'
+          + '</div>'
+          + '</div>';
+      }
+      if(key === 'vc'){
+        return '<div class="nw-topbar">'
+          + '<div class="nw-tb-l"><span class="nw-logo" style="font-size:13.5px">vc.ru</span>'
+          + '<span class="nw-tag" style="background:#FDF0F4;color:#C7255B">Маркетинг</span></div>'
+          + '<div class="nw-tb-r"><span class="nw-btn-solid" style="background:#121110;border-radius:8px">Подписаться</span></div>'
+          + '</div>'
+          + '<div class="nw-feed-canvas">'
+          + '<div class="nw-feed-card">'
+          + '<div class="nw-vk-id"><span class="nw-av sm sq" style="background:#121110">С</span>'
+          + '<div class="nw-vk-sub" style="margin:0"><b style="color:#121110">Сервис Учёта</b> · в разделе Маркетинг · 2 часа назад</div></div>'
+          + '<h3 class="nw-h-art">Как мы снизили стоимость заявки на 38% за счёт регулярного контента</h3>'
+          + '<p class="nw-p-art">Разбираем структуру редакционного плана, три формата кейсов для предпринимателей и реальную экономику органики за квартал.</p>'
+          + '<div class="nw-kpi-strip">'
+          + '<span class="nw-kpi-chip">-38% цена заявки</span>'
+          + '<span class="nw-kpi-chip">60 публикаций в месяц</span>'
+          + '<span class="nw-kpi-chip">Органика без бюджета</span>'
+          + '</div>'
+          + '<div class="nw-react-bar" style="border-top:1px solid #EFEFF2">'
+          + '<div class="nw-acts">'
+          + '<button type="button" class="nw-rbtn is-liked" data-react="1">' + UI.heart + '<span class="nw-cnt">184</span></button>'
+          + '<button type="button" class="nw-rbtn" data-react="1">' + UI.comm + '<span class="nw-cnt">47</span></button>'
+          + '<button type="button" class="nw-rbtn" data-react="1">' + UI.bm + '<span class="nw-cnt">92</span></button>'
+          + '</div>'
+          + '<span class="nw-views">' + UI.eye + ' 9,1K</span>'
+          + '</div>'
+          + '</div>'
+          + '</div>';
+      }
+      if(key === 'pk'){
+        return '<div class="nw-pk-bar">'
+          + '<span class="nw-logo" style="color:#FFFFFF">Пикабу</span>'
+          + '<div style="display:flex;gap:12px;font-size:10.8px;font-weight:600;opacity:.95"><span>Горячее</span><span>Лучшее</span><span>Свежее</span></div>'
+          + '</div>'
+          + '<div class="nw-pk-wrap">'
+          + '<div class="nw-pk-vote">'
+          + '<button type="button" class="nw-rbtn is-green" style="padding:2px 4px;border-radius:5px" data-react="1">▲</button>'
+          + '<span class="nw-cnt">+342</span>'
+          + '<span style="color:#9BA1A8;font-size:10px">▼</span>'
+          + '</div>'
+          + '<div class="nw-feed-card">'
+          + '<div class="nw-vk-sub" style="margin:0"><b style="color:#121110">KofeynyaZerno</b> · 3 часа назад</div>'
+          + '<h3 class="nw-h-art">Открыли маленькую кофейню без бюджета на рекламу: честные цифры</h3>'
+          + '<div class="nw-tags"><span class="nw-tag">Бизнес</span><span class="nw-tag">Опыт</span><span class="nw-tag">Разбор</span></div>'
+          + '<p class="nw-p-art">На старте свободных денег на рекламу не было вообще. Рассказываю по шагам, какие посты привели первых постоянных гостей.</p>'
+          + '<div class="nw-react-bar" style="border-top:1px solid #EFEFF2">'
+          + '<div class="nw-acts">'
+          + '<button type="button" class="nw-rbtn" data-react="1">' + UI.comm + '<span class="nw-cnt">89</span><span>комментариев</span></button>'
+          + '<button type="button" class="nw-rbtn" data-react="1">' + UI.bm + '<span>В сохранённое</span></button>'
+          + '</div>'
+          + '<span class="nw-views">' + UI.eye + ' 24K</span>'
+          + '</div>'
+          + '</div>'
+          + '</div>';
+      }
+      if(key === 'hb'){
+        return '<div class="nw-topbar">'
+          + '<div class="nw-tb-l"><span class="nw-logo" style="color:#303B44">Хабр</span>'
+          + '<span style="font-size:11px;color:#548EAA;font-weight:600">Статьи · Компании · Хабы</span></div>'
+          + '<div class="nw-tb-r"><span style="font-size:10.5px;color:#7A8694">Блог компании</span></div>'
+          + '</div>'
+          + '<div class="nw-dz-body">'
+          + '<div class="nw-vk-hd">'
+          + '<div class="nw-vk-id"><span class="nw-av sm sq" style="background:#548EAA">B</span>'
+          + '<div class="nw-vk-sub" style="margin:0"><b style="color:#548EAA">B2B Cloud</b> · сегодня в 10:15</div></div>'
+          + '<span class="nw-tag">6 минут чтения</span>'
+          + '</div>'
+          + '<h3 class="nw-h-art">Архитектура клиентского портала: как мы ускорили отклик в 3 раза</h3>'
+          + '<div class="nw-tags"><span class="nw-tag">Разработка веб-сервисов</span><span class="nw-tag">Управление продуктом</span><span class="nw-tag">Кейсы</span></div>'
+          + '<p class="nw-p-art">Подробный технический разбор узких мест, замеров нагрузки и решений, которые помогли удержать стабильное время ответа под пиками.</p>'
+          + '<div class="nw-react-bar" style="border-top:1px solid #EEF1F4">'
+          + '<div class="nw-acts">'
+          + '<button type="button" class="nw-rbtn is-green" data-react="1"><span>+</span><span class="nw-cnt">64</span></button>'
+          + '<button type="button" class="nw-rbtn" data-react="1">' + UI.bm + '<span class="nw-cnt">118</span></button>'
+          + '<button type="button" class="nw-rbtn" data-react="1">' + UI.comm + '<span class="nw-cnt">29</span></button>'
+          + '</div>'
+          + '<span class="nw-views">' + UI.eye + ' 8,4K</span>'
+          + '</div>'
+          + '</div>';
+      }
+      if(key === 'tc'){
+        return '<div class="nw-topbar">'
+          + '<div class="nw-tb-l"><span class="nw-logo"><span class="nw-logo-badge" style="background:#FC3F1D">' + ICONS.tc + '</span>TenChat</span>'
+          + '<span style="font-size:11px;color:#7A7E87;font-weight:600">Деловая лента</span></div>'
+          + '<div class="nw-tb-r"><span class="nw-tag" style="background:#FFF1EE;color:#E03516">Зевс · в рекомендациях</span></div>'
+          + '</div>'
+          + '<div class="nw-feed-canvas">'
+          + '<div class="nw-feed-card">'
+          + '<div class="nw-vk-hd">'
+          + '<div class="nw-vk-id"><span class="nw-av" style="background:linear-gradient(135deg,#FC3F1D,#D62D10)">А</span>'
+          + '<div><div class="nw-vk-name">Анна Соколова ' + UI.chk + '</div><div class="nw-vk-sub">Директор клиники «Баланс» · Москва</div></div></div>'
+          + '<span class="nw-btn-soft" style="color:#FC3F1D;background:#FFF1EE">Подписаться</span>'
+          + '</div>'
+          + '<h3 class="nw-h-art" style="font-size:12.6px">Почему 70% пациентов приходят к нам после статей, а не с рекламы</h3>'
+          + '<p class="nw-p-art">Люди выбирают врача по доверию. Когда в ленте регулярно выходят понятные разборы без сложных терминов, запись формируется заранее.</p>'
+          + '<div class="nw-react-bar" style="border-top:1px solid #EFEFF2">'
+          + '<div class="nw-acts">'
+          + '<button type="button" class="nw-rbtn is-liked" data-react="1">' + UI.heart + '<span class="nw-cnt">134</span></button>'
+          + '<button type="button" class="nw-rbtn" data-react="1">' + UI.comm + '<span class="nw-cnt">26</span></button>'
+          + '<button type="button" class="nw-rbtn" data-react="1">' + UI.share + '<span class="nw-cnt">18</span></button>'
+          + '</div>'
+          + '<span class="nw-views">' + UI.eye + ' 4,9K</span>'
+          + '</div>'
+          + '</div>'
+          + '</div>';
+      }
+      if(key === 'st'){
+        return '<div class="nw-topbar">'
+          + '<div class="nw-tb-l"><span class="nw-logo"><span class="nw-logo-badge" style="background:#1B2432">' + ICONS.st + '</span>Сетка</span>'
+          + '<span style="font-size:11px;color:#7A7E87;font-weight:600">Лента · Сообщества</span></div>'
+          + '<div class="nw-tb-r"><span class="nw-tag">Профессиональная сеть</span></div>'
+          + '</div>'
+          + '<div class="nw-feed-canvas">'
+          + '<div class="nw-feed-card">'
+          + '<div class="nw-vk-hd">'
+          + '<div class="nw-vk-id"><span class="nw-av" style="background:#1B2432">Д</span>'
+          + '<div><div class="nw-vk-name">Дмитрий Орлов</div><div class="nw-vk-sub">Основатель локального бренда · 1 час назад</div></div></div>'
+          + '<span class="nw-tag" style="background:#EEF2FF;color:#2E44FF">Маркетинг и бренды</span>'
+          + '</div>'
+          + '<h3 class="nw-h-art" style="font-size:12.6px">Три правила упаковки локального бренда в 2027 году</h3>'
+          + '<p class="nw-p-art">Единый визуальный язык на всех площадках, честные разборы продукта и стабильный ежедневный ритм без пауз на месяц.</p>'
+          + '<div class="nw-react-bar" style="border-top:1px solid #EFEFF2">'
+          + '<div class="nw-acts">'
+          + '<button type="button" class="nw-rbtn is-warm" data-react="1">' + UI.fire + '<span class="nw-cnt">74</span></button>'
+          + '<button type="button" class="nw-rbtn is-blue" data-react="1">' + UI.thumb + '<span class="nw-cnt">51</span></button>'
+          + '<button type="button" class="nw-rbtn" data-react="1">' + UI.comm + '<span class="nw-cnt">19</span></button>'
+          + '</div>'
+          + '<span class="nw-views">' + UI.eye + ' 3,1K</span>'
+          + '</div>'
+          + '</div>'
+          + '</div>';
+      }
+      if(key === 'li'){
+        return '<div class="nw-topbar">'
+          + '<div class="nw-tb-l"><span class="nw-logo"><span class="nw-logo-badge" style="background:#0A66C2;border-radius:4px">' + ICONS.li + '</span>LinkedIn</span>'
+          + '<span class="nw-search-mock">' + UI.search + ' Поиск</span></div>'
+          + '<div class="nw-tb-r"><span style="font-size:10.5px;color:#666">Главная · Сеть · Публикации</span></div>'
+          + '</div>'
+          + '<div class="nw-feed-canvas" style="background:#F4F2EE">'
+          + '<div class="nw-feed-card">'
+          + '<div class="nw-vk-hd">'
+          + '<div class="nw-vk-id"><span class="nw-av sq" style="background:#0A66C2">N</span>'
+          + '<div><div class="nw-vk-name">Nordic Supply B2B</div><div class="nw-vk-sub">4 280 подписчиков · 2 часа назад</div></div></div>'
+          + '<span class="nw-btn-soft" style="color:#0A66C2;background:#EBF4FD">+ Подписаться</span>'
+          + '</div>'
+          + '<h3 class="nw-h-art" style="font-size:12.6px">Выходим на корпоративных клиентов через системную экспертность</h3>'
+          + '<p class="nw-p-art">Делимся итогами квартала: как регулярные разборы на странице компании принесли 14 входящих запросов от директоров по закупкам.</p>'
+          + '<div class="nw-react-bar" style="border-top:1px solid #EBE9E4">'
+          + '<div class="nw-acts">'
+          + '<button type="button" class="nw-rbtn is-blue" data-react="1">' + UI.thumb + '<span>Нравится</span><span class="nw-cnt">86</span></button>'
+          + '<button type="button" class="nw-rbtn" data-react="1">' + UI.comm + '<span>Комментировать</span><span class="nw-cnt">14</span></button>'
+          + '<button type="button" class="nw-rbtn" data-react="1">' + UI.share + '<span>Репост</span><span class="nw-cnt">22</span></button>'
+          + '</div>'
+          + '</div>'
+          + '</div>'
+          + '</div>';
+      }
+      /* Default: vd (VK Видео и RuTube) */
+      return '<div class="nw-topbar">'
+        + '<div class="nw-tb-l"><span class="nw-logo"><span class="nw-logo-badge" style="background:#0077FF">' + ICONS.vd + '</span>VK Видео</span>'
+        + '<span class="nw-tag" style="background:#EEF5FF;color:#0066DD">RuTube · публикация ваших роликов</span></div>'
+        + '<div class="nw-tb-r"><span style="font-size:10.5px;color:#818C99">16:9 · HD</span></div>'
+        + '</div>'
+        + '<div class="nw-vid-wrap">'
+        + '<div class="nw-vid-stage">'
+        + '<span class="nw-vid-badge">Ролик клиента · Кофейня Зерно</span>'
+        + '<span class="nw-vid-hd">1080p</span>'
+        + '<div class="nw-vid-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></div>'
+        + '<div class="nw-vid-bar"><div class="nw-vid-track"><div class="nw-vid-fill"></div></div><span class="nw-vid-time">01:14 / 03:40</span></div>'
+        + '</div>'
+        + '<div class="nw-vk-hd">'
+        + '<div style="min-width:0"><div class="nw-vk-name" style="font-size:12px">Как мы обжариваем зерно и готовим сезонное меню за 3 минуты</div>'
+        + '<div class="nw-vk-sub">Кофейня Зерно · 14 800 просмотров · сегодня</div></div>'
+        + '<div style="display:flex;align-items:center;gap:6px;flex-shrink:0">'
+        + '<button type="button" class="nw-rbtn is-blue" data-react="1">' + UI.thumb + '<span class="nw-cnt">324</span></button>'
+        + '<span class="nw-btn-solid">Подписаться</span>'
+        + '</div>'
+        + '</div>'
+        + '</div>';
     }
 
-    function updateStudioAtmosphere(){
-      var fKey = activeKeys[focusIdx] || 'vk';
-      var d = WIN_DATA[fKey] || WIN_DATA.vk;
-      if(wrap) wrap.style.setProperty('--stage-glow', d.color || '#0077FF');
-      if(wmEl) wmEl.textContent = STAGE_MARKS[fKey] || 'KLIQ';
-    }
-
-    /* 2. Interactive Official 3D Social Windows Engine */
     var activeKeys = [];
     var focusIdx = 0;
     var hoverPaused = false;
-    var winNodes = {};
-
-    function buildWindow(key){
-      var d = WIN_DATA[key] || WIN_DATA.vk;
-      var el = document.createElement('article');
-      el.className = 'soc-win';
-      el.setAttribute('data-pl', key);
-      el.style.setProperty('--sw-c', d.color);
-
-      var footActs = '';
-      if(d.actType === 'tg'){
-        footActs =
-          '<button type="button" class="sw-btn is-fire" data-react="1">' + UI_ICONS.fire + '<span class="sw-cnt">' + d.likes + '</span></button>' +
-          '<button type="button" class="sw-btn is-like" data-react="1">' + UI_ICONS.heart + '<span class="sw-cnt">' + d.likes2 + '</span></button>' +
-          '<button type="button" class="sw-btn" data-react="1">' + UI_ICONS.thumb + '<span class="sw-cnt">' + d.comments + '</span></button>';
-      } else if(d.actType === 'up'){
-        footActs =
-          '<button type="button" class="sw-btn is-up" data-react="1">' + UI_ICONS.up + '<span class="sw-cnt">+' + d.likes + '</span></button>' +
-          '<button type="button" class="sw-btn">' + UI_ICONS.comment + '<span>' + d.comments + '</span></button>' +
-          '<button type="button" class="sw-btn">' + UI_ICONS.share + '<span>' + d.shares + '</span></button>';
-      } else if(d.actType === 'thumb'){
-        footActs =
-          '<button type="button" class="sw-btn is-fire" data-react="1">' + UI_ICONS.thumb + '<span class="sw-cnt">' + d.likes + '</span></button>' +
-          '<button type="button" class="sw-btn">' + UI_ICONS.comment + '<span>' + d.comments + '</span></button>' +
-          '<button type="button" class="sw-btn">' + UI_ICONS.share + '<span>' + d.shares + '</span></button>';
-      } else {
-        footActs =
-          '<button type="button" class="sw-btn is-like" data-react="1">' + UI_ICONS.heart + '<span class="sw-cnt">' + d.likes + '</span></button>' +
-          '<button type="button" class="sw-btn">' + UI_ICONS.comment + '<span>' + d.comments + '</span></button>' +
-          '<button type="button" class="sw-btn">' + UI_ICONS.share + '<span>' + d.shares + '</span></button>';
-      }
-
-      var bodyInner =
-        '<div class="sw-media">' + d.art + '</div>' +
-        '<div class="sw-title">' + d.title + '</div>' +
-        '<p class="sw-text">' + d.text + '</p>';
-
-      if(key === 'tg'){
-        bodyInner = '<div class="tg-bubble">' + bodyInner + '</div>';
-      }
-
-      el.innerHTML =
-        '<div class="sw-head">' +
-          '<div class="sw-brand' + (key === 'dz' ? ' is-dz' : '') + '">' + (ICONS[key] || ICONS.vk) + '</div>' +
-          '<div class="sw-meta">' +
-            '<div class="sw-name"><span>' + d.name + '</span>' + UI_ICONS.check + '</div>' +
-            '<div class="sw-sub">' + d.sub + '</div>' +
-          '</div>' +
-          '<span class="sw-tag">' + d.tag + '</span>' +
-        '</div>' +
-        '<div class="sw-body">' + bodyInner + '</div>' +
-        '<div class="sw-foot">' +
-          '<div class="sw-acts">' + footActs + '</div>' +
-          '<span class="sw-views">' + UI_ICONS.eye + '<span>' + d.views + '</span></span>' +
-        '</div>';
-
-      /* Clicking a side window brings it to front (unless finishing a drag/swipe) */
-      el.addEventListener('click', function(ev){
-        var rBtn = ev.target.closest('[data-react]');
-        if(rBtn){
-          ev.stopPropagation();
-          pulseReaction(rBtn);
-          return;
-        }
-        if(performance.now() < suppressClickUntil) return;
-        var idx = activeKeys.indexOf(key);
-        if(idx !== -1 && idx !== focusIdx){
-          focusIdx = idx;
-          layoutWindows();
-        }
-      });
-
-      return el;
-    }
-
-    function pulseReaction(btn){
-      if(!btn) return;
-      var cntEl = btn.querySelector('.sw-cnt');
-      if(cntEl){
-        var raw = cntEl.textContent || '0';
-        var hasPlus = raw.indexOf('+') === 0;
-        var num = parseInt(raw.replace(/[^0-9]/g, ''), 10) || 0;
-        cntEl.textContent = (hasPlus ? '+' : '') + (num + 1);
-      }
-      btn.classList.remove('is-pop');
-      void btn.offsetWidth;
-      btn.classList.add('is-pop');
-      setTimeout(function(){ btn.classList.remove('is-pop'); }, 260);
-
-      var fl = document.createElement('span');
-      fl.className = 'sw-float' + (btn.classList.contains('is-fire') ? ' is-or' : btn.classList.contains('is-up') ? ' is-bl' : '');
-      fl.textContent = '+1';
-      btn.appendChild(fl);
-      setTimeout(function(){ if(fl.parentNode) fl.parentNode.removeChild(fl); }, 1180);
-    }
+    var drag = { active:false, startX:0, dx:0, moved:false };
 
     function renderDock(){
       if(!dock) return;
       dock.innerHTML = '';
       activeKeys.forEach(function(key, idx){
-        var d = WIN_DATA[key] || WIN_DATA.vk;
+        var m = META[key] || META.vk;
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'dock-btn' + (idx === focusIdx ? ' is-active' : '');
-        b.style.setProperty('--dk-c', d.color);
         b.setAttribute('data-dock-pl', key);
-        b.innerHTML = '<span class="dock-ico">' + (ICONS[key] || ICONS.vk) + '</span><span>' + d.short + '</span>';
+        b.innerHTML = '<span class="dock-ico" style="background:' + m.color + '">' + (ICONS[key] || ICONS.vk) + '</span><span>' + m.short + '</span>';
         b.addEventListener('click', function(){
+          if(idx === focusIdx) return;
+          var dir = idx > focusIdx ? 'next' : 'prev';
           focusIdx = idx;
-          layoutWindows();
+          renderWindow(dir);
         });
         dock.appendChild(b);
       });
     }
 
-    var suppressClickUntil = 0;
-    var drag = { active:false, startX:0, startY:0, dx:0, startTime:0, moved:false };
+    function renderWindow(dir){
+      if(!viewport || !activeKeys.length) return;
+      var key = activeKeys[focusIdx] || activeKeys[0];
+      var m = META[key] || META.vk;
 
-    function applyDragOffset(dx){
-      if(!rig || activeKeys.length <= 1) return;
-      var clamped = Math.max(-190, Math.min(190, dx));
-      var n = activeKeys.length;
-      var isNarrow = (wrap && wrap.clientWidth < 460);
-      var shift = clamped * 0.58;
-      var rot = clamped * 0.075;
+      if(urlEl) urlEl.textContent = m.url;
+      if(cntEl) cntEl.textContent = (focusIdx + 1) + ' / ' + activeKeys.length;
+      if(prevBtn) prevBtn.disabled = activeKeys.length <= 1;
+      if(nextBtn) nextBtn.disabled = activeKeys.length <= 1;
 
-      activeKeys.forEach(function(key, i){
-        var el = winNodes[key];
-        if(!el) return;
-        if(n === 2){
-          if(i === focusIdx){
-            var bx = isNarrow ? -12 : -62;
-            el.style.transform = 'translate3d(' + (bx + shift).toFixed(1) + 'px, -4px, 54px) rotateY(' + (6 + rot).toFixed(1) + 'deg) rotateX(2deg) scale(1)';
-          } else {
-            var sx = isNarrow ? 52 : 140;
-            el.style.transform = 'translate3d(' + (sx + shift * 0.72).toFixed(1) + 'px, 8px, -34px) rotateY(' + (-14 + rot * 0.7).toFixed(1) + 'deg) rotateX(2deg) scale(.87)';
+      var animCls = dir === 'next' ? 'anim-next' : (dir === 'prev' ? 'anim-prev' : 'anim-fade');
+      viewport.innerHTML = '<div class="nw-screen ' + animCls + '" data-pl="' + key + '">' + renderScreenHtml(key) + '</div>';
+
+      viewport.querySelectorAll('[data-react]').forEach(function(btn){
+        btn.addEventListener('click', function(ev){
+          ev.stopPropagation();
+          var cnt = btn.querySelector('.nw-cnt');
+          if(!cnt && btn.parentElement){
+            cnt = btn.parentElement.querySelector('.nw-cnt');
           }
-          return;
-        }
-        var rel = (i - focusIdx + n) % n;
-        if(rel === 0){
-          el.style.transform = 'translate3d(' + shift.toFixed(1) + 'px, -5px, 64px) rotateY(' + (-3 + rot).toFixed(1) + 'deg) rotateX(2deg) scale(1)';
-        } else if(rel === 1){
-          var rx = isNarrow ? 78 : 182;
-          el.style.transform = 'translate3d(' + (rx + shift * 0.65).toFixed(1) + 'px, 8px, -52px) rotateY(' + (-17 + rot * 0.6).toFixed(1) + 'deg) rotateX(2deg) scale(.83)';
-        } else if(rel === n - 1){
-          var lx = isNarrow ? -78 : -182;
-          el.style.transform = 'translate3d(' + (lx + shift * 0.65).toFixed(1) + 'px, 8px, -52px) rotateY(' + (17 + rot * 0.6).toFixed(1) + 'deg) rotateX(2deg) scale(.83)';
-        }
-      });
-    }
-
-    function layoutWindows(){
-      if(!rig) return;
-      var n = activeKeys.length;
-      if(n === 0) return;
-      if(focusIdx >= n) focusIdx = 0;
-
-      var isNarrow = (wrap && wrap.clientWidth < 460);
-
-      activeKeys.forEach(function(key, i){
-        var el = winNodes[key];
-        if(!el) return;
-        el.classList.remove('is-front', 'is-side', 'is-back');
-
-        if(n === 1){
-          el.classList.add('is-front');
-          el.style.transform = 'translate3d(0px, -4px, 58px) rotateY(-3.5deg) rotateX(2deg) scale(1.03)';
-          return;
-        }
-
-        if(n === 2){
-          if(i === focusIdx){
-            el.classList.add('is-front');
-            el.style.transform = isNarrow
-              ? 'translate3d(-14px, -4px, 46px) rotateY(3deg) rotateX(2deg) scale(.97)'
-              : 'translate3d(-66px, -4px, 56px) rotateY(4.5deg) rotateX(2deg) scale(1.01)';
-          } else {
-            el.classList.add('is-side');
-            el.style.transform = isNarrow
-              ? 'translate3d(56px, 10px, -45px) rotateY(-12deg) rotateX(2deg) scale(.82)'
-              : 'translate3d(152px, 8px, -36px) rotateY(-14deg) rotateX(2deg) scale(.87)';
+          if(cnt){
+            var raw = cnt.textContent || '0';
+            var hasPlus = raw.indexOf('+') === 0;
+            var num = parseInt(raw.replace(/[^0-9]/g, ''), 10) || 0;
+            cnt.textContent = (hasPlus ? '+' : '') + (num + 1);
           }
-          return;
-        }
-
-        /* 3 or more platforms: crisp 3-window 3D fan (front + left + right), rest wait cleanly in back */
-        var rel = (i - focusIdx + n) % n;
-        if(rel === 0){
-          el.classList.add('is-front');
-          el.style.transform = isNarrow
-            ? 'translate3d(0px, -4px, 56px) rotateY(-2deg) rotateX(2deg) scale(.96)'
-            : 'translate3d(0px, -5px, 66px) rotateY(-2.5deg) rotateX(2deg) scale(1.01)';
-        } else if(rel === 1){
-          el.classList.add('is-side');
-          el.style.transform = isNarrow
-            ? 'translate3d(84px, 10px, -60px) rotateY(-16deg) rotateX(2deg) scale(.78)'
-            : 'translate3d(194px, 8px, -52px) rotateY(-17deg) rotateX(2deg) scale(.83)';
-        } else if(rel === n - 1){
-          el.classList.add('is-side');
-          el.style.transform = isNarrow
-            ? 'translate3d(-84px, 10px, -60px) rotateY(16deg) rotateX(2deg) scale(.78)'
-            : 'translate3d(-194px, 8px, -52px) rotateY(17deg) rotateX(2deg) scale(.83)';
-        } else {
-          el.classList.add('is-back');
-          el.style.transform = 'translate3d(0px, 14px, -150px) scale(.66)';
-        }
+          btn.classList.remove('is-pop');
+          void btn.offsetWidth;
+          btn.classList.add('is-pop');
+          setTimeout(function(){ btn.classList.remove('is-pop'); }, 220);
+        });
       });
 
       if(dock){
@@ -3777,127 +4190,87 @@ img{display:block;max-width:100%}
           b.classList.toggle('is-active', idx === focusIdx);
         });
       }
-      updateStudioAtmosphere();
     }
 
-    function sync(keys, freq){
-      if(freq) currentFreq = freq;
-      if(!rig) return;
-      var prevFront = activeKeys[focusIdx];
-      activeKeys = keys.slice();
-
-      /* Remove deselected windows */
-      Object.keys(winNodes).forEach(function(k){
-        if(activeKeys.indexOf(k) === -1){
-          if(winNodes[k].parentNode) winNodes[k].parentNode.removeChild(winNodes[k]);
-          delete winNodes[k];
-        }
-      });
-
-      /* Add newly selected windows */
-      activeKeys.forEach(function(k){
-        if(!winNodes[k]){
-          var node = buildWindow(k);
-          winNodes[k] = node;
-          rig.appendChild(node);
-        }
-      });
-
-      /* Keep current front if still selected, otherwise focus newest */
-      var newIdx = prevFront ? activeKeys.indexOf(prevFront) : 0;
-      focusIdx = newIdx !== -1 ? newIdx : 0;
-
-      renderDock();
-      layoutWindows();
+    function step(delta){
+      if(activeKeys.length <= 1) return;
+      focusIdx = (focusIdx + delta + activeKeys.length) % activeKeys.length;
+      renderWindow(delta > 0 ? 'next' : 'prev');
     }
 
-    var deck = document.getElementById('socDeck');
-    if(deck){
-      deck.addEventListener('pointerdown', function(e){
+    if(prevBtn) prevBtn.addEventListener('click', function(){ step(-1); });
+    if(nextBtn) nextBtn.addEventListener('click', function(){ step(1); });
+
+    if(viewport){
+      viewport.addEventListener('pointerdown', function(e){
         if(e.button !== undefined && e.button !== 0) return;
-        if(e.target && e.target.closest && (e.target.closest('[data-react]') || e.target.closest('.dock-btn'))) return;
+        if(e.target && e.target.closest && e.target.closest('[data-react]')) return;
         drag.active = true;
         drag.startX = e.clientX;
-        drag.startY = e.clientY;
         drag.dx = 0;
         drag.moved = false;
-        drag.startTime = performance.now();
         hoverPaused = true;
       });
       window.addEventListener('pointermove', function(e){
         if(!drag.active) return;
         drag.dx = e.clientX - drag.startX;
-        if(Math.abs(drag.dx) > 6 && !drag.moved){
+        if(Math.abs(drag.dx) > 8 && !drag.moved){
           drag.moved = true;
-          deck.classList.add('is-dragging');
-          if(rig) rig.classList.add('is-dragging');
-        }
-        if(drag.moved){
-          applyDragOffset(drag.dx);
+          viewport.classList.add('is-dragging');
         }
       });
       function endDrag(){
         if(!drag.active) return;
         var dx = drag.dx;
         var moved = drag.moved;
-        var dt = Math.max(1, performance.now() - drag.startTime);
-        var vel = Math.abs(dx) / dt;
         drag.active = false;
         drag.dx = 0;
         drag.moved = false;
-        deck.classList.remove('is-dragging');
-        if(rig) rig.classList.remove('is-dragging');
-
-        if(moved && activeKeys.length > 1 && (Math.abs(dx) > 40 || (Math.abs(dx) > 18 && vel > 0.35))){
-          if(dx < 0){
-            focusIdx = (focusIdx + 1) % activeKeys.length;
-          } else {
-            focusIdx = (focusIdx - 1 + activeKeys.length) % activeKeys.length;
-          }
-          suppressClickUntil = performance.now() + 280;
+        viewport.classList.remove('is-dragging');
+        if(moved && activeKeys.length > 1 && Math.abs(dx) > 36){
+          step(dx < 0 ? 1 : -1);
         }
-        layoutWindows();
       }
       window.addEventListener('pointerup', endDrag);
       window.addEventListener('pointercancel', endDrag);
     }
 
     if(wrap){
-      wrap.addEventListener('pointermove', function(e){
-        var r = wrap.getBoundingClientRect();
-        mouse.tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
-        mouse.ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
-      });
       wrap.addEventListener('pointerenter', function(){ hoverPaused = true; });
-      wrap.addEventListener('pointerleave', function(){
-        if(!drag.active) hoverPaused = false;
-        mouse.tx = 0;
-        mouse.ty = 0;
-      });
-      window.addEventListener('resize', layoutWindows);
+      wrap.addEventListener('pointerleave', function(){ if(!drag.active) hoverPaused = false; });
     }
 
-    /* Live micro-pulses every 1.9s on active window (likes/reactions feel alive 7/0) */
-    setInterval(function(){
-      if(activeKeys.length === 0 || drag.active) return;
-      var frontKey = activeKeys[focusIdx];
-      var frontEl = winNodes[frontKey];
-      if(!frontEl) return;
-      var btns = frontEl.querySelectorAll('[data-react]');
-      if(btns.length){
-        var pick = btns[Math.floor(Math.random() * btns.length)];
-        pulseReaction(pick);
+    function sync(keys){
+      var prevKeys = activeKeys.slice();
+      var prevFront = activeKeys[focusIdx] || '';
+      var addedKey = '';
+      if(prevKeys.length > 0){
+        for(var i = 0; i < keys.length; i++){
+          if(prevKeys.indexOf(keys[i]) === -1){
+            addedKey = keys[i];
+            break;
+          }
+        }
       }
-    }, 1900);
+      activeKeys = keys.slice();
+      if(addedKey){
+        focusIdx = activeKeys.indexOf(addedKey);
+      } else {
+        var keptIdx = prevFront ? activeKeys.indexOf(prevFront) : 0;
+        focusIdx = keptIdx !== -1 ? keptIdx : 0;
+      }
+      renderDock();
+      renderWindow('fade');
+    }
 
-    /* Smooth auto-rotation every 5.2s when not hovered or dragging */
-    setInterval(function(){
-      if(hoverPaused || drag.active || activeKeys.length <= 1) return;
-      focusIdx = (focusIdx + 1) % activeKeys.length;
-      layoutWindows();
-    }, 5200);
-
-    return { sync: sync, getFocusKey: function(){ return activeKeys[focusIdx] || ''; } };
+    return {
+      sync: sync,
+      focus: function(key){
+        var idx = activeKeys.indexOf(key);
+        if(idx !== -1){ focusIdx = idx; renderWindow('fade'); }
+      },
+      getFocusKey: function(){ return activeKeys[focusIdx] || ''; }
+    };
   })();
 
   /* ---------- CALM WEEKLY PUBLICATION RHYTHM CALENDAR (v14: exact N/day, zero pauses on 7/0) ---------- */

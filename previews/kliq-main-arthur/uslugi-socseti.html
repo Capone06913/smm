@@ -47,8 +47,8 @@
   --r-sm:10px;
   --r-md:16px;
   --r-lg:22px;
-  --wrap:1520px;
-  --hdr-h:72px;
+  --wrap:1760px;
+  --hdr-h:74px;
   --ease:cubic-bezier(.22,1,.36,1);
 }
 
@@ -67,7 +67,7 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
 img{display:block;max-width:100%}
 
-.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 clamp(24px,3vw,52px)}
+.wrap{width:100%;max-width:min(96vw,var(--wrap));margin:0 auto;padding:0 clamp(16px,2vw,34px)}
 
 /* ==========================================================================
    UNIFIED DESIGN TOKENS: INDEXES, HEADINGS, BUTTONS, REVEAL
@@ -88,17 +88,17 @@ img{display:block;max-width:100%}
 
 .h2{
   font-weight:800;
-  font-size:clamp(28px,2.55vw,40px);
-  line-height:1.10;
-  letter-spacing:-.022em;
+  font-size:clamp(30px,2.75vw,46px);
+  line-height:1.08;
+  letter-spacing:-.024em;
 }
 .h2 .hl{color:var(--or)}
 .sub{
   margin:10px 0 0;
-  font-size:15.5px;
+  font-size:clamp(15.5px,1.05vw,17.5px);
   line-height:1.5;
   color:var(--muted);
-  max-width:680px;
+  max-width:740px;
 }
 
 .sec-hd{
@@ -2478,41 +2478,69 @@ img{display:block;max-width:100%}
 .rhy-foot b{color:var(--ink);font-weight:700}
 
 
-@media (min-width:1680px) and (min-height:940px){
-  :root{--wrap:1640px;--hdr-h:72px}
-  .scr-hero{padding:16px 0 18px}
-  .hero-top{margin-bottom:14px;padding-top:4px}
-  .hero-h1{font-size:clamp(34px, 2.15vw, 39px)}
+/* v27: 125%-feel scale at 100% browser zoom on 1440px+ and 1920px wide monitors */
+@media (min-width:1400px) and (min-height:845px){
+  :root{--wrap:1780px;--hdr-h:74px}
+  body{font-size:17px}
+  .nav{font-size:15.5px;gap:32px}
+  .hdr .btn{padding:12px 20px;font-size:14px}
+  .scr-hero{padding:14px 0 16px}
+  .hero-top{margin-bottom:13px;padding-top:2px}
+  .hero-h1{font-size:clamp(34px, 2.35vw, 44px)}
   .hero-facts-ed{gap:28px}
-  .ed-num{font-size:29px}
-  .ed-lbl{font-size:13px}
-  .ed-slash{height:40px}
-  .hero-sub{font-size:15.5px;max-width:1100px;margin-top:10px}
-  .hero-grid{gap:26px}
+  .ed-num{font-size:clamp(28px, 1.85vw, 34px)}
+  .ed-lbl{font-size:13.5px}
+  .ed-slash{height:42px}
+  .hero-sub{font-size:clamp(15px, 0.95vw, 17px);max-width:1240px;margin-top:9px}
+  .hero-grid{gap:clamp(22px, 1.8vw, 30px)}
   .cfg-sec{padding:12px 22px 11px}
-  .cfg-title{font-size:14px}
+  .cfg-title{font-size:14.8px}
+  .pl-tab{font-size:13px;padding:7px 12px}
   .ch-grid{gap:9px}
-  .ch-tile{padding:9px 12px 9px 14px}
-  .ch-txt b{font-size:13.5px}
-  .ch-txt span{font-size:11.5px}
-  .seg-btn{padding:8px 10px}
-  .seg-btn b{font-size:13px}
+  .ch-tile{padding:9px 13px 9px 14px}
+  .ch-ico{width:30px;height:30px}
+  .ch-txt b{font-size:14px}
+  .ch-txt span{font-size:11.8px}
+  .seg-btn{padding:8.5px 11px}
+  .seg-btn b{font-size:13.8px}
+  .seg-btn span{font-size:11px}
   .cfg-inc{padding:11px 22px 12px}
-  .cfg-inc-item{font-size:12.5px}
+  .cfg-inc-item{font-size:13.2px}
   .cfg-dock{padding:14px 22px}
-  .price-val{font-size:35px}
-  .cta-main{padding:13px 24px;font-size:14.5px}
+  .price-val{font-size:clamp(34px, 2.15vw, 40px)}
+  .price-sub{font-size:12.5px}
+  .cta-main{padding:14px 26px;font-size:15px}
   .stage-bar{padding:12px 20px 10px}
-  .stage-bar-l b{font-size:14.5px}
+  .stage-bar-l b{font-size:15px}
   .nw-studio{padding:11px 16px 9px}
-  .nw-viewport{min-height:248px}
-  .nw-post-split{grid-template-columns:minmax(0, 1fr) 210px;gap:14px}
-  .nw-post-photo{height:144px}
-  .nw-vid-split{grid-template-columns:238px minmax(0, 1fr);gap:14px}
-  .nw-vid-real{height:146px}
-  .nw-post-p{font-size:12.4px;line-height:1.44}
-  .nw-post-title{font-size:13.8px}
+  .nw-viewport{min-height:252px}
+  .nw-post-split{grid-template-columns:minmax(0, 1fr) clamp(190px, 13vw, 240px);gap:15px}
+  .nw-post-photo{height:150px}
+  .nw-vid-split{grid-template-columns:clamp(215px, 14vw, 260px) minmax(0, 1fr);gap:15px}
+  .nw-vid-real{height:152px}
+  .nw-post-p{font-size:13px;line-height:1.45}
+  .nw-post-title{font-size:14.5px}
   .stage-rhythm{padding:11px 20px 10px}
+}
+@media (min-width:1680px) and (min-height:860px){
+  :root{--wrap:1820px;--hdr-h:76px}
+  body{font-size:17.5px}
+  .sc-h2{font-size:clamp(34px, 2.5vw, 44px)}
+  .sc-lead{font-size:16px;max-width:780px}
+  .sc-zero-num{font-size:44px}
+  .sc-zero-copy{max-width:340px}
+  .sc-zero-copy b{font-size:15px}
+  .sc-zero-copy span{font-size:13.8px}
+  .sc-tab{padding:18px 20px;gap:16px}
+  .sc-ico-wrap{width:52px;height:52px}
+  .sc-tab-tx b{font-size:16.5px}
+  .sc-tab-tx span{font-size:13.8px}
+  .sc-stage{padding:20px 22px 16px}
+  .sc-win-body{padding:18px 20px;gap:18px}
+  .sc-post-p{font-size:14.5px}
+  .sc-photo-frame{min-height:220px}
+  .sc-strip-item b{font-size:14.5px}
+  .sc-strip-item p{font-size:13.5px}
 }
 
 /* Laptop compact height tuning (1536x740 / 1440x820): 1 full screen without clipping */
@@ -3301,82 +3329,633 @@ img{display:block;max-width:100%}
 }
 
 /* ==========================================================================
-   SCREEN 3 · INSIDE («ЧТО ВХОДИТ» - UNIFIED LIGHT EDITORIAL STYLE)
+   SCREEN 3 · INSIDE (v27 FULL-SCREEN AUTHORIAL STUDIO, ZERO AI SLOP)
    ========================================================================== */
+#inside{
+  background:var(--bg);
+  padding:clamp(22px, 3vh, 38px) 0;
+}
+.in-hd{
+  display:grid;
+  grid-template-columns:minmax(0, 1.55fr) minmax(0, .85fr);
+  align-items:end;
+  gap:clamp(18px, 2.4vw, 42px);
+  padding-bottom:16px;
+  margin-bottom:18px;
+  border-bottom:1px solid var(--line);
+}
+.in-h2{
+  font-family:'Montserrat',system-ui,sans-serif;
+  font-weight:800;
+  font-size:clamp(26px, 2.22vw, 42px);
+  line-height:1.08;
+  letter-spacing:-.026em;
+  color:var(--ink);
+  margin:0;
+}
+.in-h2 .hl{color:var(--or)}
+.in-lead{
+  margin:10px 0 0;
+  font-size:clamp(14.5px, 1vw, 16.5px);
+  line-height:1.48;
+  color:var(--ink-2);
+  max-width:740px;
+}
+
+/* Editorial marker accent in Block 3 header (zero boxes, matching Hero & Block 2) */
+.in-ed-stat{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:18px;
+  padding-bottom:2px;
+}
+.in-ed-num-wrap{
+  position:relative;
+  display:inline-flex;
+  flex-direction:column;
+  align-items:flex-start;
+  flex-shrink:0;
+  padding-bottom:6px;
+}
+.in-ed-num{
+  font-family:'Montserrat',system-ui,sans-serif;
+  font-weight:900;
+  font-size:clamp(30px, 2.4vw, 42px);
+  line-height:1;
+  letter-spacing:-.035em;
+  color:var(--ink);
+  white-space:nowrap;
+}
+.in-ed-stroke{
+  position:absolute;
+  left:-2px;
+  right:-2px;
+  bottom:-2px;
+  width:calc(100% + 4px);
+  height:11px;
+  overflow:visible;
+  pointer-events:none;
+}
+.in-ed-slash{
+  width:14px;
+  height:44px;
+  color:rgba(18,17,16,.20);
+  flex-shrink:0;
+}
+.in-ed-copy{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  max-width:340px;
+}
+.in-ed-copy b{
+  font:800 14px/1.25 'Montserrat',sans-serif;
+  color:var(--ink);
+}
+.in-ed-copy span{
+  font-size:13px;
+  line-height:1.4;
+  color:var(--muted);
+}
+
+/* Full-screen 2-column grid */
 .in-grid{
   display:grid;
-  grid-template-columns:minmax(0,44fr) minmax(0,56fr);
-  gap:clamp(22px,2.8vw,40px);
+  grid-template-columns:minmax(0, 39fr) minmax(0, 61fr);
+  gap:clamp(20px, 2.4vw, 34px);
   align-items:stretch;
 }
 .in-list{
-  display:flex;flex-direction:column;
-  border-top:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:10px;
 }
+
+/* Tactile airy switcher cards (ZERO black frame, ZERO border-left stripe) */
 .in-item{
   position:relative;
-  display:flex;align-items:flex-start;gap:14px;
-  padding:14px 14px 14px 12px;
+  flex:1;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:14px 16px;
   text-align:left;
-  border-bottom:1px solid var(--line);
-  transition:background .2s ease, padding-left .22s var(--ease);
+  border-radius:16px;
+  background:rgba(255,255,255,.58);
+  border:1.5px solid rgba(18,17,16,.075);
+  box-shadow:0 2px 6px rgba(18,17,16,.025);
+  transition:background .22s var(--ease), border-color .22s var(--ease), box-shadow .24s var(--ease), transform .22s var(--ease);
 }
-.in-item::before{
-  content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;
-  background:var(--or);opacity:0;transform:scaleY(.3);
-  transition:opacity .2s, transform .25s var(--ease);
+.in-item:hover{
+  background:rgba(255,255,255,.92);
+  border-color:rgba(18,17,16,.15);
+  transform:translateY(-1px);
+  box-shadow:0 8px 20px rgba(18,17,16,.055);
 }
-.in-item:hover{background:rgba(255,255,255,.55)}
 .in-item.is-active{
-  background:var(--surface);
-  padding-left:18px;
-  box-shadow:var(--sh-1);
+  background:#FFFFFF;
+  transform:translateY(-1px);
 }
-.in-item.is-active::before{opacity:1;transform:scaleY(1)}
-.in-item-tx b{display:block;font:800 14.5px/1.22 'Montserrat',sans-serif;color:var(--ink)}
-.in-item-tx span{display:block;margin-top:2px;font-size:12.5px;color:var(--muted)}
+.in-item.is-active[data-in="0"]{border-color:rgba(255,77,0,.42);box-shadow:0 14px 30px rgba(255,77,0,.11), 0 2px 6px rgba(18,17,16,.04)}
+.in-item.is-active[data-in="1"]{border-color:rgba(0,71,255,.40);box-shadow:0 14px 30px rgba(0,71,255,.11), 0 2px 6px rgba(18,17,16,.04)}
+.in-item.is-active[data-in="2"]{border-color:rgba(15,138,75,.40);box-shadow:0 14px 30px rgba(15,138,75,.11), 0 2px 6px rgba(18,17,16,.04)}
+.in-item.is-active[data-in="3"]{border-color:rgba(217,56,72,.38);box-shadow:0 14px 30px rgba(217,56,72,.10), 0 2px 6px rgba(18,17,16,.04)}
+.in-item.is-active[data-in="4"]{border-color:rgba(79,70,229,.38);box-shadow:0 14px 30px rgba(79,70,229,.10), 0 2px 6px rgba(18,17,16,.04)}
+.in-item.is-active[data-in="5"]{border-color:rgba(0,136,204,.40);box-shadow:0 14px 30px rgba(0,136,204,.11), 0 2px 6px rgba(18,17,16,.04)}
 
+.in-num{
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  font:800 13.5px/1 'Montserrat',sans-serif;
+  letter-spacing:.03em;
+  font-variant-numeric:tabular-nums;
+  background:rgba(18,17,16,.055);
+  color:var(--ink-2);
+  transition:background .22s ease, color .22s ease, transform .22s var(--ease);
+}
+.in-item.is-active .in-num{color:#fff;transform:scale(1.04)}
+.in-item.is-active[data-in="0"] .in-num{background:#FF4D00}
+.in-item.is-active[data-in="1"] .in-num{background:#0047FF}
+.in-item.is-active[data-in="2"] .in-num{background:#0F8A4B}
+.in-item.is-active[data-in="3"] .in-num{background:#D93848}
+.in-item.is-active[data-in="4"] .in-num{background:#4F46E5}
+.in-item.is-active[data-in="5"] .in-num{background:#0088CC}
+
+.in-item-tx{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.in-item-tx b{
+  display:block;
+  font:800 clamp(14px, 1vw, 16px)/1.22 'Montserrat',sans-serif;
+  color:var(--ink);
+}
+.in-item-tx span{
+  display:block;
+  font-size:clamp(12px, 0.85vw, 13.5px);
+  line-height:1.35;
+  color:var(--muted);
+}
+
+.in-arr{
+  width:30px;
+  height:30px;
+  border-radius:999px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  font:700 14px/1 'Inter',sans-serif;
+  color:var(--muted);
+  background:rgba(18,17,16,.045);
+  transition:background .22s ease, color .22s ease, transform .22s var(--ease);
+}
+.in-item.is-active .in-arr{color:#fff;transform:translateX(2px)}
+.in-item.is-active[data-in="0"] .in-arr{background:#FF4D00}
+.in-item.is-active[data-in="1"] .in-arr{background:#0047FF}
+.in-item.is-active[data-in="2"] .in-arr{background:#0F8A4B}
+.in-item.is-active[data-in="3"] .in-arr{background:#D93848}
+.in-item.is-active[data-in="4"] .in-arr{background:#4F46E5}
+.in-item.is-active[data-in="5"] .in-arr{background:#0088CC}
+
+/* RIGHT: Contrasting Light Studio Stage matching Block 2 (.sc-stage) */
 .in-stage{
-  background:var(--surface);
-  border:1px solid rgba(18,17,16,.11);
-  border-radius:var(--r-lg);
-  box-shadow:var(--sh-3);
-  padding:28px 30px;
-  display:flex;flex-direction:column;justify-content:center;
+  position:relative;
+  border-radius:22px;
+  padding:18px 20px 16px;
+  border:1.5px solid rgba(255,77,0,.22);
+  background:linear-gradient(135deg, #FFF1E7 0%, #FDE3D1 100%);
+  box-shadow:0 22px 50px rgba(18,17,16,.08), 0 2px 8px rgba(18,17,16,.04);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  transition:background .36s var(--ease), border-color .36s var(--ease);
 }
-.in-pane{display:none;flex-direction:column;gap:16px;animation:panelIn .35s var(--ease)}
+.in-stage::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(680px 280px at 84% 8%, rgba(255,255,255,.72), transparent 68%);
+  pointer-events:none;
+}
+.in-stage[data-theme="0"]{background:linear-gradient(135deg, #FFF1E7 0%, #FDE2CE 100%);border-color:rgba(255,77,0,.24)}
+.in-stage[data-theme="1"]{background:linear-gradient(135deg, #E5F0FF 0%, #D0E3FF 100%);border-color:rgba(0,71,255,.24)}
+.in-stage[data-theme="2"]{background:linear-gradient(135deg, #E5F7EE 0%, #CEEFDF 100%);border-color:rgba(15,138,75,.24)}
+.in-stage[data-theme="3"]{background:linear-gradient(135deg, #FFECEE 0%, #FAD7DC 100%);border-color:rgba(217,56,72,.24)}
+.in-stage[data-theme="4"]{background:linear-gradient(135deg, #ECEBFF 0%, #DCD9FF 100%);border-color:rgba(79,70,229,.24)}
+.in-stage[data-theme="5"]{background:linear-gradient(135deg, #E2F4FF 0%, #C9E8FD 100%);border-color:rgba(0,136,204,.26)}
+
+.in-pane{
+  position:relative;
+  z-index:1;
+  display:none;
+  flex-direction:column;
+  gap:14px;
+  flex:1;
+  animation:panelIn .32s var(--ease);
+}
 .in-pane.is-active{display:flex}
-.in-pane-top{display:flex;align-items:center;gap:10px}
-.in-pane-tag{
+
+/* Crisp Studio Window inside Stage */
+.in-win{
+  flex:1;
+  background:#FFFFFF;
+  border:1px solid rgba(18,17,16,.10);
+  border-radius:16px;
+  box-shadow:0 16px 36px rgba(18,17,16,.09), 0 2px 6px rgba(18,17,16,.04);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+.in-win-chrome{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:10px 16px;
+  background:#FBF9F6;
+  border-bottom:1px solid rgba(18,17,16,.08);
+}
+.in-win-left{display:flex;align-items:center;gap:10px;min-width:0}
+.in-win-dots{display:flex;gap:5px;flex-shrink:0}
+.in-win-dots i{width:8.5px;height:8.5px;border-radius:50%;display:block}
+.in-win-dots i:nth-child(1){background:#FF5F56}
+.in-win-dots i:nth-child(2){background:#FFBD2E}
+.in-win-dots i:nth-child(3){background:#27C93F}
+.in-win-title{
   font:700 12.5px/1 'Montserrat',sans-serif;
-  color:var(--or);
-  background:var(--or-soft);
-  padding:6px 11px;border-radius:8px;
+  color:var(--ink-2);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
 }
-.in-pane h3{font:900 clamp(21px,1.8vw,27px)/1.15 'Montserrat',sans-serif}
-.in-pane p{margin:0;font-size:15px;line-height:1.55;color:var(--ink-2)}
-.in-vis{
-  padding:16px 18px;border-radius:14px;background:var(--bg);border:1px solid var(--line);
+.in-win-meta{
+  font:700 12px/1 'Montserrat',sans-serif;
+  color:var(--muted);
+  white-space:nowrap;
 }
-.in-cal{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-top:10px}
-.in-cal i{
-  height:24px;border-radius:6px;background:var(--surface);border:1px solid var(--line);
-  display:flex;align-items:center;justify-content:center;font:700 10.5px/1 'Montserrat',sans-serif;font-style:normal;color:var(--or);
+.in-win-body{
+  flex:1;
+  padding:clamp(18px, 1.8vw, 26px) clamp(20px, 2vw, 28px);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:16px;
 }
-.in-cal i.is-or{background:var(--or);border-color:var(--or);color:#fff}
-.in-cal i.is-bl{background:var(--bl);border-color:var(--bl);color:#fff}
-.in-chk-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.in-chk-list li{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--ink)}
-.in-chk-list li::before{
-  content:"✓";width:20px;height:20px;border-radius:6px;flex-shrink:0;
-  background:var(--ok-soft);color:var(--ok);font:800 12px/20px 'Montserrat',sans-serif;text-align:center;
+.in-win-hd h3{
+  font:900 clamp(22px, 1.85vw, 30px)/1.12 'Montserrat',sans-serif;
+  letter-spacing:-.025em;
+  color:var(--ink);
+  margin:0 0 8px;
 }
-.in-days7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin-top:10px}
-.in-days7 span{
-  padding:10px 4px;border-radius:9px;background:var(--surface);border:1px solid var(--line);
-  text-align:center;font:800 12px/1.2 'Montserrat',sans-serif;
+.in-win-hd p{
+  margin:0;
+  font-size:clamp(14px, 0.96vw, 15.8px);
+  line-height:1.52;
+  color:var(--ink-2);
+  max-width:780px;
 }
-.in-days7 span em{display:block;font-style:normal;color:var(--ok);margin-top:4px;font-size:13px}
+
+/* Editorial bottom strip inside Stage (zero boxes, clean dividers) */
+.in-strip{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:0;
+  padding:6px 4px 0;
+}
+.in-strip-item{padding:0 14px}
+.in-strip-item:first-child{padding-left:4px}
+.in-strip-item:last-child{padding-right:4px}
+.in-strip-item + .in-strip-item{border-left:1px solid rgba(18,17,16,.13)}
+.in-strip-item b{
+  display:block;
+  font:800 13.5px/1.24 'Montserrat',sans-serif;
+  color:var(--ink);
+  margin-bottom:3px;
+}
+.in-strip-item span{
+  display:block;
+  font-size:12.5px;
+  line-height:1.38;
+  color:var(--ink-2);
+}
+
+/* TAB 01: Interactive 30-day content plan */
+.in-cal-box{
+  padding:16px 18px;
+  border-radius:14px;
+  background:#FAF7F2;
+  border:1px solid rgba(18,17,16,.08);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.in-cal-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.in-cal-top b{font:800 14px/1.2 'Montserrat',sans-serif;color:var(--ink)}
+.in-cal-leg{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.in-leg-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:5px 10px;
+  border-radius:8px;
+  background:#FFFFFF;
+  border:1px solid rgba(18,17,16,.10);
+  font:700 11.5px/1 'Montserrat',sans-serif;
+  color:var(--ink-2);
+  transition:border-color .18s, background .18s, color .18s, transform .18s;
+}
+.in-leg-btn:hover{border-color:rgba(18,17,16,.24);transform:translateY(-1px)}
+.in-leg-btn.is-on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.in-leg-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.in-cal{
+  display:grid;
+  grid-template-columns:repeat(10, minmax(0, 1fr));
+  gap:7px;
+}
+.in-day{
+  padding:8px 4px 7px;
+  border-radius:10px;
+  background:#FFFFFF;
+  border:1px solid rgba(18,17,16,.09);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  transition:transform .18s var(--ease), opacity .2s ease, box-shadow .18s ease;
+}
+.in-day:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(18,17,16,.08)}
+.in-day b{font:800 13px/1 'Montserrat',sans-serif;color:var(--ink)}
+.in-day span{font:600 9.5px/1 'Inter',sans-serif;color:var(--muted);letter-spacing:-.01em}
+.in-day.t-exp{background:#FF4D00;border-color:#FF4D00}
+.in-day.t-exp b,.in-day.t-exp span{color:#fff}
+.in-day.t-warm{background:#0047FF;border-color:#0047FF}
+.in-day.t-warm b,.in-day.t-warm span{color:#fff}
+.in-day.t-case{background:#EEF3FF;border-color:rgba(0,71,255,.26)}
+.in-day.t-case b{color:#0047FF}
+.in-day.t-case span{color:#2E54C8}
+.in-day.t-rub{background:#FFF4EE;border-color:rgba(255,77,0,.24)}
+.in-day.t-rub b{color:#D94100}
+.in-day.t-rub span{color:#A8461E}
+.in-cal.is-filtered .in-day{opacity:.22;transform:scale(.96)}
+.in-cal.is-filtered .in-day.is-match{opacity:1;transform:none;box-shadow:0 6px 16px rgba(18,17,16,.11)}
+
+/* TAB 02: 72h Launch + 7/0 Rhythm */
+.in-rhy-wrap{display:flex;flex-direction:column;gap:14px}
+.in-steps3{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:10px}
+.in-step{
+  padding:13px 14px;
+  border-radius:13px;
+  background:#F4F8FF;
+  border:1px solid rgba(0,71,255,.15);
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.in-step-k{font:800 11px/1 'Montserrat',sans-serif;color:#0047FF;letter-spacing:.02em}
+.in-step b{font:800 13.5px/1.22 'Montserrat',sans-serif;color:var(--ink)}
+.in-step span{font-size:12px;line-height:1.38;color:var(--ink-2)}
+.in-days7{display:grid;grid-template-columns:repeat(7, minmax(0, 1fr));gap:8px}
+.in-d7{
+  padding:11px 6px 10px;
+  border-radius:12px;
+  background:#FAF7F2;
+  border:1px solid rgba(18,17,16,.09);
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+}
+.in-d7.is-wknd{background:#EEF5FF;border-color:rgba(0,71,255,.22)}
+.in-d7 b{font:800 13px/1 'Montserrat',sans-serif;color:var(--ink)}
+.in-d7 small{font:600 10.5px/1 'Inter',sans-serif;color:var(--muted)}
+.in-d7 em{
+  width:22px;height:22px;border-radius:50%;
+  background:var(--ok-soft);color:var(--ok);
+  font:800 12px/22px 'Montserrat',sans-serif;font-style:normal;
+}
+
+/* TAB 03: Pre-publish Legal Protocol (38-FZ / 152-FZ / 168-FZ / erid) */
+.in-legal{
+  border-radius:14px;
+  background:#F6FBF8;
+  border:1px solid rgba(15,138,75,.18);
+  overflow:hidden;
+}
+.in-legal-row{
+  display:grid;
+  grid-template-columns:112px minmax(0, 1fr) auto;
+  align-items:center;
+  gap:12px;
+  padding:8px 14px;
+  border-bottom:1px solid rgba(15,138,75,.10);
+}
+.in-legal-row:last-of-type{border-bottom:0}
+.in-law{
+  font:800 11.5px/1 'Montserrat',sans-serif;
+  color:#0F8A4B;
+  background:rgba(15,138,75,.10);
+  padding:6px 9px;
+  border-radius:8px;
+  text-align:center;
+}
+.in-legal-tx{font-size:13.2px;line-height:1.35;color:var(--ink)}
+.in-legal-ok{
+  font:800 12px/1 'Montserrat',sans-serif;
+  color:#0F8A4B;
+  white-space:nowrap;
+}
+.in-legal-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:8.5px 14px;
+  background:#E8F6EE;
+  font:700 12.5px/1.2 'Montserrat',sans-serif;
+  color:#0B6B3A;
+}
+
+/* TAB 04: Yandex Search Long-Term SEO Asset */
+.in-seo-wrap{display:flex;flex-direction:column;gap:13px}
+.in-ya-card{
+  padding:15px 17px;
+  border-radius:14px;
+  background:#FAF8F5;
+  border:1px solid rgba(18,17,16,.10);
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+.in-ya-bar{display:flex;align-items:center;gap:9px}
+.in-ya-badge{
+  width:24px;height:24px;border-radius:7px;background:#FC3F1D;color:#fff;
+  font:900 14px/1 'Montserrat',sans-serif;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.in-ya-url{font-size:12.5px;color:var(--muted)}
+.in-ya-url b{color:var(--ink);font-weight:700}
+.in-ya-title{font:800 15.5px/1.28 'Montserrat',sans-serif;color:#0047FF}
+.in-ya-desc{font-size:13px;line-height:1.45;color:var(--ink-2)}
+.in-seo-tl{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:10px}
+.in-seo-pt{
+  padding:12px 13px;
+  border-radius:12px;
+  background:#FFF5F6;
+  border:1px solid rgba(217,56,72,.16);
+}
+.in-seo-pt b{display:block;font:800 13px/1.2 'Montserrat',sans-serif;color:#C22A3A;margin-bottom:3px}
+.in-seo-pt span{display:block;font-size:12px;line-height:1.38;color:var(--ink-2)}
+
+/* TAB 05: Honest Organic First -> Paid Only With Budget */
+.in-stages2{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:12px}
+.in-st-card{
+  padding:16px 18px;
+  border-radius:14px;
+  border:1px solid rgba(18,17,16,.10);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.in-st-card.is-org{background:#F3F2FF;border-color:rgba(79,70,229,.22)}
+.in-st-card.is-ads{background:#FAF7F2;border-color:rgba(18,17,16,.10)}
+.in-st-k{font:800 11.5px/1 'Montserrat',sans-serif;letter-spacing:.02em;color:#4F46E5}
+.in-st-card.is-ads .in-st-k{color:var(--muted)}
+.in-st-card h4{font:800 15.5px/1.22 'Montserrat',sans-serif;color:var(--ink);margin:0}
+.in-st-ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.in-st-ul li{
+  display:flex;align-items:flex-start;gap:8px;
+  font-size:13px;line-height:1.38;color:var(--ink-2);
+}
+.in-st-ul li::before{
+  content:"✓";width:18px;height:18px;border-radius:50%;flex-shrink:0;margin-top:1px;
+  background:rgba(79,70,229,.12);color:#4F46E5;
+  font:800 11px/18px 'Montserrat',sans-serif;text-align:center;
+}
+.in-st-card.is-ads .in-st-ul li::before{background:rgba(18,17,16,.08);color:var(--ink-2)}
+
+/* TAB 06: Friday Chat Report Preview */
+.in-chat{
+  padding:16px 18px;
+  border-radius:14px;
+  background:#EEF7FD;
+  border:1px solid rgba(0,136,204,.20);
+  display:flex;
+  flex-direction:column;
+  gap:11px;
+}
+.in-chat-hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.in-chat-who{display:flex;align-items:center;gap:9px}
+.in-chat-av{
+  width:32px;height:32px;border-radius:10px;background:#0088CC;color:#fff;
+  font:900 13px/1 'Montserrat',sans-serif;display:inline-flex;align-items:center;justify-content:center;
+}
+.in-chat-who b{display:block;font:800 13.5px/1.15 'Montserrat',sans-serif;color:var(--ink)}
+.in-chat-who span{display:block;font-size:11.5px;color:var(--muted)}
+.in-chat-time{font:700 12px/1 'Montserrat',sans-serif;color:#0077B3}
+.in-chat-grid{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:8px}
+.in-chat-link{
+  padding:10px 12px;
+  border-radius:11px;
+  background:#FFFFFF;
+  border:1px solid rgba(0,136,204,.16);
+}
+.in-chat-link b{display:block;font:800 13px/1.2 'Montserrat',sans-serif;color:#0077B3}
+.in-chat-link span{display:block;margin-top:3px;font-size:12px;color:var(--ink-2)}
+.in-chat-foot{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  padding-top:9px;border-top:1px solid rgba(0,136,204,.14);
+  font-size:12.8px;color:var(--ink);
+}
+.in-chat-foot b{color:#0077B3}
+
+/* Wide desktop boost for Block 3 (1920x960) */
+@media (min-width:1680px) and (min-height:860px){
+  #inside{padding:clamp(26px, 3.2vh, 42px) 0}
+  .in-hd{padding-bottom:20px;margin-bottom:24px}
+  .in-item{padding:16px 18px;gap:16px}
+  .in-num{width:46px;height:46px;font-size:14.5px}
+  .in-item-tx b{font-size:16.5px}
+  .in-item-tx span{font-size:13.8px}
+  .in-stage{padding:22px 24px 18px}
+  .in-win-body{padding:24px 28px;gap:18px}
+  .in-win-hd h3{font-size:31px}
+  .in-win-hd p{font-size:16px}
+  .in-day{padding:10px 4px 9px}
+  .in-day b{font-size:14px}
+  .in-day span{font-size:10.5px}
+  .in-strip-item b{font-size:14.5px}
+  .in-strip-item span{font-size:13.5px}
+}
+
+/* Laptop compact height tuning for Block 3 (1536x740): 1 full screen without clipping */
+@media (max-height:790px) and (min-width:1041px){
+  #inside{padding:14px 0 16px}
+  .in-hd{padding-bottom:12px;margin-bottom:13px}
+  .in-h2{font-size:clamp(25px, 2.2vw, 34px)}
+  .in-lead{margin-top:6px;font-size:13.5px}
+  .in-ed-num{font-size:29px}
+  .in-ed-copy b{font-size:13px}
+  .in-ed-copy span{font-size:12px}
+  .in-list{gap:7px}
+  .in-item{padding:9.5px 13px;gap:11px;border-radius:13px}
+  .in-num{width:34px;height:34px;border-radius:10px;font-size:12px}
+  .in-item-tx b{font-size:13.5px}
+  .in-item-tx span{font-size:11.5px}
+  .in-arr{width:26px;height:26px;font-size:12.5px}
+  .in-stage{padding:13px 15px 11px}
+  .in-pane{gap:10px}
+  .in-win-chrome{padding:7px 13px}
+  .in-win-body{padding:13px 17px;gap:10px}
+  .in-win-hd h3{font-size:21px;margin-bottom:5px}
+  .in-win-hd p{font-size:13.2px;line-height:1.42}
+  .in-cal-box{padding:11px 13px;gap:8px}
+  .in-day{padding:5.5px 3px 5px}
+  .in-day b{font-size:11.5px}
+  .in-day span{font-size:8.8px}
+  .in-step{padding:9px 11px}
+  .in-d7{padding:7px 4px}
+  .in-legal-row{padding:7px 12px}
+  .in-strip{padding:4px 2px 0}
+  .in-strip-item b{font-size:12.5px}
+  .in-strip-item span{font-size:11.5px}
+}
+
+/* Tablet & Mobile (390px) for Block 3 */
+@media (max-width:1040px){
+  .in-hd{grid-template-columns:1fr;gap:14px;align-items:start}
+  .in-ed-stat{justify-content:flex-start}
+  .in-grid{grid-template-columns:1fr;gap:18px}
+  .in-strip{grid-template-columns:1fr;gap:10px;padding:8px 4px 2px}
+  .in-strip-item{padding:0}
+  .in-strip-item + .in-strip-item{border-left:0;border-top:1px solid rgba(18,17,16,.11);padding-top:10px}
+}
+@media (max-width:640px){
+  .in-ed-stat{flex-wrap:wrap;gap:10px}
+  .in-ed-slash{display:none}
+  .in-arr{display:none}
+  .in-item{padding:12px 13px;gap:11px}
+  .in-stage{padding:12px}
+  .in-win-chrome{flex-wrap:wrap;gap:6px}
+  .in-win-body{padding:15px 14px;gap:12px}
+  .in-cal{grid-template-columns:repeat(5, minmax(0, 1fr));gap:5px}
+  .in-steps3,.in-seo-tl,.in-stages2,.in-chat-grid{grid-template-columns:1fr}
+  .in-days7{grid-template-columns:repeat(4, minmax(0, 1fr))}
+  .in-legal-row{grid-template-columns:1fr;gap:6px;align-items:start}
+  .in-law{justify-self:start}
+}
 
 /* ==========================================================================
    SCREEN 4 · COMPARE (CLEAN MULTI-LAYER COMPARISON TABLE)
@@ -3604,8 +4183,8 @@ img{display:block;max-width:100%}
 
 /* v14 final: ensure VK subtitle fits 100% on 1 line with zero ellipsis at 1440px & 1920px */
 .ch-tile[data-pl="vk"] .ch-txt span{font-size:9.5px;letter-spacing:-.018em}
-@media (min-width:1680px) and (min-height:940px){
-  .ch-tile[data-pl="vk"] .ch-txt span{font-size:10.8px;letter-spacing:-.015em}
+@media (min-width:1680px) and (min-height:860px){
+  .ch-tile[data-pl="vk"] .ch-txt span{font-size:11.2px;letter-spacing:-.015em}
 }
 </style>
 <script type="application/ld+json">
@@ -4376,119 +4955,325 @@ img{display:block;max-width:100%}
      ====================================================================== -->
 <section class="scr" id="inside">
   <div class="wrap">
-    <div class="sec-hd rv">
+    <div class="in-hd rv">
       <div>
-        <h2 class="h2">Что входит в ведение <span class="hl">соцсетей под ключ</span></h2>
+        <h2 class="in-h2">Что входит в ведение <span class="hl">соцсетей под ключ</span></h2>
+        <p class="in-lead">Закрываем главные боли бизнеса в маркетинге: без слива бюджета, пропадающих подрядчиков и рисков штрафов.</p>
       </div>
-      <p class="sub">Закрываем главные боли бизнеса в маркетинге: без слива бюджета, пропадающих подрядчиков и рисков штрафов.</p>
+      <div class="in-ed-stat">
+        <div class="in-ed-num-wrap">
+          <span class="in-ed-num">6 опор</span>
+          <svg class="in-ed-stroke" viewBox="0 0 180 12" fill="none" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M2 8.5C46 3.2 128 2.4 178 7.5" stroke="#FF4D00" stroke-width="4.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <svg class="in-ed-slash" viewBox="0 0 14 44" fill="none" aria-hidden="true">
+          <line x1="12" y1="2" x2="2" y2="42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        <div class="in-ed-copy">
+          <b>Процесс закреплён в договоре</b>
+          <span>График 7/0, запуск за 72 часа, проверка по 38-ФЗ и отчёт каждую пятницу</span>
+        </div>
+      </div>
     </div>
 
     <div class="in-grid rv rv-d1">
       <div class="in-list" id="inList">
         <button class="in-item is-active" type="button" data-in="0">
-          <span class="k-idx">01</span>
-          <span class="in-item-tx"><b>Никакого слива бюджета «в трубу»</b><span>Система выходов вместо хаоса</span></span>
+          <span class="in-num">01</span>
+          <span class="in-item-tx"><b>Никакого слива бюджета «в трубу»</b><span>Система выходов на 30 дней вместо хаоса</span></span>
+          <span class="in-arr" aria-hidden="true">→</span>
         </button>
         <button class="in-item" type="button" data-in="1">
-          <span class="k-idx">02</span>
-          <span class="in-item-tx"><b>Без пропаданий, отпусков и больничных</b><span>Ритм 7/0, запуск за 72 часа</span></span>
+          <span class="in-num">02</span>
+          <span class="in-item-tx"><b>Без пропаданий, отпусков и больничных</b><span>Ритм 7/0 каждый день, старт за 72 часа</span></span>
+          <span class="in-arr" aria-hidden="true">→</span>
         </button>
         <button class="in-item" type="button" data-in="2">
-          <span class="k-idx">03</span>
-          <span class="in-item-tx"><b>Защита от штрафов по 38-ФЗ и маркировке</b><span>Проверка каждого текста до выхода</span></span>
+          <span class="in-num">03</span>
+          <span class="in-item-tx"><b>Защита от штрафов по 38-ФЗ и маркировке</b><span>Проверка каждого текста и акции до выхода</span></span>
+          <span class="in-arr" aria-hidden="true">→</span>
         </button>
         <button class="in-item" type="button" data-in="3">
-          <span class="k-idx">04</span>
-          <span class="in-item-tx"><b>Статьи в Дзене и VC.ru на годы вперёд</b><span>Долгосрочный актив в поиске</span></span>
+          <span class="in-num">04</span>
+          <span class="in-item-tx"><b>Статьи в Дзене и VC.ru на годы вперёд</b><span>Долгосрочный актив в поиске Яндекса</span></span>
+          <span class="in-arr" aria-hidden="true">→</span>
         </button>
         <button class="in-item" type="button" data-in="4">
-          <span class="k-idx">05</span>
-          <span class="in-item-tx"><b>Честная позиция по платной рекламе</b><span>Сначала органика, Директ при бюджете</span></span>
+          <span class="in-num">05</span>
+          <span class="in-item-tx"><b>Честная позиция по платной рекламе</b><span>Сначала бесплатная органика, Директ при бюджете</span></span>
+          <span class="in-arr" aria-hidden="true">→</span>
         </button>
         <button class="in-item" type="button" data-in="5">
-          <span class="k-idx">06</span>
-          <span class="in-item-tx"><b>Понятный отчёт со ссылками раз в неделю</b><span>Каждую пятницу письменно в чат</span></span>
+          <span class="in-num">06</span>
+          <span class="in-item-tx"><b>Понятный отчёт со ссылками раз в неделю</b><span>Каждую пятницу письменно в ваш рабочий чат</span></span>
+          <span class="in-arr" aria-hidden="true">→</span>
         </button>
       </div>
 
-      <div class="in-stage">
+      <div class="in-stage" id="inStage" data-theme="0">
+        <!-- PANE 01 -->
         <div class="in-pane is-active" data-in="0">
-          <div class="in-pane-top"><span class="k-idx is-accent">01</span><span class="in-pane-tag">Система вместо хаоса</span></div>
-          <h3>Никакого слива бюджета «в трубу»</h3>
-          <p>Бизнес часто тратит деньги на разрозненные посты без понимания, зачем нужен прогрев, экспертные статьи и регулярная лента. Мы выстраиваем понятную систему на 30 дней вперёд, где каждый выход работает на доверие и запись.</p>
-          <div class="in-vis">
-            <b style="font:800 13px/1.2 Montserrat,sans-serif">План выходов на 30 дней вперёд</b>
-            <div class="in-cal">
-              <i class="is-or">1</i><i>2</i><i class="is-bl">3</i><i>4</i><i class="is-or">5</i><i>6</i><i>7</i><i class="is-bl">8</i><i>9</i><i class="is-or">10</i>
-              <i>11</i><i class="is-bl">12</i><i>13</i><i class="is-or">14</i><i>15</i><i>16</i><i class="is-bl">17</i><i>18</i><i class="is-or">19</i><i>20</i>
-              <i class="is-bl">21</i><i>22</i><i class="is-or">23</i><i>24</i><i>25</i><i class="is-bl">26</i><i>27</i><i class="is-or">28</i><i>29</i><i class="is-bl">30</i>
+          <div class="in-win">
+            <div class="in-win-chrome">
+              <div class="in-win-left">
+                <span class="in-win-dots"><i></i><i></i><i></i></span>
+                <span class="in-win-title">План публикаций на 30 дней · Система вместо хаоса</span>
+              </div>
+              <span class="in-win-meta">01 / 06</span>
             </div>
+            <div class="in-win-body">
+              <div class="in-win-hd">
+                <h3>Никакого слива бюджета «в трубу»</h3>
+                <p>Бизнес часто тратит деньги на разрозненные посты без понимания, зачем нужен прогрев, экспертные статьи и регулярная лента. Мы выстраиваем понятную систему на 30 дней вперёд, где каждый выход работает на доверие и запись.</p>
+              </div>
+              <div class="in-cal-box">
+                <div class="in-cal-top">
+                  <b>Интерактивная сетка выходов на 30 дней</b>
+                  <div class="in-cal-leg" id="inCalLeg">
+                    <button class="in-leg-btn is-on" type="button" data-filter="all">Все 30</button>
+                    <button class="in-leg-btn" type="button" data-filter="exp"><i class="in-leg-dot" style="background:#FF4D00"></i>Экспертный</button>
+                    <button class="in-leg-btn" type="button" data-filter="warm"><i class="in-leg-dot" style="background:#0047FF"></i>Прогрев</button>
+                    <button class="in-leg-btn" type="button" data-filter="case"><i class="in-leg-dot" style="background:#4C78F0"></i>Разбор / кейс</button>
+                    <button class="in-leg-btn" type="button" data-filter="rub"><i class="in-leg-dot" style="background:#E07A48"></i>Рубрика</button>
+                  </div>
+                </div>
+                <div class="in-cal" id="inCalGrid">
+                <div class="in-day t-exp" data-type="exp"><b>1</b><span>Эксперт</span></div>
+                <div class="in-day t-rub" data-type="rub"><b>2</b><span>Рубрика</span></div>
+                <div class="in-day t-warm" data-type="warm"><b>3</b><span>Прогрев</span></div>
+                <div class="in-day t-case" data-type="case"><b>4</b><span>Разбор</span></div>
+                <div class="in-day t-exp" data-type="exp"><b>5</b><span>Эксперт</span></div>
+                <div class="in-day t-rub" data-type="rub"><b>6</b><span>Ответы</span></div>
+                <div class="in-day t-warm" data-type="warm"><b>7</b><span>Прогрев</span></div>
+                <div class="in-day t-case" data-type="case"><b>8</b><span>Кейс</span></div>
+                <div class="in-day t-rub" data-type="rub"><b>9</b><span>Рубрика</span></div>
+                <div class="in-day t-exp" data-type="exp"><b>10</b><span>Статья</span></div>
+                <div class="in-day t-exp" data-type="exp"><b>11</b><span>Эксперт</span></div>
+                <div class="in-day t-rub" data-type="rub"><b>12</b><span>Рубрика</span></div>
+                <div class="in-day t-warm" data-type="warm"><b>13</b><span>Прогрев</span></div>
+                <div class="in-day t-case" data-type="case"><b>14</b><span>Разбор</span></div>
+                <div class="in-day t-exp" data-type="exp"><b>15</b><span>Эксперт</span></div>
+                <div class="in-day t-rub" data-type="rub"><b>16</b><span>Ответы</span></div>
+                <div class="in-day t-warm" data-type="warm"><b>17</b><span>Прогрев</span></div>
+                <div class="in-day t-case" data-type="case"><b>18</b><span>Кейс</span></div>
+                <div class="in-day t-rub" data-type="rub"><b>19</b><span>Рубрика</span></div>
+                <div class="in-day t-exp" data-type="exp"><b>20</b><span>Статья</span></div>
+                <div class="in-day t-exp" data-type="exp"><b>21</b><span>Эксперт</span></div>
+                <div class="in-day t-rub" data-type="rub"><b>22</b><span>Рубрика</span></div>
+                <div class="in-day t-warm" data-type="warm"><b>23</b><span>Прогрев</span></div>
+                <div class="in-day t-case" data-type="case"><b>24</b><span>Разбор</span></div>
+                <div class="in-day t-exp" data-type="exp"><b>25</b><span>Эксперт</span></div>
+                <div class="in-day t-rub" data-type="rub"><b>26</b><span>Ответы</span></div>
+                <div class="in-day t-warm" data-type="warm"><b>27</b><span>Прогрев</span></div>
+                <div class="in-day t-case" data-type="case"><b>28</b><span>Кейс</span></div>
+                <div class="in-day t-rub" data-type="rub"><b>29</b><span>Рубрика</span></div>
+                <div class="in-day t-exp" data-type="exp"><b>30</b><span>Статья</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="in-strip">
+            <div class="in-strip-item"><b>Чёткий баланс рубрик</b><span>Экспертиза, ответы на вопросы, кейсы и мягкие касания к записи</span></div>
+            <div class="in-strip-item"><b>Видно на месяц вперёд</b><span>Все темы и даты выходов согласованы заранее без авралов</span></div>
+            <div class="in-strip-item"><b>Под каждую площадку</b><span>Тексты и визуал адаптированы под формат конкретной соцсети</span></div>
           </div>
         </div>
 
+        <!-- PANE 02 -->
         <div class="in-pane" data-in="1">
-          <div class="in-pane-top"><span class="k-idx is-accent">02</span><span class="in-pane-tag">Ритм 7/0 и старт за 72 часа</span></div>
-          <h3>Без пропаданий, отпусков и больничных</h3>
-          <p>Публикации выходят каждый день без оправданий «не успел» или «заболел». За первые 72 часа приводим в порядок профили, сообщество и канал ВКонтакте, витрину, обложки и ссылки, запускаем регулярную ленту и работу с сообщениями в будни, выходные и праздники.</p>
-          <div class="in-vis">
-            <b style="font:800 13px/1.2 Montserrat,sans-serif">Неделя в ритме 7/0 без единого пропуска</b>
-            <div class="in-days7">
-              <span>Пн<em>✓</em></span><span>Вт<em>✓</em></span><span>Ср<em>✓</em></span><span>Чт<em>✓</em></span><span>Пт<em>✓</em></span><span>Сб<em>✓</em></span><span>Вс<em>✓</em></span>
+          <div class="in-win">
+            <div class="in-win-chrome">
+              <div class="in-win-left">
+                <span class="in-win-dots"><i></i><i></i><i></i></span>
+                <span class="in-win-title">График запуска и ежедневный ритм 7/0</span>
+              </div>
+              <span class="in-win-meta">02 / 06</span>
+            </div>
+            <div class="in-win-body">
+              <div class="in-win-hd">
+                <h3>Без пропаданий, отпусков и больничных</h3>
+                <p>Публикации выходят каждый день без оправданий «не успел» или «заболел». За первые 72 часа приводим в порядок профили, сообщество и канал ВКонтакте, витрину, обложки и ссылки, запускаем регулярную ленту и работу с сообщениями в будни, выходные и праздники.</p>
+              </div>
+              <div class="in-rhy-wrap">
+                <div class="in-steps3">
+                  <div class="in-step"><span class="in-step-k">ДЕНЬ 1 · 0-24 Ч</span><b>Аудит и упаковка</b><span>Собираем вводные, оформляем шапки, витрину и ссылки</span></div>
+                  <div class="in-step"><span class="in-step-k">ДЕНЬ 2 · 24-48 Ч</span><b>Контент-план и визуал</b><span>Готовим сетку на 30 дней, первые тексты и фирменные карточки</span></div>
+                  <div class="in-step"><span class="in-step-k">ДЕНЬ 3 · 48-72 Ч</span><b>Выход в ритм 7/0</b><span>Публикуем стартовую серию и включаем ежедневный график</span></div>
+                </div>
+                <div class="in-days7">
+                  <div class="in-d7"><b>Пн</b><small>10:00</small><em>✓</em></div>
+                  <div class="in-d7"><b>Вт</b><small>12:00</small><em>✓</em></div>
+                  <div class="in-d7"><b>Ср</b><small>10:00</small><em>✓</em></div>
+                  <div class="in-d7"><b>Чт</b><small>14:00</small><em>✓</em></div>
+                  <div class="in-d7"><b>Пт</b><small>11:00</small><em>✓</em></div>
+                  <div class="in-d7 is-wknd"><b>Сб</b><small>12:00</small><em>✓</em></div>
+                  <div class="in-d7 is-wknd"><b>Вс</b><small>13:00</small><em>✓</em></div>
+                </div>
+              </div>
             </div>
           </div>
+          <div class="in-strip">
+            <div class="in-strip-item"><b>Старт за 72 часа</b><span>Быстрый вход в работу без недельных созвонов и раскачки</span></div>
+            <div class="in-strip-item"><b>Выходные и праздники</b><span>Лента не замирает в субботу, воскресенье и майские дни</span></div>
+            <div class="in-strip-item"><b>Командная подстраховка</b><span>Работа не зависит от настроения и графика одного человека</span></div>
+          </div>
         </div>
 
+        <!-- PANE 03 -->
         <div class="in-pane" data-in="2">
-          <div class="in-pane-top"><span class="k-idx is-accent">03</span><span class="in-pane-tag">Юридическая чистота до выхода</span></div>
-          <h3>Защита от штрафов по 38-ФЗ и маркировке</h3>
-          <p>Каждый пост, карточку и акцию проверяем на спорные формулировки и требования 38-ФЗ, 168-ФЗ и правил маркировки рекламы ещё до публикации, чтобы бизнес не рисковал предписаниями.</p>
-          <div class="in-vis">
-            <ul class="in-chk-list">
-              <li>Нет пустых обещаний охватов, продаж и заявок</li>
-              <li>Нет слов «лучший» и «номер один» без доказательств</li>
-              <li>Условия акций и скидок указаны честно и полно</li>
-              <li>Рекламные материалы помечены по правилам маркировки</li>
-              <li>Соблюдены требования 168-ФЗ к языку для клиентов</li>
-            </ul>
+          <div class="in-win">
+            <div class="in-win-chrome">
+              <div class="in-win-left">
+                <span class="in-win-dots"><i></i><i></i><i></i></span>
+                <span class="in-win-title">Протокол юридической проверки до публикации</span>
+              </div>
+              <span class="in-win-meta">03 / 06</span>
+            </div>
+            <div class="in-win-body">
+              <div class="in-win-hd">
+                <h3>Защита от штрафов по 38-ФЗ и маркировке</h3>
+                <p>Каждый пост, карточку и акцию проверяем на спорные формулировки и требования 38-ФЗ, 152-ФЗ, 168-ФЗ и правил маркировки рекламы ещё до публикации, чтобы бизнес не рисковал предписаниями.</p>
+              </div>
+              <div class="in-legal">
+                <div class="in-legal-row"><span class="in-law">38-ФЗ</span><span class="in-legal-tx">Нет пустых обещаний охватов, продаж, заявок и «гарантированного результата»</span><span class="in-legal-ok">Пройдено ✓</span></div>
+                <div class="in-legal-row"><span class="in-law">38-ФЗ · ст. 5</span><span class="in-legal-tx">Нет слов «лучший», «номер один» и превосходных степеней без доказательств</span><span class="in-legal-ok">Пройдено ✓</span></div>
+                <div class="in-legal-row"><span class="in-law">Акции</span><span class="in-legal-tx">Сроки, ограничения и условия скидок указаны честно и полностью</span><span class="in-legal-ok">Пройдено ✓</span></div>
+                <div class="in-legal-row"><span class="in-law">erid · ОРД</span><span class="in-legal-tx">Рекламные интеграции и посевы промаркированы по действующим правилам</span><span class="in-legal-ok">Пройдено ✓</span></div>
+                <div class="in-legal-row"><span class="in-law">152 / 168-ФЗ</span><span class="in-legal-tx">Соблюдены требования к данным клиентов и русскому языку в материалах</span><span class="in-legal-ok">Пройдено ✓</span></div>
+                <div class="in-legal-foot"><span>Статус публикации: Допущена к выходу в ленту</span><span>5 из 5 проверок</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="in-strip">
+            <div class="in-strip-item"><b>Проверка до выхода</b><span>Спорные слова убираем на этапе редактуры, а не после претензий</span></div>
+            <div class="in-strip-item"><b>Спокойствие владельца</b><span>Не нужно самостоятельно следить за правками в законе о рекламе</span></div>
+            <div class="in-strip-item"><b>Чистые формулировки</b><span>Тексты звучат убедительно и по делу, без дешёвых обещаний</span></div>
           </div>
         </div>
 
+        <!-- PANE 04 -->
         <div class="in-pane" data-in="3">
-          <div class="in-pane-top"><span class="k-idx is-accent">04</span><span class="in-pane-tag">Долгосрочный актив в поиске</span></div>
-          <h3>Статьи в Дзене и VC.ru на годы вперёд</h3>
-          <p>Полноценные статьи с фирменными иллюстрациями, понятной структурой и ссылками на ваш сайт индексируются Яндексом и продолжают приводить целевых читателей месяцами без дополнительной оплаты за клики.</p>
-          <div class="in-vis">
-            <ul class="in-chk-list">
-              <li>Подбор реальных поисковых вопросов ваших клиентов</li>
-              <li>Брендированные иллюстрации в едином стиле компании</li>
-              <li>Аккуратные ссылки на сайт, карточки и мессенджеры</li>
-            </ul>
+          <div class="in-win">
+            <div class="in-win-chrome">
+              <div class="in-win-left">
+                <span class="in-win-dots"><i></i><i></i><i></i></span>
+                <span class="in-win-title">Поисковый актив · Дзен и VC.ru в выдаче Яндекса</span>
+              </div>
+              <span class="in-win-meta">04 / 06</span>
+            </div>
+            <div class="in-win-body">
+              <div class="in-win-hd">
+                <h3>Статьи в Дзене и VC.ru на годы вперёд</h3>
+                <p>Полноценные статьи с фирменными иллюстрациями, понятной структурой и ссылками на ваш сайт индексируются Яндексом и продолжают приводить целевых читателей месяцами без дополнительной оплаты за клики.</p>
+              </div>
+              <div class="in-seo-wrap">
+                <div class="in-ya-card">
+                  <div class="in-ya-bar">
+                    <span class="in-ya-badge">Я</span>
+                    <span class="in-ya-url"><b>dzen.ru</b> › ваш-бренд › razbor-uslugi · Индексируется в поиске</span>
+                  </div>
+                  <div class="in-ya-title">Как выбрать подрядчика и не переплатить: пошаговый разбор с ценами и примерами</div>
+                  <div class="in-ya-desc">Подробный материал с фирменными иллюстрациями, ответами на частые вопросы клиентов и аккуратными ссылками на ваш сайт и мессенджеры.</div>
+                </div>
+                <div class="in-seo-tl">
+                  <div class="in-seo-pt"><b>Неделя 1 · Выход</b><span>Статья попадает в ленту площадки и индекс Яндекса</span></div>
+                  <div class="in-seo-pt"><b>Месяц 3 · Поиск</b><span>Читатели находят разбор по живым вопросам в Яндексе</span></div>
+                  <div class="in-seo-pt"><b>Год 1+ · Актив</b><span>Материал остаётся вашим и работает без оплаты за клики</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="in-strip">
+            <div class="in-strip-item"><b>Реальные вопросы</b><span>Пишем статьи под то, что ваши клиенты ищут перед покупкой</span></div>
+            <div class="in-strip-item"><b>Фирменный визуал</b><span>Обложки и иллюстрации в едином узнаваемом стиле компании</span></div>
+            <div class="in-strip-item"><b>Ссылки на запись</b><span>Ведём читателя на сайт, карточку компании и в мессенджеры</span></div>
           </div>
         </div>
 
+        <!-- PANE 05 -->
         <div class="in-pane" data-in="4">
-          <div class="in-pane-top"><span class="k-idx is-accent">05</span><span class="in-pane-tag">Сначала органика</span></div>
-          <h3>Честная позиция по платной рекламе</h3>
-          <p>Не навязываем траты на рекламу на пустой профиль. Сначала выстраиваем живые площадки и понятную упаковку на бесплатной органике, а Яндекс Директ или посевы подключаем отдельно, когда вы готовы к бюджету.</p>
-          <div class="in-vis">
-            <ul class="in-chk-list">
-              <li>Контент остаётся вашим активом и после окончания месяца</li>
-              <li>Платный трафик запускаем только на упакованные площадки</li>
-              <li>Никаких скрытых комиссий и навязанных рекламных бюджетов</li>
-            </ul>
+          <div class="in-win">
+            <div class="in-win-chrome">
+              <div class="in-win-left">
+                <span class="in-win-dots"><i></i><i></i><i></i></span>
+                <span class="in-win-title">Порядок подключения каналов · Сначала органика</span>
+              </div>
+              <span class="in-win-meta">05 / 06</span>
+            </div>
+            <div class="in-win-body">
+              <div class="in-win-hd">
+                <h3>Честная позиция по платной рекламе</h3>
+                <p>Не навязываем траты на рекламу на пустой профиль. Сначала выстраиваем живые площадки и понятную упаковку на бесплатной органике, а Яндекс Директ или посевы подключаем отдельно, когда вы готовы к бюджету.</p>
+              </div>
+              <div class="in-stages2">
+                <div class="in-st-card is-org">
+                  <span class="in-st-k">ЭТАП 1 · БАЗА НА ОРГАНИКЕ</span>
+                  <h4>Сначала порядок и живые площадки</h4>
+                  <ul class="in-st-ul">
+                    <li>Упаковываем профили, витрину, обложки и понятный оффер</li>
+                    <li>Запускаем ежедневные посты 7/0 и статьи в поиск</li>
+                    <li>Контент остаётся вашим активом и после окончания месяца</li>
+                  </ul>
+                </div>
+                <div class="in-st-card is-ads">
+                  <span class="in-st-k">ЭТАП 2 · ТОЛЬКО ПРИ БЮДЖЕТЕ</span>
+                  <h4>Платная реклама по вашему решению</h4>
+                  <ul class="in-st-ul">
+                    <li>Подключаем Яндекс Директ или посевы на готовые площадки</li>
+                    <li>Любой рекламный бюджет согласуется с вами заранее</li>
+                    <li>Никаких скрытых комиссий и навязанных доплат</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="in-strip">
+            <div class="in-strip-item"><b>Без слива на пустоту</b><span>Трафик приходит в живой профиль, где всё понятно и вызывает доверие</span></div>
+            <div class="in-strip-item"><b>Прозрачная смета</b><span>Вы точно знаете, сколько идёт в работу команды, а сколько в рекламу</span></div>
+            <div class="in-strip-item"><b>Решение за вами</b><span>Подключаем платные кампании только после вашего «да»</span></div>
           </div>
         </div>
 
+        <!-- PANE 06 -->
         <div class="in-pane" data-in="5">
-          <div class="in-pane-top"><span class="k-idx is-accent">06</span><span class="in-pane-tag">Каждую пятницу в чат</span></div>
-          <h3>Понятный отчёт со ссылками раз в неделю</h3>
-          <p>Вам не нужно часами проверять аккаунты вручную. Каждую пятницу присылаем короткую письменную сводку: ссылки на все вышедшие публикации, цифры по площадкам и план на следующую неделю.</p>
-          <div class="in-vis">
-            <ul class="in-chk-list">
-              <li>Прямые ссылки на каждый вышедший пост и статью</li>
-              <li>Просмотры, сохранения и обращения по каждой площадке</li>
-              <li>Короткий план тем на следующие 7 дней</li>
-            </ul>
+          <div class="in-win">
+            <div class="in-win-chrome">
+              <div class="in-win-left">
+                <span class="in-win-dots"><i></i><i></i><i></i></span>
+                <span class="in-win-title">Пятничная сводка в рабочий чат · Только факты</span>
+              </div>
+              <span class="in-win-meta">06 / 06</span>
+            </div>
+            <div class="in-win-body">
+              <div class="in-win-hd">
+                <h3>Понятный отчёт со ссылками раз в неделю</h3>
+                <p>Вам не нужно часами проверять аккаунты вручную. Каждую пятницу присылаем короткую письменную сводку: ссылки на все вышедшие публикации, цифры по площадкам и план на следующую неделю.</p>
+              </div>
+              <div class="in-chat">
+                <div class="in-chat-hd">
+                  <div class="in-chat-who">
+                    <span class="in-chat-av">K</span>
+                    <div><b>Команда KLIQ</b><span>Еженедельный отчёт по проекту</span></div>
+                  </div>
+                  <span class="in-chat-time">Пятница · 16:00</span>
+                </div>
+                <div class="in-chat-grid">
+                  <div class="in-chat-link"><b>ВКонтакте · 7 постов</b><span>Ссылки на каждый выход, просмотры и сообщения</span></div>
+                  <div class="in-chat-link"><b>Дзен и VC · 3 статьи</b><span>Ссылки, дочитывания и переходы на сайт</span></div>
+                  <div class="in-chat-link"><b>Telegram и MAX · 7</b><span>Охваты, реакции, пересылки и вопросы</span></div>
+                </div>
+                <div class="in-chat-foot">
+                  <span><b>План на следующие 7 дней:</b> темы, рубрики и даты выходов приложены ниже</span>
+                  <span>Формат: письменно, до 10 строк</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="in-strip">
+            <div class="in-strip-item"><b>Прямые ссылки</b><span>Любой пост и статью можно открыть в один клик прямо из чата</span></div>
+            <div class="in-strip-item"><b>Без воды и созвонов</b><span>Короткая письменная сводка читается за 60 секунд</span></div>
+            <div class="in-strip-item"><b>Полный контроль</b><span>Видно, что вышло на этой неделе и что запланировано дальше</span></div>
           </div>
         </div>
       </div>
@@ -6124,16 +6909,37 @@ img{display:block;max-width:100%}
     document.querySelectorAll('#vkDots i').forEach(function(el, i){ el.classList.toggle('is-on', i === vkS); });
   }, 3400);
 
-  /* ---------- SCREEN 3 · INSIDE TABS ---------- */
+  /* ---------- SCREEN 3 · INSIDE TABS + INTERACTIVE 30-DAY FILTER ---------- */
   var inItems = document.querySelectorAll('#inList .in-item');
   var inPanes = document.querySelectorAll('.in-pane');
+  var inStage = document.getElementById('inStage');
   inItems.forEach(function(btn){
     btn.addEventListener('click', function(){
       var id = btn.getAttribute('data-in');
       inItems.forEach(function(b){ b.classList.toggle('is-active', b === btn); });
       inPanes.forEach(function(p){ p.classList.toggle('is-active', p.getAttribute('data-in') === id); });
+      if (inStage) inStage.setAttribute('data-theme', id);
     });
   });
+  var inCalLeg = document.getElementById('inCalLeg');
+  var inCalGrid = document.getElementById('inCalGrid');
+  if (inCalLeg && inCalGrid) {
+    var legBtns = inCalLeg.querySelectorAll('.in-leg-btn');
+    var dayCells = inCalGrid.querySelectorAll('.in-day');
+    legBtns.forEach(function(lb){
+      lb.addEventListener('click', function(){
+        var flt = lb.getAttribute('data-filter');
+        legBtns.forEach(function(x){ x.classList.toggle('is-on', x === lb); });
+        if (flt === 'all') {
+          inCalGrid.classList.remove('is-filtered');
+          dayCells.forEach(function(c){ c.classList.remove('is-match'); });
+        } else {
+          inCalGrid.classList.add('is-filtered');
+          dayCells.forEach(function(c){ c.classList.toggle('is-match', c.getAttribute('data-type') === flt); });
+        }
+      });
+    });
+  }
 
   /* ---------- SCREEN 6 · FAQ TABS ---------- */
   var faqQs = document.querySelectorAll('#faqList .faq-q');

@@ -1,4 +1,4 @@
-// ===== Ссылки для связи (ЗАГЛУШКИ — заменить после получения ников) =====
+// ===== Ссылки для связи (ЗАГЛУШКИ : заменить после получения ников) =====
 var MSG_LINKS = {
  tg:  "https://t.me/USERNAME?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80.%20%D0%9C%D0%BE%D0%B9%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%3A%20", // ?text= подставляет черновик в поле ввода (документация Telegram)
  vk:  "https://vk.me/GROUP",
@@ -24,7 +24,7 @@ var MSG_LINKS = {
  if(db&&mg){
   db.setAttribute('aria-expanded','false');db.setAttribute('aria-haspopup','true');
   db.addEventListener('click',function(e){e.stopPropagation();clearTimeout(tO);clearTimeout(tC);
-   /* открыто наведением — клик закрепляет открытым; иначе переключаем */
+   /* открыто наведением : клик закрепляет открытым; иначе переключаем */
    if(mg.classList.contains('open')&&mg.dataset.byHover){delete mg.dataset.byHover;megaSet(true);return;}
    megaSet(!mg.classList.contains('open'));delete mg.dataset.byHover;});
   if(dd){
@@ -45,7 +45,7 @@ var MSG_LINKS = {
  var c=$('#calc');
  if(c){var fmt=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')};
   var upd=function(){var base=49900,once=0,ask=0;$$('input[data-p]',c).forEach(function(i){if(i.checked){var k=i.getAttribute('data-k');var p=+i.getAttribute('data-p');if(k==='once')once+=p;else if(k==='ask')ask++;else base+=p}});
-   $('#tv').textContent='от '+fmt(base)+' ₽ в месяц';$('#tv2').textContent=once?('+ от '+fmt(once)+' ₽ разово'):'';$('#tv3').textContent=ask?'+ доплата за выбранное — после разбора':''};
+   $('#tv').textContent='от '+fmt(base)+' ₽ в месяц';$('#tv2').textContent=once?('+ от '+fmt(once)+' ₽ разово'):'';$('#tv3').textContent=ask?'+ доплата за выбранное : после разбора':''};
   $$('input[data-p]',c).forEach(function(i){i.addEventListener('change',upd)});upd();}
  $$('form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault()})});
 })();

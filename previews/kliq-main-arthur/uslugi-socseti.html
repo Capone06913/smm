@@ -1443,7 +1443,143 @@ img{display:block;max-width:100%}
   padding-top:6px;
 }
 .nw-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+/* Real photo attachments & editorial covers inside native windows (v23) */
+.nw-photo-card{
+  position:relative;
+  border-radius:9px;
+  overflow:hidden;
+  background:#E8E3DA;
+  flex-shrink:0;
+}
+.nw-photo-card img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transform:scale(1);
+  animation:nwKenBurns 13s ease-in-out infinite alternate;
+  will-change:transform;
+}
+@keyframes nwKenBurns{
+  0%{transform:scale(1) translate3d(0,0,0)}
+  100%{transform:scale(1.055) translate3d(-1.5px,-1px,0)}
+}
+.nw-photo-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg, rgba(16,18,24,.10) 0%, rgba(16,18,24,.14) 40%, rgba(16,18,24,.78) 100%);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:7px 9px;
+  color:#FFFFFF;
+}
+.nw-photo-badge{
+  align-self:flex-start;
+  font-size:8.6px;
+  font-weight:800;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  padding:2.5px 6.5px;
+  border-radius:5px;
+  background:rgba(0,119,255,.92);
+  color:#FFFFFF;
+  backdrop-filter:blur(4px);
+}
+.nw-photo-badge.is-dark{background:rgba(18,17,16,.78)}
+.nw-photo-badge.is-or{background:rgba(255,77,0,.92)}
+.nw-photo-badge.is-tg{background:rgba(30,150,212,.92)}
+.nw-photo-badge.is-gr{background:rgba(27,127,70,.92)}
+.nw-photo-cap b{
+  display:block;
+  font-size:11.3px;
+  font-weight:700;
+  line-height:1.18;
+  color:#FFFFFF;
+  text-shadow:0 1px 2px rgba(0,0,0,.38);
+}
+.nw-photo-cap span{
+  display:block;
+  font-size:9.6px;
+  color:rgba(255,255,255,.88);
+  margin-top:1.5px;
+  line-height:1.2;
+}
+.nw-vk-pgrid-real{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:7px;
+  margin-top:5px;
+}
+.nw-vk-pgrid-real .nw-photo-card{height:76px}
+.nw-tg-photo{height:82px;margin-bottom:5px}
+.nw-max-photo{height:78px;margin-bottom:5px}
+.nw-ok-photo{height:86px;margin-top:4px;margin-bottom:2px}
+.nw-art-split{
+  display:grid;
+  grid-template-columns:minmax(0, 1.28fr) minmax(0, .92fr);
+  gap:10px;
+  align-items:stretch;
+  margin-top:4px;
+}
+.nw-art-split-txt{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-width:0;
+}
+.nw-art-split-img{
+  height:96px;
+  border-radius:9px;
+}
+.nw-dz-photo{
+  height:106px;
+  border-radius:9px;
+}
+.nw-vid-real{
+  position:relative;
+  border-radius:10px;
+  overflow:hidden;
+  height:132px;
+  background:#111318;
+  margin-bottom:6px;
+}
+.nw-vid-real img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  animation:nwKenBurns 15s ease-in-out infinite alternate;
+}
+.nw-vid-real-scrim{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg, rgba(12,14,18,.18) 0%, rgba(12,14,18,.10) 45%, rgba(12,14,18,.78) 100%);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:8px 10px;
+}
+.nw-vid-play-btn{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-55%);
+  width:38px;
+  height:38px;
+  border-radius:999px;
+  background:rgba(0,119,255,.92);
+  color:#FFFFFF;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 6px 18px rgba(0,119,255,.45);
+}
+.nw-vid-play-btn svg{width:16px;height:16px;margin-left:2px}
+/* Native floating micro-icon rising directly out of reaction button (v23) */
 .nw-rbtn{
+  position:relative;
+  overflow:visible;
   display:inline-flex;
   align-items:center;
   gap:4px;
@@ -1488,7 +1624,30 @@ img{display:block;max-width:100%}
 }
 .nw-rbtn.is-pulse-like svg{
   color:#FF3B5C;
-  transform:scale(1.24);
+  transform:scale(1.32);
+}
+.nw-float-ico{
+  position:absolute;
+  left:10px;
+  top:-2px;
+  width:13px;
+  height:13px;
+  pointer-events:none;
+  z-index:12;
+  opacity:0;
+  animation:nwFloatUp .78s cubic-bezier(.18,.82,.32,1) forwards;
+}
+.nw-float-ico svg{width:100%;height:100%;display:block}
+.nw-float-ico.is-like{color:#FF3B5C;filter:drop-shadow(0 2px 4px rgba(255,59,92,.35))}
+.nw-float-ico.is-share{color:#0057FF;filter:drop-shadow(0 2px 4px rgba(0,87,255,.32))}
+.nw-float-ico.is-comm{color:#FF4D00;filter:drop-shadow(0 2px 4px rgba(255,77,0,.32))}
+@keyframes nwFloatUp{
+  0%{opacity:0;transform:translate3d(0, 2px, 0) scale(.65)}
+  22%{opacity:.95;transform:translate3d(var(--fx, 3px), -10px, 0) scale(1.15)}
+  100%{opacity:0;transform:translate3d(var(--fx2, -3px), -32px, 0) scale(.85)}
+}
+@media (prefers-reduced-motion: reduce){
+  .nw-photo-card img, .nw-vid-real img, .nw-float-ico{animation:none !important}
 }
 .nw-rbtn.is-pulse-like .nw-cnt{
   color:#E01E42;
@@ -4174,6 +4333,16 @@ img{display:block;max-width:100%}
       return '<span class="nw-live-pill"><span class="nw-live-dot"></span>' + txt + '</span>';
     }
 
+    function photoCard(src, alt, badge, badgeCls, title, sub, extraCls){
+      return '<div class="nw-photo-card ' + (extraCls || '') + '">'
+        + '<img src="img/preview/' + src + '" alt="' + alt + '" loading="eager" decoding="async">'
+        + '<div class="nw-photo-overlay">'
+        + (badge ? '<span class="nw-photo-badge ' + (badgeCls || '') + '">' + badge + '</span>' : '<span></span>')
+        + (title ? '<div class="nw-photo-cap"><b>' + title + '</b>' + (sub ? '<span>' + sub + '</span>' : '') + '</div>' : '')
+        + '</div>'
+        + '</div>';
+    }
+
     function renderScreenHtml(key){
       if(key === 'vk'){
         return '<div class="nw-topbar is-brand is-vk">'
@@ -4191,17 +4360,11 @@ img{display:block;max-width:100%}
           + '<div class="nw-vk-tabs"><span class="is-on">Записи</span><span>Витрина</span><span>Канал</span><span>Обсуждения</span></div>'
           + '</div>'
           + '<div class="nw-vk-card nw-vk-post">'
-          + '<div><div style="font-size:10px;color:#6E7885;margin-bottom:3px">Кофейня Зерно · сегодня в 11:20</div>'
-          + '<p class="nw-vk-ptext"><b>Обновили зимнюю карту напитков:</b> раф с облепихой, фильтр на свежей обжарке и тёплая выпечка с 08:00. Заглядывайте на дегустацию в центр.</p></div>'
-          + '<div class="nw-vk-media-row">'
-          + '<div class="nw-et-banner" style="background:linear-gradient(135deg,#FFF5E9 0%,#F2DCC2 100%);min-height:80px">'
-          + '<span class="nw-et-tag" style="background:#0077FF;color:#FFF">Новое меню</span>'
-          + '<div><div class="nw-et-title">Зимняя карта 2026</div><div class="nw-et-sub">Раф · Какао · Круассаны</div></div>'
-          + '</div>'
-          + '<div class="nw-et-banner" style="background:linear-gradient(135deg,#EBF4FF 0%,#D4E6FF 100%);min-height:80px">'
-          + '<span class="nw-et-tag" style="background:#121110;color:#FFF">Витрина ВК</span>'
-          + '<div><div class="nw-et-title">Подарочные наборы</div><div class="nw-et-sub">Свежая обжарка · 3 лота</div></div>'
-          + '</div>'
+          + '<div class="nw-vk-pmeta">Кофейня Зерно · сегодня в 11:20</div>'
+          + '<div class="nw-vk-ptxt"><b>Обновили зимнюю карту напитков:</b> раф с облепихой, фильтр на свежей обжарке и тёплая выпечка с 08:00.</div>'
+          + '<div class="nw-vk-pgrid-real">'
+          + photoCard('coffee-raf.jpg', 'Зимний раф и латте-арт', 'Новое меню', '', 'Зимняя карта 2026', 'Раф · Какао · Круассаны', '')
+          + photoCard('coffee-box.jpg', 'Подарочные наборы кофе', 'Витрина ВК', 'is-dark', 'Подарочные наборы', 'Свежая обжарка · 3 лота', '')
           + '</div>'
           + '<div class="nw-react-bar" style="border-top:1px solid #EFEFF2">'
           + '<div class="nw-acts">'
@@ -4216,20 +4379,16 @@ img{display:block;max-width:100%}
       }
       if(key === 'tg'){
         return '<div class="nw-topbar is-brand is-tg">'
-          + '<div class="nw-tb-l"><span class="nw-av sm" style="background:rgba(255,255,255,.24)">Э</span>'
+          + '<div class="nw-tb-l"><span class="nw-av sm" style="background:rgba(255,255,255,.22)">Э</span>'
           + '<div><div style="font-size:12px;font-weight:700;color:#FFF;line-height:1.15">Эстетика · Блог</div>'
           + '<div style="font-size:9.8px;color:rgba(255,255,255,.86)">5 140 подписчиков</div></div></div>'
-          + '<div class="nw-tb-r">' + livePill('Новый пост') + '</div>'
+          + '<div class="nw-tb-r">' + livePill('Выход по графику') + '</div>'
           + '</div>'
           + '<div class="nw-tg-wall">'
           + '<span class="nw-tg-date">Сегодня</span>'
           + '<div class="nw-tg-bubble">'
-          + '<div class="nw-et-banner" style="background:linear-gradient(135deg,#E6F6FF 0%,#D1ECFF 100%);min-height:66px;flex-direction:row;align-items:center">'
-          + '<div><span class="nw-et-tag" style="background:#1E96D4;color:#FFF">Памятка · Зима</span>'
-          + '<div class="nw-et-title" style="font-size:12.8px">Чек-лист ухода за кожей в мороз</div></div>'
-          + '<div style="text-align:right;font-size:10px;color:#2E4D63;font-weight:700">3 простых шага<br>за 5 минут утром</div>'
-          + '</div>'
-          + '<p class="nw-tg-copy">Собрали три базовых шага утром, чтобы кожа оставалась спокойной и увлажнённой всю зиму без лишних баночек. Сохраняйте себе и делитесь с подругами.</p>'
+          + photoCard('beauty-studio.jpg', 'Интерьер бьюти-студии', 'Памятка · Зима', 'is-tg', 'Чек-лист ухода за кожей в мороз', '3 простых шага за 5 минут утром', 'nw-tg-photo')
+          + '<div class="nw-tg-txt"><b>Записаться на консультацию к косметологу</b> можно прямо в этом канале: подберём уход без лишних процедур и сразу сориентируем по стоимости.</div>'
           + '<div class="nw-tg-meta">'
           + '<div class="nw-acts">'
           + '<button type="button" class="nw-rbtn is-warm" data-react="like">' + UI.fire + '<span class="nw-cnt">48</span></button>'
@@ -4256,57 +4415,41 @@ img{display:block;max-width:100%}
           + '<div class="nw-max-canvas">'
           + '<div class="nw-max-pin"><span><b>Закреплено:</b> расписание каппингов и сезонное меню на неделю</span><span style="color:#6E7D8C;font-weight:600">1 из 3</span></div>'
           + '<div class="nw-max-card">'
-          + '<div class="nw-et-banner" style="background:linear-gradient(135deg,#FFF6EC 0%,#F2DBC0 58%,#DCEEFF 100%);min-height:74px;flex-direction:row;align-items:center">'
-          + '<div><span class="nw-et-tag" style="background:#0092FC;color:#FFF">Суббота · 14:00</span>'
-          + '<div class="nw-et-title" style="font-size:13.2px">Дегустация свежей обжарки</div>'
-          + '<div class="nw-et-sub">Три лота из Эфиопии и Колумбии · свежие круассаны</div></div>'
-          + '<div style="text-align:right;font-size:10.5px;font-weight:700;color:#121110;background:rgba(255,255,255,.92);padding:5px 9px;border-radius:8px">12 мест<br><span style="font-weight:500;color:#5B6470">центр города</span></div>'
-          + '</div>'
-          + '<div><div style="font-size:10px;color:#6E7885;margin-bottom:3px">Кофейня Зерно · сегодня в 12:15</div>'
-          + '<p class="nw-p-art">Разбираем вкус трёх новых лотов с шеф-бариста, подбираем зерно под домашний способ заваривания и угощаем гостей свежей выпечкой.</p></div>'
-          + '<div class="nw-react-bar" style="border-top:1px solid #E9EFF6;padding-top:7px">'
+          + photoCard('brand-interior.jpg', 'Уютный интерьер кофейни', 'Канал бренда', '', 'Утренние дегустации в центре', 'Свежая обжарка · Открытая запись', 'nw-max-photo')
+          + '<div class="nw-vk-ptxt"><b>Каждую субботу в 10:00</b> разбираем новые сорта зерна и собираем подарочные наборы на месте. Бронь столика в один клик.</div>'
+          + '<div class="nw-react-bar" style="border-top:1px solid #E9EFF6;padding-top:6px">'
           + '<div class="nw-acts">'
           + '<button type="button" class="nw-rbtn is-blue" data-react="like">' + UI.thumb + '<span class="nw-cnt">86</span></button>'
           + '<button type="button" class="nw-rbtn is-warm" data-react="comm">' + UI.comm + '<span class="nw-cnt">18</span></button>'
           + '<button type="button" class="nw-rbtn" data-react="share">' + UI.share + '<span class="nw-cnt">27</span></button>'
           + '<span class="nw-views" data-views="1642" style="margin-left:4px">' + UI.eye + ' <span class="nw-vcnt">1 642</span></span>'
           + '</div>'
-          + '<span class="nw-btn-solid" style="background:#0092FC;border-radius:999px;padding:4.5px 12px">Записаться в чате</span>'
+          + '<span class="nw-btn-solid" style="background:#0092FC">Записаться</span>'
           + '</div>'
           + '</div>'
-          + '</div>'
-          + '<div class="nw-max-foot"><span>Канал обновляется каждый день</span><span>Открыть чат бренда →</span></div>';
+          + '</div>';
       }
       if(key === 'dz'){
         return '<div class="nw-topbar is-brand is-dz">'
-          + '<div class="nw-tb-l"><span class="nw-logo"><span class="nw-logo-badge" style="background:#FFFFFF;color:#1B1D22;border-radius:50%">' + ICONS.dz + '</span>Дзен</span>'
+          + '<div class="nw-tb-l"><span class="nw-logo"><span class="nw-logo-badge">' + ICONS.dz + '</span>Дзен</span>'
           + '<span class="nw-search-mock">' + UI.search + ' Поиск в Дзене</span></div>'
-          + '<div class="nw-tb-r">' + livePill('В ленте') + '<span class="nw-btn-solid" style="background:#FF5B02;border-radius:999px">Подписаться</span></div>'
+          + '<div class="nw-tb-r">' + livePill('Индексация в Яндексе') + '</div>'
           + '</div>'
           + '<div class="nw-dz-prog" aria-hidden="true"><div class="nw-dz-prog-fill"></div></div>'
           + '<div class="nw-dz-body">'
           + '<div class="nw-vk-hd">'
-          + '<div class="nw-vk-id"><span class="nw-av sm" style="background:#1B1D22">И</span>'
-          + '<div><div class="nw-vk-name" style="font-size:11.5px">Интерьер · Разборы ' + UI.chk + '</div>'
+          + '<div class="nw-vk-id"><span class="nw-av sm" style="background:#1B1D22">Б</span>'
+          + '<div><div class="nw-vk-name" style="font-size:11.5px">Бизнес · Разборы ' + UI.chk + '</div>'
           + '<div class="nw-vk-sub">18 200 подписчиков · 4 минуты чтения</div></div></div>'
           + '<span class="nw-tag" style="background:#FFF0E6;color:#D94A00">Статья в поиске Яндекса</span>'
           + '</div>'
-          + '<div class="nw-dz-grid">'
-          + '<div><h3 class="nw-dz-h">Как спланировать свет в квартире: 5 частых ошибок</h3>'
-          + '<p class="nw-dz-p">Почему одна люстра по центру делает комнату плоской и как три сценария освещения меняют ощущение пространства вечером.</p>'
-          + '<ul class="nw-dz-list">'
-          + '<li><i>1</i><span>Одна точка света без зонирования отдыха и работы</span></li>'
-          + '<li><i>2</i><span>Разная температура ламп в одной комнате</span></li>'
-          + '<li><i>3</i><span>Нет мягкого вечернего сценария без потолочного света</span></li>'
-          + '</ul></div>'
-          + '<div class="nw-et-banner" style="background:linear-gradient(145deg,#FAF3EA 0%,#E8DAC7 100%)">'
-          + '<span class="nw-et-tag" style="background:#1B1D22;color:#FFF">Разбор · Дзен</span>'
-          + '<div><div class="nw-et-title" style="font-size:12.6px">3 сценария света</div>'
-          + '<div class="nw-et-sub">Основной · Рабочий · Вечерний</div></div>'
-          + '<div style="font-size:9.6px;color:#3F3C37;background:rgba(255,255,255,.86);padding:4px 7px;border-radius:6px;margin-top:5px;font-weight:600">Схема планировки внутри статьи</div>'
+          + '<div class="nw-dz-grid" style="align-items:center">'
+          + '<div>'
+          + '<h3 class="nw-h-art" style="font-size:13.2px;margin-top:2px">Как малому бизнесу получать заявки из Дзена и поиска Яндекса без рекламного бюджета</h3>'
+          + '<p class="nw-p-art" style="margin-top:5px">Разбираем на реальных цифрах: какие заголовки дают 14 000+ дочитываний и как аккуратно вести читателя к заявке.</p>'
           + '</div>'
+          + photoCard('dzen-article.jpg', 'Команда за работой в современном кафе', 'Статья · 4 мин', 'is-or', 'Редакционный разбор', 'Топ-3 формата года', 'nw-dz-photo')
           + '</div>'
-          + '<div class="nw-dz-more"><span><b>Далее в канале:</b> Как выбрать диван для гостиной 18 м²</span><span style="color:#FF5B02;font-weight:700">Читать →</span></div>'
           + '<div class="nw-react-bar" style="border-top:1px solid #ECE9E2">'
           + '<div class="nw-acts">'
           + '<button type="button" class="nw-rbtn is-warm" data-react="like">' + UI.thumb + '<span class="nw-cnt">412</span></button>'
@@ -4320,22 +4463,18 @@ img{display:block;max-width:100%}
       if(key === 'ok'){
         return '<div class="nw-topbar is-brand is-ok">'
           + '<div class="nw-tb-l"><span class="nw-logo"><span class="nw-logo-badge">' + ICONS.ok + '</span>Одноклассники</span>'
-          + '<span class="nw-search-mock">' + UI.search + ' Поиск на ОК</span></div>'
-          + '<div class="nw-tb-r">' + livePill('По плану') + '</div>'
+          + '<span class="nw-search-mock">' + UI.search + ' Поиск в ОК</span></div>'
+          + '<div class="nw-tb-r">' + livePill('Охват в регионах') + '</div>'
           + '</div>'
-          + '<div class="nw-feed-canvas">'
+          + '<div class="nw-feed-canvas" style="background:#F3F2EF">'
           + '<div class="nw-feed-card">'
           + '<div class="nw-vk-hd">'
-          + '<div class="nw-vk-id"><span class="nw-av sm" style="background:#EE8208">З</span>'
-          + '<div><div class="nw-vk-name">Кофейня Зерно</div><div class="nw-vk-sub">Группа · 4 120 участников · сегодня</div></div></div>'
+          + '<div class="nw-vk-id"><span class="nw-av" style="background:linear-gradient(135deg,#EE8208,#D96800)">Э</span>'
+          + '<div><div class="nw-vk-name">Студия Эстетика ' + UI.chk + '</div><div class="nw-vk-sub">Группа · 12 800 участников · сегодня</div></div></div>'
           + '<span class="nw-btn-solid" style="background:#EE8208">Присоединиться</span>'
           + '</div>'
-          + '<p class="nw-p-art"><b>Разыгрываем 5 наборов свежеобжаренного кофе среди подписчиков группы!</b> Напишите в комментариях, какой напиток выбираете утром: капучино, фильтр или американо.</p>'
-          + '<div class="nw-et-banner" style="background:linear-gradient(135deg,#FFF4E5 0%,#FFE3BF 100%);min-height:64px;flex-direction:row;align-items:center">'
-          + '<div><span class="nw-et-tag" style="background:#EE8208;color:#FFF">Конкурс недели</span>'
-          + '<div class="nw-et-title">5 наборов свежего зерна</div></div>'
-          + '<div style="font-size:10.5px;font-weight:700;color:#8A4800">Итоги в пятницу</div>'
-          + '</div>'
+          + photoCard('beauty-studio.jpg', 'Светлая бьюти-студия', 'Подборка', 'is-or', 'Уход и обновление к сезону', 'Свободные окна на эту неделю', 'nw-ok-photo')
+          + '<p class="nw-p-art" style="margin-top:3px">Собрали самые популярные процедуры месяца и честные отзывы гостей. Напишите в сообщения группы, и мы подберём удобное время.</p>'
           + '<div class="nw-react-bar" style="border-top:1px solid #EFEFF2">'
           + '<div class="nw-acts">'
           + '<button type="button" class="nw-rbtn is-warm" data-react="like">' + UI.thumb + '<span>Класс!</span><span class="nw-cnt">214</span></button>'
@@ -4349,17 +4488,24 @@ img{display:block;max-width:100%}
       }
       if(key === 'vc'){
         return '<div class="nw-topbar is-brand is-vc">'
-          + '<div class="nw-tb-l"><span class="nw-logo" style="font-size:13.5px"><span class="nw-logo-badge" style="background:#FF6B00">' + ICONS.vc + '</span>vc.ru</span>'
-          + '<span class="nw-max-pill">Маркетинг</span></div>'
-          + '<div class="nw-tb-r">' + livePill('В свежем') + '</div>'
+          + '<div class="nw-tb-l"><span class="nw-logo"><span class="nw-logo-badge">' + ICONS.vc + '</span>VC.ru</span>'
+          + '<span class="nw-search-mock">' + UI.search + ' Маркетинг и кейсы</span></div>'
+          + '<div class="nw-tb-r">' + livePill('Свежий кейс') + '</div>'
           + '</div>'
-          + '<div class="nw-feed-canvas">'
+          + '<div class="nw-feed-canvas" style="background:#F2F3F5">'
           + '<div class="nw-feed-card">'
-          + '<div class="nw-vk-id"><span class="nw-av sm sq" style="background:#1D2330">С</span>'
-          + '<div class="nw-vk-sub" style="margin:0"><b style="color:#121110">Сервис Учёта</b> · в разделе Маркетинг · 2 часа назад</div></div>'
-          + '<h3 class="nw-h-art">Как мы снизили стоимость заявки на 38% за счёт регулярного контента</h3>'
-          + '<p class="nw-p-art">Пошаговый разбор с цифрами: какие форматы статей дали больше всего обращений из поиска Яндекса и как мы выстроили выпуск материалов без раздувания штата.</p>'
-          + '<div class="nw-tags"><span class="nw-tag">Контент-маркетинг</span><span class="nw-tag">Кейс B2B</span><span class="nw-tag">Аналитика</span></div>'
+          + '<div class="nw-vk-hd">'
+          + '<div class="nw-vk-id"><span class="nw-av sm" style="background:#1D2330">К</span>'
+          + '<div><div class="nw-vk-name">Маркетинг · Кейсы</div><div class="nw-vk-sub">Блог компании · 2 часа назад</div></div></div>'
+          + '<span class="nw-tag" style="background:#FFF0F3;color:#D62957">Кейс · B2B</span>'
+          + '</div>'
+          + '<div class="nw-art-split">'
+          + '<div class="nw-art-split-txt">'
+          + '<h3 class="nw-h-art">Как мы выстроили системный контент и снизили цену заявки в 2,4 раза за 60 дней</h3>'
+          + '<p class="nw-p-art" style="margin-top:4px">Показываем сетку публикаций, конверсию каждого формата и реальную экономику без раздутых бюджетов.</p>'
+          + '</div>'
+          + photoCard('vc-case.jpg', 'Ноутбук с аналитикой на рабочем столе', 'Разбор', 'is-dark', 'Цифры и воронка', '60 дней работы', 'nw-art-split-img')
+          + '</div>'
           + '<div class="nw-react-bar" style="border-top:1px solid #EFEFF2">'
           + '<div class="nw-acts">'
           + '<button type="button" class="nw-rbtn is-liked" data-react="like">' + UI.heart + '<span class="nw-cnt">128</span></button>'
@@ -4374,16 +4520,23 @@ img{display:block;max-width:100%}
       if(key === 'pk'){
         return '<div class="nw-topbar is-brand is-pk">'
           + '<div class="nw-tb-l"><span class="nw-logo"><span class="nw-logo-badge">' + ICONS.pk + '</span>Пикабу</span>'
-          + '<span class="nw-max-pill">Горячее</span></div>'
-          + '<div class="nw-tb-r">' + livePill('Растёт') + '</div>'
+          + '<span class="nw-search-mock">' + UI.search + ' Горячее</span></div>'
+          + '<div class="nw-tb-r">' + livePill('В Горячем') + '</div>'
           + '</div>'
-          + '<div class="nw-pk-wrap">'
-          + '<div class="nw-pk-vote"><span>▲</span><span class="nw-cnt">+642</span><span style="color:#B0B8AE">▼</span></div>'
+          + '<div class="nw-feed-canvas" style="background:#F1F3EE">'
           + '<div class="nw-feed-card">'
-          + '<div class="nw-vk-sub" style="margin:0"><b style="color:#121110">Мастерская Света</b> · 3 часа назад</div>'
-          + '<h3 class="nw-h-art">Как мы открыли небольшое производство светильников и собрали первые заказы</h3>'
-          + '<p class="nw-p-art">Честная история с фотографиями цеха, ошибками на первой партии и реальной сметой. Без прикрас, только практический опыт.</p>'
-          + '<div class="nw-tags"><span class="nw-tag">Своё дело</span><span class="nw-tag">Производство</span><span class="nw-tag">Длиннопост</span></div>'
+          + '<div class="nw-vk-hd">'
+          + '<div class="nw-vk-id"><span class="nw-av sm" style="background:#6EB83B">П</span>'
+          + '<div><div class="nw-vk-name">Заметки практика</div><div class="nw-vk-sub">Личный опыт · 3 часа назад</div></div></div>'
+          + '<span class="nw-tag" style="background:#EDF8E8;color:#3E7D1B">Без рекламы · Опыт</span>'
+          + '</div>'
+          + '<div class="nw-art-split">'
+          + '<div class="nw-art-split-txt">'
+          + '<h3 class="nw-h-art">Честный разбор: как мы запустили локальный бренд и получили 140 клиентов с органики</h3>'
+          + '<p class="nw-p-art" style="margin-top:4px">История без прикрас: какие форматы постов реально заходят живой аудитории, а что пролистывают за секунду.</p>'
+          + '</div>'
+          + photoCard('brand-interior.jpg', 'Кофейня и локальный бизнес', 'История', 'is-gr', 'Честные цифры', 'Опыт за 3 месяца', 'nw-art-split-img')
+          + '</div>'
           + '<div class="nw-react-bar" style="border-top:1px solid #EFEFF2">'
           + '<div class="nw-acts">'
           + '<button type="button" class="nw-rbtn is-green" data-react="like">' + UI.thumb + '<span class="nw-cnt">642</span></button>'
@@ -4397,19 +4550,24 @@ img{display:block;max-width:100%}
       }
       if(key === 'hb'){
         return '<div class="nw-topbar is-brand is-hb">'
-          + '<div class="nw-tb-l"><span class="nw-logo"><span class="nw-logo-badge" style="background:#548EAA">' + ICONS.hb + '</span>Хабр</span>'
-          + '<span class="nw-max-pill">Блог компании</span></div>'
-          + '<div class="nw-tb-r">' + livePill('Опубликовано') + '</div>'
+          + '<div class="nw-tb-l"><span class="nw-logo"><span class="nw-logo-badge">' + ICONS.hb + '</span>Хабр</span>'
+          + '<span class="nw-search-mock">' + UI.search + ' Блоги компаний</span></div>'
+          + '<div class="nw-tb-r">' + livePill('Блог компании') + '</div>'
           + '</div>'
-          + '<div class="nw-dz-body">'
+          + '<div class="nw-feed-canvas" style="background:#EEF1F4">'
+          + '<div class="nw-feed-card">'
           + '<div class="nw-vk-hd">'
-          + '<div class="nw-vk-id"><span class="nw-av sm sq" style="background:#548EAA">B</span>'
-          + '<div class="nw-vk-sub" style="margin:0"><b style="color:#548EAA">B2B Cloud</b> · сегодня в 10:15</div></div>'
-          + '<span class="nw-tag">6 минут чтения</span>'
+          + '<div class="nw-vk-id"><span class="nw-av sm" style="background:#303B44">H</span>'
+          + '<div><div class="nw-vk-name">Инженерный блог</div><div class="nw-vk-sub">Корпоративный блог · 6 минут</div></div></div>'
+          + '<span class="nw-tag" style="background:#E6F1F7;color:#2E6580">Продукт и разработка</span>'
           + '</div>'
-          + '<h3 class="nw-h-art">Архитектура клиентского портала: как мы ускорили отклик в 3 раза</h3>'
-          + '<div class="nw-tags"><span class="nw-tag">Разработка веб-сервисов</span><span class="nw-tag">Управление продуктом</span><span class="nw-tag">Кейсы</span></div>'
-          + '<p class="nw-p-art">Подробный технический разбор узких мест, замеров нагрузки и решений, которые помогли удержать стабильное время ответа под пиками.</p>'
+          + '<div class="nw-art-split">'
+          + '<div class="nw-art-split-txt">'
+          + '<h3 class="nw-h-art">Как мы ускорили выпуск продуктовых релизов и выстроили прозрачную аналитику</h3>'
+          + '<p class="nw-p-art" style="margin-top:4px">Архитектура процессов, метрики команды и практические выводы для технических руководителей.</p>'
+          + '</div>'
+          + photoCard('habr-tech.jpg', 'Рабочее место разработчика', 'Статья', 'is-dark', 'Технический разбор', 'Архитектура и опыт', 'nw-art-split-img')
+          + '</div>'
           + '<div class="nw-react-bar" style="border-top:1px solid #EEF1F4">'
           + '<div class="nw-acts">'
           + '<button type="button" class="nw-rbtn is-green" data-react="like">' + UI.thumb + '<span class="nw-cnt">+54</span></button>'
@@ -4418,23 +4576,29 @@ img{display:block;max-width:100%}
           + '</div>'
           + '<span class="nw-views" data-views="8614">' + UI.eye + ' <span class="nw-vcnt">8 614</span></span>'
           + '</div>'
+          + '</div>'
           + '</div>';
       }
       if(key === 'tc'){
         return '<div class="nw-topbar is-brand is-tc">'
           + '<div class="nw-tb-l"><span class="nw-logo"><span class="nw-logo-badge">' + ICONS.tc + '</span>TenChat</span>'
-          + '<span class="nw-max-pill">Зевс · Рекомендации</span></div>'
-          + '<div class="nw-tb-r">' + livePill('В ленте') + '</div>'
+          + '<span class="nw-search-mock">' + UI.search + ' Деловая лента</span></div>'
+          + '<div class="nw-tb-r">' + livePill('Охват Зевс') + '</div>'
           + '</div>'
-          + '<div class="nw-feed-canvas">'
+          + '<div class="nw-feed-canvas" style="background:#F7F5F4">'
           + '<div class="nw-feed-card">'
           + '<div class="nw-vk-hd">'
           + '<div class="nw-vk-id"><span class="nw-av sm" style="background:#FC3F1D">А</span>'
-          + '<div><div class="nw-vk-name">Алексей Громов ' + UI.chk + '</div><div class="nw-vk-sub">Основатель · Логистика B2B · сегодня</div></div></div>'
-          + '<span class="nw-btn-solid" style="background:#FC3F1D;border-radius:999px">Подписаться</span>'
+          + '<div><div class="nw-vk-name">Алексей Смирнов ' + UI.chk + '</div><div class="nw-vk-sub">Основатель компании · сегодня</div></div></div>'
+          + '<span class="nw-tag" style="background:#FFF0ED;color:#D93112">Экспертный пост</span>'
           + '</div>'
-          + '<h3 class="nw-h-art">Как B2B компании получать тёплые запросы от собственников без холодных звонков</h3>'
-          + '<p class="nw-p-art">Три экспертные рубрики в неделю: разбор тендеров, реальные кейсы экономии и короткие выводы для директоров. Статья попала в рекомендации и привела 6 запросов за 2 дня.</p>'
+          + '<div class="nw-art-split">'
+          + '<div class="nw-art-split-txt">'
+          + '<h3 class="nw-h-art">Почему личный бренд руководителя закрывает B2B-сделки быстрее холодных звонков</h3>'
+          + '<p class="nw-p-art" style="margin-top:4px">Разбираем 3 рубрики, которые приводят собственников и ЛПР прямо в личные сообщения каждую неделю.</p>'
+          + '</div>'
+          + photoCard('vc-case.jpg', 'Деловой разбор и аналитика', 'B2B', 'is-or', 'Личный бренд', '3 рабочие рубрики', 'nw-art-split-img')
+          + '</div>'
           + '<div class="nw-react-bar" style="border-top:1px solid #EFEFF2">'
           + '<div class="nw-acts">'
           + '<button type="button" class="nw-rbtn is-warm" data-react="like">' + UI.heart + '<span class="nw-cnt">164</span></button>'
@@ -4449,18 +4613,23 @@ img{display:block;max-width:100%}
       if(key === 'st'){
         return '<div class="nw-topbar is-brand is-st">'
           + '<div class="nw-tb-l"><span class="nw-logo"><span class="nw-logo-badge">' + ICONS.st + '</span>Сетка</span>'
-          + '<span class="nw-max-pill">Профессиональная лента</span></div>'
-          + '<div class="nw-tb-r">' + livePill('Активно') + '</div>'
+          + '<span class="nw-search-mock">' + UI.search + ' Сообщество</span></div>'
+          + '<div class="nw-tb-r">' + livePill('Деловая лента') + '</div>'
           + '</div>'
-          + '<div class="nw-feed-canvas">'
+          + '<div class="nw-feed-canvas" style="background:#F3F3F9">'
           + '<div class="nw-feed-card">'
           + '<div class="nw-vk-hd">'
           + '<div class="nw-vk-id"><span class="nw-av sm" style="background:#4F46E5">М</span>'
           + '<div><div class="nw-vk-name">Мария Соколова</div><div class="nw-vk-sub">Директор по продукту · 1 час назад</div></div></div>'
           + '<span class="nw-tag" style="background:#EEF2FF;color:#4F46E5">Карьера и бизнес</span>'
           + '</div>'
+          + '<div class="nw-art-split">'
+          + '<div class="nw-art-split-txt">'
           + '<h3 class="nw-h-art">Зачем компании вести заметки команды и как это ускоряет найм и продажи</h3>'
-          + '<p class="nw-p-art">Когда клиенты и кандидаты видят живую экспертизу руководителей, цикл переговоров сокращается вдвое. Показываем наш рабочий формат публикаций.</p>'
+          + '<p class="nw-p-art" style="margin-top:4px">Когда клиенты и кандидаты видят живую экспертизу команды, цикл переговоров сокращается вдвое.</p>'
+          + '</div>'
+          + photoCard('brand-interior.jpg', 'Команда и рабочая атмосфера', 'Заметка', '', 'Опыт команды', 'Найм и доверие', 'nw-art-split-img')
+          + '</div>'
           + '<div class="nw-react-bar" style="border-top:1px solid #EFEFF2">'
           + '<div class="nw-acts">'
           + '<button type="button" class="nw-rbtn is-blue" data-react="like">' + UI.thumb + '<span class="nw-cnt">94</span></button>'
@@ -4474,9 +4643,9 @@ img{display:block;max-width:100%}
       }
       if(key === 'li'){
         return '<div class="nw-topbar is-brand is-li">'
-          + '<div class="nw-tb-l"><span class="nw-logo"><span class="nw-logo-badge" style="border-radius:4px">' + ICONS.li + '</span>LinkedIn</span>'
+          + '<div class="nw-tb-l"><span class="nw-logo"><span class="nw-logo-badge">' + ICONS.li + '</span>LinkedIn</span>'
           + '<span class="nw-search-mock">' + UI.search + ' Поиск</span></div>'
-          + '<div class="nw-tb-r">' + livePill('Опубликовано') + '</div>'
+          + '<div class="nw-tb-r">' + livePill('Страница компании') + '</div>'
           + '</div>'
           + '<div class="nw-feed-canvas" style="background:#F3F2EE">'
           + '<div class="nw-feed-card">'
@@ -4485,12 +4654,17 @@ img{display:block;max-width:100%}
           + '<div><div class="nw-vk-name">Nordic Supply B2B</div><div class="nw-vk-sub">4 280 подписчиков · 2 часа назад</div></div></div>'
           + '<span class="nw-btn-soft" style="color:#0A66C2;background:#EBF4FD">+ Подписаться</span>'
           + '</div>'
-          + '<h3 class="nw-h-art" style="font-size:12.6px">Выходим на корпоративных клиентов через системную экспертность</h3>'
-          + '<p class="nw-p-art">Делимся итогами квартала: как регулярные разборы на странице компании принесли 14 входящих запросов от директоров по закупкам.</p>'
+          + '<div class="nw-art-split">'
+          + '<div class="nw-art-split-txt">'
+          + '<h3 class="nw-h-art" style="font-size:12.4px">Выходим на корпоративных клиентов через системную экспертность</h3>'
+          + '<p class="nw-p-art" style="margin-top:4px">Итоги квартала: регулярные разборы на странице компании принесли 14 входящих запросов от директоров по закупкам.</p>'
+          + '</div>'
+          + photoCard('vc-case.jpg', 'Корпоративная аналитика B2B', 'B2B Кейс', '', 'Итоги квартала', '14 входящих сделок', 'nw-art-split-img')
+          + '</div>'
           + '<div class="nw-react-bar" style="border-top:1px solid #EBE9E4">'
           + '<div class="nw-acts">'
           + '<button type="button" class="nw-rbtn is-blue" data-react="like">' + UI.thumb + '<span>Нравится</span><span class="nw-cnt">86</span></button>'
-          + '<button type="button" class="nw-rbtn" data-react="comm">' + UI.comm + '<span class="nw-cnt">14</span></button>'
+          + '<button type="button" class="nw-rbtn" data-react="comm">' + UI.comm + '<span>Комментировать</span><span class="nw-cnt">14</span></button>'
           + '<button type="button" class="nw-rbtn" data-react="share">' + UI.share + '<span>Репост</span><span class="nw-cnt">22</span></button>'
           + '</div>'
           + '<span class="nw-views" data-views="2846">' + UI.eye + ' <span class="nw-vcnt">2 846</span></span>'
@@ -4498,18 +4672,22 @@ img{display:block;max-width:100%}
           + '</div>'
           + '</div>';
       }
-      /* Default: vd (VK Видео и RuTube) */
+      /* Default / vd: VK Video & RuTube with real video frame + live progress & timecode */
       return '<div class="nw-topbar is-brand is-vd">'
-        + '<div class="nw-tb-l"><span class="nw-logo"><span class="nw-logo-badge">' + ICONS.vd + '</span>VK Видео</span>'
-        + '<span class="nw-max-pill">RuTube · ваши ролики</span></div>'
-        + '<div class="nw-tb-r">' + livePill('1080p HD') + '</div>'
+        + '<div class="nw-tb-l"><span class="nw-logo"><span class="nw-logo-badge">' + ICONS.vd + '</span>VK Видео · RuTube</span></div>'
+        + '<div class="nw-tb-r">' + livePill('Оформление ваших роликов') + '</div>'
         + '</div>'
-        + '<div class="nw-vid-wrap">'
-        + '<div class="nw-vid-stage">'
-        + '<span class="nw-vid-badge">Ролик клиента · Кофейня Зерно</span>'
-        + '<span class="nw-vid-hd">1080p</span>'
-        + '<div class="nw-vid-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></div>'
-        + '<div class="nw-vid-bar"><div class="nw-vid-track"><div class="nw-vid-fill"></div></div><span class="nw-vid-time">01:14 / 03:40</span></div>'
+        + '<div class="nw-vid-canvas">'
+        + '<div class="nw-vid-real">'
+        + '<img src="img/preview/video-frame.jpg" alt="Бариста готовит кофе в кадре ролика" loading="eager" decoding="async">'
+        + '<div class="nw-vid-real-scrim">'
+        + '<div style="display:flex;justify-content:space-between;align-items:center">'
+        + '<span class="nw-photo-badge">HD 1080p</span>'
+        + '<span class="nw-photo-badge is-dark">Ваш ролик · Обложка + SEO</span>'
+        + '</div>'
+        + '<div class="nw-vid-play-btn">' + ICONS.vd + '</div>'
+        + '<div class="nw-vid-bar" style="margin-top:auto"><div class="nw-vid-track"><div class="nw-vid-fill" id="nwVidFill" style="width:34%;transition:width .9s linear"></div></div><span class="nw-vid-time" id="nwVidTime" data-sec="74">01:14 / 03:40</span></div>'
+        + '</div>'
         + '</div>'
         + '<div class="nw-vk-hd">'
         + '<div style="min-width:0"><div class="nw-vk-name" style="font-size:12px">Как мы обжариваем зерно и готовим сезонное меню за 3 минуты</div>'
@@ -4550,7 +4728,20 @@ img{display:block;max-width:100%}
       btn.classList.remove('is-pulse-like', 'is-pulse-share', 'is-pulse-comm', 'is-pop', 'is-live-pop');
       void btn.offsetWidth;
       btn.classList.add(pulseCls);
-      setTimeout(function(){ btn.classList.remove(pulseCls); }, isAuto ? 520 : 380);
+      setTimeout(function(){ btn.classList.remove(pulseCls); }, isAuto ? 560 : 400);
+
+      /* Spawn native translucent micro-icon rising straight out of the reaction button */
+      if(!reducedMotion){
+        var floater = document.createElement('span');
+        floater.className = 'nw-float-ico is-' + (kind === 'share' ? 'share' : (kind === 'comm' ? 'comm' : 'like'));
+        var icoSvg = btn.querySelector('svg');
+        floater.innerHTML = icoSvg ? icoSvg.outerHTML : UI.heart;
+        var drift = ((liveTicks % 3) - 1) * 5;
+        floater.style.setProperty('--fx', drift + 'px');
+        floater.style.setProperty('--fx2', (-drift) + 'px');
+        btn.appendChild(floater);
+        setTimeout(function(){ if(floater.parentNode) floater.parentNode.removeChild(floater); }, 820);
+      }
     }
 
     function bumpViewsEl(vEl, delta){
@@ -4700,14 +4891,14 @@ img{display:block;max-width:100%}
       wrap.addEventListener('pointerleave', function(){ if(!drag.active) hoverPaused = false; });
     }
 
-    /* Living internal reaction & views pulse inside all 12 native windows (v22) */
+    /* Dynamic self-liking reactions, views & video timecode inside all 12 native windows (v23) */
     if(!reducedMotion){
-      var reactCycle = ['like', 'share', 'like', 'comm', 'share', 'like'];
-      var viewDeltas = [3, 5, 2, 6, 4, 7];
+      var reactCycle = ['like', 'like', 'share', 'like', 'comm', 'like', 'share'];
+      var viewDeltas = [3, 5, 4, 7, 2, 6];
       var viewTicks = 0;
 
       function runReactTick(){
-        if(document.hidden || drag.active || !viewport || liveTicks >= 120) return;
+        if(document.hidden || drag.active || !viewport || liveTicks >= 180) return;
         var want = reactCycle[liveTicks % reactCycle.length];
         var matches = viewport.querySelectorAll('.nw-rbtn[data-react="' + want + '"]');
         var target = matches.length ? matches[liveTicks % matches.length] : viewport.querySelector('.nw-rbtn[data-react]');
@@ -4718,7 +4909,7 @@ img{display:block;max-width:100%}
       }
 
       function runViewTick(){
-        if(document.hidden || drag.active || !viewport || viewTicks >= 160) return;
+        if(document.hidden || drag.active || !viewport || viewTicks >= 220) return;
         var vEl = viewport.querySelector('.nw-views[data-views]');
         if(vEl){
           bumpViewsEl(vEl, viewDeltas[viewTicks % viewDeltas.length]);
@@ -4726,10 +4917,25 @@ img{display:block;max-width:100%}
         }
       }
 
+      function runVideoTick(){
+        if(document.hidden || !viewport) return;
+        var tEl = viewport.querySelector('#nwVidTime');
+        var fEl = viewport.querySelector('#nwVidFill');
+        if(!tEl || !fEl) return;
+        var sec = (parseInt(tEl.getAttribute('data-sec'), 10) || 74) + 1;
+        if(sec > 215) sec = 74;
+        tEl.setAttribute('data-sec', String(sec));
+        var mm = String(Math.floor(sec / 60)).padStart(2, '0');
+        var ss = String(sec % 60).padStart(2, '0');
+        tEl.textContent = mm + ':' + ss + ' / 03:40';
+        fEl.style.width = Math.min(98, Math.round((sec / 220) * 100)) + '%';
+      }
+
+      setTimeout(runReactTick, 550);
       setTimeout(runViewTick, 700);
-      setTimeout(runReactTick, 950);
-      setInterval(runReactTick, 1450);
-      setInterval(runViewTick, 1600);
+      setInterval(runReactTick, 1050);
+      setInterval(runViewTick, 1300);
+      setInterval(runVideoTick, 1000);
     }
 
     function sync(keys){

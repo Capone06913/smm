@@ -327,29 +327,68 @@ img{display:block;max-width:100%}
 }
 .hero-meta-line{
   display:inline-flex;
-  align-items:center;
+  align-items:stretch;
   flex-wrap:nowrap;
   gap:10px;
   margin:0;
   padding:0;
-  font-family:'Inter',system-ui,sans-serif;
-  font-size:13.5px;
-  font-weight:500;
-  line-height:1.3;
-  color:#54514B;
-  letter-spacing:-.006em;
+  flex-shrink:0;
+}
+.hm-card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:2px;
+  background:#FFFFFF;
+  border:1.5px solid rgba(17,17,17,.12);
+  border-radius:10px;
+  padding:10px 14px 8px;
+  box-shadow:0 8px 22px rgba(17,17,17,.06), 0 1px 2px rgba(17,17,17,.04);
+  overflow:hidden;
+  cursor:default;
+  transition:transform .22s cubic-bezier(.22,1,.36,1), box-shadow .22s cubic-bezier(.22,1,.36,1), border-color .22s ease;
+}
+.hm-card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:3px;
+  background:#111111;
+}
+.hm-card.is-or::before{background:#FF4D00}
+.hm-card.is-bl::before{background:#0047FF}
+.hm-card.is-ink::before{background:#111111}
+.hm-card:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 26px rgba(17,17,17,.10), 0 2px 5px rgba(17,17,17,.05);
+}
+.hm-card.is-or:hover{border-color:rgba(255,77,0,.44)}
+.hm-card.is-bl:hover{border-color:rgba(0,71,255,.40)}
+.hm-card.is-ink:hover{border-color:rgba(17,17,17,.34)}
+.hm-val{
+  font-family:'Montserrat',system-ui,sans-serif;
+  font-size:16.5px;
+  font-weight:800;
+  line-height:1.12;
+  letter-spacing:-.025em;
+  color:#111111;
   white-space:nowrap;
-  flex-shrink:0;
 }
-.hero-meta-line .hm-dot{
-  width:5px;
-  height:5px;
-  border-radius:50%;
-  display:inline-block;
-  flex-shrink:0;
+.hm-card.is-or .hm-val{color:#FF4D00}
+.hm-card.is-bl .hm-val{color:#0047FF}
+.hm-card.is-ink .hm-val{color:#111111}
+.hm-lbl{
+  font-family:'Inter',system-ui,sans-serif;
+  font-size:12.5px;
+  font-weight:600;
+  line-height:1.2;
+  letter-spacing:-.008em;
+  color:#3A3D45;
+  white-space:nowrap;
 }
-.hero-meta-line .hm-dot.is-or{background:rgba(255,77,0,.68)}
-.hero-meta-line .hm-dot.is-bl{background:rgba(0,71,255,.58)}
 .hero-sub{
   margin:13px 0 0 2px;
   font-family:'Inter',system-ui,sans-serif;
@@ -367,7 +406,10 @@ img{display:block;max-width:100%}
   .hero-h1{flex-wrap:wrap;white-space:normal;gap:10px;font-size:clamp(21px, 5.8vw, 28px);margin-left:0}
   .hero-h1 .h1-frame{padding:7px 14px 8px;white-space:normal;max-width:100%}
   .hero-h1 .h1-accent{padding:7px 14px 8px;transform:translateY(0) rotate(.6deg)}
-  .hero-meta-line{flex-wrap:wrap;white-space:normal;gap:6px 8px;font-size:12.5px}
+  .hero-meta-line{display:flex;flex-wrap:wrap;gap:7px;width:100%}
+  .hm-card{flex:1 1 auto;padding:8px 11px 7px;border-radius:9px}
+  .hm-val{font-size:14px}
+  .hm-lbl{font-size:11.5px}
   .hero-sub{margin:10px 0 0;font-size:13.8px}
 }
 
@@ -1552,7 +1594,10 @@ img{display:block;max-width:100%}
   .scr-hero{padding:24px 0 28px}
   .hero-top{margin-bottom:22px}
   .hero-h1{font-size:clamp(36px, 2.3vw, 42px)}
-  .hero-meta-line{font-size:14.5px;gap:12px}
+  .hero-meta-line{gap:12px}
+  .hm-card{padding:11px 17px 9px}
+  .hm-val{font-size:18px}
+  .hm-lbl{font-size:13px}
   .hero-sub{font-size:16.5px;max-width:1100px;margin-top:15px}
   .hero-grid{gap:28px}
   .cfg-sec{padding:16px 24px 15px}
@@ -2242,9 +2287,11 @@ img{display:block;max-width:100%}
           <span class="h1-frame"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>Соцсети под ключ</span>
           <span class="h1-accent">для бизнеса</span>
         </h1>
-        <p class="hero-meta-line" aria-label="Ключевые параметры запуска">
-          <span>Запуск за 72 часа</span><i class="hm-dot is-or" aria-hidden="true"></i><span>выход каждый день 7/0</span><i class="hm-dot is-bl" aria-hidden="true"></i><span>работаем с 2023 года</span>
-        </p>
+        <div class="hero-meta-line" role="list" aria-label="Ключевые параметры запуска">
+          <div class="hm-card is-or" role="listitem"><strong class="hm-val">72 часа</strong><span class="hm-lbl">до запуска</span></div>
+          <div class="hm-card is-bl" role="listitem"><strong class="hm-val">7/0 каждый день</strong><span class="hm-lbl">без выходных</span></div>
+          <div class="hm-card is-ink" role="listitem"><strong class="hm-val">С 2023 года</strong><span class="hm-lbl">в маркетинге</span></div>
+        </div>
       </div>
       <p class="hero-sub">Передайте вводные один раз на старте. Дальше команда ведёт площадки каждый день 7/0 с проверкой по 38-ФЗ и отчётом каждую пятницу.</p>
     </div>

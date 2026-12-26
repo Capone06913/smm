@@ -985,12 +985,12 @@ img{display:block;max-width:100%}
   --pl-glow:rgba(0,119,255,.28);
   position:relative;
   flex:1 1 auto;
-  min-height:302px;
+  min-height:280px;
   display:flex;
   flex-direction:column;
   justify-content:space-between;
-  gap:9px;
-  padding:12px 14px 10px;
+  gap:8px;
+  padding:10px 14px 9px;
   background:linear-gradient(135deg, #E3EEFF 0%, #C9DFFF 100%);
   border-top:1px solid rgba(0,119,255,.16);
   border-bottom:1px solid rgba(0,119,255,.18);
@@ -1463,24 +1463,107 @@ img{display:block;max-width:100%}
 .nw-rbtn.is-warm{background:#FFF4EC;color:#E05206;border-color:rgba(255,91,2,.18)}
 .nw-rbtn.is-blue{background:#EEF5FF;color:#0066DD;border-color:rgba(0,119,255,.18)}
 .nw-rbtn.is-green{background:#EDF8F0;color:#1B7F46;border-color:rgba(27,127,70,.18)}
+.nw-rbtn .nw-cnt{
+  display:inline-block;
+  font-variant-numeric:tabular-nums;
+  transition:color .22s ease, transform .24s cubic-bezier(.22,1,.36,1);
+}
+.nw-rbtn svg{
+  width:11.5px;
+  height:11.5px;
+  display:block;
+  flex-shrink:0;
+  transition:transform .28s cubic-bezier(.22,1,.36,1), color .2s ease;
+}
 .nw-rbtn.is-pop,.nw-rbtn.is-live-pop{
-  transform:scale(1.15);
+  transform:scale(1.12);
   box-shadow:0 0 0 4px rgba(0,119,255,.14);
 }
-.nw-rbtn.is-liked.is-live-pop{box-shadow:0 0 0 4px rgba(224,40,72,.18)}
-.nw-rbtn.is-warm.is-live-pop{box-shadow:0 0 0 4px rgba(255,91,2,.18)}
-.nw-rbtn svg{width:11.5px;height:11.5px;display:block;flex-shrink:0}
+.nw-rbtn.is-pulse-like{
+  background:#FFE8EE !important;
+  color:#FF3B5C !important;
+  border-color:rgba(255,59,92,.36) !important;
+  box-shadow:0 0 0 5px rgba(255,59,92,.18);
+  transform:scale(1.06);
+}
+.nw-rbtn.is-pulse-like svg{
+  color:#FF3B5C;
+  transform:scale(1.24);
+}
+.nw-rbtn.is-pulse-like .nw-cnt{
+  color:#E01E42;
+  transform:translateY(-1px);
+}
+.nw-rbtn.is-pulse-share{
+  background:#E7F1FF !important;
+  color:#0057FF !important;
+  border-color:rgba(0,87,255,.32) !important;
+  box-shadow:0 0 0 5px rgba(0,87,255,.15);
+  transform:scale(1.05);
+}
+.nw-rbtn.is-pulse-share svg{
+  color:#0057FF;
+  transform:translate(1.5px, -1.5px) scale(1.18);
+}
+.nw-rbtn.is-pulse-share .nw-cnt{
+  color:#0047FF;
+  transform:translateY(-1px);
+}
+.nw-rbtn.is-pulse-comm{
+  background:#FFF1E6 !important;
+  color:#FF4D00 !important;
+  border-color:rgba(255,77,0,.30) !important;
+  box-shadow:0 0 0 5px rgba(255,77,0,.14);
+  transform:scale(1.05);
+}
+.nw-rbtn.is-pulse-comm svg{
+  color:#FF4D00;
+  transform:scale(1.18);
+}
+.nw-rbtn.is-pulse-comm .nw-cnt{
+  color:#D93E00;
+  transform:translateY(-1px);
+}
 .nw-views{
   display:inline-flex;
   align-items:center;
   gap:4px;
   font-size:10.5px;
   font-weight:500;
-  color:#818C99;
+  color:#7A8594;
   font-variant-numeric:tabular-nums;
   white-space:nowrap;
+  transition:color .24s ease;
 }
-.nw-views svg{width:11.5px;height:11.5px;opacity:.75}
+.nw-views-inline{display:inline-flex;gap:3px;font-size:inherit;color:inherit}
+.nw-views svg{
+  width:11.5px;
+  height:11.5px;
+  opacity:.78;
+  transition:transform .26s cubic-bezier(.22,1,.36,1), color .22s ease, opacity .22s ease;
+}
+.nw-views .nw-vcnt{
+  font-variant-numeric:tabular-nums;
+  transition:color .24s ease;
+}
+.nw-views.is-pulse-views{
+  color:#1E40AF;
+}
+.nw-views.is-pulse-views svg{
+  color:#0047FF;
+  opacity:1;
+  transform:scale(1.18);
+}
+.nw-views.is-pulse-views .nw-vcnt{
+  color:#0047FF;
+  font-weight:700;
+}
+@media (prefers-reduced-motion: reduce){
+  .nw-rbtn, .nw-rbtn svg, .nw-rbtn .nw-cnt, .nw-views, .nw-views svg, .nw-views .nw-vcnt{
+    transition:none !important;
+    animation:none !important;
+  }
+}
 
 /* 1. VK Native Interface (vivid blue brand contrast) */
 .nw-vk-canvas{
@@ -1953,49 +2036,75 @@ img{display:block;max-width:100%}
   .nw-screen,.nw-screen > *,.nw-live-dot,.nw-dz-prog-fill,.nw-vid-fill,.dock-hint-arr{animation:none !important}
 }
 
-/* Layer 2: Stripe/Linear-level Interactive Weekly Rhythm Wave & Timeline (v16, ZERO vertical sticks) */
+/* Layer 2: Studio Two-Layer Area-Spline Rhythm Chart & Live Weekly Focus (v22) */
 .stage-rhythm{
   flex:0 0 auto;
   display:flex;
   flex-direction:column;
-  padding:9px 16px 8px;
+  padding:10px 16px 9px;
   border-top:1px solid rgba(18,17,16,.08);
-  background:linear-gradient(180deg, #FFFFFF 0%, #FDFBF8 100%);
+  background:linear-gradient(180deg, #FFFFFF 0%, #FAF8F4 100%);
 }
 .rhy-head{
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:10px;
-  margin-bottom:6px;
+  margin-bottom:5px;
 }
 .rhy-title{
   display:flex;
   align-items:center;
-  gap:9px;
+  gap:8px;
   font-family:'Montserrat',sans-serif;
   font-size:12.5px;
-  font-weight:700;
+  font-weight:800;
   color:var(--ink);
   white-space:nowrap;
+  min-width:0;
 }
 .rhy-focus-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
   font-family:'Inter',sans-serif;
-  font-size:11.5px;
-  font-weight:500;
-  color:var(--ink-2);
-  background:rgba(18,17,16,.04);
-  padding:2px 9px;
+  font-size:11.2px;
+  font-weight:600;
+  color:#1E293B;
+  background:#FFFFFF;
+  border:1px solid rgba(0,71,255,.18);
+  box-shadow:0 2px 6px rgba(0,71,255,.06);
+  padding:2.5px 9px;
   border-radius:999px;
   white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  transition:border-color .25s ease, color .25s ease;
+}
+.rhy-focus-pill.is-fri{
+  border-color:rgba(255,77,0,.28);
+  box-shadow:0 2px 6px rgba(255,77,0,.08);
+}
+.rhy-focus-dot{
+  width:6px;
+  height:6px;
+  border-radius:999px;
+  background:#0047FF;
+  flex-shrink:0;
+  box-shadow:0 0 0 3px rgba(0,71,255,.16);
+  transition:background .25s ease, box-shadow .25s ease;
+}
+.rhy-focus-pill.is-fri .rhy-focus-dot{
+  background:#FF4D00;
+  box-shadow:0 0 0 3px rgba(255,77,0,.18);
 }
 .rhy-leg{
   display:flex;
   align-items:center;
-  gap:12px;
-  font-size:11px;
-  font-weight:500;
-  color:var(--muted);
+  gap:11px;
+  font-size:10.8px;
+  font-weight:600;
+  color:#5A5650;
   white-space:nowrap;
   flex-shrink:0;
 }
@@ -2019,117 +2128,145 @@ img{display:block;max-width:100%}
 .rhy-svg{
   display:block;
   width:100%;
-  height:44px;
+  height:62px;
   overflow:visible;
 }
-.rhy-curve-path{
+.rhy-beam-g{
+  transition:transform .48s cubic-bezier(.22,1,.36,1);
+}
+.rhy-curve-post{
   fill:none;
-  stroke:url(#rhyStrokeGrad);
-  stroke-width:2.2;
+  stroke:#0047FF;
+  stroke-width:2.5;
   stroke-linecap:round;
   stroke-linejoin:round;
-  transition:d .4s var(--ease);
+}
+.rhy-curve-art{
+  fill:none;
+  stroke:#FF4D00;
+  stroke-width:2.1;
+  stroke-linecap:round;
+  stroke-linejoin:round;
 }
 .rhy-curve-glow{
   fill:none;
   stroke:url(#rhyPulseGrad);
-  stroke-width:3.2;
+  stroke-width:3.4;
   stroke-linecap:round;
-  stroke-dasharray:64 680;
-  animation:rhyWaveFlow 3.8s linear infinite;
+  stroke-dasharray:72 680;
+  animation:rhyWaveFlow 3.4s linear infinite;
 }
 @keyframes rhyWaveFlow{
-  0%{stroke-dashoffset:744}
+  0%{stroke-dashoffset:752}
   100%{stroke-dashoffset:0}
 }
 .rhy-days-row{
   display:grid;
   grid-template-columns:repeat(7, minmax(0, 1fr));
-  gap:4px;
-  margin-top:2px;
+  gap:5px;
+  margin-top:4px;
 }
 .rhy-node{
   display:flex;
   flex-direction:column;
   align-items:center;
-  gap:2px;
-  padding:5px 4px 4px;
+  gap:3px;
+  padding:5px 4px 5px;
   border-radius:10px;
-  border:1px solid transparent;
-  background:transparent;
+  border:1px solid rgba(18,17,16,.075);
+  background:rgba(255,255,255,.78);
   cursor:pointer;
-  transition:background .22s var(--ease), border-color .22s var(--ease), transform .22s var(--ease), opacity .22s var(--ease);
+  transition:background .22s var(--ease), border-color .22s var(--ease), box-shadow .22s var(--ease), transform .22s var(--ease), opacity .22s var(--ease);
 }
 .rhy-node:hover,
 .rhy-node.is-focus{
-  background:rgba(0,71,255,.045);
-  border-color:rgba(0,71,255,.16);
+  background:#FFFFFF;
+  border-color:rgba(0,71,255,.38);
+  box-shadow:0 4px 12px rgba(0,71,255,.10);
+  transform:translateY(-1px);
 }
 .rhy-node.is-report{
-  background:rgba(255,77,0,.04);
-  border-color:rgba(255,77,0,.16);
+  background:rgba(255,248,242,.92);
+  border-color:rgba(255,77,0,.22);
 }
 .rhy-node.is-report:hover,
 .rhy-node.is-report.is-focus{
-  background:rgba(255,77,0,.08);
-  border-color:rgba(255,77,0,.30);
+  background:#FFFFFF;
+  border-color:rgba(255,77,0,.48);
+  box-shadow:0 4px 12px rgba(255,77,0,.13);
 }
 .rhy-node.is-idle{
-  opacity:.42;
+  opacity:.45;
+  background:rgba(246,245,242,.65);
+  border-color:rgba(18,17,16,.05);
 }
 .rhy-node-top{
   display:flex;
   align-items:center;
+  justify-content:center;
   gap:4px;
-}
-.rhy-dot{
-  width:7px;
-  height:7px;
-  border-radius:999px;
-  background:var(--bl);
-  box-shadow:0 0 0 3px rgba(0,71,255,.13);
-  transition:transform .22s var(--ease);
-}
-.rhy-dot.is-art{
-  background:var(--or);
-  box-shadow:0 0 0 3px rgba(255,77,0,.14);
-}
-.rhy-dot.is-mix{
-  background:linear-gradient(135deg, #0047FF 0%, #FF4D00 100%);
-  box-shadow:0 0 0 3px rgba(255,77,0,.12);
-}
-.rhy-dot.is-idle{
-  background:rgba(18,17,16,.22);
-  box-shadow:none;
-}
-.rhy-node:hover .rhy-dot,
-.rhy-node.is-focus .rhy-dot{
-  transform:scale(1.22);
 }
 .rhy-dname{
   font-family:'Montserrat',sans-serif;
   font-size:11px;
-  font-weight:700;
+  font-weight:800;
   color:var(--ink);
   line-height:1;
 }
+.rhy-node.is-focus .rhy-dname{color:#0047FF}
+.rhy-node.is-report.is-focus .rhy-dname{color:#FF4D00}
 .rhy-rep-tag{
-  font-size:9px;
+  font-size:8.6px;
+  font-weight:800;
+  color:#FF4D00;
+  background:rgba(255,77,0,.11);
+  padding:1.5px 4px;
+  border-radius:4px;
+  line-height:1;
+  letter-spacing:.01em;
+}
+.rhy-slots{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  min-height:8px;
+}
+.rhy-slot{
+  width:5.5px;
+  height:5.5px;
+  border-radius:999px;
+  background:#0047FF;
+  display:block;
+}
+.rhy-slot.is-art{background:#FF4D00}
+.rhy-slot.is-vid{background:#0E9F6E}
+.rhy-slot.is-idle{
+  width:10px;
+  height:2.5px;
+  background:rgba(18,17,16,.18);
+}
+.rhy-slot-more{
+  font-size:8.5px;
   font-weight:700;
-  color:var(--or);
+  color:#5A5650;
   line-height:1;
 }
 .rhy-dcnt{
-  font-size:10.5px;
-  font-weight:500;
-  color:var(--muted);
-  line-height:1.15;
+  font-size:10px;
+  font-weight:600;
+  color:#6A655D;
+  line-height:1.1;
   white-space:nowrap;
+  font-variant-numeric:tabular-nums;
 }
 .rhy-node.is-focus .rhy-dcnt,
 .rhy-node:hover .rhy-dcnt{
   color:var(--ink);
-  font-weight:600;
+}
+@media (prefers-reduced-motion: reduce){
+  .rhy-curve-glow{animation:none !important}
+  .rhy-beam-g{transition:none !important}
 }
 .rhy-foot{
   margin-top:6px;
@@ -3042,7 +3179,7 @@ img{display:block;max-width:100%}
         <div class="cfg-dock" id="cfgDock">
           <div class="price-wrap">
             <div class="price-val" id="priceVal">88 600 ₽</div>
-            <div class="price-sub" id="priceSub">в месяц · 60 публикаций · 1 477 ₽ за публикацию</div>
+            <div class="price-sub" id="priceSub">в месяц · 1 477 ₽ за публикацию</div>
           </div>
           <a class="cta-main" href="#lead">
             <span>Бесплатный разбор</span>
@@ -3056,12 +3193,7 @@ img{display:block;max-width:100%}
         <div class="stage-bar">
           <div class="stage-bar-l">
             <b>Предпросмотр</b>
-            <span id="hudSub">2 активные площадки · ритм 7/0</span>
-          </div>
-          <div class="stage-metrics">
-            <span class="st-chip is-bl" id="hudPubs">60 публикаций в месяц</span>
-            <span class="st-chip" id="hudUnit">1 477 ₽ за публикацию</span>
-            <span class="st-chip is-or" id="hudRhythm">7/0</span>
+            <span id="hudSub">2 активные площадки</span>
           </div>
         </div>
 
@@ -3099,48 +3231,65 @@ img{display:block;max-width:100%}
           </div>
         </div>
 
-        <!-- Layer 2: Interactive Weekly Rhythm Wave & Timeline (v16) -->
+        <!-- Layer 2: Studio Two-Layer Area-Spline Weekly Rhythm Chart (v22) -->
         <div class="stage-rhythm" id="stageRhythm" aria-label="Недельный ритм публикаций">
           <div class="rhy-head">
             <div class="rhy-title">
               <span>Ритм публикаций</span>
-              <span class="rhy-focus-pill" id="rhyFocusPill">Пятница: еженедельный отчёт</span>
+              <span class="rhy-focus-pill" id="rhyFocusPill"><span class="rhy-focus-dot"></span><span id="rhyFocusTxt">Пятница: 2 выхода · еженедельный отчёт</span></span>
             </div>
             <div class="rhy-leg">
               <span><i style="background:#0047FF"></i>Посты</span>
-              <span><i style="background:#FF4D00"></i>Статьи</span>
-              <span id="rhyLegVid" class="is-hidden"><i style="background:#0084E6"></i>Ролики</span>
+              <span id="rhyLegArt"><i style="background:#FF4D00"></i>Статьи</span>
+              <span id="rhyLegVid" class="is-hidden"><i style="background:#0E9F6E"></i>Ролики</span>
             </div>
           </div>
           <div class="rhy-wave-shell">
-            <svg class="rhy-svg" id="rhySvg" viewBox="0 0 700 44" preserveAspectRatio="none" aria-hidden="true">
+            <svg class="rhy-svg" id="rhySvg" viewBox="0 0 700 66" preserveAspectRatio="none" aria-hidden="true">
               <defs>
-                <linearGradient id="rhyStrokeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#0047FF"/>
-                  <stop offset="55%" stop-color="#2952FF"/>
-                  <stop offset="100%" stop-color="#FF4D00"/>
+                <linearGradient id="rhyPostFill" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#0047FF" stop-opacity="0.20"/>
+                  <stop offset="100%" stop-color="#0047FF" stop-opacity="0.01"/>
                 </linearGradient>
-                <linearGradient id="rhyFillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#0047FF" stop-opacity="0.14"/>
+                <linearGradient id="rhyArtFill" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#FF4D00" stop-opacity="0.16"/>
+                  <stop offset="100%" stop-color="#FF4D00" stop-opacity="0.01"/>
+                </linearGradient>
+                <linearGradient id="rhyBeamBlue" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#0047FF" stop-opacity="0.11"/>
+                  <stop offset="100%" stop-color="#0047FF" stop-opacity="0.01"/>
+                </linearGradient>
+                <linearGradient id="rhyBeamOrange" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#FF4D00" stop-opacity="0.13"/>
                   <stop offset="100%" stop-color="#FF4D00" stop-opacity="0.01"/>
                 </linearGradient>
                 <linearGradient id="rhyPulseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#FF4D00" stop-opacity="0"/>
-                  <stop offset="50%" stop-color="#FF4D00" stop-opacity="0.95"/>
-                  <stop offset="100%" stop-color="#0047FF" stop-opacity="0"/>
+                  <stop offset="0%" stop-color="#0047FF" stop-opacity="0"/>
+                  <stop offset="48%" stop-color="#4D88FF" stop-opacity="0.95"/>
+                  <stop offset="100%" stop-color="#FF4D00" stop-opacity="0"/>
                 </linearGradient>
               </defs>
-              <line x1="0" y1="39" x2="700" y2="39" stroke="rgba(18,17,16,.07)" stroke-width="1"/>
-              <path id="rhyAreaPath" fill="url(#rhyFillGrad)" d=""/>
-              <path id="rhyLinePath" class="rhy-curve-path" d=""/>
+              <g stroke="rgba(18,17,16,.065)" stroke-width="1" stroke-dasharray="3 4">
+                <line x1="16" y1="14" x2="684" y2="14"/>
+                <line x1="16" y1="36" x2="684" y2="36"/>
+              </g>
+              <line x1="16" y1="59" x2="684" y2="59" stroke="rgba(18,17,16,.09)" stroke-width="1"/>
+              <g class="rhy-beam-g" id="rhyBeamG" transform="translate(450, 0)">
+                <rect id="rhyBeamRect" x="-30" y="4" width="60" height="55" rx="8" fill="url(#rhyBeamOrange)"/>
+                <line id="rhyBeamLine" x1="0" y1="6" x2="0" y2="59" stroke="#FF4D00" stroke-width="1.2" stroke-dasharray="2.5 3" stroke-opacity="0.55"/>
+              </g>
+              <path id="rhyArtArea" fill="url(#rhyArtFill)" d=""/>
+              <path id="rhyPostArea" fill="url(#rhyPostFill)" d=""/>
+              <path id="rhyArtLine" class="rhy-curve-art" d=""/>
+              <path id="rhyPostLine" class="rhy-curve-post" d=""/>
               <path id="rhyGlowPath" class="rhy-curve-glow" d=""/>
               <g id="rhySvgDots"></g>
             </svg>
             <div class="rhy-days-row" id="rhyGrid"></div>
           </div>
           <div class="rhy-foot">
-            <span id="rhySummary">Публикаций в месяц: <b>60</b> (посты 47 · статьи 13)</span>
-            <span id="rhyNote">Без выходных и праздников · План в договоре · 38-ФЗ</span>
+            <span id="rhySummary"><b>60 публикаций в месяц</b> (47 постов и 13 статей)</span>
+            <span id="rhyNote">Без выходных · 38-ФЗ</span>
           </div>
         </div>
       </div>
@@ -4056,11 +4205,11 @@ img{display:block;max-width:100%}
           + '</div>'
           + '<div class="nw-react-bar" style="border-top:1px solid #EFEFF2">'
           + '<div class="nw-acts">'
-          + '<button type="button" class="nw-rbtn is-liked" data-react="1">' + UI.heart + '<span class="nw-cnt">148</span></button>'
-          + '<button type="button" class="nw-rbtn" data-react="1">' + UI.comm + '<span class="nw-cnt">29</span></button>'
-          + '<button type="button" class="nw-rbtn" data-react="1">' + UI.share + '<span class="nw-cnt">37</span></button>'
+          + '<button type="button" class="nw-rbtn is-liked" data-react="like">' + UI.heart + '<span class="nw-cnt">148</span></button>'
+          + '<button type="button" class="nw-rbtn" data-react="comm">' + UI.comm + '<span class="nw-cnt">29</span></button>'
+          + '<button type="button" class="nw-rbtn" data-react="share">' + UI.share + '<span class="nw-cnt">37</span></button>'
           + '</div>'
-          + '<span class="nw-views">' + UI.eye + ' 2,4K</span>'
+          + '<span class="nw-views" data-views="2418">' + UI.eye + ' <span class="nw-vcnt">2 418</span></span>'
           + '</div>'
           + '</div>'
           + '</div>';
@@ -4083,11 +4232,12 @@ img{display:block;max-width:100%}
           + '<p class="nw-tg-copy">Собрали три базовых шага утром, чтобы кожа оставалась спокойной и увлажнённой всю зиму без лишних баночек. Сохраняйте себе и делитесь с подругами.</p>'
           + '<div class="nw-tg-meta">'
           + '<div class="nw-acts">'
-          + '<button type="button" class="nw-rbtn is-warm" data-react="1">' + UI.fire + '<span class="nw-cnt">48</span></button>'
-          + '<button type="button" class="nw-rbtn is-liked" data-react="1">' + UI.heart + '<span class="nw-cnt">92</span></button>'
-          + '<button type="button" class="nw-rbtn" data-react="1">' + UI.comm + '<span class="nw-cnt">24</span></button>'
+          + '<button type="button" class="nw-rbtn is-warm" data-react="like">' + UI.fire + '<span class="nw-cnt">48</span></button>'
+          + '<button type="button" class="nw-rbtn is-liked" data-react="like">' + UI.heart + '<span class="nw-cnt">92</span></button>'
+          + '<button type="button" class="nw-rbtn" data-react="comm">' + UI.comm + '<span class="nw-cnt">24</span></button>'
+          + '<button type="button" class="nw-rbtn" data-react="share">' + UI.share + '<span class="nw-cnt">19</span></button>'
           + '</div>'
-          + '<span class="nw-views">' + UI.eye + ' 1,8K · 11:42</span>'
+          + '<span class="nw-views" data-views="1842">' + UI.eye + ' <span class="nw-vcnt">1 842</span> · 11:42</span>'
           + '</div>'
           + '</div>'
           + '</div>'
@@ -4116,9 +4266,10 @@ img{display:block;max-width:100%}
           + '<p class="nw-p-art">Разбираем вкус трёх новых лотов с шеф-бариста, подбираем зерно под домашний способ заваривания и угощаем гостей свежей выпечкой.</p></div>'
           + '<div class="nw-react-bar" style="border-top:1px solid #E9EFF6;padding-top:7px">'
           + '<div class="nw-acts">'
-          + '<button type="button" class="nw-rbtn is-blue" data-react="1">' + UI.thumb + '<span class="nw-cnt">86</span></button>'
-          + '<button type="button" class="nw-rbtn is-warm" data-react="1">' + UI.fire + '<span class="nw-cnt">34</span></button>'
-          + '<span class="nw-views" style="margin-left:4px">' + UI.eye + ' 1,6K</span>'
+          + '<button type="button" class="nw-rbtn is-blue" data-react="like">' + UI.thumb + '<span class="nw-cnt">86</span></button>'
+          + '<button type="button" class="nw-rbtn is-warm" data-react="comm">' + UI.comm + '<span class="nw-cnt">18</span></button>'
+          + '<button type="button" class="nw-rbtn" data-react="share">' + UI.share + '<span class="nw-cnt">27</span></button>'
+          + '<span class="nw-views" data-views="1642" style="margin-left:4px">' + UI.eye + ' <span class="nw-vcnt">1 642</span></span>'
           + '</div>'
           + '<span class="nw-btn-solid" style="background:#0092FC;border-radius:999px;padding:4.5px 12px">Записаться в чате</span>'
           + '</div>'
@@ -4158,11 +4309,11 @@ img{display:block;max-width:100%}
           + '<div class="nw-dz-more"><span><b>Далее в канале:</b> Как выбрать диван для гостиной 18 м²</span><span style="color:#FF5B02;font-weight:700">Читать →</span></div>'
           + '<div class="nw-react-bar" style="border-top:1px solid #ECE9E2">'
           + '<div class="nw-acts">'
-          + '<button type="button" class="nw-rbtn is-warm" data-react="1">' + UI.thumb + '<span class="nw-cnt">412</span></button>'
-          + '<button type="button" class="nw-rbtn" data-react="1">' + UI.comm + '<span class="nw-cnt">64</span></button>'
-          + '<button type="button" class="nw-rbtn" data-react="1">' + UI.share + '<span>Поделиться</span></button>'
+          + '<button type="button" class="nw-rbtn is-warm" data-react="like">' + UI.thumb + '<span class="nw-cnt">412</span></button>'
+          + '<button type="button" class="nw-rbtn" data-react="comm">' + UI.comm + '<span class="nw-cnt">64</span></button>'
+          + '<button type="button" class="nw-rbtn" data-react="share">' + UI.share + '<span class="nw-cnt">53</span></button>'
           + '</div>'
-          + '<span class="nw-views">' + UI.eye + ' 14,2K дочитываний</span>'
+          + '<span class="nw-views" data-views="14218">' + UI.eye + ' <span class="nw-vcnt">14 218</span> дочитываний</span>'
           + '</div>'
           + '</div>';
       }
@@ -4187,11 +4338,11 @@ img{display:block;max-width:100%}
           + '</div>'
           + '<div class="nw-react-bar" style="border-top:1px solid #EFEFF2">'
           + '<div class="nw-acts">'
-          + '<button type="button" class="nw-rbtn is-warm" data-react="1">' + UI.thumb + '<span>Класс!</span><span class="nw-cnt">214</span></button>'
-          + '<button type="button" class="nw-rbtn" data-react="1">' + UI.comm + '<span class="nw-cnt">41</span></button>'
-          + '<button type="button" class="nw-rbtn" data-react="1">' + UI.share + '<span class="nw-cnt">38</span></button>'
+          + '<button type="button" class="nw-rbtn is-warm" data-react="like">' + UI.thumb + '<span>Класс!</span><span class="nw-cnt">214</span></button>'
+          + '<button type="button" class="nw-rbtn" data-react="comm">' + UI.comm + '<span class="nw-cnt">41</span></button>'
+          + '<button type="button" class="nw-rbtn" data-react="share">' + UI.share + '<span class="nw-cnt">38</span></button>'
           + '</div>'
-          + '<span class="nw-views">' + UI.eye + ' 3,9K</span>'
+          + '<span class="nw-views" data-views="3914">' + UI.eye + ' <span class="nw-vcnt">3 914</span></span>'
           + '</div>'
           + '</div>'
           + '</div>';
@@ -4211,11 +4362,11 @@ img{display:block;max-width:100%}
           + '<div class="nw-tags"><span class="nw-tag">Контент-маркетинг</span><span class="nw-tag">Кейс B2B</span><span class="nw-tag">Аналитика</span></div>'
           + '<div class="nw-react-bar" style="border-top:1px solid #EFEFF2">'
           + '<div class="nw-acts">'
-          + '<button type="button" class="nw-rbtn is-liked" data-react="1">' + UI.heart + '<span class="nw-cnt">128</span></button>'
-          + '<button type="button" class="nw-rbtn" data-react="1">' + UI.comm + '<span class="nw-cnt">34</span></button>'
-          + '<button type="button" class="nw-rbtn" data-react="1">' + UI.bm + '<span class="nw-cnt">96</span></button>'
+          + '<button type="button" class="nw-rbtn is-liked" data-react="like">' + UI.heart + '<span class="nw-cnt">128</span></button>'
+          + '<button type="button" class="nw-rbtn" data-react="comm">' + UI.comm + '<span class="nw-cnt">34</span></button>'
+          + '<button type="button" class="nw-rbtn" data-react="share">' + UI.bm + '<span class="nw-cnt">96</span></button>'
           + '</div>'
-          + '<span class="nw-views">' + UI.eye + ' 9,4K</span>'
+          + '<span class="nw-views" data-views="9412">' + UI.eye + ' <span class="nw-vcnt">9 412</span></span>'
           + '</div>'
           + '</div>'
           + '</div>';
@@ -4235,11 +4386,11 @@ img{display:block;max-width:100%}
           + '<div class="nw-tags"><span class="nw-tag">Своё дело</span><span class="nw-tag">Производство</span><span class="nw-tag">Длиннопост</span></div>'
           + '<div class="nw-react-bar" style="border-top:1px solid #EFEFF2">'
           + '<div class="nw-acts">'
-          + '<button type="button" class="nw-rbtn is-green" data-react="1">' + UI.thumb + '<span class="nw-cnt">642</span></button>'
-          + '<button type="button" class="nw-rbtn" data-react="1">' + UI.comm + '<span class="nw-cnt">118</span></button>'
-          + '<button type="button" class="nw-rbtn" data-react="1">' + UI.bm + '<span class="nw-cnt">204</span></button>'
+          + '<button type="button" class="nw-rbtn is-green" data-react="like">' + UI.thumb + '<span class="nw-cnt">642</span></button>'
+          + '<button type="button" class="nw-rbtn" data-react="comm">' + UI.comm + '<span class="nw-cnt">118</span></button>'
+          + '<button type="button" class="nw-rbtn" data-react="share">' + UI.bm + '<span class="nw-cnt">204</span></button>'
           + '</div>'
-          + '<span class="nw-views">' + UI.eye + ' 24K</span>'
+          + '<span class="nw-views" data-views="24180">' + UI.eye + ' <span class="nw-vcnt">24 180</span></span>'
           + '</div>'
           + '</div>'
           + '</div>';
@@ -4261,11 +4412,11 @@ img{display:block;max-width:100%}
           + '<p class="nw-p-art">Подробный технический разбор узких мест, замеров нагрузки и решений, которые помогли удержать стабильное время ответа под пиками.</p>'
           + '<div class="nw-react-bar" style="border-top:1px solid #EEF1F4">'
           + '<div class="nw-acts">'
-          + '<button type="button" class="nw-rbtn is-green" data-react="1">' + UI.thumb + '<span class="nw-cnt">+54</span></button>'
-          + '<button type="button" class="nw-rbtn" data-react="1">' + UI.bm + '<span class="nw-cnt">182</span></button>'
-          + '<button type="button" class="nw-rbtn" data-react="1">' + UI.comm + '<span class="nw-cnt">27</span></button>'
+          + '<button type="button" class="nw-rbtn is-green" data-react="like">' + UI.thumb + '<span class="nw-cnt">+54</span></button>'
+          + '<button type="button" class="nw-rbtn" data-react="share">' + UI.bm + '<span class="nw-cnt">182</span></button>'
+          + '<button type="button" class="nw-rbtn" data-react="comm">' + UI.comm + '<span class="nw-cnt">27</span></button>'
           + '</div>'
-          + '<span class="nw-views">' + UI.eye + ' 8,6K</span>'
+          + '<span class="nw-views" data-views="8614">' + UI.eye + ' <span class="nw-vcnt">8 614</span></span>'
           + '</div>'
           + '</div>';
       }
@@ -4286,11 +4437,11 @@ img{display:block;max-width:100%}
           + '<p class="nw-p-art">Три экспертные рубрики в неделю: разбор тендеров, реальные кейсы экономии и короткие выводы для директоров. Статья попала в рекомендации и привела 6 запросов за 2 дня.</p>'
           + '<div class="nw-react-bar" style="border-top:1px solid #EFEFF2">'
           + '<div class="nw-acts">'
-          + '<button type="button" class="nw-rbtn is-warm" data-react="1">' + UI.heart + '<span class="nw-cnt">164</span></button>'
-          + '<button type="button" class="nw-rbtn" data-react="1">' + UI.comm + '<span class="nw-cnt">29</span></button>'
-          + '<button type="button" class="nw-rbtn" data-react="1">' + UI.share + '<span class="nw-cnt">42</span></button>'
+          + '<button type="button" class="nw-rbtn is-warm" data-react="like">' + UI.heart + '<span class="nw-cnt">164</span></button>'
+          + '<button type="button" class="nw-rbtn" data-react="comm">' + UI.comm + '<span class="nw-cnt">29</span></button>'
+          + '<button type="button" class="nw-rbtn" data-react="share">' + UI.share + '<span class="nw-cnt">42</span></button>'
           + '</div>'
-          + '<span class="nw-views">' + UI.eye + ' 5,4K</span>'
+          + '<span class="nw-views" data-views="5418">' + UI.eye + ' <span class="nw-vcnt">5 418</span></span>'
           + '</div>'
           + '</div>'
           + '</div>';
@@ -4312,10 +4463,11 @@ img{display:block;max-width:100%}
           + '<p class="nw-p-art">Когда клиенты и кандидаты видят живую экспертизу руководителей, цикл переговоров сокращается вдвое. Показываем наш рабочий формат публикаций.</p>'
           + '<div class="nw-react-bar" style="border-top:1px solid #EFEFF2">'
           + '<div class="nw-acts">'
-          + '<button type="button" class="nw-rbtn is-blue" data-react="1">' + UI.thumb + '<span class="nw-cnt">94</span></button>'
-          + '<button type="button" class="nw-rbtn" data-react="1">' + UI.comm + '<span class="nw-cnt">19</span></button>'
+          + '<button type="button" class="nw-rbtn is-blue" data-react="like">' + UI.thumb + '<span class="nw-cnt">94</span></button>'
+          + '<button type="button" class="nw-rbtn" data-react="comm">' + UI.comm + '<span class="nw-cnt">19</span></button>'
+          + '<button type="button" class="nw-rbtn" data-react="share">' + UI.share + '<span class="nw-cnt">16</span></button>'
           + '</div>'
-          + '<span class="nw-views">' + UI.eye + ' 3,1K</span>'
+          + '<span class="nw-views" data-views="3124">' + UI.eye + ' <span class="nw-vcnt">3 124</span></span>'
           + '</div>'
           + '</div>'
           + '</div>';
@@ -4337,10 +4489,11 @@ img{display:block;max-width:100%}
           + '<p class="nw-p-art">Делимся итогами квартала: как регулярные разборы на странице компании принесли 14 входящих запросов от директоров по закупкам.</p>'
           + '<div class="nw-react-bar" style="border-top:1px solid #EBE9E4">'
           + '<div class="nw-acts">'
-          + '<button type="button" class="nw-rbtn is-blue" data-react="1">' + UI.thumb + '<span>Нравится</span><span class="nw-cnt">86</span></button>'
-          + '<button type="button" class="nw-rbtn" data-react="1">' + UI.comm + '<span>Комментировать</span><span class="nw-cnt">14</span></button>'
-          + '<button type="button" class="nw-rbtn" data-react="1">' + UI.share + '<span>Репост</span><span class="nw-cnt">22</span></button>'
+          + '<button type="button" class="nw-rbtn is-blue" data-react="like">' + UI.thumb + '<span>Нравится</span><span class="nw-cnt">86</span></button>'
+          + '<button type="button" class="nw-rbtn" data-react="comm">' + UI.comm + '<span class="nw-cnt">14</span></button>'
+          + '<button type="button" class="nw-rbtn" data-react="share">' + UI.share + '<span>Репост</span><span class="nw-cnt">22</span></button>'
           + '</div>'
+          + '<span class="nw-views" data-views="2846">' + UI.eye + ' <span class="nw-vcnt">2 846</span></span>'
           + '</div>'
           + '</div>'
           + '</div>';
@@ -4360,9 +4513,10 @@ img{display:block;max-width:100%}
         + '</div>'
         + '<div class="nw-vk-hd">'
         + '<div style="min-width:0"><div class="nw-vk-name" style="font-size:12px">Как мы обжариваем зерно и готовим сезонное меню за 3 минуты</div>'
-        + '<div class="nw-vk-sub">Кофейня Зерно · 14 800 просмотров · сегодня</div></div>'
+        + '<div class="nw-vk-sub">Кофейня Зерно · <span class="nw-views nw-views-inline" data-views="14812"><span class="nw-vcnt">14 812</span> просмотров</span> · сегодня</div></div>'
         + '<div style="display:flex;align-items:center;gap:6px;flex-shrink:0">'
-        + '<button type="button" class="nw-rbtn is-blue" data-react="1">' + UI.thumb + '<span class="nw-cnt">324</span></button>'
+        + '<button type="button" class="nw-rbtn is-blue" data-react="like">' + UI.thumb + '<span class="nw-cnt">324</span></button>'
+        + '<button type="button" class="nw-rbtn" data-react="share">' + UI.share + '<span class="nw-cnt">68</span></button>'
         + '<span class="nw-btn-solid">Подписаться</span>'
         + '</div>'
         + '</div>'
@@ -4376,6 +4530,10 @@ img{display:block;max-width:100%}
     var liveTicks = 0;
     var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    function fmtSpacedInt(n){
+      return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    }
+
     function bumpReactBtn(btn, isAuto){
       var cnt = btn.querySelector('.nw-cnt');
       if(!cnt && btn.parentElement){
@@ -4385,13 +4543,28 @@ img{display:block;max-width:100%}
         var raw = cnt.textContent || '0';
         var hasPlus = raw.indexOf('+') === 0;
         var num = parseInt(raw.replace(/[^0-9]/g, ''), 10) || 0;
-        cnt.textContent = (hasPlus ? '+' : '') + (num + 1);
+        cnt.textContent = (hasPlus ? '+' : '') + fmtSpacedInt(num + 1);
       }
-      var cls = isAuto ? 'is-live-pop' : 'is-pop';
-      btn.classList.remove(cls);
+      var kind = btn.getAttribute('data-react') || 'like';
+      var pulseCls = kind === 'share' ? 'is-pulse-share' : (kind === 'comm' ? 'is-pulse-comm' : 'is-pulse-like');
+      btn.classList.remove('is-pulse-like', 'is-pulse-share', 'is-pulse-comm', 'is-pop', 'is-live-pop');
       void btn.offsetWidth;
-      btn.classList.add(cls);
-      setTimeout(function(){ btn.classList.remove(cls); }, 340);
+      btn.classList.add(pulseCls);
+      setTimeout(function(){ btn.classList.remove(pulseCls); }, isAuto ? 520 : 380);
+    }
+
+    function bumpViewsEl(vEl, delta){
+      if(!vEl) return;
+      var vCnt = vEl.querySelector('.nw-vcnt');
+      if(!vCnt) return;
+      var cur = parseInt((vEl.getAttribute('data-views') || vCnt.textContent || '0').replace(/[^0-9]/g, ''), 10) || 0;
+      var next = cur + delta;
+      vEl.setAttribute('data-views', String(next));
+      vCnt.textContent = fmtSpacedInt(next);
+      vEl.classList.remove('is-pulse-views');
+      void vEl.offsetWidth;
+      vEl.classList.add('is-pulse-views');
+      setTimeout(function(){ vEl.classList.remove('is-pulse-views'); }, 460);
     }
 
     function updatePeekAndMulti(){
@@ -4527,18 +4700,36 @@ img{display:block;max-width:100%}
       wrap.addEventListener('pointerleave', function(){ if(!drag.active) hoverPaused = false; });
     }
 
-    /* Living internal reaction pulse inside the active native window */
+    /* Living internal reaction & views pulse inside all 12 native windows (v22) */
     if(!reducedMotion){
-      setInterval(function(){
-        if(document.hidden || drag.active || !viewport || liveTicks >= 10) return;
-        var btns = viewport.querySelectorAll('.nw-rbtn[data-react]');
-        if(!btns.length) return;
-        var target = btns[liveTicks % Math.min(2, btns.length)];
+      var reactCycle = ['like', 'share', 'like', 'comm', 'share', 'like'];
+      var viewDeltas = [3, 5, 2, 6, 4, 7];
+      var viewTicks = 0;
+
+      function runReactTick(){
+        if(document.hidden || drag.active || !viewport || liveTicks >= 120) return;
+        var want = reactCycle[liveTicks % reactCycle.length];
+        var matches = viewport.querySelectorAll('.nw-rbtn[data-react="' + want + '"]');
+        var target = matches.length ? matches[liveTicks % matches.length] : viewport.querySelector('.nw-rbtn[data-react]');
         if(target){
           bumpReactBtn(target, true);
           liveTicks++;
         }
-      }, 3200);
+      }
+
+      function runViewTick(){
+        if(document.hidden || drag.active || !viewport || viewTicks >= 160) return;
+        var vEl = viewport.querySelector('.nw-views[data-views]');
+        if(vEl){
+          bumpViewsEl(vEl, viewDeltas[viewTicks % viewDeltas.length]);
+          viewTicks++;
+        }
+      }
+
+      setTimeout(runViewTick, 700);
+      setTimeout(runReactTick, 950);
+      setInterval(runReactTick, 1450);
+      setInterval(runViewTick, 1600);
     }
 
     function sync(keys){
@@ -4585,6 +4776,9 @@ img{display:block;max-width:100%}
 
   var DAY_FULL = ['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
   var focusedDayIdx = 4;
+  var rhyHoverPaused = false;
+  var rhyState = { activeDays: [0,1,2,3,4,5,6], pts: [], artPts: [], hasArt: true };
+  var rhyReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function buildSmoothPath(pts){
     if(!pts.length) return '';
@@ -4595,6 +4789,86 @@ img{display:block;max-width:100%}
       d += ' C ' + cx.toFixed(1) + ' ' + p0.y.toFixed(1) + ', ' + cx.toFixed(1) + ' ' + p1.y.toFixed(1) + ', ' + p1.x.toFixed(1) + ' ' + p1.y.toFixed(1);
     }
     return d;
+  }
+
+  function renderRhyFocus(dayIdx){
+    var pts = rhyState.pts;
+    var artPts = rhyState.artPts;
+    if(!pts.length) return;
+    focusedDayIdx = dayIdx;
+    var pt = pts[dayIdx] || pts[0];
+    var isFri = (dayIdx === 4);
+
+    var beamG = document.getElementById('rhyBeamG');
+    var beamRect = document.getElementById('rhyBeamRect');
+    var beamLine = document.getElementById('rhyBeamLine');
+    if(beamG) beamG.setAttribute('transform', 'translate(' + pt.x + ', 0)');
+    if(beamRect) beamRect.setAttribute('fill', isFri ? 'url(#rhyBeamOrange)' : 'url(#rhyBeamBlue)');
+    if(beamLine) beamLine.setAttribute('stroke', isFri ? '#FF4D00' : '#0047FF');
+
+    var dotsEl = document.getElementById('rhySvgDots');
+    if(dotsEl){
+      var svgStr = '';
+      for(var i = 0; i < pts.length; i++){
+        var p = pts[i];
+        var isFoc = (i === dayIdx);
+        if(!p.act){
+          svgStr += '<circle cx="' + p.x + '" cy="' + p.y.toFixed(1) + '" r="' + (isFoc ? '3.5' : '2.5') + '" fill="rgba(18,17,16,.22)"/>';
+          continue;
+        }
+        var col = i === 4 ? '#FF4D00' : '#0047FF';
+        if(isFoc){
+          svgStr += '<circle cx="' + p.x + '" cy="' + p.y.toFixed(1) + '" r="10.5" fill="' + col + '" fill-opacity="0.18"/>';
+          svgStr += '<circle cx="' + p.x + '" cy="' + p.y.toFixed(1) + '" r="5" fill="#FFFFFF" stroke="' + col + '" stroke-width="2.6"/>';
+        } else {
+          svgStr += '<circle cx="' + p.x + '" cy="' + p.y.toFixed(1) + '" r="6.2" fill="' + col + '" fill-opacity="0.13"/>';
+          svgStr += '<circle cx="' + p.x + '" cy="' + p.y.toFixed(1) + '" r="3.4" fill="#FFFFFF" stroke="' + col + '" stroke-width="2"/>';
+        }
+        if(rhyState.hasArt && artPts[i] && p.a > 0){
+          var ap = artPts[i];
+          svgStr += '<circle cx="' + ap.x + '" cy="' + ap.y.toFixed(1) + '" r="' + (isFoc ? '3.6' : '2.7') + '" fill="#FFFFFF" stroke="#FF4D00" stroke-width="' + (isFoc ? '2.2' : '1.8') + '"/>';
+        }
+      }
+      dotsEl.innerHTML = svgStr;
+    }
+
+    var grid = document.getElementById('rhyGrid');
+    if(grid){
+      grid.querySelectorAll('.rhy-node').forEach(function(n){
+        n.classList.toggle('is-focus', parseInt(n.getAttribute('data-day'), 10) === dayIdx);
+      });
+    }
+
+    var focusPill = document.getElementById('rhyFocusPill');
+    var focusTxt = document.getElementById('rhyFocusTxt');
+    if(focusPill) focusPill.classList.toggle('is-fri', isFri);
+    if(focusTxt){
+      if(!pt.act){
+        focusTxt.textContent = DAY_FULL[dayIdx] + ': пауза по выбранному ритму';
+      } else {
+        var bits = [];
+        if(pt.p > 0) bits.push(ruPl(pt.p, 'пост', 'поста', 'постов'));
+        if(pt.a > 0) bits.push(ruPl(pt.a, 'статья', 'статьи', 'статей'));
+        if(pt.v > 0) bits.push(ruPl(pt.v, 'ролик', 'ролика', 'роликов'));
+        var tail = isFri ? ' · еженедельный отчёт' : '';
+        focusTxt.textContent = DAY_FULL[dayIdx] + ': ' + ruPl(pt.sum, 'выход', 'выхода', 'выходов') + ' (' + bits.join(', ') + ')' + tail;
+      }
+    }
+  }
+
+  var stageRhyEl = document.getElementById('stageRhythm');
+  if(stageRhyEl){
+    stageRhyEl.addEventListener('pointerenter', function(){ rhyHoverPaused = true; });
+    stageRhyEl.addEventListener('pointerleave', function(){ rhyHoverPaused = false; });
+  }
+  if(!rhyReducedMotion){
+    setInterval(function(){
+      if(document.hidden || rhyHoverPaused || !rhyState.activeDays.length) return;
+      var ad = rhyState.activeDays;
+      var pos = ad.indexOf(focusedDayIdx);
+      var nextIdx = ad[(pos + 1) % ad.length];
+      renderRhyFocus(nextIdx);
+    }, 2400);
   }
 
   function updateRhythm(freq, totalOutputs, postsTotal, articlesTotal, videosTotal, plCount){
@@ -4635,48 +4909,49 @@ img{display:block;max-width:100%}
 
     var legVid = document.getElementById('rhyLegVid');
     if(legVid) legVid.classList.toggle('is-hidden', videosTotal <= 0);
+    var legArt = document.getElementById('rhyLegArt');
+    if(legArt) legArt.classList.toggle('is-hidden', articlesTotal <= 0);
 
-    /* Build gentle organic wave points across 7 days */
-    var waveOffsets = [0, -3.5, 1.5, -2.5, -5.5, 1.0, -2.0];
+    /* Studio two-layer Area-Spline curves across 7 days (viewBox 700x66, baseline y=59) */
+    var postWave = [2.5, -5.5, 3.0, -3.5, -8.0, 1.5, -4.0];
+    var artWave  = [0, -3.0, 2.0, -2.0, -5.0, 1.5, -1.5];
+    var ampBoost = Math.min(10, (nPl - 1) * 2.2);
     var pts = [];
+    var artPts = [];
     for(var i = 0; i < 7; i++){
       var isAct = activeDays.indexOf(i) !== -1;
       var daySum = dPosts[i] + dArts[i] + dVids[i];
       var x = 50 + i * 100;
-      var y = isAct ? Math.max(10, Math.min(26, 20 - Math.min(daySum, 6) * 1.4 + waveOffsets[i] + (dArts[i] > 0 ? -2.2 : 0))) : 36;
-      pts.push({ x: x, y: y, act: isAct, p: dPosts[i], a: dArts[i], v: dVids[i], sum: daySum });
+      var yPost = isAct
+        ? Math.max(11, Math.min(36, 30 - ampBoost - Math.min(daySum, 5) * 1.6 + postWave[i]))
+        : 55;
+      var yArt = isAct
+        ? Math.max(24, Math.min(52, 46 - (dArts[i] > 0 ? Math.min(14, 6 + dArts[i] * 3.5) : 0) + artWave[i]))
+        : 57;
+      pts.push({ x: x, y: yPost, act: isAct, p: dPosts[i], a: dArts[i], v: dVids[i], sum: daySum });
+      artPts.push({ x: x, y: yArt });
     }
 
-    var lineD = buildSmoothPath(pts);
-    var areaD = lineD + ' L 650 39 L 50 39 Z';
-    var lineEl = document.getElementById('rhyLinePath');
+    var postLineD = buildSmoothPath(pts);
+    var postAreaD = postLineD + ' L 650 59 L 50 59 Z';
+    var artLineD = articlesTotal > 0 ? buildSmoothPath(artPts) : '';
+    var artAreaD = articlesTotal > 0 ? (artLineD + ' L 650 59 L 50 59 Z') : '';
+
+    var pLineEl = document.getElementById('rhyPostLine');
+    var pAreaEl = document.getElementById('rhyPostArea');
+    var aLineEl = document.getElementById('rhyArtLine');
+    var aAreaEl = document.getElementById('rhyArtArea');
     var glowEl = document.getElementById('rhyGlowPath');
-    var areaEl = document.getElementById('rhyAreaPath');
-    var dotsEl = document.getElementById('rhySvgDots');
-    if(lineEl) lineEl.setAttribute('d', lineD);
-    if(glowEl) glowEl.setAttribute('d', lineD);
-    if(areaEl) areaEl.setAttribute('d', areaD);
-    if(dotsEl){
-      dotsEl.innerHTML = pts.map(function(pt, idx){
-        if(!pt.act){
-          return '<circle cx="' + pt.x + '" cy="' + pt.y.toFixed(1) + '" r="2.5" fill="rgba(18,17,16,.18)"/>';
-        }
-        var col = idx === 4 ? '#FF4D00' : (pt.a > 0 && pt.p === 0 ? '#FF4D00' : '#0047FF');
-        return '<circle cx="' + pt.x + '" cy="' + pt.y.toFixed(1) + '" r="6" fill="' + col + '" fill-opacity="0.14"/>' +
-               '<circle cx="' + pt.x + '" cy="' + pt.y.toFixed(1) + '" r="3.2" fill="#FFFFFF" stroke="' + col + '" stroke-width="2"/>';
-      }).join('');
-    }
+    if(pLineEl) pLineEl.setAttribute('d', postLineD);
+    if(pAreaEl) pAreaEl.setAttribute('d', postAreaD);
+    if(aLineEl) aLineEl.setAttribute('d', artLineD);
+    if(aAreaEl) aAreaEl.setAttribute('d', artAreaD);
+    if(glowEl) glowEl.setAttribute('d', postLineD);
 
-    function dayDetailText(idx){
-      var pt = pts[idx];
-      if(!pt || !pt.act) return DAY_FULL[idx] + ': пауза по выбранному ритму';
-      var bits = [];
-      if(pt.p > 0) bits.push(ruPl(pt.p, 'пост', 'поста', 'постов'));
-      if(pt.a > 0) bits.push(ruPl(pt.a, 'статья', 'статьи', 'статей'));
-      if(pt.v > 0) bits.push(ruPl(pt.v, 'ролик', 'ролика', 'роликов'));
-      if(idx === 4) bits.push('еженедельный отчёт');
-      return DAY_FULL[idx] + ': ' + bits.join(', ');
-    }
+    rhyState.activeDays = activeDays.slice();
+    rhyState.pts = pts;
+    rhyState.artPts = artPts;
+    rhyState.hasArt = articlesTotal > 0;
 
     function shortDayLabel(pt){
       if(!pt.act) return freq === 20 ? 'пауза' : 'тихо';
@@ -4688,34 +4963,48 @@ img{display:block;max-width:100%}
       return ruPl(pt.sum, 'выход', 'выхода', 'выходов');
     }
 
+    function renderSlots(pt){
+      if(!pt.act) return '<i class="rhy-slot is-idle"></i>';
+      var dots = [];
+      for(var a = 0; a < pt.p; a++) dots.push('p');
+      for(var b = 0; b < pt.a; b++) dots.push('a');
+      for(var c = 0; c < pt.v; c++) dots.push('v');
+      var maxShow = 6;
+      var shown = dots.slice(0, maxShow);
+      var out = shown.map(function(t){
+        return '<i class="rhy-slot' + (t === 'a' ? ' is-art' : (t === 'v' ? ' is-vid' : '')) + '"></i>';
+      }).join('');
+      if(dots.length > maxShow){
+        out += '<span class="rhy-slot-more">+' + (dots.length - maxShow) + '</span>';
+      }
+      return out;
+    }
+
     if(activeDays.indexOf(focusedDayIdx) === -1) focusedDayIdx = activeDays[0] || 0;
 
     var htmlDays = '';
     for(var j = 0; j < 7; j++){
       var pt = pts[j];
       var isFri = (j === 4);
-      var dotCls = 'rhy-dot' + (!pt.act ? ' is-idle' : (pt.a > 0 && pt.p > 0 ? ' is-mix' : (pt.a > 0 ? ' is-art' : '')));
       var nodeCls = 'rhy-node' + (pt.act ? ' is-active' : ' is-idle') + (isFri ? ' is-report' : '') + (j === focusedDayIdx ? ' is-focus' : '');
       htmlDays +=
         '<button type="button" class="' + nodeCls + '" data-day="' + j + '">' +
           '<span class="rhy-node-top">' +
-            '<i class="' + dotCls + '"></i>' +
             '<span class="rhy-dname">' + DAY_NAMES[j] + '</span>' +
             (isFri ? '<span class="rhy-rep-tag">Отчёт</span>' : '') +
           '</span>' +
+          '<span class="rhy-slots">' + renderSlots(pt) + '</span>' +
           '<span class="rhy-dcnt">' + shortDayLabel(pt) + '</span>' +
         '</button>';
     }
     grid.innerHTML = htmlDays;
 
-    var focusPill = document.getElementById('rhyFocusPill');
-    if(focusPill) focusPill.textContent = dayDetailText(focusedDayIdx);
+    renderRhyFocus(focusedDayIdx);
 
     grid.querySelectorAll('.rhy-node').forEach(function(btn){
       function activate(){
-        focusedDayIdx = parseInt(btn.getAttribute('data-day'), 10);
-        grid.querySelectorAll('.rhy-node').forEach(function(n){ n.classList.toggle('is-focus', n === btn); });
-        if(focusPill) focusPill.textContent = dayDetailText(focusedDayIdx);
+        var dIdx = parseInt(btn.getAttribute('data-day'), 10);
+        renderRhyFocus(dIdx);
       }
       btn.addEventListener('mouseenter', activate);
       btn.addEventListener('click', activate);
@@ -4723,15 +5012,18 @@ img{display:block;max-width:100%}
 
     var sumEl = document.getElementById('rhySummary');
     if(sumEl){
-      var parts = ['посты ' + postsTotal, 'статьи ' + articlesTotal];
-      if(videosTotal > 0) parts.push('ролики ' + videosTotal);
-      sumEl.innerHTML = 'Публикаций в месяц: <b>' + totalOutputs + '</b> (' + parts.join(' · ') + ')';
+      var breakdown = [];
+      if(postsTotal > 0) breakdown.push(ruPl(postsTotal, 'пост', 'поста', 'постов'));
+      if(articlesTotal > 0) breakdown.push(ruPl(articlesTotal, 'статья', 'статьи', 'статей'));
+      if(videosTotal > 0) breakdown.push(ruPl(videosTotal, 'ролик', 'ролика', 'роликов'));
+      var brTxt = breakdown.length > 1
+        ? breakdown.slice(0, -1).join(', ') + ' и ' + breakdown[breakdown.length - 1]
+        : (breakdown[0] || '');
+      sumEl.innerHTML = '<b>' + ruPl(totalOutputs, 'публикация', 'публикации', 'публикаций') + ' в месяц</b>' + (brTxt ? ' (' + brTxt + ')' : '');
     }
     var noteEl = document.getElementById('rhyNote');
     if(noteEl){
-      noteEl.textContent = freq === 30
-        ? 'Без выходных и праздников · План в договоре · 38-ФЗ'
-        : 'План фиксируем в договоре · 38-ФЗ';
+      noteEl.textContent = freq === 30 ? 'Без выходных · 38-ФЗ' : 'По графику · 38-ФЗ';
     }
   }
 
@@ -4778,7 +5070,7 @@ img{display:block;max-width:100%}
 
     animatePrice(total);
     var pSub = document.getElementById('priceSub');
-    if(pSub) pSub.textContent = 'в месяц · ' + ruPl(totalOutputs, 'публикация', 'публикации', 'публикаций') + ' · ' + fmtRub(perPub) + ' за публикацию';
+    if(pSub) pSub.textContent = 'в месяц · ' + fmtRub(perPub) + ' за публикацию';
 
     var plCnt = document.getElementById('plCountLbl');
     if(plCnt) plCnt.textContent = 'Выбрано: ' + ruPl(state.pls.length, 'площадка', 'площадки', 'площадок');
@@ -4795,13 +5087,7 @@ img{display:block;max-width:100%}
     if(vAdd) vAdd.textContent = '+' + fmtRub(VID_READY[vi]);
 
     var hSub = document.getElementById('hudSub');
-    if(hSub) hSub.textContent = ruPl(state.pls.length, 'активная площадка', 'активные площадки', 'активных площадок') + ' · ' + FREQ_SHORT[f];
-    var hPubs = document.getElementById('hudPubs');
-    if(hPubs) hPubs.textContent = ruPl(totalOutputs, 'публикация', 'публикации', 'публикаций') + ' в месяц';
-    var hUnit = document.getElementById('hudUnit');
-    if(hUnit) hUnit.textContent = fmtRub(perPub) + ' за публикацию';
-    var hRhy = document.getElementById('hudRhythm');
-    if(hRhy) hRhy.textContent = f === 30 ? '7/0' : (f === 20 ? '5/2' : (f === 12 ? '3 раза в неделю' : '1 раз в неделю'));
+    if(hSub) hSub.textContent = ruPl(state.pls.length, 'активная площадка', 'активные площадки', 'активных площадок');
 
     /* Update 2-tab platform selection counters */
     var mainKeys = ['vk','tg','mx','ok','dz','vc'];

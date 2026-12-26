@@ -7,7 +7,10 @@
 <link rel="icon" href="assets/cursor.svg" type="image/svg+xml">
 <title>Ведение соцсетей под ключ для бизнеса: SMM продвижение ВКонтакте, Telegram, MAX, Дзен, VC.ru, Пикабу, Хабр, TenChat, Сетка и LinkedIn | KLIQ</title>
 <meta name="description" content="Ведение соцсетей под ключ для бизнеса: SMM продвижение во ВКонтакте, Telegram, MAX, Одноклассниках, Яндекс Дзене, VC.ru, Пикабу, Хабре, TenChat, Сетке, LinkedIn, VK Видео и RuTube. Вы передаёте вводные один раз на старте, дальше площадки работают сами: ритм 7/0, проверка по 38-ФЗ, отчёт каждую неделю, смета от 48 600 ₽ в месяц.">
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
 <style>
+
 @font-face{font-family:'Montserrat';src:url('assets/fonts/montserrat.woff2') format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:'Inter';src:url('assets/fonts/inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
 
@@ -198,484 +201,637 @@ img{display:block;max-width:100%}
 .mk-ar{margin-left:auto;color:var(--muted);font-weight:700}
 
 /* ==========================================================================
-   SCREEN 1 · HERO (OPEN EDITORIAL CONFIGURATOR + LIVE MEDIA PLAN BOARD)
+   SCREEN 1 · 
+/* ==========================================================================
+   SCREEN 1 · HERO (v11: Dribbble / 21st.dev / Stripe Architectural Light)
    ========================================================================== */
 .scr-hero{
-  padding:clamp(16px,2.2vh,26px) 0 clamp(18px,2.4vh,28px);
-  justify-content:center;
+  min-height:calc(100vh - var(--hdr-h));
+  padding:20px 0 22px;
+  display:flex;
+  align-items:center;
   background:
-    radial-gradient(640px 360px at 84% 12%, rgba(255,77,0,.065), transparent 70%),
-    radial-gradient(560px 340px at 14% 88%, rgba(0,71,255,.045), transparent 70%),
+    radial-gradient(900px 460px at 84% 18%, rgba(255,77,0,.045), transparent 62%),
+    radial-gradient(760px 440px at 14% 82%, rgba(0,71,255,.035), transparent 60%),
     var(--bg);
 }
+.scr-hero .wrap{width:100%}
+
 .hero-top{
   display:grid;
-  grid-template-columns:minmax(0,1.28fr) minmax(0,.72fr);
-  gap:28px;
+  grid-template-columns:1fr auto;
+  gap:24px;
   align-items:center;
-  padding-bottom:18px;
-  margin-bottom:20px;
-  border-bottom:1px solid var(--line);
+  margin-bottom:18px;
 }
 .hero-h1{
-  font-weight:900;
-  font-size:clamp(30px,2.95vw,45px);
-  line-height:1.05;
-  letter-spacing:-.032em;
+  font-size:clamp(28px, 2.55vw, 39px);
+  font-weight:800;
+  line-height:1.08;
+  letter-spacing:-.03em;
+  max-width:700px;
 }
 .hero-h1 .hl{color:var(--or)}
 .hero-sub{
-  margin:9px 0 0;
-  font-size:15px;
+  margin:7px 0 0;
+  font-size:14.5px;
   line-height:1.48;
-  color:var(--muted);
+  color:var(--ink-2);
   max-width:650px;
 }
 
-/* Highlighted multi-layer Hero Facts block (48 часов / 7/0 / 5+ лет) */
+/* Elevated Architectural Fact Rail (48 часов / 7/0 / 5+ лет) */
 .hero-facts{
-  position:relative;
+  display:grid;
+  grid-template-columns:repeat(3, auto);
   background:var(--surface);
   border:1px solid rgba(18,17,16,.11);
   border-top:3px solid var(--or);
-  border-radius:var(--r-md);
-  box-shadow:var(--sh-2);
-  padding:14px 18px;
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:14px;
+  border-radius:16px;
+  box-shadow:0 14px 34px rgba(18,17,16,.075), 0 2px 6px rgba(18,17,16,.04), inset 0 1px 0 rgba(255,255,255,.95);
+  overflow:hidden;
 }
-.hero-facts::before{
-  content:"";
+.hf-item{
+  padding:11px 18px;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-width:118px;
+}
+.hf-item + .hf-item::before{
+  content:'';
   position:absolute;
-  top:10px;right:12px;
-  width:7px;height:7px;border-radius:50%;
-  background:var(--or);
-  box-shadow:0 0 0 0 rgba(255,77,0,.45);
-  animation:kliqPulse 2.4s infinite;
-}
-@keyframes kliqPulse{
-  0%{box-shadow:0 0 0 0 rgba(255,77,0,.45)}
-  70%{box-shadow:0 0 0 8px rgba(255,77,0,0)}
-  100%{box-shadow:0 0 0 0 rgba(255,77,0,0)}
-}
-.hf-item{position:relative;padding-right:10px}
-.hf-item:not(:last-child)::after{
-  content:"";position:absolute;right:-6px;top:4px;bottom:4px;width:1px;background:var(--line);
+  left:0;
+  top:18%;
+  bottom:18%;
+  width:1px;
+  background:rgba(18,17,16,.09);
 }
 .hf-val{
-  display:block;
-  font:900 clamp(19px,1.55vw,23px)/1.05 'Montserrat',sans-serif;
-  letter-spacing:-.02em;
+  font-family:'Montserrat',sans-serif;
+  font-size:19px;
+  font-weight:800;
+  line-height:1.1;
   color:var(--ink);
   font-variant-numeric:tabular-nums;
+  display:flex;
+  align-items:center;
+  gap:7px;
 }
-.hf-item:nth-child(1) .hf-val{color:var(--or)}
-.hf-item:nth-child(2) .hf-val{color:var(--bl)}
+.hf-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--ok);
+  box-shadow:0 0 0 4px rgba(15,138,75,.16);
+  animation:hfPulse 2.4s ease-in-out infinite;
+  flex:0 0 auto;
+}
+@keyframes hfPulse{
+  0%,100%{box-shadow:0 0 0 3px rgba(15,138,75,.16)}
+  50%{box-shadow:0 0 0 7px rgba(15,138,75,.04)}
+}
 .hf-lbl{
-  display:block;
-  margin-top:4px;
-  font-size:12px;
-  line-height:1.3;
+  margin-top:3px;
+  font-size:11.5px;
   color:var(--muted);
+  white-space:nowrap;
 }
 
-/* Hero Main Grid: Open Configurator (left) + Live Editorial Media Plan Board (right) */
+/* Main 2-column Hero Stage */
 .hero-grid{
   display:grid;
-  grid-template-columns:minmax(0,47fr) minmax(0,53fr);
-  gap:clamp(22px,2.6vw,38px);
+  grid-template-columns:1fr 1.13fr;
+  gap:22px;
   align-items:stretch;
 }
 
-/* Left: Open editorial configurator without heavy nested boxes */
-.cfg{
+/* ==========================================================================
+   LEFT: ARCHITECTURAL PRECISION CONFIGURATOR (21st.dev / Linear Style)
+   ========================================================================== */
+.cfg-console{
+  background:var(--surface);
+  border:1px solid rgba(18,17,16,.095);
+  border-radius:22px;
+  box-shadow:0 18px 46px rgba(18,17,16,.075), 0 2px 8px rgba(18,17,16,.035), inset 0 1px 0 rgba(255,255,255,.95);
   display:flex;
   flex-direction:column;
   justify-content:space-between;
-  gap:14px;
-}
-.cfg-sec{
-  padding-bottom:13px;
-  border-bottom:1px solid var(--line);
-}
-.cfg-sec:last-of-type{border-bottom:0;padding-bottom:0}
-.cfg-lbl{
-  display:flex;
-  align-items:baseline;
-  justify-content:space-between;
-  gap:12px;
-  margin-bottom:9px;
-}
-.cfg-lbl b{
-  font:800 13.5px/1.2 'Montserrat',sans-serif;
-  color:var(--ink);
-}
-.cfg-lbl span{
-  font-size:12.5px;
-  color:var(--muted);
-}
-
-/* Channel chips: tactile, open, crisp */
-.ch-main{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:8px;
-}
-.ch-chip{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:9px 12px;
-  border-radius:11px;
-  background:var(--surface);
-  border:1px solid var(--line);
-  text-align:left;
-  transition:border-color .18s ease, box-shadow .18s ease, transform .18s var(--ease), background .18s ease;
-}
-.ch-chip:hover{border-color:var(--line-strong);transform:translateY(-1px)}
-.ch-chip.is-on{
-  border-color:var(--or);
-  background:linear-gradient(180deg,#FFFFFF 0%, #FFF8F4 100%);
-  box-shadow:0 6px 16px rgba(255,77,0,.10);
-}
-.ch-ic{
-  width:24px;height:24px;border-radius:7px;flex-shrink:0;
-  display:flex;align-items:center;justify-content:center;
   overflow:hidden;
 }
-.ch-ic img{width:24px;height:24px;object-fit:contain}
-.ch-tx{display:flex;flex-direction:column;min-width:0;flex:1}
-.ch-tx b{font:700 13.5px/1.15 'Montserrat',sans-serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ch-tx span{font-size:11.5px;line-height:1.2;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
-.ch-chk{
-  width:18px;height:18px;border-radius:50%;
-  border:1.5px solid var(--line-strong);
-  display:flex;align-items:center;justify-content:center;
-  flex-shrink:0;transition:all .18s ease;
+.cfg-sec{
+  padding:15px 20px 14px;
+  border-bottom:1px solid rgba(18,17,16,.075);
 }
-.ch-chip.is-on .ch-chk{
-  background:var(--or);border-color:var(--or);color:#fff;
-}
-.ch-chk svg{width:10px;height:10px;opacity:0;transform:scale(.6);transition:all .18s ease}
-.ch-chip.is-on .ch-chk svg{opacity:1;transform:scale(1)}
-
-/* Expandable +8 platforms drawer */
-.ch-more-btn{
-  margin-top:8px;
-  width:100%;
+.cfg-head{
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:10px;
-  padding:8px 12px;
-  border-radius:10px;
-  border:1px dashed rgba(18,17,16,.20);
-  background:rgba(255,255,255,.55);
-  font:700 12.5px/1.2 'Montserrat',sans-serif;
-  color:var(--ink-2);
-  transition:border-color .18s, background .18s, color .18s;
+  margin-bottom:10px;
 }
-.ch-more-btn:hover{border-color:var(--or);color:var(--or);background:var(--surface)}
-.ch-more-btn .ch-m-cnt{
-  font:700 11.5px/1 'Inter',sans-serif;
+.cfg-title{
+  font-family:'Montserrat',sans-serif;
+  font-size:13px;
+  font-weight:700;
+  color:var(--ink);
+  letter-spacing:-.01em;
+}
+.cfg-meta{
+  font-size:12px;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.cfg-head-r{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.more-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:4px 10px;
+  border-radius:8px;
+  font-size:12px;
+  font-weight:600;
   color:var(--or);
-  background:var(--or-soft);
-  padding:4px 8px;border-radius:6px;
+  background:rgba(255,77,0,.08);
+  transition:background .2s var(--ease), transform .2s var(--ease);
 }
-.ch-extra{
-  display:grid;
-  grid-template-rows:0fr;
-  transition:grid-template-rows .32s var(--ease);
-}
-.ch-extra.is-open{grid-template-rows:1fr}
-.ch-extra-in{overflow:hidden}
-.ch-extra-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:7px;
-  padding-top:8px;
-}
-.ch-extra-grid .ch-chip{padding:7px 10px}
-.ch-extra-grid .ch-ic{width:20px;height:20px}
-.ch-extra-grid .ch-ic img{width:20px;height:20px}
-.ch-extra-grid .ch-tx b{font-size:12.5px}
-.ch-extra-grid .ch-tx span{font-size:11px}
+.more-btn:hover{background:rgba(255,77,0,.14)}
+.more-btn svg{transition:transform .28s var(--ease)}
+.more-btn.is-open svg{transform:rotate(180deg)}
 
-/* Rhythm segmented line */
-.seg-row{
+/* Architectural Platform Tiles (NO bulky orange-outlined boxes) */
+.ch-grid{
   display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:6px;
-}
-.seg-btn{
-  padding:9px 8px;
-  border-radius:10px;
-  background:var(--surface);
-  border:1px solid var(--line);
-  text-align:center;
-  transition:all .18s var(--ease);
-}
-.seg-btn b{display:block;font:800 13px/1.15 'Montserrat',sans-serif;color:var(--ink)}
-.seg-btn span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
-.seg-btn:hover{border-color:var(--line-strong)}
-.seg-btn.is-on{
-  border-color:var(--or);
-  background:linear-gradient(180deg,#FFFFFF 0%, #FFF4EE 100%);
-  box-shadow:0 6px 16px rgba(255,77,0,.13);
-}
-.seg-btn.is-on b{color:var(--or)}
-.seg-btn.is-on span{color:var(--ink-2)}
-
-/* Video: ONLY 2 honest modes (Без видео / С вашими готовыми роликами) */
-.vid-row{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-columns:repeat(2, 1fr);
   gap:8px;
 }
-.vid-btn{
-  padding:9px 12px;
-  border-radius:10px;
-  background:var(--surface);
-  border:1px solid var(--line);
+.ch-tile{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:9px 11px 9px 13px;
+  border-radius:12px;
+  background:#F7F4EE;
+  border:1px solid rgba(18,17,16,.06);
   text-align:left;
-  transition:all .18s var(--ease);
+  overflow:hidden;
+  transition:background .22s var(--ease), border-color .22s var(--ease), box-shadow .22s var(--ease), transform .22s var(--ease);
 }
-.vid-btn b{display:block;font:700 13px/1.2 'Montserrat',sans-serif;color:var(--ink)}
-.vid-btn span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
-.vid-btn:hover{border-color:var(--line-strong)}
-.vid-btn.is-on{
-  border-color:var(--bl);
-  background:linear-gradient(180deg,#FFFFFF 0%, #F4F7FF 100%);
-  box-shadow:0 6px 16px rgba(0,71,255,.09);
+.ch-tile::before{
+  content:'';
+  position:absolute;
+  left:0;
+  top:14%;
+  bottom:14%;
+  width:3px;
+  border-radius:0 3px 3px 0;
+  background:var(--pl-c, var(--or));
+  opacity:0;
+  transform:scaleY(.35);
+  transition:opacity .24s var(--ease), transform .24s var(--ease);
 }
-.vid-cnt-wrap{
-  display:none;
+.ch-tile:hover{
+  background:#FDFBF8;
+  border-color:rgba(18,17,16,.13);
+  transform:translateY(-1px);
+}
+.ch-tile.is-on{
+  background:#FFFFFF;
+  border-color:rgba(18,17,16,.15);
+  box-shadow:0 6px 16px rgba(18,17,16,.065), 0 1px 3px rgba(18,17,16,.04);
+}
+.ch-tile.is-on::before{
+  opacity:1;
+  transform:scaleY(1);
+}
+.ch-ico{
+  width:26px;
+  height:26px;
+  border-radius:7px;
+  overflow:hidden;
+  flex:0 0 26px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#FFFFFF;
+  box-shadow:0 1px 3px rgba(18,17,16,.08);
+}
+.ch-ico img{width:26px;height:26px;object-fit:cover}
+.ch-txt{min-width:0;flex:1}
+.ch-txt b{
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  line-height:1.18;
+  color:var(--ink);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.ch-txt span{
+  display:block;
+  font-size:11px;
+  line-height:1.25;
+  color:var(--muted);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  margin-top:1px;
+}
+.ch-ind{
+  width:17px;
+  height:17px;
+  border-radius:50%;
+  border:1.5px solid rgba(18,17,16,.18);
+  flex:0 0 17px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:background .22s var(--ease), border-color .22s var(--ease), transform .22s var(--ease);
+}
+.ch-ind svg{
+  width:10px;
+  height:10px;
+  opacity:0;
+  transform:scale(.5);
+  transition:opacity .2s var(--ease), transform .2s var(--ease);
+}
+.ch-tile.is-on .ch-ind{
+  background:var(--pl-c, var(--or));
+  border-color:var(--pl-c, var(--or));
+}
+.ch-tile.is-on .ch-ind svg{
+  opacity:1;
+  transform:scale(1);
+}
+
+/* Smooth expandable +8 drawer */
+.ch-drawer{
+  max-height:0;
+  overflow:hidden;
+  opacity:0;
+  transition:max-height .38s var(--ease), opacity .28s var(--ease), margin-top .28s var(--ease);
+  margin-top:0;
+}
+.ch-drawer .ch-tile{padding:7px 10px 7px 12px}
+.ch-drawer.is-open{
+  max-height:340px;
+  opacity:1;
+  margin-top:8px;
+}
+.ch-drawer-note{
+  margin-top:8px;
+  font-size:11.5px;
+  color:var(--muted);
+  display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:8px;
-  margin-top:8px;
-  padding-top:8px;
-  border-top:1px dashed var(--line);
 }
-.vid-cnt-wrap.is-show{display:flex}
-.vid-cnt-wrap span{font-size:12px;color:var(--muted);font-weight:600}
-.vc-btns{display:flex;gap:6px}
-.vc-b{
-  padding:5px 10px;border-radius:8px;
-  border:1px solid var(--line);background:var(--surface);
-  font:700 12px/1 'Montserrat',sans-serif;
-  transition:all .16s;
-}
-.vc-b.is-on{background:var(--bl);border-color:var(--bl);color:#fff}
 
-/* Bottom Price & CTA line */
-.price-bar{
+/* Animated Sliding Segmented Controller (Linear / Apple style) */
+.seg-track{
+  position:relative;
+  display:grid;
+  background:#F2EDE4;
+  border:1px solid rgba(18,17,16,.065);
+  border-radius:12px;
+  padding:3px;
+  user-select:none;
+}
+.seg-track.cols-4{grid-template-columns:repeat(4, 1fr)}
+.seg-track.cols-2{grid-template-columns:repeat(2, 1fr)}
+.seg-thumb{
+  position:absolute;
+  top:3px;
+  bottom:3px;
+  left:3px;
+  border-radius:9px;
+  background:#FFFFFF;
+  border:1px solid rgba(18,17,16,.08);
+  box-shadow:0 4px 12px rgba(18,17,16,.085), 0 1px 2px rgba(18,17,16,.04);
+  transition:transform .34s cubic-bezier(.22,1,.36,1), width .34s cubic-bezier(.22,1,.36,1);
+  pointer-events:none;
+  z-index:1;
+}
+.seg-btn{
+  position:relative;
+  z-index:2;
+  padding:8px 8px;
+  border-radius:9px;
+  text-align:center;
+  transition:color .22s var(--ease);
+}
+.seg-btn b{
+  display:block;
+  font-family:'Montserrat',sans-serif;
+  font-size:12.5px;
+  font-weight:700;
+  line-height:1.2;
+  color:var(--ink-2);
+  transition:color .22s var(--ease);
+}
+.seg-btn span{
+  display:block;
+  font-size:11px;
+  line-height:1.25;
+  color:var(--muted);
+  margin-top:2px;
+}
+.seg-btn.is-on b{color:var(--ink)}
+.seg-btn[data-freq="30"].is-on b{color:var(--or)}
+.seg-btn[data-vmode="ready"].is-on b{color:var(--bl)}
+
+/* Conditional Ready Video Volume Bar */
+.vid-vol{
+  max-height:0;
+  overflow:hidden;
+  opacity:0;
+  transition:max-height .32s var(--ease), opacity .24s var(--ease), margin-top .24s var(--ease);
+  margin-top:0;
+}
+.vid-vol.is-open{
+  max-height:64px;
+  opacity:1;
+  margin-top:9px;
+}
+.vid-vol-in{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:7px 11px;
+  border-radius:10px;
+  background:#FAF6F0;
+  border:1px solid rgba(18,17,16,.075);
+}
+.vid-vol-lbl{font-size:12px;color:var(--ink-2);font-weight:500}
+.vid-vol-btns{display:flex;gap:5px}
+.vv-btn{
+  padding:4px 10px;
+  border-radius:7px;
+  font-size:12px;
+  font-weight:700;
+  color:var(--ink-2);
+  background:#FFFFFF;
+  border:1px solid rgba(18,17,16,.10);
+  transition:all .2s var(--ease);
+}
+.vv-btn.is-on{
+  background:var(--bl);
+  border-color:var(--bl);
+  color:#FFFFFF;
+}
+.vid-vol-add{
+  font-size:12px;
+  font-weight:700;
+  color:var(--bl);
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+
+/* Bottom Price & CTA Dock */
+.cfg-dock{
+  padding:15px 20px;
+  background:linear-gradient(180deg, #FDFBF8 0%, #F6F0E6 100%);
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:16px;
-  padding-top:14px;
-  border-top:1.5px solid var(--ink);
 }
-.price-num{
-  font:900 clamp(28px,2.4vw,36px)/1 'Montserrat',sans-serif;
-  letter-spacing:-.03em;
+.price-wrap{min-width:0}
+.price-val{
+  font-family:'Montserrat',sans-serif;
+  font-size:clamp(28px, 2.3vw, 35px);
+  font-weight:800;
+  line-height:1;
   color:var(--bl);
+  letter-spacing:-.03em;
   font-variant-numeric:tabular-nums;
 }
-.price-meta{
-  display:block;
-  margin-top:4px;
-  font-size:12.5px;
+.price-sub{
+  margin-top:5px;
+  font-size:12px;
   color:var(--muted);
+  font-variant-numeric:tabular-nums;
 }
+.cta-main{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:13px 22px;
+  border-radius:13px;
+  background:var(--or);
+  color:#FFFFFF;
+  font-family:'Montserrat',sans-serif;
+  font-size:14px;
+  font-weight:700;
+  box-shadow:0 12px 26px rgba(255,77,0,.28), inset 0 1px 0 rgba(255,255,255,.28);
+  transition:transform .22s var(--ease), background .22s var(--ease), box-shadow .22s var(--ease);
+  white-space:nowrap;
+  flex:0 0 auto;
+}
+.cta-main:hover{
+  background:var(--or-hover);
+  transform:translateY(-1px);
+  box-shadow:0 16px 32px rgba(255,77,0,.34), inset 0 1px 0 rgba(255,255,255,.32);
+}
+.cta-main svg{transition:transform .22s var(--ease)}
+.cta-main:hover svg{transform:translateX(3px)}
 
 /* ==========================================================================
-   RIGHT COLUMN · LIVE EDITORIAL MEDIA PLAN & WEEK MATRIX BOARD
+   RIGHT: TWO-LAYER PREMIUM STAGE (Real Three.js 3D WebGL + Apache ECharts)
    ========================================================================== */
-.mp-board{
+.stage-panel{
   background:var(--surface);
-  border:1px solid rgba(18,17,16,.11);
-  border-radius:var(--r-lg);
-  box-shadow:var(--sh-3);
-  padding:20px 22px 18px;
+  border:1px solid rgba(18,17,16,.095);
+  border-radius:22px;
+  box-shadow:0 22px 54px rgba(18,17,16,.085), 0 3px 10px rgba(18,17,16,.04), inset 0 1px 0 rgba(255,255,255,.95);
   display:flex;
   flex-direction:column;
-  justify-content:space-between;
-  gap:14px;
-  position:relative;
   overflow:hidden;
 }
-.mp-hd{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
+
+/* Layer 1: Live Three.js 3D Studio Stage */
+.stage-3d{
+  position:relative;
+  height:252px;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255,255,255,.95) 0%, rgba(250,246,240,.88) 58%, rgba(242,235,224,.94) 100%);
+  overflow:hidden;
 }
-.mp-title b{
+.stage-3d::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background-image:radial-gradient(rgba(18,17,16,.09) 1px, transparent 1px);
+  background-size:20px 20px;
+  opacity:.55;
+  pointer-events:none;
+}
+#kliq3d{
+  position:relative;
+  z-index:1;
+  width:100%;
+  height:100%;
   display:block;
-  font:800 16px/1.2 'Montserrat',sans-serif;
+  cursor:grab;
+}
+#kliq3d:active{cursor:grabbing}
+
+.hud-tl{
+  position:absolute;
+  top:13px;
+  left:16px;
+  z-index:2;
+  pointer-events:none;
+}
+.hud-tl b{
+  display:block;
+  font-family:'Montserrat',sans-serif;
+  font-size:13.5px;
+  font-weight:700;
   color:var(--ink);
+  line-height:1.2;
 }
-.mp-title span{
+.hud-tl span{
   display:block;
-  font-size:12.5px;
+  font-size:11.5px;
   color:var(--muted);
   margin-top:2px;
 }
-.mp-live{
-  display:inline-flex;align-items:center;gap:7px;
-  font:700 12px/1 'Montserrat',sans-serif;
-  color:var(--ok);
-  background:var(--ok-soft);
-  padding:7px 11px;border-radius:8px;
-  white-space:nowrap;
-}
-.mp-live i{
-  width:7px;height:7px;border-radius:50%;background:var(--ok);
-  animation:liveBlink 1.8s infinite;
-}
-@keyframes liveBlink{0%,100%{opacity:1}50%{opacity:.35}}
-
-/* Structure proportional bar + 3 exact metrics */
-.mp-struct{
-  display:flex;flex-direction:column;gap:9px;
-}
-.mp-bar{
-  height:10px;
-  border-radius:999px;
-  background:var(--bg-alt);
-  overflow:hidden;
+.hud-tr{
+  position:absolute;
+  top:12px;
+  right:14px;
+  z-index:2;
   display:flex;
-  gap:2px;
+  gap:7px;
+  pointer-events:none;
 }
-.mp-seg{
-  height:100%;
-  border-radius:999px;
-  transition:width .45s var(--ease);
-}
-.mp-seg-posts{background:var(--bl)}
-.mp-seg-articles{background:var(--or)}
-.mp-seg-video{background:#0F8A4B}
-
-.mp-kpis{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:10px;
-}
-.mp-kpi{
-  padding:9px 11px;
-  border-radius:10px;
-  background:var(--bg);
-  border:1px solid var(--line);
-}
-.mp-kpi-top{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted)}
-.mp-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
-.mp-kpi b{
-  display:block;
-  margin-top:3px;
-  font:800 17px/1.15 'Montserrat',sans-serif;
+.hud-chip{
+  padding:5px 10px;
+  border-radius:9px;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(18,17,16,.09);
+  box-shadow:0 4px 12px rgba(18,17,16,.05);
+  font-size:11.5px;
+  font-weight:700;
   color:var(--ink);
   font-variant-numeric:tabular-nums;
 }
-
-/* Interactive Week Matrix (Пн-Вс × selected platforms) */
-.mp-matrix-wrap{
-  border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);
-  padding:12px 0;
-}
-.mp-days{
-  display:grid;
-  grid-template-columns:118px repeat(7,minmax(0,1fr));
-  gap:5px;
-  margin-bottom:7px;
-  align-items:center;
-}
-.mp-days .mp-d-hd{
-  text-align:center;
-  font:700 11.5px/1 'Montserrat',sans-serif;
+.hud-chip.is-bl{color:var(--bl)}
+.hud-bl{
+  position:absolute;
+  bottom:10px;
+  left:16px;
+  z-index:2;
+  pointer-events:none;
+  font-size:11px;
   color:var(--muted);
-  padding:5px 0;
+  background:rgba(255,255,255,.78);
+  padding:3px 9px;
   border-radius:7px;
-  transition:background .25s, color .25s;
+  border:1px solid rgba(18,17,16,.06);
 }
-.mp-days .mp-d-hd.is-now{
-  background:var(--or);
-  color:#fff;
+
+/* Layer 2: Apache ECharts Professional Interactive Chart */
+.stage-chart{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  padding:13px 18px 11px;
+  border-top:1px solid rgba(18,17,16,.08);
+  background:#FFFFFF;
 }
-.mp-days .mp-d-lbl{
-  font:700 11.5px/1 'Inter',sans-serif;
-  color:var(--muted);
-}
-.mp-rows{display:flex;flex-direction:column;gap:5px}
-.mp-row{
-  display:grid;
-  grid-template-columns:118px repeat(7,minmax(0,1fr));
-  gap:5px;
-  align-items:center;
-}
-.mp-r-name{
-  display:flex;align-items:center;gap:6px;
-  font:700 12px/1.1 'Montserrat',sans-serif;
-  color:var(--ink);
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.mp-r-dot{width:8px;height:8px;border-radius:3px;flex-shrink:0}
-.mp-cell{
-  height:24px;
-  border-radius:6px;
-  background:var(--bg);
-  border:1px solid rgba(18,17,16,.05);
-  display:flex;align-items:center;justify-content:center;
-  font:700 10.5px/1 'Inter',sans-serif;
-  color:transparent;
-  transition:transform .28s var(--ease), background .28s ease, box-shadow .28s ease;
-}
-.mp-cell.is-pub{
-  color:#fff;
-  border-color:transparent;
-}
-.mp-cell.is-col-now{
-  box-shadow:0 0 0 2px rgba(255,77,0,.28);
-  transform:scale(1.06);
-}
-.mp-day-feed{
-  margin-top:9px;
-  padding:8px 11px;
-  border-radius:9px;
-  background:var(--bg);
-  font-size:12px;
-  color:var(--ink-2);
+.chart-head{
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:10px;
+  margin-bottom:4px;
 }
-.mp-day-feed b{color:var(--or);font-family:'Montserrat',sans-serif}
-
-/* Non-linear organic wave of 4 weeks (NO diagonal line!) */
-.mp-wave-box{
+.chart-title{
+  font-family:'Montserrat',sans-serif;
+  font-size:13px;
+  font-weight:700;
+  color:var(--ink);
+}
+.chart-head{flex-wrap:nowrap}
+.chart-title{white-space:nowrap}
+.chart-leg{
   display:flex;
-  flex-direction:column;
-  gap:6px;
-}
-.mp-wave-hd{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  font-size:12px;color:var(--muted);
-}
-.mp-wave-hd b{color:var(--ink);font:700 12.5px/1.2 'Montserrat',sans-serif}
-.mp-wave-svg{width:100%;height:78px;display:block}
-.mp-foot-note{
+  align-items:center;
+  gap:11px;
   font-size:11.5px;
-  line-height:1.35;
+  color:var(--muted);
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.chart-leg i{
+  display:inline-block;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  margin-right:5px;
+  vertical-align:middle;
+}
+#kliqChart{
+  width:100%;
+  height:186px;
+  flex:1;
+  min-height:176px;
+}
+.chart-foot{
+  margin-top:4px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  font-size:11px;
   color:var(--muted);
 }
 
-/* ==========================================================================
-   SCREEN 2 · SHOWCASE (CRISP, NO BLUR, NO OVERLAP, NO DAILY CLIENT BRIEFS)
-   ========================================================================== */
+/* Enhanced 3D subtle perspective tilt on Screen 2 Showcase Stage */
+.sc-stage{
+  transform-style:preserve-3d;
+  transition:transform .32s var(--ease), box-shadow .32s var(--ease);
+}
+
+/* Responsive overrides for v11 Hero */
+@media (max-width:1180px){
+  .hero-top{grid-template-columns:1fr;gap:14px}
+  .hero-facts{justify-self:start}
+  .hero-grid{grid-template-columns:1fr;gap:18px}
+  .stage-3d{height:240px}
+}
+@media (max-width:640px){
+  .scr-hero{padding:16px 0 28px;min-height:auto}
+  .hero-facts{grid-template-columns:repeat(3, 1fr);width:100%}
+  .hf-item{padding:10px 10px;min-width:0}
+  .hf-val{font-size:16px}
+  .hf-lbl{font-size:10.5px;white-space:normal}
+  .ch-grid{grid-template-columns:1fr}
+  .seg-track.cols-4{grid-template-columns:repeat(2, 1fr);gap:4px}
+  .seg-track.cols-4 .seg-thumb{display:none}
+  .seg-track.cols-4 .seg-btn.is-on{background:#FFFFFF;box-shadow:0 3px 10px rgba(18,17,16,.08)}
+  .cfg-dock{flex-direction:column;align-items:stretch;gap:12px}
+  .cta-main{width:100%}
+  .stage-3d{height:210px}
+  .hud-tr{display:none}
+  .chart-head{flex-direction:column;align-items:flex-start;gap:4px}
+  .chart-leg{flex-wrap:wrap;gap:8px}
+  .chart-foot{flex-direction:column;align-items:flex-start;gap:3px}
+}
+
+/* SCREEN 2-7 STYLES */
 .sc-grid{
   display:grid;
   grid-template-columns:minmax(0,35fr) minmax(0,65fr);
@@ -1164,6 +1320,7 @@ img{display:block;max-width:100%}
   *{animation-duration:.01ms !important;transition-duration:.01ms !important}
   .rv{opacity:1;transform:none}
 }
+
 </style>
 <script type="application/ld+json">
 {
@@ -1227,7 +1384,6 @@ img{display:block;max-width:100%}
 </script>
 </head>
 <body>
-
 <header class="hdr" id="hdr">
   <div class="hdr-prog" id="hdrProg"></div>
   <div class="wrap hdr-in">
@@ -1265,242 +1421,211 @@ img{display:block;max-width:100%}
 <main>
 
 <!-- ======================================================================
-     SCREEN 1 · HERO (OPEN CONFIGURATOR + HIGHLIGHTED FACTS + LIVE MEDIA PLAN)
+     SCREEN 1 · HERO (v11: Architectural Configurator + Three.js 3D + ECharts)
      ====================================================================== -->
 <section class="scr scr-hero" id="hero">
   <div class="wrap">
-    <div class="hero-top rv is-in">
+    <div class="hero-top">
       <div>
         <h1 class="hero-h1">Ведение соцсетей под ключ для <span class="hl">бизнеса</span></h1>
-        <p class="hero-sub">Полное SMM продвижение во ВКонтакте, Telegram, MAX, Дзене, VC.ru и ещё 7 площадках: вы передаёте вводные один раз на старте, дальше мы ведём всё сами в ритме 7/0 с проверкой по 38-ФЗ.</p>
+        <p class="hero-sub">Передайте вводные один раз на старте. Дальше команда ведёт площадки каждый день 7/0 с проверкой по 38-ФЗ и отчётом каждую пятницу.</p>
       </div>
-      <div class="hero-facts" aria-label="Ключевые показатели работы KLIQ">
+      <div class="hero-facts" aria-label="Ключевые параметры запуска">
         <div class="hf-item">
-          <span class="hf-val">48 часов</span>
-          <span class="hf-lbl">до первых публикаций после старта</span>
+          <div class="hf-val"><span class="hf-dot" aria-hidden="true"></span>48 часов</div>
+          <div class="hf-lbl">Запуск с нуля</div>
         </div>
         <div class="hf-item">
-          <span class="hf-val">7/0</span>
-          <span class="hf-lbl">ежедневный ритм без выходных и пауз</span>
+          <div class="hf-val">7/0</div>
+          <div class="hf-lbl">Выход без выходных</div>
         </div>
         <div class="hf-item">
-          <span class="hf-val">5+ лет</span>
-          <span class="hf-lbl">опыта команды на рынке России</span>
+          <div class="hf-val">5+ лет</div>
+          <div class="hf-lbl">Опыт команды</div>
         </div>
       </div>
     </div>
 
     <div class="hero-grid">
-      <!-- LEFT: OPEN EDITORIAL CONFIGURATOR -->
-      <div class="cfg rv is-in rv-d1">
-        <div class="cfg-sec">
-          <div class="cfg-lbl">
-            <b>Выберите площадки для продвижения</b>
-            <span id="chCountLbl">Выбрано: 2 площадки</span>
-          </div>
-          <div class="ch-main" id="chMain">
-            <button class="ch-chip is-on" type="button" data-pl="vk">
-              <span class="ch-ic"><img src="assets/logos/vk-app.svg" alt="ВКонтакте"></span>
-              <span class="ch-tx"><b>ВКонтакте</b><span>Лента, карточки, витрина</span></span>
-              <span class="ch-chk"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2.2 6.2l2.5 2.5 5.1-5.4"/></svg></span>
-            </button>
-            <button class="ch-chip is-on" type="button" data-pl="tg">
-              <span class="ch-ic"><img src="assets/logos/telegram-app.svg" alt="Telegram"></span>
-              <span class="ch-tx"><b>Telegram</b><span>Канал, прогрев и запись</span></span>
-              <span class="ch-chk"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2.2 6.2l2.5 2.5 5.1-5.4"/></svg></span>
-            </button>
-            <button class="ch-chip" type="button" data-pl="mx">
-              <span class="ch-ic"><img src="assets/logos/max.png" alt="MAX"></span>
-              <span class="ch-tx"><b>MAX</b><span>Мессенджер и канал бренда</span></span>
-              <span class="ch-chk"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2.2 6.2l2.5 2.5 5.1-5.4"/></svg></span>
-            </button>
-            <button class="ch-chip" type="button" data-pl="ok">
-              <span class="ch-ic"><img src="assets/logos/odnoklassniki-app.svg" alt="Одноклассники"></span>
-              <span class="ch-tx"><b>Одноклассники</b><span>Группа и охваты в регионах</span></span>
-              <span class="ch-chk"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2.2 6.2l2.5 2.5 5.1-5.4"/></svg></span>
-            </button>
+      <!-- LEFT: ARCHITECTURAL CONFIGURATOR -->
+      <div class="cfg-console" aria-label="Конфигуратор ведения соцсетей">
+        <div>
+          <!-- 1. Platforms -->
+          <div class="cfg-sec">
+            <div class="cfg-head">
+              <div class="cfg-title">Площадки для продвижения</div>
+              <div class="cfg-head-r">
+                <span class="cfg-meta" id="plCountLbl">Выбрано: 2 площадки</span>
+                <button class="more-btn" type="button" id="moreBtn" aria-expanded="false">
+                  <span id="moreBtnTxt">+ ещё 8 площадок</span>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="ch-grid" id="plPrimary">
+              <button class="ch-tile is-on" type="button" data-pl="vk" style="--pl-c:#0077FF">
+                <span class="ch-ico"><img src="assets/logos/vk-app.svg" alt="ВКонтакте"></span>
+                <span class="ch-txt"><b>ВКонтакте</b><span>Лента, карточки, витрина</span></span>
+                <span class="ch-ind"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.4"/></svg></span>
+              </button>
+              <button class="ch-tile is-on" type="button" data-pl="tg" style="--pl-c:#2AABEE">
+                <span class="ch-ico"><img src="assets/logos/telegram-app.svg" alt="Telegram"></span>
+                <span class="ch-txt"><b>Telegram</b><span>Канал, прогрев и запись</span></span>
+                <span class="ch-ind"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.4"/></svg></span>
+              </button>
+              <button class="ch-tile" type="button" data-pl="mx" style="--pl-c:#0092FC">
+                <span class="ch-ico"><img src="assets/logos/max.png" alt="MAX"></span>
+                <span class="ch-txt"><b>MAX</b><span>Мессенджер и канал бренда</span></span>
+                <span class="ch-ind"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.4"/></svg></span>
+              </button>
+              <button class="ch-tile" type="button" data-pl="ok" style="--pl-c:#EE8208">
+                <span class="ch-ico"><img src="assets/logos/odnoklassniki-app.svg" alt="Одноклассники"></span>
+                <span class="ch-txt"><b>Одноклассники</b><span>Группа и охваты в регионах</span></span>
+                <span class="ch-ind"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.4"/></svg></span>
+              </button>
+            </div>
+
+            <div class="ch-drawer" id="moreDrawer">
+              <div class="ch-grid">
+                <button class="ch-tile" type="button" data-pl="dz" style="--pl-c:#121110">
+                  <span class="ch-ico"><img src="assets/logos/dzen.png" alt="Яндекс Дзен"></span>
+                  <span class="ch-txt"><b>Яндекс Дзен</b><span>Статьи и SEO в Яндексе</span></span>
+                  <span class="ch-ind"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.4"/></svg></span>
+                </button>
+                <button class="ch-tile" type="button" data-pl="vc" style="--pl-c:#E8506E">
+                  <span class="ch-ico"><img src="assets/logos/vc.png" alt="VC.ru"></span>
+                  <span class="ch-txt"><b>VC.ru</b><span>Кейсы и репутация в поиске</span></span>
+                  <span class="ch-ind"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.4"/></svg></span>
+                </button>
+                <button class="ch-tile" type="button" data-pl="pk" style="--pl-c:#4E9F3D">
+                  <span class="ch-ico"><img src="assets/logos/pikabu.png" alt="Пикабу"></span>
+                  <span class="ch-txt"><b>Пикабу</b><span>Истории и органический охват</span></span>
+                  <span class="ch-ind"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.4"/></svg></span>
+                </button>
+                <button class="ch-tile" type="button" data-pl="hb" style="--pl-c:#5B96B3">
+                  <span class="ch-ico"><img src="assets/logos/habr.png" alt="Хабр"></span>
+                  <span class="ch-txt"><b>Хабр</b><span>Технические статьи и B2B</span></span>
+                  <span class="ch-ind"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.4"/></svg></span>
+                </button>
+                <button class="ch-tile" type="button" data-pl="tc" style="--pl-c:#E63946">
+                  <span class="ch-ico"><img src="assets/logos/tenchat.png" alt="TenChat"></span>
+                  <span class="ch-txt"><b>TenChat</b><span>Деловые связи и клиенты</span></span>
+                  <span class="ch-ind"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.4"/></svg></span>
+                </button>
+                <button class="ch-tile" type="button" data-pl="st" style="--pl-c:#6D5DF6">
+                  <span class="ch-ico"><img src="assets/logos/setka.png" alt="Сетка"></span>
+                  <span class="ch-txt"><b>Сетка</b><span>Профессиональное сообщество</span></span>
+                  <span class="ch-ind"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.4"/></svg></span>
+                </button>
+                <button class="ch-tile" type="button" data-pl="li" style="--pl-c:#0A66C2">
+                  <span class="ch-ico" style="background:#0A66C2;color:#fff;font-family:'Montserrat',sans-serif;font-weight:800;font-size:12px">in</span>
+                  <span class="ch-txt"><b>LinkedIn</b><span>Деловая репутация и экспорт</span></span>
+                  <span class="ch-ind"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.4"/></svg></span>
+                </button>
+                <button class="ch-tile" type="button" data-pl="vd" style="--pl-c:#FF4D00">
+                  <span class="ch-ico" style="background:#FF4D00;color:#fff"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                  <span class="ch-txt"><b>VK Видео и RuTube</b><span>Публикация ваших роликов</span></span>
+                  <span class="ch-ind"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.4"/></svg></span>
+                </button>
+              </div>
+              <div class="ch-drawer-note">
+                <span>Выберите любые площадки, сцена 3D и график перестроятся сразу</span>
+              </div>
+            </div>
           </div>
 
-          <button class="ch-more-btn" type="button" id="chMoreBtn" aria-expanded="false">
-            <span>+ ещё 8 площадок: Дзен, VC.ru, Пикабу, Хабр, TenChat, Сетка, LinkedIn, Видео</span>
-            <span class="ch-m-cnt" id="chExtraCnt">Показать</span>
-          </button>
+          <!-- 2. Rhythm Sliding Segmented Control -->
+          <div class="cfg-sec">
+            <div class="cfg-head">
+              <div class="cfg-title">Ритм выходов на каждой площадке</div>
+              <span class="cfg-meta" id="freqMeta">Каждый день 7/0 без выходных</span>
+            </div>
+            <div class="seg-track cols-4" id="freqTrack">
+              <div class="seg-thumb" id="freqThumb"></div>
+              <button class="seg-btn" type="button" data-freq="4"><b>1 раз</b><span>в неделю</span></button>
+              <button class="seg-btn" type="button" data-freq="12"><b>3 раза</b><span>в неделю</span></button>
+              <button class="seg-btn" type="button" data-freq="20"><b>5 раз</b><span>в неделю</span></button>
+              <button class="seg-btn is-on" type="button" data-freq="30"><b>7/0</b><span>каждый день</span></button>
+            </div>
+          </div>
 
-          <div class="ch-extra" id="chExtra">
-            <div class="ch-extra-in">
-              <div class="ch-extra-grid">
-                <button class="ch-chip" type="button" data-pl="dz">
-                  <span class="ch-ic"><img src="assets/logos/dzen.png" alt="Яндекс Дзен"></span>
-                  <span class="ch-tx"><b>Яндекс Дзен</b><span id="dzBadge">Статьи в поиске Яндекса</span></span>
-                  <span class="ch-chk"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2.2 6.2l2.5 2.5 5.1-5.4"/></svg></span>
-                </button>
-                <button class="ch-chip" type="button" data-pl="vc">
-                  <span class="ch-ic"><img src="assets/logos/vc.png" alt="VC.ru"></span>
-                  <span class="ch-tx"><b>VC.ru</b><span>Кейсы и разборы для бизнеса</span></span>
-                  <span class="ch-chk"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2.2 6.2l2.5 2.5 5.1-5.4"/></svg></span>
-                </button>
-                <button class="ch-chip" type="button" data-pl="pk">
-                  <span class="ch-ic"><img src="assets/logos/pikabu.png" alt="Пикабу"></span>
-                  <span class="ch-tx"><b>Пикабу</b><span>Истории бренда и обсуждения</span></span>
-                  <span class="ch-chk"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2.2 6.2l2.5 2.5 5.1-5.4"/></svg></span>
-                </button>
-                <button class="ch-chip" type="button" data-pl="hb">
-                  <span class="ch-ic"><img src="assets/logos/habr.png" alt="Хабр"></span>
-                  <span class="ch-tx"><b>Хабр</b><span>Технические и продуктовые статьи</span></span>
-                  <span class="ch-chk"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2.2 6.2l2.5 2.5 5.1-5.4"/></svg></span>
-                </button>
-                <button class="ch-chip" type="button" data-pl="tc">
-                  <span class="ch-ic"><img src="assets/logos/tenchat.png" alt="TenChat"></span>
-                  <span class="ch-tx"><b>TenChat</b><span>Деловые связи и B2B заявки</span></span>
-                  <span class="ch-chk"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2.2 6.2l2.5 2.5 5.1-5.4"/></svg></span>
-                </button>
-                <button class="ch-chip" type="button" data-pl="st">
-                  <span class="ch-ic"><img src="assets/logos/setka.png" alt="Сетка"></span>
-                  <span class="ch-tx"><b>Сетка</b><span>Профессиональное сообщество</span></span>
-                  <span class="ch-chk"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2.2 6.2l2.5 2.5 5.1-5.4"/></svg></span>
-                </button>
-                <button class="ch-chip" type="button" data-pl="li">
-                  <span class="ch-ic" style="background:#0A66C2;color:#fff;font:800 11px/1 Montserrat,sans-serif">in</span>
-                  <span class="ch-tx"><b>LinkedIn</b><span>Международный и B2B профиль</span></span>
-                  <span class="ch-chk"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2.2 6.2l2.5 2.5 5.1-5.4"/></svg></span>
-                </button>
-                <button class="ch-chip" type="button" data-pl="vd">
-                  <span class="ch-ic" style="background:#FF4D00;color:#fff"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><path d="M3 2.2l7 3.8-7 3.8V2.2z"/></svg></span>
-                  <span class="ch-tx"><b>VK Видео и RuTube</b><span id="vdBadge">Публикация ваших роликов</span></span>
-                  <span class="ch-chk"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2.2 6.2l2.5 2.5 5.1-5.4"/></svg></span>
-                </button>
+          <!-- 3. Content & Video (ONLY 2 modes, NO video generation from scratch) -->
+          <div class="cfg-sec" style="border-bottom:0">
+            <div class="cfg-head">
+              <div class="cfg-title">Формат контента и видео</div>
+              <span class="cfg-meta" id="vidMeta">Посты, карточки и статьи</span>
+            </div>
+            <div class="seg-track cols-2" id="vidTrack">
+              <div class="seg-thumb" id="vidThumb"></div>
+              <button class="seg-btn is-on" type="button" data-vmode="none"><b>Без видео</b><span>Посты, карточки, статьи</span></button>
+              <button class="seg-btn" type="button" data-vmode="ready"><b>С вашими готовыми роликами</b><span>Оформление и публикация</span></button>
+            </div>
+            <div class="vid-vol" id="vidVolRow">
+              <div class="vid-vol-in">
+                <span class="vid-vol-lbl">Ваших роликов в месяц:</span>
+                <div class="vid-vol-btns">
+                  <button class="vv-btn" type="button" data-vcnt="4">4</button>
+                  <button class="vv-btn is-on" type="button" data-vcnt="8">8</button>
+                  <button class="vv-btn" type="button" data-vcnt="12">12</button>
+                  <button class="vv-btn" type="button" data-vcnt="16">16</button>
+                </div>
+                <span class="vid-vol-add" id="vidAddLbl">+12 600 ₽</span>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="cfg-sec">
-          <div class="cfg-lbl">
-            <b>Ритм выходов на каждой площадке</b>
-            <span id="freqDesc">Каждый день 7/0 без выходных</span>
+        <!-- 4. Price & CTA Dock -->
+        <div class="cfg-dock">
+          <div class="price-wrap">
+            <div class="price-val" id="priceVal">88 600 ₽</div>
+            <div class="price-sub" id="priceSub">в месяц · 60 выходов · 1 477 ₽ за выход</div>
           </div>
-          <div class="seg-row" id="freqRow">
-            <button class="seg-btn" type="button" data-freq="4"><b>1 раз</b><span>в неделю</span></button>
-            <button class="seg-btn" type="button" data-freq="12"><b>3 раза</b><span>в неделю</span></button>
-            <button class="seg-btn" type="button" data-freq="20"><b>5 раз</b><span>в неделю</span></button>
-            <button class="seg-btn is-on" type="button" data-freq="30"><b>7/0</b><span>каждый день</span></button>
-          </div>
-        </div>
-
-        <div class="cfg-sec">
-          <div class="cfg-lbl">
-            <b>Формат контента и видео</b>
-            <span>Без съёмок с нуля: честный объём</span>
-          </div>
-          <div class="vid-row" id="vidRow">
-            <button class="vid-btn is-on" type="button" data-vmode="none">
-              <b>Без видео</b>
-              <span>Посты, карточки и экспертные статьи</span>
-            </button>
-            <button class="vid-btn" type="button" data-vmode="ready">
-              <b>С вашими готовыми роликами</b>
-              <span id="vidReadyLbl">Оформление и публикация · +12 600 ₽</span>
-            </button>
-          </div>
-          <div class="vid-cnt-wrap" id="vidCntWrap">
-            <span>Сколько готовых роликов публикуем в месяц:</span>
-            <div class="vc-btns" id="vcBtns">
-              <button class="vc-b" type="button" data-vcnt="4">4 ролика</button>
-              <button class="vc-b is-on" type="button" data-vcnt="8">8 роликов</button>
-              <button class="vc-b" type="button" data-vcnt="12">12 роликов</button>
-              <button class="vc-b" type="button" data-vcnt="16">16 роликов</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="price-bar">
-          <div>
-            <div class="price-num" id="priceVal">88 600 ₽</div>
-            <span class="price-meta" id="priceMeta">в месяц · 60 публикаций · 1 477 ₽ за выход</span>
-          </div>
-          <a class="btn or" href="#lead">Бесплатный разбор →</a>
+          <a class="cta-main" href="#lead">
+            <span>Бесплатный разбор</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
         </div>
       </div>
 
-      <!-- RIGHT: LIVE EDITORIAL MEDIA PLAN & WEEK MATRIX BOARD -->
-      <div class="mp-board rv is-in rv-d2" aria-label="Живой медиаплан месяца">
-        <div class="mp-hd">
-          <div class="mp-title">
-            <b>Живой медиаплан месяца</b>
-            <span id="mpSub">Перестраивается сразу под ваш выбор площадок и ритма</span>
+      <!-- RIGHT: TWO-LAYER PREMIUM STAGE (Real Three.js 3D + Real Apache ECharts) -->
+      <div class="stage-panel" aria-label="3D-экосистема площадок и интерактивный график публикаций">
+        <!-- Top Layer: Live Three.js 3D WebGL Scene -->
+        <div class="stage-3d" id="stage3dWrap">
+          <canvas id="kliq3d"></canvas>
+          <div class="hud-tl">
+            <b>Живая 3D-экосистема площадок</b>
+            <span id="hudSub">2 активные площадки · ритм 7/0</span>
           </div>
-          <div class="mp-live"><i></i><span id="mpLiveLbl">Ритм 7/0 · 38-ФЗ</span></div>
+          <div class="hud-tr">
+            <span class="hud-chip is-bl" id="hudPubs">60 выходов в месяц</span>
+            <span class="hud-chip" id="hudUnit">1 477 ₽ за выход</span>
+          </div>
+          <div class="hud-bl">Двигайте курсором для 3D-обзора · клики слева обновляют сцену</div>
         </div>
 
-        <div class="mp-struct">
-          <div class="mp-bar" aria-hidden="true">
-            <div class="mp-seg mp-seg-posts" id="segPosts" style="width:74%"></div>
-            <div class="mp-seg mp-seg-articles" id="segArticles" style="width:26%"></div>
-            <div class="mp-seg mp-seg-video" id="segVideo" style="width:0%"></div>
-          </div>
-          <div class="mp-kpis">
-            <div class="mp-kpi">
-              <span class="mp-kpi-top"><span class="mp-dot" style="background:var(--bl)"></span>Посты и карточки</span>
-              <b id="kpiPosts">48 в месяц</b>
-            </div>
-            <div class="mp-kpi">
-              <span class="mp-kpi-top"><span class="mp-dot" style="background:var(--or)"></span>Статьи и разборы</span>
-              <b id="kpiArticles">12 в месяц</b>
-            </div>
-            <div class="mp-kpi">
-              <span class="mp-kpi-top"><span class="mp-dot" style="background:var(--ok)"></span>Цена одного выхода</span>
-              <b id="kpiPerPub">1 477 ₽</b>
+        <!-- Bottom Layer: Real Apache ECharts Interactive Spline Chart -->
+        <div class="stage-chart">
+          <div class="chart-head">
+            <div class="chart-title">План публикаций на 4 недели месяца</div>
+            <div class="chart-leg">
+              <span><i style="background:#0047FF"></i>Посты</span>
+              <span><i style="background:#FF4D00"></i>Статьи</span>
+              <span><i style="background:#0F8A4B"></i><em id="leg3Txt" style="font-style:normal">Всего</em></span>
             </div>
           </div>
-        </div>
-
-        <div class="mp-matrix-wrap">
-          <div class="mp-days" id="mpDays">
-            <span class="mp-d-lbl">Площадка</span>
-            <span class="mp-d-hd is-now" data-day="0">Пн</span>
-            <span class="mp-d-hd" data-day="1">Вт</span>
-            <span class="mp-d-hd" data-day="2">Ср</span>
-            <span class="mp-d-hd" data-day="3">Чт</span>
-            <span class="mp-d-hd" data-day="4">Пт</span>
-            <span class="mp-d-hd" data-day="5">Сб</span>
-            <span class="mp-d-hd" data-day="6">Вс</span>
+          <div id="kliqChart"></div>
+          <div class="chart-foot">
+            <span>План выходов фиксируем в договоре. Рост охватов и заявок является целью работы, а не обещанием.</span>
+            <span style="white-space:nowrap;font-weight:600;color:var(--ink-2)">38-ФЗ · отчёт по пятницам</span>
           </div>
-          <div class="mp-rows" id="mpRows"></div>
-          <div class="mp-day-feed" id="mpDayFeed">
-            <span><b>Понедельник:</b> ВКонтакте карточка услуги · Telegram экспертный пост</span>
-            <span>Проверено по 38-ФЗ</span>
-          </div>
-        </div>
-
-        <div class="mp-wave-box">
-          <div class="mp-wave-hd">
-            <b>Волна форматов на 4 недели месяца</b>
-            <span id="mpWaveLbl">4 пятничных отчёта со ссылками</span>
-          </div>
-          <svg class="mp-wave-svg" id="mpWaveSvg" viewBox="0 0 540 78" preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="waveGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#FF4D00" stop-opacity="0.22"/>
-                <stop offset="100%" stop-color="#FF4D00" stop-opacity="0.01"/>
-              </linearGradient>
-            </defs>
-            <line x1="0" y1="20" x2="540" y2="20" stroke="rgba(18,17,16,.07)" stroke-dasharray="4 4"/>
-            <line x1="0" y1="52" x2="540" y2="52" stroke="rgba(18,17,16,.07)" stroke-dasharray="4 4"/>
-            <path id="waveArea" d="" fill="url(#waveGrad)"/>
-            <path id="waveLine" d="" fill="none" stroke="#FF4D00" stroke-width="2.5" stroke-linecap="round"/>
-            <path id="waveSub" d="" fill="none" stroke="#0047FF" stroke-width="1.8" stroke-dasharray="5 4" stroke-linecap="round"/>
-            <g id="waveDots"></g>
-          </svg>
-          <div class="mp-foot-note">План выходов фиксируем в договоре. Рост охватов и заявок является целью работы, а не обещанием.</div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ======================================================================
-     SCREEN 2 · SHOWCASE (CRISP NATIVE PLATFORM VIEW, ZERO CLIENT BRIEF BURDEN)
-     ====================================================================== -->
 <section class="scr scr-alt" id="showcase">
   <div class="wrap">
     <div class="sec-hd rv">
@@ -2204,18 +2329,31 @@ img{display:block;max-width:100%}
 
   /* ---------- REVEAL ON SCROLL ---------- */
   var rvs = document.querySelectorAll('.rv');
+  function revealInViewport(){
+    var vh = window.innerHeight || 900;
+    rvs.forEach(function(el){
+      if(el.classList.contains('is-in')) return;
+      var r = el.getBoundingClientRect();
+      if(r.top < vh + 140 && r.bottom > -140){
+        el.classList.add('is-in');
+      }
+    });
+  }
   if('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(en){
         if(en.isIntersecting){ en.target.classList.add('is-in'); io.unobserve(en.target); }
       });
-    }, {threshold:0.08});
+    }, {threshold:0.01, rootMargin:'160px 0px 160px 0px'});
     rvs.forEach(function(el){ io.observe(el); });
   } else {
     rvs.forEach(function(el){ el.classList.add('is-in'); });
   }
+  window.addEventListener('scroll', revealInViewport, {passive:true});
+  window.addEventListener('resize', revealInViewport, {passive:true});
+  revealInViewport();
 
-  /* ---------- PRICING & LIVE MEDIA PLAN BOARD ---------- */
+  /* ---------- PRICING TABLES (100% verified >= 48 600 ₽, 0 endings 500/900/999) ---------- */
   var REG_TOTAL   = [
     [48600, 54400, 62800, 68600],
     [58400, 68800, 79400, 88600],
@@ -2231,27 +2369,29 @@ img{display:block;max-width:100%}
   var FIDX        = {4:0, 12:1, 20:2, 30:3};
   var VIDX        = {4:0, 8:1, 12:2, 16:3};
   var FREQ_TXT    = {4:'Один раз в неделю', 12:'Три раза в неделю', 20:'Пять раз в неделю', 30:'Каждый день 7/0 без выходных'};
-  var DAYS_FULL   = ['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
+  var FREQ_SHORT  = {4:'1 раз в неделю', 12:'3 раза в неделю', 20:'5 раз в неделю', 30:'ритм 7/0'};
 
   var PL_META = {
-    vk:{name:'ВКонтакте', color:'#0077FF', short:'ВК', kind:'post', fmt:'карточка услуги'},
-    tg:{name:'Telegram',  color:'#2AABEE', short:'ТГ', kind:'post', fmt:'экспертный пост'},
-    mx:{name:'MAX',       color:'#0092FC', short:'MX', kind:'post', fmt:'короткий разбор'},
-    ok:{name:'Одноклассники', color:'#EE8208', short:'ОК', kind:'post', fmt:'пост в ленту'},
-    dz:{name:'Яндекс Дзен', color:'#121110', short:'ДЗ', kind:'article', fmt:'SEO статья'},
-    vc:{name:'VC.ru',     color:'#E8506E', short:'VC', kind:'article', fmt:'кейс-разбор'},
-    pk:{name:'Пикабу',    color:'#4E9F3D', short:'ПК', kind:'article', fmt:'история бренда'},
-    hb:{name:'Хабр',      color:'#5B96B3', short:'ХБ', kind:'article', fmt:'техническая статья'},
-    tc:{name:'TenChat',   color:'#E63946', short:'TC', kind:'article', fmt:'деловой кейс'},
-    st:{name:'Сетка',     color:'#6D5DF6', short:'СТ', kind:'post', fmt:'профессиональный пост'},
-    li:{name:'LinkedIn',  color:'#0A66C2', short:'IN', kind:'article', fmt:'B2B публикация'},
-    vd:{name:'VK Видео / RuTube', color:'#FF4D00', short:'ВД', kind:'video', fmt:'готовый ролик'}
+    vk:{name:'ВКонтакте',        color:'#0077FF', short:'VK', kind:'post',    sub:'Лента и витрина'},
+    tg:{name:'Telegram',         color:'#2AABEE', short:'TG', kind:'post',    sub:'Канал и прогрев'},
+    mx:{name:'MAX',              color:'#0092FC', short:'MX', kind:'post',    sub:'Канал бренда'},
+    ok:{name:'Одноклассники',    color:'#EE8208', short:'OK', kind:'post',    sub:'Регионы и лента'},
+    dz:{name:'Яндекс Дзен',      color:'#121110', short:'ДЗ', kind:'article', sub:'SEO статьи'},
+    vc:{name:'VC.ru',            color:'#E8506E', short:'VC', kind:'article', sub:'Кейсы и поиск'},
+    pk:{name:'Пикабу',           color:'#4E9F3D', short:'ПК', kind:'article', sub:'Органика'},
+    hb:{name:'Хабр',             color:'#5B96B3', short:'ХБ', kind:'article', sub:'B2B и разборы'},
+    tc:{name:'TenChat',          color:'#E63946', short:'TC', kind:'article', sub:'Деловая сеть'},
+    st:{name:'Сетка',            color:'#6D5DF6', short:'СТ', kind:'post',    sub:'Комьюнити'},
+    li:{name:'LinkedIn',         color:'#0A66C2', short:'IN', kind:'article', sub:'B2B репутация'},
+    vd:{name:'VK Видео / RuTube',color:'#FF4D00', short:'ВД', kind:'video',   sub:'Ваши ролики'}
   };
+  var PL_ORDER = ['vk','tg','mx','ok','dz','vc','pk','hb','tc','st','li','vd'];
 
-  var EXTRA_KEYS = ['dz','vc','pk','hb','tc','st','li','vd'];
-  var state = {pls:['vk','tg'], freq:30, vmode:'none', vcnt:8, activeDay:0};
+  var state = {pls:['vk','tg'], freq:30, vmode:'none', vcnt:8};
+  var displayedPrice = 88600;
+  var priceAnimId = null;
 
-    function fmtRub(n){ return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽'; }
+  function fmtRub(n){ return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽'; }
   function ruPl(n, a, b, c){
     var m10 = n % 10, m100 = n % 100;
     if(m10 === 1 && m100 !== 11) return n + ' ' + a;
@@ -2259,104 +2399,471 @@ img{display:block;max-width:100%}
     return n + ' ' + c;
   }
 
-  function dayPattern(freq, offset){
-    if(freq === 30) return [1,1,1,1,1,1,1];
-    if(freq === 20) return [1,1,1,1,1,0,0];
-    if(freq === 12) return offset % 2 === 0 ? [1,0,1,0,1,0,0] : [0,1,0,1,0,1,0];
-    var arr = [0,0,0,0,0,0,0];
-    arr[offset % 5] = 1;
-    return arr;
+  /* Animated rolling price counter */
+  function animatePrice(target){
+    var el = document.getElementById('priceVal');
+    if(!el) return;
+    if(priceAnimId) cancelAnimationFrame(priceAnimId);
+    var start = displayedPrice;
+    var diff = target - start;
+    if(Math.abs(diff) < 1){
+      displayedPrice = target;
+      el.textContent = fmtRub(target);
+      return;
+    }
+    var dur = 360;
+    var t0 = performance.now();
+    function step(now){
+      var k = Math.min(1, (now - t0) / dur);
+      var ease = 1 - Math.pow(1 - k, 3);
+      displayedPrice = start + diff * ease;
+      el.textContent = fmtRub(displayedPrice);
+      if(k < 1){
+        priceAnimId = requestAnimationFrame(step);
+      } else {
+        displayedPrice = target;
+        el.textContent = fmtRub(target);
+      }
+    }
+    priceAnimId = requestAnimationFrame(step);
   }
 
-  function renderWave(totalPubs, freq){
-    var svgW = 540, svgH = 78;
-    var baseAmp = freq === 30 ? 18 : (freq === 20 ? 15 : (freq === 12 ? 12 : 9));
-    var pts = [
-      {x:16,  y:44},
-      {x:96,  y:44 - baseAmp * 0.9},
-      {x:176, y:44 + baseAmp * 0.35},
-      {x:260, y:44 - baseAmp * 1.15},
-      {x:344, y:44 + baseAmp * 0.2},
-      {x:432, y:44 - baseAmp * 1.05},
-      {x:524, y:44 - baseAmp * 0.45}
+  /* Sliding segmented controller positioning */
+  function positionThumb(trackId, thumbId){
+    var track = document.getElementById(trackId);
+    var thumb = document.getElementById(thumbId);
+    if(!track || !thumb) return;
+    var active = track.querySelector('.seg-btn.is-on');
+    if(!active) return;
+    thumb.style.width = active.offsetWidth + 'px';
+    thumb.style.transform = 'translateX(' + (active.offsetLeft - 3) + 'px)';
+  }
+
+  /* ---------- REAL THREE.JS 3D WEBGL SCENE (Light Architectural Studio) ---------- */
+  var threeCtrl = (function(){
+    var canvas = document.getElementById('kliq3d');
+    var wrap = document.getElementById('stage3dWrap');
+    if(!canvas || !wrap || typeof THREE === 'undefined') return {sync:function(){}};
+
+    var renderer;
+    try{
+      renderer = new THREE.WebGLRenderer({canvas:canvas, antialias:true, alpha:true, powerPreference:'high-performance'});
+    } catch(e){
+      return {sync:function(){}};
+    }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(34, 2, 0.1, 100);
+    camera.position.set(0, 0.18, 6.05);
+
+    var hemi = new THREE.HemisphereLight(0xffffff, 0xeadfce, 1.35);
+    scene.add(hemi);
+    var keyLight = new THREE.DirectionalLight(0xfffcf7, 1.25);
+    keyLight.position.set(4.5, 6.5, 7.0);
+    scene.add(keyLight);
+    var rimLight = new THREE.DirectionalLight(0xd9e8ff, 0.85);
+    rimLight.position.set(-5.5, 2.0, -4.0);
+    scene.add(rimLight);
+    var warmAccent = new THREE.PointLight(0xff5b02, 0.65, 14);
+    warmAccent.position.set(2.4, -1.6, 4.2);
+    scene.add(warmAccent);
+
+    var root = new THREE.Group();
+    scene.add(root);
+
+    /* Central Architectural KLIQ Orbital Core */
+    var coreGroup = new THREE.Group();
+    coreGroup.position.set(0, 0.02, -2.05);
+    root.add(coreGroup);
+
+    var coreGeo = new THREE.IcosahedronGeometry(0.88, 1);
+    var coreMat = new THREE.MeshPhysicalMaterial({
+      color:0xfaf6f0,
+      roughness:0.18,
+      metalness:0.06,
+      clearcoat:0.75,
+      clearcoatRoughness:0.15
+    });
+    var coreMesh = new THREE.Mesh(coreGeo, coreMat);
+    coreGroup.add(coreMesh);
+
+    var wireMat = new THREE.MeshBasicMaterial({color:0xff4d00, wireframe:true, transparent:true, opacity:0.18});
+    var coreWire = new THREE.Mesh(new THREE.IcosahedronGeometry(0.93, 1), wireMat);
+    coreGroup.add(coreWire);
+
+    var ring1 = new THREE.Mesh(
+      new THREE.TorusGeometry(1.65, 0.018, 16, 96),
+      new THREE.MeshPhysicalMaterial({color:0xff4d00, roughness:0.25, metalness:0.25, clearcoat:0.5})
+    );
+    ring1.rotation.x = Math.PI * 0.42;
+    ring1.rotation.y = 0.22;
+    coreGroup.add(ring1);
+
+    var ring2 = new THREE.Mesh(
+      new THREE.TorusGeometry(2.15, 0.012, 16, 110),
+      new THREE.MeshPhysicalMaterial({color:0x0047ff, roughness:0.3, metalness:0.18, transparent:true, opacity:0.42})
+    );
+    ring2.rotation.x = Math.PI * 0.56;
+    ring2.rotation.y = -0.35;
+    coreGroup.add(ring2);
+
+    var dotsGroup = new THREE.Group();
+    coreGroup.add(dotsGroup);
+    var dotGeo = new THREE.SphereGeometry(0.055, 16, 16);
+    var dotMats = [
+      new THREE.MeshPhysicalMaterial({color:0xff4d00, roughness:0.2, clearcoat:0.6}),
+      new THREE.MeshPhysicalMaterial({color:0x0047ff, roughness:0.2, clearcoat:0.6}),
+      new THREE.MeshPhysicalMaterial({color:0x121110, roughness:0.3, clearcoat:0.4})
     ];
-    var subPts = pts.map(function(p, i){
-      return {x:p.x, y:Math.min(68, p.y + 14 + (i % 2 === 0 ? 4 : -2))};
-    });
-
-    function smoothPath(list){
-      var d = 'M ' + list[0].x + ' ' + list[0].y;
-      for(var i = 0; i < list.length - 1; i++){
-        var p0 = list[Math.max(0, i - 1)], p1 = list[i], p2 = list[i + 1], p3 = list[Math.min(list.length - 1, i + 2)];
-        var cp1x = p1.x + (p2.x - p0.x) / 6;
-        var cp1y = p1.y + (p2.y - p0.y) / 6;
-        var cp2x = p2.x - (p3.x - p1.x) / 6;
-        var cp2y = p2.y - (p3.y - p1.y) / 6;
-        d += ' C ' + cp1x.toFixed(1) + ' ' + cp1y.toFixed(1) + ', ' + cp2x.toFixed(1) + ' ' + cp2y.toFixed(1) + ', ' + p2.x + ' ' + p2.y;
-      }
-      return d;
+    for(var di = 0; di < 12; di++){
+      var dm = new THREE.Mesh(dotGeo, dotMats[di % 3]);
+      var ang = (di / 12) * Math.PI * 2;
+      var rad = 2.0 + (di % 3) * 0.42;
+      dm.position.set(Math.cos(ang) * rad, Math.sin(ang * 2) * 0.52, Math.sin(ang) * rad * 0.65);
+      dotsGroup.add(dm);
     }
 
-    var lineD = smoothPath(pts);
-    var areaD = lineD + ' L 524 ' + svgH + ' L 16 ' + svgH + ' Z';
-    var subD  = smoothPath(subPts);
-
-    document.getElementById('waveLine').setAttribute('d', lineD);
-    document.getElementById('waveArea').setAttribute('d', areaD);
-    document.getElementById('waveSub').setAttribute('d', subD);
-
-    var dotsG = document.getElementById('waveDots');
-    var markers = [1, 3, 5, 6];
-    var html = '';
-    markers.forEach(function(idx, w){
-      var p = pts[idx];
-      html += '<circle cx="' + p.x + '" cy="' + p.y.toFixed(1) + '" r="4.2" fill="#FFFFFF" stroke="#FF4D00" stroke-width="2.2"/>';
-      html += '<text x="' + (w === 3 ? (p.x - 16) : p.x) + '" y="74" text-anchor="middle" fill="#6E6B65" font-size="10" font-family="Montserrat,sans-serif" font-weight="700">' + 'Неделя ' + (w + 1) + '</text>';
-    });
-    dotsG.innerHTML = html;
-  }
-
-  function renderMatrix(){
-    var rowsEl = document.getElementById('mpRows');
-    var shown = state.pls.slice(0, 5);
-    var extraHidden = Math.max(0, state.pls.length - shown.length);
-    var html = '';
-
-    shown.forEach(function(pl, idx){
-      var m = PL_META[pl];
-      var pat = dayPattern(state.freq, idx);
-      html += '<div class="mp-row"><div class="mp-r-name"><span class="mp-r-dot" style="background:' + m.color + '"></span>' + m.name + '</div>';
-      for(var d = 0; d < 7; d++){
-        var on = pat[d] === 1;
-        var cls = 'mp-cell' + (on ? ' is-pub' : '') + (d === state.activeDay ? ' is-col-now' : '');
-        var st = on ? (' style="background:' + m.color + '"') : '';
-        html += '<div class="' + cls + '"' + st + '>' + (on ? m.short : '') + '</div>';
-      }
-      html += '</div>';
-    });
-
-    if(extraHidden > 0){
-      html += '<div style="font-size:11.5px;color:#6E6B65;padding-top:3px">И ещё ' + ruPl(extraHidden, 'выбранная площадка', 'выбранные площадки', 'выбранных площадок') + ' в общем плане выходов</div>';
+    function makeRoundedCardGeo(w, h, r, d){
+      var s = new THREE.Shape();
+      var x = -w/2, y = -h/2;
+      s.moveTo(x + r, y);
+      s.lineTo(x + w - r, y);
+      s.quadraticCurveTo(x + w, y, x + w, y + r);
+      s.lineTo(x + w, y + h - r);
+      s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      s.lineTo(x + r, y + h);
+      s.quadraticCurveTo(x, y + h, x, y + h - r);
+      s.lineTo(x, y + r);
+      s.quadraticCurveTo(x, y, x + r, y);
+      return new THREE.ExtrudeGeometry(s, {
+        depth:d,
+        bevelEnabled:true,
+        bevelSegments:4,
+        steps:1,
+        bevelSize:0.045,
+        bevelThickness:0.045
+      });
     }
-    rowsEl.innerHTML = html;
 
-    var dayHeaders = document.querySelectorAll('#mpDays .mp-d-hd');
-    dayHeaders.forEach(function(el, i){ el.classList.toggle('is-now', i === state.activeDay); });
+    function makeCardTexture(key){
+      var meta = PL_META[key];
+      var c = document.createElement('canvas');
+      c.width = 512;
+      c.height = 320;
+      var ctx = c.getContext('2d');
 
-    var activeItems = [];
-    shown.forEach(function(pl, idx){
-      var pat = dayPattern(state.freq, idx);
-      if(pat[state.activeDay] === 1){
-        activeItems.push(PL_META[pl].name + ': ' + PL_META[pl].fmt);
-      }
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, 512, 320);
+
+      ctx.fillStyle = meta.color;
+      ctx.fillRect(0, 0, 512, 22);
+
+      ctx.strokeStyle = 'rgba(18,17,16,0.08)';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(2, 2, 508, 316);
+
+      ctx.fillStyle = meta.color;
+      ctx.beginPath();
+      if(ctx.roundRect) ctx.roundRect(36, 56, 86, 86, 22);
+      else ctx.rect(36, 56, 86, 86);
+      ctx.fill();
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 34px Montserrat, Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(meta.short, 79, 101);
+
+      ctx.fillStyle = 'rgba(15,138,75,0.18)';
+      ctx.beginPath();
+      ctx.arc(462, 74, 20, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#0F8A4B';
+      ctx.beginPath();
+      ctx.arc(462, 74, 10, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#121110';
+      ctx.font = '800 36px Montserrat, Inter, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillText(meta.name.length > 15 ? meta.name.slice(0,14) + '.' : meta.name, 36, 206);
+
+      ctx.fillStyle = '#6E6B65';
+      ctx.font = '500 24px Inter, sans-serif';
+      ctx.fillText(meta.sub, 36, 246);
+
+      ctx.fillStyle = '#F2EDE4';
+      ctx.beginPath();
+      if(ctx.roundRect) ctx.roundRect(36, 272, 440, 12, 6);
+      else ctx.rect(36, 272, 440, 12);
+      ctx.fill();
+      ctx.fillStyle = meta.color;
+      ctx.beginPath();
+      if(ctx.roundRect) ctx.roundRect(36, 272, 310, 12, 6);
+      else ctx.rect(36, 272, 310, 12);
+      ctx.fill();
+
+      var tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 4;
+      return tex;
+    }
+
+    var cardBodyGeo = makeRoundedCardGeo(1.72, 1.06, 0.14, 0.08);
+    var cardFaceGeo = new THREE.PlaneGeometry(1.66, 1.00);
+    var cardBodyMat = new THREE.MeshPhysicalMaterial({
+      color:0xf7f3ec,
+      roughness:0.22,
+      metalness:0.05,
+      clearcoat:0.55
     });
-    var feedEl = document.getElementById('mpDayFeed');
-    var dayText = activeItems.length
-      ? activeItems.slice(0, 2).join(' · ') + (activeItems.length > 2 ? (' и ещё ' + (activeItems.length - 2)) : '')
-      : 'Подготовка материалов и проверка текстов к следующему выходу';
-    feedEl.innerHTML = '<span><b>' + DAYS_FULL[state.activeDay] + ':</b> ' + dayText + '</span><span>Проверено по 38-ФЗ</span>';
+
+    var cards = {};
+    PL_ORDER.forEach(function(key){
+      var g = new THREE.Group();
+      var body = new THREE.Mesh(cardBodyGeo, cardBodyMat);
+      body.position.z = -0.04;
+      g.add(body);
+
+      var faceMat = new THREE.MeshBasicMaterial({map:makeCardTexture(key)});
+      var face = new THREE.Mesh(cardFaceGeo, faceMat);
+      face.position.z = 0.088;
+      g.add(face);
+
+      g.scale.set(0.001, 0.001, 0.001);
+      g.userData = {
+        active:false,
+        tx:0, ty:0, tz:0,
+        rx:0, ry:0, rz:0,
+        ts:0.001,
+        phase:Math.random() * Math.PI * 2
+      };
+      root.add(g);
+      cards[key] = g;
+    });
+
+    var orbitSpeed = 1.0;
+
+    function sync(activeKeys, freq){
+      orbitSpeed = freq === 30 ? 1.15 : (freq === 20 ? 0.92 : (freq === 12 ? 0.72 : 0.55));
+      var n = activeKeys.length;
+      PL_ORDER.forEach(function(k){
+        var idx = activeKeys.indexOf(k);
+        var ud = cards[k].userData;
+        if(idx === -1){
+          ud.active = false;
+          ud.ts = 0.001;
+          ud.tz = -2.2;
+        } else {
+          ud.active = true;
+          if(n === 1){
+            ud.tx = 0; ud.ty = -0.02; ud.tz = 0.75;
+            ud.ry = -0.10; ud.rx = 0.04; ud.ts = 1.38;
+          } else if(n === 2){
+            var s2 = idx === 0 ? -1 : 1;
+            ud.tx = s2 * 1.36; ud.ty = idx === 0 ? 0.12 : -0.16; ud.tz = 0.65;
+            ud.ry = -s2 * 0.22; ud.rx = 0.04; ud.ts = 1.24;
+          } else if(n <= 4){
+            var spread = (idx - (n - 1) / 2);
+            ud.tx = spread * 1.44;
+            ud.ty = (idx % 2 === 0 ? 0.20 : -0.22);
+            ud.tz = 0.62 - Math.abs(spread) * 0.26;
+            ud.ry = -spread * 0.18;
+            ud.rx = 0.04;
+            ud.ts = n === 3 ? 1.08 : 0.96;
+          } else {
+            var topRow = Math.ceil(n / 2);
+            var isTop = idx < topRow;
+            var rIdx = isTop ? idx : (idx - topRow);
+            var rLen = isTop ? topRow : (n - topRow);
+            var sp = (rIdx - (rLen - 1) / 2);
+            var stepX = Math.min(1.38, 4.6 / Math.max(2, rLen - 0.3));
+            ud.tx = sp * stepX;
+            ud.ty = isTop ? 0.50 : -0.54;
+            ud.tz = 0.45 - Math.abs(sp) * 0.20;
+            ud.ry = -sp * 0.15;
+            ud.rx = isTop ? 0.06 : -0.05;
+            ud.ts = n > 8 ? 0.72 : 0.84;
+          }
+        }
+      });
+    }
+
+    var targetMX = 0, targetMY = 0;
+    wrap.addEventListener('mousemove', function(e){
+      var r = wrap.getBoundingClientRect();
+      targetMX = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      targetMY = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    });
+    wrap.addEventListener('mouseleave', function(){
+      targetMX = 0; targetMY = 0;
+    });
+
+    function resize(){
+      var w = wrap.clientWidth || 600;
+      var h = wrap.clientHeight || 252;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    var clock = new THREE.Clock();
+    function tick(){
+      requestAnimationFrame(tick);
+      var t = clock.getElapsedTime();
+
+      coreMesh.rotation.y = t * 0.28 * orbitSpeed;
+      coreMesh.rotation.x = Math.sin(t * 0.4) * 0.18;
+      coreWire.rotation.y = -t * 0.18 * orbitSpeed;
+      ring1.rotation.z = t * 0.35 * orbitSpeed;
+      ring2.rotation.z = -t * 0.24 * orbitSpeed;
+      dotsGroup.rotation.y = t * 0.22 * orbitSpeed;
+
+      root.rotation.y += (targetMX * 0.24 - root.rotation.y) * 0.07;
+      root.rotation.x += (targetMY * 0.13 - root.rotation.x) * 0.07;
+
+      PL_ORDER.forEach(function(k){
+        var g = cards[k];
+        var ud = g.userData;
+        var bob = ud.active ? Math.sin(t * 1.45 + ud.phase) * 0.065 : 0;
+        g.position.x += (ud.tx - g.position.x) * 0.11;
+        g.position.y += ((ud.ty + bob) - g.position.y) * 0.11;
+        g.position.z += (ud.tz - g.position.z) * 0.11;
+        g.rotation.y += (ud.ry - g.rotation.y) * 0.10;
+        g.rotation.x += (ud.rx - g.rotation.x) * 0.10;
+        var s = g.scale.x + (ud.ts - g.scale.x) * 0.13;
+        g.scale.set(s, s, s);
+        g.visible = s > 0.015;
+      });
+
+      renderer.render(scene, camera);
+    }
+    tick();
+
+    return {sync:sync};
+  })();
+
+  /* ---------- REAL APACHE ECHARTS INTERACTIVE CHART ---------- */
+  var chartEl = document.getElementById('kliqChart');
+  var kliqChart = (chartEl && typeof echarts !== 'undefined') ? echarts.init(chartEl) : null;
+  if(kliqChart){
+    window.addEventListener('resize', function(){ kliqChart.resize(); });
   }
 
+  function updateChart(postsTotal, articlesTotal, videosTotal){
+    if(!kliqChart) return;
+    function split4(total, weights){
+      if(total <= 0) return [0,0,0,0];
+      var out = [], sum = 0;
+      for(var i = 0; i < 3; i++){
+        var v = Math.max(0, Math.round(total * weights[i]));
+        out.push(v);
+        sum += v;
+      }
+      out.push(Math.max(0, total - sum));
+      return out;
+    }
+    var wPosts = split4(postsTotal, [0.18, 0.29, 0.23, 0.30]);
+    var wArts  = split4(articlesTotal, [0.16, 0.30, 0.22, 0.32]);
+    var wVids  = split4(videosTotal, [0.20, 0.30, 0.20, 0.30]);
+
+    var hasVids = videosTotal > 0;
+    var leg3 = document.getElementById('leg3Txt');
+    if(leg3) leg3.textContent = hasVids ? 'Ролики' : 'Всего';
+
+    var s3Name = hasVids ? 'Готовые ролики' : 'Всего выходов за неделю';
+    var s3Data = hasVids ? wVids : [0,1,2,3].map(function(i){ return wPosts[i] + wArts[i]; });
+
+    kliqChart.setOption({
+      animation:true,
+      animationDuration:650,
+      animationDurationUpdate:520,
+      animationEasingUpdate:'cubicOut',
+      grid:{left:36, right:34, top:16, bottom:24, containLabel:false},
+      tooltip:{
+        trigger:'axis',
+        backgroundColor:'rgba(255,255,255,0.96)',
+        borderColor:'rgba(18,17,16,0.12)',
+        borderWidth:1,
+        padding:[10, 14],
+        textStyle:{color:'#121110', fontFamily:'Inter, sans-serif', fontSize:12},
+        extraCssText:'border-radius:12px;box-shadow:0 14px 32px rgba(18,17,16,0.12);',
+        axisPointer:{
+          type:'line',
+          lineStyle:{color:'rgba(18,17,16,0.22)', width:1.5, type:'dashed'}
+        }
+      },
+      xAxis:{
+        type:'category',
+        boundaryGap:false,
+        data:['Неделя 1','Неделя 2','Неделя 3','Неделя 4'],
+        axisLine:{lineStyle:{color:'rgba(18,17,16,0.10)'}},
+        axisTick:{show:false},
+        axisLabel:{color:'#6E6B65', fontFamily:'Inter, sans-serif', fontSize:11.5, margin:10}
+      },
+      yAxis:{
+        type:'value',
+        splitNumber:3,
+        axisLine:{show:false},
+        axisTick:{show:false},
+        splitLine:{lineStyle:{color:'rgba(18,17,16,0.065)', type:'dashed'}},
+        axisLabel:{color:'#6E6B65', fontFamily:'Inter, sans-serif', fontSize:11}
+      },
+      series:[
+        {
+          name:'Посты и карточки',
+          type:'line',
+          smooth:0.42,
+          symbol:'circle',
+          symbolSize:7,
+          showSymbol:true,
+          itemStyle:{color:'#0047FF', borderColor:'#FFFFFF', borderWidth:2},
+          lineStyle:{width:2.6, color:'#0047FF'},
+          areaStyle:{
+            color:new echarts.graphic.LinearGradient(0,0,0,1,[
+              {offset:0, color:'rgba(0,71,255,0.18)'},
+              {offset:1, color:'rgba(0,71,255,0.01)'}
+            ])
+          },
+          data:wPosts
+        },
+        {
+          name:'Статьи и разборы',
+          type:'line',
+          smooth:0.42,
+          symbol:'circle',
+          symbolSize:7,
+          showSymbol:true,
+          itemStyle:{color:'#FF4D00', borderColor:'#FFFFFF', borderWidth:2},
+          lineStyle:{width:2.4, color:'#FF4D00'},
+          areaStyle:{
+            color:new echarts.graphic.LinearGradient(0,0,0,1,[
+              {offset:0, color:'rgba(255,77,0,0.16)'},
+              {offset:1, color:'rgba(255,77,0,0.01)'}
+            ])
+          },
+          data:wArts
+        },
+        {
+          name:s3Name,
+          type:'line',
+          smooth:0.42,
+          symbol:'circle',
+          symbolSize:6,
+          showSymbol:true,
+          itemStyle:{color:'#0F8A4B', borderColor:'#FFFFFF', borderWidth:2},
+          lineStyle:{width:2, color:'#0F8A4B', type:hasVids ? 'solid' : 'dashed'},
+          data:s3Data
+        }
+      ]
+    }, true);
+  }
+
+  /* ---------- MAIN RECALCULATION ---------- */
   function calc(){
     var hasDz = state.pls.indexOf('dz') !== -1;
     var hasVd = state.pls.indexOf('vd') !== -1;
@@ -2384,114 +2891,117 @@ img{display:block;max-width:100%}
     var totalOutputs = totalPubs + vNum;
     var perPub = Math.round(total / Math.max(1, totalOutputs));
 
-    /* Content structure split */
     var artPls = state.pls.filter(function(p){ return PL_META[p].kind === 'article'; }).length;
     var vidPls = state.pls.filter(function(p){ return PL_META[p].kind === 'video'; }).length;
     var postPls = state.pls.length - artPls - vidPls;
-    var postsCnt = postPls * f;
-    var articlesCnt = artPls * f + Math.round(postPls * f * 0.2);
+    var postsCnt, articlesCnt;
     if(artPls === 0 && postPls > 0){
-      postsCnt = Math.round(totalPubs * 0.8);
+      postsCnt = Math.round(totalPubs * 0.78);
       articlesCnt = totalPubs - postsCnt;
     } else {
       postsCnt = postPls * f;
       articlesCnt = artPls * f;
     }
     var videosCnt = vidPls * f + vNum;
-    var sumAll = Math.max(1, postsCnt + articlesCnt + videosCnt);
 
-    document.getElementById('priceVal').textContent = fmtRub(total);
-    document.getElementById('priceMeta').textContent = 'в месяц · ' + ruPl(totalOutputs, 'выход', 'выхода', 'выходов') + ' · ' + fmtRub(perPub) + ' за выход';
-    document.getElementById('chCountLbl').textContent = 'Выбрано: ' + ruPl(state.pls.length, 'площадка', 'площадки', 'площадок');
-    document.getElementById('freqDesc').textContent = FREQ_TXT[f];
-    document.getElementById('vidReadyLbl').textContent = 'Оформление и публикация · +' + fmtRub(VID_READY[vi]);
-    document.getElementById('mpLiveLbl').textContent = (f === 30 ? 'Ритм 7/0' : FREQ_TXT[f]) + ' · 38-ФЗ';
+    animatePrice(total);
+    var pSub = document.getElementById('priceSub');
+    if(pSub) pSub.textContent = 'в месяц · ' + ruPl(totalOutputs, 'выход', 'выхода', 'выходов') + ' · ' + fmtRub(perPub) + ' за выход';
 
-    document.getElementById('segPosts').style.width = ((postsCnt / sumAll) * 100).toFixed(1) + '%';
-    document.getElementById('segArticles').style.width = ((articlesCnt / sumAll) * 100).toFixed(1) + '%';
-    document.getElementById('segVideo').style.width = ((videosCnt / sumAll) * 100).toFixed(1) + '%';
+    var plCnt = document.getElementById('plCountLbl');
+    if(plCnt) plCnt.textContent = 'Выбрано: ' + ruPl(state.pls.length, 'площадка', 'площадки', 'площадок');
 
-    document.getElementById('kpiPosts').textContent = postsCnt + ' в месяц';
-    document.getElementById('kpiArticles').textContent = (videosCnt > 0 && articlesCnt === 0) ? (videosCnt + ' роликов') : (articlesCnt + ' в месяц');
-    document.getElementById('kpiPerPub').textContent = fmtRub(perPub);
+    var fMeta = document.getElementById('freqMeta');
+    if(fMeta) fMeta.textContent = FREQ_TXT[f];
 
-    var extraSelected = state.pls.filter(function(p){ return EXTRA_KEYS.indexOf(p) !== -1; }).length;
-    var isOpen = document.getElementById('chExtra').classList.contains('is-open');
-    document.getElementById('chExtraCnt').textContent = extraSelected > 0 ? ('Выбрано: ' + extraSelected) : (isOpen ? 'Свернуть' : 'Показать');
+    var vMeta = document.getElementById('vidMeta');
+    if(vMeta) vMeta.textContent = state.vmode === 'ready'
+      ? ('+' + ruPl(state.vcnt, 'ваш ролик', 'ваших ролика', 'ваших роликов') + ' в месяц')
+      : 'Посты, карточки и статьи';
 
-    renderMatrix();
-    renderWave(totalOutputs, f);
+    var vAdd = document.getElementById('vidAddLbl');
+    if(vAdd) vAdd.textContent = '+' + fmtRub(VID_READY[vi]);
+
+    var hSub = document.getElementById('hudSub');
+    if(hSub) hSub.textContent = ruPl(state.pls.length, 'активная площадка', 'активные площадки', 'активных площадок') + ' · ' + FREQ_SHORT[f];
+    var hPubs = document.getElementById('hudPubs');
+    if(hPubs) hPubs.textContent = ruPl(totalOutputs, 'выход', 'выхода', 'выходов') + ' в месяц';
+    var hUnit = document.getElementById('hudUnit');
+    if(hUnit) hUnit.textContent = fmtRub(perPub) + ' за выход';
+
+    threeCtrl.sync(state.pls, f);
+    updateChart(postsCnt, articlesCnt, videosCnt);
   }
 
-  /* Channel clicks */
-  document.querySelectorAll('.ch-chip').forEach(function(btn){
+  document.querySelectorAll('.ch-tile[data-pl]').forEach(function(btn){
     btn.addEventListener('click', function(){
-      var pl = btn.getAttribute('data-pl');
-      var idx = state.pls.indexOf(pl);
+      var key = btn.getAttribute('data-pl');
+      var idx = state.pls.indexOf(key);
       if(idx !== -1){
-        if(state.pls.length === 1) return;
+        if(state.pls.length <= 1) return;
         state.pls.splice(idx, 1);
         btn.classList.remove('is-on');
       } else {
-        state.pls.push(pl);
+        state.pls.push(key);
         btn.classList.add('is-on');
       }
       calc();
     });
   });
 
-  /* Expand +8 platforms */
-  var chMoreBtn = document.getElementById('chMoreBtn');
-  var chExtra = document.getElementById('chExtra');
-  if(chMoreBtn && chExtra){
-    chMoreBtn.addEventListener('click', function(){
-      var open = chExtra.classList.toggle('is-open');
-      chMoreBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      calc();
+  var moreBtn = document.getElementById('moreBtn');
+  var moreDrawer = document.getElementById('moreDrawer');
+  var moreBtnTxt = document.getElementById('moreBtnTxt');
+  if(moreBtn && moreDrawer){
+    moreBtn.addEventListener('click', function(){
+      var open = moreDrawer.classList.toggle('is-open');
+      moreBtn.classList.toggle('is-open', open);
+      moreBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if(moreBtnTxt) moreBtnTxt.textContent = open ? 'Скрыть 8 площадок' : '+ ещё 8 площадок';
     });
   }
 
-  /* Rhythm clicks */
-  document.querySelectorAll('#freqRow .seg-btn').forEach(function(btn){
+  document.querySelectorAll('#freqTrack .seg-btn').forEach(function(btn){
     btn.addEventListener('click', function(){
-      document.querySelectorAll('#freqRow .seg-btn').forEach(function(b){ b.classList.remove('is-on'); });
-      btn.classList.add('is-on');
+      document.querySelectorAll('#freqTrack .seg-btn').forEach(function(b){ b.classList.toggle('is-on', b === btn); });
       state.freq = parseInt(btn.getAttribute('data-freq'), 10);
+      positionThumb('freqTrack', 'freqThumb');
       calc();
     });
   });
 
-  /* Video mode clicks (2 honest modes) */
-  document.querySelectorAll('#vidRow .vid-btn').forEach(function(btn){
+  var vidVolRow = document.getElementById('vidVolRow');
+  document.querySelectorAll('#vidTrack .seg-btn').forEach(function(btn){
     btn.addEventListener('click', function(){
-      document.querySelectorAll('#vidRow .vid-btn').forEach(function(b){ b.classList.remove('is-on'); });
-      btn.classList.add('is-on');
+      document.querySelectorAll('#vidTrack .seg-btn').forEach(function(b){ b.classList.toggle('is-on', b === btn); });
       state.vmode = btn.getAttribute('data-vmode');
-      document.getElementById('vidCntWrap').classList.toggle('is-show', state.vmode === 'ready');
+      if(vidVolRow) vidVolRow.classList.toggle('is-open', state.vmode === 'ready');
+      positionThumb('vidTrack', 'vidThumb');
       calc();
     });
   });
-  document.querySelectorAll('#vcBtns .vc-b').forEach(function(btn){
+
+  document.querySelectorAll('.vv-btn[data-vcnt]').forEach(function(btn){
     btn.addEventListener('click', function(){
-      document.querySelectorAll('#vcBtns .vc-b').forEach(function(b){ b.classList.remove('is-on'); });
-      btn.classList.add('is-on');
+      document.querySelectorAll('.vv-btn[data-vcnt]').forEach(function(b){ b.classList.toggle('is-on', b === btn); });
       state.vcnt = parseInt(btn.getAttribute('data-vcnt'), 10);
       calc();
     });
   });
 
-  /* Live running day highlight in week matrix */
-  setInterval(function(){
-    state.activeDay = (state.activeDay + 1) % 7;
-    renderMatrix();
-  }, 2600);
-
+  function initThumbs(){
+    positionThumb('freqTrack', 'freqThumb');
+    positionThumb('vidTrack', 'vidThumb');
+  }
+  initThumbs();
+  window.addEventListener('resize', initThumbs);
   calc();
 
-  /* ---------- SCREEN 2 · SHOWCASE TABS & AUTO-CYCLE ---------- */
+  /* ---------- SCREEN 2 · SHOWCASE TABS, AUTO-CYCLE & 3D TILT ---------- */
   var scGrid = document.getElementById('scGrid');
   var scTabs = Array.prototype.slice.call(document.querySelectorAll('#scList .sc-tab'));
   var scPanels = Array.prototype.slice.call(document.querySelectorAll('.sc-panel'));
+  var scStage = document.querySelector('.sc-stage');
   var scIdx = 0;
   var scPaused = false;
 
@@ -2512,11 +3022,21 @@ img{display:block;max-width:100%}
     scGrid.addEventListener('mouseenter', function(){ scPaused = true; scGrid.classList.add('is-paused'); });
     scGrid.addEventListener('mouseleave', function(){ scPaused = false; scGrid.classList.remove('is-paused'); });
   }
+  if(scStage){
+    scStage.addEventListener('mousemove', function(e){
+      var r = scStage.getBoundingClientRect();
+      var dx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      var dy = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      scStage.style.transform = 'perspective(1100px) rotateY(' + (dx * 3.2).toFixed(2) + 'deg) rotateX(' + (-dy * 2.4).toFixed(2) + 'deg)';
+    });
+    scStage.addEventListener('mouseleave', function(){
+      scStage.style.transform = '';
+    });
+  }
   setInterval(function(){
-    if(!scPaused) setSc((scIdx + 1) % scTabs.length);
+    if(!scPaused && scTabs.length) setSc((scIdx + 1) % scTabs.length);
   }, 6500);
 
-  /* Live VK carousel slide inside showcase */
   var vkSlides = [
     {tag:'Карточка 1 из 3 · Фирменный стиль', title:'Сколько длится приём и больно ли это', desc:'Процедура занимает 45 минут, врач заранее показывает каждый шаг и подбирает мягкий режим для чувствительных зубов.'},
     {tag:'Карточка 2 из 3 · Понятный прайс', title:'Что входит в стоимость без доплат', desc:'Полный осмотр, бережное снятие налёта, полировка и письменные рекомендации врача по домашнему уходу.'},

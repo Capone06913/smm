@@ -220,11 +220,13 @@ img{display:block;max-width:100%}
     radial-gradient(780px 440px at 14% 82%, rgba(0,71,255,.032), transparent 60%),
     var(--bg);
 }
+.scr-hero{
+  justify-content:flex-start;
+  overflow:visible;
+}
 @media (min-width:1100px) and (min-height:760px){
   .scr-hero{
-    height:calc(100vh - var(--hdr-h));
-    max-height:calc(100vh - var(--hdr-h));
-    overflow:hidden;
+    min-height:calc(100vh - var(--hdr-h));
   }
 }
 .scr-hero .wrap{
@@ -1770,8 +1772,9 @@ img{display:block;max-width:100%}
 .nw-vk-tabs span.is-on::after{content:'';position:absolute;left:0;right:0;bottom:-5px;height:2px;background:#0077FF;border-radius:2px}
 .nw-vk-post{flex:1 1 auto;display:flex;flex-direction:column;gap:6px;min-height:0;justify-content:space-between;padding:9px 11px}
 .nw-vk-media-row{display:grid;grid-template-columns:1.25fr 1fr;gap:8px}
-.nw-vk-ptext{font-size:11.2px;line-height:1.4;color:#1D2126;margin:0}
-.nw-vk-ptext b{font-weight:700;color:#000}
+.nw-vk-pmeta{font-size:10px;line-height:1.25;color:#6E7885;margin-bottom:2px}
+.nw-vk-ptext,.nw-vk-ptxt{font-size:11.2px;line-height:1.38;color:#1D2126;margin:0}
+.nw-vk-ptext b,.nw-vk-ptxt b{font-weight:700;color:#000}
 .nw-et-banner{
   border-radius:10px;
   padding:9px 11px;
@@ -1823,7 +1826,8 @@ img{display:block;max-width:100%}
   flex-direction:column;
   gap:7px;
 }
-.nw-tg-copy{font-size:11.2px;line-height:1.4;color:#23282E;margin:0}
+.nw-tg-copy,.nw-tg-txt{font-size:11.2px;line-height:1.38;color:#23282E;margin:0}
+.nw-tg-txt b{font-weight:700;color:#121110}
 .nw-tg-meta{
   display:flex;
   align-items:center;
@@ -2447,36 +2451,90 @@ img{display:block;max-width:100%}
 }
 
 @media (min-width:1680px) and (min-height:940px){
-  :root{--wrap:1640px;--hdr-h:76px}
-  .scr-hero{padding:24px 0 28px}
-  .hero-top{margin-bottom:22px}
-  .hero-h1{font-size:clamp(36px, 2.3vw, 42px)}
-  .hero-facts-ed{gap:30px}
-  .ed-num{font-size:31px}
-  .ed-lbl{font-size:13.5px}
-  .ed-slash{height:44px}
-  .hero-sub{font-size:16.5px;max-width:1100px;margin-top:15px}
-  .hero-grid{gap:28px}
-  .cfg-sec{padding:16px 24px 15px}
-  .cfg-title{font-size:14.5px}
-  .ch-grid{gap:10px}
-  .ch-tile{padding:11px 13px 11px 15px}
-  .ch-txt b{font-size:14px}
-  .ch-txt span{font-size:12px}
-  .seg-btn{padding:10px 10px}
-  .seg-btn b{font-size:13.5px}
-  .cfg-inc{padding:15px 24px 16px}
-  .cfg-inc-item{font-size:13px}
-  .cfg-dock{padding:18px 24px}
-  .price-val{font-size:38px}
-  .cta-main{padding:15px 26px;font-size:15px}
-  .stage-bar{padding:16px 22px 14px}
-  .stage-bar-l b{font-size:15px}
-  .nw-studio{padding:14px 18px 11px}
-  .nw-viewport{min-height:262px}
-  .stage-rhythm{padding:16px 22px 14px}
-  .rhy-bars{height:64px}
-  .rhy-bar{width:9px}
+  :root{--wrap:1640px;--hdr-h:72px}
+  .scr-hero{padding:16px 0 18px}
+  .hero-top{margin-bottom:14px;padding-top:4px}
+  .hero-h1{font-size:clamp(34px, 2.15vw, 39px)}
+  .hero-facts-ed{gap:28px}
+  .ed-num{font-size:29px}
+  .ed-lbl{font-size:13px}
+  .ed-slash{height:40px}
+  .hero-sub{font-size:15.5px;max-width:1100px;margin-top:10px}
+  .hero-grid{gap:26px}
+  .cfg-sec{padding:12px 22px 11px}
+  .cfg-title{font-size:14px}
+  .ch-grid{gap:9px}
+  .ch-tile{padding:9px 12px 9px 14px}
+  .ch-txt b{font-size:13.5px}
+  .ch-txt span{font-size:11.5px}
+  .seg-btn{padding:8px 10px}
+  .seg-btn b{font-size:13px}
+  .cfg-inc{padding:11px 22px 12px}
+  .cfg-inc-item{font-size:12.5px}
+  .cfg-dock{padding:14px 22px}
+  .price-val{font-size:35px}
+  .cta-main{padding:13px 24px;font-size:14.5px}
+  .stage-bar{padding:12px 20px 10px}
+  .stage-bar-l b{font-size:14.5px}
+  .nw-studio{padding:11px 16px 9px}
+  .nw-viewport{min-height:236px}
+  .stage-rhythm{padding:11px 20px 10px}
+}
+
+/* Laptop compact height tuning (1536x740 / 1440x820): 1 full screen without clipping */
+@media (min-width:1100px) and (max-height:840px){
+  :root{--hdr-h:62px}
+  .scr-hero{padding:8px 0 10px}
+  .hero-top{margin:0 0 9px;padding-top:2px}
+  .hero-h1{font-size:clamp(25px, 2.05vw, 31px)}
+  .hero-h1-box{padding:4px 12px 5px}
+  .hero-h1-tag{padding:5px 13px 6px}
+  .hero-facts-ed{gap:18px}
+  .ed-num{font-size:22px}
+  .ed-lbl{font-size:11.5px}
+  .ed-slash{height:30px}
+  .hero-sub{font-size:13.5px;margin-top:6px;line-height:1.35}
+  .hero-grid{gap:16px}
+  .cfg-sec{padding:7px 15px 7px}
+  .cfg-head{margin-bottom:5px}
+  .cfg-title{font-size:12.5px}
+  .pl-tabs{margin-bottom:6px;padding:3px}
+  .pl-tab{padding:5px 9px;font-size:11.5px}
+  .ch-grid{gap:5px}
+  .ch-tile{padding:5.5px 9px;gap:8px;border-radius:10px}
+  .ch-ico{width:24px;height:24px;border-radius:7px}
+  .ch-txt b{font-size:12px}
+  .ch-txt span{font-size:9.8px}
+  .seg-btn{padding:5.5px 7px}
+  .seg-btn b{font-size:11.8px}
+  .seg-btn span{font-size:9.6px}
+  .cfg-inc{padding:7px 15px 7px}
+  .cfg-inc-hd{font-size:10.5px;margin-bottom:4px}
+  .cfg-inc-grid{gap:3px 10px}
+  .cfg-inc-item{font-size:11px}
+  .cfg-dock{padding:9px 15px}
+  .price-val{font-size:26px}
+  .price-sub{margin-top:2px;font-size:11px}
+  .cta-main{padding:10px 18px;font-size:13px}
+  .stage-bar{padding:7px 14px 6px}
+  .nw-studio{min-height:208px;padding:7px 12px 6px;gap:5px}
+  .nw-viewport{min-height:178px}
+  .nw-vk-pgrid-real .nw-photo-card{height:60px}
+  .nw-tg-photo{height:66px;margin-bottom:4px}
+  .nw-max-photo{height:62px;margin-bottom:4px}
+  .nw-ok-photo{height:68px}
+  .nw-art-split-img{height:78px}
+  .nw-dz-photo{height:84px}
+  .nw-vid-real{height:104px}
+  .nw-vk-post{padding:7px 10px;gap:4px}
+  .nw-react-bar{padding-top:4px}
+  .stage-rhythm{padding:7px 14px 6px}
+  .rhy-head{margin-bottom:3px}
+  .rhy-svg{height:40px !important}
+  .rhy-day{padding:4px 3px 3px;gap:2px}
+  .rhy-d{font-size:10.5px}
+  .rhy-c{font-size:9.5px}
+  .rhy-foot{margin-top:4px;font-size:10.2px}
 }
 
 /* Responsive overrides for v13 Hero */
@@ -2510,7 +2568,8 @@ img{display:block;max-width:100%}
   .stage-bar{flex-direction:column;align-items:flex-start;gap:8px;padding:12px 14px 10px}
   .stage-metrics{flex-wrap:wrap}
   .nw-studio{min-height:300px;padding:10px 10px 8px}
-  .nw-vk-pgrid,.nw-tg-bgrid,.nw-max-body,.nw-dz-grid{grid-template-columns:1fr}
+  .pl-tabs{grid-template-columns:1fr}
+  .nw-vk-pgrid,.nw-vk-pgrid-real,.nw-tg-bgrid,.nw-max-body,.nw-dz-grid,.nw-art-split{grid-template-columns:1fr}
   #kliqChart{height:146px}
   .chart-head{flex-direction:column;align-items:flex-start;gap:4px}
   .chart-leg{flex-wrap:wrap;gap:8px}

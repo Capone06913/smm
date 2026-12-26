@@ -8,7 +8,6 @@
 <title>Ведение соцсетей под ключ для бизнеса: SMM продвижение ВКонтакте, Telegram, MAX, Дзен, VC.ru, Пикабу, Хабр, TenChat, Сетка и LinkedIn | KLIQ</title>
 <meta name="description" content="Ведение соцсетей под ключ для бизнеса: SMM продвижение во ВКонтакте, Telegram, MAX, Одноклассниках, Яндекс Дзене, VC.ru, Пикабу, Хабре, TenChat, Сетке, LinkedIn, VK Видео и RuTube. Вы передаёте вводные один раз на старте, дальше площадки работают сами: ритм 7/0, проверка по 38-ФЗ, отчёт каждую неделю, смета от 48 600 ₽ в месяц.">
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
 <style>
 
 @font-face{font-family:'Montserrat';src:url('assets/fonts/montserrat.woff2') format('woff2');font-weight:100 900;font-display:swap}
@@ -42,8 +41,8 @@
   --r-sm:10px;
   --r-md:16px;
   --r-lg:22px;
-  --wrap:1320px;
-  --hdr-h:68px;
+  --wrap:1520px;
+  --hdr-h:72px;
   --ease:cubic-bezier(.22,1,.36,1);
 }
 
@@ -53,7 +52,7 @@ body{
   margin:0;
   background:var(--bg);
   color:var(--ink);
-  font:400 15.5px/1.55 'Inter',system-ui,-apple-system,sans-serif;
+  font:400 16px/1.55 'Inter',system-ui,-apple-system,sans-serif;
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }
@@ -62,7 +61,7 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
 img{display:block;max-width:100%}
 
-.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 clamp(20px,3vw,40px)}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 clamp(24px,3vw,52px)}
 
 /* ==========================================================================
    UNIFIED DESIGN TOKENS: INDEXES, HEADINGS, BUTTONS, REVEAL
@@ -83,7 +82,7 @@ img{display:block;max-width:100%}
 
 .h2{
   font-weight:900;
-  font-size:clamp(28px,2.55vw,40px);
+  font-size:clamp(30px,2.75vw,44px);
   line-height:1.08;
   letter-spacing:-.03em;
 }
@@ -161,10 +160,10 @@ img{display:block;max-width:100%}
 }
 .hdr-in{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .logo{display:inline-flex;align-items:center;gap:10px}
-.logo img.bb{height:28px;width:auto}
-.nav{display:flex;align-items:center;gap:28px;font:600 14.5px/1 'Inter',sans-serif;color:var(--ink-2)}
+.logo img.bb{height:31px;width:auto}
+.nav{display:flex;align-items:center;gap:30px;font:600 15px/1 'Inter',sans-serif;color:var(--ink-2)}
 .nav a:hover,.dd-b:hover{color:var(--or)}
-.dd-b{display:inline-flex;align-items:center;gap:6px;font:600 14.5px/1 'Inter',sans-serif}
+.dd-b{display:inline-flex;align-items:center;gap:6px;font:600 15px/1 'Inter',sans-serif}
 .dd-b::after{content:"";width:6px;height:6px;border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
 .hdr.open .dd-b::after{transform:rotate(-135deg) translateY(-1px)}
 .tools{display:flex;align-items:center;gap:16px}
@@ -203,98 +202,95 @@ img{display:block;max-width:100%}
 /* ==========================================================================
    SCREEN 1 · 
 /* ==========================================================================
-   SCREEN 1 · HERO (v11: Dribbble / 21st.dev / Stripe Architectural Light)
+   SCREEN 1 · HERO (v13: Wide KLIQ Scale, Borderless Stats, 100vh Lock, Swipe 3D, Rhythm Calendar)
    ========================================================================== */
 .scr-hero{
   min-height:calc(100vh - var(--hdr-h));
-  padding:14px 0 16px;
+  padding:14px 0 18px;
   display:flex;
-  align-items:center;
+  align-items:stretch;
   background:
-    radial-gradient(900px 460px at 84% 18%, rgba(255,77,0,.045), transparent 62%),
-    radial-gradient(760px 440px at 14% 82%, rgba(0,71,255,.035), transparent 60%),
+    radial-gradient(960px 480px at 84% 18%, rgba(255,77,0,.042), transparent 62%),
+    radial-gradient(780px 440px at 14% 82%, rgba(0,71,255,.032), transparent 60%),
     var(--bg);
 }
-.scr-hero .wrap{width:100%}
+@media (min-width:1100px) and (min-height:760px){
+  .scr-hero{
+    height:calc(100vh - var(--hdr-h));
+    max-height:calc(100vh - var(--hdr-h));
+    overflow:hidden;
+  }
+}
+.scr-hero .wrap{
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
 
 .hero-top{
   display:grid;
   grid-template-columns:1fr auto;
-  gap:24px;
-  align-items:center;
-  margin-bottom:12px;
+  gap:32px;
+  align-items:end;
+  margin-bottom:14px;
+  flex:0 0 auto;
 }
 .hero-h1{
-  font-size:clamp(28px, 2.55vw, 39px);
-  font-weight:800;
-  line-height:1.08;
+  font-size:clamp(30px, 2.85vw, 45px);
+  font-weight:900;
+  line-height:1.06;
   letter-spacing:-.03em;
-  max-width:700px;
+  max-width:860px;
 }
 .hero-h1 .hl{color:var(--or)}
 .hero-sub{
   margin:7px 0 0;
-  font-size:14.5px;
-  line-height:1.48;
+  font-size:clamp(14px, 1.02vw, 15.5px);
+  line-height:1.45;
   color:var(--ink-2);
-  max-width:650px;
+  max-width:740px;
 }
 
-/* Elevated Architectural Fact Rail (48 часов / 7/0 / 5+ лет) */
+/* Clean Architectural Stat Rail (NO box, NO orange stripe, NO green dot) */
 .hero-facts{
-  display:grid;
-  grid-template-columns:repeat(3, auto);
-  background:var(--surface);
-  border:1px solid rgba(18,17,16,.11);
-  border-top:3px solid var(--or);
-  border-radius:16px;
-  box-shadow:0 14px 34px rgba(18,17,16,.075), 0 2px 6px rgba(18,17,16,.04), inset 0 1px 0 rgba(255,255,255,.95);
-  overflow:hidden;
+  display:flex;
+  align-items:center;
+  gap:0;
+  padding-bottom:3px;
 }
 .hf-item{
-  padding:11px 18px;
+  padding:0 24px;
   position:relative;
   display:flex;
   flex-direction:column;
   justify-content:center;
-  min-width:118px;
 }
+.hf-item:first-child{padding-left:0}
+.hf-item:last-child{padding-right:0}
 .hf-item + .hf-item::before{
   content:'';
   position:absolute;
   left:0;
-  top:18%;
-  bottom:18%;
+  top:50%;
+  transform:translateY(-50%);
+  height:34px;
   width:1px;
-  background:rgba(18,17,16,.09);
+  background:#DDD7CC;
 }
 .hf-val{
   font-family:'Montserrat',sans-serif;
-  font-size:19px;
+  font-size:clamp(22px, 1.85vw, 28px);
   font-weight:800;
-  line-height:1.1;
+  line-height:1.05;
+  letter-spacing:-.025em;
   color:var(--ink);
   font-variant-numeric:tabular-nums;
-  display:flex;
-  align-items:center;
-  gap:7px;
-}
-.hf-dot{
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:var(--ok);
-  box-shadow:0 0 0 4px rgba(15,138,75,.16);
-  animation:hfPulse 2.4s ease-in-out infinite;
-  flex:0 0 auto;
-}
-@keyframes hfPulse{
-  0%,100%{box-shadow:0 0 0 3px rgba(15,138,75,.16)}
-  50%{box-shadow:0 0 0 7px rgba(15,138,75,.04)}
 }
 .hf-lbl{
-  margin-top:3px;
-  font-size:11.5px;
+  margin-top:4px;
+  font-size:12px;
+  font-weight:500;
   color:var(--muted);
   white-space:nowrap;
 }
@@ -302,39 +298,50 @@ img{display:block;max-width:100%}
 /* Main 2-column Hero Stage */
 .hero-grid{
   display:grid;
-  grid-template-columns:1fr 1.13fr;
+  grid-template-columns:1fr 1.14fr;
   gap:22px;
   align-items:stretch;
+  flex:1 1 auto;
+  min-height:0;
 }
 
 /* ==========================================================================
-   LEFT: ARCHITECTURAL PRECISION CONFIGURATOR (21st.dev / Linear Style)
+   LEFT: HEIGHT-INVARIANT ARCHITECTURAL CONFIGURATOR (0px height jump!)
    ========================================================================== */
 .cfg-console{
   background:var(--surface);
   border:1px solid rgba(18,17,16,.095);
   border-radius:22px;
-  box-shadow:0 18px 46px rgba(18,17,16,.075), 0 2px 8px rgba(18,17,16,.035), inset 0 1px 0 rgba(255,255,255,.95);
+  box-shadow:0 18px 46px rgba(18,17,16,.07), 0 2px 8px rgba(18,17,16,.032), inset 0 1px 0 rgba(255,255,255,.95);
   display:flex;
   flex-direction:column;
   justify-content:space-between;
   overflow:hidden;
+  height:100%;
+  min-height:0;
+}
+.cfg-body{
+  flex:1 1 auto;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
 }
 .cfg-sec{
-  padding:12px 18px 11px;
-  border-bottom:1px solid rgba(18,17,16,.075);
+  padding:12px 20px 11px;
+  border-bottom:1px solid rgba(18,17,16,.07);
 }
 .cfg-head{
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:10px;
-  margin-bottom:10px;
+  margin-bottom:9px;
 }
 .cfg-title{
   font-family:'Montserrat',sans-serif;
-  font-size:13px;
-  font-weight:700;
+  font-size:13.5px;
+  font-weight:800;
   color:var(--ink);
   letter-spacing:-.01em;
 }
@@ -348,34 +355,75 @@ img{display:block;max-width:100%}
   align-items:center;
   gap:10px;
 }
-.more-btn{
+
+/* Fixed-height 2-Tab Platform Group Switcher */
+.pl-tabs{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  padding:3px;
+  border-radius:10px;
+  background:#F2EDE4;
+  border:1px solid rgba(18,17,16,.065);
+}
+.pl-tab{
   display:inline-flex;
   align-items:center;
   gap:5px;
   padding:4px 10px;
-  border-radius:8px;
-  font-size:12px;
+  border-radius:7px;
+  font-family:'Inter',sans-serif;
+  font-size:11.5px;
   font-weight:600;
-  color:var(--or);
-  background:rgba(255,77,0,.08);
-  transition:background .2s var(--ease), transform .2s var(--ease);
+  color:var(--muted);
+  transition:background .2s var(--ease), color .2s var(--ease), box-shadow .2s var(--ease);
+  white-space:nowrap;
 }
-.more-btn:hover{background:rgba(255,77,0,.14)}
-.more-btn svg{transition:transform .28s var(--ease)}
-.more-btn.is-open svg{transform:rotate(180deg)}
+.pl-tab:hover{color:var(--ink)}
+.pl-tab.is-active{
+  background:#FFFFFF;
+  color:var(--ink);
+  font-weight:700;
+  box-shadow:0 2px 6px rgba(18,17,16,.08);
+}
+.pl-tab-cnt{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:17px;
+  height:17px;
+  padding:0 4px;
+  border-radius:5px;
+  font-size:10px;
+  font-weight:700;
+  background:rgba(18,17,16,.07);
+  color:var(--ink-2);
+  font-variant-numeric:tabular-nums;
+}
+.pl-tab.is-active .pl-tab-cnt{
+  background:rgba(255,77,0,.11);
+  color:var(--or);
+}
+.pl-tab.has-sel:not(.is-active) .pl-tab-cnt{
+  background:rgba(0,71,255,.11);
+  color:var(--bl);
+}
 
-/* Architectural Platform Tiles (NO bulky orange-outlined boxes) */
+/* Architectural Platform Tiles (2 cols x 3 rows on both tabs = exact same height!) */
 .ch-grid{
   display:grid;
   grid-template-columns:repeat(2, 1fr);
   gap:8px;
 }
+.ch-pane{display:none}
+.ch-pane.is-active{display:grid}
+
 .ch-tile{
   position:relative;
   display:flex;
   align-items:center;
   gap:10px;
-  padding:9px 11px 9px 13px;
+  padding:8.5px 11px 8.5px 13px;
   border-radius:12px;
   background:#F7F4EE;
   border:1px solid rgba(18,17,16,.06);
@@ -471,28 +519,47 @@ img{display:block;max-width:100%}
   transform:scale(1);
 }
 
-/* Smooth expandable +8 drawer */
-.ch-drawer{
-  max-height:0;
-  overflow:hidden;
-  opacity:0;
-  transition:max-height .38s var(--ease), opacity .28s var(--ease), margin-top .28s var(--ease);
-  margin-top:0;
+/* Section 4: Compact Included Summary (eliminates any empty white void above price dock) */
+.cfg-inc{
+  padding:11px 20px 12px;
+  background:#FAF7F2;
+  border-top:1px solid rgba(18,17,16,.065);
+  margin-top:auto;
 }
-.ch-drawer .ch-tile{padding:7px 10px 7px 12px}
-.ch-drawer.is-open{
-  max-height:340px;
-  opacity:1;
-  margin-top:8px;
-}
-.ch-drawer-note{
-  margin-top:8px;
+.cfg-inc-hd{
+  font-family:'Montserrat',sans-serif;
   font-size:11.5px;
+  font-weight:700;
   color:var(--muted);
+  margin-bottom:8px;
+  letter-spacing:.01em;
+}
+.cfg-inc-grid{
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:6px 14px;
+}
+.cfg-inc-item{
   display:flex;
   align-items:center;
-  justify-content:space-between;
+  gap:7px;
+  font-size:12px;
+  font-weight:500;
+  color:var(--ink-2);
+  line-height:1.3;
 }
+.cfg-inc-chk{
+  width:16px;
+  height:16px;
+  border-radius:5px;
+  background:rgba(255,77,0,.10);
+  color:var(--or);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 16px;
+}
+.cfg-inc-chk svg{width:10px;height:10px;display:block}
 
 /* Animated Sliding Segmented Controller (Linear / Apple style) */
 .seg-track{
@@ -597,7 +664,9 @@ img{display:block;max-width:100%}
 
 /* Bottom Price & CTA Dock */
 .cfg-dock{
-  padding:15px 20px;
+  flex:0 0 auto;
+  padding:14px 20px;
+  border-top:1px solid rgba(18,17,16,.08);
   background:linear-gradient(180deg, #FDFBF8 0%, #F6F0E6 100%);
   display:flex;
   align-items:center;
@@ -658,6 +727,8 @@ img{display:block;max-width:100%}
   justify-content:space-between;
   overflow:hidden;
   position:relative;
+  height:100%;
+  min-height:0;
 }
 .stage-panel::before{
   content:'';
@@ -724,7 +795,7 @@ img{display:block;max-width:100%}
 .stage-3d{
   position:relative;
   flex:1 1 auto;
-  min-height:340px;
+  min-height:290px;
   display:flex;
   flex-direction:column;
   justify-content:space-between;
@@ -764,8 +835,13 @@ img{display:block;max-width:100%}
   justify-content:center;
   perspective:1400px;
   transform-style:preserve-3d;
-  padding:14px 16px 6px;
+  padding:10px 16px 4px;
+  cursor:grab;
+  touch-action:pan-y;
+  user-select:none;
+  -webkit-user-select:none;
 }
+.soc-deck.is-dragging{cursor:grabbing}
 .soc-rig{
   position:relative;
   width:100%;
@@ -773,6 +849,7 @@ img{display:block;max-width:100%}
   transform-style:preserve-3d;
   transition:transform .16s ease-out;
 }
+.soc-rig.is-dragging .soc-win{transition:none !important}
 .soc-win{
   position:absolute;
   top:50%;
@@ -1002,16 +1079,35 @@ img{display:block;max-width:100%}
   100%{opacity:0;transform:translate(-50%, -34px) scale(.92)}
 }
 
-/* Bottom Platform Switcher Dock inside 3D Stage */
-.stage-dock{
+/* Bottom Platform Switcher Dock + Swipe Hint inside 3D Stage */
+.stage-dock-row{
   position:relative;
   z-index:4;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:4px 16px 10px;
+}
+.stage-dock{
   display:flex;
   align-items:center;
   justify-content:center;
   gap:6px;
   flex-wrap:wrap;
-  padding:4px 14px 11px;
+  flex:1 1 auto;
+}
+.dock-hint{
+  font-size:11px;
+  font-weight:600;
+  color:var(--muted);
+  letter-spacing:.01em;
+  white-space:nowrap;
+  padding:4px 8px;
+  border-radius:7px;
+  background:rgba(255,255,255,.62);
+  border:1px solid rgba(18,17,16,.07);
+  flex-shrink:0;
 }
 .dock-btn{
   display:inline-flex;
@@ -1054,8 +1150,8 @@ img{display:block;max-width:100%}
 }
 .dock-ico svg{width:9.5px;height:9.5px;display:block}
 
-/* Layer 2: Compact Integrated Apache ECharts (0px empty void!) */
-.stage-chart{
+/* Layer 2: Calm Architectural Weekly Publication Rhythm Calendar (v13) */
+.stage-rhythm{
   flex:0 0 auto;
   display:flex;
   flex-direction:column;
@@ -1063,53 +1159,171 @@ img{display:block;max-width:100%}
   border-top:1px solid #E6E1D8;
   background:#FFFFFF;
 }
-.chart-head{
+.rhy-head{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:10px;
-  margin-bottom:2px;
-  flex-wrap:nowrap;
+  gap:12px;
+  margin-bottom:9px;
 }
-.chart-title{
+.rhy-title{
+  display:flex;
+  align-items:baseline;
+  gap:8px;
   font-family:'Montserrat',sans-serif;
-  font-size:12.5px;
+  font-size:13px;
   font-weight:800;
   color:var(--ink);
   white-space:nowrap;
 }
-.chart-leg{
+.rhy-title span{
+  font-family:'Inter',sans-serif;
+  font-size:11.5px;
+  font-weight:500;
+  color:var(--muted);
+}
+.rhy-leg{
   display:flex;
   align-items:center;
-  gap:11px;
+  gap:12px;
   font-size:11px;
+  font-weight:500;
   color:var(--muted);
   white-space:nowrap;
   flex-shrink:0;
 }
-.chart-leg i{
+.rhy-leg span{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+}
+.rhy-leg i{
   display:inline-block;
-  width:8px;
-  height:8px;
-  border-radius:50%;
-  margin-right:4px;
-  vertical-align:middle;
+  width:7px;
+  height:7px;
+  border-radius:2px;
 }
-#kliqChart{
+.rhy-leg .is-hidden{display:none}
+
+.rhy-grid{
+  display:grid;
+  grid-template-columns:repeat(7, minmax(0, 1fr));
+  gap:7px;
+}
+.rhy-day{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+  padding:7px 5px 6px;
+  border-radius:11px;
+  background:#FAF8F4;
+  border:1px solid rgba(18,17,16,.075);
+  transition:background .28s var(--ease), border-color .28s var(--ease), box-shadow .28s var(--ease), opacity .28s var(--ease);
+}
+.rhy-day.is-active{
+  background:#FFFFFF;
+  border-color:rgba(18,17,16,.11);
+  box-shadow:0 3px 10px rgba(18,17,16,.04);
+}
+.rhy-day.is-idle{
+  opacity:.52;
+}
+.rhy-day.is-report{
+  border-color:rgba(255,77,0,.24);
+  background:linear-gradient(180deg, #FFFFFF 0%, #FFF9F5 100%);
+}
+.rhy-day-top{
   width:100%;
-  height:146px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  margin-bottom:5px;
 }
-.chart-foot{
-  margin-top:4px;
-  padding-top:6px;
-  border-top:1px solid rgba(18,17,16,.06);
+.rhy-dname{
+  font-family:'Montserrat',sans-serif;
+  font-size:11px;
+  font-weight:800;
+  color:var(--ink);
+  line-height:1;
+}
+.rhy-day.is-idle .rhy-dname{color:var(--muted)}
+.rhy-rep-tag{
+  font-size:8.5px;
+  font-weight:700;
+  color:var(--or);
+  background:rgba(255,77,0,.10);
+  padding:1.5px 4px;
+  border-radius:4px;
+  line-height:1.1;
+  white-space:nowrap;
+}
+.rhy-bars{
+  height:48px;
+  width:100%;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  gap:4px;
+  padding:2px 4px 0;
+}
+.rhy-bar{
+  width:7px;
+  border-radius:4px 4px 2px 2px;
+  min-height:6px;
+  transition:height .42s cubic-bezier(.22,1,.36,1), opacity .3s var(--ease);
+  transform-origin:bottom center;
+}
+.rhy-bar.is-post{
+  background:linear-gradient(180deg, #1E5EFF 0%, #0047FF 100%);
+}
+.rhy-bar.is-art{
+  background:linear-gradient(180deg, #FF6D2E 0%, #FF4D00 100%);
+}
+.rhy-bar.is-vid{
+  background:linear-gradient(180deg, #1AA4FF 0%, #0084E6 100%);
+}
+.rhy-day.is-active .rhy-bar{
+  animation:rhyBreathe 3.2s ease-in-out infinite;
+  animation-delay:calc(var(--d-idx, 0) * 0.22s);
+}
+@keyframes rhyBreathe{
+  0%,100%{transform:scaleY(1);opacity:.92}
+  50%{transform:scaleY(1.06);opacity:1}
+}
+.rhy-empty-line{
+  width:18px;
+  height:2px;
+  border-radius:2px;
+  background:rgba(18,17,16,.14);
+  margin-bottom:4px;
+}
+.rhy-dcnt{
+  margin-top:5px;
+  font-size:10px;
+  font-weight:700;
+  color:var(--ink-2);
+  font-variant-numeric:tabular-nums;
+  line-height:1;
+  white-space:nowrap;
+}
+.rhy-day.is-idle .rhy-dcnt{color:var(--muted);font-weight:500}
+
+.rhy-foot{
+  margin-top:8px;
+  padding-top:7px;
+  border-top:1px solid rgba(18,17,16,.065);
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:10px;
-  font-size:10.5px;
+  font-size:11px;
   color:var(--muted);
+  font-variant-numeric:tabular-nums;
 }
+.rhy-foot b{color:var(--ink);font-weight:700}
 
 /* Enhanced 3D subtle perspective tilt on Screen 2 Showcase Stage */
 .sc-stage{
@@ -1117,20 +1331,62 @@ img{display:block;max-width:100%}
   transition:transform .32s var(--ease), box-shadow .32s var(--ease);
 }
 
-/* Responsive overrides for v12 Hero */
-@media (max-width:1180px){
-  .hero-top{grid-template-columns:1fr;gap:14px}
+@media (min-width:1680px) and (min-height:940px){
+  :root{--wrap:1640px;--hdr-h:76px}
+  .scr-hero{padding:24px 0 28px}
+  .hero-top{margin-bottom:20px}
+  .hero-h1{font-size:clamp(42px, 2.9vw, 52px);max-width:980px}
+  .hero-sub{font-size:16.5px;max-width:820px;margin-top:9px}
+  .hf-item{padding:0 30px}
+  .hf-val{font-size:30px}
+  .hf-lbl{font-size:13px}
+  .hero-grid{gap:28px}
+  .cfg-sec{padding:16px 24px 15px}
+  .cfg-title{font-size:14.5px}
+  .ch-grid{gap:10px}
+  .ch-tile{padding:11px 13px 11px 15px}
+  .ch-txt b{font-size:14px}
+  .ch-txt span{font-size:12px}
+  .seg-btn{padding:10px 10px}
+  .seg-btn b{font-size:13.5px}
+  .cfg-inc{padding:15px 24px 16px}
+  .cfg-inc-item{font-size:13px}
+  .cfg-dock{padding:18px 24px}
+  .price-val{font-size:38px}
+  .cta-main{padding:15px 26px;font-size:15px}
+  .stage-bar{padding:16px 22px 14px}
+  .stage-bar-l b{font-size:15px}
+  .soc-rig{height:300px}
+  .soc-win{width:324px;margin-left:-162px;margin-top:-146px}
+  .sw-media{height:116px}
+  .stage-rhythm{padding:16px 22px 14px}
+  .rhy-bars{height:64px}
+  .rhy-bar{width:9px}
+}
+
+/* Responsive overrides for v13 Hero */
+@media (max-width:1100px){
+  .hero-top{grid-template-columns:1fr;gap:14px;align-items:start}
   .hero-facts{justify-self:start}
   .hero-grid{grid-template-columns:1fr;gap:18px}
-  .stage-3d{min-height:360px}
+  .cfg-console,.stage-panel{height:auto}
+  .stage-3d{min-height:350px}
 }
 @media (max-width:640px){
   .scr-hero{padding:16px 0 28px;min-height:auto}
-  .hero-facts{grid-template-columns:repeat(3, 1fr);width:100%}
-  .hf-item{padding:10px 10px;min-width:0}
-  .hf-val{font-size:16px}
+  .hero-facts{width:100%;justify-content:space-between}
+  .hf-item{padding:0 12px;min-width:0;flex:1}
+  .hf-val{font-size:18px}
   .hf-lbl{font-size:10.5px;white-space:normal}
+  .cfg-head{flex-direction:column;align-items:flex-start;gap:7px}
+  .cfg-head-r{width:100%;justify-content:space-between}
   .ch-grid{grid-template-columns:1fr}
+  .cfg-inc-grid{grid-template-columns:1fr}
+  .stage-dock-row{flex-direction:column;gap:6px}
+  .rhy-grid{gap:4px}
+  .rhy-day{padding:6px 2px 5px}
+  .rhy-rep-tag{display:none}
+  .rhy-foot{flex-direction:column;align-items:flex-start;gap:3px}
   .seg-track.cols-4{grid-template-columns:repeat(2, 1fr);gap:4px}
   .seg-track.cols-4 .seg-thumb{display:none}
   .seg-track.cols-4 .seg-btn.is-on{background:#FFFFFF;box-shadow:0 3px 10px rgba(18,17,16,.08)}
@@ -1737,18 +1993,18 @@ img{display:block;max-width:100%}
 <main>
 
 <!-- ======================================================================
-     SCREEN 1 · HERO (v11: Architectural Configurator + Three.js 3D + ECharts)
+     SCREEN 1 · HERO (v13: Architectural Configurator + Swipeable 3D Windows + Rhythm Calendar)
      ====================================================================== -->
 <section class="scr scr-hero" id="hero">
   <div class="wrap">
     <div class="hero-top">
       <div>
-        <h1 class="hero-h1">Ведение соцсетей под ключ для <span class="hl">бизнеса</span></h1>
+        <h1 class="hero-h1">Соцсети под ключ <span class="hl">для бизнеса</span></h1>
         <p class="hero-sub">Передайте вводные один раз на старте. Дальше команда ведёт площадки каждый день 7/0 с проверкой по 38-ФЗ и отчётом каждую пятницу.</p>
       </div>
       <div class="hero-facts" aria-label="Ключевые параметры запуска">
         <div class="hf-item">
-          <div class="hf-val"><span class="hf-dot" aria-hidden="true"></span>48 часов</div>
+          <div class="hf-val">48 часов</div>
           <div class="hf-lbl">Запуск с нуля</div>
         </div>
         <div class="hf-item">
@@ -1763,91 +2019,96 @@ img{display:block;max-width:100%}
     </div>
 
     <div class="hero-grid">
-      <!-- LEFT: ARCHITECTURAL CONFIGURATOR -->
+      <!-- LEFT: HEIGHT-INVARIANT ARCHITECTURAL CONFIGURATOR -->
       <div class="cfg-console" aria-label="Конфигуратор ведения соцсетей">
-        <div>
-          <!-- 1. Platforms -->
+        <div class="cfg-body">
+          <!-- 1. Platforms (2 Fixed-Height Tabs x 6 Tiles = 0px height jump) -->
           <div class="cfg-sec">
             <div class="cfg-head">
-              <div class="cfg-title">Площадки для продвижения</div>
-              <div class="cfg-head-r">
+              <div>
+                <div class="cfg-title">Площадки для продвижения</div>
                 <span class="cfg-meta" id="plCountLbl">Выбрано: 2 площадки</span>
-                <button class="more-btn" type="button" id="moreBtn" aria-expanded="false">
-                  <span id="moreBtnTxt">+ ещё 8 площадок</span>
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-                </button>
+              </div>
+              <div class="cfg-head-r">
+                <div class="pl-tabs" role="tablist" aria-label="Группы площадок">
+                  <button class="pl-tab is-active" type="button" role="tab" aria-selected="true" data-pltab="main" id="plTabMain">
+                    <span>Основные</span>
+                    <span class="pl-tab-cnt" id="plTabMainCnt">2/6</span>
+                  </button>
+                  <button class="pl-tab" type="button" role="tab" aria-selected="false" data-pltab="extra" id="plTabExtra">
+                    <span>Блоги и деловые</span>
+                    <span class="pl-tab-cnt" id="plTabExtraCnt">0/6</span>
+                  </button>
+                </div>
               </div>
             </div>
 
-            <div class="ch-grid" id="plPrimary">
-              <button class="ch-tile is-on" type="button" data-pl="vk" style="--pl-c:#0077FF">
+            <!-- Tab 1: 6 Core Platforms -->
+            <div class="ch-grid ch-pane is-active" id="plPaneMain" data-plpane="main">
+              <button class="ch-tile is-on" type="button" data-pl="vk" data-group="main" style="--pl-c:#0077FF">
                 <span class="ch-ico"><img src="assets/logos/vk-app.svg" alt="ВКонтакте"></span>
                 <span class="ch-txt"><b>ВКонтакте</b><span>Лента, карточки, витрина</span></span>
                 <span class="ch-ind"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.4"/></svg></span>
               </button>
-              <button class="ch-tile is-on" type="button" data-pl="tg" style="--pl-c:#2AABEE">
+              <button class="ch-tile is-on" type="button" data-pl="tg" data-group="main" style="--pl-c:#2AABEE">
                 <span class="ch-ico"><img src="assets/logos/telegram-app.svg" alt="Telegram"></span>
                 <span class="ch-txt"><b>Telegram</b><span>Канал, прогрев и запись</span></span>
                 <span class="ch-ind"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.4"/></svg></span>
               </button>
-              <button class="ch-tile" type="button" data-pl="mx" style="--pl-c:#0092FC">
+              <button class="ch-tile" type="button" data-pl="mx" data-group="main" style="--pl-c:#0092FC">
                 <span class="ch-ico"><img src="assets/logos/max.png" alt="MAX"></span>
                 <span class="ch-txt"><b>MAX</b><span>Мессенджер и канал бренда</span></span>
                 <span class="ch-ind"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.4"/></svg></span>
               </button>
-              <button class="ch-tile" type="button" data-pl="ok" style="--pl-c:#EE8208">
+              <button class="ch-tile" type="button" data-pl="ok" data-group="main" style="--pl-c:#EE8208">
                 <span class="ch-ico"><img src="assets/logos/odnoklassniki-app.svg" alt="Одноклассники"></span>
                 <span class="ch-txt"><b>Одноклассники</b><span>Группа и охваты в регионах</span></span>
                 <span class="ch-ind"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.4"/></svg></span>
               </button>
+              <button class="ch-tile" type="button" data-pl="dz" data-group="main" style="--pl-c:#121110">
+                <span class="ch-ico"><img src="assets/logos/dzen.png" alt="Яндекс Дзен"></span>
+                <span class="ch-txt"><b>Яндекс Дзен</b><span>Статьи и SEO в Яндексе</span></span>
+                <span class="ch-ind"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.4"/></svg></span>
+              </button>
+              <button class="ch-tile" type="button" data-pl="vc" data-group="main" style="--pl-c:#E8506E">
+                <span class="ch-ico"><img src="assets/logos/vc.png" alt="VC.ru"></span>
+                <span class="ch-txt"><b>VC.ru</b><span>Кейсы и репутация в поиске</span></span>
+                <span class="ch-ind"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.4"/></svg></span>
+              </button>
             </div>
 
-            <div class="ch-drawer" id="moreDrawer">
-              <div class="ch-grid">
-                <button class="ch-tile" type="button" data-pl="dz" style="--pl-c:#121110">
-                  <span class="ch-ico"><img src="assets/logos/dzen.png" alt="Яндекс Дзен"></span>
-                  <span class="ch-txt"><b>Яндекс Дзен</b><span>Статьи и SEO в Яндексе</span></span>
-                  <span class="ch-ind"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.4"/></svg></span>
-                </button>
-                <button class="ch-tile" type="button" data-pl="vc" style="--pl-c:#E8506E">
-                  <span class="ch-ico"><img src="assets/logos/vc.png" alt="VC.ru"></span>
-                  <span class="ch-txt"><b>VC.ru</b><span>Кейсы и репутация в поиске</span></span>
-                  <span class="ch-ind"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.4"/></svg></span>
-                </button>
-                <button class="ch-tile" type="button" data-pl="pk" style="--pl-c:#4E9F3D">
-                  <span class="ch-ico"><img src="assets/logos/pikabu.png" alt="Пикабу"></span>
-                  <span class="ch-txt"><b>Пикабу</b><span>Истории и органический охват</span></span>
-                  <span class="ch-ind"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.4"/></svg></span>
-                </button>
-                <button class="ch-tile" type="button" data-pl="hb" style="--pl-c:#5B96B3">
-                  <span class="ch-ico"><img src="assets/logos/habr.png" alt="Хабр"></span>
-                  <span class="ch-txt"><b>Хабр</b><span>Технические статьи и B2B</span></span>
-                  <span class="ch-ind"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.4"/></svg></span>
-                </button>
-                <button class="ch-tile" type="button" data-pl="tc" style="--pl-c:#E63946">
-                  <span class="ch-ico"><img src="assets/logos/tenchat.png" alt="TenChat"></span>
-                  <span class="ch-txt"><b>TenChat</b><span>Деловые связи и клиенты</span></span>
-                  <span class="ch-ind"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.4"/></svg></span>
-                </button>
-                <button class="ch-tile" type="button" data-pl="st" style="--pl-c:#6D5DF6">
-                  <span class="ch-ico"><img src="assets/logos/setka.png" alt="Сетка"></span>
-                  <span class="ch-txt"><b>Сетка</b><span>Профессиональное сообщество</span></span>
-                  <span class="ch-ind"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.4"/></svg></span>
-                </button>
-                <button class="ch-tile" type="button" data-pl="li" style="--pl-c:#0A66C2">
-                  <span class="ch-ico" style="background:#0A66C2;color:#fff;font-family:'Montserrat',sans-serif;font-weight:800;font-size:12px">in</span>
-                  <span class="ch-txt"><b>LinkedIn</b><span>Деловая репутация и экспорт</span></span>
-                  <span class="ch-ind"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.4"/></svg></span>
-                </button>
-                <button class="ch-tile" type="button" data-pl="vd" style="--pl-c:#FF4D00">
-                  <span class="ch-ico" style="background:#FF4D00;color:#fff"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-                  <span class="ch-txt"><b>VK Видео и RuTube</b><span>Публикация ваших роликов</span></span>
-                  <span class="ch-ind"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.4"/></svg></span>
-                </button>
-              </div>
-              <div class="ch-drawer-note">
-                <span>Выберите любые площадки, сцена 3D и график перестроятся сразу</span>
-              </div>
+            <!-- Tab 2: 6 Business, Blogs & Video Platforms -->
+            <div class="ch-grid ch-pane" id="plPaneExtra" data-plpane="extra">
+              <button class="ch-tile" type="button" data-pl="pk" data-group="extra" style="--pl-c:#4E9F3D">
+                <span class="ch-ico"><img src="assets/logos/pikabu.png" alt="Пикабу"></span>
+                <span class="ch-txt"><b>Пикабу</b><span>Истории и органический охват</span></span>
+                <span class="ch-ind"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.4"/></svg></span>
+              </button>
+              <button class="ch-tile" type="button" data-pl="hb" data-group="extra" style="--pl-c:#5B96B3">
+                <span class="ch-ico"><img src="assets/logos/habr.png" alt="Хабр"></span>
+                <span class="ch-txt"><b>Хабр</b><span>Технические статьи и B2B</span></span>
+                <span class="ch-ind"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.4"/></svg></span>
+              </button>
+              <button class="ch-tile" type="button" data-pl="tc" data-group="extra" style="--pl-c:#E63946">
+                <span class="ch-ico"><img src="assets/logos/tenchat.png" alt="TenChat"></span>
+                <span class="ch-txt"><b>TenChat</b><span>Деловые связи и клиенты</span></span>
+                <span class="ch-ind"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.4"/></svg></span>
+              </button>
+              <button class="ch-tile" type="button" data-pl="st" data-group="extra" style="--pl-c:#6D5DF6">
+                <span class="ch-ico"><img src="assets/logos/setka.png" alt="Сетка"></span>
+                <span class="ch-txt"><b>Сетка</b><span>Профессиональное сообщество</span></span>
+                <span class="ch-ind"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.4"/></svg></span>
+              </button>
+              <button class="ch-tile" type="button" data-pl="li" data-group="extra" style="--pl-c:#0A66C2">
+                <span class="ch-ico" style="background:#0A66C2;color:#fff;font-family:'Montserrat',sans-serif;font-weight:800;font-size:12px">in</span>
+                <span class="ch-txt"><b>LinkedIn</b><span>Деловая репутация и экспорт</span></span>
+                <span class="ch-ind"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.4"/></svg></span>
+              </button>
+              <button class="ch-tile" type="button" data-pl="vd" data-group="extra" style="--pl-c:#FF4D00">
+                <span class="ch-ico" style="background:#FF4D00;color:#fff"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                <span class="ch-txt"><b>VK Видео и RuTube</b><span>Публикация ваших роликов</span></span>
+                <span class="ch-ind"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.4"/></svg></span>
+              </button>
             </div>
           </div>
 
@@ -1890,10 +2151,33 @@ img{display:block;max-width:100%}
               </div>
             </div>
           </div>
+
+          <!-- 4. Included in estimate (fills left column cleanly, zero white void) -->
+          <div class="cfg-inc" id="cfgIncluded">
+            <div class="cfg-inc-hd">Уже входит в расчёт</div>
+            <div class="cfg-inc-grid">
+              <div class="cfg-inc-item">
+                <span class="cfg-inc-chk"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 6.2L4.8 8.8L9.8 3.2"/></svg></span>
+                <span>Контент-план на месяц</span>
+              </div>
+              <div class="cfg-inc-item">
+                <span class="cfg-inc-chk"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 6.2L4.8 8.8L9.8 3.2"/></svg></span>
+                <span>Тексты и дизайн в стиле бренда</span>
+              </div>
+              <div class="cfg-inc-item">
+                <span class="cfg-inc-chk"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 6.2L4.8 8.8L9.8 3.2"/></svg></span>
+                <span>Проверка по 38-ФЗ и маркировка</span>
+              </div>
+              <div class="cfg-inc-item">
+                <span class="cfg-inc-chk"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 6.2L4.8 8.8L9.8 3.2"/></svg></span>
+                <span>Отчёт каждую пятницу</span>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <!-- 4. Price & CTA Dock -->
-        <div class="cfg-dock">
+        <!-- 5. Price & CTA Dock -->
+        <div class="cfg-dock" id="cfgDock">
           <div class="price-wrap">
             <div class="price-val" id="priceVal">88 600 ₽</div>
             <div class="price-sub" id="priceSub">в месяц · 60 выходов · 1 477 ₽ за выход</div>
@@ -1905,8 +2189,8 @@ img{display:block;max-width:100%}
         </div>
       </div>
 
-      <!-- RIGHT: INTEGRATED KLIQ 3D SOCIAL SHOWCASE + APACHE ECHARTS (v12) -->
-      <div class="stage-panel" aria-label="Живая 3D-витрина официальных окон соцсетей и график публикаций">
+      <!-- RIGHT: INTEGRATED KLIQ 3D SWIPEABLE SHOWCASE + WEEKLY RHYTHM CALENDAR (v13) -->
+      <div class="stage-panel" aria-label="Живая 3D-витрина официальных окон соцсетей и календарь выходов">
         <div class="stage-bar">
           <div class="stage-bar-l">
             <b>Как выходят ваши публикации</b>
@@ -1919,29 +2203,32 @@ img{display:block;max-width:100%}
           </div>
         </div>
 
-        <!-- Layer 1: Three.js Orbital Backdrop + Official Interactive 3D Social Windows -->
+        <!-- Layer 1: Three.js Orbital Backdrop + Swipeable Official 3D Social Windows -->
         <div class="stage-3d" id="stage3dWrap">
           <canvas id="kliq3d"></canvas>
-          <div class="soc-deck" id="socDeck">
+          <div class="soc-deck" id="socDeck" aria-label="Перетаскивайте окна соцсетей влево или вправо">
             <div class="soc-rig" id="socRig"></div>
           </div>
-          <div class="stage-dock" id="stageDock" aria-label="Выбор активного окна соцсети"></div>
+          <div class="stage-dock-row">
+            <div class="stage-dock" id="stageDock" aria-label="Выбор активного окна соцсети"></div>
+            <span class="dock-hint" aria-hidden="true">← свайп →</span>
+          </div>
         </div>
 
-        <!-- Layer 2: Compact Apache ECharts Spline Chart -->
-        <div class="stage-chart">
-          <div class="chart-head">
-            <div class="chart-title">План публикаций на 4 недели месяца</div>
-            <div class="chart-leg">
+        <!-- Layer 2: Calm Weekly Publication Rhythm Calendar -->
+        <div class="stage-rhythm" id="stageRhythm" aria-label="Недельный календарь выходов">
+          <div class="rhy-head">
+            <div class="rhy-title">Ваш календарь выходов <span>Пн–Вс</span></div>
+            <div class="rhy-leg">
               <span><i style="background:#0047FF"></i>Посты</span>
               <span><i style="background:#FF4D00"></i>Статьи</span>
-              <span><i style="background:#0F8A4B"></i><em id="leg3Txt" style="font-style:normal">Всего</em></span>
+              <span id="rhyLegVid" class="is-hidden"><i style="background:#0084E6"></i>Ролики</span>
             </div>
           </div>
-          <div id="kliqChart"></div>
-          <div class="chart-foot">
-            <span>План выходов фиксируем в договоре. Рост охватов и заявок является целью работы, а не обещанием.</span>
-            <span style="white-space:nowrap;font-weight:700;color:var(--ink-2)">38-ФЗ · отчёт по пятницам</span>
+          <div class="rhy-grid" id="rhyGrid"></div>
+          <div class="rhy-foot">
+            <span id="rhySummary">Выходов в месяц: <b>60</b> (посты 47 · статьи 13)</span>
+            <span>План фиксируем в договоре · 38-ФЗ</span>
           </div>
         </div>
       </div>
@@ -3042,7 +3329,7 @@ img{display:block;max-width:100%}
           '<span class="sw-views">' + UI_ICONS.eye + '<span>' + d.views + '</span></span>' +
         '</div>';
 
-      /* Clicking a side window brings it to front */
+      /* Clicking a side window brings it to front (unless finishing a drag/swipe) */
       el.addEventListener('click', function(ev){
         var rBtn = ev.target.closest('[data-react]');
         if(rBtn){
@@ -3050,6 +3337,7 @@ img{display:block;max-width:100%}
           pulseReaction(rBtn);
           return;
         }
+        if(performance.now() < suppressClickUntil) return;
         var idx = activeKeys.indexOf(key);
         if(idx !== -1 && idx !== focusIdx){
           focusIdx = idx;
@@ -3097,6 +3385,43 @@ img{display:block;max-width:100%}
           layoutWindows();
         });
         dock.appendChild(b);
+      });
+    }
+
+    var suppressClickUntil = 0;
+    var drag = { active:false, startX:0, startY:0, dx:0, startTime:0, moved:false };
+
+    function applyDragOffset(dx){
+      if(!rig || activeKeys.length <= 1) return;
+      var clamped = Math.max(-190, Math.min(190, dx));
+      var n = activeKeys.length;
+      var isNarrow = (wrap && wrap.clientWidth < 460);
+      var shift = clamped * 0.58;
+      var rot = clamped * 0.075;
+
+      activeKeys.forEach(function(key, i){
+        var el = winNodes[key];
+        if(!el) return;
+        if(n === 2){
+          if(i === focusIdx){
+            var bx = isNarrow ? -12 : -86;
+            el.style.transform = 'translate3d(' + (bx + shift).toFixed(1) + 'px, -4px, 54px) rotateY(' + (6 + rot).toFixed(1) + 'deg) rotateX(2deg) scale(1)';
+          } else {
+            var sx = isNarrow ? 52 : 140;
+            el.style.transform = 'translate3d(' + (sx + shift * 0.72).toFixed(1) + 'px, 8px, -34px) rotateY(' + (-14 + rot * 0.7).toFixed(1) + 'deg) rotateX(2deg) scale(.87)';
+          }
+          return;
+        }
+        var rel = (i - focusIdx + n) % n;
+        if(rel === 0){
+          el.style.transform = 'translate3d(' + shift.toFixed(1) + 'px, -5px, 64px) rotateY(' + (-3 + rot).toFixed(1) + 'deg) rotateX(2deg) scale(1)';
+        } else if(rel === 1){
+          var rx = isNarrow ? 78 : 182;
+          el.style.transform = 'translate3d(' + (rx + shift * 0.65).toFixed(1) + 'px, 8px, -52px) rotateY(' + (-17 + rot * 0.6).toFixed(1) + 'deg) rotateX(2deg) scale(.83)';
+        } else if(rel === n - 1){
+          var lx = isNarrow ? -78 : -182;
+          el.style.transform = 'translate3d(' + (lx + shift * 0.65).toFixed(1) + 'px, 8px, -52px) rotateY(' + (17 + rot * 0.6).toFixed(1) + 'deg) rotateX(2deg) scale(.83)';
+        }
       });
     }
 
@@ -3194,6 +3519,57 @@ img{display:block;max-width:100%}
       layoutWindows();
     }
 
+    var deck = document.getElementById('socDeck');
+    if(deck){
+      deck.addEventListener('pointerdown', function(e){
+        if(e.button !== undefined && e.button !== 0) return;
+        if(e.target && e.target.closest && (e.target.closest('[data-react]') || e.target.closest('.dock-btn'))) return;
+        drag.active = true;
+        drag.startX = e.clientX;
+        drag.startY = e.clientY;
+        drag.dx = 0;
+        drag.moved = false;
+        drag.startTime = performance.now();
+        hoverPaused = true;
+      });
+      window.addEventListener('pointermove', function(e){
+        if(!drag.active) return;
+        drag.dx = e.clientX - drag.startX;
+        if(Math.abs(drag.dx) > 6 && !drag.moved){
+          drag.moved = true;
+          deck.classList.add('is-dragging');
+          if(rig) rig.classList.add('is-dragging');
+        }
+        if(drag.moved){
+          applyDragOffset(drag.dx);
+        }
+      });
+      function endDrag(){
+        if(!drag.active) return;
+        var dx = drag.dx;
+        var moved = drag.moved;
+        var dt = Math.max(1, performance.now() - drag.startTime);
+        var vel = Math.abs(dx) / dt;
+        drag.active = false;
+        drag.dx = 0;
+        drag.moved = false;
+        deck.classList.remove('is-dragging');
+        if(rig) rig.classList.remove('is-dragging');
+
+        if(moved && activeKeys.length > 1 && (Math.abs(dx) > 40 || (Math.abs(dx) > 18 && vel > 0.35))){
+          if(dx < 0){
+            focusIdx = (focusIdx + 1) % activeKeys.length;
+          } else {
+            focusIdx = (focusIdx - 1 + activeKeys.length) % activeKeys.length;
+          }
+          suppressClickUntil = performance.now() + 280;
+        }
+        layoutWindows();
+      }
+      window.addEventListener('pointerup', endDrag);
+      window.addEventListener('pointercancel', endDrag);
+    }
+
     if(wrap){
       wrap.addEventListener('pointermove', function(e){
         var r = wrap.getBoundingClientRect();
@@ -3202,7 +3578,7 @@ img{display:block;max-width:100%}
       });
       wrap.addEventListener('pointerenter', function(){ hoverPaused = true; });
       wrap.addEventListener('pointerleave', function(){
-        hoverPaused = false;
+        if(!drag.active) hoverPaused = false;
         mouse.tx = 0;
         mouse.ty = 0;
       });
@@ -3211,7 +3587,7 @@ img{display:block;max-width:100%}
 
     /* Live micro-pulses every 1.9s on active window (likes/reactions feel alive 7/0) */
     setInterval(function(){
-      if(activeKeys.length === 0) return;
+      if(activeKeys.length === 0 || drag.active) return;
       var frontKey = activeKeys[focusIdx];
       var frontEl = winNodes[frontKey];
       if(!frontEl) return;
@@ -3222,133 +3598,104 @@ img{display:block;max-width:100%}
       }
     }, 1900);
 
-    /* Smooth auto-rotation every 4.6s when not hovered */
+    /* Smooth auto-rotation every 5.2s when not hovered or dragging */
     setInterval(function(){
-      if(hoverPaused || activeKeys.length <= 1) return;
+      if(hoverPaused || drag.active || activeKeys.length <= 1) return;
       focusIdx = (focusIdx + 1) % activeKeys.length;
       layoutWindows();
-    }, 4600);
+    }, 5200);
 
-    return { sync: sync };
+    return { sync: sync, getFocusKey: function(){ return activeKeys[focusIdx] || ''; } };
   })();
 
-  /* ---------- REAL APACHE ECHARTS INTERACTIVE CHART ---------- */
-  var chartEl = document.getElementById('kliqChart');
-  var kliqChart = (chartEl && typeof echarts !== 'undefined') ? echarts.init(chartEl) : null;
-  if(kliqChart){
-    window.addEventListener('resize', function(){ kliqChart.resize(); });
-    if(typeof ResizeObserver !== 'undefined' && chartEl){
-      new ResizeObserver(function(){ kliqChart.resize(); }).observe(chartEl);
-    }
-  }
+  /* ---------- CALM WEEKLY PUBLICATION RHYTHM CALENDAR (v13) ---------- */
+  var DAY_NAMES = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+  var ACTIVE_DAYS_BY_FREQ = {
+    4:  [1],                   /* 1 раз в неделю: Вт */
+    12: [0, 2, 4],             /* 3 раза в неделю: Пн, Ср, Пт */
+    20: [0, 1, 2, 3, 4],       /* 5 раз в неделю: Пн..Пт */
+    30: [0, 1, 2, 3, 4, 5, 6]  /* 7/0: каждый день */
+  };
 
-  function updateChart(postsTotal, articlesTotal, videosTotal){
-    if(!kliqChart) return;
-    function split4(total, weights){
-      if(total <= 0) return [0,0,0,0];
-      var out = [], sum = 0;
-      for(var i = 0; i < 3; i++){
-        var v = Math.max(0, Math.round(total * weights[i]));
-        out.push(v);
-        sum += v;
+  function updateRhythm(freq, totalOutputs, postsTotal, articlesTotal, videosTotal){
+    var grid = document.getElementById('rhyGrid');
+    if(!grid) return;
+
+    var activeDays = ACTIVE_DAYS_BY_FREQ[freq] || ACTIVE_DAYS_BY_FREQ[30];
+    var activeCount = activeDays.length;
+
+    /* Per-week averages */
+    var wkPosts = Math.max(0, Math.round(postsTotal / 4));
+    var wkArts  = Math.max(0, Math.round(articlesTotal / 4));
+    var wkVids  = Math.max(0, Math.round(videosTotal / 4));
+
+    function distToDays(wkTotal, offset){
+      var map = [0,0,0,0,0,0,0];
+      if(wkTotal <= 0 || activeCount === 0) return map;
+      for(var i = 0; i < wkTotal; i++){
+        var dayIdx = activeDays[(i + offset) % activeCount];
+        map[dayIdx] += 1;
       }
-      out.push(Math.max(0, total - sum));
-      return out;
+      return map;
     }
-    var wPosts = split4(postsTotal, [0.18, 0.29, 0.23, 0.30]);
-    var wArts  = split4(articlesTotal, [0.16, 0.30, 0.22, 0.32]);
-    var wVids  = split4(videosTotal, [0.20, 0.30, 0.20, 0.30]);
 
-    var hasVids = videosTotal > 0;
-    var leg3 = document.getElementById('leg3Txt');
-    if(leg3) leg3.textContent = hasVids ? 'Ролики' : 'Всего';
+    var dPosts = distToDays(wkPosts, 0);
+    var dArts  = distToDays(wkArts, 1);
+    var dVids  = distToDays(wkVids, 2);
 
-    var s3Name = hasVids ? 'Готовые ролики' : 'Всего выходов за неделю';
-    var s3Data = hasVids ? wVids : [0,1,2,3].map(function(i){ return wPosts[i] + wArts[i]; });
+    var maxDayVal = 1;
+    for(var d = 0; d < 7; d++){
+      maxDayVal = Math.max(maxDayVal, dPosts[d], dArts[d], dVids[d]);
+    }
 
-    kliqChart.setOption({
-      animation:true,
-      animationDuration:600,
-      animationDurationUpdate:480,
-      animationEasingUpdate:'cubicOut',
-      grid:{left:32, right:38, top:14, bottom:22, containLabel:false},
-      tooltip:{
-        trigger:'axis',
-        backgroundColor:'rgba(255,255,255,0.97)',
-        borderColor:'rgba(18,17,16,0.12)',
-        borderWidth:1,
-        padding:[9, 13],
-        textStyle:{color:'#121110', fontFamily:'Inter, sans-serif', fontSize:12},
-        extraCssText:'border-radius:10px;box-shadow:0 12px 28px rgba(18,17,16,0.12);',
-        axisPointer:{
-          type:'line',
-          lineStyle:{color:'rgba(18,17,16,0.22)', width:1.4, type:'dashed'}
+    var legVid = document.getElementById('rhyLegVid');
+    if(legVid) legVid.classList.toggle('is-hidden', videosTotal <= 0);
+
+    var htmlDays = '';
+    for(var i = 0; i < 7; i++){
+      var isAct = activeDays.indexOf(i) !== -1;
+      var isFri = (i === 4);
+      var p = dPosts[i], a = dArts[i], v = dVids[i];
+      var daySum = p + a + v;
+      var cls = 'rhy-day' + (isAct ? ' is-active' : ' is-idle') + (isFri ? ' is-report' : '');
+
+      var bars = '';
+      if(isAct && daySum > 0){
+        if(p > 0){
+          var hp = Math.max(12, Math.min(44, Math.round(12 + (p / maxDayVal) * 32)));
+          bars += '<span class="rhy-bar is-post" style="height:' + hp + 'px" title="Посты: ' + p + '"></span>';
         }
-      },
-      xAxis:{
-        type:'category',
-        boundaryGap:false,
-        data:['Неделя 1','Неделя 2','Неделя 3','Неделя 4'],
-        axisLine:{lineStyle:{color:'rgba(18,17,16,0.10)'}},
-        axisTick:{show:false},
-        axisLabel:{color:'#6E6B65', fontFamily:'Inter, sans-serif', fontSize:11, margin:8}
-      },
-      yAxis:{
-        type:'value',
-        splitNumber:3,
-        axisLine:{show:false},
-        axisTick:{show:false},
-        splitLine:{lineStyle:{color:'rgba(18,17,16,0.065)', type:'dashed'}},
-        axisLabel:{color:'#6E6B65', fontFamily:'Inter, sans-serif', fontSize:10.5}
-      },
-      series:[
-        {
-          name:'Посты и карточки',
-          type:'line',
-          smooth:0.42,
-          symbol:'circle',
-          symbolSize:6.5,
-          showSymbol:true,
-          itemStyle:{color:'#0047FF', borderColor:'#FFFFFF', borderWidth:2},
-          lineStyle:{width:2.5, color:'#0047FF'},
-          areaStyle:{
-            color:new echarts.graphic.LinearGradient(0,0,0,1,[
-              {offset:0, color:'rgba(0,71,255,0.18)'},
-              {offset:1, color:'rgba(0,71,255,0.01)'}
-            ])
-          },
-          data:wPosts
-        },
-        {
-          name:'Статьи и разборы',
-          type:'line',
-          smooth:0.42,
-          symbol:'circle',
-          symbolSize:6.5,
-          showSymbol:true,
-          itemStyle:{color:'#FF4D00', borderColor:'#FFFFFF', borderWidth:2},
-          lineStyle:{width:2.3, color:'#FF4D00'},
-          areaStyle:{
-            color:new echarts.graphic.LinearGradient(0,0,0,1,[
-              {offset:0, color:'rgba(255,77,0,0.15)'},
-              {offset:1, color:'rgba(255,77,0,0.01)'}
-            ])
-          },
-          data:wArts
-        },
-        {
-          name:s3Name,
-          type:'line',
-          smooth:0.42,
-          symbol:'circle',
-          symbolSize:5.5,
-          showSymbol:true,
-          itemStyle:{color:'#0F8A4B', borderColor:'#FFFFFF', borderWidth:2},
-          lineStyle:{width:1.9, color:'#0F8A4B', type:hasVids ? 'solid' : 'dashed'},
-          data:s3Data
+        if(a > 0){
+          var ha = Math.max(10, Math.min(40, Math.round(10 + (a / maxDayVal) * 28)));
+          bars += '<span class="rhy-bar is-art" style="height:' + ha + 'px" title="Статьи: ' + a + '"></span>';
         }
-      ]
-    }, true);
+        if(v > 0){
+          var hv = Math.max(10, Math.min(36, Math.round(10 + (v / maxDayVal) * 24)));
+          bars += '<span class="rhy-bar is-vid" style="height:' + hv + 'px" title="Ролики: ' + v + '"></span>';
+        }
+      } else {
+        bars = '<span class="rhy-empty-line"></span>';
+      }
+
+      var cntLbl = daySum > 0 ? (daySum + ' вых.') : 'пауза';
+      htmlDays +=
+        '<div class="' + cls + '" style="--d-idx:' + i + '">' +
+          '<div class="rhy-day-top">' +
+            '<span class="rhy-dname">' + DAY_NAMES[i] + '</span>' +
+            (isFri ? '<span class="rhy-rep-tag">Отчёт</span>' : '') +
+          '</div>' +
+          '<div class="rhy-bars">' + bars + '</div>' +
+          '<div class="rhy-dcnt">' + cntLbl + '</div>' +
+        '</div>';
+    }
+    grid.innerHTML = htmlDays;
+
+    var sumEl = document.getElementById('rhySummary');
+    if(sumEl){
+      var parts = ['посты ' + postsTotal, 'статьи ' + articlesTotal];
+      if(videosTotal > 0) parts.push('ролики ' + videosTotal);
+      sumEl.innerHTML = 'Выходов в месяц: <b>' + totalOutputs + '</b> (' + parts.join(' · ') + ')';
+    }
   }
 
   /* ---------- MAIN RECALCULATION ---------- */
@@ -3419,8 +3766,22 @@ img{display:block;max-width:100%}
     var hRhy = document.getElementById('hudRhythm');
     if(hRhy) hRhy.textContent = f === 30 ? '7/0' : (f === 20 ? '5/2' : (f === 12 ? '3/нед' : '1/нед'));
 
+    /* Update 2-tab platform selection counters */
+    var mainKeys = ['vk','tg','mx','ok','dz','vc'];
+    var extraKeys = ['pk','hb','tc','st','li','vd'];
+    var mSel = state.pls.filter(function(k){ return mainKeys.indexOf(k) !== -1; }).length;
+    var eSel = state.pls.filter(function(k){ return extraKeys.indexOf(k) !== -1; }).length;
+    var mCntEl = document.getElementById('plTabMainCnt');
+    var eCntEl = document.getElementById('plTabExtraCnt');
+    var mTabEl = document.getElementById('plTabMain');
+    var eTabEl = document.getElementById('plTabExtra');
+    if(mCntEl) mCntEl.textContent = mSel + '/6';
+    if(eCntEl) eCntEl.textContent = eSel + '/6';
+    if(mTabEl) mTabEl.classList.toggle('has-sel', mSel > 0);
+    if(eTabEl) eTabEl.classList.toggle('has-sel', eSel > 0);
+
     threeCtrl.sync(state.pls, f);
-    updateChart(postsCnt, articlesCnt, videosCnt);
+    updateRhythm(f, totalOutputs, postsCnt, articlesCnt, videosCnt);
   }
 
   document.querySelectorAll('.ch-tile[data-pl]').forEach(function(btn){
@@ -3439,17 +3800,19 @@ img{display:block;max-width:100%}
     });
   });
 
-  var moreBtn = document.getElementById('moreBtn');
-  var moreDrawer = document.getElementById('moreDrawer');
-  var moreBtnTxt = document.getElementById('moreBtnTxt');
-  if(moreBtn && moreDrawer){
-    moreBtn.addEventListener('click', function(){
-      var open = moreDrawer.classList.toggle('is-open');
-      moreBtn.classList.toggle('is-open', open);
-      moreBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if(moreBtnTxt) moreBtnTxt.textContent = open ? 'Скрыть 8 площадок' : '+ ещё 8 площадок';
+  document.querySelectorAll('.pl-tab[data-pltab]').forEach(function(tab){
+    tab.addEventListener('click', function(){
+      var target = tab.getAttribute('data-pltab');
+      document.querySelectorAll('.pl-tab[data-pltab]').forEach(function(t){
+        var on = (t === tab);
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      document.querySelectorAll('.ch-pane[data-plpane]').forEach(function(p){
+        p.classList.toggle('is-active', p.getAttribute('data-plpane') === target);
+      });
     });
-  }
+  });
 
   document.querySelectorAll('#freqTrack .seg-btn').forEach(function(btn){
     btn.addEventListener('click', function(){

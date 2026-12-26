@@ -7,7 +7,6 @@
 <link rel="icon" href="assets/cursor.svg" type="image/svg+xml">
 <title>Ведение соцсетей под ключ для бизнеса: SMM продвижение ВКонтакте, Telegram, MAX, Дзен, VC.ru, Пикабу, Хабр, TenChat, Сетка и LinkedIn | KLIQ</title>
 <meta name="description" content="Ведение соцсетей под ключ для бизнеса: SMM продвижение во ВКонтакте, Telegram, MAX, Одноклассниках, Яндекс Дзене, VC.ru, Пикабу, Хабре, TenChat, Сетке, LinkedIn, VK Видео и RuTube. Вы передаёте вводные один раз на старте, дальше площадки работают сами: ритм 7/0, проверка по 38-ФЗ, отчёт каждую неделю, смета от 48 600 ₽ в месяц.">
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <style>
 
 @font-face{font-family:'Montserrat';src:url('assets/fonts/montserrat.woff2') format('woff2');font-weight:100 900;font-display:swap}
@@ -356,57 +355,90 @@ img{display:block;max-width:100%}
   gap:10px;
 }
 
-/* Fixed-height 2-Tab Platform Group Switcher */
+/* Prominent Full-Width 2-Tab Platform Group Switcher (v14) */
 .pl-tabs{
-  display:inline-flex;
-  align-items:center;
-  gap:3px;
-  padding:3px;
-  border-radius:10px;
-  background:#F2EDE4;
-  border:1px solid rgba(18,17,16,.065);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:5px;
+  padding:4px;
+  margin-bottom:9px;
+  border-radius:12px;
+  background:#EFEAE0;
+  border:1px solid rgba(18,17,16,.09);
 }
 .pl-tab{
-  display:inline-flex;
+  display:flex;
   align-items:center;
-  gap:5px;
-  padding:4px 10px;
-  border-radius:7px;
+  justify-content:space-between;
+  gap:8px;
+  padding:7px 11px;
+  border-radius:9px;
   font-family:'Inter',sans-serif;
-  font-size:11.5px;
-  font-weight:600;
-  color:var(--muted);
-  transition:background .2s var(--ease), color .2s var(--ease), box-shadow .2s var(--ease);
+  font-size:12px;
+  font-weight:700;
+  color:#45423D;
+  background:transparent;
+  border:1px solid transparent;
+  transition:background .22s var(--ease), color .22s var(--ease), box-shadow .22s var(--ease), border-color .22s var(--ease);
   white-space:nowrap;
 }
-.pl-tab:hover{color:var(--ink)}
+.pl-tab:hover{
+  color:var(--ink);
+  background:rgba(255,255,255,.55);
+}
 .pl-tab.is-active{
   background:#FFFFFF;
   color:var(--ink);
-  font-weight:700;
-  box-shadow:0 2px 6px rgba(18,17,16,.08);
+  border-color:rgba(18,17,16,.08);
+  box-shadow:0 4px 12px rgba(18,17,16,.09), 0 1px 2px rgba(18,17,16,.05);
+}
+.pl-tab-lbl{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-width:0;
+}
+.pl-tab-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:rgba(18,17,16,.22);
+  flex-shrink:0;
+  transition:background .22s var(--ease), transform .22s var(--ease);
+}
+.pl-tab.is-active .pl-tab-dot{
+  background:var(--or);
+  transform:scale(1.1);
+}
+.pl-tab[data-pltab="extra"].is-active .pl-tab-dot{
+  background:var(--bl);
 }
 .pl-tab-cnt{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  min-width:17px;
-  height:17px;
-  padding:0 4px;
-  border-radius:5px;
-  font-size:10px;
+  height:20px;
+  padding:0 7px;
+  border-radius:6px;
+  font-size:10.5px;
   font-weight:700;
-  background:rgba(18,17,16,.07);
-  color:var(--ink-2);
+  background:rgba(0,71,255,.10);
+  color:var(--bl);
   font-variant-numeric:tabular-nums;
+  flex-shrink:0;
+  transition:background .2s var(--ease), color .2s var(--ease);
 }
 .pl-tab.is-active .pl-tab-cnt{
-  background:rgba(255,77,0,.11);
+  background:rgba(255,77,0,.12);
   color:var(--or);
 }
-.pl-tab.has-sel:not(.is-active) .pl-tab-cnt{
-  background:rgba(0,71,255,.11);
+.pl-tab[data-pltab="extra"].is-active .pl-tab-cnt{
+  background:rgba(0,71,255,.12);
   color:var(--bl);
+}
+.pl-tab.has-sel:not(.is-active) .pl-tab-cnt{
+  background:#0047FF;
+  color:#FFFFFF;
 }
 
 /* Architectural Platform Tiles (2 cols x 3 rows on both tabs = exact same height!) */
@@ -791,8 +823,9 @@ img{display:block;max-width:100%}
 .st-chip.is-bl{color:var(--bl);border-color:rgba(0,71,255,.20);background:rgba(0,71,255,.04)}
 .st-chip.is-or{color:var(--or);border-color:rgba(255,77,0,.22);background:rgba(255,77,0,.045)}
 
-/* Layer 1: Hybrid 3D Stage (Three.js Orbital Backdrop + Official Social 3D Windows) */
+/* Layer 1: 2027 Marketing 3D Studio (Brand Studio Light + Perspective Grid + Floating Glass Signals + Official 3D Windows) */
 .stage-3d{
+  --stage-glow:#0077FF;
   position:relative;
   flex:1 1 auto;
   min-height:290px;
@@ -800,29 +833,137 @@ img{display:block;max-width:100%}
   flex-direction:column;
   justify-content:space-between;
   background:
-    radial-gradient(520px 310px at 50% 44%, rgba(255,255,255,.94) 0%, rgba(250,247,242,.75) 56%, rgba(243,237,228,.88) 100%),
-    radial-gradient(300px 220px at 86% 16%, rgba(255,77,0,.075), transparent 70%),
-    radial-gradient(320px 220px at 14% 84%, rgba(0,71,255,.065), transparent 70%);
+    radial-gradient(460px 260px at 50% 42%, rgba(255,255,255,.98) 0%, rgba(251,248,243,.84) 58%, rgba(242,236,227,.92) 100%),
+    radial-gradient(380px 260px at 50% 44%, color-mix(in srgb, var(--stage-glow) 13%, transparent) 0%, transparent 72%);
   overflow:hidden;
+  transition:background .45s var(--ease);
 }
 .stage-3d::before{
   content:'';
   position:absolute;
   inset:0;
-  background-image:radial-gradient(rgba(18,17,16,.085) 1px, transparent 1px);
-  background-size:22px 22px;
-  opacity:.42;
+  background:
+    radial-gradient(440px 240px at 50% 44%, color-mix(in srgb, var(--stage-glow) 11%, transparent) 0%, transparent 70%),
+    radial-gradient(280px 180px at 88% 12%, rgba(255,77,0,.065), transparent 72%),
+    radial-gradient(280px 180px at 12% 86%, rgba(0,71,255,.055), transparent 72%);
   pointer-events:none;
   z-index:0;
+  transition:opacity .4s var(--ease);
 }
-#kliq3d{
+.stage-floor{
+  position:absolute;
+  left:-18%;
+  right:-18%;
+  bottom:-22px;
+  height:142px;
+  pointer-events:none;
+  z-index:1;
+  background-image:
+    linear-gradient(to right, rgba(18,17,16,.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18,17,16,.055) 1px, transparent 1px);
+  background-size:34px 28px;
+  transform:perspective(420px) rotateX(68deg);
+  transform-origin:50% 100%;
+  -webkit-mask-image:radial-gradient(ellipse 72% 85% at 50% 85%, rgba(0,0,0,.72) 0%, transparent 82%);
+  mask-image:radial-gradient(ellipse 72% 85% at 50% 85%, rgba(0,0,0,.72) 0%, transparent 82%);
+}
+.stage-shadow{
+  position:absolute;
+  left:50%;
+  bottom:42px;
+  width:250px;
+  height:28px;
+  margin-left:-125px;
+  border-radius:50%;
+  background:radial-gradient(ellipse at center, color-mix(in srgb, var(--stage-glow) 22%, rgba(18,17,16,.18)) 0%, rgba(18,17,16,.06) 48%, transparent 74%);
+  filter:blur(9px);
+  pointer-events:none;
+  z-index:1;
+  will-change:transform;
+}
+
+/* Floating Frosted-Glass Marketing Signals (Multi-Layer Parallax) */
+.stage-floats{
   position:absolute;
   inset:0;
-  z-index:1;
-  width:100%;
-  height:100%;
-  display:block;
   pointer-events:none;
+  z-index:4;
+}
+.st-float{
+  position:absolute;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 11px 7px 8px;
+  border-radius:12px;
+  background:rgba(255,255,255,.88);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.96);
+  box-shadow:0 12px 28px rgba(18,17,16,.09), 0 2px 6px rgba(18,17,16,.04), inset 0 1px 0 #FFFFFF;
+  will-change:transform;
+  transition:border-color .3s var(--ease);
+}
+.st-float.is-tl{top:14px;left:16px;animation:stBobA 5.6s ease-in-out infinite}
+.st-float.is-tr{top:14px;right:16px;animation:stBobB 6.2s ease-in-out infinite}
+.st-float.is-bl{bottom:54px;left:16px;animation:stBobC 5.9s ease-in-out infinite}
+@keyframes stBobA{0%,100%{margin-top:0}50%{margin-top:-5px}}
+@keyframes stBobB{0%,100%{margin-top:0}50%{margin-top:5px}}
+@keyframes stBobC{0%,100%{margin-bottom:0}50%{margin-bottom:5px}}
+.st-f-ico{
+  width:26px;
+  height:26px;
+  border-radius:8px;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+}
+.st-f-ico svg{width:13px;height:13px;display:block}
+.st-f-ico.is-rose{background:rgba(255,45,85,.11);color:#E11D48}
+.st-f-ico.is-ok{background:rgba(16,185,129,.12);color:#059669}
+.st-f-ico.is-brand{background:color-mix(in srgb, var(--stage-glow) 13%, transparent);color:var(--stage-glow)}
+.st-f-txt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.st-f-txt b{
+  font-family:'Montserrat',sans-serif;
+  font-size:11px;
+  font-weight:800;
+  color:var(--ink);
+  line-height:1.15;
+  white-space:nowrap;
+}
+.st-f-txt span{
+  font-size:10px;
+  font-weight:500;
+  color:var(--muted);
+  line-height:1.15;
+  white-space:nowrap;
+}
+/* v14 micro-polish: zero text truncation on VK tile + zero badge overlap at 1440px + single-line calendar footer */
+.ch-tile{gap:8px;padding:8px 10px 8px 11px}
+.ch-txt span{font-size:10.3px;letter-spacing:-.012em}
+@media (min-width:1680px) and (min-height:940px){
+  .ch-tile{gap:10px;padding:11px 12px 11px 13px}
+  .ch-txt span{font-size:11.2px;letter-spacing:-.01em}
+}
+@media (max-width:1540px){
+  .st-float{padding:5px 9px 5px 7px;gap:6px;border-radius:10px}
+  .st-float.is-tl{top:10px;left:10px}
+  .st-float.is-tr{top:10px;right:10px}
+  .st-float.is-bl{bottom:44px;left:10px}
+  .st-f-ico{width:22px;height:22px;border-radius:6px}
+  .st-f-ico svg{width:11.5px;height:11.5px}
+  .st-f-txt b{font-size:10.5px}
+  .st-f-txt span{font-size:9.5px}
+  .rhy-foot{font-size:10.5px;gap:8px}
+  .rhy-foot span{white-space:nowrap}
+}
+@media (max-width:640px){
+  .st-float.is-bl{display:none}
+  .st-float.is-tl{top:8px;left:8px}
+  .st-float.is-tr{top:8px;right:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  .st-float{animation:none !important}
 }
 
 /* 3D Perspective Deck for Official Social Windows */
@@ -1893,6 +2034,12 @@ img{display:block;max-width:100%}
   .rv{opacity:1;transform:none}
 }
 
+
+/* v14 final: ensure VK subtitle fits 100% on 1 line with zero ellipsis at 1440px & 1920px */
+.ch-tile[data-pl="vk"] .ch-txt span{font-size:9.5px;letter-spacing:-.018em}
+@media (min-width:1680px) and (min-height:940px){
+  .ch-tile[data-pl="vk"] .ch-txt span{font-size:10.8px;letter-spacing:-.015em}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -2025,29 +2172,25 @@ img{display:block;max-width:100%}
           <!-- 1. Platforms (2 Fixed-Height Tabs x 6 Tiles = 0px height jump) -->
           <div class="cfg-sec">
             <div class="cfg-head">
-              <div>
-                <div class="cfg-title">Площадки для продвижения</div>
-                <span class="cfg-meta" id="plCountLbl">Выбрано: 2 площадки</span>
-              </div>
-              <div class="cfg-head-r">
-                <div class="pl-tabs" role="tablist" aria-label="Группы площадок">
-                  <button class="pl-tab is-active" type="button" role="tab" aria-selected="true" data-pltab="main" id="plTabMain">
-                    <span>Основные</span>
-                    <span class="pl-tab-cnt" id="plTabMainCnt">2/6</span>
-                  </button>
-                  <button class="pl-tab" type="button" role="tab" aria-selected="false" data-pltab="extra" id="plTabExtra">
-                    <span>Блоги и деловые</span>
-                    <span class="pl-tab-cnt" id="plTabExtraCnt">0/6</span>
-                  </button>
-                </div>
-              </div>
+              <div class="cfg-title">Площадки для продвижения</div>
+              <span class="cfg-meta" id="plCountLbl">Выбрано: 2 площадки</span>
+            </div>
+            <div class="pl-tabs" role="tablist" aria-label="Группы площадок">
+              <button class="pl-tab is-active" type="button" role="tab" aria-selected="true" data-pltab="main" id="plTabMain">
+                <span class="pl-tab-lbl"><i class="pl-tab-dot" aria-hidden="true"></i><span>Основные соцсети</span></span>
+                <span class="pl-tab-cnt" id="plTabMainCnt">2 из 6</span>
+              </button>
+              <button class="pl-tab" type="button" role="tab" aria-selected="false" data-pltab="extra" id="plTabExtra">
+                <span class="pl-tab-lbl"><i class="pl-tab-dot" aria-hidden="true"></i><span>Блоги, B2B и видео</span></span>
+                <span class="pl-tab-cnt" id="plTabExtraCnt">+6 площадок</span>
+              </button>
             </div>
 
             <!-- Tab 1: 6 Core Platforms -->
             <div class="ch-grid ch-pane is-active" id="plPaneMain" data-plpane="main">
               <button class="ch-tile is-on" type="button" data-pl="vk" data-group="main" style="--pl-c:#0077FF">
                 <span class="ch-ico"><img src="assets/logos/vk-app.svg" alt="ВКонтакте"></span>
-                <span class="ch-txt"><b>ВКонтакте</b><span>Лента, карточки, витрина</span></span>
+                <span class="ch-txt"><b>ВКонтакте</b><span>Сообщество и канал, витрина, сообщения</span></span>
                 <span class="ch-ind"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.4"/></svg></span>
               </button>
               <button class="ch-tile is-on" type="button" data-pl="tg" data-group="main" style="--pl-c:#2AABEE">
@@ -2205,7 +2348,22 @@ img{display:block;max-width:100%}
 
         <!-- Layer 1: Three.js Orbital Backdrop + Swipeable Official 3D Social Windows -->
         <div class="stage-3d" id="stage3dWrap">
-          <canvas id="kliq3d"></canvas>
+          <div class="stage-floor" aria-hidden="true"></div>
+          <div class="stage-shadow" id="stageShadow" aria-hidden="true"></div>
+          <div class="stage-floats" aria-hidden="true">
+            <div class="st-float is-tl" id="stFloat1">
+              <span class="st-f-ico is-rose"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 14s-5.5-3.4-5.5-7.4C2.5 4.4 4.2 3 6 3c1.1 0 1.8.6 2 1.3.2-.7.9-1.3 2-1.3 1.8 0 3.5 1.4 3.5 3.6C13.5 10.6 8 14 8 14z"/></svg></span>
+              <span class="st-f-txt"><b id="stF1Title">+24 лайка</b><span id="stF1Sub">за последний час</span></span>
+            </div>
+            <div class="st-float is-tr" id="stFloat2">
+              <span class="st-f-ico is-ok"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.4L6.5 11.6L12.8 4.6"/></svg></span>
+              <span class="st-f-txt"><b id="stF2Title">Вышло по плану</b><span id="stF2Sub">Ритм 7/0 без выходных</span></span>
+            </div>
+            <div class="st-float is-bl" id="stFloat3">
+              <span class="st-f-ico is-brand"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2.5 3.5h11v7.3H7.2L4 13.5v-2.7H2.5V3.5z"/></svg></span>
+              <span class="st-f-txt"><b id="stF3Title">Сообщения сообщества</b><span id="stF3Sub">«Сколько стоит запись?»</span></span>
+            </div>
+          </div>
           <div class="soc-deck" id="socDeck" aria-label="Перетаскивайте окна соцсетей влево или вправо">
             <div class="soc-rig" id="socRig"></div>
           </div>
@@ -2228,7 +2386,7 @@ img{display:block;max-width:100%}
           <div class="rhy-grid" id="rhyGrid"></div>
           <div class="rhy-foot">
             <span id="rhySummary">Выходов в месяц: <b>60</b> (посты 47 · статьи 13)</span>
-            <span>План фиксируем в договоре · 38-ФЗ</span>
+            <span id="rhyNote">7/0 без выходных и праздников · План в договоре · 38-ФЗ</span>
           </div>
         </div>
       </div>
@@ -2252,7 +2410,7 @@ img{display:block;max-width:100%}
             <span class="k-idx">01</span>
             <span class="sc-tab-tx">
               <b>ВКонтакте</b>
-              <span>Лента, карточки услуг, витрина сообщества и ответы на вопросы</span>
+              <span>Сообщество и канал, витрина, регулярный постинг и сообщения</span>
             </span>
             <span class="sc-prog"></span>
           </button>
@@ -2295,7 +2453,7 @@ img{display:block;max-width:100%}
             <div class="sc-p-brand">
               <img src="assets/logos/vk-app.svg" alt="ВКонтакте">
               <div>
-                <b>ВКонтакте · Сообщество компании</b>
+                <b>ВКонтакте · Сообщество и канал</b>
                 <span>Фирменная лента и карточки услуг</span>
               </div>
             </div>
@@ -2541,7 +2699,7 @@ img{display:block;max-width:100%}
         <div class="in-pane" data-in="1">
           <div class="in-pane-top"><span class="k-idx is-accent">02</span><span class="in-pane-tag">Ритм 7/0 и старт за 48 часов</span></div>
           <h3>Без пропаданий, отпусков и больничных</h3>
-          <p>Публикации выходят каждый день без оправданий «не успел» или «заболел». За первые 48 часов приводим в порядок профили, обложки и ссылки, и запускаем регулярную ленту в будни, выходные и праздники.</p>
+          <p>Публикации выходят каждый день без оправданий «не успел» или «заболел». За первые 48 часов приводим в порядок профили, сообщество и канал ВКонтакте, витрину, обложки и ссылки, запускаем регулярную ленту и работу с сообщениями в будни, выходные и праздники.</p>
           <div class="in-vis">
             <b style="font:800 13px/1.2 Montserrat,sans-serif">Неделя в ритме 7/0 без единого пропуска</b>
             <div class="in-days7">
@@ -2982,7 +3140,7 @@ img{display:block;max-width:100%}
   var FREQ_SHORT  = {4:'1 раз в неделю', 12:'3 раза в неделю', 20:'5 раз в неделю', 30:'ритм 7/0'};
 
   var PL_META = {
-    vk:{name:'ВКонтакте',        color:'#0077FF', short:'VK', kind:'post',    sub:'Лента и витрина'},
+    vk:{name:'ВКонтакте',        color:'#0077FF', short:'VK', kind:'post',    sub:'Сообщество и канал'},
     tg:{name:'Telegram',         color:'#2AABEE', short:'TG', kind:'post',    sub:'Канал и прогрев'},
     mx:{name:'MAX',              color:'#0092FC', short:'MX', kind:'post',    sub:'Канал бренда'},
     ok:{name:'Одноклассники',    color:'#EE8208', short:'OK', kind:'post',    sub:'Регионы и лента'},
@@ -3049,12 +3207,36 @@ img{display:block;max-width:100%}
     thumb.style.transform = 'translateX(' + (active.offsetLeft - 3) + 'px)';
   }
 
-  /* ---------- HYBRID 3D STAGE: THREE.JS ORBITAL BACKDROP + OFFICIAL SOCIAL WINDOWS ---------- */
+  /* ---------- 2027 MARKETING 3D STUDIO: MULTI-LAYER PARALLAX + FLOATING SIGNALS + OFFICIAL WINDOWS ---------- */
   var threeCtrl = (function(){
     var wrap = document.getElementById('stage3dWrap');
-    var canvas = document.getElementById('kliq3d');
     var rig = document.getElementById('socRig');
     var dock = document.getElementById('stageDock');
+    var shadowEl = document.getElementById('stageShadow');
+    var fl1 = document.getElementById('stFloat1');
+    var fl2 = document.getElementById('stFloat2');
+    var fl3 = document.getElementById('stFloat3');
+    var fl1T = document.getElementById('stF1Title');
+    var fl1S = document.getElementById('stF1Sub');
+    var fl2S = document.getElementById('stF2Sub');
+    var fl3T = document.getElementById('stF3Title');
+    var fl3S = document.getElementById('stF3Sub');
+    var currentFreq = 30;
+
+    var FLOAT_SIGNALS = {
+      vk:{m1:'+24 лайка', s1:'за последний час', m3:'Сообщения сообщества', s3:'«Сколько стоит запись?»'},
+      tg:{m1:'+38 реакций', s1:'в канале за час', m3:'Заявка из канала', s3:'«Хочу записаться на завтра»'},
+      dz:{m1:'+42 дочитывания', s1:'из поиска Яндекса', m3:'Переход на сайт', s3:'Среднее чтение 3 мин 40 сек'},
+      mx:{m1:'+19 реакций', s1:'в канале MAX', m3:'Ответ в диалоге', s3:'«Подскажите ближайший слот»'},
+      ok:{m1:'+31 класс', s1:'в ленте региона', m3:'Комментарий в группе', s3:'«Где вы находитесь?»'},
+      vc:{m1:'+18 репостов', s1:'в закладки читателей', m3:'Обращение по кейсу', s3:'«Нужен такой же разбор»'},
+      pk:{m1:'+64 плюса', s1:'в горячем сообщества', m3:'Обсуждение поста', s3:'«Крутой результат, куда писать?»'},
+      hb:{m1:'+27 закладок', s1:'в профильной ленте', m3:'Запрос от B2B', s3:'«Пришлите условия работы»'},
+      tc:{m1:'+22 отклика', s1:'в деловой ленте', m3:'Личное сообщение', s3:'«Обсудим проект в этом месяце»'},
+      st:{m1:'+16 реакций', s1:'в ленте Сетки', m3:'Новый контакт', s3:'«Интересен ваш формат работы»'},
+      li:{m1:'+29 откликов', s1:'среди руководителей', m3:'Входящий запрос', s3:'«Расскажите про пакеты услуг»'},
+      vd:{m1:'+180 просмотров', s1:'готового ролика', m3:'Переход по ссылке', s3:'Досмотр ролика 74%'}
+    };
 
     /* Official Vector Icons */
     var ICONS = {
@@ -3086,9 +3268,9 @@ img{display:block;max-width:100%}
     /* Rich Official Window Data for All 12 Platforms (Zero dark cards, zero AI mentions, zero em-dashes) */
     var WIN_DATA = {
       vk:{
-        short:'ВК', name:'Кофейня Зерно', sub:'ВКонтакте · только что', tag:'Пост', color:'#0077FF',
-        title:'Зимняя карта авторских напитков',
-        text:'Раф с солёной карамелью и облепиховый чай уже на баре. Заглядывайте на дегустацию в любой день недели.',
+        short:'ВК', name:'Кофейня Зерно', sub:'ВКонтакте · сообщество и канал', tag:'Пост', color:'#0077FF',
+        title:'Зимняя карта и обновлённая витрина',
+        text:'Выложили новинки в сообщество и канал, обновили витрину напитков и отвечаем на вопросы в сообщениях.',
         likes:148, comments:19, shares:27, views:'2,4K', actType:'like',
         art:'<svg viewBox="0 0 280 104" preserveAspectRatio="xMinYMid slice"><defs><linearGradient id="gVk" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF5EB"/><stop offset="55%" stop-color="#F8E3CC"/><stop offset="100%" stop-color="#E7F1FF"/></linearGradient></defs><rect width="280" height="104" fill="url(#gVk)"/><circle cx="222" cy="54" r="44" fill="#FFFFFF" fill-opacity=".65"/><circle cx="222" cy="54" r="30" fill="#F0C79E" fill-opacity=".55"/><path d="M204 48h36v18a16 16 0 0 1-16 16h-4a16 16 0 0 1-16-16V48z" fill="#FFFFFF" stroke="#121110" stroke-opacity=".14" stroke-width="1.5"/><path d="M240 53h6a6 6 0 0 1 0 12h-6" fill="none" stroke="#121110" stroke-opacity=".22" stroke-width="2"/><path d="M214 38c0-4 4-4 4-8M225 38c0-4 4-4 4-8" fill="none" stroke="#FF4D00" stroke-width="1.8" stroke-linecap="round"/><rect x="14" y="16" width="84" height="18" rx="5" fill="#0077FF"/><text x="56" y="28" text-anchor="middle" fill="#FFFFFF" font-family="Inter,sans-serif" font-size="9" font-weight="700">НОВОЕ МЕНЮ</text><text x="14" y="56" fill="#121110" font-family="Montserrat,sans-serif" font-size="14" font-weight="800">Раф и облепиха</text><text x="14" y="74" fill="#3C3A36" font-family="Inter,sans-serif" font-size="10.5">Свежая обжарка каждый день</text></svg>'
       },
@@ -3171,102 +3353,47 @@ img{display:block;max-width:100%}
       }
     };
 
-    /* 1. Lightweight Three.js Orbital WebGL Backdrop */
+    /* 1. Lightweight Multi-Layer 3D Studio Parallax (Zero WebGL molecule) */
     var mouse = {x:0, y:0, tx:0, ty:0};
-    var webglReady = false;
-    var renderer, scene, camera, root, ring1, ring2, nodesGroup;
-
-    if(canvas && wrap && typeof THREE !== 'undefined'){
-      try{
-        renderer = new THREE.WebGLRenderer({canvas:canvas, antialias:true, alpha:true, powerPreference:'high-performance'});
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        renderer.outputColorSpace = THREE.SRGBColorSpace;
-        scene = new THREE.Scene();
-        camera = new THREE.PerspectiveCamera(36, 2, 0.1, 100);
-        camera.position.set(0, 0.25, 7.6);
-
-        var hemi = new THREE.HemisphereLight(0xffffff, 0xf0e6d8, 1.35);
-        scene.add(hemi);
-        var key = new THREE.DirectionalLight(0xfffcf8, 1.1);
-        key.position.set(4, 6, 5);
-        scene.add(key);
-
-        root = new THREE.Group();
-        scene.add(root);
-
-        ring1 = new THREE.Mesh(
-          new THREE.TorusGeometry(2.55, 0.014, 16, 120),
-          new THREE.MeshPhysicalMaterial({color:0xff4d00, roughness:0.25, metalness:0.2, transparent:true, opacity:0.38})
-        );
-        ring1.rotation.set(1.18, 0.24, 0.15);
-        root.add(ring1);
-
-        ring2 = new THREE.Mesh(
-          new THREE.TorusGeometry(3.25, 0.011, 16, 140),
-          new THREE.MeshPhysicalMaterial({color:0x0047ff, roughness:0.3, metalness:0.15, transparent:true, opacity:0.28})
-        );
-        ring2.rotation.set(-1.05, 0.52, -0.2);
-        root.add(ring2);
-
-        nodesGroup = new THREE.Group();
-        var sGeo = new THREE.SphereGeometry(0.065, 16, 16);
-        var mats = [
-          new THREE.MeshPhysicalMaterial({color:0xff4d00, roughness:0.2, clearcoat:0.7}),
-          new THREE.MeshPhysicalMaterial({color:0x0047ff, roughness:0.2, clearcoat:0.7}),
-          new THREE.MeshPhysicalMaterial({color:0x0092fc, roughness:0.2, clearcoat:0.7})
-        ];
-        for(var i = 0; i < 14; i++){
-          var a = (i / 14) * Math.PI * 2;
-          var r = (i % 2 === 0) ? 2.55 : 3.25;
-          var m = new THREE.Mesh(sGeo, mats[i % 3]);
-          m.position.set(Math.cos(a) * r, Math.sin(a * 2) * 0.9, Math.sin(a) * r * 0.65);
-          m.userData = {angle:a, radius:r, speed:(i % 2 === 0 ? 0.24 : -0.18), yAmp:0.65 + (i % 3) * 0.18};
-          nodesGroup.add(m);
-        }
-        root.add(nodesGroup);
-        webglReady = true;
-      }catch(err){
-        webglReady = false;
-      }
-    }
-
-    function resizeWebGL(){
-      if(!webglReady || !wrap) return;
-      var w = Math.max(200, wrap.clientWidth);
-      var h = Math.max(200, wrap.clientHeight);
-      renderer.setSize(w, h, false);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-    }
-    if(webglReady){
-      resizeWebGL();
-      window.addEventListener('resize', resizeWebGL);
-      if(typeof ResizeObserver !== 'undefined' && wrap){
-        new ResizeObserver(resizeWebGL).observe(wrap);
-      }
-      var clock = new THREE.Clock();
+    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!reducedMotion){
       function tick(){
         requestAnimationFrame(tick);
-        var t = clock.getElapsedTime();
-        mouse.x += (mouse.tx - mouse.x) * 0.07;
-        mouse.y += (mouse.ty - mouse.y) * 0.07;
-        root.rotation.y = mouse.x * 0.26 + Math.sin(t * 0.35) * 0.06;
-        root.rotation.x = mouse.y * 0.16;
-        ring1.rotation.z = t * 0.16;
-        ring2.rotation.z = -t * 0.12;
-        nodesGroup.children.forEach(function(n){
-          var u = n.userData;
-          var ang = u.angle + t * u.speed;
-          n.position.x = Math.cos(ang) * u.radius;
-          n.position.z = Math.sin(ang) * u.radius * 0.55;
-          n.position.y = Math.sin(ang * 2 + t * 0.7) * u.yAmp;
-        });
+        mouse.x += (mouse.tx - mouse.x) * 0.08;
+        mouse.y += (mouse.ty - mouse.y) * 0.08;
         if(rig){
-          rig.style.transform = 'rotateY(' + (mouse.x * 7).toFixed(2) + 'deg) rotateX(' + (-mouse.y * 4.5).toFixed(2) + 'deg)';
+          rig.style.transform = 'rotateY(' + (mouse.x * 7.5).toFixed(2) + 'deg) rotateX(' + (-mouse.y * 4.8).toFixed(2) + 'deg)';
         }
-        renderer.render(scene, camera);
+        if(shadowEl){
+          shadowEl.style.transform = 'translate3d(' + (-mouse.x * 14).toFixed(1) + 'px, 0, 0)';
+        }
+        if(fl1){
+          fl1.style.transform = 'translate3d(' + (mouse.x * 14).toFixed(1) + 'px, ' + (mouse.y * 9).toFixed(1) + 'px, 0)';
+        }
+        if(fl2){
+          fl2.style.transform = 'translate3d(' + (-mouse.x * 11).toFixed(1) + 'px, ' + (mouse.y * 7).toFixed(1) + 'px, 0)';
+        }
+        if(fl3){
+          fl3.style.transform = 'translate3d(' + (mouse.x * 16).toFixed(1) + 'px, ' + (-mouse.y * 8).toFixed(1) + 'px, 0)';
+        }
       }
       tick();
+    }
+
+    function updateStudioAtmosphere(){
+      var fKey = activeKeys[focusIdx] || 'vk';
+      var d = WIN_DATA[fKey] || WIN_DATA.vk;
+      var sig = FLOAT_SIGNALS[fKey] || FLOAT_SIGNALS.vk;
+      if(wrap) wrap.style.setProperty('--stage-glow', d.color || '#0077FF');
+      if(fl1T) fl1T.textContent = sig.m1;
+      if(fl1S) fl1S.textContent = sig.s1;
+      if(fl3T) fl3T.textContent = sig.m3;
+      if(fl3S) fl3S.textContent = sig.s3;
+      if(fl2S){
+        fl2S.textContent = currentFreq === 30
+          ? 'Ритм 7/0 без выходных'
+          : (currentFreq === 20 ? 'Ритм 5/2 по будням' : (currentFreq === 12 ? '3 выхода в неделю' : '1 выход в неделю'));
+      }
     }
 
     /* 2. Interactive Official 3D Social Windows Engine */
@@ -3404,7 +3531,7 @@ img{display:block;max-width:100%}
         if(!el) return;
         if(n === 2){
           if(i === focusIdx){
-            var bx = isNarrow ? -12 : -86;
+            var bx = isNarrow ? -12 : -62;
             el.style.transform = 'translate3d(' + (bx + shift).toFixed(1) + 'px, -4px, 54px) rotateY(' + (6 + rot).toFixed(1) + 'deg) rotateX(2deg) scale(1)';
           } else {
             var sx = isNarrow ? 52 : 140;
@@ -3449,7 +3576,7 @@ img{display:block;max-width:100%}
             el.classList.add('is-front');
             el.style.transform = isNarrow
               ? 'translate3d(-12px, -4px, 45px) rotateY(3deg) rotateX(2deg) scale(.96)'
-              : 'translate3d(-86px, -4px, 54px) rotateY(6deg) rotateX(2deg) scale(1)';
+              : 'translate3d(-62px, -4px, 54px) rotateY(5deg) rotateX(2deg) scale(1)';
           } else {
             el.classList.add('is-side');
             el.style.transform = isNarrow
@@ -3487,9 +3614,11 @@ img{display:block;max-width:100%}
           b.classList.toggle('is-active', idx === focusIdx);
         });
       }
+      updateStudioAtmosphere();
     }
 
-    function sync(keys){
+    function sync(keys, freq){
+      if(freq) currentFreq = freq;
       if(!rig) return;
       var prevFront = activeKeys[focusIdx];
       activeKeys = keys.slice();
@@ -3608,40 +3737,54 @@ img{display:block;max-width:100%}
     return { sync: sync, getFocusKey: function(){ return activeKeys[focusIdx] || ''; } };
   })();
 
-  /* ---------- CALM WEEKLY PUBLICATION RHYTHM CALENDAR (v13) ---------- */
+  /* ---------- CALM WEEKLY PUBLICATION RHYTHM CALENDAR (v14: exact N/day, zero pauses on 7/0) ---------- */
   var DAY_NAMES = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
   var ACTIVE_DAYS_BY_FREQ = {
-    4:  [1],                   /* 1 раз в неделю: Вт */
+    4:  [2],                   /* 1 раз в неделю: Ср */
     12: [0, 2, 4],             /* 3 раза в неделю: Пн, Ср, Пт */
     20: [0, 1, 2, 3, 4],       /* 5 раз в неделю: Пн..Пт */
-    30: [0, 1, 2, 3, 4, 5, 6]  /* 7/0: каждый день */
+    30: [0, 1, 2, 3, 4, 5, 6]  /* 7/0: каждый день без выходных */
   };
 
-  function updateRhythm(freq, totalOutputs, postsTotal, articlesTotal, videosTotal){
+  function updateRhythm(freq, totalOutputs, postsTotal, articlesTotal, videosTotal, plCount){
     var grid = document.getElementById('rhyGrid');
     if(!grid) return;
 
     var activeDays = ACTIVE_DAYS_BY_FREQ[freq] || ACTIVE_DAYS_BY_FREQ[30];
     var activeCount = activeDays.length;
+    var nPl = Math.max(1, plCount || 1);
+    var weeklyTotal = activeCount * nPl;
 
-    /* Per-week averages */
-    var wkPosts = Math.max(0, Math.round(postsTotal / 4));
-    var wkArts  = Math.max(0, Math.round(articlesTotal / 4));
-    var wkVids  = Math.max(0, Math.round(videosTotal / 4));
+    /* Distribute articles & videos strictly inside each active day's N outputs so EVERY active day equals N */
+    var dPosts = [0,0,0,0,0,0,0];
+    var dArts  = [0,0,0,0,0,0,0];
+    var dVids  = [0,0,0,0,0,0,0];
+    var remCap = [0,0,0,0,0,0,0];
+    activeDays.forEach(function(d){ remCap[d] = nPl; });
 
-    function distToDays(wkTotal, offset){
-      var map = [0,0,0,0,0,0,0];
-      if(wkTotal <= 0 || activeCount === 0) return map;
-      for(var i = 0; i < wkTotal; i++){
-        var dayIdx = activeDays[(i + offset) % activeCount];
-        map[dayIdx] += 1;
+    var safeTot = Math.max(1, totalOutputs);
+    var wkArts = articlesTotal > 0 ? Math.min(weeklyTotal, Math.max(1, Math.round((articlesTotal / safeTot) * weeklyTotal))) : 0;
+    var wkVids = videosTotal > 0 ? Math.min(weeklyTotal - wkArts, Math.max(1, Math.round((videosTotal / safeTot) * weeklyTotal))) : 0;
+
+    function allocWithinCap(targetMap, count, offset){
+      var placed = 0;
+      var guard = 0;
+      while(placed < count && guard < weeklyTotal * 3){
+        var dayIdx = activeDays[(placed + offset + guard) % activeCount];
+        if(remCap[dayIdx] > 0){
+          targetMap[dayIdx] += 1;
+          remCap[dayIdx] -= 1;
+          placed += 1;
+        }
+        guard += 1;
       }
-      return map;
     }
 
-    var dPosts = distToDays(wkPosts, 0);
-    var dArts  = distToDays(wkArts, 1);
-    var dVids  = distToDays(wkVids, 2);
+    allocWithinCap(dArts, wkArts, 1);
+    allocWithinCap(dVids, wkVids, 2);
+    activeDays.forEach(function(d){
+      dPosts[d] = remCap[d];
+    });
 
     var maxDayVal = 1;
     for(var d = 0; d < 7; d++){
@@ -3662,22 +3805,22 @@ img{display:block;max-width:100%}
       var bars = '';
       if(isAct && daySum > 0){
         if(p > 0){
-          var hp = Math.max(12, Math.min(44, Math.round(12 + (p / maxDayVal) * 32)));
+          var hp = Math.max(16, Math.min(44, Math.round(16 + (p / maxDayVal) * 28)));
           bars += '<span class="rhy-bar is-post" style="height:' + hp + 'px" title="Посты: ' + p + '"></span>';
         }
         if(a > 0){
-          var ha = Math.max(10, Math.min(40, Math.round(10 + (a / maxDayVal) * 28)));
+          var ha = Math.max(14, Math.min(40, Math.round(14 + (a / maxDayVal) * 26)));
           bars += '<span class="rhy-bar is-art" style="height:' + ha + 'px" title="Статьи: ' + a + '"></span>';
         }
         if(v > 0){
-          var hv = Math.max(10, Math.min(36, Math.round(10 + (v / maxDayVal) * 24)));
+          var hv = Math.max(14, Math.min(36, Math.round(14 + (v / maxDayVal) * 22)));
           bars += '<span class="rhy-bar is-vid" style="height:' + hv + 'px" title="Ролики: ' + v + '"></span>';
         }
       } else {
         bars = '<span class="rhy-empty-line"></span>';
       }
 
-      var cntLbl = daySum > 0 ? (daySum + ' вых.') : 'пауза';
+      var cntLbl = isAct ? (daySum + ' вых.') : (freq === 20 ? 'выходной' : '·');
       htmlDays +=
         '<div class="' + cls + '" style="--d-idx:' + i + '">' +
           '<div class="rhy-day-top">' +
@@ -3695,6 +3838,12 @@ img{display:block;max-width:100%}
       var parts = ['посты ' + postsTotal, 'статьи ' + articlesTotal];
       if(videosTotal > 0) parts.push('ролики ' + videosTotal);
       sumEl.innerHTML = 'Выходов в месяц: <b>' + totalOutputs + '</b> (' + parts.join(' · ') + ')';
+    }
+    var noteEl = document.getElementById('rhyNote');
+    if(noteEl){
+      noteEl.textContent = freq === 30
+        ? '7/0 без выходных и праздников · План в договоре · 38-ФЗ'
+        : 'План фиксируем в договоре · 38-ФЗ';
     }
   }
 
@@ -3775,13 +3924,13 @@ img{display:block;max-width:100%}
     var eCntEl = document.getElementById('plTabExtraCnt');
     var mTabEl = document.getElementById('plTabMain');
     var eTabEl = document.getElementById('plTabExtra');
-    if(mCntEl) mCntEl.textContent = mSel + '/6';
-    if(eCntEl) eCntEl.textContent = eSel + '/6';
+    if(mCntEl) mCntEl.textContent = mSel > 0 ? (mSel + ' из 6') : '6 площадок';
+    if(eCntEl) eCntEl.textContent = eSel > 0 ? (eSel + ' из 6') : '+6 площадок';
     if(mTabEl) mTabEl.classList.toggle('has-sel', mSel > 0);
     if(eTabEl) eTabEl.classList.toggle('has-sel', eSel > 0);
 
     threeCtrl.sync(state.pls, f);
-    updateRhythm(f, totalOutputs, postsCnt, articlesCnt, videosCnt);
+    updateRhythm(f, totalOutputs, postsCnt, articlesCnt, videosCnt, state.pls.length);
   }
 
   document.querySelectorAll('.ch-tile[data-pl]').forEach(function(btn){

@@ -823,18 +823,17 @@ img{display:block;max-width:100%}
 .st-chip.is-bl{color:var(--bl);border-color:rgba(0,71,255,.20);background:rgba(0,71,255,.04)}
 .st-chip.is-or{color:var(--or);border-color:rgba(255,77,0,.22);background:rgba(255,77,0,.045)}
 
-/* Layer 1: 2027 Marketing 3D Studio (Brand Studio Light + Perspective Grid + Floating Glass Signals + Official 3D Windows) */
+/* Layer 1: Clean Editorial KLIQ 3D Studio (Warm Paper + Soft Studio Glow + Architectural Frame + Watermark Typography + Official 3D Windows) */
 .stage-3d{
   --stage-glow:#0077FF;
   position:relative;
   flex:1 1 auto;
-  min-height:290px;
+  min-height:296px;
   display:flex;
   flex-direction:column;
   justify-content:space-between;
   background:
-    radial-gradient(460px 260px at 50% 42%, rgba(255,255,255,.98) 0%, rgba(251,248,243,.84) 58%, rgba(242,236,227,.92) 100%),
-    radial-gradient(380px 260px at 50% 44%, color-mix(in srgb, var(--stage-glow) 13%, transparent) 0%, transparent 72%);
+    radial-gradient(500px 290px at 50% 45%, rgba(255,255,255,.92) 0%, rgba(247,244,238,.94) 62%, rgba(241,236,227,.98) 100%);
   overflow:hidden;
   transition:background .45s var(--ease);
 }
@@ -843,127 +842,95 @@ img{display:block;max-width:100%}
   position:absolute;
   inset:0;
   background:
-    radial-gradient(440px 240px at 50% 44%, color-mix(in srgb, var(--stage-glow) 11%, transparent) 0%, transparent 70%),
-    radial-gradient(280px 180px at 88% 12%, rgba(255,77,0,.065), transparent 72%),
-    radial-gradient(280px 180px at 12% 86%, rgba(0,71,255,.055), transparent 72%);
+    radial-gradient(420px 250px at 50% 46%, color-mix(in srgb, var(--stage-glow) 10%, transparent) 0%, transparent 72%),
+    radial-gradient(280px 180px at 90% 10%, rgba(255,77,0,.045), transparent 72%),
+    radial-gradient(280px 180px at 10% 88%, rgba(0,71,255,.04), transparent 72%);
   pointer-events:none;
   z-index:0;
   transition:opacity .4s var(--ease);
 }
-.stage-floor{
+/* Thin Architectural Hairline Frame (Swiss KLIQ style) */
+.stage-frame{
   position:absolute;
-  left:-18%;
-  right:-18%;
-  bottom:-22px;
-  height:142px;
+  inset:14px 16px 46px;
+  border:1px solid rgba(18,17,16,.075);
+  border-radius:14px;
   pointer-events:none;
   z-index:1;
-  background-image:
-    linear-gradient(to right, rgba(18,17,16,.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(18,17,16,.055) 1px, transparent 1px);
-  background-size:34px 28px;
-  transform:perspective(420px) rotateX(68deg);
-  transform-origin:50% 100%;
-  -webkit-mask-image:radial-gradient(ellipse 72% 85% at 50% 85%, rgba(0,0,0,.72) 0%, transparent 82%);
-  mask-image:radial-gradient(ellipse 72% 85% at 50% 85%, rgba(0,0,0,.72) 0%, transparent 82%);
+}
+.stage-frame::before,
+.stage-frame::after{
+  content:'';
+  position:absolute;
+  width:14px;
+  height:14px;
+  pointer-events:none;
+}
+.stage-frame::before{
+  top:-1px;
+  left:-1px;
+  border-top:1.5px solid rgba(255,77,0,.55);
+  border-left:1.5px solid rgba(255,77,0,.55);
+  border-top-left-radius:14px;
+}
+.stage-frame::after{
+  bottom:-1px;
+  right:-1px;
+  border-bottom:1.5px solid rgba(0,71,255,.45);
+  border-right:1.5px solid rgba(0,71,255,.45);
+  border-bottom-right-radius:14px;
+}
+/* Monumental Semi-Transparent Studio Watermark Typography */
+.stage-watermark{
+  position:absolute;
+  inset:0 16px 38px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-select:none;
+  z-index:1;
+  overflow:hidden;
+}
+.stage-watermark span{
+  font-family:'Montserrat',sans-serif;
+  font-weight:900;
+  font-size:clamp(68px, 7.6vw, 128px);
+  line-height:0.9;
+  letter-spacing:-0.045em;
+  text-transform:uppercase;
+  color:rgba(18,17,16,.046);
+  white-space:nowrap;
+  will-change:transform;
+  transition:opacity .35s var(--ease);
 }
 .stage-shadow{
   position:absolute;
   left:50%;
-  bottom:42px;
-  width:250px;
-  height:28px;
-  margin-left:-125px;
+  bottom:44px;
+  width:284px;
+  height:30px;
+  margin-left:-142px;
   border-radius:50%;
-  background:radial-gradient(ellipse at center, color-mix(in srgb, var(--stage-glow) 22%, rgba(18,17,16,.18)) 0%, rgba(18,17,16,.06) 48%, transparent 74%);
-  filter:blur(9px);
+  background:radial-gradient(ellipse at center, color-mix(in srgb, var(--stage-glow) 18%, rgba(18,17,16,.16)) 0%, rgba(18,17,16,.05) 50%, transparent 75%);
+  filter:blur(10px);
   pointer-events:none;
   z-index:1;
   will-change:transform;
 }
-
-/* Floating Frosted-Glass Marketing Signals (Multi-Layer Parallax) */
-.stage-floats{
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  z-index:4;
-}
-.st-float{
-  position:absolute;
-  display:flex;
-  align-items:center;
-  gap:8px;
-  padding:7px 11px 7px 8px;
-  border-radius:12px;
-  background:rgba(255,255,255,.88);
-  -webkit-backdrop-filter:blur(12px);
-  backdrop-filter:blur(12px);
-  border:1px solid rgba(255,255,255,.96);
-  box-shadow:0 12px 28px rgba(18,17,16,.09), 0 2px 6px rgba(18,17,16,.04), inset 0 1px 0 #FFFFFF;
-  will-change:transform;
-  transition:border-color .3s var(--ease);
-}
-.st-float.is-tl{top:14px;left:16px;animation:stBobA 5.6s ease-in-out infinite}
-.st-float.is-tr{top:14px;right:16px;animation:stBobB 6.2s ease-in-out infinite}
-.st-float.is-bl{bottom:54px;left:16px;animation:stBobC 5.9s ease-in-out infinite}
-@keyframes stBobA{0%,100%{margin-top:0}50%{margin-top:-5px}}
-@keyframes stBobB{0%,100%{margin-top:0}50%{margin-top:5px}}
-@keyframes stBobC{0%,100%{margin-bottom:0}50%{margin-bottom:5px}}
-.st-f-ico{
-  width:26px;
-  height:26px;
-  border-radius:8px;
-  display:grid;
-  place-items:center;
-  flex-shrink:0;
-}
-.st-f-ico svg{width:13px;height:13px;display:block}
-.st-f-ico.is-rose{background:rgba(255,45,85,.11);color:#E11D48}
-.st-f-ico.is-ok{background:rgba(16,185,129,.12);color:#059669}
-.st-f-ico.is-brand{background:color-mix(in srgb, var(--stage-glow) 13%, transparent);color:var(--stage-glow)}
-.st-f-txt{display:flex;flex-direction:column;gap:1px;min-width:0}
-.st-f-txt b{
-  font-family:'Montserrat',sans-serif;
-  font-size:11px;
-  font-weight:800;
-  color:var(--ink);
-  line-height:1.15;
-  white-space:nowrap;
-}
-.st-f-txt span{
-  font-size:10px;
-  font-weight:500;
-  color:var(--muted);
-  line-height:1.15;
-  white-space:nowrap;
-}
-/* v14 micro-polish: zero text truncation on VK tile + zero badge overlap at 1440px + single-line calendar footer */
+/* v14/v15 micro-polish: zero text truncation on VK tile + single-line calendar footer */
 .ch-tile{gap:8px;padding:8px 10px 8px 11px}
 .ch-txt span{font-size:10.3px;letter-spacing:-.012em}
 @media (min-width:1680px) and (min-height:940px){
   .ch-tile{gap:10px;padding:11px 12px 11px 13px}
   .ch-txt span{font-size:11.2px;letter-spacing:-.01em}
+  .stage-frame{inset:18px 20px 52px}
+  .stage-shadow{width:316px;margin-left:-158px;bottom:50px}
 }
 @media (max-width:1540px){
-  .st-float{padding:5px 9px 5px 7px;gap:6px;border-radius:10px}
-  .st-float.is-tl{top:10px;left:10px}
-  .st-float.is-tr{top:10px;right:10px}
-  .st-float.is-bl{bottom:44px;left:10px}
-  .st-f-ico{width:22px;height:22px;border-radius:6px}
-  .st-f-ico svg{width:11.5px;height:11.5px}
-  .st-f-txt b{font-size:10.5px}
-  .st-f-txt span{font-size:9.5px}
   .rhy-foot{font-size:10.5px;gap:8px}
   .rhy-foot span{white-space:nowrap}
-}
-@media (max-width:640px){
-  .st-float.is-bl{display:none}
-  .st-float.is-tl{top:8px;left:8px}
-  .st-float.is-tr{top:8px;right:8px}
-}
-@media (prefers-reduced-motion:reduce){
-  .st-float{animation:none !important}
 }
 
 /* 3D Perspective Deck for Official Social Windows */
@@ -974,9 +941,9 @@ img{display:block;max-width:100%}
   display:flex;
   align-items:center;
   justify-content:center;
-  perspective:1400px;
+  perspective:1440px;
   transform-style:preserve-3d;
-  padding:10px 16px 4px;
+  padding:8px 16px 4px;
   cursor:grab;
   touch-action:pan-y;
   user-select:none;
@@ -986,7 +953,7 @@ img{display:block;max-width:100%}
 .soc-rig{
   position:relative;
   width:100%;
-  height:268px;
+  height:286px;
   transform-style:preserve-3d;
   transition:transform .16s ease-out;
 }
@@ -995,13 +962,13 @@ img{display:block;max-width:100%}
   position:absolute;
   top:50%;
   left:50%;
-  width:296px;
-  margin-left:-148px;
-  margin-top:-134px;
+  width:324px;
+  margin-left:-162px;
+  margin-top:-140px;
   background:#FFFFFF;
-  border-radius:16px;
+  border-radius:17px;
   border:1px solid rgba(18,17,16,.10);
-  box-shadow:0 24px 48px rgba(18,17,16,.13), 0 6px 16px rgba(18,17,16,.06), inset 0 1px 0 rgba(255,255,255,.98);
+  box-shadow:0 26px 52px rgba(18,17,16,.13), 0 6px 18px rgba(18,17,16,.06), inset 0 1px 0 rgba(255,255,255,.98);
   overflow:hidden;
   transform-style:preserve-3d;
   transition:transform .62s cubic-bezier(.22,1,.36,1), opacity .48s var(--ease), box-shadow .48s var(--ease), border-color .35s var(--ease);
@@ -1018,7 +985,7 @@ img{display:block;max-width:100%}
 .soc-win.is-front{
   z-index:30;
   border-color:color-mix(in srgb, var(--sw-c, #0077FF) 32%, rgba(18,17,16,.12));
-  box-shadow:0 30px 60px rgba(18,17,16,.16), 0 10px 24px rgba(18,17,16,.08), 0 0 0 1px rgba(255,255,255,.9) inset;
+  box-shadow:0 34px 68px rgba(18,17,16,.16), 0 12px 26px rgba(18,17,16,.08), 0 0 0 1px rgba(255,255,255,.92) inset;
   cursor:default;
 }
 .soc-win.is-side{
@@ -1497,9 +1464,9 @@ img{display:block;max-width:100%}
   .cta-main{padding:15px 26px;font-size:15px}
   .stage-bar{padding:16px 22px 14px}
   .stage-bar-l b{font-size:15px}
-  .soc-rig{height:300px}
-  .soc-win{width:324px;margin-left:-162px;margin-top:-146px}
-  .sw-media{height:116px}
+  .soc-rig{height:326px}
+  .soc-win{width:360px;margin-left:-180px;margin-top:-158px}
+  .sw-media{height:128px}
   .stage-rhythm{padding:16px 22px 14px}
   .rhy-bars{height:64px}
   .rhy-bar{width:9px}
@@ -1536,8 +1503,8 @@ img{display:block;max-width:100%}
   .stage-bar{flex-direction:column;align-items:flex-start;gap:8px;padding:12px 14px 10px}
   .stage-metrics{flex-wrap:wrap}
   .stage-3d{min-height:336px}
-  .soc-rig{height:262px}
-  .soc-win{width:272px;margin-left:-136px;margin-top:-126px}
+  .soc-rig{height:278px}
+  .soc-win{width:294px;margin-left:-147px;margin-top:-134px}
   #kliqChart{height:146px}
   .chart-head{flex-direction:column;align-items:flex-start;gap:4px}
   .chart-leg{flex-wrap:wrap;gap:8px}
@@ -2346,24 +2313,11 @@ img{display:block;max-width:100%}
           </div>
         </div>
 
-        <!-- Layer 1: Three.js Orbital Backdrop + Swipeable Official 3D Social Windows -->
+        <!-- Layer 1: Clean Editorial KLIQ 3D Studio + Swipeable Official 3D Social Windows -->
         <div class="stage-3d" id="stage3dWrap">
-          <div class="stage-floor" aria-hidden="true"></div>
+          <div class="stage-frame" aria-hidden="true"></div>
+          <div class="stage-watermark" aria-hidden="true"><span id="stageWatermark">VKONTAKTE</span></div>
           <div class="stage-shadow" id="stageShadow" aria-hidden="true"></div>
-          <div class="stage-floats" aria-hidden="true">
-            <div class="st-float is-tl" id="stFloat1">
-              <span class="st-f-ico is-rose"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 14s-5.5-3.4-5.5-7.4C2.5 4.4 4.2 3 6 3c1.1 0 1.8.6 2 1.3.2-.7.9-1.3 2-1.3 1.8 0 3.5 1.4 3.5 3.6C13.5 10.6 8 14 8 14z"/></svg></span>
-              <span class="st-f-txt"><b id="stF1Title">+24 лайка</b><span id="stF1Sub">за последний час</span></span>
-            </div>
-            <div class="st-float is-tr" id="stFloat2">
-              <span class="st-f-ico is-ok"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.4L6.5 11.6L12.8 4.6"/></svg></span>
-              <span class="st-f-txt"><b id="stF2Title">Вышло по плану</b><span id="stF2Sub">Ритм 7/0 без выходных</span></span>
-            </div>
-            <div class="st-float is-bl" id="stFloat3">
-              <span class="st-f-ico is-brand"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2.5 3.5h11v7.3H7.2L4 13.5v-2.7H2.5V3.5z"/></svg></span>
-              <span class="st-f-txt"><b id="stF3Title">Сообщения сообщества</b><span id="stF3Sub">«Сколько стоит запись?»</span></span>
-            </div>
-          </div>
           <div class="soc-deck" id="socDeck" aria-label="Перетаскивайте окна соцсетей влево или вправо">
             <div class="soc-rig" id="socRig"></div>
           </div>
@@ -3207,35 +3161,28 @@ img{display:block;max-width:100%}
     thumb.style.transform = 'translateX(' + (active.offsetLeft - 3) + 'px)';
   }
 
-  /* ---------- 2027 MARKETING 3D STUDIO: MULTI-LAYER PARALLAX + FLOATING SIGNALS + OFFICIAL WINDOWS ---------- */
+  /* ---------- EDITORIAL KLIQ 3D STUDIO: CLEAN WATERMARK + PARALLAX + OFFICIAL WINDOWS ---------- */
   var threeCtrl = (function(){
     var wrap = document.getElementById('stage3dWrap');
     var rig = document.getElementById('socRig');
     var dock = document.getElementById('stageDock');
     var shadowEl = document.getElementById('stageShadow');
-    var fl1 = document.getElementById('stFloat1');
-    var fl2 = document.getElementById('stFloat2');
-    var fl3 = document.getElementById('stFloat3');
-    var fl1T = document.getElementById('stF1Title');
-    var fl1S = document.getElementById('stF1Sub');
-    var fl2S = document.getElementById('stF2Sub');
-    var fl3T = document.getElementById('stF3Title');
-    var fl3S = document.getElementById('stF3Sub');
+    var wmEl = document.getElementById('stageWatermark');
     var currentFreq = 30;
 
-    var FLOAT_SIGNALS = {
-      vk:{m1:'+24 лайка', s1:'за последний час', m3:'Сообщения сообщества', s3:'«Сколько стоит запись?»'},
-      tg:{m1:'+38 реакций', s1:'в канале за час', m3:'Заявка из канала', s3:'«Хочу записаться на завтра»'},
-      dz:{m1:'+42 дочитывания', s1:'из поиска Яндекса', m3:'Переход на сайт', s3:'Среднее чтение 3 мин 40 сек'},
-      mx:{m1:'+19 реакций', s1:'в канале MAX', m3:'Ответ в диалоге', s3:'«Подскажите ближайший слот»'},
-      ok:{m1:'+31 класс', s1:'в ленте региона', m3:'Комментарий в группе', s3:'«Где вы находитесь?»'},
-      vc:{m1:'+18 репостов', s1:'в закладки читателей', m3:'Обращение по кейсу', s3:'«Нужен такой же разбор»'},
-      pk:{m1:'+64 плюса', s1:'в горячем сообщества', m3:'Обсуждение поста', s3:'«Крутой результат, куда писать?»'},
-      hb:{m1:'+27 закладок', s1:'в профильной ленте', m3:'Запрос от B2B', s3:'«Пришлите условия работы»'},
-      tc:{m1:'+22 отклика', s1:'в деловой ленте', m3:'Личное сообщение', s3:'«Обсудим проект в этом месяце»'},
-      st:{m1:'+16 реакций', s1:'в ленте Сетки', m3:'Новый контакт', s3:'«Интересен ваш формат работы»'},
-      li:{m1:'+29 откликов', s1:'среди руководителей', m3:'Входящий запрос', s3:'«Расскажите про пакеты услуг»'},
-      vd:{m1:'+180 просмотров', s1:'готового ролика', m3:'Переход по ссылке', s3:'Досмотр ролика 74%'}
+    var STAGE_MARKS = {
+      vk:'VKONTAKTE',
+      tg:'TELEGRAM',
+      dz:'DZEN',
+      mx:'MAX',
+      ok:'OK.RU',
+      vc:'VC.RU',
+      pk:'PIKABU',
+      hb:'HABR',
+      tc:'TENCHAT',
+      st:'SETKA',
+      li:'LINKEDIN',
+      vd:'VIDEO'
     };
 
     /* Official Vector Icons */
@@ -3353,7 +3300,7 @@ img{display:block;max-width:100%}
       }
     };
 
-    /* 1. Lightweight Multi-Layer 3D Studio Parallax (Zero WebGL molecule) */
+    /* 1. Lightweight Editorial 3D Studio Parallax */
     var mouse = {x:0, y:0, tx:0, ty:0};
     var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(!reducedMotion){
@@ -3367,14 +3314,8 @@ img{display:block;max-width:100%}
         if(shadowEl){
           shadowEl.style.transform = 'translate3d(' + (-mouse.x * 14).toFixed(1) + 'px, 0, 0)';
         }
-        if(fl1){
-          fl1.style.transform = 'translate3d(' + (mouse.x * 14).toFixed(1) + 'px, ' + (mouse.y * 9).toFixed(1) + 'px, 0)';
-        }
-        if(fl2){
-          fl2.style.transform = 'translate3d(' + (-mouse.x * 11).toFixed(1) + 'px, ' + (mouse.y * 7).toFixed(1) + 'px, 0)';
-        }
-        if(fl3){
-          fl3.style.transform = 'translate3d(' + (mouse.x * 16).toFixed(1) + 'px, ' + (-mouse.y * 8).toFixed(1) + 'px, 0)';
+        if(wmEl){
+          wmEl.style.transform = 'translate3d(' + (-mouse.x * 10).toFixed(1) + 'px, ' + (-mouse.y * 6).toFixed(1) + 'px, 0)';
         }
       }
       tick();
@@ -3383,17 +3324,8 @@ img{display:block;max-width:100%}
     function updateStudioAtmosphere(){
       var fKey = activeKeys[focusIdx] || 'vk';
       var d = WIN_DATA[fKey] || WIN_DATA.vk;
-      var sig = FLOAT_SIGNALS[fKey] || FLOAT_SIGNALS.vk;
       if(wrap) wrap.style.setProperty('--stage-glow', d.color || '#0077FF');
-      if(fl1T) fl1T.textContent = sig.m1;
-      if(fl1S) fl1S.textContent = sig.s1;
-      if(fl3T) fl3T.textContent = sig.m3;
-      if(fl3S) fl3S.textContent = sig.s3;
-      if(fl2S){
-        fl2S.textContent = currentFreq === 30
-          ? 'Ритм 7/0 без выходных'
-          : (currentFreq === 20 ? 'Ритм 5/2 по будням' : (currentFreq === 12 ? '3 выхода в неделю' : '1 выход в неделю'));
-      }
+      if(wmEl) wmEl.textContent = STAGE_MARKS[fKey] || 'KLIQ';
     }
 
     /* 2. Interactive Official 3D Social Windows Engine */
@@ -3567,7 +3499,7 @@ img{display:block;max-width:100%}
 
         if(n === 1){
           el.classList.add('is-front');
-          el.style.transform = 'translate3d(0px, -4px, 55px) rotateY(-4deg) rotateX(2deg) scale(1.02)';
+          el.style.transform = 'translate3d(0px, -4px, 58px) rotateY(-3.5deg) rotateX(2deg) scale(1.03)';
           return;
         }
 
@@ -3575,13 +3507,13 @@ img{display:block;max-width:100%}
           if(i === focusIdx){
             el.classList.add('is-front');
             el.style.transform = isNarrow
-              ? 'translate3d(-12px, -4px, 45px) rotateY(3deg) rotateX(2deg) scale(.96)'
-              : 'translate3d(-62px, -4px, 54px) rotateY(5deg) rotateX(2deg) scale(1)';
+              ? 'translate3d(-14px, -4px, 46px) rotateY(3deg) rotateX(2deg) scale(.97)'
+              : 'translate3d(-66px, -4px, 56px) rotateY(4.5deg) rotateX(2deg) scale(1.01)';
           } else {
             el.classList.add('is-side');
             el.style.transform = isNarrow
-              ? 'translate3d(52px, 10px, -45px) rotateY(-12deg) rotateX(2deg) scale(.82)'
-              : 'translate3d(140px, 8px, -34px) rotateY(-14deg) rotateX(2deg) scale(.87)';
+              ? 'translate3d(56px, 10px, -45px) rotateY(-12deg) rotateX(2deg) scale(.82)'
+              : 'translate3d(152px, 8px, -36px) rotateY(-14deg) rotateX(2deg) scale(.87)';
           }
           return;
         }
@@ -3591,18 +3523,18 @@ img{display:block;max-width:100%}
         if(rel === 0){
           el.classList.add('is-front');
           el.style.transform = isNarrow
-            ? 'translate3d(0px, -4px, 55px) rotateY(-2deg) rotateX(2deg) scale(.95)'
-            : 'translate3d(0px, -5px, 64px) rotateY(-3deg) rotateX(2deg) scale(1)';
+            ? 'translate3d(0px, -4px, 56px) rotateY(-2deg) rotateX(2deg) scale(.96)'
+            : 'translate3d(0px, -5px, 66px) rotateY(-2.5deg) rotateX(2deg) scale(1.01)';
         } else if(rel === 1){
           el.classList.add('is-side');
           el.style.transform = isNarrow
-            ? 'translate3d(78px, 10px, -60px) rotateY(-16deg) rotateX(2deg) scale(.78)'
-            : 'translate3d(182px, 8px, -52px) rotateY(-17deg) rotateX(2deg) scale(.83)';
+            ? 'translate3d(84px, 10px, -60px) rotateY(-16deg) rotateX(2deg) scale(.78)'
+            : 'translate3d(194px, 8px, -52px) rotateY(-17deg) rotateX(2deg) scale(.83)';
         } else if(rel === n - 1){
           el.classList.add('is-side');
           el.style.transform = isNarrow
-            ? 'translate3d(-78px, 10px, -60px) rotateY(16deg) rotateX(2deg) scale(.78)'
-            : 'translate3d(-182px, 8px, -52px) rotateY(17deg) rotateX(2deg) scale(.83)';
+            ? 'translate3d(-84px, 10px, -60px) rotateY(16deg) rotateX(2deg) scale(.78)'
+            : 'translate3d(-194px, 8px, -52px) rotateY(17deg) rotateX(2deg) scale(.83)';
         } else {
           el.classList.add('is-back');
           el.style.transform = 'translate3d(0px, 14px, -150px) scale(.66)';

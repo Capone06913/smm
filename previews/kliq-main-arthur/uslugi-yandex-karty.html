@@ -5434,6 +5434,222 @@ main .v61-zoom button:hover{background:#0047FF;color:#fff;transform:scale(1.12)}
 #lead#lead .v64-replay{box-sizing:border-box;height:32px}
 @media(max-width:900px){#lead#lead .v64-replay{height:25px}}
 </style>
+<style id="yk-shared-nav-v65">
+html body header#hdr,html body header#hdr *:not(svg):not(svg *),html body header#hdr *:not(svg):not(svg *)::before,html body header#hdr *:not(svg):not(svg *)::after{
+ margin:revert;padding:revert;border:revert;border-radius:revert;background:revert;box-shadow:revert;
+ transform:revert;translate:revert;rotate:revert;scale:revert;transition:revert;animation:revert;
+ width:revert;min-width:revert;max-width:revert;height:revert;min-height:revert;max-height:revert;
+ display:revert;position:revert;inset:revert;z-index:revert;overflow:revert;visibility:revert;
+ opacity:revert;pointer-events:revert;outline:revert;text-decoration:revert;letter-spacing:revert;
+ white-space:revert;flex:revert;gap:revert;align-items:revert;justify-content:revert;
+}
+html body header#hdr *:not(svg):not(svg *)::before,html body header#hdr *:not(svg):not(svg *)::after{content:none}
+html body header#hdr{font:400 16px/1.55 'Inter',system-ui,-apple-system,sans-serif;color:var(--ink);text-align:start;letter-spacing:normal;text-transform:none;word-spacing:normal}
+@media (min-width:1400px) and (min-height:845px){html body header#hdr{font-size:17px}}
+@media (min-width:1680px) and (min-height:860px){html body header#hdr{font-size:17.5px}}
+#scrollBar{display:none!important}
+
+html body #hdr:is(#hdr):is(#hdr){--bg: #FAF6F0; --bg-alt: #F3EDE4; --surface: #FFFFFF; --surface-soft: #FDFBF8; --ink: #121110; --ink-2: #3C3A36; --muted: #6E6B65; --line: rgba(18,17,16,.10); --line-strong: rgba(18,17,16,.18); --or: #FF4D00; --or-hover: #E64500; --or-soft: rgba(255,77,0,.09); --bl: #0047FF; --bl-soft: rgba(0,71,255,.08); --ok: #0F8A4B; --ok-soft: rgba(15,138,75,.10); --sh-1: 0 2px 8px rgba(18,17,16,.04), 0 1px 2px rgba(18,17,16,.03); --sh-2: 0 14px 36px rgba(18,17,16,.07), 0 2px 6px rgba(18,17,16,.04); --sh-3: 0 26px 64px rgba(18,17,16,.10), 0 4px 12px rgba(18,17,16,.05); --sh-or: 0 12px 28px rgba(255,77,0,.24); --r-sm: 10px; --r-md: 16px; --r-lg: 22px; --wrap: 1760px; --hdr-h: 74px; --ease: cubic-bezier(.22,1,.36,1);}
+@media (min-width: 1400px) and (min-height: 845px){html body #hdr:is(#hdr):is(#hdr){--wrap: 1780px; --hdr-h: 74px;}}
+@media (min-width: 1680px) and (min-height: 860px){html body #hdr:is(#hdr):is(#hdr){--wrap: 1820px; --hdr-h: 76px;}}
+@media (min-width: 1100px) and (max-height: 840px){html body #hdr:is(#hdr):is(#hdr){--hdr-h: 62px;}}
+html body #hdr:is(#hdr):is(#hdr){--kh-ease: cubic-bezier(.22,1,.36,1); --kh-spring: cubic-bezier(.34,1.45,.64,1);}
+:is(#hdr,#hdr *):is(#hdr,#hdr *):is(*){box-sizing:border-box}
+:is(#hdr,#hdr *):is(#hdr,#hdr *):is(*)::before{box-sizing:border-box}
+:is(#hdr,#hdr *):is(#hdr,#hdr *):is(*)::after{box-sizing:border-box}
+:is(#hdr,#hdr *):is(#hdr,#hdr *):is(a){color:inherit;text-decoration:none}
+:is(#hdr,#hdr *):is(#hdr,#hdr *):is(button){font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+:is(#hdr,#hdr *):is(#hdr,#hdr *):is(img){display:block;max-width:100%}
+:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.wrap){width:100%;max-width:min(96vw,var(--wrap));margin:0 auto;padding:0 clamp(16px,2vw,34px)}
+:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.btn){display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  font:800 14.5px/1 'Montserrat',sans-serif;
+  padding:15px 24px;
+  border-radius:12px;
+  white-space:nowrap;
+  transition:transform .24s var(--ease), box-shadow .24s var(--ease), background .2s ease;}
+:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.btn.or){background:var(--or);color:#fff;box-shadow:var(--sh-or)}
+:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.btn.or:hover){background:var(--or-hover);transform:translateY(-2px);box-shadow:0 16px 34px rgba(255,77,0,.30)}
+:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.hdr){position:sticky;top:0;z-index:80;
+  height:var(--hdr-h);
+  background:rgba(250,246,240,.92);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);}
+:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.hdr-prog){position:absolute;left:0;bottom:-1px;height:2px;width:0;
+  background:linear-gradient(90deg,var(--or),var(--bl));
+  transition:width .1s linear;}
+:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.hdr-in){height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.logo){display:inline-flex;align-items:center;gap:10px}
+:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.logo img.bb){height:31px;width:auto}
+:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.nav){display:flex;align-items:center;gap:30px;font:600 15px/1 'Inter',sans-serif;color:var(--ink-2)}
+:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.nav a:hover){color:var(--or)}
+:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.dd-b:hover){color:var(--or)}
+:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.dd-b){display:inline-flex;align-items:center;gap:6px;font:600 15px/1 'Inter',sans-serif}
+:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.dd-b)::after{content:"";width:6px;height:6px;border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.hdr.open .dd-b)::after{transform:rotate(-135deg) translateY(-1px)}
+:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.tools){display:flex;align-items:center;gap:16px}
+:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.tl){font:700 14px/1 'Montserrat',sans-serif;color:var(--ink);transition:color .2s}
+:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.tl:hover){color:var(--or)}
+:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.hdr .btn){padding:11px 18px;font-size:13.5px;border-radius:10px}
+:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.mob-tog){display:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface);align-items:center;justify-content:center}
+:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.mega){position:absolute;left:0;right:0;top:100%;
+  background:var(--surface);
+  border-bottom:1px solid var(--line);
+  box-shadow:var(--sh-3);
+  padding:22px 0;
+  opacity:0;pointer-events:none;transform:translateY(-8px);
+  transition:opacity .22s var(--ease), transform .22s var(--ease);}
+:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.hdr.open .mega){opacity:1;pointer-events:auto;transform:none}
+:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.mk-grid){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.mk-i){display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;
+  border:1px solid transparent;transition:background .18s, border-color .18s, transform .18s;}
+:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.mk-i:hover){background:var(--bg);border-color:var(--line)}
+:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.mk-i.is-cur){background:var(--bg);border-color:var(--line)}
+:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.mk-i.is-cur){border-color:rgba(255,77,0,.35)}
+:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.mk-ib){width:36px;height:36px;border-radius:10px;background:var(--bg-alt);color:var(--ink);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.mk-i.is-cur .mk-ib){background:var(--or-soft);color:var(--or)}
+:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.mk-tx){display:flex;flex-direction:column;gap:2px;min-width:0}
+:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.mk-tx b){font:800 13.5px/1.2 'Montserrat',sans-serif}
+:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.mk-tx span){font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.mk-ar){margin-left:auto;color:var(--muted);font-weight:700}
+@media (min-width:1400px) and (min-height:845px){:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.nav){font-size:15.5px;gap:32px}}
+@media (min-width:1400px) and (min-height:845px){:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.hdr .btn){padding:12px 20px;font-size:14px}}
+@media (max-width:1080px){:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.mk-grid){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:720px){:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.nav){display:none}}
+@media (max-width:720px){:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.tools .tl){display:none}}
+@media (max-width:720px){:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.tools .btn){display:none}}
+@media (max-width:720px){:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.mob-tog){display:inline-flex}}
+@media (max-width:720px){:is(#hdr,#hdr *):is(#hdr,#hdr *):is(.mk-grid){grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){:is(#hdr,#hdr *):is(#hdr,#hdr *):is(*){animation-duration:.01ms !important;transition-duration:.01ms !important}}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is([data-kh]){-webkit-tap-highlight-color:transparent;transition:transform .38s var(--kh-ease),translate .38s var(--kh-ease),scale .3s var(--kh-ease),rotate .38s var(--kh-ease),background-color .3s,border-color .3s,color .3s,box-shadow .38s var(--kh-ease)}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.kh-has-fill){isolation:isolate}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.kh-fill){position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;z-index:-1;display:block;margin:0;padding:0}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.kh-fill>i){position:absolute;display:block;left:var(--kh-x,50%);top:var(--kh-y,50%);width:var(--kh-d,200%);height:var(--kh-d,200%);border-radius:50%;background:var(--kh-c,#0047FF);transform:translate(-50%,-50%) scale(0);transition:transform .48s var(--kh-ease);pointer-events:none}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is([data-kh]:is(.kh-on,.kh-key) .kh-fill>i){transform:translate(-50%,-50%) scale(1)}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.kh-roll){display:inline-block;position:relative;white-space:pre;clip-path:inset(-.08em -.08em -.10em -.08em);vertical-align:baseline;line-height:inherit}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.kh-ch){display:inline-block;position:relative;white-space:pre;transition:transform .46s var(--kh-ease);transition-delay:0ms}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.kh-ch)::after{content:attr(data-c);content:attr(data-c) / "";position:absolute;left:0;top:0;transform:translateY(1.6em);pointer-events:none}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(:is(.kh-on,.kh-key) .kh-ch){transform:translateY(-1.6em)}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.kh-cta){translate:var(--kh-mx,0px) var(--kh-my,0px);transition:translate .28s var(--kh-ease),scale .25s var(--kh-ease),box-shadow .35s var(--kh-ease),color .2s}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.kh-cta:is(.kh-on,.kh-key)){color:#fff!important;box-shadow:0 14px 32px rgba(0,71,255,.32)!important}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.hdr .tl>.kh-fill){inset:-9px -12px;border-radius:10px}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.hdr .tl){--kh-c:#0047FF}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.hdr .tl>.kh-fill>i){left:calc(var(--kh-x,50%) + 12px);top:calc(var(--kh-y,50%) + 9px)}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.hdr .btn){--kh-c:#0047FF}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.hdr .btn:is(.kh-on,.kh-key)){background:#FF4D00}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.logo img){transition:translate .45s var(--kh-spring),rotate .45s var(--kh-spring),scale .45s var(--kh-spring);transform-origin:20% 60%}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.logo:is(.kh-on,.kh-key) img){translate:3px -2px;rotate:-4deg;scale:1.07}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.kh-line){position:absolute;left:0;right:0;bottom:-5px;height:2px;background:#0047FF;transform:scaleX(0);transform-origin:right center;transition:transform .35s var(--kh-ease);pointer-events:none;display:block}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.kh-link:is(.kh-on,.kh-key)){color:#0047FF!important}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.kh-link:is(.kh-on,.kh-key) .kh-line){transform:scaleX(1);transform-origin:left center}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.dd-b)::after{transition:rotate .4s var(--kh-spring),translate .4s var(--kh-spring)}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.dd-b:is(.kh-on,.kh-key))::after{rotate:180deg;translate:0 2px}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.hdr.open .dd-b)::after{rotate:180deg}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.mob-tog){transition:scale .3s var(--kh-spring),background-color .3s,rotate .3s}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.mob-tog:is(.kh-on,.kh-key)){background:#0047FF!important;color:#fff!important;scale:1.08;rotate:-8deg}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.hdr .mk-i){--kh-c:#0047FF}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.hdr .mk-i.is-cur){--kh-c:#FFE1D2}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.mk-ib){transition:translate .42s var(--kh-spring),rotate .42s var(--kh-spring),scale .42s var(--kh-spring),background-color .3s,color .3s}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.mk-tx){transition:translate .42s var(--kh-spring),rotate .42s var(--kh-spring),scale .42s var(--kh-spring),background-color .3s,color .3s}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.mk-ar){transition:translate .42s var(--kh-spring),rotate .42s var(--kh-spring),scale .42s var(--kh-spring),background-color .3s,color .3s}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.hdr .mk-i:not(.is-cur):is(.kh-on,.kh-key)){color:#fff}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.hdr .mk-i:not(.is-cur):is(.kh-on,.kh-key)){color:#fff!important}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.hdr .mk-i:not(.is-cur):is(.kh-on,.kh-key) *){color:#fff!important}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.hdr .mk-i:is(.kh-on,.kh-key) .mk-ib){rotate:-10deg;scale:1.18;translate:2px -2px}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.hdr .mk-i:is(.kh-on,.kh-key) .mk-tx){translate:5px 0}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.hdr .mk-i:is(.kh-on,.kh-key) .mk-ar){translate:5px -3px;rotate:-40deg}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.hdr .mk-i:nth-child(2):is(.kh-on,.kh-key) .mk-ib svg){animation:kh-search 1.8s .35s ease-in-out infinite}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.hdr .mk-i:nth-child(3):is(.kh-on,.kh-key) .mk-ib svg){animation:kh-pin 1.8s .35s ease-in-out infinite}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.hdr .mk-i:nth-child(1):is(.kh-on,.kh-key) .mk-ib svg){animation:kh-talk 1.8s .35s ease-in-out infinite}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.hdr .mk-i:nth-child(5):is(.kh-on,.kh-key) .mk-ib svg){animation:kh-write 1.8s .35s ease-in-out infinite}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.hdr .mk-i>.kh-fill>i){left:0;top:0;width:100%;height:100%;border-radius:0;transform:none;
+ clip-path:polygon(0 0,0 0,-22% 100%,-22% 100%);
+ transition:clip-path .32s cubic-bezier(.2,.8,.2,1);}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.hdr .mk-i:is(.kh-on,.kh-key)>.kh-fill>i){clip-path:polygon(0 0,122% 0,100% 100%,-22% 100%);}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.hdr .mk-i:not(.is-cur):is(.kh-on,.kh-key) .mk-ib){color:#0047FF!important}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.hdr .mk-i:not(.is-cur):is(.kh-on,.kh-key) .mk-ib *){color:#0047FF!important}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.hdr .mk-i:not(.is-cur):is(.kh-on,.kh-key) .mk-ib){background:#fff!important}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is([data-kh="control"].kh-press){scale:.965!important;transition-duration:.1s}
+html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is([data-kh="control"]:focus-visible){outline:2px solid #0047FF!important;outline-offset:3px!important}
+@media (prefers-reduced-motion:reduce){html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is([data-kh]){transition:none!important;}}
+@media (prefers-reduced-motion:reduce){html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is([data-kh] *){transition:none!important;}}
+@media (prefers-reduced-motion:reduce){html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is([data-kh])::before{transition:none!important;}}
+@media (prefers-reduced-motion:reduce){html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is([data-kh])::after{transition:none!important;}}
+@media (prefers-reduced-motion:reduce){html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is([data-kh]:is(.kh-on,.kh-key)){transition:none!important;}}
+@media (prefers-reduced-motion:reduce){html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is([data-kh].kh-on *){transition:none!important;}}
+@media (prefers-reduced-motion:reduce){html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is([data-kh].kh-key *){transition:none!important;}}
+@media (prefers-reduced-motion:reduce){html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.kh-fill>i){transition:none!important;}}
+@media (prefers-reduced-motion:reduce){html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.kh-ch){transition:none!important;}}
+@media (prefers-reduced-motion:reduce){html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.kh-line){transition:none!important;}}
+@media (prefers-reduced-motion:reduce){html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is([data-kh].kh-on){translate:none!important;rotate:none!important;scale:none!important;
+   animation:none!important;}}
+@media (prefers-reduced-motion:reduce){html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is([data-kh].kh-key){translate:none!important;rotate:none!important;scale:none!important;
+   animation:none!important;}}
+@media (prefers-reduced-motion:reduce){html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is([data-kh].kh-press){translate:none!important;rotate:none!important;scale:none!important;
+   animation:none!important;}}
+@media (prefers-reduced-motion:reduce){html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is([data-kh].kh-on *){translate:none!important;rotate:none!important;scale:none!important;
+   animation:none!important;}}
+@media (prefers-reduced-motion:reduce){html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is([data-kh].kh-key *){translate:none!important;rotate:none!important;scale:none!important;
+   animation:none!important;}}
+@media (prefers-reduced-motion:reduce){html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is([data-kh].kh-press *){translate:none!important;rotate:none!important;scale:none!important;
+   animation:none!important;}}
+@media (prefers-reduced-motion:reduce){html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is([data-kh].kh-on)::after{translate:none!important;rotate:none!important;scale:none!important;
+   animation:none!important;}}
+@media (prefers-reduced-motion:reduce){html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is([data-kh].kh-key)::after{translate:none!important;rotate:none!important;scale:none!important;
+   animation:none!important;}}
+@media (prefers-reduced-motion:reduce){html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is([data-kh] .kh-ch){transform:none!important}}
+@media (prefers-reduced-motion:reduce){html body :is(#hdr,#hdr *):is(#hdr,#hdr *):is(.kh-fill>i){transition:none!important}}
+@keyframes kh-pin{0%,100%{translate:0 0}40%{translate:0 -3px}}
+@keyframes kh-search{0%,100%{translate:0 0}35%{translate:2px -2px}70%{translate:-1px 1px}}
+@keyframes kh-talk{0%,100%{translate:0 0;rotate:0deg}45%{translate:0 -2px;rotate:5deg}70%{translate:0 0;rotate:-2deg}}
+@keyframes kh-write{0%,100%{translate:0 0;rotate:0deg}50%{translate:2px -1px;rotate:-8deg}}
+
+html body main :is(.kbtn,.v62-tar-cta).kh-cta{
+ --kh-ease:cubic-bezier(.22,1,.36,1);
+ --kh-spring:cubic-bezier(.34,1.45,.64,1);
+ --kh-c:#0047FF;
+ isolation:isolate;
+ translate:var(--kh-mx,0px) var(--kh-my,0px);
+ transition:translate .28s var(--kh-ease),scale .25s var(--kh-ease),box-shadow .35s var(--kh-ease),color .2s;
+ -webkit-tap-highlight-color:transparent;
+}
+html body main .kbtn.kh-cta{transform:none!important}
+html body main .kbtn.kh-cta > .kbtn-fill{display:none}
+html body main .v62-tar-cta.kh-cta::before{display:none}
+html body main :is(.kbtn,.v62-tar-cta).kh-cta > .kh-fill{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;z-index:-1;display:block;margin:0;padding:0}
+html body main :is(.kbtn,.v62-tar-cta).kh-cta > .kh-fill>i{position:absolute;display:block;left:var(--kh-x,50%);top:var(--kh-y,50%);width:var(--kh-d,200%);height:var(--kh-d,200%);border-radius:50%;background:var(--kh-c,#0047FF);transform:translate(-50%,-50%) scale(0);transition:transform .48s var(--kh-ease);pointer-events:none}
+html body main :is(.kbtn,.v62-tar-cta).kh-cta:is(.kh-on,.kh-key) > .kh-fill>i{transform:translate(-50%,-50%) scale(1)}
+html body main :is(.kbtn,.v62-tar-cta).kh-cta:is(.kh-on,.kh-key){color:#fff!important;box-shadow:0 14px 32px rgba(0,71,255,.32)!important}
+html body main .kbtn.kh-cta:is(.kh-on,.kh-key):not(.kbtn-ghost){border-color:var(--or)}
+html body main .kbtn.kh-cta .kbtn-txt{overflow:visible}
+html body main .kbtn.kh-cta .kbtn-txt > span:first-child{display:block}
+html body main .kbtn.kh-cta .kbtn-txt > span[aria-hidden="true"]{display:none}
+html body main :is(.kbtn,.v62-tar-cta).kh-cta .kh-roll{display:inline-block;position:relative;white-space:pre;clip-path:inset(-.08em -.08em -.10em -.08em);vertical-align:baseline;line-height:inherit}
+html body main :is(.kbtn,.v62-tar-cta).kh-cta .kh-ch{display:inline-block;position:relative;white-space:pre;transition:transform .46s var(--kh-ease)}
+html body main :is(.kbtn,.v62-tar-cta).kh-cta .kh-ch::after{content:attr(data-c);content:attr(data-c) / "";position:absolute;left:0;top:0;transform:translateY(1.6em);pointer-events:none}
+html body main :is(.kbtn,.v62-tar-cta).kh-cta .kbtn-txt span{transform:none!important}
+html body main :is(.kbtn,.v62-tar-cta).kh-cta:is(.kh-on,.kh-key) .kh-ch{transform:translateY(-1.6em)!important}
+html body main :is(.kbtn,.v62-tar-cta).kh-cta svg{transition:translate .4s var(--kh-spring),rotate .4s var(--kh-spring)}
+html body main .kbtn.kh-cta .kbtn-ico{overflow:visible}
+html body main .kbtn.kh-cta .kbtn-ico svg:first-child{transform:none!important}
+html body main .kbtn.kh-cta .kbtn-ico svg:last-child{display:none}
+html body main :is(.kbtn,.v62-tar-cta).kh-cta:is(.kh-on,.kh-key) svg{transform:none;translate:5px -3px;rotate:-12deg}
+@media (prefers-reduced-motion:no-preference){
+ html body main :is(.kbtn,.v62-tar-cta).kh-cta:is(.kh-on,.kh-key) svg{animation:kh-cta-arrow 1.8s .6s ease-in-out infinite}
+}
+@keyframes kh-cta-arrow{0%,100%{translate:5px -3px}50%{translate:8px -5px}}
+html body main :is(.kbtn,.v62-tar-cta).kh-cta.kh-press{scale:.965!important;transition-duration:.1s}
+html body main :is(.kbtn,.v62-tar-cta).kh-cta:focus-visible{outline:2px solid #0047FF!important;outline-offset:3px!important}
+@media (prefers-reduced-motion:reduce){
+ html body main :is(.kbtn,.v62-tar-cta).kh-cta,
+ html body main :is(.kbtn,.v62-tar-cta).kh-cta *{transition:none!important;animation:none!important;translate:none!important;rotate:none!important;scale:none!important}
+}
+
+</style>
 </head>
 <body>
 <script id="yk-maps-v61">
@@ -5934,51 +6150,40 @@ window.YK62=(function(){
 
 </script>
 
-<div class="scroll-bar" id="scrollBar" aria-hidden="true"></div>
 
-<header class="hdr">
+<header class="hdr" id="hdr">
+  <div class="hdr-prog" id="hdrProg"></div>
   <div class="wrap hdr-in">
-    <a class="logo" href="offer-v1-showcase.html"><img src="assets/kliq-horizontal.svg" alt="KLIQ КЛИК"></a>
-    <nav class="nav" aria-label="Основная навигация">
-      <div class="nav-drop" id="navDrop">
-        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-controls="navPanel">Услуги <span class="chev">▾</span></button>
-        <div class="nav-panel" id="navPanel" role="menu">
-          <a class="nav-item" href="uslugi-socseti.html"><div><b>Соцсети под ключ</b><span>ВКонтакте, Telegram, MAX, Дзен</span></div><span class="arr">↗</span></a>
-          <a class="nav-item" href="uslugi-yandex-poisk.html"><div><b>Яндекс Поиск</b><span>Органический трафик и статьи</span></div><span class="arr">↗</span></a>
-          <a class="nav-item is-cur" href="uslugi-yandex-karty.html"><div><b>Яндекс Карты</b><span>Локальный спрос и маршруты</span></div><span class="arr">↗</span></a>
-          <a class="nav-item" href="uslugi-avito.html"><div><b>Авито под ключ</b><span>Витрина объявлений и чат</span></div><span class="arr">↗</span></a>
-          <a class="nav-item" href="uslugi-pr-smi.html"><div><b>PR и голос в СМИ</b><span>Публикации и репутация</span></div><span class="arr">↗</span></a>
-          <a class="nav-item" href="uslugi-brandbook.html"><div><b>Брендбук за 7 дней</b><span>Фирменный стиль и носители</span></div><span class="arr">↗</span></a>
-          <a class="nav-item" href="uslugi-site.html"><div><b>Сайт под ключ</b><span>Прототип, дизайн и запуск</span></div><span class="arr">↗</span></a>
-          <a class="nav-item" href="uslugi-marketing.html"><div><b>Маркетинг под ключ</b><span>Все каналы в одних руках</span></div><span class="arr">↗</span></a>
-        </div>
-      </div>
-      <a class="nav-link" href="uslugi.html">Все услуги и цены</a>
-      <a class="nav-link" href="offer-v1-showcase.html#how">Как работаем</a>
-      <a class="nav-link" href="offer-v1-showcase.html#about">Команда KLIQ</a>
+    <a class="logo" href="offer-v1-showcase.html"><img class="bb" src="assets/kliq-horizontal.svg" alt="KLIQ КЛИК"></a>
+    <nav class="nav">
+      <div class="dd"><button class="dd-b" type="button" id="ddBtn">Услуги</button></div>
+      <a href="uslugi.html">Все услуги и цены</a>
+      <a href="offer-v1-showcase.html#how">Как работаем</a>
+      <a href="offer-v1-showcase.html#about">Команда KLIQ</a>
     </nav>
-    <div class="hdr-right">
-      <a class="nav-link" href="#lead">Бесплатный разбор</a>
-      <a class="kbtn kbtn-sm" href="#lead">
-        <span class="kbtn-fill" aria-hidden="true"></span>
-        <span class="kbtn-txt"><span>Разобрать карточку</span><span aria-hidden="true">Разобрать карточку</span></span>
-        <span class="kbtn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M9 7h8v8"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
-      </a>
-      <button class="mob-btn" id="mobBtn" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    <div class="tools">
+      <a class="tl" href="#lead">Бесплатный разбор</a>
+      <a class="btn or" href="#lead">Разобрать карточку</a>
+      <button class="mob-tog" type="button" id="mobTog" aria-label="Меню услуг">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mega">
+    <div class="wrap">
+      <div class="mk-grid">
+        <a class="mk-i" href="uslugi-socseti.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 4 12.5z"/></svg></span><span class="mk-tx"><b>Соцсети под ключ</b><span>Ежедневный ритм 7/0 от 48 600 ₽</span></span><span class="mk-ar">→</span></a>
+        <a class="mk-i" href="uslugi-yandex-poisk.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span><span class="mk-tx"><b>Яндекс Поиск (SEO)</b><span>Статьи и доработка от 39 400 ₽</span></span><span class="mk-ar">→</span></a>
+        <a class="mk-i is-cur" href="uslugi-yandex-karty.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><span class="mk-tx"><b>Яндекс Карты</b><span>Карточка и отзывы от 24 400 ₽</span></span><span class="mk-ar">→</span></a>
+        <a class="mk-i" href="uslugi-avito.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span><span class="mk-tx"><b>Авито под ключ</b><span>Упаковка и объявления от 38 400 ₽</span></span><span class="mk-ar">→</span></a>
+        <a class="mk-i" href="uslugi-pr-smi.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5h11a2 2 0 0 1 2 2v12H7a2 2 0 0 1-2-2V5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg></span><span class="mk-tx"><b>PR и голос в СМИ</b><span>Публикации в СМИ от 58 400 ₽</span></span><span class="mk-ar">→</span></a>
+        <a class="mk-i" href="uslugi-brandbook.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19h16M7 15l5-10 5 10M9 12h6"/></svg></span><span class="mk-tx"><b>Брендбук за 7 дней</b><span>Паспорт бренда от 48 600 ₽</span></span><span class="mk-ar">→</span></a>
+        <a class="mk-i" href="uslugi-site.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="15" rx="2.5"/><path d="M3 9h18"/></svg></span><span class="mk-tx"><b>Сайт под ключ</b><span>Дизайн и запуск от 68 600 ₽</span></span><span class="mk-ar">→</span></a>
+        <a class="mk-i" href="uslugi-marketing.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18l5-5 4 3 7-9"/><path d="M16 7h4v4"/></svg></span><span class="mk-tx"><b>Маркетинг под ключ</b><span>Вся система в одних руках</span></span><span class="mk-ar">→</span></a>
+      </div>
     </div>
   </div>
 </header>
-
-<div class="mob-drawer" id="mobDrawer" aria-hidden="true">
-  <a href="offer-v1-showcase.html">Главная KLIQ</a>
-  <a href="uslugi.html">Все услуги и цены</a>
-  <a href="uslugi-socseti.html">Соцсети под ключ</a>
-  <a href="uslugi-yandex-karty.html">Яндекс Карты</a>
-  <a href="uslugi-avito.html">Авито под ключ</a>
-  <a href="uslugi-yandex-poisk.html">Яндекс Поиск</a>
-  <a href="uslugi-marketing.html">Маркетинг под ключ</a>
-  <a href="#lead">Бесплатный разбор</a>
-</div>
 
 <main>
   <!-- 1. HERO: WIDE 3D YANDEX MAPS FLIGHT -->
@@ -8122,6 +8327,316 @@ else{
  body.append(text,review.querySelector('.v61-yreview-photos'));
  review.replaceWith(body);
 })();
+</script>
+<script id="yk-shared-nav-v65-js">
+(function(){
+  var hdr = document.getElementById('hdr');
+  var ddBtn = document.getElementById('ddBtn');
+  var mobTog = document.getElementById('mobTog');
+  var prog = document.getElementById('hdrProg');
+
+  function toggleMenu(e){
+    e.stopPropagation();
+    hdr.classList.toggle('open');
+  }
+  if(ddBtn) ddBtn.addEventListener('click', toggleMenu);
+  if(mobTog) mobTog.addEventListener('click', toggleMenu);
+  document.addEventListener('click', function(e){
+    if(hdr && !hdr.contains(e.target)) hdr.classList.remove('open');
+  });
+  window.addEventListener('scroll', function(){
+    var h = document.documentElement;
+    var p = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100;
+    if(prog) prog.style.width = Math.min(100, Math.max(0, p)) + '%';
+  }, {passive:true});
+
+})();
+
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  const ctaSel = '.hdr .btn, .hdr .tl, main .kbtn, main .v62-tar-cta';
+  const linkSel = '.hdr .nav > a, .hdr .dd-b';
+  const rowSel = '.hdr .mk-i';
+  const passiveSel = '.hdr .mega';
+  const controlSel = '.hdr a[href], .hdr button, main .kbtn, main .v62-tar-cta';
+  const allSel = controlSel;
+  const fillSel = ctaSel + ',' + rowSel;
+
+  function makeRoll(node, host) {
+    const raw = node.nodeValue;
+    const text = raw.trim();
+    if (!text) return;
+    const frag = document.createDocumentFragment();
+    if (/^\s/.test(raw)) frag.appendChild(document.createTextNode(' '));
+    let label = text;
+    let arrow = '';
+    const m = host.matches('.cmp-cta') ? null : label.match(/^(.*?)\s*(→)$/);
+    if (m) { label = m[1]; arrow = m[2]; }
+    const roll = document.createElement('span');
+    roll.className = 'kh-roll';
+    roll.setAttribute('aria-hidden', 'true');
+    const s = document.createElement('span');
+    s.className = 'kh-ch';
+    s.textContent = label;
+    s.setAttribute('data-c', label);
+    s.style.setProperty('--kh-i', '0');
+    roll.appendChild(s);
+    frag.appendChild(roll);
+    if (arrow) {
+      const a = document.createElement('span');
+      a.className = 'kh-arrow';
+      a.setAttribute('aria-hidden', 'true');
+      a.textContent = arrow;
+      frag.appendChild(a);
+    }
+    if (/\s$/.test(raw)) frag.appendChild(document.createTextNode(' '));
+    node.parentNode.replaceChild(frag, node);
+    if (!host.hasAttribute('aria-label')) {
+      host.setAttribute('aria-label', host.dataset.khLabel);
+    }
+  }
+
+  function init(el) {
+    if (el.hasAttribute('data-kh')) return;
+    if (el.matches('#why .k34-xray, #why .k34-divider, #why .k34-day')) {
+      el.setAttribute('data-kh', 'scene');
+      return;
+    }
+    el.setAttribute('data-kh', el.matches(controlSel) ? 'control' : 'visual');
+    const cs = getComputedStyle(el);
+    if (el.matches(ctaSel) || el.matches(linkSel)) {
+      el.dataset.khLabel = el.textContent.replace(/\s+/g, ' ').trim();
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walker.nextNode()) {
+        const n = walker.currentNode;
+        if (!n.nodeValue.trim()) continue;
+        if (n.parentElement.closest('svg,[aria-hidden="true"]')) continue;
+        nodes.push(n);
+      }
+      nodes.forEach(n => makeRoll(n, el));
+      delete el.dataset.khLabel;
+      el.classList.add(el.matches(ctaSel) ? 'kh-cta' : 'kh-link');
+      el.querySelectorAll(':scope > span[aria-hidden="true"]:not(.kh-fill)').forEach(s => {
+        if (s.textContent.trim() === '→') s.classList.add('kh-arrow');
+      });
+    }
+    if (el.matches(fillSel)) {
+      if (cs.position === 'static') el.style.position = 'relative';
+      el.classList.add('kh-has-fill');
+      const fill = document.createElement('span');
+      fill.className = 'kh-fill';
+      fill.setAttribute('aria-hidden', 'true');
+      fill.appendChild(document.createElement('i'));
+      el.appendChild(fill);
+    }
+    if (el.matches(linkSel)) {
+      if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+      const line = document.createElement('span');
+      line.className = 'kh-line';
+      line.setAttribute('aria-hidden', 'true');
+      el.appendChild(line);
+    }
+  }
+
+  function scan(root) {
+    if (root.nodeType !== 1 && root.nodeType !== 9) return;
+    if (root.nodeType === 1 && root.matches(allSel)) init(root);
+    root.querySelectorAll(allSel).forEach(init);
+  }
+  scan(document);
+
+  let current = new Set();
+  let lastX = -1, lastY = -1, pointerType = 'mouse';
+  let touchTimer = 0;
+  let raf = 0;
+
+  function chain(target) {
+    const found = new Set();
+    if (!(target instanceof Element)) return found;
+    let el = target.closest(allSel);
+    while (el) {
+      init(el);
+      found.add(el);
+      el = el.parentElement ? el.parentElement.closest(allSel) : null;
+    }
+    return found;
+  }
+
+  function setOrigin(el, x, y) {
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const sx = el.offsetWidth ? r.width / el.offsetWidth : 1;
+    const sy = el.offsetHeight ? r.height / el.offsetHeight : 1;
+    const px = Math.max(0, Math.min(r.width, x - r.left)) / (sx || 1);
+    const py = Math.max(0, Math.min(r.height, y - r.top)) / (sy || 1);
+    const w = el.offsetWidth || r.width, h = el.offsetHeight || r.height;
+    const d = 2 * Math.hypot(Math.max(px, w - px), Math.max(py, h - py)) + 60;
+    el.style.setProperty('--kh-x', px.toFixed(1) + 'px');
+    el.style.setProperty('--kh-y', py.toFixed(1) + 'px');
+    el.style.setProperty('--kh-d', d.toFixed(1) + 'px');
+  }
+
+  function enter(el, x, y) {
+    setOrigin(el, x, y);
+    el.classList.add('kh-on');
+  }
+  function leave(el) {
+    el.classList.remove('kh-on', 'kh-press');
+    el.style.removeProperty('--kh-mx');
+    el.style.removeProperty('--kh-my');
+    el.style.removeProperty('--kh-px');
+    el.style.removeProperty('--kh-py');
+  }
+  function update(next, x, y) {
+    current.forEach(el => { if (!next.has(el)) leave(el); });
+    next.forEach(el => { if (!current.has(el)) enter(el, x, y); });
+    current = next;
+  }
+  function clear() {
+    current.forEach(leave);
+    current.clear();
+  }
+
+  document.addEventListener('pointerover', e => {
+    pointerType = e.pointerType;
+    if (e.pointerType !== 'mouse') return;
+    lastX = e.clientX; lastY = e.clientY;
+    update(chain(e.target), e.clientX, e.clientY);
+  }, {passive:true});
+
+  document.addEventListener('pointermove', e => {
+    pointerType = e.pointerType;
+    if (e.pointerType !== 'mouse') return;
+    lastX = e.clientX; lastY = e.clientY;
+    const next = chain(e.target);
+    let same = next.size === current.size;
+    if (same) next.forEach(el => { if (!current.has(el)) same = false; });
+    if (!same) update(next, e.clientX, e.clientY);
+    if (reduce.matches) return;
+    current.forEach(el => {
+      if (!el.classList.contains('kh-cta')) return;
+      const r = el.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) / Math.max(1, r.width / 2);
+      const dy = (e.clientY - (r.top + r.height / 2)) / Math.max(1, r.height / 2);
+      const lim = v => Math.max(-1, Math.min(1, v));
+      el.style.setProperty('--kh-mx', (lim(dx) * 5).toFixed(2) + 'px');
+      el.style.setProperty('--kh-my', (lim(dy) * 3 - 1).toFixed(2) + 'px');
+    });
+  }, {passive:true});
+
+  document.addEventListener('pointerout', e => {
+    if (e.pointerType === 'mouse' && !e.relatedTarget) clear();
+  }, {passive:true});
+
+  document.addEventListener('pointerdown', e => {
+    document.querySelectorAll('.kh-key').forEach(el => el.classList.remove('kh-key'));
+    pointerType = e.pointerType;
+    const next = chain(e.target);
+    if (e.pointerType !== 'mouse') {
+      clearTimeout(touchTimer);
+      clear();
+      update(next, e.clientX, e.clientY);
+    }
+    next.forEach(el => { if (el.matches(controlSel)) el.classList.add('kh-press'); });
+  }, {passive:true});
+
+  function release(e) {
+    document.querySelectorAll('.kh-press').forEach(el => el.classList.remove('kh-press'));
+    if (e.pointerType !== 'mouse') {
+      clearTimeout(touchTimer);
+      touchTimer = setTimeout(clear, e.type === 'pointercancel' ? 0 : 320);
+    }
+  }
+  document.addEventListener('pointerup', release, {passive:true});
+  document.addEventListener('pointercancel', release, {passive:true});
+
+  document.addEventListener('focusin', e => {
+    const el = e.target instanceof Element ? e.target.closest(allSel) : null;
+    if (!el) return;
+    init(el);
+    if (el.matches(':focus-visible')) {
+      const r = el.getBoundingClientRect();
+      setOrigin(el, r.left + r.width * .2, r.top + r.height / 2);
+      el.classList.add('kh-key');
+    }
+  });
+  document.addEventListener('focusout', e => {
+    if (e.target instanceof Element) {
+      const el = e.target.closest(allSel);
+      if (el && !el.contains(e.relatedTarget)) el.classList.remove('kh-key');
+    }
+  });
+
+  window.addEventListener('scroll', () => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      if (pointerType !== 'mouse' || lastX < 0) return;
+      const hit = document.elementFromPoint(lastX, lastY);
+      update(chain(hit), lastX, lastY);
+    });
+  }, {passive:true});
+  window.addEventListener('blur', clear);
+
+  const observer = new MutationObserver(records => {
+    let changed = false;
+    for (const rec of records) {
+      for (const n of rec.addedNodes) {
+        if (n.nodeType !== 1) continue;
+        if (n.matches('.kh-fill,.kh-roll,.kh-line,.kh-arrow')) continue;
+        if (n.matches(allSel) || n.querySelector(allSel)) { scan(n); changed = true; }
+      }
+    }
+    if (changed) {
+      current.forEach(el => { if (!el.isConnected) current.delete(el); });
+    }
+  });
+  observer.observe(document.getElementById('hdr'), {childList:true, subtree:true});
+
+
+  // Prevent pre-existing CSS :hover styles from sticking on touch screens.
+  function splitSelectors(text) {
+    const out=[];let depth=0,cur='';
+    for(const ch of text){
+      if(ch==='('||ch==='[')depth++;
+      if(ch===')'||ch===']')depth--;
+      if(ch===','&&depth===0){out.push(cur.trim());cur='';}
+      else cur+=ch;
+    }
+    if(cur.trim())out.push(cur.trim());
+    return out;
+  }
+  function isolateTouchHover(sheet) {
+    if(!sheet)return;
+    try{if(!sheet.cssRules)return;}catch(e){return;}
+    function walk(parent){
+      const list=parent.cssRules;
+      for(let i=list.length-1;i>=0;i--){
+        const rule=list[i];
+        if(rule.selectorText && rule.selectorText.includes(':hover')){
+          const sels=splitSelectors(rule.selectorText);
+          const hover=sels.filter(s=>s.includes(':hover'));
+          const rest=sels.filter(s=>!s.includes(':hover'));
+          const hoverCss=hover.join(',')+'{'+rule.style.cssText+'}';
+          try{
+            parent.insertRule('@media (hover:hover) and (pointer:fine){'+hoverCss+'}',i+1);
+            if(rest.length)rule.selectorText=rest.join(',');
+            else parent.deleteRule(i);
+          }catch(err){}
+        }else if(rule.cssRules){
+          if(rule.media && /hover\s*:\s*hover/.test(rule.media.mediaText))continue;
+          walk(rule);
+        }
+      }
+    }
+    walk(sheet);
+  }
+
+  isolateTouchHover(document.getElementById('yk-shared-nav-v65').sheet);
+})();
+
 </script>
 </body>
 </html>

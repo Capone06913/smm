@@ -4916,12 +4916,721 @@ main :is(a,button,[role="tab"]):active{scale:.97}
 #lead#lead .yl-contact:hover .yl-logo img.yl-logo-white{opacity:0!important}
 
 </style>
+<style id="yk-v62">
+
+/* First screen: one continuous frame holding the offer details, map and company card */
+#hero#hero{padding-top:20px;padding-bottom:24px}
+#hero#hero .hero-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end;column-gap:clamp(28px,3vw,64px);row-gap:0;margin:0 0 22px}
+#hero#hero h1{font-size:clamp(34px,3.25vw,62px);line-height:.99;letter-spacing:-.055em;font-weight:900;margin:0;text-wrap:balance}
+#hero#hero h1 .v62-h1a,#hero#hero h1 .hl{display:block;width:fit-content;max-width:100%}
+#hero#hero h1 .hl{color:#FF4D00;position:relative}
+#hero#hero .hero-right{display:flex;flex-direction:column;gap:14px;padding:0 0 3px}
+#hero#hero .hero-lead{font-size:clamp(16px,1.15vw,21px);line-height:1.4;color:#33312d;max-width:none}
+#hero#hero .map-stage{background:#0047FF;border:0;border-radius:30px;padding:0 8px 8px;margin:0;box-shadow:0 22px 48px -24px rgba(0,71,255,.48);overflow:hidden}
+#hero#hero .map-stage .hero-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;margin:0;padding:0 12px;border:0;gap:0;align-items:center;min-height:58px}
+#hero#hero .map-stage .hero-facts>span{display:flex;flex-direction:row;align-items:baseline;justify-content:flex-start;gap:12px;padding:10px 22px;margin:0;border:0;color:#fff;font-size:15px;line-height:1.2;white-space:nowrap}
+#hero#hero .map-stage .hero-facts>span:first-child{padding-left:10px}
+#hero#hero .map-stage .hero-facts>span+span{border-left:1px solid rgba(255,255,255,.28)}
+#hero#hero .map-stage .hero-facts b{font:900 clamp(24px,2vw,36px)/1 Montserrat,sans-serif;letter-spacing:-.045em;color:#fff}
+#hero#hero .map-stage .hero-facts>span:first-child b{color:#fff}
+#hero#hero .map-stage .hero-facts>span>span{color:#fff;font-weight:500}
+#hero#hero .yh-body{display:grid;grid-template-columns:minmax(0,1fr) clamp(390px,35%,610px);gap:8px;background:#0047FF}
+#hero#hero #yhViewport{border-radius:22px 8px 8px 8px;height:calc(100svh - 390px);min-height:340px;max-height:590px;clip-path:inset(0 round 22px 8px 8px 8px)!important}
+#hero#hero #mapOrgCard{border-radius:8px 22px 8px 8px;overflow:hidden}
+#hero#hero .map-stops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:8px;padding:4px;background:#fff;border-radius:8px 8px 22px 22px;overflow:hidden}
+#hero#hero .map-stop{border:0;border-radius:6px;padding:8px 18px;min-height:46px;background:#fff;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;translate:none}
+#hero#hero .map-stop:first-child{border-bottom-left-radius:18px}
+#hero#hero .map-stop:last-child{border-bottom-right-radius:18px}
+#hero#hero .map-stop.is-active{background:#0047FF}
+#hero#hero .map-stop b{font-size:clamp(13px,1vw,17px)}
+#hero#hero .map-stop span{font-size:12px;white-space:nowrap}
+@media(min-width:901px) and (max-width:1350px){
+ #hero#hero .map-stop{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
+ #hero#hero .map-stage .hero-facts>span{font-size:13px;gap:8px;padding-left:14px;padding-right:8px}
+}
+@media(min-width:901px) and (max-height:800px){
+ #hero#hero{padding-top:12px;padding-bottom:16px}
+ #hero#hero .hero-top{margin-bottom:14px}
+ #hero#hero h1{font-size:clamp(36px,2.85vw,48px);line-height:1}
+ #hero#hero .hero-right{gap:9px}
+ #hero#hero .hero-lead{font-size:15px;line-height:1.3}
+ #hero#hero .map-stage{padding:0 6px 6px;border-radius:24px}
+ #hero#hero .map-stage .hero-facts{min-height:42px}
+ #hero#hero .map-stage .hero-facts>span{padding-top:6px;padding-bottom:6px}
+ #hero#hero .map-stage .hero-facts b{font-size:23px}
+ #hero#hero .yh-body{gap:6px}
+ #hero#hero #yhViewport{height:calc(100svh - 300px);min-height:340px;max-height:460px}
+ #hero#hero .map-stops{margin-top:6px;padding:3px}
+ #hero#hero .map-stop{padding-top:6px;padding-bottom:6px;min-height:36px}
+}
+@media(max-width:900px){
+ #hero#hero{padding-top:18px;padding-bottom:22px}
+ #hero#hero .hero-top{display:flex;flex-direction:column;align-items:stretch;gap:14px;margin:0 0 18px}
+ #hero#hero h1{font-size:clamp(28px,8vw,52px);line-height:1.02;letter-spacing:-.05em}
+ #hero#hero .map-stage{padding:0 5px 5px;border-radius:22px}
+ #hero#hero .map-stage .hero-facts{grid-template-columns:.85fr 1.15fr 1.05fr;padding:0;min-height:0}
+ #hero#hero .map-stage .hero-facts>span{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;padding:10px 8px;font-size:11px;line-height:1.2;white-space:normal}
+ #hero#hero .map-stage .hero-facts b{font-size:16px;white-space:nowrap}
+ #hero#hero .yh-body{display:flex;flex-direction:column;gap:5px}
+ #hero#hero #yhViewport{height:300px;min-height:0;max-height:none;border-radius:17px 17px 5px 5px;clip-path:inset(0 round 17px 17px 5px 5px)!important}
+ #hero#hero #mapOrgCard{border-radius:5px}
+ #hero#hero .map-stops{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:5px;padding:3px;border-radius:5px 5px 17px 17px}
+ #hero#hero .map-stop{padding:9px 10px;min-height:42px;justify-content:flex-start;border-radius:5px}
+ #hero#hero .map-stop b{font-size:12px;white-space:normal}
+}
+@media(hover:hover) and (pointer:fine), (min-width:901px){
+ #hero#hero .map-stage .hero-facts>span b{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+ #hero#hero .map-stage .hero-facts>span:hover b{transform:translateY(-3px) scale(1.04)}
+ #hero#hero .map-stop:hover{translate:0 -2px;background:#EEF2FF}
+ #hero#hero .map-stop.is-active:hover{background:#0047FF}
+}
+
+
+@media(min-width:901px){
+ #hero#hero .hero-top{display:flex;align-items:flex-end;justify-content:space-between;gap:32px}
+ #hero#hero .yh-heading{flex:0 0 auto}
+ #hero#hero h1 .v62-h1a,#hero#hero h1 .hl{white-space:nowrap}
+ #hero#hero h1{font-size:clamp(30px,3.15vw,60px);line-height:1.02}
+ #hero#hero .hero-right{flex:1 1 0;min-width:0}
+ #hero#hero .hero-actions{flex-wrap:wrap;gap:10px}
+ #hero#hero .hero-actions .kbtn{white-space:nowrap}
+ #hero#hero #yhViewport{height:calc(100svh - 365px);min-height:340px;max-height:580px}
+ #hero#hero .map-stop{flex-direction:row;justify-content:space-between;align-items:center;gap:8px;padding:8px 16px;min-height:42px}
+ #hero#hero .map-stop b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #hero#hero .map-stop span{flex:none}
+}
+@media(min-width:901px) and (max-width:1500px){
+ #hero#hero .map-stop{flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;padding:5px 16px;min-height:42px}
+}
+@media(min-width:901px) and (max-height:800px){
+ #hero#hero h1{font-size:clamp(30px,2.8vw,46px)}
+ #hero#hero #yhViewport{height:calc(100svh - 330px);min-height:340px;max-height:460px}
+}
+
+
+
+@media(min-width:901px){
+ #hero#hero{padding-bottom:12px}
+ #hero#hero .hero-top{gap:40px;margin-bottom:18px}
+ #hero#hero h1{font-size:clamp(30px,3.05vw,59px)}
+ #hero#hero #yhViewport{height:calc(100svh - 365px)}
+ #hero#hero .map-stop{min-height:40px;padding-top:4px;padding-bottom:4px;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px}
+ #hero#hero .map-stop b{font-size:14px}
+ #hero#hero .map-stop span{font-size:12px}
+}
+@media(min-width:1700px){
+ #hero#hero .map-stop{flex-direction:row;justify-content:space-between;align-items:center}
+ #hero#hero .map-stop b{font-size:16px}
+ #hero#hero .map-stop span{font-size:13px}
+}
+@media(min-width:901px) and (max-height:800px){
+ #hero#hero .hero-top{margin-bottom:12px}
+ #hero#hero h1{font-size:clamp(30px,2.8vw,46px)}
+ #hero#hero #yhViewport{height:calc(100svh - 326px)}
+ #hero#hero .map-stop{flex-direction:row;justify-content:flex-start;align-items:baseline;gap:10px;min-height:34px}
+}
+
+
+#hero#hero #mapMover{left:0;top:0;width:38px;height:38px;margin:0;border:3px solid #fff;background:#0047FF;border-radius:50%;transform-origin:0 0;box-shadow:0 3px 12px rgba(0,40,160,.32),0 0 0 5px rgba(0,71,255,.13);will-change:transform;z-index:12;transition:none!important}
+#hero#hero #mapMover svg{width:25px;height:25px;transform:none!important;transition:none!important}
+#hero#hero #routeLine{stroke:#0047FF}
+#hero#hero #routeShadow{stroke:#fff}
+#hero#hero .yh-ground i{animation:none;width:24px;height:24px;left:-12px;top:-12px}
+#hero#hero .yh-ground i+i{display:none}
+#hero#hero .map-user::after{animation:none}
+#hero#hero .yh-dest-inner{filter:drop-shadow(0 4px 6px rgba(18,17,16,.2))}
+#hero#hero .yh-dest-label{font:700 13px/1.2 Montserrat,sans-serif;padding:7px 11px;border-radius:9px;max-width:240px;overflow:hidden;text-overflow:ellipsis}
+#hero#hero .yh-dest-pin{width:34px;height:43px}
+.v62-start{position:absolute;left:0;top:0;z-index:9;pointer-events:none;background:#fff;color:#0047FF;font:700 12px/1 Montserrat,sans-serif;padding:5px 9px;border-radius:7px;box-shadow:0 2px 8px rgba(0,0,0,.12);transition:opacity .35s}
+#hero#hero #yhViewport .v61-zoom{right:auto;left:14px;top:14px;flex-direction:row;border-radius:12px;padding:4px}
+#hero#hero #yhViewport .v61-zoom button{width:32px;height:32px}
+#hero#hero .yh-credit{left:12px;right:auto;bottom:10px;font-size:10px}
+
+#hero#hero #mapOrgCard.v61-panel{position:relative;inset:auto;width:auto;margin:0;padding:14px 16px 10px;gap:9px;border:0;box-shadow:none;display:flex;flex-direction:column;min-width:0;box-sizing:border-box}
+#hero#hero .v61-panel .map-search{background:#f3f4f6;border-radius:12px;min-height:40px;font-size:14px}
+#hero#hero .v61-panel .k60-panels{flex:1;min-height:0;height:auto}
+#hero#hero .v61-panel .v61-content{display:flex;flex-direction:column;overflow:hidden;flex:1;min-height:0}
+#hero#hero .v61-panel .v61-tabpane{height:100%;min-height:0;overflow:hidden;gap:8px}
+#hero#hero .v61-panel .v61-tabpane>*{flex-shrink:0}
+#hero#hero .v61-panel [data-vcontent="overview"]>.k60-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);flex:1 1 0;min-height:0;height:auto;gap:5px;border-radius:12px;overflow:hidden}
+#hero#hero .v61-panel .k60-photos>img,#hero#hero .v61-panel .k60-photos>img:first-child,#hero#hero .v61-panel .k60-photos>img:nth-child(2):last-child{grid-row:1;grid-column:auto;width:100%;height:100%;object-fit:cover;object-position:50% 50%;border-radius:0;transform:none}
+#hero#hero .v61-panel .k60-photos>img:first-child{grid-column:1}
+#hero#hero .v61-panel .v61-overview-info{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:6px 10px}
+#hero#hero .v61-panel .v61-info-row{align-items:center;gap:7px;font-size:12px;line-height:1.3}
+#hero#hero .v61-panel .v61-info-row svg{width:24px;height:24px;padding:4px;box-sizing:border-box;border-radius:7px;background:#eef3ff;stroke:#0047FF;stroke-width:1.8}
+#hero#hero .v61-panel .v61-snippet{padding:8px 10px;background:#f7f7f5;border:0;border-radius:10px;align-items:center;overflow:visible}
+#hero#hero .v61-panel .v61-newsline{display:flex;padding:0 10px;min-height:24px;border:0}
+#hero#hero .v61-panel .v61-reviews-pane{display:flex;justify-content:flex-start;gap:8px;padding:2px 0}
+#hero#hero .v61-panel .v61-review-summary{display:none}
+#hero#hero .v61-panel .v61-review-author{padding:0;gap:10px}
+#hero#hero .v61-panel #v61ReviewFull{font:400 14px/1.4 Arial,sans-serif;margin:0;color:#222}
+#hero#hero .v61-panel .v61-review-reply{margin:0 0 0 12px;padding:10px 12px;background:#f1f4fa;border-radius:12px}
+#hero#hero .v61-panel .v61-review-reply p{font-size:13px;line-height:1.4;margin-top:3px}
+#hero#hero .v61-panel .k60-build{position:relative;flex:none;margin:0;min-height:40px;z-index:2;border-radius:11px}
+#hero#hero .v61-panel .k60-card{gap:8px}
+#hero#hero .v61-panel .v61-tabs{gap:6px;justify-content:space-between}
+#hero#hero .v61-panel .v61-tabs button{padding:6px 8px;font-size:13px}
+#hero#hero .v61-panel .k60-routing{gap:10px;justify-content:flex-start}
+#hero#hero .v61-panel .k60-endpoints{position:relative;padding:2px 0;flex:none}
+#hero#hero .v61-panel .k60-endpoints>div{min-height:34px;gap:11px;font:600 14px/1.25 Arial,sans-serif}
+#hero#hero .v61-panel .k60-endpoints>div:first-child::after{left:13px;top:29px;height:12px;border-left:2px solid #c8d2e8}
+#hero#hero .v61-panel .k60-endpoints i{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#eaf0ff;color:#0047FF}
+#hero#hero .v61-panel .k60-endpoints i.k60-to{background:#fff0e8;color:#e94b00}
+#hero#hero .v61-panel .k60-endpoints svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#hero#hero .v61-panel .k60-option{padding:10px 13px;border-radius:12px;gap:5px}
+#hero#hero .v61-panel .k60-navigation{flex:1;min-height:0;justify-content:center;background:#f3f6ff;padding:12px 14px;gap:9px;border-radius:12px}
+#hero#hero .v61-panel .v61-progress{height:6px;background:#dce3f5}
+#hero#hero .v61-panel .v61-progress i{background:#0047FF;border-radius:6px}
+#hero#hero .v61-panel .v61-route-org{padding-top:2px;gap:12px}
+#hero#hero .v61-panel .v61-route-org>img{width:76px;height:58px;object-fit:cover;border-radius:10px}
+#hero#hero .v61-panel #v61RouteBack{border:0;background:#eef3ff;color:#0047FF;border-radius:8px;padding:6px 10px;font:600 12px/1 Arial,sans-serif;cursor:pointer}
+#hero#hero .v61-panel .k60-footer{padding-top:7px}
+#hero#hero .v61-panel .k60-footer button{border-radius:8px;padding:5px 10px}
+
+@media(min-width:901px) and (max-height:800px){
+ #hero#hero #mapOrgCard.v61-panel{padding:10px 12px 8px;gap:6px}
+ #hero#hero .v61-panel .map-search{min-height:32px}
+ #hero#hero .v61-panel .k60-card{gap:5px}
+ #hero#hero .v61-panel .v61-tabpane{gap:5px}
+ #hero#hero .v61-panel .v61-tabs button{padding:3px 7px;font-size:12px}
+ #hero#hero .v61-panel .v61-info-row svg{width:20px;height:20px;padding:3px}
+ #hero#hero .v61-panel .v61-snippet{padding:5px 8px}
+ #hero#hero .v61-panel .v61-newsline{min-height:18px}
+ #hero#hero .v61-panel #v61ReviewFull{font-size:13px;line-height:1.3}
+ #hero#hero .v61-panel .v61-review-reply{padding:7px 10px}
+ #hero#hero .v61-panel .v61-review-reply p{font-size:12px;line-height:1.3}
+ #hero#hero .v61-panel .k60-build{min-height:33px}
+ #hero#hero .v61-panel .k60-routing{gap:6px}
+ #hero#hero .v61-panel .k60-endpoints>div{min-height:27px;font-size:13px}
+ #hero#hero .v61-panel .k60-endpoints i{width:24px;height:24px}
+ #hero#hero .v61-panel .k60-endpoints>div:first-child::after{left:11px;top:25px;height:5px}
+ #hero#hero .v61-panel .k60-option{padding:6px 11px;gap:2px}
+ #hero#hero .v61-panel .k60-navigation{padding:8px 12px;gap:5px}
+ #hero#hero .v61-panel .v61-route-org>img{width:62px;height:42px}
+ #hero#hero .v61-panel .k60-footer{padding-top:5px}
+}
+@media(max-width:900px){
+ #hero#hero #mapOrgCard.v61-panel{padding:12px;border-radius:5px}
+ #hero#hero .v61-panel .k60-panels{flex:none;height:390px}
+ #hero#hero #mapMover{width:32px;height:32px}
+ #hero#hero .yh-dest-label{font-size:11px;padding:5px 8px;max-width:190px}
+ #hero#hero #yhViewport .v61-zoom{left:9px;top:9px}
+}
+@media(hover:hover) and (pointer:fine), (min-width:901px){
+ #hero#hero .v61-panel button,#hero#hero .v61-panel button svg{transition:transform .3s cubic-bezier(.2,.8,.2,1),background-color .25s,color .25s,box-shadow .25s}
+ #hero#hero .v61-panel .k60-back:hover,#hero#hero .v61-panel #v61RouteBack:hover{background:#0047FF;color:#fff;transform:translateX(-3px)}
+ #hero#hero .v61-panel .k60-build:hover{transform:translateY(-2px);background:#0047FF;box-shadow:0 8px 18px rgba(0,71,255,.28)}
+ #hero#hero .v61-panel .k60-build:hover svg{transform:translate(3px,-3px) rotate(12deg)}
+ #hero#hero .v61-panel .k60-build:hover b{transform:translateX(5px)}
+ #hero#hero .v61-panel .k60-result:hover{background:#eef3ff;transform:translateX(3px)}
+ #hero#hero .v61-panel .k60-option:hover{background:#0047FF;color:#fff;transform:translateY(-3px)}
+ #hero#hero .v61-panel .k60-footer button:hover{background:#0047FF;color:#fff;transform:translateY(-2px)}
+ #hero#hero .v61-panel .v61-snippet:hover{background:#eaf0ff;transform:translateY(-2px)}
+ #hero#hero .v61-panel .v61-info-row svg{transition:transform .3s cubic-bezier(.2,.8,.2,1),background .25s}
+ #hero#hero .v61-panel .v61-info-row:hover svg{transform:translateY(-3px) scale(1.12);background:#dce6ff}
+ #hero#hero .v61-panel .map-search svg{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+ #hero#hero .v61-panel .map-search:hover svg{transform:scale(1.18) rotate(-8deg)}
+ #hero#hero .v61-panel .k60-endpoints i{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+ #hero#hero .v61-panel .k60-endpoints>div:hover i{transform:scale(1.16) rotate(-8deg)}
+ main .v61-zoom button:hover{background:#0047FF;color:#fff;transform:scale(1.12)}
+}
+#hero#hero .v61-panel button:active{transform:scale(.97)}
+#hero#hero :focus-visible{outline:3px solid #FF4D00;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){
+ #hero#hero .v61-panel button,#hero#hero .v61-panel button svg,.v62-start{transition:none!important}
+}
+
+
+#hero#hero .v61-panel .v61-tabpane[hidden]{display:none!important}
+#hero#hero .v61-panel [data-vcontent="overview"]>.k60-photos{display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:minmax(0,1fr);flex:1 1 0;min-height:60px}
+#hero#hero .v61-panel .k60-photos>img:nth-child(3){display:none}
+#hero#hero .v61-panel .v61-reviews-pane{justify-content:flex-start;gap:12px}
+#hero#hero .v61-panel .v61-review-summary{display:flex;align-items:center;gap:12px;padding:0 0 10px}
+#hero#hero .v61-panel .v61-review-summary>b{font-size:32px}
+#hero#hero .v61-panel .v61-info-pane{justify-content:space-between;gap:6px}
+#hero#hero .v61-panel .k60-facts{margin:0;display:flex;flex-direction:column;gap:0}
+#hero#hero .v61-panel .k60-facts>div{padding:6px 0}
+@media(min-width:901px) and (max-height:800px){
+ #hero#hero .v61-panel .v61-review-summary{display:none}
+ #hero#hero .v61-panel .v61-reviews-pane{gap:7px}
+ #hero#hero .v61-panel .k60-facts>div{padding:3px 0}
+}
+@media(min-width:901px){
+ #hero#hero .hero-top{gap:48px}
+ #hero#hero h1{font-size:clamp(30px,2.98vw,58px)}
+}
+@media(min-width:901px) and (max-height:800px){
+ #hero#hero h1{font-size:clamp(30px,2.8vw,46px)}
+}
+
+
+@media(min-width:901px){
+ #hero#hero .hero-top{display:grid;grid-template-columns:minmax(0,1fr) clamp(390px,35%,610px);gap:8px;align-items:end}
+ #hero#hero .yh-heading{padding-right:24px;min-width:0}
+ #hero#hero .hero-right{padding-left:8px;min-width:0}
+ #hero#hero h1{font-size:clamp(28px,2.95vw,57px)}
+}
+@media(min-width:901px) and (max-height:800px){
+ #hero#hero h1{font-size:clamp(28px,2.85vw,46px)}
+ #hero#hero .map-stop{flex-direction:row;justify-content:center;align-items:center;padding-left:10px;padding-right:10px}
+ #hero#hero .map-stop span{display:none}
+ #hero#hero .map-stop b{font-size:13px}
+}
+
+
+/* Showcase photos: separate image and caption, consistent landscape crops */
+@media(min-width:901px){
+ #showcase#showcase #ysPane2.is-active{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:12px;padding:12px!important;background:#F5F0E8;box-sizing:border-box}
+ #showcase#showcase #ysPane2 .ys-photo-main{position:relative;inset:auto;grid-column:1;grid-row:1;min-height:0;border-radius:18px;overflow:hidden;background:#E8E0D4}
+ #showcase#showcase #ysPane2 .ys-photo-main::after{display:none}
+ #showcase#showcase #ysPane2 .ys-photo-main>img{width:100%;height:100%;object-fit:cover;object-position:center;transform:none!important;animation:none!important;transition:none!important}
+ #showcase#showcase #ysPane2 .ys-photo-caption{position:absolute;left:14px;right:auto;bottom:14px;max-width:calc(100% - 28px);display:flex;align-items:center;gap:12px;padding:10px 16px;background:#fff;border-radius:12px;color:#121110;box-shadow:0 6px 20px rgba(18,17,16,.12)}
+ #showcase#showcase #ysPane2 .ys-photo-caption>span{font-size:12px;color:#0047FF;white-space:nowrap}
+ #showcase#showcase #ysPane2 .ys-photo-caption h3{font-size:clamp(18px,1.5vw,28px);line-height:1.15;margin:0;color:#121110}
+ #showcase#showcase #ysPane2 .ys-thumbs{position:relative;inset:auto;grid-column:1;grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ #showcase#showcase #ysPane2 .ys-thumb{padding:5px 10px 5px 5px;border-radius:12px;min-height:54px}
+ #showcase#showcase #ysPane2 .ys-thumb img{width:62px;height:44px;object-fit:cover;border-radius:8px}
+ #showcase#showcase #ysPane2 .ys-news{position:relative;inset:auto;grid-column:2;grid-row:1/3;width:auto;height:auto;min-width:0;min-height:0;padding:20px;border-radius:18px;display:flex;flex-direction:column;justify-content:flex-start;gap:14px;transform:none!important;animation:none!important;box-shadow:none;box-sizing:border-box;overflow:hidden}
+ #showcase#showcase #ysPane2 .ys-news-top{padding-bottom:12px;flex:none}
+ #showcase#showcase #ysPane2 .ys-news-image{position:relative;flex:1 1 0;min-height:0;width:100%;border-radius:12px;overflow:hidden}
+ #showcase#showcase #ysPane2 .ys-news-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transform:none!important;transition:none!important}
+ #showcase#showcase #ysPane2 .ys-news h3{font-size:clamp(22px,1.65vw,32px);line-height:1.08;margin:0;flex:none}
+ #showcase#showcase #ysPane2 .ys-news p{margin:0;font-size:14px;line-height:1.4;flex:none}
+ #showcase#showcase #ysPane2 .ys-news .ys-example{flex:none}
+}
+@media(min-width:901px) and (max-height:800px){
+ #showcase#showcase #ysPane2.is-active{padding:9px!important;gap:8px}
+ #showcase#showcase #ysPane2 .ys-news{padding:14px;gap:8px}
+ #showcase#showcase #ysPane2 .ys-news-top{padding-bottom:7px}
+ #showcase#showcase #ysPane2 .ys-news h3{font-size:21px}
+ #showcase#showcase #ysPane2 .ys-news p{font-size:12px;line-height:1.3}
+ #showcase#showcase #ysPane2 .ys-thumb{min-height:40px;padding:3px 8px 3px 3px}
+ #showcase#showcase #ysPane2 .ys-thumb img{width:48px;height:34px}
+ #showcase#showcase #ysPane2 .ys-photo-caption{left:10px;bottom:10px;padding:7px 12px}
+ #showcase#showcase #ysPane2 .ys-photo-caption h3{font-size:17px}
+}
+@media(max-width:900px){
+ #showcase#showcase .show-stage:has(#ysPane2.is-active){height:600px}
+ #showcase#showcase #ysPane2.is-active{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;gap:8px;padding:8px!important;box-sizing:border-box}
+ #showcase#showcase #ysPane2 .ys-photo-main{position:relative;inset:auto;grid-row:1;border-radius:14px;overflow:hidden;min-height:0}
+ #showcase#showcase #ysPane2 .ys-photo-main::after{display:none}
+ #showcase#showcase #ysPane2 .ys-photo-main>img{object-fit:cover;object-position:center;animation:none!important;transform:none!important}
+ #showcase#showcase #ysPane2 .ys-photo-caption{left:8px;right:auto;bottom:8px;max-width:calc(100% - 16px);padding:7px 10px;background:#fff;border-radius:9px;box-sizing:border-box}
+ #showcase#showcase #ysPane2 .ys-photo-caption>span{display:none}
+ #showcase#showcase #ysPane2 .ys-photo-caption h3{font-size:16px;line-height:1.2;margin:0;color:#121110}
+ #showcase#showcase #ysPane2 .ys-thumbs{position:relative;inset:auto;grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ #showcase#showcase #ysPane2 .ys-thumb{min-height:36px;padding:6px 4px}
+ #showcase#showcase #ysPane2 .ys-news{position:relative;inset:auto;grid-row:3;width:auto;height:auto;min-height:176px;padding:12px;border-radius:14px;display:grid;grid-template-columns:minmax(0,1fr) 112px;grid-template-rows:auto auto auto;gap:6px 12px;align-items:start;box-sizing:border-box;transform:none!important;animation:none!important}
+ #showcase#showcase #ysPane2 .ys-news-top{grid-column:1/-1;grid-row:1;padding:0 0 6px}
+ #showcase#showcase #ysPane2 .ys-news-image{position:relative;grid-column:2;grid-row:2/4;width:112px;height:112px;align-self:center;border-radius:10px;overflow:hidden}
+ #showcase#showcase #ysPane2 .ys-news-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+ #showcase#showcase #ysPane2 .ys-news h3{grid-column:1;grid-row:2;font-size:19px;line-height:1.1;margin:0}
+ #showcase#showcase #ysPane2 .ys-news p{grid-column:1;grid-row:3;font-size:12px;line-height:1.35;margin:0}
+}
+@media(hover:hover) and (pointer:fine), (min-width:901px){
+ #showcase#showcase #ysPane2 .ys-thumb{transition:transform .3s cubic-bezier(.2,.8,.2,1),background .25s,color .25s,box-shadow .25s}
+ #showcase#showcase #ysPane2 .ys-thumb:hover{transform:translateY(-4px);background:#0047FF;color:#fff;box-shadow:0 8px 18px rgba(0,71,255,.2)}
+ #showcase#showcase #ysPane2 .ys-thumb:hover img{transform:none}
+}
+#showcase#showcase #ysPane3 .v61-yreview-photos img{object-fit:cover;object-position:center 35%}
+#showcase#showcase #ysPane3 .v61-yreview-side>img{object-fit:cover;object-position:center}
+@media(min-width:901px){
+ #hero#hero .v61-panel [data-vcontent="overview"]>.k60-photos{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+
+
+@media(min-width:901px){
+ #showcase#showcase #ysPane2.is-active{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;gap:10px 12px}
+ #showcase#showcase #ysPane2 .ys-photo-main{grid-column:1;grid-row:1}
+ #showcase#showcase #ysPane2 .ys-photo-caption{position:relative;inset:auto;grid-column:1;grid-row:2;max-width:none;padding:0 4px;background:transparent;box-shadow:none;border-radius:0}
+ #showcase#showcase #ysPane2 .ys-photo-caption h3{font-size:clamp(20px,1.65vw,30px);white-space:nowrap}
+ #showcase#showcase #ysPane2 .ys-thumbs{grid-column:1;grid-row:3}
+ #showcase#showcase #ysPane2 .ys-news{grid-column:2;grid-row:1/4}
+ #showcase#showcase #ysPane2 .ys-news-image{flex:0 0 auto;aspect-ratio:4/3;height:auto;max-height:55%}
+ #showcase#showcase #ysPane2 .ys-news{justify-content:flex-start}
+ #showcase#showcase #ysPane2 .ys-news h3{margin-top:auto}
+ #showcase#showcase #ysPane2 .ys-news p{font-size:15px}
+}
+@media(min-width:901px) and (max-height:800px){
+ #showcase#showcase #ysPane2.is-active{gap:6px 10px}
+ #showcase#showcase #ysPane2 .ys-photo-caption h3{font-size:18px}
+ #showcase#showcase #ysPane2 .ys-news p{font-size:12px}
+ #showcase#showcase #ysPane2 .ys-news-image{max-height:48%}
+}
+@media(max-width:900px){
+ #showcase#showcase .show-stage:has(#ysPane2.is-active){height:570px}
+ #showcase#showcase #ysPane2.is-active{grid-template-rows:minmax(0,1fr) auto auto auto;gap:7px}
+ #showcase#showcase #ysPane2 .ys-photo-main{grid-row:1}
+ #showcase#showcase #ysPane2 .ys-photo-caption{position:relative;inset:auto;grid-row:2;max-width:none;padding:2px 4px;background:transparent;box-shadow:none;display:flex;align-items:center;gap:8px}
+ #showcase#showcase #ysPane2 .ys-photo-caption h3{font-size:17px}
+ #showcase#showcase #ysPane2 .ys-thumbs{grid-row:3}
+ #showcase#showcase #ysPane2 .ys-news{grid-row:4;min-height:0}
+}
+
+
+/* Tariffs: three distinct offers, each stating who it is for */
+#tariffs#tariffs{padding-top:36px;padding-bottom:36px}
+#tariffs#tariffs .sec-head{margin-bottom:26px}
+#tariffs#tariffs .v62-tars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;height:clamp(500px,calc(100svh - 290px),650px);position:relative;margin:0;padding:0;background:transparent;overflow:visible}
+#tariffs#tariffs .v62-tar{--tc:#0047FF;position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;margin:0;padding:22px;border:0;border-radius:28px 28px 10px 28px;background:#fff;color:#121110;box-sizing:border-box;overflow:hidden;isolation:isolate;text-align:left;white-space:normal;box-shadow:0 12px 30px rgba(18,17,16,.06);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;transform:none;width:auto;height:auto}
+#tariffs#tariffs .v62-tar::before,#tariffs#tariffs .v62-tar::after{display:none}
+#tariffs#tariffs .v62-tar-2{background:#0047FF;color:#fff;border-radius:28px 28px 28px 10px;--tc:#fff}
+#tariffs#tariffs .v62-tar-3{background:#FF4D00;color:#121110;border-radius:10px 28px 28px 28px;--tc:#121110}
+#tariffs#tariffs .v62-tar-top{display:flex;align-items:center;gap:16px;flex:none;min-height:76px}
+#tariffs#tariffs .v62-tar-count{font:900 clamp(58px,4.8vw,88px)/.85 Montserrat,sans-serif;letter-spacing:-.07em;color:var(--tc);flex:none;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+#tariffs#tariffs .v62-tar-name{display:block;font:600 14px/1.2 Montserrat,sans-serif;margin-bottom:5px}
+#tariffs#tariffs .v62-tar h3{font:800 clamp(22px,1.75vw,32px)/1.08 Montserrat,sans-serif;letter-spacing:-.035em;margin:0;color:inherit}
+#tariffs#tariffs .v62-tar-photos{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;flex:1 1 120px;min-height:90px;margin:16px 0;overflow:hidden;border-radius:16px}
+#tariffs#tariffs .v62-tar-photo{position:relative;overflow:hidden;min-width:0;background:#e8e0d4}
+#tariffs#tariffs .v62-tar-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+#tariffs#tariffs .v62-tar-photo>span{position:absolute;left:8px;bottom:8px;display:flex;align-items:center;gap:4px;background:#fff;color:#121110;border-radius:8px;padding:5px 9px;font:600 12px/1.2 Montserrat,sans-serif;white-space:nowrap;max-width:calc(100% - 16px);box-sizing:border-box}
+#tariffs#tariffs .v62-tar-photo svg{width:14px;height:14px;fill:none;stroke:#0047FF;stroke-width:2;flex:none}
+#tariffs#tariffs .v62-tar-price{display:flex;align-items:baseline;gap:10px;flex:none;padding-bottom:12px;border-bottom:1px solid rgba(18,17,16,.14)}
+#tariffs#tariffs .v62-tar-price b{font:900 clamp(36px,3vw,54px)/1 Montserrat,sans-serif;letter-spacing:-.05em;color:var(--tc);white-space:nowrap}
+#tariffs#tariffs .v62-tar-price span{font:500 14px/1.2 Montserrat,sans-serif}
+#tariffs#tariffs .v62-tar-2 .v62-tar-price{border-color:rgba(255,255,255,.3)}
+#tariffs#tariffs .v62-tar-desc{display:none}
+#tariffs#tariffs .v62-tar ul{list-style:none;margin:12px 0 16px;padding:0;display:flex;flex-direction:column;gap:9px;flex:none}
+#tariffs#tariffs .v62-tar li{display:flex;align-items:center;gap:10px;margin:0;padding:0;font:500 clamp(14px,1vw,17px)/1.25 Montserrat,sans-serif;color:inherit}
+#tariffs#tariffs .v62-tar li svg{width:22px;height:22px;padding:3px;box-sizing:border-box;flex:none;border-radius:50%;fill:none;stroke:currentColor;stroke-width:2.5;background:#edf1ff;color:#0047FF;transition:transform .3s}
+#tariffs#tariffs .v62-tar-2 li svg{background:rgba(255,255,255,.16);color:#fff}
+#tariffs#tariffs .v62-tar-3 li svg{background:rgba(255,255,255,.45);color:#121110}
+#tariffs#tariffs .v62-tar-cta{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;min-height:50px;padding:8px 8px 8px 20px;border-radius:999px;background:#0047FF;color:#fff;text-decoration:none;font:700 15px/1.2 Montserrat,sans-serif;overflow:hidden;isolation:isolate;box-sizing:border-box;transition:color .3s,transform .3s}
+#tariffs#tariffs .v62-tar-cta::before{content:"";position:absolute;inset:0;background:#FF4D00;transform:translateY(101%);transition:transform .4s cubic-bezier(.2,.8,.2,1);z-index:-1;border-radius:inherit}
+#tariffs#tariffs .v62-tar-cta svg{width:36px;height:36px;padding:8px;box-sizing:border-box;border-radius:50%;background:rgba(255,255,255,.18);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+#tariffs#tariffs .v62-tar-2 .v62-tar-cta{background:#fff;color:#0047FF}
+#tariffs#tariffs .v62-tar-2 .v62-tar-cta svg{background:#edf1ff}
+#tariffs#tariffs .v62-tar-3 .v62-tar-cta{background:#fff;color:#121110}
+#tariffs#tariffs .v62-tar-3 .v62-tar-cta::before{background:#0047FF}
+#tariffs#tariffs .v62-tar-3 .v62-tar-cta svg{background:#f3ede4}
+#tariffs#tariffs .v62-tar-mobile{display:none}
+@media(hover:hover) and (pointer:fine), (min-width:901px){
+ #tariffs#tariffs .v62-tar:hover{transform:translateY(-7px);box-shadow:0 24px 44px rgba(0,40,160,.18)}
+ #tariffs#tariffs .v62-tar:hover .v62-tar-count{transform:translateY(-3px) rotate(-5deg) scale(1.06)}
+ #tariffs#tariffs .v62-tar:hover .v62-tar-photo img{transform:scale(1.045)}
+ #tariffs#tariffs .v62-tar:hover li svg{transform:scale(1.12)}
+ #tariffs#tariffs .v62-tar-cta:hover::before{transform:translateY(0)}
+ #tariffs#tariffs .v62-tar-cta:hover{color:#fff}
+ #tariffs#tariffs .v62-tar-cta:hover svg{transform:translateX(3px) rotate(-45deg)}
+}
+#tariffs#tariffs .v62-tar-cta:focus-visible{outline:3px solid #121110;outline-offset:3px}
+#tariffs#tariffs .v62-tar-cta:focus-visible::before{transform:translateY(0)}
+#tariffs#tariffs .v62-tar-cta:focus-visible{color:#fff}
+#tariffs#tariffs .v62-tar-cta:active{transform:scale(.98)}
+@media(min-width:901px) and (max-height:800px){
+ #tariffs#tariffs{padding-top:20px;padding-bottom:20px}
+ #tariffs#tariffs .sec-head{margin-bottom:16px}
+ #tariffs#tariffs .v62-tars{height:calc(100svh - 218px);min-height:440px;gap:12px}
+ #tariffs#tariffs .v62-tar{padding:14px 16px;border-radius:20px}
+ #tariffs#tariffs .v62-tar-top{min-height:50px;gap:12px}
+ #tariffs#tariffs .v62-tar-count{font-size:48px}
+ #tariffs#tariffs .v62-tar h3{font-size:21px}
+ #tariffs#tariffs .v62-tar-name{font-size:12px;margin-bottom:3px}
+ #tariffs#tariffs .v62-tar-photos{margin:10px 0;min-height:70px;border-radius:12px}
+ #tariffs#tariffs .v62-tar-price{padding-bottom:8px}
+ #tariffs#tariffs .v62-tar-price b{font-size:34px}
+ #tariffs#tariffs .v62-tar ul{margin:9px 0 10px;gap:5px}
+ #tariffs#tariffs .v62-tar li{font-size:13px;gap:8px}
+ #tariffs#tariffs .v62-tar li svg{width:18px;height:18px;padding:2px}
+ #tariffs#tariffs .v62-tar-cta{min-height:38px;padding:4px 5px 4px 16px;font-size:14px}
+ #tariffs#tariffs .v62-tar-cta svg{width:29px;height:29px;padding:6px}
+}
+@media(max-width:900px){
+ #tariffs#tariffs{padding-top:24px;padding-bottom:24px}
+ #tariffs#tariffs .sec-head{margin-bottom:16px}
+ #tariffs#tariffs .v62-tar-mobile{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:10px;padding:4px;background:#fff;border-radius:14px}
+ #tariffs#tariffs .v62-tar-mobile button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;border:0;border-radius:10px;background:transparent;color:#121110;font:600 12px/1.1 Montserrat,sans-serif;padding:5px;cursor:pointer}
+ #tariffs#tariffs .v62-tar-mobile button b{font-size:18px;font-weight:900}
+ #tariffs#tariffs .v62-tar-mobile button[aria-pressed="true"]{background:#0047FF;color:#fff}
+ #tariffs#tariffs .v62-tars{display:block;height:auto}
+ #tariffs#tariffs .v62-tar{display:none;padding:16px;border-radius:20px}
+ #tariffs#tariffs .v62-tar.is-active{display:flex}
+ #tariffs#tariffs .v62-tar-top{min-height:58px;gap:12px}
+ #tariffs#tariffs .v62-tar-count{font-size:52px}
+ #tariffs#tariffs .v62-tar h3{font-size:22px}
+ #tariffs#tariffs .v62-tar-photos{flex:none;height:140px;margin:12px 0}
+ #tariffs#tariffs .v62-tar-price{padding-bottom:10px}
+ #tariffs#tariffs .v62-tar-price b{font-size:38px}
+ #tariffs#tariffs .v62-tar ul{margin:12px 0 14px;gap:8px}
+ #tariffs#tariffs .v62-tar li{font-size:14px}
+ #tariffs#tariffs .v62-tar-cta{min-height:46px}
+ #tariffs#tariffs .v62-tar-3 .v62-tar-photo>span{font-size:10px;padding:4px 5px;left:4px;bottom:4px}
+ #tariffs#tariffs .v62-tar-3 .v62-tar-photo svg{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ #tariffs#tariffs .v62-tar,#tariffs#tariffs .v62-tar *,#tariffs#tariffs .v62-tar-cta::before{transition:none!important;transform:none!important}
+}
+
+
+#tariffs#tariffs .v62-tars{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:minmax(0,1fr)!important}
+#tariffs#tariffs .v62-tar{grid-column:auto!important;grid-row:auto!important;position:relative!important;inset:auto!important;display:flex!important}
+#tariffs#tariffs .v62-tar>*{position:relative}
+
+
+@media(max-width:900px){
+ #tariffs#tariffs .v62-tars{display:block!important}
+ #tariffs#tariffs .v62-tar{display:none!important}
+ #tariffs#tariffs .v62-tar.is-active{display:flex!important}
+}
+
+
+#why .k60-scene-why{transition:none}
+#why .v62-why-start>.k60-label{bottom:15px;font:600 12px/1.2 Montserrat,sans-serif;padding:5px 9px}
+#why .v62-why-dest>svg{width:34px;height:44px;left:-17px;top:-44px}
+#why .v62-why-dest>.k60-label{bottom:48px;font:700 12px/1.2 Montserrat,sans-serif;padding:5px 9px}
+#why .v62-launch-status{position:absolute;z-index:3;left:16px;top:16px;display:flex;align-items:center;gap:9px;padding:6px 13px 6px 6px;background:#fff;border-radius:12px;box-shadow:0 4px 16px rgba(18,17,16,.12);font:700 13px/1.2 Montserrat,sans-serif;color:#121110;pointer-events:none}
+#why .v62-launch-status b{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#0047FF;color:#fff;font-size:13px}
+#why .v62-launch-card{position:absolute;z-index:3;left:16px;bottom:calc(var(--v62-days,150px) + 14px);display:flex;align-items:center;gap:12px;width:min(390px,calc(100% - 32px));padding:8px;background:#fff;border-radius:14px;box-shadow:0 10px 28px rgba(18,17,16,.16);box-sizing:border-box;opacity:0;transform:translateY(12px);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+#why .v62-launch-card.is-visible{opacity:1;transform:none}
+#why .v62-launch-card>img{width:92px;height:72px;object-fit:cover;border-radius:9px;flex:none}
+#why .v62-launch-card>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+#why .v62-launch-card small{font:500 11px/1.2 Montserrat,sans-serif;color:#64605a}
+#why .v62-launch-card b{font:800 15px/1.2 Montserrat,sans-serif;color:#121110}
+#why .v62-launch-card span{font:400 12px/1.25 Montserrat,sans-serif;color:#383632}
+#why .v62-launch-card em{font:700 12px/1.2 Montserrat,sans-serif;font-style:normal;color:#b07800}
+#why .v62-launch-card em i{font-style:normal;font-weight:400;color:#64605a;margin-left:4px}
+#why#why .ym-days>div{position:relative;cursor:pointer;transition:background .35s,color .35s;animation:none}
+#why#why .ym-days>div::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:#0047FF;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+#why#why .ym-days>div.v62-day-active{background:#eef2ff}
+#why#why .ym-days>div.v62-day-active::before{transform:scaleX(1)}
+@media(hover:hover) and (pointer:fine), (min-width:901px){
+ #why#why .ym-days>div:hover{background:#0047FF;color:#fff}
+ #why#why .ym-days>div:hover b,#why#why .ym-days>div:hover p,#why#why .ym-days>div:hover span{color:#fff}
+}
+#why .ym-days>div:focus-visible{outline:3px solid #FF4D00;outline-offset:-3px}
+@media(max-width:900px){
+ #why .v62-launch-status{left:10px;top:10px;font-size:11px;padding:4px 9px 4px 4px}
+ #why .v62-launch-status b{width:22px;height:22px}
+ #why .v62-launch-card{left:10px;bottom:calc(var(--v62-days,150px) + 8px);width:calc(100% - 20px);padding:6px;gap:8px}
+ #why .v62-launch-card>img{width:58px;height:48px}
+ #why .v62-launch-card b{font-size:12px}
+ #why .v62-launch-card small,#why .v62-launch-card span{font-size:10px}
+ #why .v62-launch-card em{display:none}
+}
+@media(prefers-reduced-motion:reduce){#why .v62-launch-card{transition:none}}
+
+
+#faq#faq .yf-panel,#faq#faq .yf-panel *,#faq#faq .yf-panel *::before,#faq#faq .yf-panel *::after{animation:none!important;transition:none!important}
+#faq#faq .yf-panel:not(.is-active){display:none!important}
+#faq#faq .yf-tab{transition:background-color .12s ease,color .12s ease,transform .18s ease!important}
+#faq .v62-faq-closed{position:absolute;inset:0;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(28px,3.5vw,60px);background:#0047FF;color:#fff;overflow:hidden;isolation:isolate}
+#faq .v62-faq-closed[hidden]{display:none!important}
+#faq .v62-faq-question{position:absolute;z-index:-1;right:-2%;top:50%;transform:translateY(-55%) rotate(9deg);font:italic 500 clamp(280px,30vw,520px)/1 'Playfair Display',serif;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.24);pointer-events:none;user-select:none}
+#faq .v62-faq-copy{margin:auto 0;position:relative}
+#faq .v62-faq-copy>span{display:inline-block;background:#fff;color:#0047FF;border-radius:8px;padding:7px 12px;font:700 13px/1.2 Montserrat,sans-serif;margin-bottom:24px}
+#faq .v62-faq-copy h3{margin:0;max-width:650px;font:900 clamp(38px,4.3vw,76px)/.98 Montserrat,sans-serif;letter-spacing:-.055em;color:#fff}
+#faq .v62-faq-copy h3 em{display:block;font:italic 500 .86em/1.08 'Playfair Display',serif;letter-spacing:-.035em;margin-top:8px}
+#faq .v62-faq-copy p{margin:24px 0 0;max-width:390px;font:400 17px/1.45 Montserrat,sans-serif;color:#fff}
+#faq .v62-faq-open{align-self:flex-start;display:flex;align-items:center;gap:22px;border:0;border-radius:14px;background:#FF4D00;color:#fff;padding:16px 22px;font:700 15px/1.2 Montserrat,sans-serif;cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .2s,box-shadow .25s}
+#faq .v62-faq-open span{display:inline-block;font-size:22px;transition:transform .25s}
+@media(hover:hover) and (pointer:fine), (min-width:901px){
+ #faq .v62-faq-open:hover{transform:translateY(-4px) scale(1.025);background:#121110;box-shadow:0 12px 28px rgba(0,0,0,.2)}
+ #faq .v62-faq-open:hover span{transform:translate(4px,-4px) rotate(12deg)}
+ #faq#faq .yf-tab:hover{transform:translateX(-5px);background:#fff;color:#0047FF}
+ #faq#faq .yf-tab.is-active:hover{background:#0047FF;color:#fff}
+}
+#faq .v62-faq-open:focus-visible,#faq .yf-tab:focus-visible{outline:3px solid #FF4D00;outline-offset:2px}
+@media(max-height:780px) and (min-width:901px){
+ #faq .v62-faq-closed{padding:28px 36px}
+ #faq .v62-faq-copy>span{margin-bottom:16px}
+ #faq .v62-faq-copy h3{font-size:46px}
+ #faq .v62-faq-copy p{margin-top:16px;font-size:15px}
+}
+@media(max-width:900px){
+ #faq .v62-faq-is-closed .yf-stage{min-height:330px}
+ #faq .v62-faq-closed{position:relative;min-height:330px;padding:24px;gap:24px}
+ #faq .v62-faq-copy h3{font-size:34px}
+ #faq .v62-faq-copy>span{margin-bottom:16px;font-size:11px}
+ #faq .v62-faq-copy p{font-size:14px;margin-top:16px}
+ #faq .v62-faq-question{font-size:260px;right:-15px}
+ #faq .v62-faq-open{padding:13px 16px;font-size:13px}
+}
+
+
+#lead .v62-search-origin>i{background:var(--person);width:12px;height:12px;left:-6px;top:-6px;border:2px solid #fff;box-shadow:0 0 0 4px rgba(255,255,255,.45)}
+#lead#lead .v62-search-origin>.k60-label{bottom:12px;background:#fff;color:#121110;padding:6px 10px 6px 25px;border-radius:10px;font:600 12px/1.2 Montserrat,sans-serif;box-shadow:0 4px 12px rgba(18,17,16,.13)}
+#lead .v62-search-origin>.k60-label::before{content:"";position:absolute;left:9px;top:50%;width:8px;height:8px;margin-top:-5px;border:1.5px solid var(--person);border-radius:50%;box-sizing:border-box}
+#lead#lead .v62-person>svg{position:absolute;left:-15px;top:-15px;width:30px;height:30px;padding:5px;box-sizing:border-box;border-radius:50%;background:var(--person);border:2px solid #fff;color:#fff;box-shadow:0 3px 10px rgba(18,17,16,.22);transform:none!important}
+#lead#lead .v62-lead-dest>.k60-label{background:#121110;color:#fff;bottom:64px;font:800 16px/1.2 Montserrat,sans-serif;padding:8px 13px;border-radius:10px}
+@media(max-width:900px){
+ #lead#lead .yl59-scene{height:340px!important}
+ #lead#lead .v62-person>svg{left:-10px;top:-10px;width:20px;height:20px;padding:3px}
+ #lead#lead .v62-search-origin>.k60-label{font-size:9px;padding:3px 5px;bottom:8px;border-radius:6px}
+ #lead .v62-search-origin>.k60-label::before{display:none}
+ #lead#lead .v62-lead-dest>.k60-label{font-size:12px;bottom:40px;padding:4px 8px}
+}
+#faq .v62-faq-question{display:none}
+#why .v62-launch-status{left:auto;right:16px;top:38px}
+
+
+#lead#lead .v62-lead-dest>.k60-label{bottom:auto;top:10px}
+#why .v62-launch-status{left:auto;right:16px;top:36px}
+#why .v62-why-start>.k60-label{bottom:-30px}
+@media(max-width:900px){
+ #why .v62-launch-status{right:10px;top:28px}
+ #lead#lead .v62-lead-dest>.k60-label{bottom:auto;top:7px}
+ #lead#lead .v62-lead-dest>svg{width:30px;height:39px;left:-15px;top:-39px}
+ #lead #ylStage .v61-zoom-lead{right:10px!important}
+ #lead .v62-search-origin:nth-child(even)>.k60-label{display:none}
+}
+
+
+@media(min-width:901px){
+ #hero#hero .hero-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(490px,38%);gap:24px;align-items:end;margin-bottom:16px}
+ #hero#hero .hero-right{gap:10px;padding:0 0 2px}
+ #hero#hero .hero-lead{margin:0}
+ #hero#hero .hero-actions{display:flex;flex-wrap:nowrap;gap:8px}
+ #hero#hero .hero-actions .kbtn{flex:1 1 auto;justify-content:center;padding-left:14px;padding-right:12px;font-size:13px;min-height:44px;gap:8px}
+ #hero#hero #yhViewport{height:calc(100svh - 330px);min-height:340px;max-height:620px}
+ #hero#hero{padding-bottom:12px}
+
+ #showcase#showcase #ysPane2 .ys-photo-caption{display:flex;align-items:center;min-width:0;overflow:visible}
+ #showcase#showcase #ysPane2 .ys-photo-caption h3{font-size:clamp(17px,1.25vw,24px);white-space:normal;max-width:100%;line-height:1.15}
+
+ #showcase#showcase #ysPane3 .v61-yreview-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:auto minmax(0,1fr) auto;gap:12px 16px;padding:16px 20px}
+ #showcase#showcase #ysPane3 .v61-yreview-head{grid-column:1/-1;grid-row:1}
+ #showcase#showcase #ysPane3 .v61-yreview{display:contents}
+ #showcase#showcase #ysPane3 .v61-yauthor{grid-column:1;grid-row:2;align-self:start}
+ #showcase#showcase #ysPane3 #ysRevText{grid-column:1;grid-row:2;align-self:center;font-size:clamp(16px,1.2vw,22px);line-height:1.4}
+ #showcase#showcase #ysPane3 .v61-yactions{display:none!important}
+ #showcase#showcase #ysPane3 .v61-yreview-photos{grid-column:2;grid-row:2/4;position:relative;display:grid;grid-template-columns:1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:10px;min-height:0;height:100%}
+ #showcase#showcase #ysPane3 .v61-yreview-photos img{position:relative;inset:auto;width:100%;height:100%;min-height:0;max-height:none;object-fit:cover;object-position:center;border-radius:12px}
+ #showcase#showcase #ysPane3 .v61-yreply{grid-column:1;grid-row:3;align-self:end}
+ #showcase#showcase #ysPane3 .v61-yreview-side>img{object-fit:cover;object-position:center}
+}
+@media(min-width:901px) and (max-height:800px){
+ #hero#hero .hero-top{margin-bottom:10px}
+ #hero#hero .hero-actions .kbtn{min-height:36px}
+ #hero#hero #yhViewport{height:calc(100svh - 292px);min-height:320px;max-height:460px}
+ #showcase#showcase #ysPane3 .v61-yreview-main{padding:10px 16px;gap:8px 12px}
+ #showcase#showcase #ysPane3 #ysRevText{font-size:14px}
+}
+@media(max-width:900px){
+ #showcase#showcase #ysPane3 .v61-yreview-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;position:relative}
+ #showcase#showcase #ysPane3 .v61-yreview-photos img{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center}
+}
+
+
+@media(min-width:901px){
+ #hero#hero #yhViewport{height:calc(100svh - 372px);min-height:340px;max-height:620px}
+ #hero#hero .hero-top{gap:40px}
+ #hero#hero h1{font-size:clamp(28px,2.85vw,55px)}
+}
+@media(min-width:901px) and (max-height:800px){
+ #hero#hero #yhViewport{height:calc(100svh - 310px);min-height:320px;max-height:460px}
+}
+
+
+@media(min-width:901px){
+ #showcase#showcase #ysPane3 .v61-ydialog{grid-template-columns:minmax(0,.72fr) minmax(0,2.28fr)!important}
+ #showcase#showcase #ysPane3 .v61-yreview-main{display:flex!important;flex-direction:column;gap:12px;padding:16px 20px!important}
+ #showcase#showcase #ysPane3 .v62-review-body{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:18px;flex:1;min-height:0}
+ #showcase#showcase #ysPane3 .v62-review-text{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-width:0}
+ #showcase#showcase #ysPane3 #ysRevText{margin:0;font-size:clamp(16px,1.15vw,21px);line-height:1.4}
+ #showcase#showcase #ysPane3 .v62-review-body .v61-yreview-photos{display:grid!important;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);gap:10px;position:relative;min-height:0;align-items:center}
+ #showcase#showcase #ysPane3 .v62-review-body .v61-yreview-photos img{position:relative!important;inset:auto!important;width:100%!important;height:100%!important;max-height:100%!important;min-height:0!important;object-fit:cover;object-position:center 50%;border-radius:12px;margin:0}
+}
+@media(max-width:900px){
+ #showcase#showcase #ysPane3 .v61-yreview-main{display:flex;flex-direction:column;gap:10px}
+ #showcase#showcase #ysPane3 .v62-review-body{display:flex;flex-direction:column;gap:10px}
+ #showcase#showcase #ysPane3 .v62-review-text{display:contents}
+ #showcase#showcase #ysPane3 .v61-yauthor{order:1}
+ #showcase#showcase #ysPane3 #ysRevText{order:2}
+ #showcase#showcase #ysPane3 .v61-yreview-photos{order:3}
+ #showcase#showcase #ysPane3 .v61-yreply{order:4}
+}
+
+
+@media(min-width:901px){
+ #showcase#showcase #ysPane3 .v62-review-body{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #showcase#showcase #ysPane3 .v62-review-body .v61-yreview-photos{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;align-items:stretch!important}
+ #showcase#showcase #ysPane3 .v62-review-body .v61-yreview-photos img{width:100%!important;height:100%!important;object-fit:contain!important;background:#f3f0e9}
+}
+
+
+#showcase#showcase #ysPane3 .v62-review-text>.v61-yreply{margin:0!important;width:100%!important;max-width:100%;box-sizing:border-box;transform:none!important;align-self:stretch}
+@media(min-width:901px){
+ #showcase#showcase #ysPane3 .v62-review-body{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:stretch}
+ #showcase#showcase #ysPane3 .v62-review-body{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+ #showcase#showcase #ysPane3 .v62-review-text{height:100%;justify-content:flex-start;gap:16px}
+ #showcase#showcase #ysPane3 .v62-review-text>.v61-yreply{margin-top:auto!important}
+ #showcase#showcase #ysPane3 .v62-review-body>.v61-yreview-photos{grid-column:2!important;grid-row:1!important;height:100%!important;width:100%;align-self:stretch}
+ #showcase#showcase #ysPane3 .v62-review-body .v61-yreview-photos img{grid-column:auto!important;grid-row:auto!important;object-fit:cover!important;background:transparent!important}
+ #showcase#showcase #ysPane3 .v61-yreview-side>img{flex:0 0 auto;height:auto;aspect-ratio:4/3;width:100%}
+}
+@media(min-width:901px) and (max-height:800px){
+ #showcase#showcase #ysPane3 .v62-review-text{gap:8px}
+}
+@media(max-width:900px){
+ #showcase#showcase #ysPane3 .v62-review-body>.v61-yreview-photos{grid-column:auto!important;grid-row:auto!important}
+}
+
+
+@media(min-width:901px){
+ #hero#hero #yhViewport{height:calc(100svh - 404px);min-height:340px;max-height:620px}
+ #why .v62-launch-card{top:16px;bottom:auto;left:16px;width:min(380px,55%)}
+ #why .v62-why-dest>.k60-label{bottom:auto;top:9px}
+}
+@media(min-width:901px) and (max-height:800px){
+ #hero#hero #yhViewport{height:calc(100svh - 338px);min-height:320px;max-height:460px}
+ #why .v62-launch-card{padding:6px;top:10px}
+ #why .v62-launch-card>img{width:72px;height:54px}
+}
+@media(min-width:901px) and (max-height:800px){
+ #why .v62-launch-card em{display:none}
+}
+
+
+@media(max-width:900px){
+ #hero#hero h1{font-size:clamp(25px,7.1vw,44px)!important;line-height:1.05}
+ #hero#hero h1 .v62-h1a,#hero#hero h1 .hl{white-space:normal!important;overflow-wrap:normal}
+ #showcase#showcase .show-btn{min-width:0;padding-left:10px!important;padding-right:8px!important}
+ #showcase#showcase .show-btn *{min-width:0;overflow-wrap:normal}
+ #why#why .ym-launch-map{padding-top:270px!important}
+ #why .v62-launch-status{left:10px;right:auto;top:10px}
+ #why .v62-launch-card{top:auto;bottom:calc(var(--v62-days,150px) + 8px)}
+ #why .v62-why-start>.k60-label{display:none}
+ #why .v62-why-dest>.k60-label{bottom:auto;top:7px}
+ #lead #ylStage .v61-zoom-lead{z-index:7}
+}
+
+
+@media(hover:hover) and (pointer:fine), (min-width:901px){
+ #hero#hero .map-stop:not(.is-active):hover{background:#e8eeff;color:#0047FF;transform:translateY(-3px);box-shadow:0 6px 16px rgba(0,0,0,.12)}
+ #hero#hero .map-stop.is-active:hover{background:#0038cc;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+ #showcase#showcase .show-btn:not(.is-active):hover{background:#fff;color:#0047FF;transform:translateX(7px);box-shadow:0 10px 24px rgba(18,17,16,.10)}
+ #showcase#showcase .show-btn.is-active:hover{transform:translateX(5px);box-shadow:0 10px 24px rgba(255,77,0,.25)}
+ #why#why [data-yw]:not(.is-active):hover{background:#0047FF;color:#fff;transform:translateY(-4px);box-shadow:0 10px 22px rgba(0,71,255,.22)}
+ #why#why [data-yw]:not(.is-active):hover *{color:#fff}
+ #why#why [data-yw].is-active:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgba(18,17,16,.2)}
+}
+@media(prefers-reduced-motion:no-preference){
+ #hero#hero .map-stop,#showcase#showcase .show-btn,#why#why [data-yw]{transition:transform .25s cubic-bezier(.2,.8,.2,1),background-color .25s,color .25s,box-shadow .25s}
+}
+
+
+@media(min-width:901px){
+ #why#why .v62-why-start>.k60-label{transform:none;left:16px;top:-11px;bottom:auto;margin-left:0!important}
+}
+
+</style>
 </head>
 <body>
 <script id="yk-maps-v61">
 window.YK61=(function(){
  const origins={"patriarshie": [19798.509765625, 10265.642578125], "tverskaya": [19800.240234375, 10265.46484375], "kitay": [19802.26953125, 10266.7734375], "zamoskvorechye": [19801.87890625, 10270.11328125]};
  const instances=[];
+ const owners=new WeakMap();
+ let readyPromise=null;
+ function ready(){
+  if(!readyPromise)readyPromise=new Promise(resolve=>{
+   let done=false;
+   const go=()=>{if(!done){done=true;resolve();}};
+   requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(go,0)));
+   setTimeout(go,150);
+  });
+  return readyPromise;
+ }
  const cache={};
  let apiState='idle',apiPromise=null;
  const forced=new URLSearchParams(location.search).get('map')==='vector';
@@ -4984,7 +5693,8 @@ window.YK61=(function(){
   instances.push(m);
 
   function fallback(){
-   if(m.ym){try{m.ym.destroy();}catch(e){}m.ym=null;}
+   if(m.ym){owners.delete(m.ym);try{m.ym.destroy();}catch(e){}m.ym=null;}
+   m.inner=null;
    ywrap.innerHTML='';ywrap.style.display='none';
    m.mode='vector';root.dataset.mode='vector';m.key='';
    if(m.onSync)m.onSync('');
@@ -4997,41 +5707,91 @@ window.YK61=(function(){
    if(id==='hero'){const c=document.querySelector('#hero .yh-credit');if(c)c.textContent=text;}
    if(id==='lead'){const c=document.querySelector('#lead .yl59-credit');if(c)c.textContent=text;}
   }
+  m.token=0;
   m.activate=()=>{
-   if(m.active)return;m.active=true;
-   loadAPI().then(ok=>{
-    if(!ok){fallback();return;}
-    try{
-     const inner=el('div','v61-yinner');ywrap.appendChild(inner);
-     resize(m);
-     const c=m.cam||{name:'patriarshie',cx:800,cy:500,sc:1,tx:0,ty:0};
-     m.ym=new ymaps.Map(inner,{center:geo(c.name,c.cx,c.cy),zoom:16,controls:[]},{
-       suppressMapOpenBlock:true,yandexMapDisablePoiInteractivity:true,
-       autoFitToViewport:'none',avoidFractionalZoom:false
-     });
-     m.ym.behaviors.disable(['scrollZoom','drag','dblClickZoom','multiTouch','rightMouseButtonMagnifier','keyboard']);
-     inner.inert=true;
-     m.mode='yandex';root.dataset.mode='yandex';m.key='';
-     m.ym.events.add(['boundschange','actiontick','actionend','maptypechange'],()=>{
-      if(m.mode==='yandex'&&m.ym&&m.cam)correct(m,m.cam);
-     });
-     updateCredit();
-     if(m.cam)draw(m,m.cam,true);
-     let waited=0;
-     const check=setInterval(()=>{
-      if(m.mode!=='yandex'){clearInterval(check);return;}
-      waited+=500;
-      const imgs=[...ywrap.querySelectorAll('img,canvas')];
-      if(imgs.some(i=>i.tagName==='CANVAS'?i.width>0:(i.complete&&i.naturalWidth>0))){clearInterval(check);root.classList.add('v61-ready');}
-      else if(waited>=8000){clearInterval(check);fallback();}
-     },500);
+   clearTimeout(m.releaseTimer);
+   if(m.active)return;
+   m.active=true;
+   const token=++m.token;
+   m.mode='loading';root.dataset.mode='loading';
+   ready().then(()=>{
+    if(!m.active||token!==m.token)return;
+    return loadAPI().then(ok=>{
+     if(!m.active||token!==m.token)return;
+     if(!ok){fallback();return;}
+     try{
+      const donor=instances.find(x=>x!==m&&x.ym&&!x.inView);
+      let inner;
+      if(donor){
+       inner=donor.inner;
+       clearInterval(donor.check);
+       m.ym=donor.ym;m.inner=inner;
+       donor.ym=null;donor.inner=null;
+       donor.active=false;donor.token++;
+       donor.mode='loading';donor.root.dataset.mode='loading';
+       donor.root.classList.remove('v61-ready');
+       donor.overlayTransform='';donor.key='';
+       ywrap.appendChild(inner);
+       owners.set(m.ym,m);
+       resize(m);
+       m.ym.container.fitToViewport();
+      }else{
+       inner=el('div','v61-yinner');ywrap.appendChild(inner);
+       resize(m);
+       const c=m.cam||{name:'patriarshie',cx:800,cy:500,sc:1,tx:0,ty:0};
+       m.ym=new ymaps.Map(inner,{center:geo(c.name,c.cx,c.cy),zoom:16,controls:[]},{
+         suppressMapOpenBlock:true,yandexMapDisablePoiInteractivity:true,
+         autoFitToViewport:'none',avoidFractionalZoom:false
+       });
+       m.inner=inner;
+       const ym=m.ym;
+       owners.set(ym,m);
+       ym.behaviors.disable(['scrollZoom','drag','dblClickZoom','multiTouch','rightMouseButtonMagnifier','keyboard']);
+       inner.inert=true;
+       ym.events.add(['boundschange','actiontick','actionend','maptypechange'],()=>{
+        const owner=owners.get(ym);
+        if(owner&&owner.mode==='yandex'&&owner.ym===ym&&owner.cam)correct(owner,owner.cam);
+       });
+      }
+      ywrap.style.display='';
+      m.mode='yandex';root.dataset.mode='yandex';m.key='';
+      updateCredit();
+      if(m.cam)draw(m,m.cam,true);
+      let waited=0;
+      clearInterval(m.check);
+      m.check=setInterval(()=>{
+       if(m.mode!=='yandex'){clearInterval(m.check);return;}
+       waited+=500;
+       const imgs=[...ywrap.querySelectorAll('img,canvas')];
+       if(imgs.some(i=>i.tagName==='CANVAS'?i.width>0:(i.complete&&i.naturalWidth>0))){clearInterval(m.check);root.classList.add('v61-ready');}
+       else if(waited>=10000){clearInterval(m.check);fallback();}
+      },500);
      }catch(e){console.warn('Map initialization',e);fallback();}
+    });
    });
   };
+  m.deactivate=()=>{
+   clearTimeout(m.releaseTimer);
+   if(!m.active)return;
+   m.active=false;m.token++;
+   clearInterval(m.check);
+   if(m.ym){owners.delete(m.ym);try{m.ym.destroy();}catch(e){}m.ym=null;}
+   m.inner=null;ywrap.innerHTML='';
+   m.mode='loading';root.dataset.mode='loading';root.classList.remove('v61-ready');
+   m.overlayTransform='';m.key='';
+  };
   if('IntersectionObserver' in window){
-   const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){m.activate();io.disconnect();}},{rootMargin:'500px'});
+   const io=new IntersectionObserver(es=>{
+    const e=es[es.length-1];
+    m.inView=e.isIntersecting&&e.intersectionRect.width>0&&e.intersectionRect.height>0;
+    if(m.inView)m.activate();
+    else{
+     clearTimeout(m.releaseTimer);
+     m.releaseTimer=setTimeout(()=>{if(!m.inView)m.deactivate();},350);
+    }
+   },{rootMargin:'0px',threshold:0});
    io.observe(host);
-  }else m.activate();
+  }else{m.inView=true;m.activate();}
 
   if(opts.controls){
    const controls=el('div','v61-zoom');
@@ -5267,6 +6027,74 @@ window.YK60=(function(){
  return {data,clamp,ease,mix,d,at,measure,el,svg,place,image,load,mapImages,draw,bounds,arrow};
 })();
 </script>
+<script id="yk-motion-v62">
+window.YK62=(function(){
+ const K=window.YK60;
+ function simplify(p,tol){
+  if(p.length<3)return p.slice();
+  const a=p[0],b=p[p.length-1],dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy;
+  let max=0,idx=0;
+  for(let i=1;i<p.length-1;i++){
+   const q=p[i];let t=l?((q[0]-a[0])*dx+(q[1]-a[1])*dy)/l:0;t=Math.max(0,Math.min(1,t));
+   const d=Math.hypot(q[0]-a[0]-t*dx,q[1]-a[1]-t*dy);
+   if(d>max){max=d;idx=i;}
+  }
+  if(max<=tol)return [a,b];
+  return simplify(p.slice(0,idx+1),tol).slice(0,-1).concat(simplify(p.slice(idx),tol));
+ }
+ function smooth(points,tol=3.2){
+  const p=simplify(points,tol);
+  if(p.length<3)return p.map(q=>q.slice());
+  const out=[p[0].slice()];
+  for(let i=1;i<p.length-1;i++){
+   const a=p[i-1],b=p[i],c=p[i+1];
+   const l1=Math.hypot(b[0]-a[0],b[1]-a[1]),l2=Math.hypot(c[0]-b[0],c[1]-b[1]);
+   const cut=Math.min(7,l1*.35,l2*.35);
+   if(!l1||!l2||cut<.1){out.push(b.slice());continue;}
+   const s=[b[0]+(a[0]-b[0])*cut/l1,b[1]+(a[1]-b[1])*cut/l1];
+   const e=[b[0]+(c[0]-b[0])*cut/l2,b[1]+(c[1]-b[1])*cut/l2];
+   for(let j=0;j<=8;j++){
+    const t=j/8,u=1-t;
+    out.push([u*u*s[0]+2*u*t*b[0]+t*t*e[0],u*u*s[1]+2*u*t*b[1]+t*t*e[1]]);
+   }
+  }
+  out.push(p[p.length-1].slice());
+  return out.map(q=>[Math.round(q[0]*100)/100,Math.round(q[1]*100)/100]);
+ }
+ const headings=new WeakMap();
+ function heading(p,t){
+  let h=headings.get(p);
+  if(!h){
+   const len=K.measure(p).len,N=240,raw=[];
+   const look=Math.min(.12,Math.max(.025,12/Math.max(len,1)));
+   let prev=0;
+   for(let i=0;i<=N;i++){
+    const u=i/N,a=K.at(p,Math.max(0,u-look)),b=K.at(p,Math.min(1,u+look));
+    let ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
+    if(i){while(ang-prev>180)ang-=360;while(ang-prev<-180)ang+=360;}
+    raw.push(ang);prev=ang;
+   }
+   h=raw.map((v,i)=>{let sum=0,wt=0;for(let j=-5;j<=5;j++){const k=Math.max(0,Math.min(N,i+j)),w=6-Math.abs(j);sum+=raw[k]*w;wt+=w;}return sum/wt;});
+   headings.set(p,h);
+  }
+  const f=K.clamp(t)*(h.length-1),i=Math.min(h.length-2,Math.floor(f));
+  return K.mix(h[i],h[i+1],f-i);
+ }
+ function drive(u){
+  u=K.clamp(u);
+  // Smooth acceleration, steady cruising and smooth braking.
+  const a=.18,v=1/(1-a);
+  function ramp(x){return x/2-Math.sin(Math.PI*x)/(2*Math.PI);}
+  if(u<a)return v*a*ramp(u/a);
+  if(u>1-a)return 1-v*a*ramp((1-u)/a);
+  return v*(u-a/2);
+ }
+ const car='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5c1.2 0 2 .8 2.5 1.8l8.2 19.1c.8 1.9-1.1 3.5-2.8 2.5L16 22.2l-7.9 4.7c-1.7 1-3.6-.6-2.8-2.5L13.5 5.3c.5-1 1.3-1.8 2.5-1.8Z" fill="#fff"/></svg>';
+ return {smooth,heading,drive,car};
+})();
+
+</script>
+
 <div class="scroll-bar" id="scrollBar" aria-hidden="true"></div>
 
 <header class="hdr">
@@ -5319,7 +6147,7 @@ window.YK60=(function(){
  <div class="wrap">
   <div class="hero-top">
    <div class="yh-heading">
-    <h1>Продвижение на Яндекс Картах: <br><span class="hl">к вам строят маршрут</span></h1>
+    <h1><span class="v62-h1a">Продвижение на Яндекс Картах:</span> <span class="hl">к вам строят маршрут</span></h1>
    </div>
    <div class="hero-right">
     <p class="hero-lead">Клиенты сравнивают места рядом. Покажем ваш вход, услуги и цены, а фото и отзывы возьмём на себя.</p>
@@ -5329,13 +6157,14 @@ window.YK60=(function(){
     </div>
    </div>
 
-  <div class="hero-facts">
+  
+  </div>
+  <div class="map-stage" id="ykMapStage">
+   <div class="hero-facts">
     <span><b>72 часа</b><span>на запуск упаковки</span></span>
     <span><b>7/0</b><span>контроль отзывов и витрины</span></span>
     <span><b>С 2023 года</b><span>в маркетинге</span></span>
    </div>
-  </div>
-  <div class="map-stage" id="ykMapStage">
    <div class="yh-body">
     <div class="map-viewport" id="yhViewport">
      <div class="yh-slab" id="yhSlab">
@@ -5420,8 +6249,8 @@ window.YK60=(function(){
   <div class="k60-view k60-routing">
    <div class="v61-route-head"><div class="k60-view-title" id="k60RouteStatus">Маршрут</div><button type="button" id="v61RouteBack">К карточке</button></div>
    <div class="k60-endpoints">
-    <div><i class="k60-from"></i><span>Ваше местоположение</span></div>
-    <div><i class="k60-to"></i><span id="k60Destination">До входа с улицы</span></div>
+    <div><i class="k60-from"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg></i><span>Ваше местоположение</span></div>
+    <div><i class="k60-to"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></i><span id="k60Destination">До входа с улицы</span></div>
    </div>
    <div class="k60-options" role="group" aria-label="Варианты маршрута">
     <button type="button" class="k60-option is-active" id="k60Option0" aria-pressed="true"><b>10 мин</b><span>Пешком</span></button>
@@ -5491,7 +6320,7 @@ window.YK60=(function(){
 </svg>
 <div aria-hidden="true" class="ys-building ys-org">
 <div class="ys-org-photo">
-<img alt="" src="img/preview/beauty-studio.jpg"/>
+<img decoding="async" alt="" loading="lazy" data-v62-src="img/yandex-karty-v62-salon-interior.webp"/>
 <span>Пример карточки</span>
 </div>
 <div class="ys-org-body">
@@ -5533,20 +6362,21 @@ window.YK60=(function(){
 <!-- 2: photos -->
 <div aria-labelledby="ysTab2" class="show-pane ys-photos" data-pane="2" id="ysPane2" role="tabpanel">
 <div class="ys-photo-main">
-<img alt="Интерьер студии красоты" id="ysPhotoMain" src="img/preview/beauty-studio.jpg"/>
-<div class="ys-photo-caption"><span id="ysPhotoCount">01 / 03</span><h3 id="ysPhotoTitle">Так вас встречает студия</h3></div>
+<img decoding="async" alt="Интерьер студии красоты" id="ysPhotoMain" loading="lazy" data-v62-src="img/yandex-karty-v62-salon-interior.webp"/>
+
 </div>
 <div class="ys-news" id="ysNews">
 <div class="ys-news-top">Новость в карточке</div>
-<div class="ys-news-image"><img alt="" id="ysNewsImg" src="img/preview/brand-interior.jpg"/></div>
+<div class="ys-news-image"><img decoding="async" alt="" id="ysNewsImg" loading="lazy" data-v62-src="img/yandex-karty-v62-salon-reception.webp"/></div>
 <h3 id="ysNewsTitle">Загляните к нам на этой неделе</h3>
 <p id="ysNewsText">Показываем пространство и рассказываем, как проходит визит.</p>
 <span class="ys-example">Пример публикации</span>
 </div>
+<div class="ys-photo-caption"><span id="ysPhotoCount">01 / 03</span><h3 id="ysPhotoTitle">Так вас встречает студия</h3></div>
 <div aria-label="Выбор фотографии" class="ys-thumbs" role="group">
-<button aria-pressed="true" class="ys-thumb is-active" data-photo="0" type="button"><img alt="" src="img/preview/beauty-studio.jpg"/><span>Интерьер</span></button>
-<button aria-pressed="false" class="ys-thumb" data-photo="1" type="button"><img alt="" src="img/preview/coffee-raf.jpg"/><span>Предложение</span></button>
-<button aria-pressed="false" class="ys-thumb" data-photo="2" type="button"><img alt="" src="img/preview/brand-interior.jpg"/><span>Пространство</span></button>
+<button aria-pressed="true" class="ys-thumb is-active" data-photo="0" type="button"><img decoding="async" alt="" loading="lazy" data-v62-src="img/yandex-karty-v62-salon-interior.webp"/><span>Интерьер</span></button>
+<button aria-pressed="false" class="ys-thumb" data-photo="1" type="button"><img decoding="async" loading="lazy" alt="" data-v62-src="img/yandex-karty-v62-coffee.webp"/><span>Предложение</span></button>
+<button aria-pressed="false" class="ys-thumb" data-photo="2" type="button"><img decoding="async" loading="lazy" alt="" data-v62-src="img/yandex-karty-v62-salon-entrance.webp"/><span>Пространство</span></button>
 </div>
 </div>
 <!-- 3: reviews -->
@@ -5561,7 +6391,7 @@ window.YK60=(function(){
 <div class="ys-dialog v61-ydialog" id="ysDialog">
 <div class="v61-yreview-side">
 <div class="v61-ybrand"><span class="v61-yandex">Я</span><span>Яндекс Карты</span></div>
-<img alt="Пример интерьера салона красоты" loading="lazy" src="img/yandex-karty-v61-salon1.webp"/>
+<img decoding="async" alt="Пример интерьера салона красоты" loading="lazy" data-v62-src="img/yandex-karty-v62-salon-reception.webp"/>
 <h4>Салон красоты<br/> «Шёлковые локоны»</h4>
 <p>Салон красоты · Китай-город</p>
 <div class="v61-yside-rating"><b>4,9</b><div><span class="v61-stars">★★★★★</span><small>Рейтинг для примера</small></div></div>
@@ -5572,11 +6402,11 @@ window.YK60=(function(){
 <div class="ys-review v61-yreview">
 <div class="v61-yauthor"><span aria-hidden="true" class="v61-yavatar"><svg viewbox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-5 3.5-8 8-8s8 3 8 8"></path></svg></span><div><b id="ysRevAuthor">Посетитель</b><div class="v61-ystarline"><span aria-label="Оценка 5 из 5" id="ysRevStars">★★★★★</span><small>Пример отзыва</small></div></div></div>
 <p id="ysRevText">Нашла вас на карте рядом с офисом. По фото сразу поняла, где вход. Мастер сделала всё аккуратно и вовремя.</p>
-<div class="v61-yreview-photos"><img alt="Пример интерьера" loading="lazy" src="img/preview/beauty-studio.jpg"/><img alt="Пример рабочего места мастера" loading="lazy" src="img/yandex-karty-v61-salon2.webp"/></div>
+<div class="v61-yreview-photos"><img decoding="async" alt="Пример результата укладки" loading="lazy" data-v62-src="img/yandex-karty-v62-hair.webp"/><img decoding="async" alt="Пример рабочего места мастера" loading="lazy" data-v62-src="img/yandex-karty-v62-salon-detail.webp"/></div>
 <div aria-hidden="true" class="v61-yactions"><span><svg viewbox="0 0 24 24"><path d="M7 10v10H4V10h3Zm0 0 4-7c2 0 3 1 2 4l-1 3h6c1 0 2 1 2 2l-2 7c0 1-1 1-2 1H7"></path></svg>Полезно</span><span><svg viewbox="0 0 24 24"><path d="M21 11a8 8 0 0 1-8 8H7l-4 3V11a9 9 0 0 1 18 0Z"></path></svg>Комментировать</span></div>
 </div>
 <div class="ys-reply v61-yreply">
-<div class="ys-reply-head"><img alt="" loading="lazy" src="img/yandex-karty-v61-salon1.webp"/><div><b>Салон красоты «Шёлковые локоны»</b><small>Ответ организации</small></div></div>
+<div class="ys-reply-head"><img decoding="async" alt="" loading="lazy" data-v62-src="img/yandex-karty-v62-salon-reception.webp"/><div><b>Салон красоты «Шёлковые локоны»</b><small>Ответ организации</small></div></div>
 <p id="ysReplyText">Спасибо за подробный отзыв! Передали ваши слова мастеру. Будем рады видеть вас снова.</p>
 <span hidden="" id="ysReplyTone">Благодарим и приглашаем снова</span>
 </div>
@@ -5596,74 +6426,29 @@ window.YK60=(function(){
 <h2>Вы развиваете бизнес. <br/><span class="serif">Мы ведём ваши филиалы</span></h2>
 <p>Не хотите, чтобы после запуска карточку забросили? Команда KLIQ обновляет каждый филиал весь месяц. Цена известна заранее, а по пятницам вы получаете отчёт о сделанном.</p>
 </div>
-<div class="yt-scene" data-plan="1" id="ytScene"><div class="v61-tar-left"><div class="yt-maparea" id="ytMapArea">
-
-
-
-
-
-
-
-
-
-
-</div><div class="v61-tar-detail"><p class="yt-note" id="ytNote">Полная упаковка одной точки: рубрики, витрина услуг с ценами, регулярные фото и новости, ответы на отзывы и отчёт каждую пятницу.</p><a class="kbtn" href="#lead"><span aria-hidden="true" class="kbtn-fill"></span><span class="kbtn-txt"><span>Получить разбор карточки</span><span aria-hidden="true">Получить разбор карточки</span></span><span aria-hidden="true" class="kbtn-ico"><svg fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"></path></svg><svg fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a></div></div><div class="v61-tar-right"><div aria-hidden="true" class="v61-tar-labels"><div>Выберите тариф<br/>по числу филиалов</div><span>Для кого</span><span>Услуги и цены</span><span>Фото и новости</span><span>Отзывы</span><span>Отчётность</span></div><div aria-label="Выбор числа филиалов" class="tar-rail" role="tablist">
-<button aria-selected="true" class="tar-tab is-active" data-plan="1" role="tab" type="button"><span class="v61-tar-head"><span class="yt-tab-count">1</span><span class="yt-tab-copy"><span class="yt-tab-name">Один филиал</span><span class="yt-tab-price">24 400 ₽ <small>в месяц</small></span></span><span aria-hidden="true" class="yt-tab-arrow">↗</span></span><span class="v61-tar-row"><small>Для кого</small><span>Для бизнеса с одним адресом</span></span><span class="v61-tar-row"><small>Услуги и цены</small><span>Витрина услуг с ценами</span></span><span class="v61-tar-row"><small>Фото и новости</small><span>Фото и новости одной точки</span></span><span class="v61-tar-row"><small>Отзывы</small><span>Ответы на отзывы вашей компании</span></span><span class="v61-tar-row"><small>Отчётность</small><span>Отчёт по одной точке каждую пятницу</span></span></button>
-<button aria-selected="false" class="tar-tab" data-plan="2" role="tab" tabindex="-1" type="button"><span class="v61-tar-head"><span class="yt-tab-count">2</span><span class="yt-tab-copy"><span class="yt-tab-name">Два филиала</span><span class="yt-tab-price">29 600 ₽ <small>в месяц</small></span></span><span aria-hidden="true" class="yt-tab-arrow">↗</span></span><span class="v61-tar-row"><small>Для кого</small><span>Для двух адресов одного бизнеса</span></span><span class="v61-tar-row"><small>Услуги и цены</small><span>Синхронный прайс двух филиалов</span></span><span class="v61-tar-row"><small>Фото и новости</small><span>Фото и новости по обоим адресам</span></span><span class="v61-tar-row"><small>Отзывы</small><span>Ответы клиентам двух филиалов</span></span><span class="v61-tar-row"><small>Отчётность</small><span>Сводный отчёт по двум филиалам</span></span></button>
-<button aria-selected="false" class="tar-tab" data-plan="3" role="tab" tabindex="-1" type="button"><span class="v61-tar-head"><span class="yt-tab-count">3+</span><span class="yt-tab-copy"><span class="yt-tab-name">Сеть филиалов</span><span class="yt-tab-price">39 200 ₽ <small>в месяц</small></span></span><span aria-hidden="true" class="yt-tab-arrow">↗</span></span><span class="v61-tar-row"><small>Для кого</small><span>Для сети от трёх адресов</span></span><span class="v61-tar-row"><small>Услуги и цены</small><span>Единый стандарт витрины всей сети</span></span><span class="v61-tar-row"><small>Фото и новости</small><span>Обновления фото и новостей всей сети</span></span><span class="v61-tar-row"><small>Отзывы</small><span>Контроль репутации по всем точкам</span></span><span class="v61-tar-row"><small>Отчётность</small><span>Сводка по всем точкам и общий план роста</span></span></button>
-</div></div><div aria-hidden="true" class="v61-legacy" hidden="hidden"><div aria-hidden="true" class="yt-map" id="ytMap"></div><svg aria-hidden="true" class="yt-routes" id="ytRoutes">
-<path id="ytRouteHalo"></path>
-<path id="ytRoute"></path>
-<path id="ytRouteFlow"></path>
-</svg><div aria-hidden="true" class="yt-anchors" id="ytAnchors"><span></span><span></span><span></span></div><div aria-hidden="true" class="yt-courier" id="ytCourier"><svg viewbox="0 0 24 24"><path d="m4 11 16-7-7 16-2-7-7-2Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"></path></svg><b>Команда KLIQ</b></div><button aria-label="Первый филиал: показать следующую работу команды" class="yt-branch" data-branch="0" type="button">
-<span class="yt-card">
-<span class="yt-card-photo"><img alt="" src="img/preview/beauty-studio.jpg"/><span class="yt-card-num">1</span></span>
-<span class="yt-card-copy">
-<span class="yt-card-place">Первый филиал</span>
-<b class="yt-card-title">Вход и график работы</b>
-<span class="yt-card-detail">Отмечаем вход, парковку и часы работы</span>
-<span class="yt-card-status"><span class="yt-check">✓</span><span class="yt-status-text">Команда KLIQ ведёт карточку</span></span>
-</span>
-</span>
-</button><button aria-label="Второй филиал: показать следующую работу команды" class="yt-branch" data-branch="1" type="button">
-<span class="yt-card">
-<span class="yt-card-photo"><img alt="" src="img/preview/beauty-studio.jpg"/><span class="yt-card-num">2</span></span>
-<span class="yt-card-copy">
-<span class="yt-card-place">Второй филиал</span>
-<b class="yt-card-title">Вход и график работы</b>
-<span class="yt-card-detail">Отмечаем вход, парковку и часы работы</span>
-<span class="yt-card-status"><span class="yt-check">✓</span><span class="yt-status-text">Команда KLIQ ведёт карточку</span></span>
-</span>
-</span>
-</button><button aria-label="Третий филиал и другие: показать следующую работу команды" class="yt-branch" data-branch="2" type="button">
-<span class="yt-card">
-<span class="yt-card-photo"><img alt="" src="assets/v8-social-case.webp"/><span class="yt-card-num">3+</span></span>
-<span class="yt-card-copy">
-<span class="yt-card-place">Третий филиал и другие</span>
-<b class="yt-card-title">Вход и график работы</b>
-<span class="yt-card-detail">Отмечаем вход, парковку и часы работы</span>
-<span class="yt-card-status"><span class="yt-check">✓</span><span class="yt-status-text">Команда KLIQ ведёт карточку</span></span>
-</span>
-</span>
-</button><div class="yt-report" id="ytReport">
-<div class="yt-report-day">Пятница</div>
-<div class="yt-report-sub">Отчёт для вас</div>
-<div class="yt-report-list">
-<div><span>01</span><b>Вход и график</b></div>
-<div><span>02</span><b>Услуги и цены</b></div>
-<div><span>03</span><b>Фото и новости</b></div>
-<div><span>04</span><b>Отзывы клиентов</b></div>
-</div>
-<p>Что сделали и что планируем на следующую неделю.</p>
-</div><span class="yt-credit">Пример ведения · © Яндекс</span><div class="yt-current" id="ytCurrent">
-<h3 id="ytWorkTitle">Начинаем с точных данных</h3>
-<p id="ytWorkText">За 72 часа запускаем упаковку: заполняем рубрики, отмечаем вход и указываем график работы.</p>
-</div><div aria-label="Работа команды с карточками" class="yt-work" role="group">
-<button aria-pressed="true" class="yt-step is-active" data-work="0" type="button"><span>01</span><b>Данные и вход</b><i></i></button>
-<button aria-pressed="false" class="yt-step" data-work="1" type="button"><span>02</span><b>Услуги и цены</b><i></i></button>
-<button aria-pressed="false" class="yt-step" data-work="2" type="button"><span>03</span><b>Фото и новости</b><i></i></button>
-<button aria-pressed="false" class="yt-step" data-work="3" type="button"><span>04</span><b>Отзывы и отчёт</b><i></i></button>
-</div></div></div>
+<div class="v62-tar-mobile" role="group" aria-label="Выбор числа филиалов"><button type="button" data-v62-plan="1" aria-pressed="true"><b>1</b><span>Один филиал</span></button><button type="button" data-v62-plan="2" aria-pressed="false"><b>2</b><span>Два филиала</span></button><button type="button" data-v62-plan="3" aria-pressed="false"><b>3+</b><span>Сеть филиалов</span></button></div>
+<div class="yt-scene v62-tars" data-plan="1" id="ytScene"><article class="v62-tar v62-tar-1 is-active" data-plan="1" aria-selected="true">
+ <div class="v62-tar-top"><span class="v62-tar-count">1</span><div><span class="v62-tar-name">Один филиал</span><h3>Для бизнеса с одним адресом</h3></div></div>
+ <div class="v62-tar-photos"><div class="v62-tar-photo"><img data-v62-src="img/yandex-karty-v62-salon-interior.webp" alt="" loading="lazy" decoding="async"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Ваш адрес</span></div></div>
+ <div class="v62-tar-price"><b>24 400 ₽</b><span>в месяц</span></div>
+ <p class="v62-tar-desc">Когда у вас одна точка и вы хотите, чтобы её карточку регулярно обновляли.</p>
+ <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Витрина услуг с ценами</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Фото и новости одной точки</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Ответы на отзывы вашей компании</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Отчёт по одной точке каждую пятницу</span></li></ul>
+ <a class="v62-tar-cta" href="#lead"><span>Получить разбор карточки</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</article><article class="v62-tar v62-tar-2" data-plan="2" aria-selected="false">
+ <div class="v62-tar-top"><span class="v62-tar-count">2</span><div><span class="v62-tar-name">Два филиала</span><h3>Для двух адресов одного бизнеса</h3></div></div>
+ <div class="v62-tar-photos"><div class="v62-tar-photo"><img data-v62-src="img/yandex-karty-v62-salon-entrance.webp" alt="" loading="lazy" decoding="async"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Первый адрес</span></div><div class="v62-tar-photo"><img data-v62-src="img/yandex-karty-v62-cafe-interior.webp" alt="" loading="lazy" decoding="async"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Второй адрес</span></div></div>
+ <div class="v62-tar-price"><b>29 600 ₽</b><span>в месяц</span></div>
+ <p class="v62-tar-desc">Когда у вас две точки и клиентам нужны актуальные данные по каждому адресу.</p>
+ <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Синхронный прайс двух филиалов</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Фото и новости по обоим адресам</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Ответы клиентам двух филиалов</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Сводный отчёт по двум филиалам</span></li></ul>
+ <a class="v62-tar-cta" href="#lead"><span>Получить разбор карточки</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</article><article class="v62-tar v62-tar-3" data-plan="3" aria-selected="false">
+ <div class="v62-tar-top"><span class="v62-tar-count">3+</span><div><span class="v62-tar-name">Сеть филиалов</span><h3>Для сети от трёх адресов</h3></div></div>
+ <div class="v62-tar-photos"><div class="v62-tar-photo"><img data-v62-src="img/yandex-karty-v62-coffee.webp" alt="" loading="lazy" decoding="async"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Филиал 1</span></div><div class="v62-tar-photo"><img data-v62-src="img/yandex-karty-v62-salon-reception.webp" alt="" loading="lazy" decoding="async"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Филиал 2</span></div><div class="v62-tar-photo"><img data-v62-src="img/yandex-karty-v62-hair.webp" alt="" loading="lazy" decoding="async"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Филиал 3+</span></div></div>
+ <div class="v62-tar-price"><b>39 200 ₽</b><span>в месяц</span></div>
+ <p class="v62-tar-desc">Когда у вас несколько точек и важно, чтобы все карточки выглядели как один бренд.</p>
+ <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Единый стандарт витрины всей сети</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Обновления фото и новостей всей сети</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Контроль репутации по всем точкам</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Сводка по всем точкам и общий план роста</span></li></ul>
+ <a class="v62-tar-cta" href="#lead"><span>Получить разбор карточки</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</article></div>
 </div>
 </section>
 
@@ -5684,7 +6469,7 @@ window.YK60=(function(){
 <div class="ym59-needs" aria-label="Что понадобится для начала"><span data-n="01">Ответьте на бриф</span><span data-n="02">Пришлите материалы</span><span data-n="03">Расскажите о целях</span></div>
 </div>
 <div class="ym-launch-map">
-<img alt="" class="ym-map-img" loading="lazy" src="img/yandex-karty-launch-fragment-v59.webp"/>
+<img alt="" class="ym-map-img" loading="lazy" data-unused-map="1"/>
 <svg aria-hidden="true" class="ym-launch-route" preserveaspectratio="none" viewbox="0 0 1000 300">
 <path d="M150 210 C250 210 230 90 490 100 S740 180 850 75" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="17" vector-effect="non-scaling-stroke"></path>
 <path class="yr-draw" d="M150 210 C250 210 230 90 490 100 S740 180 850 75" fill="none" pathlength="1" stroke="#0047FF" stroke-linecap="round" stroke-width="8" vector-effect="non-scaling-stroke"></path>
@@ -5759,7 +6544,7 @@ window.YK60=(function(){
 <div class="yc-lane-copy"><span class="yc-label">Самостоятельно или разовая настройка</span><h3>Клиент ищет вход и теряет терпение</h3><p>Метка стоит в центре здания. Приходится звонить и объяснять каждому, как дойти.</p></div>
 <div class="yc-visual">
 <div class="ycm ycm-bad">
-<img alt="" class="ycm-map" loading="lazy" src="img/yandex-karty-entry-fragment-v59.webp"/>
+<img alt="" class="ycm-map" loading="lazy" data-unused-map="1"/>
 <div class="ycm-unknown">?</div>
 <div class="ycm-org">
 <div class="ycm-org-copy"><small>Пример карточки · © Яндекс</small><b>Салон «Шёлковые локоны»</b><span>Вход не указан</span></div>
@@ -5771,7 +6556,7 @@ window.YK60=(function(){
 <div class="yc-lane-copy"><span class="yc-label">Команда KLIQ · постоянное ведение</span><h3>Клиент приходит прямо к вашей двери</h3><p>Указываем вход, парковку и праздничный график, чтобы гостю не пришлось искать вас во дворах.</p></div>
 <div class="yc-visual">
 <div class="ycm ycm-good">
-<img alt="" class="ycm-map" loading="lazy" src="img/yandex-karty-entry-fragment-v59.webp"/>
+<img alt="" class="ycm-map" loading="lazy" data-unused-map="1"/>
 <svg aria-hidden="true" class="ycm-route" preserveaspectratio="none" viewbox="0 0 500 360">
 <path d="M35 140 C110 140 105 80 190 85 S310 125 365 105" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="15" vector-effect="non-scaling-stroke"></path>
 <path class="yr-draw" d="M35 140 C110 140 105 80 190 85 S310 125 365 105" fill="none" pathlength="1" stroke="#0047FF" stroke-linecap="round" stroke-width="7" vector-effect="non-scaling-stroke"></path>
@@ -5783,7 +6568,7 @@ window.YK60=(function(){
 </svg>
 <div class="ycm-pin"><svg aria-hidden="true" viewbox="0 0 48 60"><path d="M24 57C18 46 3 35 3 22a21 21 0 0 1 42 0c0 13-15 24-21 35z" fill="#FF4D00" stroke="#fff" stroke-width="3"></path><circle cx="24" cy="22" fill="#fff" r="7"></circle></svg></div>
 <div class="ycm-org">
-<img alt="" loading="lazy" src="img/preview/beauty-studio.jpg"/>
+<img decoding="async" alt="" loading="lazy" data-v62-src="img/preview/beauty-studio.jpg"/>
 <div class="ycm-org-copy"><small>Пример карточки · © Яндекс</small><b>Салон «Шёлковые локоны»</b><span>Вход с главной улицы, первый этаж</span><div class="ycm-action">Маршрут до входа <svg aria-hidden="true" viewbox="0 0 24 24"><path d="m4 11 16-7-7 16-2-7-7-2z" fill="currentColor"></path></svg></div></div>
 </div>
 </div>
@@ -5807,11 +6592,11 @@ window.YK60=(function(){
 </div></div><div aria-labelledby="yc-tab-2" class="yc-panel yc-s2" id="yc-panel-2" role="tabpanel" tabindex="0">
 <div class="yc-lane yc-old">
 <div class="yc-lane-copy"><span class="yc-label">Самостоятельно или разовая настройка</span><h3>Карточка перестаёт отражать ваш бизнес</h3><p>Случайные снимки и старые новости не передают атмосферу, которую вы создаёте для гостей.</p></div>
-<div class="yc-visual"><div class="yc-photos bad"><img alt="" loading="lazy" src="img/preview/brand-interior.jpg"/><span>Последняя новость полгода назад</span></div></div>
+<div class="yc-visual"><div class="yc-photos bad"><img decoding="async" alt="" loading="lazy" data-v62-src="img/preview/brand-interior.jpg"/><span>Последняя новость полгода назад</span></div></div>
 </div>
 <div class="yc-lane yc-new">
 <div class="yc-lane-copy"><span class="yc-label">Команда KLIQ · постоянное ведение</span><h3>Ваше место хочется посетить</h3><p>Регулярно обновляем фотографии, новости и предложения. Карточка выглядит так же заботливо, как ваш бизнес.</p></div>
-<div class="yc-visual"><div class="yc-photos good"><img alt="" loading="lazy" src="img/preview/beauty-studio.jpg"/><img alt="" loading="lazy" src="assets/v8-social-case.webp"/><span>Свежие фото и новости</span></div></div>
+<div class="yc-visual"><div class="yc-photos good"><img decoding="async" alt="" loading="lazy" data-v62-src="img/preview/beauty-studio.jpg"/><img decoding="async" alt="" loading="lazy" data-v62-src="assets/v8-social-case.webp"/><span>Свежие фото и новости</span></div></div>
 </div></div><div aria-labelledby="yc-tab-3" class="yc-panel yc-s3" id="yc-panel-3" role="tabpanel" tabindex="0">
 <div class="yc-lane yc-old">
 <div class="yc-lane-copy"><span class="yc-label">Самостоятельно или разовая настройка</span><h3>Сложный отзыв остаётся без ответа</h3><p>У владельца нет времени следить за комментариями, а будущие клиенты читают их и делают выводы.</p></div>
@@ -5834,10 +6619,10 @@ window.YK60=(function(){
 
   <!-- 6. FAQ: 1-SCREEN SWISS EDITORIAL -->
   <section id="faq"><div class="wrap yf-layout" data-group="yf">
-<div class="yf-stage"><div class="yf-panel yf-blue yf-s0 is-active" id="yf-panel-0" role="tabpanel" aria-labelledby="yf-tab-0" tabindex="0"><div class="yf-art">
+<div class="yf-stage"><div class="yf-panel yf-blue yf-s0" id="yf-panel-0" role="tabpanel" aria-labelledby="yf-tab-0" tabindex="0"><div class="yf-art">
 <div class="fa fa-search"><div class="fa-searchbar"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><span>Куда сходить рядом</span></div>
 <div class="fa-search-result"><div class="fa-mapline"><div class="yf59-camera">
-<img src="img/yandex-karty-entry-fragment-v59.webp" alt="" loading="lazy" decoding="async"/>
+<img data-unused-map="1" alt="" loading="lazy" decoding="async"/>
 <svg viewBox="0 0 700 420" preserveAspectRatio="none" aria-hidden="true">
 <path d="M168 256 C168 230 235 235 300 215 S380 190 455 190 S510 185 525 185" fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round"/>
 <path class="yf59-route" d="M168 256 C168 230 235 235 300 215 S380 190 455 190 S510 185 525 185" fill="none" stroke="#0047FF" stroke-width="9" stroke-linecap="round" pathLength="1"/>
@@ -5854,11 +6639,11 @@ window.YK60=(function(){
 <div class="fa fa-honest"><div class="fa-honest-left"><span class="serif">Яндекс</span><b>Определяет<br>порядок выдачи</b><div class="fa-rank"><i></i><i></i><i></i></div></div><div class="fa-honest-right"><span class="serif">KLIQ</span><div>✓ Объём работ</div><div>✓ Сроки</div><div>✓ Отчёт по пятницам</div></div></div></div><div class="yf-answer"><h3>Можно ли гарантировать первое место в Яндекс Картах?</h3><p>Нет: порядок выдачи определяет Яндекс, и он зависит в том числе от запроса и местоположения человека. Мы отвечаем за согласованный объём работ, сроки и отчёты каждую пятницу. Рост маршрутов и обращений считаем целью работы.</p></div></div><div class="yf-panel yf-blue yf-s5" id="yf-panel-5" role="tabpanel" aria-labelledby="yf-tab-5" tabindex="0"><div class="yf-art">
 <div class="fa fa-brief"><div class="fa-voice"><span>Расскажите голосом</span><div class="fa-wave"><i style="--h:24%;--i:0"></i><i style="--h:42%;--i:1"></i><i style="--h:65%;--i:2"></i><i style="--h:36%;--i:3"></i><i style="--h:80%;--i:4"></i><i style="--h:95%;--i:5"></i><i style="--h:55%;--i:6"></i><i style="--h:72%;--i:7"></i><i style="--h:40%;--i:8"></i><i style="--h:88%;--i:9"></i><i style="--h:60%;--i:10"></i><i style="--h:30%;--i:11"></i><i style="--h:68%;--i:12"></i><i style="--h:46%;--i:13"></i><i style="--h:22%;--i:14"></i><i style="--h:38%;--i:15"></i></div></div><div class="fa-or serif">или</div><div class="fa-written"><span>Напишите текстом</span><p>Вот наши услуги, фотографии и цели на ближайшие месяцы.</p></div><div class="fa-attachments"><span>Материалы</span><span>Брендбук</span><span>Цели</span></div></div></div><div class="yf-answer"><h3>Сколько времени мне придётся уделять продвижению?</h3><p>В начале ответьте на бриф голосом или текстом, пришлите материалы и расскажите о целях. Если удобнее обсудить задачи лично, проведём созвон с основателем. Дальше основную работу ведёт команда, а вы получаете отчёт по пятницам.</p></div></div><div class="yf-panel yf-orange yf-s6" id="yf-panel-6" role="tabpanel" aria-labelledby="yf-tab-6" tabindex="0"><div class="yf-art">
 <div class="fa fa-calendar"><div class="fa-cal-head"><b class="serif">Праздничные дни</b><span>Пример: открытие и закрытие</span></div><div class="fa-cal-grid"><div class=""><span>Пн</span><b>10:00<br>20:00</b></div><div class=""><span>Вт</span><b>10:00<br>20:00</b></div><div class="fa-cal-special"><span>Ср</span><b>12:00<br>18:00</b></div><div class="fa-cal-special"><span>Чт</span><b>12:00<br>18:00</b></div><div class=""><span>Пт</span><b>10:00<br>20:00</b></div><div class=""><span>Сб</span><b>10:00<br>20:00</b></div></div><div class="fa-cal-note"><b>График обновлён</b><span>Клиенты видят актуальные часы работы</span></div></div></div><div class="yf-answer"><h3>Кто будет обновлять график работы в праздники?</h3><p>Сообщите нам об изменениях, и мы обновим график в карточке. Команда работает 7/0, поэтому выходные и праздничные дни тоже остаются под контролем. Это помогает клиентам не приехать к закрытой двери.</p></div></div><div class="yf-panel yf-cream yf-s7" id="yf-panel-7" role="tabpanel" aria-labelledby="yf-tab-7" tabindex="0"><div class="yf-art">
-<div class="fa fa-branches"><img class="yf59-branch-map" src="img/yandex-karty-launch-fragment-v59.webp" alt="" loading="lazy" decoding="async"/><svg viewBox="0 0 700 330" preserveAspectRatio="none" aria-hidden="true"><path d="M126 190C210 190 210 100 350 100S490 175 574 175" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round"/><path class="yf59-route" pathLength="1" d="M126 190C210 190 210 100 350 100S490 175 574 175" fill="none" stroke="#0047FF" stroke-width="7" stroke-linecap="round"/></svg><small class="yf59-credit">© Яндекс</small><div class="fa-branch fb1"><b>1</b><span>Первый филиал</span></div><div class="fa-branch fb2"><b>2</b><span>Второй филиал</span></div><div class="fa-branch fb3"><b>3</b><span>Третий филиал</span></div><div class="fa-branch-caption serif">У каждого свой адрес.<br>У всех единый подход.</div></div></div><div class="yf-answer"><h3>Можно ли продвигать сразу несколько филиалов?</h3><p>Да. Для каждого филиала указываем свой адрес, вход, график и особенности услуг. Оформление поддерживаем в едином стиле, а по пятницам присылаем сводный отчёт. Выберите число филиалов в блоке тарифов выше.</p></div></div><div class="yf-panel yf-blue yf-s8" id="yf-panel-8" role="tabpanel" aria-labelledby="yf-tab-8" tabindex="0"><div class="yf-art">
+<div class="fa fa-branches"><img class="yf59-branch-map" data-unused-map="1" alt="" loading="lazy" decoding="async"/><svg viewBox="0 0 700 330" preserveAspectRatio="none" aria-hidden="true"><path d="M126 190C210 190 210 100 350 100S490 175 574 175" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round"/><path class="yf59-route" pathLength="1" d="M126 190C210 190 210 100 350 100S490 175 574 175" fill="none" stroke="#0047FF" stroke-width="7" stroke-linecap="round"/></svg><small class="yf59-credit">© Яндекс</small><div class="fa-branch fb1"><b>1</b><span>Первый филиал</span></div><div class="fa-branch fb2"><b>2</b><span>Второй филиал</span></div><div class="fa-branch fb3"><b>3</b><span>Третий филиал</span></div><div class="fa-branch-caption serif">У каждого свой адрес.<br>У всех единый подход.</div></div></div><div class="yf-answer"><h3>Можно ли продвигать сразу несколько филиалов?</h3><p>Да. Для каждого филиала указываем свой адрес, вход, график и особенности услуг. Оформление поддерживаем в едином стиле, а по пятницам присылаем сводный отчёт. Выберите число филиалов в блоке тарифов выше.</p></div></div><div class="yf-panel yf-blue yf-s8" id="yf-panel-8" role="tabpanel" aria-labelledby="yf-tab-8" tabindex="0"><div class="yf-art">
 <div class="fa fa-audit"><div class="fa-audit-num"><b>24</b><span class="serif">часа</span></div><div class="fa-audit-sheet"><span>Письменный разбор</span><div><b>01</b><p>Что уже хорошо</p></div><div><b>02</b><p>Что мешает выбору</p></div><div><b>03</b><p>С чего начать изменения</p></div></div></div></div><div class="yf-answer"><h3>Что я получу на бесплатном разборе карточки?</h3><p>Пришлите ссылку на карточку, сайт или соцсети. За 24 часа письменно разберём, что мешает клиенту выбрать вас, и предложим план первых изменений. Вы сможете спокойно изучить его и решить, хотите ли продолжить работу с нами.</p></div></div></div>
 <div class="yf-side"><h2 class="yr-title">Спокойно о главном.<br><span class="serif">Отвечаем до начала работы</span></h2>
 <p class="yf-intro">Передать продвижение другой команде бывает волнительно. Вот что важно знать о безопасности, расходах и вашем участии.</p>
-<div class="yf-nav" role="tablist" aria-label="Вопросы о продвижении на Яндекс Картах"><button type="button" class="yf-tab is-active" id="yf-tab-0" role="tab" aria-selected="true" aria-controls="yf-panel-0" tabindex="0" data-yf="0"><span class="yf-num">01</span><span class="yf-full">Как продвигать свою компанию на Яндекс Картах?</span><span class="yf-short">С чего начать</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="yf-tab" id="yf-tab-1" role="tab" aria-selected="false" aria-controls="yf-panel-1" tabindex="-1" data-yf="1"><span class="yf-num">02</span><span class="yf-full">Нужно ли передавать пароль от Яндекс Бизнеса?</span><span class="yf-short">Доступ</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="yf-tab" id="yf-tab-2" role="tab" aria-selected="false" aria-controls="yf-panel-2" tabindex="-1" data-yf="2"><span class="yf-num">03</span><span class="yf-full">Что делать, если на Яндекс Картах уже есть плохие отзывы?</span><span class="yf-short">Отзывы</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="yf-tab" id="yf-tab-3" role="tab" aria-selected="false" aria-controls="yf-panel-3" tabindex="-1" data-yf="3"><span class="yf-num">04</span><span class="yf-full">Можно ли продвигаться на Картах без платной рекламы?</span><span class="yf-short">Без рекламы</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="yf-tab" id="yf-tab-4" role="tab" aria-selected="false" aria-controls="yf-panel-4" tabindex="-1" data-yf="4"><span class="yf-num">05</span><span class="yf-full">Можно ли гарантировать первое место в Яндекс Картах?</span><span class="yf-short">Гарантии</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="yf-tab" id="yf-tab-5" role="tab" aria-selected="false" aria-controls="yf-panel-5" tabindex="-1" data-yf="5"><span class="yf-num">06</span><span class="yf-full">Сколько времени мне придётся уделять продвижению?</span><span class="yf-short">Ваше время</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="yf-tab" id="yf-tab-6" role="tab" aria-selected="false" aria-controls="yf-panel-6" tabindex="-1" data-yf="6"><span class="yf-num">07</span><span class="yf-full">Кто будет обновлять график работы в праздники?</span><span class="yf-short">Праздники</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="yf-tab" id="yf-tab-7" role="tab" aria-selected="false" aria-controls="yf-panel-7" tabindex="-1" data-yf="7"><span class="yf-num">08</span><span class="yf-full">Можно ли продвигать сразу несколько филиалов?</span><span class="yf-short">Филиалы</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="yf-tab" id="yf-tab-8" role="tab" aria-selected="false" aria-controls="yf-panel-8" tabindex="-1" data-yf="8"><span class="yf-num">09</span><span class="yf-full">Что я получу на бесплатном разборе карточки?</span><span class="yf-short">Разбор</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div></div>
+<div class="yf-nav" role="tablist" aria-label="Вопросы о продвижении на Яндекс Картах"><button type="button" class="yf-tab" id="yf-tab-0" role="tab" aria-selected="false" aria-controls="yf-panel-0" tabindex="0" data-yf="0"><span class="yf-num">01</span><span class="yf-full">Как продвигать свою компанию на Яндекс Картах?</span><span class="yf-short">С чего начать</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="yf-tab" id="yf-tab-1" role="tab" aria-selected="false" aria-controls="yf-panel-1" tabindex="-1" data-yf="1"><span class="yf-num">02</span><span class="yf-full">Нужно ли передавать пароль от Яндекс Бизнеса?</span><span class="yf-short">Доступ</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="yf-tab" id="yf-tab-2" role="tab" aria-selected="false" aria-controls="yf-panel-2" tabindex="-1" data-yf="2"><span class="yf-num">03</span><span class="yf-full">Что делать, если на Яндекс Картах уже есть плохие отзывы?</span><span class="yf-short">Отзывы</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="yf-tab" id="yf-tab-3" role="tab" aria-selected="false" aria-controls="yf-panel-3" tabindex="-1" data-yf="3"><span class="yf-num">04</span><span class="yf-full">Можно ли продвигаться на Картах без платной рекламы?</span><span class="yf-short">Без рекламы</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="yf-tab" id="yf-tab-4" role="tab" aria-selected="false" aria-controls="yf-panel-4" tabindex="-1" data-yf="4"><span class="yf-num">05</span><span class="yf-full">Можно ли гарантировать первое место в Яндекс Картах?</span><span class="yf-short">Гарантии</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="yf-tab" id="yf-tab-5" role="tab" aria-selected="false" aria-controls="yf-panel-5" tabindex="-1" data-yf="5"><span class="yf-num">06</span><span class="yf-full">Сколько времени мне придётся уделять продвижению?</span><span class="yf-short">Ваше время</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="yf-tab" id="yf-tab-6" role="tab" aria-selected="false" aria-controls="yf-panel-6" tabindex="-1" data-yf="6"><span class="yf-num">07</span><span class="yf-full">Кто будет обновлять график работы в праздники?</span><span class="yf-short">Праздники</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="yf-tab" id="yf-tab-7" role="tab" aria-selected="false" aria-controls="yf-panel-7" tabindex="-1" data-yf="7"><span class="yf-num">08</span><span class="yf-full">Можно ли продвигать сразу несколько филиалов?</span><span class="yf-short">Филиалы</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="yf-tab" id="yf-tab-8" role="tab" aria-selected="false" aria-controls="yf-panel-8" tabindex="-1" data-yf="8"><span class="yf-num">09</span><span class="yf-full">Что я получу на бесплатном разборе карточки?</span><span class="yf-short">Разбор</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div></div>
 </div></section>
 
   <!-- 7. FINAL LEAD: UNIQUE ROUTE PASS FOR YANDEX MAPS -->
@@ -5867,7 +6652,7 @@ window.YK60=(function(){
 <div class="yl-stage" id="ylStage">
 <div aria-hidden="true" class="yl-scene yl59-scene">
 <div class="yl59-camera">
-<img alt="" class="yl59-map" decoding="async" loading="lazy" src="img/yandex-karty-launch-fragment-v59.webp"/>
+<img alt="" class="yl59-map" decoding="async" loading="lazy" data-unused-map="1"/>
 <svg aria-hidden="true" class="yl59-routes" preserveaspectratio="none" viewbox="0 0 1000 900"><g class="yl59-r yl59-r0"><path class="yl59-halo" d="M 40 760 C 180 760, 190 560, 330 560 S 440 350, 570 350"></path><path class="yl59-line" d="M 40 760 C 180 760, 190 560, 330 560 S 440 350, 570 350" pathlength="1"></path><path class="yl59-flow" d="M 40 760 C 180 760, 190 560, 330 560 S 440 350, 570 350" pathlength="1"></path></g><g class="yl59-r yl59-r1"><path class="yl59-halo" d="M 960 80 C 850 80, 850 210, 750 210 S 650 350, 570 350"></path><path class="yl59-line" d="M 960 80 C 850 80, 850 210, 750 210 S 650 350, 570 350" pathlength="1"></path><path class="yl59-flow" d="M 960 80 C 850 80, 850 210, 750 210 S 650 350, 570 350" pathlength="1"></path></g><g class="yl59-r yl59-r2"><path class="yl59-halo" d="M 900 900 C 900 720, 700 740, 700 570 S 570 470, 570 350"></path><path class="yl59-line" d="M 900 900 C 900 720, 700 740, 700 570 S 570 470, 570 350" pathlength="1"></path><path class="yl59-flow" d="M 900 900 C 900 720, 700 740, 700 570 S 570 470, 570 350" pathlength="1"></path></g></svg>
 <span class="yl59-origin" style="left:4%;top:84.44%"></span>
 <span class="yl59-origin" style="left:96%;top:8.89%"></span>
@@ -5883,15 +6668,15 @@ window.YK60=(function(){
 <div class="yl-trust"><span>Бесплатно</span><span>Письменно</span><span>Решение остаётся за вами</span></div><p class="yl59-owner-inline">За разбор и дальнейшую работу лично отвечает основатель KLIQ. Если понадобится, проведём созвон.</p></div>
 <div aria-hidden="false" class="yl59-time"><b>24</b><span class="serif">часа<br/>на письменный разбор</span></div></div>
 <div aria-label="Выберите мессенджер для бесплатного разбора" class="yl-contacts"><a class="yl-contact" data-contact="0" href="https://t.me/USERNAME?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%20%D0%BA%D0%B0%D1%80%D1%82%D0%BE%D1%87%D0%BA%D0%B8%20%D0%B2%20%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81%20%D0%9A%D0%B0%D1%80%D1%82%D0%B0%D1%85.%20%D0%9A%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D1%8F%3A%20" rel="noopener" style="--brand:#2AABEE" target="_blank">
-<span class="yl-logo"><img alt="" src="assets/lead-glyphs/telegram-color.svg"/><img alt="" class="yl-logo-white" src="assets/lead-glyphs/telegram-white.svg"/></span>
+<span class="yl-logo"><img decoding="async" loading="lazy" alt="" data-v62-src="assets/lead-glyphs/telegram-color.svg"/><img decoding="async" loading="lazy" alt="" class="yl-logo-white" data-v62-src="assets/lead-glyphs/telegram-white.svg"/></span>
 <span class="yl-contact-copy"><b>Telegram</b><small>Отправить ссылку на карточку</small></span>
 <span aria-hidden="true" class="yl-arrow"><svg viewbox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11" fill="none" stroke="currentColor" stroke-width="2.2"></path></svg></span>
 </a><a class="yl-contact" data-contact="1" href="https://vk.me/GROUP" rel="noopener" style="--brand:#0077FF" target="_blank">
-<span class="yl-logo"><img alt="" src="assets/lead-glyphs/vk-color.svg"/><img alt="" class="yl-logo-white" src="assets/lead-glyphs/vk-white.svg"/></span>
+<span class="yl-logo"><img decoding="async" loading="lazy" alt="" data-v62-src="assets/lead-glyphs/vk-color.svg"/><img decoding="async" loading="lazy" alt="" class="yl-logo-white" data-v62-src="assets/lead-glyphs/vk-white.svg"/></span>
 <span class="yl-contact-copy"><b>ВКонтакте</b><small>Написать сообществу KLIQ</small></span>
 <span aria-hidden="true" class="yl-arrow"><svg viewbox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11" fill="none" stroke="currentColor" stroke-width="2.2"></path></svg></span>
 </a><a class="yl-contact" data-contact="2" href="#lead" id="maxLeadLink" style="--brand:#0092FC">
-<span class="yl-logo"><img alt="" src="assets/lead-glyphs/max-color.png"/><img alt="" class="yl-logo-white" src="assets/lead-glyphs/max-white.png"/></span>
+<span class="yl-logo"><img decoding="async" loading="lazy" alt="" data-v62-src="assets/lead-glyphs/max-color.png"/><img decoding="async" loading="lazy" alt="" class="yl-logo-white" data-v62-src="assets/lead-glyphs/max-white.png"/></span>
 <span class="yl-contact-copy"><b>MAX</b><small>Получить разбор в MAX</small></span>
 <span aria-hidden="true" class="yl-arrow"><svg viewbox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11" fill="none" stroke="currentColor" stroke-width="2.2"></path></svg></span>
 </a></div>
@@ -6000,7 +6785,7 @@ window.YK60=(function(){
   const tilesEl=document.getElementById('mapTiles');
   const VP=n=>'img/yandex-karty-v61-'+n+'.webp';
   const STOPS=[
-   {query:'кафе рядом',title:'Кафе «Пироги на Бронной»',cat:'Кафе',hours:'Ежедневно, с 08:00 до 22:00',close:'22:00',rating:'4,8',photos:['img/preview/coffee-raf.jpg','img/preview/brand-interior.jpg','img/preview/coffee-box.jpg'],others:['Кафе «Сырники и блины»','Кафе «Домашний обед»'],area:'Патриаршие',
+   {query:'кафе рядом',title:'Кафе «Пироги на Бронной»',cat:'Кафе',hours:'Ежедневно, с 08:00 до 22:00',close:'22:00',rating:'4,8',photos:['img/yandex-karty-v62-coffee.webp','img/yandex-karty-v62-cafe-interior.webp'],others:['Кафе «Сырники и блины»','Кафе «Домашний обед»'],area:'Патриаршие',
     review:'Зашли позавтракать перед прогулкой. Взяли пирог и кофе, всё очень вкусно. Уютно, а вход легко найти прямо с улицы.',
     reply:'Спасибо, что зашли к нам на завтрак! Будем рады видеть вас снова.',
     news:['Новое меню завтраков','С 08:00 до 12:00 подаём сырники с ягодами, каши и свежую выпечку.'],
@@ -6012,7 +6797,7 @@ window.YK60=(function(){
     news:['Открыта запись к педиатру','В карточке появились расписание приёма и стоимость консультаций.'],
     news2:['Как подготовиться к приёму','Возьмите с собой результаты предыдущих обследований. Вход с улицы, первый этаж.'],
     features:'Приём взрослых и детей, запись заранее',services:['Терапевт','Педиатр','Диагностика','Консультации']},
-   {query:'салон красоты рядом',title:'Салон «Шёлковые локоны»',cat:'Салон красоты',hours:'Ежедневно, с 10:00 до 21:00',close:'21:00',rating:'4,9',photos:[VP('salon1'),'img/preview/beauty-studio.jpg',VP('salon2')],others:['Салон красоты «Нежные руки»','Салон красоты «Волосы и уход»'],area:'Китай-город',
+   {query:'салон красоты рядом',title:'Салон «Шёлковые локоны»',cat:'Салон красоты',hours:'Ежедневно, с 10:00 до 21:00',close:'21:00',rating:'4,9',photos:['img/yandex-karty-v62-salon-interior.webp','img/yandex-karty-v62-hair.webp','img/yandex-karty-v62-salon-reception.webp'],others:['Салон красоты «Нежные руки»','Салон красоты «Волосы и уход»'],area:'Китай-город',
     review:'Очень понравились стрижка и укладка. Мастер внимательно выслушала пожелания, в салоне чисто и спокойно.',
     reply:'Спасибо! Передадим ваши слова мастеру. Ждём вас снова.',
     news:['Новые работы наших мастеров','Добавили фотографии стрижек, окрашивания и ухода за волосами.'],
@@ -6042,7 +6827,12 @@ window.YK60=(function(){
   const altPath=K.svg('path',{class:'k60-alt','pathLength':'1'});
   heroSvg.insertBefore(altPath,heroSvg.firstChild);
   ['routeShadow','routeLine','routeFlow'].forEach(id=>$(id).setAttribute('pathLength','1'));
-  mover.innerHTML=K.arrow;
+  mover.innerHTML=YK62.car;
+  Object.keys(K.data.routes).filter(k=>k.startsWith('hero')).forEach(k=>{
+   const r=K.data.routes[k];r.p=YK62.smooth(r.p);
+  });
+  const startLabel=K.el('div','v62-start','Старт');
+  startLabel.setAttribute('aria-hidden','true');yhView.appendChild(startLabel);
   const otherPins=[0,1].map(i=>{
    const b=K.el('button','k60-other');b.type='button';
    b.innerHTML='<span></span><i></i>';
@@ -6053,8 +6843,8 @@ window.YK60=(function(){
   const heroMap=window.YK61.create(yhView,'hero',{controls:true,onChange:()=>yhRender(),onInteract:()=>{manual=true;}});
   let curStop=0,yhElapsed=0,yhLast=0,yhVisible=true,yhHover=false;
   let selected=0,paused=false,manual=false,otherIndex=-1,lastPhase='',lastQuery='';
-  const yhDuration=20000;
-  const T={results:1500,card:4300,press:9500,build:10000,travel:11800,arrive:17300};
+  const yhDuration=16000;
+  const T={results:800,card:2200,press:4600,build:5000,travel:6800,arrive:13800};
   function activeRoute(){return K.data.routes['hero'+curStop+(selected?'alt':'')];}
   function setText(id,text){const e=$(id);if(e&&e.textContent!==text)e.textContent=text;}
   function phaseAt(t){
@@ -6066,7 +6856,9 @@ window.YK60=(function(){
    return 'arrive';
   }
   function modeName(r){return r.mode==='car'?'На автомобиле':'Пешком';}
+  let routeDirty=true,routeLabelDirty=true;
   function updateRoutes(){
+   routeDirty=true;cameraKey='';
    const r=activeRoute(),other=K.data.routes['hero'+curStop+(selected?'':'alt')];
    ['routeShadow','routeLine','routeFlow'].forEach(id=>$(id).setAttribute('d',K.d(r.p)));
    altPath.setAttribute('d',K.d(other.p));
@@ -6181,110 +6973,82 @@ window.YK60=(function(){
   function showOther(i){
    manual=true;manualTab=false;setTab('overview');fillCard(i);yhElapsed=T.card;yhRender();
   }
+  let cameraKey='';
+  function setStyle(e,k,v){if(e.style[k]!==v)e.style[k]=v;}
   function yhRender(){
    const t=reduce?yhDuration:yhElapsed;
    const phase=phaseAt(t),s=STOPS[curStop];
-   const main=K.data.routes['hero'+curStop],alternative=K.data.routes['hero'+curStop+'alt'];
+   const main=K.data.routes['hero'+curStop];
    const r=activeRoute();
-   const w=yhView.clientWidth,h=yhView.clientHeight,mobile=w<600;
-   const bb=K.bounds([main.p,alternative.p]);
-   const tilt=0,angle=0;
-   const availW=w*(mobile?.76:.72);
-   const availH=h*(mobile?.60:.62);
-   let base=Math.min(availW/bb.w,availH/bb.h);
-   base=Math.min(base,mobile?3.2:5.5);
-   let sc=base,cx=bb.cx,cy=bb.cy;
-   const dest=r.p[r.p.length-1];
-   const travel=K.clamp((t-T.travel)/(T.arrive-T.travel));
-   const pt=K.at(r.p,travel);
-   // Distinct camera scales: neighbourhood, search results, organisation, route, entrance.
-   let z;
-   if(t<T.results){
-    z=.48+.08*K.ease(t/T.results);
-   }else if(t<T.card){
-    z=K.mix(.56,.78,K.ease((t-T.results)/1800));
-   }else if(t<T.build){
-    const k=K.ease((t-T.card)/1800);
-    z=K.mix(.78,1.65,k);
-    cx=K.mix(cx,dest[0],k);cy=K.mix(cy,dest[1],k);
-   }else if(t<T.travel){
-    const k=K.ease((t-T.build)/1500);
-    z=K.mix(1.65,1,k);
-    cx=K.mix(dest[0],cx,k);cy=K.mix(dest[1],cy,k);
-   }else if(t<T.arrive){
-    const k=K.ease(travel/.28);
-    z=K.mix(1,1.85,k)+.45*K.ease((travel-.65)/.35);
-    cx=K.mix(cx,pt.x,k);cy=K.mix(cy,pt.y,k);
-   }else{
-    z=K.mix(2.3,2.65,K.ease((t-T.arrive)/1200));
-    cx=dest[0];cy=dest[1];
-   }
-   if(reduce){z=1;cx=bb.cx;cy=bb.cy;}
-   sc=base*z*heroMap.userZoom;
-   const shift=h*(mobile?.04:.06);
-   const tx=w/2,ty=h/2+shift;
-   plane.style.transform='translate3d(0,'+shift.toFixed(2)+'px,0) scale('+sc.toFixed(4)+') translate('+(768-cx).toFixed(2)+'px,'+(512-cy).toFixed(2)+'px)';
-   yhSlab.style.transform='none';
-   heroMap.onSync=t=>{yhSlab.style.transform=t||'none';};
-   heroMap.onSync('');
-   window.YK61.draw(heroMap,{name:main.map,cx,cy,sc,tx,ty});
-
-   const query=phase==='search'?s.query.slice(0,Math.floor(K.clamp((t-200)/1300)*s.query.length)):s.query;
-   setText('mapQuery',query);
-   hero.dataset.k60=phase;
-   const build=K.ease((t-T.build)/(T.travel-T.build));
-   K.draw(routeLine,build);K.draw($('routeShadow'),build);
-   $('routeFlow').style.visibility=build>=.999?'visible':'hidden';
-   altPath.style.visibility=build>0?'visible':'hidden';
-   altPath.style.opacity=String(.9*build);
-   const width=mobile?4.5:5.5;
-   routeLine.style.strokeWidth=(width/sc)+'px';
-   $('routeShadow').style.strokeWidth=((width+3.5)/sc)+'px';
-   $('routeFlow').style.strokeWidth=(1.8/sc)+'px';
-   $('routeFlow').style.strokeDasharray=(3/sc)+' '+(13/sc);
-   altPath.style.strokeWidth=((mobile?3.5:4.5)/sc)+'px';
-
-   mover.style.left=pt.x+'px';mover.style.top=pt.y+'px';
-   mover.style.visibility=(phase==='travel'||phase==='arrive')?'visible':'hidden';
-   const inv=1/sc;
-   [userDot,mover].forEach(e=>e.style.transform='scale('+inv.toFixed(4)+')');
-   mover.querySelector('svg').style.transform='rotate('+(pt.angle+90)+'deg)';
-   userDot.style.visibility=phase==='search'?'hidden':'visible';
-   otherPins.forEach((b,i)=>{
-    b.style.transform='scale('+inv.toFixed(4)+')';
-    b.classList.toggle('k60-visible',phase!=='search'&&phase!=='travel'&&phase!=='arrive');
-    b.classList.toggle('is-selected',otherIndex===i);
-   });
-   yhDest.classList.toggle('k60-visible',phase!=='search');
-   pin.style.visibility=phase==='search'?'hidden':'visible';
-   pin.style.transform='scale('+inv.toFixed(4)+')';
+   const w=yhView.clientWidth,hh=yhView.clientHeight,mobile=w<600;
+   if(!w||!hh)return;
+   const bb=K.bounds([r.p]);
+   const left=mobile?30:64,right=w-(mobile?30:64);
+   const top=mobile?82:104,bottom=hh-(mobile?48:58);
+   const base=Math.min((right-left)/bb.w,(bottom-top)/bb.h,mobile?3.2:5.5);
+   const sc=base*heroMap.userZoom,cx=bb.cx,cy=bb.cy;
+   const tx=(left+right)/2,ty=(top+bottom)/2;
+   const ck=[curStop,selected,w,hh,sc.toFixed(5),heroMap.mode].join('|');
+   const project=p=>[tx+(p[0]-cx)*sc,ty+(p[1]-cy)*sc];
    const syncLabels=()=>{
-   const vr=yhView.getBoundingClientRect(),pr=pin.getBoundingClientRect();
-   yhDest.style.transform='translate('+(pr.left-vr.left).toFixed(2)+'px,'+(pr.top-vr.top).toFixed(2)+'px)';
-   const dl=$('yhDestLabel'),dx=pr.left-vr.left,dy=pr.top-vr.top;
-   const half=dl.offsetWidth/2;
-   const rightLimit=w-half-(mobile?82:64);
-   const clamped=Math.max(half+8,Math.min(dx,Math.max(half+8,dy<65?rightLimit:w-half-8)));
-   dl.style.transform='translateX('+(clamped-dx).toFixed(1)+'px)';
-   yhDest.style.visibility=(dx<0||dx>w||dy<0||dy>h+40)?'hidden':'visible';
-
-
-   const destRect=dl.getBoundingClientRect();
-   otherPins.forEach(b=>{
-    const label=b.querySelector('span');
-    const r=label.getBoundingClientRect();
-    const overlap=yhDest.classList.contains('k60-visible')&&r.left<destRect.right+6&&r.right>destRect.left-6&&r.top<destRect.bottom+6&&r.bottom>destRect.top-6;
-    const outside=r.left<vr.left+4||r.right>vr.right-4||r.top<vr.top+4||r.bottom>vr.bottom-4;
-    label.style.visibility=(overlap||outside)?'hidden':'visible';
-   });
+    let matrix=null;
+    if(heroMap.mode==='yandex'&&heroMap.overlayTransform){
+     const nums=heroMap.overlayTransform.match(/-?[\d.]+(?:e[-+]?\d+)?/gi);
+     if(nums&&nums.length===6)matrix=nums.map(Number);
+    }
+    const screen=p=>{
+     let [x,y]=project(p);
+     if(matrix){return [matrix[0]*x+matrix[2]*y+matrix[4],matrix[1]*x+matrix[3]*y+matrix[5]];}
+     return [x,y];
+    };
+    const [dx,dy]=screen(r.p[r.p.length-1]);
+    yhDest.style.transform='translate3d('+dx.toFixed(2)+'px,'+dy.toFixed(2)+'px,0)';
+    const dl=$('yhDestLabel'),half=dl.offsetWidth/2;
+    const clamped=Math.max(half+10,Math.min(dx,w-half-10));
+    dl.style.transform='translateX('+(clamped-dx).toFixed(1)+'px)';
+    yhDest.style.visibility=(dx<0||dx>w||dy<0||dy>hh+40)?'hidden':'visible';
+    const [sx,sy]=screen(r.p[0]);
+    startLabel.style.transform='translate3d('+sx.toFixed(2)+'px,'+sy.toFixed(2)+'px,0) translate(-50%,14px)';
    };
-   syncLabels();
-   heroMap.onSync=t=>{yhSlab.style.transform=t||'none';syncLabels();};
-   if(phase==='card'&&!manualTab){
-    setTab(t<7200?'overview':t<8500?'reviews':'news');
+   if(ck!==cameraKey){
+    cameraKey=ck;
+    plane.style.transform='translate3d('+(tx-w/2).toFixed(2)+'px,'+(ty-hh/2).toFixed(2)+'px,0) scale('+sc.toFixed(5)+') translate('+(768-cx).toFixed(2)+'px,'+(512-cy).toFixed(2)+'px)';
+    const width=mobile?5:6;
+    routeLine.style.strokeWidth=(width/sc)+'px';
+    $('routeShadow').style.strokeWidth=((width+4)/sc)+'px';
+    const inv=1/sc;
+    userDot.style.transform='scale('+inv.toFixed(5)+')';
+    pin.style.transform='scale('+inv.toFixed(5)+')';
+    heroMap.overlayTransform='';
+    heroMap.onSync=tr=>{yhSlab.style.transform=tr||'none';};
+    window.YK61.draw(heroMap,{name:main.map,cx,cy,sc,tx,ty});
+    heroMap.onSync=tr=>{if(yhSlab.style.transform!==(tr||'none'))yhSlab.style.transform=tr||'none';syncLabels();};
+    syncLabels();
    }
-   $('v61Progress').style.transform='scaleX('+travel.toFixed(3)+')';
-   const panel=phase==='search' ||phase==='results'?'results':phase==='card'?'card':'route';
+   const query=phase==='search'?s.query.slice(0,Math.ceil(K.clamp(t/650)*s.query.length)):s.query;
+   setText('mapQuery',query);
+   if(hero.dataset.k60!==phase)hero.dataset.k60=phase;
+   const build=K.ease((t-T.build)/(T.travel-T.build));
+   if(t<=T.travel+40||phase!==lastPhase||routeDirty){
+    K.draw(routeLine,build);K.draw($('routeShadow'),build);routeDirty=false;
+   }
+   setStyle($('routeFlow'),'visibility','hidden');
+   setStyle(altPath,'visibility','hidden');
+
+   const u=K.clamp((t-T.travel)/(T.arrive-T.travel));
+   const travel=YK62.drive(u);
+   const pt=K.at(r.p,travel);
+   const angle=YK62.heading(r.p,travel)+90;
+   mover.style.transform='translate3d('+pt.x.toFixed(3)+'px,'+pt.y.toFixed(3)+'px,0) scale('+(1/sc).toFixed(5)+') rotate('+angle.toFixed(2)+'deg) translate(-50%,-50%)';
+   setStyle(mover,'visibility',(phase==='travel'||phase==='arrive')?'visible':'hidden');
+   setStyle(userDot,'visibility','visible');
+   otherPins.forEach(b=>b.classList.remove('k60-visible'));
+   yhDest.classList.add('k60-visible');
+   setStyle(pin,'visibility','visible');
+   setStyle(startLabel,'opacity',phase==='travel'||phase==='arrive'?'0':'1');
+   if(phase==='card'&&!manualTab)setTab('overview');
+   $('v61Progress').style.transform='scaleX('+travel.toFixed(4)+')';
+   const panel=phase==='search'||phase==='results'?'results':phase==='card'?'card':'route';
    if(hero.dataset.panel!==panel)hero.dataset.panel=panel;
    setText('k60SearchTitle',phase==='search'?'Поиск рядом с вами':'Найдено рядом');
    $('k60Build').classList.toggle('is-pressed',t>=T.press&&t<T.build);
@@ -6293,14 +7057,18 @@ window.YK60=(function(){
    const remaining=Math.max(0,Math.round(r.m*(1-travel)/10)*10);
    setText('k60Remaining',phase==='arrive'?(r.mode==='car'?'Маршрут завершён у автосервиса':'Маршрут завершён у входа с улицы'):phase==='travel'?'Осталось '+(remaining>=1000?(remaining/1000).toFixed(1).replace('.',',')+' км':remaining+' м'):modeName(r)+' · '+r.min+' мин · '+r.dist);
    setText('k60Street',r.streets.length?'Через '+r.streets.slice(0,3).join(', '):'');
-   const stageIndex=['search','results','card','build','travel','arrive'].indexOf(phase);
-   const labels=['Поиск','Организации','Карточка','Маршрут','В пути','На месте'];
-   setText('k60Step',labels[stageIndex]);
-   stopBtns[curStop].style.setProperty('--yh-progress',String(t/yhDuration));
+   if(phase!==lastPhase||routeLabelDirty){
+    routeLabelDirty=false;
+   }
+   const progress=stopBtns[curStop];
+   progress.style.setProperty('--yh-progress',(t/yhDuration).toFixed(4));
    lastPhase=phase;
   }
+  let yhRaf=0;
+  function yhStart(){if(!reduce&&!yhRaf&&yhVisible&&!document.hidden){yhLast=0;yhRaf=requestAnimationFrame(yhLoop);}}
   function yhLoop(now){
-   const dt=yhLast?Math.min(100,now-yhLast):16;yhLast=now;
+   yhRaf=0;
+   const dt=yhLast?Math.max(0,now-yhLast):16;yhLast=now;
    if(yhVisible&&!document.hidden&&!reduce&&!paused){
     yhElapsed+=dt;
     if(yhElapsed>=yhDuration){
@@ -6310,7 +7078,7 @@ window.YK60=(function(){
     }
     yhRender();
    }
-   if(!reduce)requestAnimationFrame(yhLoop);
+   if(!reduce&&yhVisible&&!document.hidden)yhRaf=requestAnimationFrame(yhLoop);
   }
   stopBtns.forEach((b,i)=>{
    b.addEventListener('click',()=>{manual=false;goStop(i);});
@@ -6330,8 +7098,8 @@ window.YK60=(function(){
   [0,1].forEach(i=>$('k60Option'+i).addEventListener('click',()=>{
    manual=true;selected=i;updateRoutes();yhElapsed=reduce?yhDuration:T.build;yhRender();
   }));
-  $('k60Back').addEventListener('click',()=>{manual=true;fillCard();yhElapsed=T.results+1800;yhRender();});
-  $('v61RouteBack').addEventListener('click',()=>{manual=true;manualTab=false;setTab('overview');fillCard();yhElapsed=T.card+1800;yhRender();});
+  $('k60Back').addEventListener('click',()=>{manual=true;fillCard();yhElapsed=T.card;yhRender();});
+  $('v61RouteBack').addEventListener('click',()=>{manual=true;manualTab=false;setTab('overview');fillCard();yhElapsed=T.card;yhRender();});
   $('k60Replay').addEventListener('click',()=>{manual=false;paused=false;syncPause();goStop(curStop);});
   function syncPause(){
    $('k60Pause').textContent=paused?'Продолжить':'Пауза';
@@ -6340,11 +7108,13 @@ window.YK60=(function(){
   $('k60Pause').addEventListener('click',()=>{paused=!paused;syncPause();});
   mapStage.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')yhHover=true;});
   mapStage.addEventListener('pointerleave',()=>{yhHover=false;});
-  if('IntersectionObserver' in window)new IntersectionObserver(es=>{yhVisible=es[0].isIntersecting;if(yhVisible)yhRender();}).observe(mapStage);
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{yhVisible=es[0].isIntersecting;if(yhVisible){yhRender();yhStart();}}).observe(mapStage);
+  document.addEventListener('visibilitychange',yhStart);
   window.addEventListener('resize',yhRender);
-  window.YK60.hero={seek:(i,t)=>{manual=true;if(i!==curStop)goStop(i);manualTab=false;yhElapsed=t;yhRender();},pause:v=>{paused=v;syncPause();},tab:t=>{manual=true;manualTab=true;setTab(t);}};
+  if('ResizeObserver' in window)new ResizeObserver(()=>yhRender()).observe(yhView);
+  window.YK60.hero={times:{search:400,results:1500,card:3200,reviews:3200,news:3200,info:3200,build:6000,travel:10300,arrive:15000},seek:(i,t)=>{manual=true;if(i!==curStop)goStop(i);manualTab=false;yhElapsed=t;yhRender();},pause:v=>{paused=v;syncPause();},tab:t=>{manual=true;manualTab=true;setTab(t);}};
   goStop(0);
-  if(!reduce)requestAnimationFrame(yhLoop);
+  yhStart();
 
 
   /* 5. Showcase layers */
@@ -6445,9 +7215,9 @@ const showBtns=Array.from(document.querySelectorAll('#showcase .show-btn'));
   }));
 
   const ysPhotos=[
-    {img:'img/preview/beauty-studio.jpg',alt:'Интерьер студии красоты',title:'Так вас встречает студия',news:'img/preview/brand-interior.jpg',nt:'Покажите место до визита',text:'Подберём фотографии, по которым клиент узнает вашу студию и почувствует её атмосферу.'},
-    {img:'img/preview/coffee-raf.jpg',alt:'Чашка кофе',title:'Предложение, которое хочется попробовать',news:'img/preview/coffee-box.jpg',nt:'Сезонное предложение уже в карточке',text:'Публикуем новости о ваших услугах и предложениях, чтобы карточка оставалась актуальной.'},
-    {img:'img/preview/brand-interior.jpg',alt:'Вход и пространство заведения',title:'Узнаваемый вход с первых секунд',news:'img/preview/beauty-studio.jpg',nt:'От входа до вашего кресла',text:'Выстраиваем последовательность фотографий: сначала вход, затем интерьер и подробности.'}
+    {img:'img/yandex-karty-v62-salon-interior.webp',alt:'Интерьер студии красоты',title:'Так вас встречает студия',news:'img/yandex-karty-v62-salon-reception.webp',nt:'Покажите место до визита',text:'Подберём фотографии, по которым клиент узнает вашу студию и почувствует её атмосферу.'},
+    {img:'img/yandex-karty-v62-coffee.webp',alt:'Чашка кофе',title:'Предложение, которое хочется попробовать',news:'img/yandex-karty-v62-cafe-interior.webp',nt:'Сезонное предложение уже в карточке',text:'Публикуем новости о ваших услугах и предложениях, чтобы карточка оставалась актуальной.'},
+    {img:'img/yandex-karty-v62-salon-entrance.webp',alt:'Вход и пространство заведения',title:'Узнаваемый вход с первых секунд',news:'img/yandex-karty-v62-nails.webp',nt:'От входа до вашего кресла',text:'Выстраиваем последовательность фотографий: сначала вход, затем интерьер и подробности.'}
   ];
   document.querySelectorAll('#showcase [data-photo]').forEach(btn=>btn.addEventListener('click',()=>{
     ysPressed('data-photo',btn);
@@ -6459,8 +7229,8 @@ const showBtns=Array.from(document.querySelectorAll('#showcase .show-btn'));
     document.getElementById('ysNewsImg').src=p.news;
     document.getElementById('ysNewsTitle').textContent=p.nt;
     document.getElementById('ysNewsText').textContent=p.text;
-    if(!reduce){
-      main.style.animation='none';void main.offsetWidth;main.style.animation='';
+    if(!reduce&&main.animate){
+      main.animate([{opacity:.35},{opacity:1}],{duration:220,easing:'ease-out'});
     }
   }));
 
@@ -6485,161 +7255,17 @@ const showBtns=Array.from(document.querySelectorAll('#showcase .show-btn'));
   }));
 
   /* 6. Tariffs switcher */
-/* 6. Tariffs switcher */
-  const PLANS = {
-    '1': {price:'24 400 ₽',note:'Полная упаковка одной точки: рубрики, витрина услуг с ценами, регулярные фото и новости, ответы на отзывы и отчёт каждую пятницу.'},
-    '2': {price:'29 600 ₽',note:'Единый стандарт оформления и контроля по двум филиалам: синхронный прайс, свежие фото и новости по обоим адресам и сводный отчёт.'},
-    '3': {price:'39 200 ₽',note:'Централизованное ведение сети от 3 филиалов: единый бренд-стандарт витрины, контроль репутации по всем точкам и общий план роста.'}
-  };
   (()=>{
-    const scene=document.getElementById('ytScene');
-    if(!scene)return;
-    const area=document.getElementById('ytMapArea');
-    const map=document.getElementById('ytMap');
-    const tabs=Array.from(scene.querySelectorAll('.tar-tab'));
-    const branches=Array.from(scene.querySelectorAll('.yt-branch'));
-    const steps=Array.from(scene.querySelectorAll('.yt-step'));
-    const anchors=Array.from(scene.querySelectorAll('#ytAnchors span'));
-    const route=document.getElementById('ytRoute');
-    const courier=document.getElementById('ytCourier');
-    const svg=document.getElementById('ytRoutes');
-    const works=[
-      {card:'Вход и график работы',detail:'Отмечаем вход, парковку и часы работы',title:'Начинаем с точных данных',text:'За 72 часа запускаем упаковку: заполняем рубрики, отмечаем вход и указываем график работы.'},
-      {card:'Услуги и цены',detail:'Сверяем витрину и проверяем формулировки',title:'Клиенту понятны ваши условия',text:'Обновляем товары, услуги и цены, чтобы клиент заранее понимал, что вы предлагаете.'},
-      {card:'Фото и новости',detail:'Публикуем свежие снимки и предложения',title:'Карточка остаётся актуальной',text:'Добавляем фотографии фасада и интерьера, публикуем сезонные новости и предложения.'},
-      {card:'Отзывы и отчёт',detail:'Отвечаем клиентам и готовим сводку',title:'Вы видите результат нашей работы',text:'Отвечаем на отзывы от имени компании, а по пятницам присылаем отчёт и план дальнейших действий.'}
-    ];
-    let plan=1,work=0,elapsed=0,last=0,visible=false,loaded=false,pausedUntil=0;
-    let length=0,points=[];
-    const duration=4800;
-
-    function loadMap(){loaded=true;}
-    function layout(){
-      const W=area.clientWidth,H=area.clientHeight;
-      if(!W||!H)return;
-      const mobile=window.innerWidth<=900;
-      let boxes;
-      if(mobile){
-        if(plan===1)boxes=[[3,3,94,25]];
-        else if(plan===2)boxes=[[3,3,94,16],[3,21,94,16]];
-        else boxes=[[3,2,94,12],[3,15,94,12],[3,28,94,12]];
-      }else{
-        if(plan===1)boxes=[[3,4,43,43]];
-        else if(plan===2)boxes=[[3,4,43,38],[3,45,43,38]];
-        else boxes=[[3,3,43,25.5],[3,30.5,43,25.5],[3,58,43,25.5]];
-      }
-      branches.forEach((b,i)=>{
-        const on=i<plan;
-        b.classList.toggle('is-off',!on);
-        b.tabIndex=on?0:-1;
-        b.setAttribute('aria-hidden',String(!on));
-        const box=boxes[i]||[70,3,27,37];
-        b.style.left=box[0]+'%';b.style.top=box[1]+'%';
-        b.style.width=box[2]+'%';b.style.height=box[3]+'%';
-        b.style.setProperty('--ry','0deg');
-      });
-      render(performance.now());
-    }
-
-    function setWork(n,animate=true){
-      work=n;
-      const w=works[n];
-      steps.forEach((b,i)=>{
-        b.classList.toggle('is-active',i===n);
-        b.setAttribute('aria-pressed',String(i===n));
-        b.style.setProperty('--yt-progress',i===n&&reduce?'1':'0');
-      });
-      branches.forEach((b,i)=>{
-        b.querySelector('.yt-card-title').textContent=w.card;
-        const details=[
-          ['Отмечаем вход, парковку и часы работы','Указываем вход и праздничный график','Приводим данные филиалов к единому виду'],
-          ['Сверяем витрину и проверяем формулировки','Обновляем услуги и цены филиала','Сверяем цены и оформление всей сети'],
-          ['Добавляем фотографии интерьера','Публикуем новости и предложения','Обновляем фотографии и публикации'],
-          ['Отвечаем клиентам от имени компании','Разбираем отзывы и вопросы клиентов','Готовим сводку по всем филиалам']
-        ];
-        b.querySelector('.yt-card-detail').textContent=details[n][i];
-        const img=b.querySelector('img');
-        const nextSrc=['img/preview/beauty-studio.jpg','img/preview/brand-interior.jpg','assets/v8-social-case.webp'][i];
-        if(img.getAttribute('src')!==nextSrc)img.src=nextSrc;
-        if(animate&&!reduce){
-          const copy=b.querySelector('.yt-card-copy');
-          copy.classList.remove('yt-change');void copy.offsetWidth;copy.classList.add('yt-change');
-        }
-      });
-      document.getElementById('ytWorkTitle').textContent=w.title;
-      document.getElementById('ytWorkText').textContent=w.text;
-      scene.querySelectorAll('.yt-report-list>div').forEach((el,i)=>el.classList.toggle('is-active',i===n));
-    }
-
-    function setPlan(n,focus=false){
-      plan=n;
-      scene.setAttribute('data-plan',String(n));
-      tabs.forEach(t=>{
-        const on=Number(t.getAttribute('data-plan'))===n;
-        t.classList.toggle('is-active',on);
-        t.setAttribute('aria-selected',String(on));
-        t.tabIndex=on?0:-1;
-        if(on&&focus)t.focus();
-      });
-      const note=document.getElementById('ytNote');
-      note.textContent=PLANS[String(n)].note;
-      if(!reduce){note.classList.remove('yt-change');void note.offsetWidth;note.classList.add('yt-change');}
-      elapsed=0;
-      layout();
-    }
-
-    function render(now){
-      const t=reduce?.35:elapsed/duration;
-      const active=Math.min(plan-1,Math.floor(t*plan));
-      branches.forEach((b,i)=>b.classList.toggle('is-working',i===active&&i<plan));
-      steps[work].style.setProperty('--yt-progress',String(reduce?1:t));
-    }
-
-    tabs.forEach((t,i)=>{
-      t.addEventListener('click',()=>setPlan(Number(t.getAttribute('data-plan'))));
-      t.addEventListener('keydown',e=>{
-        let n=null;
-        if(e.key==='ArrowRight'||e.key==='ArrowDown')n=(i+1)%tabs.length;
-        if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=(i+tabs.length-1)%tabs.length;
-        if(e.key==='Home')n=0;
-        if(e.key==='End')n=tabs.length-1;
-        if(n!==null){e.preventDefault();setPlan(n+1,true);}
-      });
-    });
-    steps.forEach((b,i)=>b.addEventListener('click',()=>{
-      elapsed=0;pausedUntil=performance.now()+7000;setWork(i);
-    }));
-    branches.forEach(b=>b.addEventListener('click',()=>{
-      elapsed=0;pausedUntil=performance.now()+7000;setWork((work+1)%works.length);
-    }));
-
-    if('IntersectionObserver' in window){
-      const near=new IntersectionObserver(entries=>{
-        if(entries.some(e=>e.isIntersecting)){loadMap();near.disconnect();}
-      },{rootMargin:'600px'});
-      near.observe(scene);
-      new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;},{threshold:.05}).observe(scene);
-    }else{loadMap();visible=true;}
-
-    function loop(now){
-      const dt=last?Math.min(64,now-last):16;
-      last=now;
-      if(visible&&!document.hidden&&!reduce){
-        elapsed+=dt;
-        if(elapsed>=duration){
-          elapsed=0;
-          if(now>=pausedUntil&&!scene.contains(document.activeElement))setWork((work+1)%works.length);
-          else if(now>=pausedUntil)setWork((work+1)%works.length);
-        }
-        render(now);
-      }
-      if(!reduce)requestAnimationFrame(loop);
-    }
-    setWork(0,false);
-    layout();
-    if('ResizeObserver' in window)new ResizeObserver(()=>layout()).observe(area);
-    else window.addEventListener('resize',layout);
-    if(!reduce)requestAnimationFrame(loop);
+   const scene=document.getElementById('ytScene');
+   const cards=[...scene.querySelectorAll('.v62-tar')];
+   const buttons=[...document.querySelectorAll('#tariffs [data-v62-plan]')];
+   function select(n){
+    scene.dataset.plan=String(n);
+    cards.forEach(c=>{const on=c.dataset.plan===String(n);c.classList.toggle('is-active',on);c.setAttribute('aria-selected',String(on));});
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v62Plan===String(n))));
+   }
+   cards.forEach(c=>c.addEventListener('click',()=>select(c.dataset.plan)));
+   buttons.forEach(b=>b.addEventListener('click',()=>select(b.dataset.v62Plan)));
   })();
 
     /* 7. Why switcher */
@@ -6739,27 +7365,68 @@ const root=document.querySelector('[data-group="yc"]');
 </script>
 <script id="yk-faq-js-v48">
 (function(){
-const root=document.querySelector('[data-group="yf"]');
+ const root=document.querySelector('[data-group="yf"]');
  const ts=[...root.querySelectorAll('[data-yf]')];
  const ps=[...root.querySelectorAll('.yf-panel')];
+ const stage=root.querySelector('.yf-stage');
+ const closed=document.createElement('div');
+ closed.className='v62-faq-closed';
+ closed.innerHTML='<div class="v62-faq-question" aria-hidden="true">?</div><div class="v62-faq-copy"><span>9 вопросов о Яндекс Картах</span><h3>Что вы хотите<br><em>узнать о продвижении?</em></h3><p>Выберите вопрос в списке, и ответ сразу появится здесь.</p></div><button type="button" class="v62-faq-open">С чего начать продвижение <span aria-hidden="true">↗</span></button>';
+ stage.appendChild(closed);
+ let current=null;
  function select(n,focus){
-  ts.forEach((t,i)=>{t.classList.toggle('is-active',i===n);t.setAttribute('aria-selected',String(i===n));t.tabIndex=i===n?0:-1;});
-  ps.forEach((p,i)=>{p.classList.toggle('is-active',i===n);p.setAttribute('aria-hidden',String(i!==n));});
+  if(n===current){if(focus&&n>=0)ts[n].focus({preventScroll:true});return;}
+  current=n;
+  const maps=window.YK61?window.YK61.instances.filter(m=>m.id==='faq'||m.id==='branches'):[];
+  maps.forEach(m=>{
+   if(m.host.closest('.yf-panel')!==ps[n])m.inView=false;
+  });
+  ts.forEach((t,i)=>{
+   const on=i===n;
+   t.classList.toggle('is-active',on);
+   t.setAttribute('aria-selected',String(on));
+   t.setAttribute('aria-expanded',String(on));
+   t.tabIndex=(i===n||(n<0&&i===0))?0:-1;
+  });
+  ps.forEach((p,i)=>{
+   p.classList.toggle('is-active',i===n);
+   p.setAttribute('aria-hidden',String(i!==n));
+  });
+  closed.hidden=n>=0;
   root.dataset.state=String(n);
-  if(focus)ts[n].focus();
+  root.classList.toggle('v62-faq-is-closed',n<0);
+  maps.forEach(m=>{
+   const panel=m.host.closest('.yf-panel');
+   if(panel===ps[n]){
+    const r=m.host.getBoundingClientRect();
+    if(r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight){
+     m.inView=true;m.activate();
+     if(window.YK60&&YK60.scenes){
+      const sc=YK60.scenes.find(x=>x.id===m.id);
+      if(sc){sc.layoutDirty=true;YK60.seekScene(sc.id,sc.elapsed);}
+     }
+    }
+   }else if(m.active){
+    clearTimeout(m.releaseTimer);
+    m.releaseTimer=setTimeout(()=>{if(!m.inView)m.deactivate();},350);
+   }
+  });
+  if(focus&&n>=0)ts[n].focus({preventScroll:true});
  }
  ts.forEach((t,i)=>{
-  t.addEventListener('click',()=>select(i,false));
+  t.addEventListener('click',()=>select(current===i?-1:i,false));
   t.addEventListener('keydown',e=>{
    let n=null;
    if(e.key==='ArrowRight'||e.key==='ArrowDown')n=(i+1)%ts.length;
    if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=(i-1+ts.length)%ts.length;
    if(e.key==='Home')n=0;
    if(e.key==='End')n=ts.length-1;
+   if(e.key==='Escape'&&current>=0){e.preventDefault();select(-1,false);return;}
    if(n!==null){e.preventDefault();select(n,true);}
   });
  });
- select(0,false);
+ closed.querySelector('button').addEventListener('click',()=>select(0,false));
+ select(-1,false);
 })();
 </script>
 <script id="yk-lead-js-v48">
@@ -6814,6 +7481,7 @@ else{
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const $=s=>document.querySelector(s);
  const scenes=[];
+ Object.keys(R).forEach(k=>{if(!k.startsWith('hero')&&k!=='compare')R[k].p=YK62.smooth(R[k].p,2.5);});
  function rel(e,c){
   const a=e.getBoundingClientRect(),b=c.getBoundingClientRect();
   const sx=(b.width/(c.clientWidth||1))||1,sy=(b.height/(c.clientHeight||1))||1;
@@ -6874,7 +7542,7 @@ else{
    s.bounds=K.bounds(routes.map(r=>r.p));
   }
   s.setRoutes=(keys,wrong=false)=>{
-   s.keys=keys;s.o.wrong=wrong;s.elapsed=0;build();render(s);
+   s.keys=keys;s.o.wrong=wrong;s.elapsed=0;build();if(s.visible)render(s);
   };
   s.marker=marker;
   build();
@@ -6883,9 +7551,17 @@ else{
   }
   scenes.push(s);
   if('IntersectionObserver' in window){
-   new IntersectionObserver(es=>{s.visible=es[0].isIntersecting;if(es[0].isIntersecting){s.loaded=true;live.activate();render(s);}},{threshold:0}).observe(container);
-  }else{s.visible=true;s.loaded=true;live.activate();}
-  if('ResizeObserver' in window)new ResizeObserver(()=>render(s)).observe(container);
+   new IntersectionObserver(es=>{
+    const e=es[es.length-1];
+    s.visible=e.isIntersecting;
+    if(s.visible){s.loaded=true;live.inView=true;live.activate();s.layoutDirty=true;render(s);startLoop();}
+   },{threshold:0}).observe(container);
+  }else{s.visible=true;s.loaded=true;live.inView=true;live.activate();}
+  if('ResizeObserver' in window)new ResizeObserver(()=>{
+   s.layoutDirty=true;
+   s.markers.forEach(m=>m.labelWidth=0);
+   if(s.visible)render(s);
+  }).observe(container);
   return s;
  }
 
@@ -6893,78 +7569,98 @@ else{
   const c=s.container,W=c.clientWidth,H=c.clientHeight;
   if(!W||!H)return;
   const o=s.o,mobile=innerWidth<=900;
-  const t=reduce?8000:s.elapsed%10000;
-  const area=o.area(W,H,c,mobile);
-  const bb=s.bounds;
-  const time=reduce?0:s.elapsed/1000;
-  const tilt=0,angle=0;
+  const cycle=o.cycle||10000;
+  const t=reduce?8000:s.elapsed%cycle;
+  const route=s.lines[0].r;
+  const sizeKey=W+'x'+H+'x'+mobile;
+  if(!s.layout||s.layoutKey!==sizeKey||s.layoutDirty){
+   s.layout=o.area(W,H,c,mobile);s.layoutKey=sizeKey;s.layoutDirty=false;
+  }
+  const area=s.layout,bb=s.bounds;
   const aw=Math.max(60,area[2]-area[0]),ah=Math.max(40,area[3]-area[1]);
-  const bw=bb.w,bh=bb.h;
-  let sc=Math.min(aw/bw,ah/bh);
+  let sc=Math.min(aw/bb.w,ah/bb.h);
   let cx=bb.cx,cy=bb.cy;
   let tx=(area[0]+area[2])/2,ty=(area[1]+area[3])/2;
-  const route=s.lines[0].r;
-  const pt=K.at(route.p,reduce?1:K.clamp((t-1900)/5700));
-  let zoom=1;
-  if(!reduce){
-   if(t<1700)zoom=K.mix(.55,1,K.ease(t/1700));
-   else if(t<2800)zoom=1;
-   else if(t<8000){
-    const k=Math.sin(Math.PI*K.clamp((t-2800)/5200));
-    zoom=1+(o.id==='lead'?.45:o.id==='show'?1.05:.75)*k;
-    const follow=(o.id==='lead'?.25:.8)*k;
-    cx=K.mix(cx,pt.x,follow);cy=K.mix(cy,pt.y,follow);
-   }else{
-    zoom=1;
+  // Preserve the comparison section's existing presentation.
+  if(o.id==='compare'||o.id==='compare-bad'){
+   const pt=K.at(route.p,reduce?1:K.clamp((t-1900)/5700));
+   let zoom=1;
+   if(!reduce){
+    if(t<1700)zoom=K.mix(.55,1,K.ease(t/1700));
+    else if(t<2800)zoom=1;
+    else if(t<8000){
+     const k=Math.sin(Math.PI*K.clamp((t-2800)/5200));
+     zoom=1+.75*k;
+     cx=K.mix(cx,pt.x,.8*k);cy=K.mix(cy,pt.y,.8*k);
+    }
+    if(t>9000)zoom=K.mix(1,.55,K.ease((t-9000)/1000));
    }
+   sc*=zoom;
   }
-  // Return smoothly to the starting overview before the next cycle.
-  if(!reduce&&t>9000)zoom=K.mix(1,.55,K.ease((t-9000)/1000));
-  sc*=zoom*s.live.userZoom;
-  s.world.style.transform='translate('+tx.toFixed(2)+'px,'+ty.toFixed(2)+'px) rotateX('+tilt.toFixed(3)+'deg) rotateZ('+angle.toFixed(3)+'deg) scale('+sc.toFixed(4)+') translate('+(-cx).toFixed(2)+'px,'+(-cy).toFixed(2)+'px)';
-  const worldTransform=s.world.style.transform;
-  s.live.onSync=t=>{s.world.style.transform=(t?t+' ':'')+worldTransform;};
-  s.live.onSync('');
-  window.YK61.draw(s.live,{name:s.lines[0].r.map,cx,cy,sc,tx,ty});
+  sc*=s.live.userZoom;
+  const worldTransform='translate('+tx.toFixed(2)+'px,'+ty.toFixed(2)+'px) scale('+sc.toFixed(5)+') translate('+(-cx).toFixed(2)+'px,'+(-cy).toFixed(2)+'px)';
+  const camKey=[worldTransform,s.live.mode,W,H].join('|');
+  if(s.camKey!==camKey){
+   s.camKey=camKey;
+   s.world.style.transform=worldTransform;
+   s.live.overlayTransform='';
+   s.live.onSync=tr=>{s.world.style.transform=(tr?tr+' ':'')+worldTransform;};
+   window.YK61.draw(s.live,{name:route.map,cx,cy,sc,tx,ty});
+  }
+  s.project=p=>{
+   let x=tx+(p[0]-cx)*sc,y=ty+(p[1]-cy)*sc;
+   const tr=s.live.mode==='yandex'?s.live.overlayTransform:'';
+   if(tr){
+    const n=tr.slice(7,-1).split(',').map(Number);
+    if(n.length===6)return [n[0]*x+n[2]*y+n[4],n[1]*x+n[3]*y+n[5]];
+   }
+   return [x,y];
+  };
+
   const build=reduce?1:K.ease((t-250)/1500);
-  const travel=reduce?1:K.clamp((t-1900)/5700);
+  const raw=reduce?1:K.clamp((t-1900)/5700);
+  const legacy=o.id==='compare'||o.id==='compare-bad';
+  const travel=legacy?raw:YK62.drive(raw);
   s.lines.forEach((l,i)=>{
-   const p=reduce?1:K.ease((t-250-i*180)/1500);
+   let p=reduce?1:K.ease((t-250-i*180)/1500);
+   if(o.lineProgress&&!reduce)p=o.lineProgress(t,i);
    K.draw(l.line,p);K.draw(l.halo,p);
    const width=mobile?4:5;
    l.line.style.strokeWidth=(width/sc)+'px';
    l.halo.style.strokeWidth=((width+3)/sc)+'px';
    if(o.wrong){
-    // Keep the incorrect route visually distinct after it has been drawn.
     if(p>=1){l.line.style.strokeDasharray=(7/sc)+' '+(6/sc);l.line.style.strokeDashoffset='0';l.line.removeAttribute('pathLength');}
     else l.line.setAttribute('pathLength','1');
    }
   });
   s.movers.forEach((m,i)=>{
-   const p=K.at(s.lines[i].r.p,travel);
-   K.place(m.anchor,[p.x,p.y]);
+   const p=o.moveProgress&&!reduce?o.moveProgress(t,i):travel;
+   const pt=K.at(s.lines[i].r.p,p);
+   m.p=[pt.x,pt.y];
    m.m.style.visibility=(!reduce&&t>=1750)?'visible':'hidden';
-   if(reduce)m.m.style.visibility='hidden';
-   m.m.querySelector('svg').style.transform='rotate('+(p.angle+angle+90)+'deg)';
+   const ang=legacy?pt.angle:YK62.heading(s.lines[i].r.p,p);
+   m.m.querySelector('svg').style.transform='rotate('+(ang+90).toFixed(2)+'deg)';
   });
   const syncMarkers=()=>{
-  const base=s.scene.getBoundingClientRect();
-  const sx=base.width/(s.scene.clientWidth||W)||1,sy=base.height/(s.scene.clientHeight||H)||1;
-  s.markers.forEach(m=>{
-   const r=m.anchor.getBoundingClientRect();
-   m.m.style.transform='translate('+((r.left-base.left)/sx).toFixed(2)+'px,'+((r.top-base.top)/sy).toFixed(2)+'px)';
-   const label=m.m.querySelector('.k60-label');
-   if(label){
-    const x=(r.left-base.left)/sx,y=(r.top-base.top)/sy;
-    const half=label.offsetWidth/2;
-    const clamped=Math.max(half+6,Math.min(W-half-6,x));
-    label.style.marginLeft=(clamped-x).toFixed(1)+'px';
-    label.style.visibility=(x< -10||x>W+10||y< -10||y>H+10)?'hidden':'visible';
-   }
-  });
+   s.markers.forEach(m=>{
+    const [x,y]=s.project(m.p);
+    m.m.style.transform='translate3d('+x.toFixed(2)+'px,'+y.toFixed(2)+'px,0)';
+    const label=m.m.querySelector('.k60-label');
+    if(label){
+     if(!m.labelWidth)m.labelWidth=label.offsetWidth;
+     const half=m.labelWidth/2;
+     const clamped=Math.max(half+6,Math.min(W-half-6,x));
+     label.style.marginLeft=(clamped-x).toFixed(1)+'px';
+     label.style.visibility=(x< -10||x>W+10||y< -10||y>H+10)?'hidden':'visible';
+    }
+   });
   };
   syncMarkers();
-  s.live.onSync=t=>{s.world.style.transform=(t?t+' ':'')+worldTransform;syncMarkers();};
+  s.live.onSync=tr=>{
+   const v=(tr?tr+' ':'')+worldTransform;
+   if(s.world.style.transform!==v)s.world.style.transform=v;
+   syncMarkers();
+  };
   if(o.update)o.update(s,t,build,travel);
  }
 
@@ -6990,50 +7686,57 @@ else{
   };
  }
 
- // Tariffs.
- const tar=$('#ytMapArea');
- let tariff=null;
- if(tar){
-  hide(tar,'#ytMap,#ytRoutes,#ytAnchors,#ytCourier');
-  tariff=mount(tar,{
-   id:'tariffs',detail:'tariff',routes:['tariff'],tilt:25,angle:-2,
-   area:(W,H,c,m)=>{
-    if(m)return [28,38,W-30,H-30];
-    return [55,65,W-45,H-45];
-   },
-   markers:(s,mark,routes)=>{
-    const r=routes[0],plan=Number($('#ytScene').dataset.plan)||1;
-    mark(r.p[0],'start','');
-    const positions=plan===1?[1]:plan===2?[.5,1]:[.34,.67,1];
-    positions.forEach((f,i)=>{
-      const p=K.at(r.p,f);
-      mark([p.x,p.y],'number','',String(i+1));
-    });
-   }
-  });
-  let lastPlan=$('#ytScene').dataset.plan;
-  new MutationObserver(()=>{
-   const p=$('#ytScene').dataset.plan;
-   if(p!==lastPlan){lastPlan=p;tariff.setRoutes(['tariff']);}
-  }).observe($('#ytScene'),{attributes:true,attributeFilter:['data-plan']});
- }
-
  const why=$('#why .ym-launch-map');
  if(why){
   hide(why,'.ym-map-img,.ym-launch-route,.ym-stop');
-  mount(why,{
-   id:'why',detail:'why',routes:['why'],tilt:22,angle:-2,
+  const days=[...why.querySelectorAll('.ym-days>div')];
+  const card=K.el('div','v62-launch-card');
+  card.innerHTML='<img src="img/yandex-karty-v62-salon-entrance.webp" alt="" loading="lazy" decoding="async"><div><small>День 3 · пример карточки</small><b>Салон «Шёлковые локоны»</b><span>Вход отмечен · фото и цены добавлены</span><em>★ 4,9 <i>Рейтинг для примера</i></em></div>';
+  why.appendChild(card);
+  const status=K.el('div','v62-launch-status');
+  status.innerHTML='<b>1</b><span>Изучаем район</span>';
+  why.appendChild(status);
+  let lastDay=-1;
+  const dayPanel=why.querySelector('.ym-days');
+  const sizeDays=()=>why.style.setProperty('--v62-days',dayPanel.offsetHeight+'px');
+  sizeDays();
+  if('ResizeObserver' in window)new ResizeObserver(sizeDays).observe(dayPanel);
+  const ws=mount(why,{
+   id:'why',detail:'why',routes:['why'],cycle:12000,
    area:(W,H,c,m)=>{
-    const days=rel(c.querySelector('.ym-days'),c);
-    return [m?30:65,m?40:55,W-(m?30:65),days.t-(m?18:30)];
+    const d=rel(c.querySelector('.ym-days'),c);
+    return [m?28:70,m?85:112,W-(m?32:90),d.t-(m?82:48)];
    },
    markers:(s,mark,rs)=>{
     const r=rs[0];
-    [0,.5,1].forEach((f,i)=>{
-      const p=K.at(r.p,f);
-      mark([p.x,p.y],'number',['Изучаем район','Отмечаем вход','Открываем карточку'][i],String(i+1));
-    });
+    mark(r.p[0],'start','Район','v62-why-start');
+    mark(r.p[r.p.length-1],'dest','Вход','v62-why-dest');
+   },
+   lineProgress:t=>K.ease((t-2200)/1800),
+   moveProgress:t=>YK62.drive((t-4000)/4000),
+   update:(s,t)=>{
+    const day=t<2200?0:t<8000?1:2;
+    if(day!==lastDay){
+     lastDay=day;
+     days.forEach((d,i)=>d.classList.toggle('v62-day-active',i===day));
+     status.querySelector('b').textContent=String(day+1);
+     status.querySelector('span').textContent=['Изучаем район','Отмечаем вход и строим маршрут','Открываем карточку'][day];
+    }
+    s.movers.forEach(m=>m.m.style.visibility=(!reduce&&t>=4000&&t<8000)?'visible':'hidden');
+    const dest=s.markers[1];
+    dest.m.style.opacity=String(reduce?1:K.ease((t-1800)/700));
+    card.classList.toggle('is-visible',reduce||day===2);
+    const fade=reduce?1:1-K.ease((t-11500)/500);
+    s.scene.style.opacity=String(fade);
+    if(fade<1)card.classList.remove('is-visible');
    }
+  });
+  days.forEach((d,i)=>{
+   d.tabIndex=0;d.setAttribute('role','button');
+   d.setAttribute('aria-label','Показать день '+(i+1));
+   const go=()=>{ws.elapsed=[0,4000,8000][i];render(ws);};
+   d.addEventListener('click',go);
+   d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
   });
  }
 
@@ -7100,17 +7803,41 @@ else{
  const lead=$('#lead .yl59-scene');
  if(lead){
   hide(lead,'.yl59-camera');
-  mount(lead,{
-   id:'lead',detail:'show',routes:['lead0','lead1','lead2'],dest:'',tilt:32,angle:-5,
-   color:i=>i===0?'#FF4D00':'#0047FF',
+  const leadPaths=[[[542.0,115.5],[544.0,130.5],[586.5,119.5],[589.0,120.5],[592.0,117.5],[637.5,126.5],[668.5,137.0],[686.0,145.0],[691.5,134.5],[726.7,160.9],[731.5,157.0],[735.2,158.5],[741.0,145.5],[748.0,148.0],[773.0,165.0],[776.0,163.0],[782.0,163.0],[783.7,166.8],[789.0,163.0],[793.5,166.5],[791.2,170.6],[809.5,181.0],[811.5,181.0],[843.0,152.0],[900.5,109.5],[916.0,103.0],[939.5,116.9]],[[669.0,53.0],[665.4,71.5],[693.5,74.5],[711.5,78.5],[721.0,56.0],[729.5,60.5],[755.5,67.5],[752.0,90.5],[805.0,100.5],[810.0,112.0],[818.0,120.0],[821.0,119.0],[826.8,124.8],[838.5,113.5],[840.5,115.5],[848.5,106.5],[850.9,108.6],[852.0,107.0],[877.0,128.0],[900.5,109.5],[914.0,103.0],[939.5,116.9]],[[747.5,-32.0],[761.0,-27.0],[769.5,-51.5],[802.5,-47.5],[811.0,-49.5],[827.0,-48.5],[860.0,-41.5],[897.5,-17.0],[912.5,-4.5],[937.6,22.4],[980.0,61.5],[948.5,102.5],[939.5,116.9]],[[940.5,-22.0],[932.0,-14.9],[952.9,5.7],[947.0,13.0],[949.5,15.0],[946.5,20.0],[948.0,28.5],[961.3,40.7],[959.5,43.0],[980.0,63.0],[961.5,85.0],[939.5,116.9]],[[1134.0,-35.0],[1128.0,-31.5],[1122.5,-34.0],[1110.0,-30.0],[1112.5,-24.5],[1103.0,-20.0],[1112.4,-0.8],[1060.5,33.5],[1039.6,53.4],[1031.0,65.0],[1028.5,66.5],[1025.0,65.0],[1007.5,85.0],[986.5,65.5],[982.3,63.5],[961.5,85.0],[939.5,116.9]],[[1208.0,51.0],[1202.0,43.0],[1205.0,39.0],[1211.5,38.5],[1204.1,25.9],[1147.5,71.5],[1144.3,73.7],[1141.7,70.7],[1139.5,71.5],[1122.0,87.4],[1113.4,78.1],[1095.5,93.5],[1090.0,92.0],[1071.8,106.8],[1061.0,94.0],[1025.0,65.0],[1007.5,85.0],[986.5,65.5],[982.3,63.5],[961.5,85.0],[939.5,116.9]],[[1330.5,121.5],[1336.0,134.0],[1346.0,138.0],[1348.6,144.4],[1317.5,157.5],[1278.5,196.3],[1248.5,220.5],[1191.0,236.5],[1187.3,235.8],[1174.5,216.0],[1151.3,226.9],[1149.5,225.2],[1116.6,234.0],[1115.5,231.5],[1099.5,234.0],[1090.0,212.5],[1083.2,212.5],[1076.8,198.9],[1069.0,202.0],[1045.5,206.0],[1037.5,186.5],[1029.0,187.0],[1029.0,181.0],[1020.0,184.0],[1016.0,182.0],[1009.6,184.4],[1003.8,170.0],[1002.3,170.6],[992.0,150.5],[970.0,133.0],[940.2,115.1],[939.5,116.9]],[[1203.7,185.2],[1196.0,194.0],[1174.0,212.5],[1157.5,222.5],[1116.6,234.0],[1115.5,231.5],[1099.5,234.0],[1090.0,212.5],[1083.2,212.5],[1076.8,198.9],[1069.0,202.0],[1045.5,206.0],[1037.5,186.5],[1029.0,187.0],[1029.0,181.0],[1020.0,184.0],[1016.0,182.0],[1009.6,184.4],[1003.8,170.0],[1002.3,170.6],[992.0,150.5],[970.0,133.0],[940.2,115.1],[939.5,116.9]],[[1134.4,264.5],[1113.5,269.5],[1102.5,240.0],[1100.0,240.5],[1095.5,235.0],[1086.0,214.0],[1083.2,212.5],[1076.8,198.9],[1069.0,202.0],[1045.5,206.0],[1037.5,186.5],[1029.0,187.0],[1029.0,181.0],[1020.0,184.0],[1016.0,182.0],[1009.6,184.4],[1003.8,170.0],[1002.3,170.6],[992.0,150.5],[970.0,133.0],[940.2,115.1],[939.5,116.9]],[[934.5,253.5],[926.5,242.0],[921.4,245.4],[915.6,237.6],[935.5,219.0],[937.4,216.9],[935.5,215.5],[943.0,208.0],[918.6,186.4],[919.6,184.9],[918.0,183.5],[932.5,143.0],[930.5,142.0],[939.5,116.9]],[[743.0,268.5],[739.5,264.0],[730.3,271.2],[718.5,257.5],[703.0,231.0],[711.0,220.5],[769.0,204.0],[772.9,199.7],[777.5,199.5],[780.5,188.0],[791.2,170.6],[811.5,181.0],[843.0,152.0],[853.5,145.5],[876.0,126.5],[877.0,128.0],[900.5,109.5],[914.0,103.0],[939.5,116.9]],[[669.5,186.5],[669.5,190.5],[697.5,213.0],[710.7,202.2],[714.0,206.0],[730.0,207.5],[731.0,209.0],[764.5,198.0],[774.8,186.2],[776.8,187.8],[788.0,168.5],[811.5,181.0],[843.0,152.0],[853.5,145.5],[876.0,126.5],[877.0,128.0],[900.5,109.5],[914.0,103.0],[939.5,116.9]]];
+  const queries=['кафе рядом','салон красоты','куда сходить','клиника рядом','завтрак рядом','маникюр рядом','обед рядом','стрижка рядом','кофе с собой','парикмахерская','десерты рядом','как добраться'];
+  const keys=leadPaths.map((p,i)=>{
+   const key='leadActivity'+i;
+   R[key]={...R.lead0,p:YK62.smooth(p,1.5)};
+   return key;
+  });
+  const color=i=>i%3===0?'#FF4D00':i%3===1?'#0047FF':'#121110';
+  const person='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5" fill="currentColor"/><path d="M5 20v-2.2a7 7 0 0 1 14 0V20Z" fill="currentColor"/></svg>';
+  const period=9000;
+  const phase=(s,i)=>((s.elapsed+(i*period/12)*5)%period)/period;
+  let controlKey='';
+  const ls=mount(lead,{
+   id:'lead',detail:'show',routes:keys,dest:'',cycle:period,
+   color,
    area:(W,H,c,m)=>{
-    if(m)return [30,55,W-30,H-30];
+    if(m)return [22,45,W-22,H-22];
     const head=rel($('#lead .yl-head'),c),contacts=rel($('#lead .yl-contacts'),c);
-    return [W*.10,head.b+65,W*.90,contacts.t-28];
+    return [W*.055,head.b+48,W*.945,contacts.t-24];
    },
-   update:s=>{
+   markers:(s,mark,rs)=>{
+    rs.forEach((r,i)=>{
+     const m=mark(r.p[0],'start',queries[i],'v62-search-origin');
+     m.m.style.setProperty('--person',color(i));
+    });
+    const r=rs[0];
+    const dest=mark(r.p[r.p.length-1],'dest','Ваш бизнес','v62-lead-dest');
+    dest.m.style.zIndex='5';
+   },
+   lineProgress:()=>1,
+   update:(s,t)=>{
     const control=$('#ylStage .v61-zoom-lead');
-    if(control){
+    const key=innerWidth+'x'+s.container.clientWidth+'x'+s.container.clientHeight+'x'+$('#ylStage').clientHeight;
+    if(control&&key!==controlKey){
+     controlKey=key;
      if(innerWidth<=900){
       const scene=rel(s.container,$('#ylStage'));
       control.style.top=(scene.t+8)+'px';
@@ -7122,11 +7849,35 @@ else{
     }
     const active=$('#ylStage').dataset.active;
     s.lines.forEach((l,i)=>{
-      if(active!==undefined){
-       l.line.style.opacity=String(Number(active)===i?1:.55);
-       if(Number(active)===i)l.line.style.stroke='#FF4D00';
-       else l.line.style.stroke=i===0?'#FF4D00':'#0047FF';
-      }else{l.line.style.opacity='1';l.line.style.stroke=i===0?'#FF4D00':'#0047FF';}
+     const u=reduce?(.25+i*.045):phase(s,i);
+     const build=reduce?1:K.ease((u-.04)/.22);
+     const travel=reduce?(.2+(i%5)*.14):YK62.drive((u-.16)/.70);
+     const appear=reduce?1:K.ease(u/.08);
+     const disappear=reduce?1:1-K.ease((u-.86)/.14);
+     const opacity=appear*disappear;
+     const pt=K.at(l.r.p,travel);
+     const mover=s.movers[i],origin=s.markers[i];
+     if(!mover.person){
+      mover.person=true;
+      mover.m.innerHTML=person;
+      mover.m.classList.add('v62-person');
+      mover.m.style.setProperty('--person',color(i));
+      mover.m.style.zIndex='3';
+     }
+     mover.p=[pt.x,pt.y];
+     const [x,y]=s.project(mover.p);
+     mover.m.style.transform='translate3d('+x.toFixed(2)+'px,'+y.toFixed(2)+'px,0)';
+     const moving=reduce?1:K.ease((u-.12)/.08);
+     mover.m.style.visibility='visible';
+     mover.m.style.opacity=String(opacity*moving);
+     origin.m.style.opacity=String(opacity);
+     const label=origin.m.querySelector('.k60-label');
+     label.style.opacity=String(reduce?(i%3===0?1:0):Math.max(0,1-K.ease((u-.30)/.18)));
+     K.draw(l.line,build);K.draw(l.halo,build);
+     const highlighted=active!==undefined&&i%3===Number(active);
+     l.line.style.opacity=String(opacity*(active===undefined?.82:highlighted?1:.35));
+     l.halo.style.opacity=String(opacity*.85);
+     l.line.style.stroke=highlighted?'#FF4D00':color(i);
     });
    }
   });
@@ -7159,48 +7910,70 @@ else{
  }
  scenes.forEach(s=>{if(['show','tariffs','lead'].includes(s.id))addControls(s,s.id==='lead'?$('#ylStage'):s.container);});
 
- let last=0;
- function loop(now){
-  const dt=last?Math.min(100,now-last):16;last=now;
-  if(!document.hidden){
-   scenes.forEach(s=>{
-    if(!s.visible)return;
-    if(!reduce)s.elapsed+=dt;
-    render(s);
-   });
+ let last=0,raf=0;
+ function startLoop(){
+  if(!raf&&!document.hidden&&scenes.some(s=>s.visible)){
+   last=0;raf=requestAnimationFrame(loop);
   }
-  requestAnimationFrame(loop);
  }
- requestAnimationFrame(loop);
- addEventListener('resize',()=>scenes.forEach(render));
+ function loop(now){
+  raf=0;
+  const dt=last?Math.min(100,now-last):16;last=now;
+  if(document.hidden)return;
+  let any=false;
+  scenes.forEach(s=>{
+   if(!s.visible)return;
+   any=true;
+   if(!reduce)s.elapsed+=dt;
+   render(s);
+  });
+  if(any)raf=requestAnimationFrame(loop);
+ }
+ document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){cancelAnimationFrame(raf);raf=0;}
+  else startLoop();
+ });
+ startLoop();
+ addEventListener('resize',()=>scenes.forEach(s=>{s.layoutDirty=true;if(s.visible)render(s);}));
  window.YK60.scenes=scenes;
  window.YK60.seekScene=(id,t)=>{const s=scenes.find(x=>x.id===id);if(s){s.elapsed=t;render(s);}};
- scenes.forEach(render);
 })();
 </script>
 
-<script id="yk-v61-tariffs-mobile">
+
+<script id="yk-lazy-v62">
 (function(){
- const scene=document.getElementById('ytScene');
- const detail=scene&&scene.querySelector('.v61-tar-detail');
- if(!detail)return;
- const box=document.createElement('div');box.className='v61-mobile-tariff';
- detail.insertBefore(box,detail.firstChild);
- function update(){
-  const t=scene.querySelector('.tar-tab[aria-selected="true"]');
-  if(!t)return;
-  box.innerHTML='';
-  t.querySelectorAll('.v61-tar-row').forEach(r=>{
-   const row=document.createElement('div');
-   const a=document.createElement('span');a.textContent=r.querySelector('small').textContent;
-   const b=document.createElement('b');b.textContent=r.lastElementChild.textContent.replace(/\s+/g,' ');
-   // Preserve spaces between words separated by line breaks.
-   b.textContent=[...r.lastElementChild.childNodes].map(n=>n.textContent).join(' ').trim();
-   row.append(a,b);box.appendChild(row);
+ const images=[...document.querySelectorAll('img[data-v62-src]')];
+ function load(im){
+  const src=im.getAttribute('data-v62-src');
+  if(src){im.src=src;im.removeAttribute('data-v62-src');}
+ }
+ if(!('IntersectionObserver' in window)){images.forEach(load);return;}
+ const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){load(e.target);io.unobserve(e.target);}
+ }),{rootMargin:'150px 0px'});
+ images.forEach(im=>io.observe(im));
+ function refresh(){
+  images.forEach(im=>{
+   if(!im.hasAttribute('data-v62-src'))return;
+   const r=im.getBoundingClientRect();
+   if(r.width&&r.height&&r.bottom>-150&&r.top<innerHeight+150){load(im);io.unobserve(im);}
   });
  }
- new MutationObserver(update).observe(scene,{attributes:true,attributeFilter:['data-plan']});
- update();
+ document.addEventListener('click',()=>requestAnimationFrame(refresh),{passive:true});
+ document.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Enter',' '].includes(e.key))requestAnimationFrame(refresh);});
+})();
+</script>
+<script id="yk-review-layout-v62">
+(function(){
+ const main=document.querySelector('#ysPane3 .v61-yreview-main');
+ if(!main)return;
+ const review=main.querySelector('.v61-yreview');
+ const body=document.createElement('div');body.className='v62-review-body';
+ const text=document.createElement('div');text.className='v62-review-text';
+ text.append(review.querySelector('.v61-yauthor'),review.querySelector('#ysRevText'),main.querySelector('.v61-yreply'));
+ body.append(text,review.querySelector('.v61-yreview-photos'));
+ review.replaceWith(body);
 })();
 </script>
 </body>

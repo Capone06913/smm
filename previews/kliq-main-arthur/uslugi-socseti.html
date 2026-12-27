@@ -5637,6 +5637,291 @@ img{display:block;max-width:100%}
  #why .k34-xr3{top:82%;height:16%}
 }
 
+
+/* ==========================================================================
+   v35 · full-width comparison curtain
+   ========================================================================== */
+#why #k34Curtain{position:absolute;inset:2.2cqw 0;--pos:50%;overflow:hidden}
+#why #k34Curtain .v35-layer{position:absolute;inset:0;width:100%;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) 17% auto;padding:4.2% 3.6% 4%;gap:2.2%;overflow:hidden}
+#why #k34Curtain .v35-before{background:#E6E1D7;color:#625E56}
+#why #k34Curtain .v35-after{background:#0047FF;color:#FFFFFF;clip-path:inset(0 0 0 var(--pos))}
+#why #k34Curtain .v35-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:2.4cqw;border-bottom:1px solid currentColor;font:800 max(10px,1.65cqw)/1.2 'Montserrat',sans-serif;letter-spacing:.055em;text-transform:uppercase}
+#why #k34Curtain .v35-before .v35-top{border-color:rgba(98,94,86,.35)}
+#why #k34Curtain .v35-after .v35-top{border-color:rgba(255,255,255,.45)}
+#why #k34Curtain .v35-top span:last-child{text-align:right}
+#why #k34Curtain .v35-after .v35-top span:last-child{color:#FF4D00}
+#why #k34Curtain .v35-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:5cqw;min-height:0}
+#why #k34Curtain .v35-num{font:900 min(19cqw,29cqh)/.82 'Montserrat',sans-serif;letter-spacing:-.065em;white-space:nowrap;margin:0}
+#why #k34Curtain .v35-num span{display:block}
+#why #k34Curtain .v35-num .v35-unit{font-size:.48em;letter-spacing:-.055em;margin-top:.12em;line-height:.95}
+#why #k34Curtain .v35-phrase{font:italic 500 min(7.1cqw,9.2cqh)/.98 'KliqSerif',serif;letter-spacing:-.04em;margin:0}
+#why #k34Curtain .v35-after .v35-phrase{color:#FFFFFF}
+#why #k34Curtain .v35-sound{display:flex;align-items:center;justify-content:space-between;gap:.65cqw;width:100%;min-height:0;height:100%}
+#why #k34Curtain .v35-sound i{display:block;flex:1 1 0;min-width:0;height:var(--h);border-radius:4px;background:#fff;transform-origin:center;animation:k34Wave 1.5s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.13s)}
+#why #k34Curtain .v35-sound i:nth-child(4n+1){background:#FF4D00}
+#why #k34Curtain .v35-before .v35-sound i{background:rgba(98,94,86,.38);height:12%;animation:none;min-height:3px}
+#why #k34Curtain .v35-before .v35-sound i:nth-child(8n+1){height:46%;background:rgba(98,94,86,.58)}
+#why #k34Curtain .v35-bottom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqw;padding-top:2.6cqw;border-top:1px solid rgba(98,94,86,.35);min-height:13.5%}
+#why #k34Curtain .v35-after .v35-bottom{border-color:rgba(255,255,255,.45)}
+#why #k34Curtain .v35-bottom>div{font:700 2.05cqw/1.25 'Montserrat',sans-serif;letter-spacing:-.025em;display:flex;align-items:flex-start;gap:.7cqw;min-width:0}
+#why #k34Curtain .v35-before .v35-bottom span{text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:#625E56}
+#why #k34Curtain .v35-bottom b{color:#FF4D00;font-weight:900;flex:0 0 auto}
+#why #k34Curtain .v35-before .v35-bottom b{color:#777168}
+#why #k34Curtain .k34-divider{left:var(--pos)}
+#why #k34Curtain .k34-handle{top:69%;left:50%}
+@media(max-width:720px){
+ #why #k34Curtain{inset:10px 0}
+ #why #k34Curtain .v35-layer{padding:18px 14px;grid-template-rows:auto minmax(0,1fr) 13% auto;gap:12px}
+ #why #k34Curtain .v35-top{font-size:9px;letter-spacing:.01em;padding-bottom:12px;gap:6px}
+ #why #k34Curtain .v35-main{grid-template-columns:1fr;align-content:center;gap:12px}
+ #why #k34Curtain .v35-num{display:flex;align-items:baseline;gap:8px;font-size:22cqw;line-height:.9}
+ #why #k34Curtain .v35-num .v35-unit{font-size:.55em;margin:0}
+ #why #k34Curtain .v35-phrase{font-size:10.5cqw;line-height:1}
+ #why #k34Curtain .v35-phrase br{display:none}
+ #why #k34Curtain .v35-sound{gap:2px}
+ #why #k34Curtain .v35-bottom{grid-template-columns:1fr;gap:7px;padding-top:12px}
+ #why #k34Curtain .v35-bottom>div{font-size:13px;line-height:1.25}
+ #why #k34Curtain .k34-handle{top:64%}
+}
+
+/* ==========================================================================
+   v35 · FAQ, nine questions on one screen
+   ========================================================================== */
+#faq.scr{background:#F5F0E8;color:#121110;padding:clamp(18px,2.8vh,32px) 0;scroll-margin-top:0}
+#faq>.wrap{width:min(96vw,1760px);max-width:min(96vw,1760px);padding:0;margin:0 auto}
+#faq .rv{opacity:1;transform:none;transition:none}
+#faq .sec-hd{display:flex;flex-direction:row;align-items:flex-end;justify-content:space-between;gap:28px;padding:0 0 clamp(12px,1.8vh,20px);margin:0 0 clamp(12px,2vh,24px);border-bottom:1px solid rgba(18,17,16,.2);flex:0 0 auto}
+#faq .sec-hd .h2{font:900 clamp(30px,3.05vw,56px)/1.04 'Montserrat',sans-serif;letter-spacing:-.045em;color:#121110}
+#faq .sec-hd .hl{color:#FF4D00}
+#faq .sec-hd .sub{margin:0;max-width:390px;font:500 16px/1.4 'Inter',sans-serif;color:#3C3A36}
+#faq .faq-grid{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);gap:clamp(20px,2vw,36px);align-items:stretch;min-height:0}
+#faq .faq-list{display:flex;flex-direction:column;border-top:1px solid rgba(18,17,16,.2);min-height:0}
+#faq .faq-q{position:relative;flex:1 1 0;display:grid;grid-template-columns:52px minmax(0,1fr) 24px;align-items:center;gap:10px;width:100%;min-height:0;padding:8px 16px;text-align:left;border:0;border-bottom:1px solid rgba(18,17,16,.16);border-radius:0;background:transparent;box-shadow:none;color:#121110;transition:background .18s,color .18s}
+#faq .faq-q::before{display:none;content:none}
+#faq .faq-q .v35-qn{font:900 clamp(22px,1.65vw,31px)/1 'Montserrat',sans-serif;letter-spacing:-.05em;color:#121110;font-variant-numeric:tabular-nums}
+#faq .faq-q b{font:700 clamp(15px,1.08vw,20px)/1.25 'Montserrat',sans-serif;letter-spacing:-.02em;color:inherit}
+#faq .faq-q .v35-arrow{font:700 22px/1 'Montserrat',sans-serif;text-align:right;opacity:0;transform:translateX(-4px);transition:opacity .18s,transform .18s}
+#faq .faq-q:hover{background:#FFFFFF}
+#faq .faq-q.is-active{background:#0047FF;color:#FFFFFF;padding:8px 16px;box-shadow:none;border-radius:10px;border-bottom-color:#0047FF}
+#faq .faq-q.is-active .v35-qn{color:#FFFFFF}
+#faq .faq-q.is-active .v35-arrow{opacity:1;transform:none}
+#faq .faq-q:focus-visible,#faq .v35-cta a:focus-visible{outline:3px solid #FF4D00;outline-offset:2px}
+#faq .faq-stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);background:#FFFFFF;border:1px solid rgba(18,17,16,.12);border-radius:22px;box-shadow:0 20px 50px rgba(18,17,16,.08);padding:0;min-width:0;min-height:0;overflow:hidden}
+#faq .faq-a{display:none;grid-area:1/1;min-height:0;min-width:0;flex-direction:column;justify-content:space-between;gap:clamp(12px,1.8vh,22px);padding:clamp(24px,2.5vw,46px);color:#121110;opacity:1;visibility:visible;animation:none;transform:none}
+#faq .faq-a.is-active{display:flex!important;opacity:1!important;visibility:visible!important;animation:none!important}
+#faq .v35-ahead{display:flex;align-items:center;justify-content:space-between;gap:20px;flex:0 0 auto}
+#faq .v35-anum{font:900 clamp(64px,5.8vw,112px)/.78 'Montserrat',sans-serif;letter-spacing:-.075em;color:#0047FF}
+#faq .v35-progress{display:flex;align-items:center;gap:5px;width:42%;flex:0 1 42%}
+#faq .v35-progress i{display:block;height:5px;flex:1;background:#F5F0E8;border-radius:3px}
+#faq .v35-progress i.is-on{background:#FF4D00}
+#faq .v35-body{display:flex;flex-direction:column;gap:clamp(12px,1.6vh,20px);flex:0 1 auto}
+#faq .faq-a h3{margin:0;font:900 clamp(28px,2.45vw,46px)/1.06 'Montserrat',sans-serif;letter-spacing:-.045em;color:#121110}
+#faq .faq-a p{margin:0;font:400 clamp(16px,1.2vw,22px)/1.48 'Inter',sans-serif;color:#121110}
+#faq .v35-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0;padding:0;list-style:none;flex:0 0 auto;border-top:1px solid rgba(18,17,16,.16)}
+#faq .v35-facts li{padding:clamp(12px,1.7vh,20px) 18px 0;min-width:0;border-left:1px solid rgba(18,17,16,.12)}
+#faq .v35-facts li:first-child{padding-left:0;border-left:0}
+#faq .v35-facts li:last-child{padding-right:0}
+#faq .v35-facts b{display:block;font:italic 500 clamp(23px,1.85vw,34px)/1.08 'KliqSerif',serif;letter-spacing:-.035em;color:#0047FF;margin-bottom:8px}
+#faq .v35-facts span{display:block;font:500 clamp(13px,.9vw,16px)/1.35 'Inter',sans-serif;color:#3C3A36}
+#faq .v35-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:clamp(12px,1.7vh,20px);border-top:1px solid rgba(18,17,16,.16);flex:0 0 auto}
+#faq .v35-cta>span{font:600 clamp(13px,.95vw,17px)/1.35 'Montserrat',sans-serif;color:#121110}
+#faq .v35-cta a{display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:15px 22px;border-radius:999px;background:#FF4D00;color:#FFFFFF;font:800 clamp(13px,.95vw,17px)/1.1 'Montserrat',sans-serif;white-space:nowrap;transition:transform .2s,background .2s}
+#faq .v35-cta a:hover{background:#0047FF;transform:translateY(-2px)}
+@media(min-width:1081px){
+ #faq.scr{height:calc(100svh - var(--hdr-h));min-height:calc(100svh - var(--hdr-h));justify-content:stretch}
+ #faq>.wrap{height:100%;display:flex;flex-direction:column;min-height:0}
+ #faq .faq-grid{flex:1 1 auto;grid-template-rows:minmax(0,1fr)}
+}
+@media(min-width:1081px) and (max-height:800px){
+ #faq.scr{padding:14px 0}
+ #faq .sec-hd{padding-bottom:10px;margin-bottom:12px}
+ #faq .sec-hd .h2{font-size:34px}
+ #faq .sec-hd .sub{font-size:13px;max-width:300px}
+ #faq .faq-q{grid-template-columns:40px minmax(0,1fr) 18px;gap:8px;padding:4px 12px}
+ #faq .faq-q.is-active{padding:4px 12px}
+ #faq .faq-q .v35-qn{font-size:23px}
+ #faq .faq-q b{font-size:15px;line-height:1.22}
+ #faq .faq-a{padding:22px 28px;gap:12px}
+ #faq .v35-anum{font-size:54px}
+ #faq .v35-body{gap:10px}
+ #faq .faq-a h3{font-size:30px}
+ #faq .faq-a p{font-size:16px;line-height:1.4}
+ #faq .v35-facts li{padding-top:12px}
+ #faq .v35-facts b{font-size:25px;margin-bottom:5px}
+ #faq .v35-facts span{font-size:13px}
+ #faq .v35-cta{padding-top:12px}
+ #faq .v35-cta a{padding:11px 17px;font-size:13px}
+}
+@media(max-width:1080px){
+ #faq .sec-hd{flex-direction:column;align-items:flex-start;gap:10px}
+ #faq .sec-hd .h2{font-size:clamp(30px,6vw,46px)}
+ #faq .faq-grid{grid-template-columns:1fr}
+ #faq .faq-q{min-height:58px}
+ #faq .faq-stage{min-height:440px}
+}
+@media(max-width:720px){
+ #faq.scr{height:auto;min-height:0;padding:28px 0}
+ #faq .faq-q{grid-template-columns:32px minmax(0,1fr) 12px;gap:8px;padding:12px 8px}
+ #faq .faq-q.is-active{padding:12px 8px}
+ #faq .faq-q .v35-qn{font-size:21px}
+ #faq .faq-q b{font-size:15px}
+ #faq .faq-a{padding:22px 18px;gap:20px}
+ #faq .v35-anum{font-size:58px}
+ #faq .faq-a h3{font-size:28px}
+ #faq .faq-a p{font-size:16px}
+ #faq .v35-facts{grid-template-columns:1fr}
+ #faq .v35-facts li,#faq .v35-facts li:first-child{padding:10px 0;border-left:0;border-bottom:1px solid rgba(18,17,16,.1);display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center}
+ #faq .v35-facts b{font-size:22px;margin:0}
+ #faq .v35-cta{flex-direction:column;align-items:stretch}
+ #faq .v35-cta a{white-space:normal;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+ #why #k34Curtain *,#faq *{animation:none!important;transition:none!important}
+}
+
+/* v35 refinements */
+#why #k34Curtain .v35-layer{display:grid;grid-template-rows:auto minmax(0,1fr) 15% 21%;gap:2.5%;padding:3.5% 3.6% 3.5%}
+#why #k34Curtain .v35-main{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:2.2cqw}
+#why #k34Curtain .v35-num{display:flex;align-items:baseline;justify-content:space-between;width:100%;font-size:min(23cqw,27cqh);line-height:.82;letter-spacing:-.065em}
+#why #k34Curtain .v35-num .v35-unit{font-size:1em;margin:0;line-height:.82;letter-spacing:-.065em}
+#why #k34Curtain .v35-phrase{font-size:min(7.5cqw,9cqh);line-height:.98;text-align:left}
+#why #k34Curtain .v35-after .v35-top span:last-child{color:#fff;display:flex;align-items:center;gap:1cqw}
+#why #k34Curtain .v35-after .v35-top span:last-child::before{content:"";width:1.2cqw;height:1.2cqw;min-width:6px;min-height:6px;border-radius:50%;background:#FF4D00}
+#why #k34Curtain .v35-bottom{min-height:0;align-items:center;padding-top:2cqw;gap:2.4cqw}
+#why #k34Curtain .v35-bottom>div{font-size:2.35cqw;line-height:1.25;align-items:center}
+#why #k34Curtain .v35-before .v35-sound{gap:.65cqw}
+#why #k34Curtain .v35-before .v35-sound i{height:calc(var(--h) * .38);background:rgba(98,94,86,.30);border-radius:2px}
+#why #k34Curtain .v35-before .v35-sound i:nth-child(8n+1){height:65%;background:rgba(98,94,86,.48)}
+#why #k34Curtain .k34-handle{top:68%}
+
+#faq .sec-hd>div{flex:1 1 auto;min-width:0}
+#faq .sec-hd .h2{font-size:clamp(30px,2.65vw,49px);white-space:nowrap}
+#faq .sec-hd .sub{flex:0 0 auto;max-width:340px}
+#faq .faq-q.is-active,#faq .faq-q.is-active:hover{background:#0047FF;color:#fff;transition:none}
+#faq .faq-a{justify-content:flex-start;gap:0}
+#faq .v35-ahead{margin-bottom:clamp(16px,2.5vh,30px)}
+#faq .v35-body{flex:1 1 auto;justify-content:center}
+#faq .v35-facts{margin-top:clamp(14px,2vh,24px);margin-bottom:clamp(14px,2.2vh,26px)}
+#faq .v35-facts b{white-space:nowrap}
+#faq .v35-progress i{background:#F5F0E8}
+#faq .v35-progress i.is-on{background:#FF4D00}
+
+@media(min-width:1081px) and (max-height:800px){
+ #faq .sec-hd .h2{font-size:36px}
+ #faq .v35-ahead{margin-bottom:10px}
+ #faq .v35-facts{margin-top:12px;margin-bottom:12px}
+ #faq .faq-a h3{font-size:32px}
+ #faq .faq-a p{font-size:17px}
+ #faq .faq-q b{font-size:16px}
+}
+@media(max-width:1080px){
+ #faq .sec-hd .h2{white-space:normal;font-size:clamp(30px,6vw,46px)}
+}
+@media(max-width:720px){
+ #why #k34Curtain .v35-layer{grid-template-rows:auto minmax(0,1fr) 11% auto;gap:12px;padding:18px 14px}
+ #why #k34Curtain .v35-main{gap:14px}
+ #why #k34Curtain .v35-num{font-size:19cqw;justify-content:flex-start;gap:8px}
+ #why #k34Curtain .v35-num .v35-unit{font-size:1em}
+ #why #k34Curtain .v35-phrase{font-size:10cqw}
+ #why #k34Curtain .v35-phrase br{display:inline}
+ #why #k34Curtain .v35-bottom{display:grid;gap:7px;padding-top:12px}
+ #why #k34Curtain .v35-bottom>div{font-size:13px}
+ #why #k34Curtain .v35-after .v35-top span:last-child::before{display:none}
+ #faq .v35-facts b{white-space:normal}
+}
+
+/* v35: readable halves and complete full-width layers */
+#why #k34Curtain .v35-layer{grid-template-rows:auto minmax(0,1fr) 16% 20%;gap:2.5%;padding:3.5% 3.6%}
+#why #k34Curtain .v35-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6cqw;align-items:center}
+#why #k34Curtain .v35-num{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.02em;font-size:min(25cqw,30cqh);line-height:.78}
+#why #k34Curtain .v35-num .v35-unit{font-size:.52em;line-height:.9;margin-top:.08em;letter-spacing:-.06em}
+#why #k34Curtain .v35-phrase{font-size:min(8.1cqw,10.4cqh);line-height:.98;letter-spacing:-.045em}
+#why #k34Curtain .v35-bottom{grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqw;align-content:center}
+#why #k34Curtain .v35-bottom>div{font-size:2.45cqw;align-items:flex-start}
+#why #k34Curtain .k34-handle{top:68.5%}
+
+#faq .sec-hd .sub{max-width:430px;font-size:15px}
+#faq .v35-facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+#faq .faq-a h3{text-wrap:balance}
+#faq .faq-a p{text-wrap:pretty}
+
+@media(max-width:720px){
+ #why #k34Curtain .v35-layer{grid-template-rows:auto minmax(0,1fr) 11% auto;gap:12px;padding:18px 14px}
+ #why #k34Curtain .v35-main{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:14px}
+ #why #k34Curtain .v35-num{flex-direction:row;align-items:baseline;justify-content:flex-start;gap:8px;font-size:19cqw;line-height:.9}
+ #why #k34Curtain .v35-num .v35-unit{font-size:1em;margin:0}
+ #why #k34Curtain .v35-phrase{font-size:10cqw;line-height:1}
+ #why #k34Curtain .v35-phrase br{display:none}
+ #why #k34Curtain .v35-bottom{grid-template-columns:1fr;gap:7px}
+ #why #k34Curtain .v35-bottom>div{font-size:13px}
+ #why #k34Curtain .k34-handle{top:64%}
+}
+
+/* v35: align lower details to the central divider */
+#why #k34Curtain .v35-layer{grid-template-rows:auto minmax(0,1fr) 15% 23%;gap:2.5%}
+#why #k34Curtain .v35-phrase{font-size:min(7.6cqw,9.4cqh);line-height:1.02}
+#why #k34Curtain .v35-bottom{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+ grid-template-rows:auto auto;
+ gap:1.6cqw 6cqw;
+ align-content:center;
+ padding-top:2cqw;
+}
+#why #k34Curtain .v35-bottom>div{font-size:2.35cqw;line-height:1.25}
+#why #k34Curtain .v35-bottom>div:nth-child(1){grid-column:1;grid-row:1}
+#why #k34Curtain .v35-bottom>div:nth-child(2){grid-column:2;grid-row:1}
+#why #k34Curtain .v35-bottom>div:nth-child(3){grid-column:1;grid-row:2}
+
+#faq .sec-hd .sub{max-width:450px}
+
+@media(max-width:720px){
+ #why #k34Curtain .v35-layer{grid-template-rows:auto minmax(0,1fr) 11% auto;gap:12px}
+ #why #k34Curtain .v35-phrase{font-size:10cqw;line-height:1}
+ #why #k34Curtain .v35-phrase br{display:none}
+ #why #k34Curtain .v35-bottom{display:flex;flex-direction:column;justify-content:center;gap:7px}
+ #why #k34Curtain .v35-bottom>div{font-size:13px}
+}
+
+@media(min-width:721px){
+ #why #k34Curtain .v35-layer{grid-template-rows:auto minmax(0,1fr) 16% 19%}
+ #why #k34Curtain .v35-bottom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto;gap:2.2cqw;align-items:start;align-content:center}
+ #why #k34Curtain .v35-bottom>div:nth-child(n){grid-column:auto;grid-row:auto}
+ #why #k34Curtain .v35-bottom>div{font-size:2.25cqw;line-height:1.3}
+}
+
+@media(min-width:721px){
+ #why #k34Curtain .v35-bottom{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto;gap:2.2cqw;align-content:center}
+ #why #k34Curtain .v35-bottom>div{font-size:2.15cqw;align-items:center}
+}
+@media(max-width:720px){
+ #why #k34Curtain .v35-bottom{align-items:stretch}
+ #why #k34Curtain .v35-bottom>div{width:100%}
+}
+
+@media(max-width:720px){
+ #faq .faq-a .v35-facts{grid-template-columns:minmax(0,1fr)}
+ #faq .faq-a .v35-facts li{width:100%;min-width:0;grid-template-columns:minmax(0,105px) minmax(0,1fr)}
+}
+@media(min-width:1081px) and (min-height:801px){
+ #faq .faq-a h3{font-size:clamp(30px,2.7vw,50px)}
+ #faq .faq-a p{font-size:clamp(17px,1.3vw,24px)}
+}
+
+@media(min-width:1081px) and (max-width:1500px){
+ #faq .sec-hd{gap:20px}
+ #faq .sec-hd .h2{font-size:32px;white-space:normal}
+ #faq .sec-hd .sub{flex:0 0 250px;max-width:250px;font-size:13px;line-height:1.35}
+}
+@media(min-width:1081px) and (max-width:1280px){
+ #faq .sec-hd .h2{font-size:29px}
+}
+@media(max-width:1080px){
+ #faq .faq-a{scroll-margin-top:calc(var(--hdr-h) + 12px)}
+ #faq .faq-a .v35-facts b{overflow-wrap:anywhere}
+}
+
+#faq .faq-a[hidden]{display:none!important}
 </style>
 <script type="application/ld+json">
 {
@@ -5666,42 +5951,74 @@ img{display:block;max-width:100%}
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Можно ли обойтись без Яндекс Директа и вести соцсети на органике?",
+          "name": "Сколько стоит ведение соцсетей под ключ в месяц и что входит в цену?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Да, начинаем с бесплатной органики: регулярные посты, карточки и экспертные статьи работают без оплаты за клики. Рекламу подключаем отдельно только при наличии бюджета."
+            "text": "От 48 600 ₽ в месяц за полный цикл работы. Ведение соцсетей под ключ стоит от 48 600 ₽ в месяц. В цену входят аудит и упаковка, контент-план, ежедневные публикации 7/0 на выбранных площадках, подбор визуалов, проверка по 38-ФЗ и 168-ФЗ, маркировка и пятничный отчёт со ссылками. Старт: Аудит, упаковка и контент-план. 7/0: Ежедневные публикации и подбор визуалов. Пятница: Отчёт со ссылками на публикации."
           }
         },
         {
           "@type": "Question",
-          "name": "Как проходит старт и нужно ли каждый день присылать темы и фото?",
+          "name": "Как проходит старт и сколько времени потребуется от собственника?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "На старте вы отвечаете на понятный бриф с вопросами о бизнесе голосом или текстом, прикладываете брендбук, материалы и цели. Если нужен созвон с основателем агентства, проводим его лично. Дальше команда сама готовит темы, тексты, визуал и выпускает публикации каждый день."
+            "text": "Короткий бриф на старте, дальше работаем мы. Вы отвечаете на короткий бриф голосом или текстом и присылаете свои материалы и цели. При необходимости проводим личный созвон с основателем. Первые публикации запускаем за 72 часа, а дальше от вас нужна только обратная связь, если вы захотите её дать. От вас: Бриф, материалы и цели бизнеса. По желанию: Личный созвон с основателем. 72 часа: Запуск первых публикаций."
           }
         },
         {
           "@type": "Question",
-          "name": "Как вы защищаете бизнес от штрафов и следите за маркировкой рекламы?",
+          "name": "Какие соцсети лучше вести бизнесу в России сейчас?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Каждый текст, акцию и рекламную публикацию проверяем по требованиям 38-ФЗ, 152-ФЗ, 168-ФЗ и правил маркировки рекламы до выхода в ленту."
+            "text": "Те, в которых есть ваши клиенты. Подбираем связку под вашу нишу и аудиторию: ВКонтакте, Telegram, MAX, Одноклассники, Дзен. Для экспертов и B2B добавляем VC.ru, Пикабу, Хабр, TenChat, Сетку и LinkedIn. Не распыляемся, а ведём площадки, где есть ваши клиенты. Соцсети: ВКонтакте, Telegram, MAX, Одноклассники. Статьи: Дзен и блог-платформы. Выбор: Под вашу нишу и аудиторию."
           }
         },
         {
           "@type": "Question",
-          "name": "Кто гарантирует, что публикации будут выходить каждый день 7/0?",
+          "name": "Можно ли вести соцсети без съёмок и если нет своих фото и видео?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ритм 7/0 и запуск за 72 часа закреплены в договоре и плане на месяц. Каждую пятницу вы получаете письменный отчёт со ссылками на все вышедшие публикации."
+            "text": "Да, сниматься на камеру не обязательно. Да, можно. Для постов и статей используем ваши материалы, предметные и редакционные визуалы в фирменном стиле. Сниматься на камеру не обязательно, а если пришлёте готовые ролики, опубликуем их в VK Видео и RuTube. Ваши материалы: Используем всё, что уже есть у бизнеса. Визуалы: Предметные и редакционные, в фирменном стиле. Готовые ролики: Публикуем в VK Видео и RuTube."
           }
         },
         {
           "@type": "Question",
-          "name": "Почему стоимость ведения соцсетей начинается от 48 600 ₽ в месяц?",
+          "name": "Можно ли получать клиентов из соцсетей без платной рекламы и Яндекс Директа?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "В цену заложена ежедневная работа команды без выходных, редактура, дизайн карточек, проверка текстов по 38-ФЗ и аналитика, без срывов и пропаданий."
+            "text": "Да, начинаем с бесплатной органики. Да, начинаем с бесплатной органики: регулярного выхода 7/0, поисковых статей в Дзене и на блог-платформах, аккуратной упаковки витрины и навигации. Платную рекламу подключаем только тогда, когда вы сами выделите бюджет. 7/0: Регулярный выход публикаций. Поиск: Статьи в Дзене и на блог-платформах. Витрина: Понятная упаковка и навигация."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как вы защищаете бизнес от штрафов по 38-ФЗ, 168-ФЗ и маркировке erid?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Проверяем каждую публикацию до выхода. Каждый рекламный пост, акцию, формулировку и иностранное слово проверяем до выхода. Убираем рискованные превосходные степени без доказательств и оформляем маркировку erid по требованиям закона. 38-ФЗ: Убираем превосходные степени без доказательств. 168-ФЗ: Проверяем иностранные слова. erid: Оформляем маркировку по требованиям закона."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Чем агентство KLIQ отличается от фрилансера или штатного СММ-специалиста?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "За ваши соцсети отвечает целая команда. Фрилансер может пропасть, уйти в отпуск или сорвать график, а штатный сотрудник обходится дороже с учётом зарплаты и налогов. У нас работает команда с 2023 года в ритме 7/0, с редактурой, проверкой рекламы и прозрачным объёмом выходов. С 2023 года: Работаем командой. 7/0: Публикации без выходных. Прозрачно: Вы видите весь объём выходов."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Через сколько выйдут первые публикации и когда появятся первые заявки?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Первые публикации выйдут в течение 72 часов. Первые посты и обновлённая упаковка выходят в течение 72 часов после старта. Живые реакции и первые обращения обычно приходят в первые недели регулярной работы, но сроки зависят от ниши, чека и готовности отдела продаж. 72 часа: Первые посты и обновлённая упаковка. Первые недели: Реакции и первые обращения. Сроки: Зависят от ниши, чека и продаж."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как вы отчитываетесь о работе и можно ли сменить тариф или поставить паузу?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Каждую пятницу присылаем отчёт со ссылками. Каждую пятницу вы получаете короткий отчёт со ссылками на все вышедшие публикации и ключевыми фактами. Площадки и доступы всегда остаются у вас, а состав площадок или тариф можно скорректировать со следующего месяца. Возможность и условия паузы обсуждаем с вами отдельно. Пятница: Короткий отчёт с ключевыми фактами. Ваше: Площадки и доступы остаются у вас. Новый месяц: Можно изменить площадки или тариф."
           }
         }
       ]
@@ -5709,9 +6026,24 @@ img{display:block;max-width:100%}
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://kliq.ru/" },
-        { "@type": "ListItem", "position": 2, "name": "Услуги и цены", "item": "https://kliq.ru/uslugi.html" },
-        { "@type": "ListItem", "position": 3, "name": "Соцсети под ключ", "item": "https://kliq.ru/uslugi-socseti.html" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Главная",
+          "item": "https://kliq.ru/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Услуги и цены",
+          "item": "https://kliq.ru/uslugi.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Соцсети под ключ",
+          "item": "https://kliq.ru/uslugi-socseti.html"
+        }
       ]
     }
   ]
@@ -7075,31 +7407,34 @@ img{display:block;max-width:100%}
             </div>
 
             <div class="k34-scene k34-s2" data-k34="1" role="tabpanel" aria-label="Бриф и созвон с основателем" aria-hidden="true" inert>
-              <div class="k34-curtain" id="k34Curtain">
-                <div class="k34-clayer k34-cbefore">
-                  <div class="k34-chalf k34-cleft">
-                    <div class="k34-clabel">Обычный подрядчик</div>
-                    <div class="k34-cnum">3 ЧАСА</div>
-                    <div class="k34-italic k34-citalic">пустых<br>созвонов</div>
-                    <div class="k34-cbottom">
-                      <div class="k34-cross"><span>40 слайдов воды</span></div>
-                      <div class="k34-cross"><span>неделя согласований</span></div>
-                      <div class="k34-cross"><span>менеджер передал менеджеру</span></div>
+              <div class="k34-curtain" id="k34Curtain" style="--pos:50%;--cut:50%">
+                  <div class="v35-layer v35-before">
+                    <div class="v35-top"><span>ОБЫЧНЫЙ ПОДРЯДЧИК</span><span>ДОЛГИЙ СТАРТ</span></div>
+                    <div class="v35-main">
+                      <div class="v35-num"><span>3</span> <span class="v35-unit">ЧАСА</span></div>
+                      <div class="v35-phrase">пустых <br>созвонов <br>до первого <br>поста</div>
+                    </div>
+                    <div class="v35-sound" aria-hidden="true"><i style="--i:0;--h:55%"></i><i style="--i:1;--h:79%"></i><i style="--i:2;--h:89%"></i><i style="--i:3;--h:83%"></i><i style="--i:4;--h:66%"></i><i style="--i:5;--h:44%"></i><i style="--i:6;--h:32%"></i><i style="--i:7;--h:38%"></i><i style="--i:8;--h:33%"></i><i style="--i:9;--h:39%"></i><i style="--i:10;--h:49%"></i><i style="--i:11;--h:51%"></i><i style="--i:12;--h:40%"></i><i style="--i:13;--h:41%"></i><i style="--i:14;--h:67%"></i><i style="--i:15;--h:87%"></i><i style="--i:16;--h:95%"></i><i style="--i:17;--h:86%"></i><i style="--i:18;--h:63%"></i><i style="--i:19;--h:35%"></i><i style="--i:20;--h:49%"></i><i style="--i:21;--h:62%"></i><i style="--i:22;--h:62%"></i><i style="--i:23;--h:51%"></i><i style="--i:24;--h:38%"></i><i style="--i:25;--h:31%"></i><i style="--i:26;--h:31%"></i><i style="--i:27;--h:43%"></i><i style="--i:28;--h:61%"></i><i style="--i:29;--h:76%"></i><i style="--i:30;--h:81%"></i><i style="--i:31;--h:70%"></i><i style="--i:32;--h:47%"></i><i style="--i:33;--h:43%"></i><i style="--i:34;--h:70%"></i><i style="--i:35;--h:85%"></i><i style="--i:36;--h:85%"></i><i style="--i:37;--h:72%"></i><i style="--i:38;--h:51%"></i><i style="--i:39;--h:33%"></i><i style="--i:40;--h:36%"></i><i style="--i:41;--h:33%"></i><i style="--i:42;--h:38%"></i><i style="--i:43;--h:50%"></i><i style="--i:44;--h:55%"></i><i style="--i:45;--h:48%"></i><i style="--i:46;--h:31%"></i><i style="--i:47;--h:57%"></i><i style="--i:48;--h:81%"></i><i style="--i:49;--h:94%"></i><i style="--i:50;--h:91%"></i><i style="--i:51;--h:73%"></i><i style="--i:52;--h:47%"></i><i style="--i:53;--h:39%"></i><i style="--i:54;--h:56%"></i><i style="--i:55;--h:60%"></i></div>
+                    <div class="v35-bottom">
+                      <div><b aria-hidden="true">×</b><span>40 слайдов воды</span></div>
+                      <div><b aria-hidden="true">×</b><span>неделя согласований</span></div>
+                      <div><b aria-hidden="true">×</b><span>менеджер передал менеджеру</span></div>
                     </div>
                   </div>
-                </div>
-                <div class="k34-clayer k34-cafter" id="k34CAfter">
-                  <div class="k34-chalf k34-cright">
-                    <div class="k34-clabel">KLIQ / КЛИК</div>
-                    <div class="k34-cnum">5 МИН</div>
-                    <div class="k34-italic k34-citalic">бриф голосом<br>или текстом</div>
-                    <div class="k34-cbottom">
-                      <div class="k34-wave" aria-hidden="true"><i style="--i:0;--h:30%"></i><i style="--i:1;--h:48%"></i><i style="--i:2;--h:70%"></i><i style="--i:3;--h:42%"></i><i style="--i:4;--h:88%"></i><i style="--i:5;--h:60%"></i><i style="--i:6;--h:100%"></i><i style="--i:7;--h:76%"></i><i style="--i:8;--h:45%"></i><i style="--i:9;--h:92%"></i><i style="--i:10;--h:64%"></i><i style="--i:11;--h:36%"></i><i style="--i:12;--h:80%"></i><i style="--i:13;--h:100%"></i><i style="--i:14;--h:58%"></i><i style="--i:15;--h:72%"></i><i style="--i:16;--h:40%"></i><i style="--i:17;--h:54%"></i><i style="--i:18;--h:28%"></i></div>
-                      <div class="k34-call"><span class="k34-plus">+</span><span>личный созвон с основателем, когда нужен</span></div>
+                  <div class="v35-layer v35-after" id="k34CAfter">
+                    <div class="v35-top"><span>KLIQ / КЛИК</span><span>БЫСТРЫЙ СТАРТ</span></div>
+                    <div class="v35-main">
+                      <div class="v35-num"><span>5</span> <span class="v35-unit">МИН</span></div>
+                      <div class="v35-phrase">бриф <br>голосом или <br>текстом</div>
+                    </div>
+                    <div class="v35-sound" aria-hidden="true"><i style="--i:0;--h:55%"></i><i style="--i:1;--h:79%"></i><i style="--i:2;--h:89%"></i><i style="--i:3;--h:83%"></i><i style="--i:4;--h:66%"></i><i style="--i:5;--h:44%"></i><i style="--i:6;--h:32%"></i><i style="--i:7;--h:38%"></i><i style="--i:8;--h:33%"></i><i style="--i:9;--h:39%"></i><i style="--i:10;--h:49%"></i><i style="--i:11;--h:51%"></i><i style="--i:12;--h:40%"></i><i style="--i:13;--h:41%"></i><i style="--i:14;--h:67%"></i><i style="--i:15;--h:87%"></i><i style="--i:16;--h:95%"></i><i style="--i:17;--h:86%"></i><i style="--i:18;--h:63%"></i><i style="--i:19;--h:35%"></i><i style="--i:20;--h:49%"></i><i style="--i:21;--h:62%"></i><i style="--i:22;--h:62%"></i><i style="--i:23;--h:51%"></i><i style="--i:24;--h:38%"></i><i style="--i:25;--h:31%"></i><i style="--i:26;--h:31%"></i><i style="--i:27;--h:43%"></i><i style="--i:28;--h:61%"></i><i style="--i:29;--h:76%"></i><i style="--i:30;--h:81%"></i><i style="--i:31;--h:70%"></i><i style="--i:32;--h:47%"></i><i style="--i:33;--h:43%"></i><i style="--i:34;--h:70%"></i><i style="--i:35;--h:85%"></i><i style="--i:36;--h:85%"></i><i style="--i:37;--h:72%"></i><i style="--i:38;--h:51%"></i><i style="--i:39;--h:33%"></i><i style="--i:40;--h:36%"></i><i style="--i:41;--h:33%"></i><i style="--i:42;--h:38%"></i><i style="--i:43;--h:50%"></i><i style="--i:44;--h:55%"></i><i style="--i:45;--h:48%"></i><i style="--i:46;--h:31%"></i><i style="--i:47;--h:57%"></i><i style="--i:48;--h:81%"></i><i style="--i:49;--h:94%"></i><i style="--i:50;--h:91%"></i><i style="--i:51;--h:73%"></i><i style="--i:52;--h:47%"></i><i style="--i:53;--h:39%"></i><i style="--i:54;--h:56%"></i><i style="--i:55;--h:60%"></i></div>
+                    <div class="v35-bottom">
+                      <div><b aria-hidden="true">+</b><span>личный созвон с основателем, когда нужен</span></div>
+                      <div><b aria-hidden="true">+</b><span>прямой контакт без прослоек</span></div>
+                      <div><b aria-hidden="true">+</b><span>старт работ в тот же день</span></div>
                     </div>
                   </div>
-                </div>
-                <div class="k34-divider" id="k34Divider" role="slider" tabindex="0" aria-label="Сравнение: обычный подрядчик и KLIQ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+                  <div class="k34-divider" id="k34Divider" role="slider" tabindex="0" aria-label="Сравнение: обычный подрядчик и KLIQ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
                   <span class="k34-handle" aria-hidden="true"><svg viewBox="0 0 26 16" fill="none"><path d="M8 2L2 8l6 6M18 2l6 6-6 6" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                 </div>
               </div>
@@ -7208,100 +7543,143 @@ img{display:block;max-width:100%}
      ====================================================================== -->
 <section class="scr scr-alt" id="faq">
   <div class="wrap">
-    <div class="sec-hd rv">
+    <div class="sec-hd">
       <div>
         <h2 class="h2">Частые вопросы о ведении <span class="hl">соцсетей под ключ</span></h2>
       </div>
       <p class="sub">Отвечаем прямо на то, что предприниматели спрашивают перед стартом работы.</p>
     </div>
 
-    <div class="faq-grid rv rv-d1">
-      <div class="faq-list" id="faqList">
-        <button class="faq-q is-active" type="button" data-faq="0">
-          <span class="k-idx">01</span>
-          <b>Как проходит старт и нужно ли каждый день присылать темы и фото?</b>
+    <div class="faq-grid">
+      <div class="faq-list" id="faqList" role="tablist" aria-orientation="vertical" aria-label="Частые вопросы о ведении соцсетей">
+        <button class="faq-q is-active" type="button" role="tab" id="faq-q-0" data-faq="0" aria-selected="true" aria-controls="faq-a-0" tabindex="0">
+          <span class="v35-qn">01</span>
+          <b>Сколько стоит ведение соцсетей под ключ в месяц и что входит в цену?</b>
+          <span class="v35-arrow" aria-hidden="true">→</span>
         </button>
-        <button class="faq-q" type="button" data-faq="1">
-          <span class="k-idx">02</span>
-          <b>Можно ли обойтись без Яндекс Директа и вести соцсети на органике?</b>
+        <button class="faq-q" type="button" role="tab" id="faq-q-1" data-faq="1" aria-selected="false" aria-controls="faq-a-1" tabindex="-1">
+          <span class="v35-qn">02</span>
+          <b>Как проходит старт и сколько времени потребуется от собственника?</b>
+          <span class="v35-arrow" aria-hidden="true">→</span>
         </button>
-        <button class="faq-q" type="button" data-faq="2">
-          <span class="k-idx">03</span>
-          <b>У нас нет видео и мы не хотим сниматься на камеру. Получится?</b>
+        <button class="faq-q" type="button" role="tab" id="faq-q-2" data-faq="2" aria-selected="false" aria-controls="faq-a-2" tabindex="-1">
+          <span class="v35-qn">03</span>
+          <b>Какие соцсети лучше вести бизнесу в России сейчас?</b>
+          <span class="v35-arrow" aria-hidden="true">→</span>
         </button>
-        <button class="faq-q" type="button" data-faq="3">
-          <span class="k-idx">04</span>
-          <b>Как вы защищаете бизнес от штрафов и следите за маркировкой рекламы?</b>
+        <button class="faq-q" type="button" role="tab" id="faq-q-3" data-faq="3" aria-selected="false" aria-controls="faq-a-3" tabindex="-1">
+          <span class="v35-qn">04</span>
+          <b>Можно ли вести соцсети без съёмок и если нет своих фото и видео?</b>
+          <span class="v35-arrow" aria-hidden="true">→</span>
         </button>
-        <button class="faq-q" type="button" data-faq="4">
-          <span class="k-idx">05</span>
-          <b>Кто гарантирует, что публикации будут выходить каждый день 7/0?</b>
+        <button class="faq-q" type="button" role="tab" id="faq-q-4" data-faq="4" aria-selected="false" aria-controls="faq-a-4" tabindex="-1">
+          <span class="v35-qn">05</span>
+          <b>Можно ли получать клиентов из соцсетей без платной рекламы и Яндекс Директа?</b>
+          <span class="v35-arrow" aria-hidden="true">→</span>
         </button>
-        <button class="faq-q" type="button" data-faq="5">
-          <span class="k-idx">06</span>
-          <b>Почему стоимость начинается от 48 600 ₽ и чем это отличается от фрилансера?</b>
+        <button class="faq-q" type="button" role="tab" id="faq-q-5" data-faq="5" aria-selected="false" aria-controls="faq-a-5" tabindex="-1">
+          <span class="v35-qn">06</span>
+          <b>Как вы защищаете бизнес от штрафов по 38-ФЗ, 168-ФЗ и маркировке erid?</b>
+          <span class="v35-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="faq-q" type="button" role="tab" id="faq-q-6" data-faq="6" aria-selected="false" aria-controls="faq-a-6" tabindex="-1">
+          <span class="v35-qn">07</span>
+          <b>Чем агентство KLIQ отличается от фрилансера или штатного СММ-специалиста?</b>
+          <span class="v35-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="faq-q" type="button" role="tab" id="faq-q-7" data-faq="7" aria-selected="false" aria-controls="faq-a-7" tabindex="-1">
+          <span class="v35-qn">08</span>
+          <b>Через сколько выйдут первые публикации и когда появятся первые заявки?</b>
+          <span class="v35-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="faq-q" type="button" role="tab" id="faq-q-8" data-faq="8" aria-selected="false" aria-controls="faq-a-8" tabindex="-1">
+          <span class="v35-qn">09</span>
+          <b>Как вы отчитываетесь о работе и можно ли сменить тариф или поставить паузу?</b>
+          <span class="v35-arrow" aria-hidden="true">→</span>
         </button>
       </div>
 
-      <div class="faq-stage">
-        <div class="faq-a is-active" data-faq="0">
-          <div class="in-pane-top"><span class="k-idx is-accent">01</span><span class="in-pane-tag">Бриф на старте</span></div>
-          <h3>Удобный бриф на старте и личный созвон с основателем при необходимости</h3>
-          <p>На старте вы отвечаете на понятный бриф с вопросами о бизнесе голосом или текстом и прикладываете брендбук, материалы и цели. Если нужен созвон с основателем агентства, проводим его лично. Дальше команда сама готовит темы, тексты, визуал и выпускает публикации по плану.</p>
-          <div class="faq-cards">
-            <div class="faq-mini"><b>На старте</b><span>Бриф голосом или текстом, брендбук и созвон с основателем при необходимости</span></div>
-            <div class="faq-mini"><b>Дальше каждый день</b><span>Темы, тексты, карточки и публикации полностью на нас</span></div>
+      <div class="faq-stage" id="faqStage">
+        <div class="faq-a is-active" id="faq-a-0" data-faq="0" role="tabpanel" aria-labelledby="faq-q-0" aria-hidden="false" tabindex="0">
+          <div class="v35-ahead"><span class="v35-anum">01</span><span class="v35-progress" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="v35-body">
+            <h3>От 48 600 ₽ в месяц за полный цикл работы</h3>
+            <p>Ведение соцсетей под ключ стоит от 48 600 ₽ в месяц. В цену входят аудит и упаковка, контент-план, ежедневные публикации 7/0 на выбранных площадках, подбор визуалов, проверка по 38-ФЗ и 168-ФЗ, маркировка и пятничный отчёт со ссылками.</p>
           </div>
+          <ul class="v35-facts"><li><b>Старт</b><span>Аудит, упаковка и контент-план</span></li><li><b>7/0</b><span>Ежедневные публикации и подбор визуалов</span></li><li><b>Пятница</b><span>Отчёт со ссылками на публикации</span></li></ul>
+          <div class="v35-cta"><span>Покажем, что улучшить в ваших соцсетях</span><a href="#lead">Бесплатный разбор за 24 часа <span aria-hidden="true">→</span></a></div>
         </div>
-
-        <div class="faq-a" data-faq="1">
-          <div class="in-pane-top"><span class="k-idx is-accent">02</span><span class="in-pane-tag">Сначала органика</span></div>
-          <h3>Да, начинаем с бесплатной органики без слива бюджета</h3>
-          <p>Регулярные посты, карточки и экспертные статьи в Дзене и на VC.ru работают без оплаты за клики и остаются активом бизнеса. Платную рекламу подключаем отдельно, только если у вас есть на неё бюджет.</p>
-          <div class="faq-cards">
-            <div class="faq-mini"><b>Органика</b><span>Статьи и посты приводят читателей месяцами</span></div>
-            <div class="faq-mini"><b>Платная реклама</b><span>Подключается по желанию на уже живые площадки</span></div>
+        <div class="faq-a" id="faq-a-1" data-faq="1" role="tabpanel" aria-labelledby="faq-q-1" aria-hidden="true" tabindex="0">
+          <div class="v35-ahead"><span class="v35-anum">02</span><span class="v35-progress" aria-hidden="true"><i></i><i class="is-on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="v35-body">
+            <h3>Короткий бриф на старте, дальше работаем мы</h3>
+            <p>Вы отвечаете на короткий бриф голосом или текстом и присылаете свои материалы и цели. При необходимости проводим личный созвон с основателем. Первые публикации запускаем за 72 часа, а дальше от вас нужна только обратная связь, если вы захотите её дать.</p>
           </div>
+          <ul class="v35-facts"><li><b>От вас</b><span>Бриф, материалы и цели бизнеса</span></li><li><b>По желанию</b><span>Личный созвон с основателем</span></li><li><b>72 часа</b><span>Запуск первых публикаций</span></li></ul>
+          <div class="v35-cta"><span>Покажем, что улучшить в ваших соцсетях</span><a href="#lead">Бесплатный разбор за 24 часа <span aria-hidden="true">→</span></a></div>
         </div>
-
-        <div class="faq-a" data-faq="2">
-          <div class="in-pane-top"><span class="k-idx is-accent">03</span><span class="in-pane-tag">Без камеры и съёмок</span></div>
-          <h3>Да, сниматься на камеру не обязательно</h3>
-          <p>Основной упор делаем на сильные тексты, понятные карточки, брендированные иллюстрации и экспертные статьи. Если у вас уже есть готовые ролики, можем дополнительно оформлять и публиковать их во ВКонтакте, Telegram, VK Видео и на RuTube.</p>
-          <div class="faq-cards">
-            <div class="faq-mini"><b>Без видео</b><span>Посты, карточки, карусели и экспертные статьи</span></div>
-            <div class="faq-mini"><b>Ваши готовые ролики</b><span>Оформление обложек, описаний и публикация</span></div>
+        <div class="faq-a" id="faq-a-2" data-faq="2" role="tabpanel" aria-labelledby="faq-q-2" aria-hidden="true" tabindex="0">
+          <div class="v35-ahead"><span class="v35-anum">03</span><span class="v35-progress" aria-hidden="true"><i></i><i></i><i class="is-on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="v35-body">
+            <h3>Те, в которых есть ваши клиенты</h3>
+            <p>Подбираем связку под вашу нишу и аудиторию: ВКонтакте, Telegram, MAX, Одноклассники, Дзен. Для экспертов и B2B добавляем VC.ru, Пикабу, Хабр, TenChat, Сетку и LinkedIn. Не распыляемся, а ведём площадки, где есть ваши клиенты.</p>
           </div>
+          <ul class="v35-facts"><li><b>Соцсети</b><span>ВКонтакте, Telegram, MAX, Одноклассники</span></li><li><b>Статьи</b><span>Дзен и блог-платформы</span></li><li><b>Выбор</b><span>Под вашу нишу и аудиторию</span></li></ul>
+          <div class="v35-cta"><span>Покажем, что улучшить в ваших соцсетях</span><a href="#lead">Бесплатный разбор за 24 часа <span aria-hidden="true">→</span></a></div>
         </div>
-
-        <div class="faq-a" data-faq="3">
-          <div class="in-pane-top"><span class="k-idx is-accent">04</span><span class="in-pane-tag">Проверка до публикации</span></div>
-          <h3>Каждый текст проверяем по 38-ФЗ, 168-ФЗ и маркировке</h3>
-          <p>Убираем спорные формулировки, некорректные сравнения и пустые обещания ещё до выхода поста. Акции и рекламные публикации оформляем с соблюдением действующих требований закона о рекламе.</p>
-          <div class="faq-cards">
-            <div class="faq-mini"><b>38-ФЗ и маркировка</b><span>Корректные условия акций и пометка рекламы</span></div>
-            <div class="faq-mini"><b>168-ФЗ</b><span>Понятный русский язык в материалах для клиентов</span></div>
+        <div class="faq-a" id="faq-a-3" data-faq="3" role="tabpanel" aria-labelledby="faq-q-3" aria-hidden="true" tabindex="0">
+          <div class="v35-ahead"><span class="v35-anum">04</span><span class="v35-progress" aria-hidden="true"><i></i><i></i><i></i><i class="is-on"></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="v35-body">
+            <h3>Да, сниматься на камеру не обязательно</h3>
+            <p>Да, можно. Для постов и статей используем ваши материалы, предметные и редакционные визуалы в фирменном стиле. Сниматься на камеру не обязательно, а если пришлёте готовые ролики, опубликуем их в VK Видео и RuTube.</p>
           </div>
+          <ul class="v35-facts"><li><b>Ваши материалы</b><span>Используем всё, что уже есть у бизнеса</span></li><li><b>Визуалы</b><span>Предметные и редакционные, в фирменном стиле</span></li><li><b>Готовые ролики</b><span>Публикуем в VK Видео и RuTube</span></li></ul>
+          <div class="v35-cta"><span>Покажем, что улучшить в ваших соцсетях</span><a href="#lead">Бесплатный разбор за 24 часа <span aria-hidden="true">→</span></a></div>
         </div>
-
-        <div class="faq-a" data-faq="4">
-          <div class="in-pane-top"><span class="k-idx is-accent">05</span><span class="in-pane-tag">Фиксация в договоре</span></div>
-          <h3>Ритм 7/0 закреплён в договоре и подтверждается отчётом</h3>
-          <p>Публикации выходят в будни, выходные и праздники без отпусков и больничных. Каждую пятницу вы получаете письменный отчёт со ссылками на все вышедшие материалы и сразу видите выполненный объём.</p>
-          <div class="faq-cards">
-            <div class="faq-mini"><b>Старт за 72 часа</b><span>Первые публикации выходят уже через два дня</span></div>
-            <div class="faq-mini"><b>Пятничный отчёт</b><span>Ссылки на все выходы и цифры по площадкам</span></div>
+        <div class="faq-a" id="faq-a-4" data-faq="4" role="tabpanel" aria-labelledby="faq-q-4" aria-hidden="true" tabindex="0">
+          <div class="v35-ahead"><span class="v35-anum">05</span><span class="v35-progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="is-on"></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="v35-body">
+            <h3>Да, начинаем с бесплатной органики</h3>
+            <p>Да, начинаем с бесплатной органики: регулярного выхода 7/0, поисковых статей в Дзене и на блог-платформах, аккуратной упаковки витрины и навигации. Платную рекламу подключаем только тогда, когда вы сами выделите бюджет.</p>
           </div>
+          <ul class="v35-facts"><li><b>7/0</b><span>Регулярный выход публикаций</span></li><li><b>Поиск</b><span>Статьи в Дзене и на блог-платформах</span></li><li><b>Витрина</b><span>Понятная упаковка и навигация</span></li></ul>
+          <div class="v35-cta"><span>Покажем, что улучшить в ваших соцсетях</span><a href="#lead">Бесплатный разбор за 24 часа <span aria-hidden="true">→</span></a></div>
         </div>
-
-        <div class="faq-a" data-faq="5">
-          <div class="in-pane-top"><span class="k-idx is-accent">06</span><span class="in-pane-tag">Честная смета</span></div>
-          <h3>В цену заложена полноценная команда и ежедневный ритм</h3>
-          <p>В смету включены стратегия, подготовка тем, написание текстов, оформление карточек, проверка по 38-ФЗ и ежедневный контроль выходов. Вы платите в 2 раза меньше штатного специалиста и получаете стабильную работу без пропаданий.</p>
-          <div class="faq-cards">
-            <div class="faq-mini"><b>Точная смета</b><span>Рассчитывается сразу в калькуляторе наверху</span></div>
-            <div class="faq-mini"><b>Без доплат</b><span>Фиксированный объём работ прописан в договоре</span></div>
+        <div class="faq-a" id="faq-a-5" data-faq="5" role="tabpanel" aria-labelledby="faq-q-5" aria-hidden="true" tabindex="0">
+          <div class="v35-ahead"><span class="v35-anum">06</span><span class="v35-progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="is-on"></i><i></i><i></i><i></i></span></div>
+          <div class="v35-body">
+            <h3>Проверяем каждую публикацию до выхода</h3>
+            <p>Каждый рекламный пост, акцию, формулировку и иностранное слово проверяем до выхода. Убираем рискованные превосходные степени без доказательств и оформляем маркировку erid по требованиям закона.</p>
           </div>
+          <ul class="v35-facts"><li><b>38-ФЗ</b><span>Убираем превосходные степени без доказательств</span></li><li><b>168-ФЗ</b><span>Проверяем иностранные слова</span></li><li><b>erid</b><span>Оформляем маркировку по требованиям закона</span></li></ul>
+          <div class="v35-cta"><span>Покажем, что улучшить в ваших соцсетях</span><a href="#lead">Бесплатный разбор за 24 часа <span aria-hidden="true">→</span></a></div>
+        </div>
+        <div class="faq-a" id="faq-a-6" data-faq="6" role="tabpanel" aria-labelledby="faq-q-6" aria-hidden="true" tabindex="0">
+          <div class="v35-ahead"><span class="v35-anum">07</span><span class="v35-progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-on"></i><i></i><i></i></span></div>
+          <div class="v35-body">
+            <h3>За ваши соцсети отвечает целая команда</h3>
+            <p>Фрилансер может пропасть, уйти в отпуск или сорвать график, а штатный сотрудник обходится дороже с учётом зарплаты и налогов. У нас работает команда с 2023 года в ритме 7/0, с редактурой, проверкой рекламы и прозрачным объёмом выходов.</p>
+          </div>
+          <ul class="v35-facts"><li><b>С 2023 года</b><span>Работаем командой</span></li><li><b>7/0</b><span>Публикации без выходных</span></li><li><b>Прозрачно</b><span>Вы видите весь объём выходов</span></li></ul>
+          <div class="v35-cta"><span>Покажем, что улучшить в ваших соцсетях</span><a href="#lead">Бесплатный разбор за 24 часа <span aria-hidden="true">→</span></a></div>
+        </div>
+        <div class="faq-a" id="faq-a-7" data-faq="7" role="tabpanel" aria-labelledby="faq-q-7" aria-hidden="true" tabindex="0">
+          <div class="v35-ahead"><span class="v35-anum">08</span><span class="v35-progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-on"></i><i></i></span></div>
+          <div class="v35-body">
+            <h3>Первые публикации выйдут в течение 72 часов</h3>
+            <p>Первые посты и обновлённая упаковка выходят в течение 72 часов после старта. Живые реакции и первые обращения обычно приходят в первые недели регулярной работы, но сроки зависят от ниши, чека и готовности отдела продаж.</p>
+          </div>
+          <ul class="v35-facts"><li><b>72 часа</b><span>Первые посты и обновлённая упаковка</span></li><li><b>Первые недели</b><span>Реакции и первые обращения</span></li><li><b>Сроки</b><span>Зависят от ниши, чека и продаж</span></li></ul>
+          <div class="v35-cta"><span>Покажем, что улучшить в ваших соцсетях</span><a href="#lead">Бесплатный разбор за 24 часа <span aria-hidden="true">→</span></a></div>
+        </div>
+        <div class="faq-a" id="faq-a-8" data-faq="8" role="tabpanel" aria-labelledby="faq-q-8" aria-hidden="true" tabindex="0">
+          <div class="v35-ahead"><span class="v35-anum">09</span><span class="v35-progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-on"></i></span></div>
+          <div class="v35-body">
+            <h3>Каждую пятницу присылаем отчёт со ссылками</h3>
+            <p>Каждую пятницу вы получаете короткий отчёт со ссылками на все вышедшие публикации и ключевыми фактами. Площадки и доступы всегда остаются у вас, а состав площадок или тариф можно скорректировать со следующего месяца. Возможность и условия паузы обсуждаем с вами отдельно.</p>
+          </div>
+          <ul class="v35-facts"><li><b>Пятница</b><span>Короткий отчёт с ключевыми фактами</span></li><li><b>Ваше</b><span>Площадки и доступы остаются у вас</span></li><li><b>Новый месяц</b><span>Можно изменить площадки или тариф</span></li></ul>
+          <div class="v35-cta"><span>Покажем, что улучшить в ваших соцсетях</span><a href="#lead">Бесплатный разбор за 24 часа <span aria-hidden="true">→</span></a></div>
         </div>
       </div>
     </div>
@@ -8765,6 +9143,7 @@ img{display:block;max-width:100%}
     function setCut(v){
       cut = Math.max(0, Math.min(100, v));
       curtain.style.setProperty('--cut', cut.toFixed(3) + '%');
+      curtain.style.setProperty('--pos', cut.toFixed(3) + '%');
       divider.setAttribute('aria-valuenow', String(Math.round(cut)));
     }
     function setLens(x,y){
@@ -8931,7 +9310,7 @@ img{display:block;max-width:100%}
       var dt = Math.min(64,now-previous); previous=now;
       if(visible && !document.hidden){
         if(activeStep===0) clock();
-        if(activeStep===1 && !dragging && !reduced){
+        if(activeStep===1 && !dragging && !reduced && lastCurtainTouch<0){
           var idle=now-lastCurtainTouch;
           if(idle>2600){
             var elapsed=(now-curtainStart)/1000;
@@ -8964,16 +9343,68 @@ img{display:block;max-width:100%}
     requestAnimationFrame(frame);
   })();
 
-  /* ---------- SCREEN 6 · FAQ TABS ---------- */
-  var faqQs = document.querySelectorAll('#faqList .faq-q');
-  var faqAs = document.querySelectorAll('.faq-a');
-  faqQs.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var id = btn.getAttribute('data-faq');
-      faqQs.forEach(function(b){ b.classList.toggle('is-active', b === btn); });
-      faqAs.forEach(function(a){ a.classList.toggle('is-active', a.getAttribute('data-faq') === id); });
+})();
+</script>
+<script>
+(function(){
+  function initFaq(){
+    var root=document.getElementById('faq');
+    if(!root) return;
+    var list=root.querySelector('#faqList');
+    var qs=Array.prototype.slice.call(root.querySelectorAll('#faqList .faq-q'));
+    var answers=Array.prototype.slice.call(root.querySelectorAll('.faq-stage .faq-a'));
+    function select(index){
+      if(index<0 || index>=qs.length) index=0;
+      qs.forEach(function(q,i){
+        var on=i===index;
+        q.classList.toggle('is-active',on);
+        q.setAttribute('aria-selected',on?'true':'false');
+        q.setAttribute('tabindex',on?'0':'-1');
+      });
+      answers.forEach(function(a,i){
+        var on=i===index;
+        a.classList.toggle('is-active',on);
+        a.setAttribute('aria-hidden',on?'false':'true');
+        a.hidden=!on;
+      });
+    }
+    select(0);
+    list.addEventListener('click',function(e){
+      var q=e.target.closest('.faq-q');
+      if(!q || !list.contains(q)) return;
+      var i=qs.indexOf(q);
+      select(i);
+      if(window.innerWidth<=1080){
+        var panel=answers[i];
+        var r=panel.getBoundingClientRect();
+        if(r.top>window.innerHeight-120 || r.bottom<0){
+          panel.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+        }
+      }
     });
-  });
+    list.addEventListener('keydown',function(e){
+      var q=e.target.closest('.faq-q');
+      if(!q) return;
+      var i=qs.indexOf(q), next=i;
+      if(e.key==='ArrowDown'||e.key==='ArrowRight') next=(i+1)%qs.length;
+      else if(e.key==='ArrowUp'||e.key==='ArrowLeft') next=(i-1+qs.length)%qs.length;
+      else if(e.key==='Home') next=0;
+      else if(e.key==='End') next=qs.length-1;
+      else if(e.key==='Enter'||e.key===' ') next=i;
+      else return;
+      e.preventDefault();
+      select(next);
+      qs[next].focus({preventScroll:true});
+    });
+    window.addEventListener('pageshow',function(e){
+      if(e.persisted){
+        var active=qs.findIndex(function(q){return q.classList.contains('is-active');});
+        select(active<0?0:active);
+      }else select(0);
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initFaq);
+  else initFaq();
 })();
 </script>
 </body>

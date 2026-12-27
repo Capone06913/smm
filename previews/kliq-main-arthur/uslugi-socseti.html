@@ -4636,7 +4636,7 @@ img{display:block;max-width:100%}
   transform:rotate(-45deg);
 }
 
-/* Thematic Awwwards Interactive Agency Stage (v33 — Zero Stock, Zero Toys, Pure Marketing Craft) */
+/* Previous stage styles, retained for compatibility */
 .why3d-right{
   position:relative;
   perspective:1500px;
@@ -5356,6 +5356,287 @@ img{display:block;max-width:100%}
 @media (min-width:1680px) and (min-height:860px){
   .ch-tile[data-pl="vk"] .ch-txt span{font-size:11.2px;letter-spacing:-.015em}
 }
+
+/* ==========================================================================
+   SCREEN 5 · UNIFIED SWISS KINETIC EDITORIAL SPREAD (v34)
+   ========================================================================== */
+@font-face{font-family:'KliqSerif';src:url('assets/fonts/playfair-italic.woff2') format('woff2');font-style:italic;font-weight:400 900;font-display:swap}
+#why.scr{background:#F5F0E8}
+#why .why3d-right{display:block;padding:0;perspective:none;width:100%;background:#F5F0E8}
+#why .k34{
+ position:relative;width:100%;height:min(760px,calc(100svh - var(--hdr-h) - 104px));
+ background:#F5F0E8;color:#121110;font-family:'Montserrat',sans-serif;
+ display:flex;flex-direction:column;container-type:inline-size;container-name:k34;
+ user-select:none;-webkit-user-select:none;line-height:1.2;
+}
+#why .k34 *{box-sizing:border-box}
+#why .k34-edge{
+ flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;
+ padding:15px 0;font:700 max(10px,1.45cqw)/1.2 'Montserrat',sans-serif;
+ letter-spacing:.055em;text-transform:uppercase;color:#121110;
+}
+#why .k34-top{border-bottom:1px solid rgba(18,17,16,.32)}
+#why .k34-bottom{border-top:1px solid rgba(18,17,16,.32)}
+#why .k34-edge b{font-weight:900}
+#why .k34-edge>span{font-weight:600;text-align:right}
+#why .k34-scenes{position:relative;flex:1;min-height:0;container-type:size;container-name:k34s;overflow:hidden}
+#why .k34-scene{
+ position:absolute;inset:0;visibility:hidden;opacity:0;pointer-events:none;
+ transform:translateY(-18px);
+ transition:opacity .2s ease,transform .28s cubic-bezier(.4,0,1,1),visibility 0s linear .28s;
+}
+#why .k34-scene.is-active{
+ visibility:visible;opacity:1;pointer-events:auto;transform:none;
+ transition:opacity .32s ease .16s,transform .7s cubic-bezier(.22,1,.36,1) .16s,visibility 0s;
+ animation:k34Reveal .78s cubic-bezier(.22,1,.36,1) .12s backwards;
+}
+@keyframes k34Reveal{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes k34Type{from{transform:translateY(22%);opacity:0}to{transform:none;opacity:1}}
+@keyframes k34Italic{from{transform:translateX(-24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes k34Disk{from{transform:scale(.82) rotate(-35deg);opacity:0}to{transform:none;opacity:1}}
+#why .k34-scene.is-active .k34-72,
+#why .k34-scene.is-active .k34-70{animation:k34Type .85s cubic-bezier(.22,1,.36,1) .16s backwards}
+#why .k34-scene.is-active .k34-italic{animation:k34Italic .8s cubic-bezier(.22,1,.36,1) .28s backwards}
+#why .k34-scene.is-active .k34-clock{animation:k34Disk .95s cubic-bezier(.22,1,.36,1) .2s backwards}
+#why .k34-blue{color:#0047FF}
+#why .k34-orange{color:#FF4D00}
+#why .k34-italic{font-family:'KliqSerif',serif;font-style:italic;font-weight:500;letter-spacing:-.04em;line-height:1}
+
+/* 01 */
+#why .k34-hero{position:absolute;left:0;right:0;top:4%;height:47%;display:flex;align-items:center;justify-content:space-between}
+#why .k34-72{display:flex;align-items:center;gap:.09em;font:900 min(42cqw,50cqh)/.8 'Montserrat',sans-serif;letter-spacing:-.045em;white-space:nowrap;margin-left:0}
+#why .k34-clock{position:relative;flex:0 0 auto;width:min(35cqw,43cqh);aspect-ratio:1;border-radius:50%;background:#FF4D00}
+#why .k34-clock svg{display:block;width:100%;height:100%;overflow:visible}
+#why .k34-clock-time{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+#why .k34-clock-time>span{font:900 min(11.5cqw,14cqh)/.9 'Montserrat',sans-serif;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+#why .k34-clock-time small{margin-top:.7em;font:700 max(8px,1.65cqw)/1 'Montserrat',sans-serif;letter-spacing:.12em;text-transform:uppercase}
+#why .k34-s1-italic{position:absolute;left:0;top:53.5%;font-size:min(10.8cqw,12.5cqh);white-space:nowrap}
+#why .k34-speed{position:absolute;left:0;right:0;bottom:3%;top:71%;border-top:1px solid rgba(18,17,16,.22);display:flex;flex-direction:column;justify-content:center;gap:3.2cqw}
+#why .k34-speed-row{display:flex;align-items:center;gap:2.6cqw}
+#why .k34-fast{position:relative;overflow:hidden;flex:0 0 14.2857%;width:14.2857%;height:clamp(38px,7.4cqh,56px);background:#FF4D00;color:#fff;display:flex;align-items:center;justify-content:center;font:900 3.15cqw/1 'Montserrat',sans-serif;letter-spacing:-.04em;white-space:nowrap;transform-origin:left center}
+#why .k34-fast::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(255,255,255,0) 20%,rgba(255,255,255,.48) 50%,rgba(255,255,255,0) 80%);transform:translateX(-120%);animation:k34Shine 2.8s ease-in-out infinite}
+@keyframes k34Shine{0%,20%{transform:translateX(-120%)}70%,100%{transform:translateX(120%)}}
+#why .k34-fast-label{font:800 2.65cqw/1.2 'Montserrat',sans-serif;letter-spacing:-.035em;color:#121110}
+#why .k34-slow-bar{display:grid;grid-template-columns:repeat(21,minmax(0,1fr));gap:3px;height:clamp(18px,3.6cqh,28px)}
+#why .k34-slow-bar i{display:block;background:#DCD5C9;transform-origin:left center}
+#why .k34-slow-label{margin-top:1.5cqw;font:500 2.15cqw/1.3 'Montserrat',sans-serif;letter-spacing:-.02em;color:#6F6B64}
+#why .k34-s1.is-active .k34-fast{animation:k34Grow .7s cubic-bezier(.22,1,.36,1) .35s backwards}
+#why .k34-s1.is-active .k34-slow-bar i{animation:k34Grow .5s cubic-bezier(.22,1,.36,1) calc(.4s + var(--i)*22ms) backwards}
+@keyframes k34Grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* 02 */
+#why .k34-curtain{position:absolute;inset:2.2cqw 0;overflow:hidden;cursor:ew-resize;touch-action:pan-y;--cut:50%}
+#why .k34-clayer{position:absolute;inset:0}
+#why .k34-cbefore{background:#E5E1D8;color:#6F6B64}
+#why .k34-cafter{background:#0047FF;color:#fff;clip-path:inset(0 0 0 var(--cut))}
+#why .k34-chalf{position:absolute;top:0;bottom:0;width:50%}
+#why .k34-cleft{left:0;padding:0 2.5cqw 0 3.5cqw}
+#why .k34-cright{right:0;padding:0 3cqw 0 5.5cqw}
+#why .k34-clabel{position:absolute;top:5%;font:800 max(10px,1.65cqw)/1.2 'Montserrat',sans-serif;letter-spacing:.06em;text-transform:uppercase}
+#why .k34-cnum{position:absolute;top:17%;font:900 10.3cqw/.95 'Montserrat',sans-serif;letter-spacing:-.06em;white-space:nowrap}
+#why .k34-citalic{position:absolute;top:37%;font-size:min(6.5cqw,8.5cqh);line-height:.98;white-space:nowrap}
+#why .k34-cbottom{position:absolute;top:69%;bottom:3%;display:flex;flex-direction:column;justify-content:flex-start}
+#why .k34-cleft .k34-cbottom{left:3.5cqw;right:2.5cqw;border-top:1px solid rgba(111,107,100,.35);padding-top:2cqw;gap:1.2cqw}
+#why .k34-cright .k34-cbottom{left:5.5cqw;right:3cqw;border-top:1px solid rgba(255,255,255,.4);padding-top:2cqw;gap:2cqw}
+#why .k34-cross{align-self:flex-start;background:rgba(111,107,100,.10);padding:.65cqw 1.2cqw;font:600 2.15cqw/1.25 'Montserrat',sans-serif;letter-spacing:-.025em;color:#6F6B64}
+#why .k34-cross span{text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:#6F6B64}
+#why .k34-wave{display:flex;align-items:center;gap:.65cqw;height:5.5cqh;flex:0 0 auto}
+#why .k34-wave i{display:block;flex:1;max-width:5px;height:var(--h);min-height:4px;background:#fff;border-radius:4px;transform-origin:center;animation:k34Wave 1.5s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.13s)}
+#why .k34-wave i:nth-child(4n){background:#FF4D00}
+@keyframes k34Wave{from{transform:scaleY(.28)}to{transform:scaleY(1)}}
+#why .k34-call{display:flex;align-items:flex-start;gap:1cqw;font:800 2.65cqw/1.2 'Montserrat',sans-serif;letter-spacing:-.035em;color:#fff}
+#why .k34-plus{color:#FF4D00;font-weight:900;font-size:1.3em;line-height:.85}
+#why .k34-divider{position:absolute;top:0;bottom:0;left:var(--cut);width:3px;background:#FF4D00;transform:translateX(-50%);z-index:5;cursor:ew-resize;touch-action:none;outline:none}
+#why .k34-divider::before{content:"";position:absolute;inset:0 -18px}
+#why .k34-handle{position:absolute;left:50%;top:61%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:#FF4D00;color:#fff;display:flex;align-items:center;justify-content:center;font:800 17px/1 'Montserrat',sans-serif;letter-spacing:0;box-shadow:0 8px 24px rgba(18,17,16,.18);transition:transform .25s ease}
+#why .k34-divider:hover .k34-handle,#why .k34-curtain.is-dragging .k34-handle{transform:translate(-50%,-50%) scale(1.1)}
+#why .k34-divider:focus-visible .k34-handle{outline:2px solid #fff;outline-offset:3px}
+
+/* 03: both layers share every geometry rule */
+#why .k34-xray{position:absolute;inset:0;overflow:hidden;cursor:crosshair;touch-action:pan-y;background:#F5F0E8;outline:none}
+#why .k34-xlayer{position:absolute;inset:0;background:#F5F0E8;color:#121110}
+#why .k34-xafter{background:#0047FF;color:#fff;clip-path:circle(var(--lr,135px) at var(--lx,30%) var(--ly,25%))}
+#why .k34-xrow{position:absolute;left:1.5cqw;right:1.5cqw;margin:0;padding:0}
+#why .k34-xr1{top:7%}
+#why .k34-xr2{top:42%}
+#why .k34-xword{font:900 8.05cqw/1.08 'Montserrat',sans-serif;letter-spacing:-.05em;white-space:nowrap;margin:0;padding:0}
+#why .k34-xw2{font-size:12.2cqw;letter-spacing:-.065em}
+#why .k34-xword>span{display:inline-block;padding:0 0 .1em;border-bottom:1px solid #FF4D00}
+#why .k34-xafter .k34-xword>span{border-bottom-color:#FF4D00;box-shadow:0 2px 0 #FF4D00}
+#why .k34-xmeta{margin-top:2.4cqw;height:4cqw;font:800 max(11px,2.35cqw)/1.3 'Montserrat',sans-serif;letter-spacing:-.015em;white-space:nowrap}
+#why .k34-xbefore .k34-xmeta{color:#6F6B64;font-weight:600}
+#why .k34-xafter .k34-xmeta span{display:inline-block;border-bottom:2px solid #FF4D00;padding-bottom:2px}
+#why .k34-xr3{top:81%;bottom:3%;border-top:1px solid rgba(18,17,16,.25);display:flex;align-items:center}
+#why .k34-xafter .k34-xr3{border-top-color:rgba(255,255,255,.45)}
+#why .k34-xfoot{width:100%;font:700 2.25cqw/1.35 'Montserrat',sans-serif;letter-spacing:-.025em;white-space:nowrap}
+#why .k34-xafter .k34-xfoot{text-decoration:underline;text-decoration-color:#FF4D00;text-decoration-thickness:2px;text-underline-offset:6px}
+#why .k34-lens{position:absolute;left:0;top:0;width:270px;height:270px;border:1.5px solid #fff;border-radius:50%;pointer-events:none;z-index:4;box-shadow:0 18px 44px rgba(0,71,255,.24),0 3px 10px rgba(18,17,16,.10);will-change:transform}
+#why .k34-lens>span{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);background:#FF4D00;color:#fff;border-radius:30px;padding:6px 12px;font:900 12px/1 'Montserrat',sans-serif;letter-spacing:.02em;white-space:nowrap}
+#why .k34-xray:focus-visible{outline:1px solid #0047FF;outline-offset:-1px}
+
+/* 04 */
+#why .k34-s4{flex-direction:column;justify-content:space-between;padding:3% 0 3%;gap:1.5cqw}
+#why .k34-s4.is-active,#why .k34-s4{display:flex}
+#why .k34-rhero{position:relative;flex:0 0 33%;min-height:0;display:flex;align-items:center}
+#why .k34-70{display:flex;align-items:center;gap:.035em;font:900 min(32cqw,33cqh)/.85 'Montserrat',sans-serif;letter-spacing:-.055em;white-space:nowrap}
+#why .k34-rcaption{position:relative;flex:0 0 auto;font-size:min(4.65cqw,6.2cqh);white-space:nowrap}
+#why .k34-rhythm{position:relative;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;margin-top:1.5cqw}
+#why .k34-days{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.8cqw;border-top:1px solid rgba(18,17,16,.22);padding-top:2.5cqw}
+#why .k34-day{position:relative;min-width:0;outline:none;cursor:pointer}
+#why .k34-day-in{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:2.2cqw .3cqw 1.8cqw;background:#EFE8DD;color:#121110;overflow:hidden;isolation:isolate;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease;animation:k34DayColor 4.2s ease-in-out infinite;animation-delay:calc(var(--i)*.32s - 4.2s)}
+#why .k34-day-name{font:900 4.65cqw/1 'Montserrat',sans-serif;letter-spacing:-.06em}
+#why .k34-day-pulse{display:flex;align-items:flex-end;justify-content:center;gap:3px;height:24%;min-height:18px}
+#why .k34-day-pulse i{display:block;width:3px;height:100%;background:currentColor;border-radius:3px;transform-origin:bottom;animation:k34Pulse 1.4s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.2s);opacity:.8}
+#why .k34-day-pulse i:nth-child(2){animation-delay:calc(var(--i)*-.2s - .5s)}
+#why .k34-day-pulse i:nth-child(3){animation-delay:calc(var(--i)*-.2s - .9s)}
+#why .k34-day-pulse i:nth-child(4){animation-delay:calc(var(--i)*-.2s - .3s)}
+@keyframes k34Pulse{0%{transform:scaleY(.25)}100%{transform:scaleY(1)}}
+@keyframes k34DayColor{0%,38%,100%{background-color:#EFE8DD;color:#121110}12%,25%{background-color:#FF4D00;color:#121110}}
+#why .k34-day:hover .k34-day-in,#why .k34-day:focus-visible .k34-day-in{animation:none;transform:translateY(-12px);box-shadow:0 14px 26px rgba(18,17,16,.14);background:#FF4D00;color:#121110}
+#why .k34-day-channel{font:800 max(10px,1.85cqw)/1.1 'Montserrat',sans-serif;letter-spacing:-.04em;white-space:nowrap}
+#why .k34-day-format{font:italic 500 max(11px,1.8cqw)/1 'KliqSerif',serif;white-space:nowrap;opacity:.85;transition:opacity .2s,transform .2s}
+#why .k34-day:hover .k34-day-format,#why .k34-day:focus-visible .k34-day-format{opacity:1;transform:scale(1.12);text-decoration:underline;text-underline-offset:3px}
+#why .k34-friday .k34-day-in,#why .k34-friday:hover .k34-day-in,#why .k34-friday:focus-visible .k34-day-in{background:#0047FF;color:#fff;animation:k34Friday 4.2s ease-in-out infinite;animation-delay:calc(var(--i)*.32s - 4.2s)}
+@keyframes k34Friday{0%,38%,100%{box-shadow:inset 0 0 0 0 #FF4D00}12%,25%{box-shadow:inset 0 -6px 0 0 #FF4D00}}
+#why .k34-report{position:relative;flex:0 0 auto;display:flex;align-items:center;gap:1.5cqw;margin-top:0;padding:1.7cqw 2cqw;background:#0047FF;color:#fff;font:900 2.15cqw/1.2 'Montserrat',sans-serif;letter-spacing:-.015em;white-space:nowrap}
+#why .k34-report>i{width:9px;height:9px;border-radius:50%;background:#FF4D00;flex:0 0 auto;animation:k34Report 1.8s ease-in-out infinite}
+#why .k34-report>b{height:1px;background:rgba(255,255,255,.45);flex:1}
+@keyframes k34Report{0%,100%{box-shadow:0 0 0 0 rgba(255,77,0,.5)}50%{box-shadow:0 0 0 5px rgba(255,77,0,0)}}
+#why .k34-fact{position:relative;flex:0 0 auto;margin-top:1.2cqw;font:600 2.05cqw/1.35 'Montserrat',sans-serif;letter-spacing:-.02em;color:#121110}
+#why .k34-s4.is-active .k34-day{animation:k34Type .7s cubic-bezier(.22,1,.36,1) calc(.2s + var(--i)*55ms) backwards}
+#why .k34-scene:not(.is-active) *,#why .k34-scene:not(.is-active) *::before,#why .k34-scene:not(.is-active) *::after{animation-play-state:paused}
+
+@media (max-height:800px) and (min-width:1081px){
+ #why .k34{height:calc(100svh - var(--hdr-h) - 68px)}
+ #why .k34-edge{padding:10px 0}
+}
+@media (max-width:1080px){
+ #why .why3d-right{padding:8px 0 18px;max-width:760px;width:100%;margin:0 auto}
+ #why .k34{height:min(900px,112vw)}
+}
+@media (max-width:720px){
+ #why .k34{height:590px}
+ #why .k34-edge{padding:11px 0;font-size:9px;letter-spacing:.025em}
+ #why .k34-clock-time small{font-size:7px;letter-spacing:.06em}
+ #why .k34-speed{gap:14px;top:69%}
+ #why .k34-speed-row{gap:10px}
+ #why .k34-fast{font-size:11px;letter-spacing:-.06em;height:38px}
+ #why .k34-fast-label{font-size:14px;letter-spacing:-.025em}
+ #why .k34-slow-bar{gap:2px;height:20px}
+ #why .k34-slow-label{font-size:12px;margin-top:9px}
+ #why .k34-cleft{padding-left:12px;padding-right:5px}
+ #why .k34-cright{padding-left:13px;padding-right:10px}
+ #why .k34-cleft .k34-cbottom{left:12px;right:5px;padding-top:12px;gap:8px}
+ #why .k34-cright .k34-cbottom{left:17px;right:10px;padding-top:12px;gap:12px}
+ #why .k34-clabel{font-size:9px;letter-spacing:.02em}
+ #why .k34-citalic{font-size:6.1cqw}
+ #why .k34-cross{font-size:11px;padding:5px 6px;align-self:stretch}
+ #why .k34-call{font-size:12px;gap:4px}
+ #why .k34-handle{width:44px;height:44px;font-size:14px}
+ #why .k34-xmeta{margin-top:14px;height:24px;font-size:12px}
+ #why .k34-xfoot{font-size:12px;white-space:normal}
+ #why .k34-xr3{top:78%}
+ #why .k34-rcaption{white-space:normal;font-size:27px;line-height:1.02}
+ #why .k34-rhythm{margin-top:4px}
+ #why .k34-days{gap:3px;padding-top:12px}
+ #why .k34-day-in{padding:12px 1px 10px}
+ #why .k34-day-channel{font-size:9px;letter-spacing:-.06em}
+ #why .k34-day-format{font-size:11px}
+ #why .k34-day-pulse{gap:2px}
+ #why .k34-report{font-size:11px;padding:10px;gap:8px}
+ #why .k34-fact{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){
+ #why .k34 *,#why .k34 *::before,#why .k34 *::after{animation:none!important;transition:none!important}
+}
+
+#why .k34-handle svg{width:26px;height:16px;display:block}
+#why .k34-cright .k34-clabel,#why .k34-cright .k34-cnum,#why .k34-cright .k34-citalic{right:3cqw;text-align:right}
+
+@media(max-width:720px){
+ #why .k34-curtain{inset:10px 0}
+ #why .k34-cright .k34-clabel,#why .k34-cright .k34-cnum,#why .k34-cright .k34-citalic{right:10px}
+ #why .k34-cright .k34-call{flex-direction:row}
+ #why .k34-s4{padding-top:16px;padding-bottom:12px;gap:10px}
+ #why .k34-rhero{flex-basis:29%}
+ #why .k34-70{font-size:25cqw}
+ #why .k34-fact{margin-top:2px}
+ #why .k34-day-in{padding:10px 1px}
+}
+
+/* Refinements: shared alignment and readable X-Ray groups */
+#why .k34-cright .k34-clabel,
+#why .k34-cright .k34-cnum,
+#why .k34-cright .k34-citalic{right:auto;text-align:left}
+#why .k34-cnum{font-size:10cqw}
+#why .k34-cright{padding-left:5.5cqw}
+
+#why .k34-xr1{top:10%}
+#why .k34-xr2{top:43%}
+#why .k34-xmeta{margin-top:1.5cqw;height:5cqw}
+#why .k34-xword>span{padding-bottom:.08em}
+
+#why .k34-report{background:transparent;color:#0047FF;padding:1.8cqw 0 0;border-top:1px solid rgba(0,71,255,.35)}
+#why .k34-report>b{background:rgba(0,71,255,.35)}
+#why .k34-report::before{content:"";position:absolute;top:-1px;left:calc((100% - 4.8cqw) / 7 * 4 + 3.2cqw);width:calc((100% - 4.8cqw) / 7);height:3px;background:#0047FF}
+
+@media(max-width:720px){
+ #why .k34-cright{padding-left:17px;padding-right:8px}
+ #why .k34-cright .k34-clabel,#why .k34-cright .k34-cnum,#why .k34-cright .k34-citalic{right:auto}
+ #why .k34-cnum{font-size:9.6cqw}
+ #why .k34-xmeta{margin-top:12px;height:26px}
+ #why .k34-xr3{align-items:flex-start;padding-top:16px}
+ #why .k34-xfoot{font-size:12px;line-height:1.4;min-height:34px}
+ #why .k34-report{padding:12px 0 0}
+ #why .k34-report::before{left:calc((100% - 18px) / 7 * 4 + 12px);width:calc((100% - 18px) / 7)}
+}
+
+
+/* X-Ray final: three shared typographic rows */
+#why .k34-xrow{left:3cqw;right:3cqw}
+#why .k34-xr1{top:11%}
+#why .k34-xr2{top:44%}
+#why .k34-xw1{font-size:7.85cqw}
+#why .k34-xw2{font-size:11.5cqw}
+#why .k34-xmeta{margin-top:1.2cqw;height:4.5cqw;padding-left:10cqw}
+#why .k34-xr3{top:80%;bottom:3%}
+@media(max-width:720px){
+ #why .k34-xmeta{padding-left:5cqw;margin-top:10px;height:26px}
+ #why .k34-xr3{top:79%;bottom:2%;padding-top:12px}
+}
+
+#why .k34-xr1{top:17%}
+#why .k34-xr2{top:46%}
+#why .k34-xr3{top:73%;bottom:auto;height:17%;align-items:center}
+#why .k34-mbr{display:none}
+@media(max-width:720px){
+ #why .k34-xr1{top:15%}
+ #why .k34-xr2{top:44%}
+ #why .k34-xr3{top:73%;height:20%;padding-top:0;align-items:center}
+ #why .k34-mbr{display:inline}
+ #why .k34-xfoot{font-size:12px;line-height:1.5}
+}
+#why .k34-xrow{left:5cqw;right:1cqw}
+#why .k34-xw1{font-size:7.8cqw}
+#why .k34-xw2{font-size:10.8cqw}
+#why .k34-xmeta{padding-left:6cqw}
+#why .k34-xr1{top:15%}
+#why .k34-xr2{top:47%}
+#why .k34-xr3{top:79%;height:16%}
+
+@media(max-width:720px){
+ #why .k34-xrow{left:3cqw;right:2cqw}
+ #why .k34-xr1{top:14%}
+ #why .k34-xr2{top:49%}
+ #why .k34-xr3{top:78%;height:20%}
+}
+@media(max-height:800px) and (min-width:1081px){
+ #why .k34-xr1{top:14%}
+ #why .k34-xr2{top:50%}
+ #why .k34-xw2{font-size:9.8cqw}
+ #why .k34-xr3{top:82%;height:16%}
+}
+
 </style>
 <script type="application/ld+json">
 {
@@ -6763,140 +7044,162 @@ img{display:block;max-width:100%}
       </div>
 
       <div class="why3d-right rv rv-d1" id="why3dStage" data-step="0">
-        <div class="why3d-stage-shell" id="why3dScene">
-          <div class="why3d-backplate" aria-hidden="true"></div>
-          <div class="why3d-board">
-            <div class="why3d-board-bar">
-              <div class="why3d-bar-left"><span class="why3d-bar-mark" aria-hidden="true"></span><span id="why3dBarTitle">План запуска KLIQ</span></div>
-              <div class="why3d-bar-step" id="why3dBarStep">01 / 04</div>
-            </div>
+        <div class="k34" id="why3dScene">
+          <div class="k34-edge k34-top"><b>KLIQ / КЛИК</b><span>Маркетинг, который двигает бизнес</span></div>
+          <div class="k34-scenes">
 
-            <div class="why3d-panels">
-              <!-- 01 · ЗАПУСК ЗА 72 ЧАСА -->
-              <div class="why3d-panel is-active" data-why-panel="0">
-                <div class="sp-top">
-                  <div class="sp-big">72 <span>часа</span></div>
-                  <div class="sp-sub">От первого сообщения до живых публикаций в ленте</div>
-                </div>
-                <div class="sp-track"><div class="sp-fill" id="spFill"></div></div>
-                <div class="sp-days" id="spDays">
-                  <button class="sp-day is-on" type="button" data-sp-day="0">
-                    <div class="sp-day-k"><span>День 1</span><span>до 24 ч</span></div>
-                    <div class="sp-day-t">Аудит и упаковка</div>
-                    <div class="sp-day-d">Разбираем площадки, правим шапку, меню и точки входа для заявок.</div>
-                  </button>
-                  <button class="sp-day" type="button" data-sp-day="1">
-                    <div class="sp-day-k"><span>День 2</span><span>до 48 ч</span></div>
-                    <div class="sp-day-t">План и проверка</div>
-                    <div class="sp-day-d">Собираем рубрики, первые тексты, карточки и проверяем по 38-ФЗ.</div>
-                  </button>
-                  <button class="sp-day" type="button" data-sp-day="2">
-                    <div class="sp-day-k"><span>День 3</span><span>до 72 ч</span></div>
-                    <div class="sp-day-t">Первые выходы</div>
-                    <div class="sp-day-d">Публикации выходят в ВК, Telegram, MAX и Дзене по расписанию.</div>
-                  </button>
-                </div>
-                <div class="sp-foot">
-                  <span>Без двухнедельных презентаций и затянутых согласований</span>
-                  <strong>Старт в 3 шага</strong>
+            <div class="k34-scene is-active k34-s1" data-k34="0" role="tabpanel" aria-label="Запуск за 72 часа">
+              <div class="k34-hero">
+                <div class="k34-72"><span>7</span><span class="k34-blue">2</span></div>
+                <div class="k34-clock">
+                  <svg viewBox="0 0 400 400" aria-hidden="true">
+                    <circle cx="200" cy="200" r="200" fill="#FF4D00"/>
+                    <line x1="200.00" y1="36.00" x2="200.00" y2="13.00" stroke="#FFFFFF" stroke-width="4" opacity="1"/><line x1="218.19" y1="26.95" x2="219.55" y2="14.02" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="236.18" y1="29.80" x2="238.88" y2="17.09" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="253.77" y1="34.52" x2="257.79" y2="22.15" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="270.77" y1="41.04" x2="276.06" y2="29.17" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="282.00" y1="57.97" x2="293.50" y2="38.05" stroke="#FFFFFF" stroke-width="4" opacity="1"/><line x1="302.27" y1="59.23" x2="309.92" y2="48.71" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="316.43" y1="70.69" x2="325.13" y2="61.03" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="329.31" y1="83.57" x2="338.97" y2="74.87" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="340.77" y1="97.73" x2="351.29" y2="90.08" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="342.03" y1="118.00" x2="361.95" y2="106.50" stroke="#FFFFFF" stroke-width="4" opacity="1"/><line x1="358.96" y1="129.23" x2="370.83" y2="123.94" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="365.48" y1="146.23" x2="377.85" y2="142.21" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="370.20" y1="163.82" x2="382.91" y2="161.12" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="373.05" y1="181.81" x2="385.98" y2="180.45" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="364.00" y1="200.00" x2="387.00" y2="200.00" stroke="#FFFFFF" stroke-width="4" opacity="1"/><line x1="373.05" y1="218.19" x2="385.98" y2="219.55" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="370.20" y1="236.18" x2="382.91" y2="238.88" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="365.48" y1="253.77" x2="377.85" y2="257.79" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="358.96" y1="270.77" x2="370.83" y2="276.06" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="342.03" y1="282.00" x2="361.95" y2="293.50" stroke="#FFFFFF" stroke-width="4" opacity="1"/><line x1="340.77" y1="302.27" x2="351.29" y2="309.92" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="329.31" y1="316.43" x2="338.97" y2="325.13" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="316.43" y1="329.31" x2="325.13" y2="338.97" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="302.27" y1="340.77" x2="309.92" y2="351.29" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="282.00" y1="342.03" x2="293.50" y2="361.95" stroke="#FFFFFF" stroke-width="4" opacity="1"/><line x1="270.77" y1="358.96" x2="276.06" y2="370.83" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="253.77" y1="365.48" x2="257.79" y2="377.85" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="236.18" y1="370.20" x2="238.88" y2="382.91" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="218.19" y1="373.05" x2="219.55" y2="385.98" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="200.00" y1="364.00" x2="200.00" y2="387.00" stroke="#FFFFFF" stroke-width="4" opacity="1"/><line x1="181.81" y1="373.05" x2="180.45" y2="385.98" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="163.82" y1="370.20" x2="161.12" y2="382.91" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="146.23" y1="365.48" x2="142.21" y2="377.85" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="129.23" y1="358.96" x2="123.94" y2="370.83" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="118.00" y1="342.03" x2="106.50" y2="361.95" stroke="#FFFFFF" stroke-width="4" opacity="1"/><line x1="97.73" y1="340.77" x2="90.08" y2="351.29" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="83.57" y1="329.31" x2="74.87" y2="338.97" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="70.69" y1="316.43" x2="61.03" y2="325.13" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="59.23" y1="302.27" x2="48.71" y2="309.92" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="57.97" y1="282.00" x2="38.05" y2="293.50" stroke="#FFFFFF" stroke-width="4" opacity="1"/><line x1="41.04" y1="270.77" x2="29.17" y2="276.06" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="34.52" y1="253.77" x2="22.15" y2="257.79" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="29.80" y1="236.18" x2="17.09" y2="238.88" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="26.95" y1="218.19" x2="14.02" y2="219.55" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="36.00" y1="200.00" x2="13.00" y2="200.00" stroke="#FFFFFF" stroke-width="4" opacity="1"/><line x1="26.95" y1="181.81" x2="14.02" y2="180.45" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="29.80" y1="163.82" x2="17.09" y2="161.12" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="34.52" y1="146.23" x2="22.15" y2="142.21" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="41.04" y1="129.23" x2="29.17" y2="123.94" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="57.97" y1="118.00" x2="38.05" y2="106.50" stroke="#FFFFFF" stroke-width="4" opacity="1"/><line x1="59.23" y1="97.73" x2="48.71" y2="90.08" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="70.69" y1="83.57" x2="61.03" y2="74.87" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="83.57" y1="70.69" x2="74.87" y2="61.03" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="97.73" y1="59.23" x2="90.08" y2="48.71" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="118.00" y1="57.97" x2="106.50" y2="38.05" stroke="#FFFFFF" stroke-width="4" opacity="1"/><line x1="129.23" y1="41.04" x2="123.94" y2="29.17" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="146.23" y1="34.52" x2="142.21" y2="22.15" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="163.82" y1="29.80" x2="161.12" y2="17.09" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><line x1="181.81" y1="26.95" x2="180.45" y2="14.02" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/>
+                    <circle cx="200" cy="200" r="137" fill="none" stroke="#FFFFFF" stroke-opacity=".4" stroke-width="1.5"/>
+                    <g id="k34Hand"><path d="M200 158 L200 128" stroke="#121110" stroke-width="10" stroke-linecap="round"/><circle cx="200" cy="128" r="10" fill="#121110"/></g>
+                  </svg>
+                  <div class="k34-clock-time"><span id="k34Sec">00</span><small>секунды</small></div>
                 </div>
               </div>
-
-              <!-- 02 · БРИФ И СОЗВОН С ОСНОВАТЕЛЕМ -->
-              <div class="why3d-panel" data-why-panel="1">
-                <div class="br-tabs" id="brTabs">
-                  <button class="br-tab is-on" type="button" data-br="0">Голосовой бриф</button>
-                  <button class="br-tab" type="button" data-br="1">Текстом в чате</button>
-                  <button class="br-tab" type="button" data-br="2">Созвон с основателем</button>
+              <div class="k34-italic k34-s1-italic">и вы уже в ленте.</div>
+              <div class="k34-speed">
+                <div class="k34-speed-row">
+                  <div class="k34-fast"><span>3 дня</span></div>
+                  <div class="k34-fast-label">KLIQ: аудит, план и первые выходы</div>
                 </div>
-                <div class="br-view is-on" data-br-view="0">
-                  <div class="br-wave" aria-hidden="true"><span class="br-play">▶</span><span class="br-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="br-dur">03:40</span></div>
-                  <div>
-                    <div class="br-title">Отвечаете голосом за 5 минут</div>
-                    <div class="br-text">Присылаем короткий список вопросов о бизнесе. Вы наговариваете ответы в удобное время и скидываете брендбук или фото, дальше команда берёт всю сборку на себя.</div>
-                  </div>
-                  <div class="br-chips">
-                    <span class="br-chip"><b>01</b>Список вопросов о бизнесе</span>
-                    <span class="br-chip"><b>02</b>Брендбук и материалы</span>
-                    <span class="br-chip"><b>03</b>Цели на квартал</span>
-                  </div>
-                </div>
-                <div class="br-view" data-br-view="1">
-                  <div>
-                    <div class="br-title">Короткий бриф текстом без лишней бюрократии</div>
-                    <div class="br-text">Если удобнее написать, заполняете 5 пунктов прямо в Telegram, ВК или MAX и прикладываете ссылки на сайт, прайс и примеры, которые вам близки.</div>
-                  </div>
-                  <div class="br-chips">
-                    <span class="br-chip"><b>PDF</b>Брендбук и стиль</span>
-                    <span class="br-chip"><b>DOC</b>Прайс и услуги</span>
-                    <span class="br-chip"><b>URL</b>Ваши площадки</span>
-                  </div>
-                </div>
-                <div class="br-view" data-br-view="2">
-                  <div>
-                    <div class="br-title">Личный созвон с основателем агентства</div>
-                    <div class="br-text">Если нужно обсудить стратегию, сложную нишу или запуск нескольких каналов голосом, созваниваемся лично с основателем KLIQ и фиксируем план работы.</div>
-                  </div>
-                  <div class="br-chips">
-                    <span class="br-chip"><b>Лично</b>Основатель агентства</span>
-                    <span class="br-chip"><b>Итог</b>Готовый план запуска</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- 03 · ЖИВАЯ ПРОВЕРКА ПО 38-ФЗ И 168-ФЗ -->
-              <div class="why3d-panel" data-why-panel="2">
-                <div class="lg-head">
-                  <div style="font-family:'Montserrat',sans-serif;font-weight:900;font-size:18px;color:#121110">Проверка поста до выхода</div>
-                  <div class="lg-mode" id="lgMode">
-                    <button class="lg-btn" type="button" data-lg="before">До проверки</button>
-                    <button class="lg-btn is-on" type="button" data-lg="after">После KLIQ</button>
-                  </div>
-                </div>
-                <div class="lg-post" id="lgPost" data-mode="after">
-                  <i class="lg-dot" aria-hidden="true"></i><i class="lg-dot" aria-hidden="true"></i><i class="lg-dot" aria-hidden="true"></i><i class="lg-dot" aria-hidden="true"></i>
-                  <div class="lg-post-lbl">Черновик публикации клиента · редактура KLIQ</div>
-                  <div class="lg-copy">
-                    У нас <span class="lg-bad">самый лучший</span> <span class="lg-good">свежеобжаренный</span> кофе в городе. В эти выходные действует <span class="lg-bad">sale 20%</span> <span class="lg-good">скидка 20%</span> на авторские напитки и десерты в кофейне.
-                  </div>
-                  <div class="lg-erid">Реклама · ИП Пример · ИНН указан · erid: 2VtzqvKLIQ8</div>
-                </div>
-                <div class="lg-laws">
-                  <div class="lg-law"><strong>38-ФЗ</strong>Убираем недоказуемые «лучший» и «№1».</div>
-                  <div class="lg-law"><strong>168-ФЗ</strong>Чистый русский язык без лишних англицизмов.</div>
-                  <div class="lg-law"><strong>ОРД и erid</strong>Маркируем акции и рекламу до публикации.</div>
-                </div>
-              </div>
-
-              <!-- 04 · РИТМ 7/0 И ОТЧЁТ В ПЯТНИЦУ -->
-              <div class="why3d-panel" data-why-panel="3">
-                <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px">
-                  <div style="font-family:'Montserrat',sans-serif;font-weight:900;font-size:20px;color:#121110">Недельный ритм без пробелов</div>
-                  <div style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:12px;color:#0047FF;text-transform:uppercase;letter-spacing:.06em">С 2023 года · 7/0</div>
-                </div>
-                <div class="rh-grid" id="rhGrid">
-                  <div class="rh-col is-pulse"><div class="rh-d">ПН</div><div class="rh-dots"><span class="rh-tag is-b">ВК</span><span class="rh-tag">TG</span><span class="rh-tag is-o">Дзен</span></div></div>
-                  <div class="rh-col"><div class="rh-d">ВТ</div><div class="rh-dots"><span class="rh-tag is-b">MAX</span><span class="rh-tag">TG</span><span class="rh-tag is-o">Дзен</span></div></div>
-                  <div class="rh-col"><div class="rh-d">СР</div><div class="rh-dots"><span class="rh-tag is-b">ВК</span><span class="rh-tag">ОК</span><span class="rh-tag is-o">Дзен</span></div></div>
-                  <div class="rh-col"><div class="rh-d">ЧТ</div><div class="rh-dots"><span class="rh-tag is-b">MAX</span><span class="rh-tag">TG</span><span class="rh-tag is-o">Дзен</span></div></div>
-                  <div class="rh-col"><div class="rh-d">ПТ</div><div class="rh-dots"><span class="rh-tag is-b">ВК</span><span class="rh-tag">TG</span><span class="rh-tag is-o">Отчёт</span></div></div>
-                  <div class="rh-col"><div class="rh-d">СБ</div><div class="rh-dots"><span class="rh-tag is-b">ВК</span><span class="rh-tag">MAX</span><span class="rh-tag is-o">Дзен</span></div></div>
-                  <div class="rh-col"><div class="rh-d">ВС</div><div class="rh-dots"><span class="rh-tag">TG</span><span class="rh-tag is-b">ОК</span><span class="rh-tag is-o">Дзен</span></div></div>
-                </div>
-                <div class="rh-report">
-                  <div>
-                    <div class="rh-rep-k">Каждую пятницу в мессенджер</div>
-                    <div class="rh-rep-t">Ясный отчёт с фактами и прямыми ссылками на все выходы за неделю</div>
-                  </div>
-                  <div class="rh-rep-num">7 / 7</div>
+                <div class="k34-slow">
+                  <div class="k34-slow-bar" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i></div>
+                  <div class="k34-slow-label">21 день: обычный подрядчик ещё согласует бриф</div>
                 </div>
               </div>
             </div>
-            <div class="why3d-sheen" id="why3dSheen" aria-hidden="true"></div>
+
+            <div class="k34-scene k34-s2" data-k34="1" role="tabpanel" aria-label="Бриф и созвон с основателем" aria-hidden="true" inert>
+              <div class="k34-curtain" id="k34Curtain">
+                <div class="k34-clayer k34-cbefore">
+                  <div class="k34-chalf k34-cleft">
+                    <div class="k34-clabel">Обычный подрядчик</div>
+                    <div class="k34-cnum">3 ЧАСА</div>
+                    <div class="k34-italic k34-citalic">пустых<br>созвонов</div>
+                    <div class="k34-cbottom">
+                      <div class="k34-cross"><span>40 слайдов воды</span></div>
+                      <div class="k34-cross"><span>неделя согласований</span></div>
+                      <div class="k34-cross"><span>менеджер передал менеджеру</span></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="k34-clayer k34-cafter" id="k34CAfter">
+                  <div class="k34-chalf k34-cright">
+                    <div class="k34-clabel">KLIQ / КЛИК</div>
+                    <div class="k34-cnum">5 МИН</div>
+                    <div class="k34-italic k34-citalic">бриф голосом<br>или текстом</div>
+                    <div class="k34-cbottom">
+                      <div class="k34-wave" aria-hidden="true"><i style="--i:0;--h:30%"></i><i style="--i:1;--h:48%"></i><i style="--i:2;--h:70%"></i><i style="--i:3;--h:42%"></i><i style="--i:4;--h:88%"></i><i style="--i:5;--h:60%"></i><i style="--i:6;--h:100%"></i><i style="--i:7;--h:76%"></i><i style="--i:8;--h:45%"></i><i style="--i:9;--h:92%"></i><i style="--i:10;--h:64%"></i><i style="--i:11;--h:36%"></i><i style="--i:12;--h:80%"></i><i style="--i:13;--h:100%"></i><i style="--i:14;--h:58%"></i><i style="--i:15;--h:72%"></i><i style="--i:16;--h:40%"></i><i style="--i:17;--h:54%"></i><i style="--i:18;--h:28%"></i></div>
+                      <div class="k34-call"><span class="k34-plus">+</span><span>личный созвон с основателем, когда нужен</span></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="k34-divider" id="k34Divider" role="slider" tabindex="0" aria-label="Сравнение: обычный подрядчик и KLIQ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+                  <span class="k34-handle" aria-hidden="true"><svg viewBox="0 0 26 16" fill="none"><path d="M8 2L2 8l6 6M18 2l6 6-6 6" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="k34-scene k34-s3" data-k34="2" role="tabpanel" aria-label="Чистота по 38-ФЗ и 168-ФЗ" aria-hidden="true" inert>
+              <div class="k34-xray" id="k34Xray" tabindex="0" aria-label="Проверка рекламного макета. Наведите курсор, чтобы увидеть исправления.">
+                <div class="k34-xlayer k34-xbefore" >
+ <div class="k34-xrow k34-xr1">
+   <div class="k34-xword k34-xw1"><span>САМЫЙ ЛУЧШИЙ</span></div>
+   <div class="k34-xmeta"><span></span></div>
+ </div>
+ <div class="k34-xrow k34-xr2">
+   <div class="k34-xword k34-xw2"><span>SALE -20%</span></div>
+   <div class="k34-xmeta"><span></span></div>
+ </div>
+ <div class="k34-xrow k34-xr3"><div class="k34-xfoot">Реклама без маркировки · <br class="k34-mbr">риск штрафа до 500&nbsp;000&nbsp;₽</div></div>
+ </div>
+ <div class="k34-xlayer k34-xafter" id="k34XAfter" aria-hidden="true">
+ <div class="k34-xrow k34-xr1">
+   <div class="k34-xword k34-xw1"><span>СВЕЖЕОБЖАРЕННЫЙ</span></div>
+   <div class="k34-xmeta"><span>38-ФЗ ✓</span></div>
+ </div>
+ <div class="k34-xrow k34-xr2">
+   <div class="k34-xword k34-xw2"><span>СКИДКА 20%</span></div>
+   <div class="k34-xmeta"><span>168-ФЗ ✓</span></div>
+ </div>
+ <div class="k34-xrow k34-xr3"><div class="k34-xfoot">Реклама · erid: 2Vtzq... · <br class="k34-mbr">Чисто по закону ✓</div></div>
+ </div>
+ <div class="k34-lens" id="k34Lens" aria-hidden="true"><span>KLIQ</span></div>
+              </div>
+            </div>
+
+            <div class="k34-scene k34-s4" data-k34="3" role="tabpanel" aria-label="Ритм 7/0 и отчёт в пятницу" aria-hidden="true" inert>
+              <div class="k34-rhero">
+                <div class="k34-70"><span>7</span><span class="k34-orange">/</span><span class="k34-blue">0</span></div>
+              </div>
+              <div class="k34-italic k34-rcaption">30+ выходов каждый месяц · без выходных и пауз</div>
+              <div class="k34-rhythm">
+                <div class="k34-days">
+                  <div class="k34-day" tabindex="0" style="--i:0" aria-label="ПН: ВК, пост">
+                    <div class="k34-day-in">
+                      <span class="k34-day-name">ПН</span>
+                      <span class="k34-day-pulse" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                      <span class="k34-day-channel">ВК</span>
+                      <span class="k34-day-format">Пост</span>
+                    </div>
+                  </div><div class="k34-day" tabindex="0" style="--i:1" aria-label="ВТ: TG, видео">
+                    <div class="k34-day-in">
+                      <span class="k34-day-name">ВТ</span>
+                      <span class="k34-day-pulse" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                      <span class="k34-day-channel">TG</span>
+                      <span class="k34-day-format">Видео</span>
+                    </div>
+                  </div><div class="k34-day" tabindex="0" style="--i:2" aria-label="СР: Дзен, статья">
+                    <div class="k34-day-in">
+                      <span class="k34-day-name">СР</span>
+                      <span class="k34-day-pulse" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                      <span class="k34-day-channel">Дзен</span>
+                      <span class="k34-day-format">Статья</span>
+                    </div>
+                  </div><div class="k34-day" tabindex="0" style="--i:3" aria-label="ЧТ: MAX, пост">
+                    <div class="k34-day-in">
+                      <span class="k34-day-name">ЧТ</span>
+                      <span class="k34-day-pulse" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                      <span class="k34-day-channel">MAX</span>
+                      <span class="k34-day-format">Пост</span>
+                    </div>
+                  </div><div class="k34-day k34-friday" tabindex="0" style="--i:4" aria-label="ПТ: отчёт со ссылками">
+                    <div class="k34-day-in">
+                      <span class="k34-day-name">ПТ</span>
+                      <span class="k34-day-pulse" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                      <span class="k34-day-channel">ВК</span>
+                      <span class="k34-day-format">Отчёт</span>
+                    </div>
+                  </div><div class="k34-day" tabindex="0" style="--i:5" aria-label="СБ: ОК, фото">
+                    <div class="k34-day-in">
+                      <span class="k34-day-name">СБ</span>
+                      <span class="k34-day-pulse" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                      <span class="k34-day-channel">ОК</span>
+                      <span class="k34-day-format">Фото</span>
+                    </div>
+                  </div><div class="k34-day" tabindex="0" style="--i:6" aria-label="ВС: Статьи, статья">
+                    <div class="k34-day-in">
+                      <span class="k34-day-name">ВС</span>
+                      <span class="k34-day-pulse" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                      <span class="k34-day-channel">Статьи</span>
+                      <span class="k34-day-format">Статья</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="k34-report"><i aria-hidden="true"></i><span>ПТ · ОТЧЁТ СО ССЫЛКАМИ</span><b aria-hidden="true"></b></div>
+              </div>
+              <div class="k34-fact">Вы видите каждый выход в ленте и итоговую сводку каждую пятницу</div>
+            </div>
+
           </div>
+          <div class="k34-edge k34-bottom"><span>KLIQ / КЛИК</span><span>Ваш бизнес в центре внимания</span></div>
         </div>
       </div>
-    </div>
   </div>
 </section>
 
@@ -8432,109 +8735,233 @@ img{display:block;max-width:100%}
     });
   }
 
-  /* ---------- SCREEN 5 · THEMATIC INTERACTIVE AGENCY STAGE (v33) ---------- */
+  /* ---------- SCREEN 5 · UNIFIED SWISS KINETIC SPREAD (v34) ---------- */
   (function initWhy3D(){
     var list = document.getElementById('why3dList');
     var stage = document.getElementById('why3dStage');
     var scene = document.getElementById('why3dScene');
-    var sheen = document.getElementById('why3dSheen');
-    var barTitle = document.getElementById('why3dBarTitle');
-    var barStep = document.getElementById('why3dBarStep');
     if (!list || !stage || !scene) return;
-
     var rows = list.querySelectorAll('.why3d-row');
-    var panels = scene.querySelectorAll('.why3d-panel');
-    var titles = ['План запуска KLIQ', 'Удобный старт работы', 'Контроль 38-ФЗ и 168-ФЗ', 'Ритм 7/0 и отчётность'];
+    var panels = scene.querySelectorAll('[data-k34]');
     var activeStep = 0;
+    var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var reduced = motion.matches;
+    if (motion.addEventListener) motion.addEventListener('change', function(e){ reduced = e.matches; });
+
+    var curtain = document.getElementById('k34Curtain');
+    var divider = document.getElementById('k34Divider');
+    var xray = document.getElementById('k34Xray');
+    var after = document.getElementById('k34XAfter');
+    var lens = document.getElementById('k34Lens');
+    var sec = document.getElementById('k34Sec');
+    var hand = document.getElementById('k34Hand');
+
+    var cut = 50, cutBase = 50, dragging = false, curtainHover = false;
+    var lastCurtainTouch = -10000, curtainStart = performance.now();
+    var lx = 0, ly = 0, tx = 0, ty = 0, radius = 135;
+    var xHover = false, xInit = false, xStart = performance.now(), lastX = 0;
+    var visible = true;
+
+    function setCut(v){
+      cut = Math.max(0, Math.min(100, v));
+      curtain.style.setProperty('--cut', cut.toFixed(3) + '%');
+      divider.setAttribute('aria-valuenow', String(Math.round(cut)));
+    }
+    function setLens(x,y){
+      var w = xray.clientWidth, h = xray.clientHeight;
+      if (!w || !h) return;
+      radius = w < 500 ? Math.min(112, w * .34) : Math.min(140, Math.max(125, w * .177));
+      radius = Math.min(radius, (h - 32) / 2);
+      // Keep the lens and its edge badge inside the shared editorial area.
+      var minX = radius, maxX = w - radius;
+      var minY = Math.min(h / 2, radius + 15), maxY = Math.max(minY, h - radius - 4);
+      lx = Math.max(minX, Math.min(maxX, x));
+      ly = Math.max(minY, Math.min(maxY, y));
+      after.style.setProperty('--lr', radius.toFixed(2) + 'px');
+      after.style.setProperty('--lx', lx.toFixed(2) + 'px');
+      after.style.setProperty('--ly', ly.toFixed(2) + 'px');
+      lens.style.width = lens.style.height = (radius * 2) + 'px';
+      lens.style.transform = 'translate3d(' + (lx-radius).toFixed(2) + 'px,' + (ly-radius).toFixed(2) + 'px,0)';
+    }
+
+    function scanPoint(t){
+      var w=xray.clientWidth;
+      var rows=[1,2,3].map(function(n){return xray.querySelector('.k34-xbefore .k34-xr'+n);});
+      var y1=rows[0].offsetTop+rows[0].offsetHeight*.48;
+      var y2=rows[1].offsetTop+rows[1].offsetHeight*.48;
+      var y3=rows[2].offsetTop+rows[2].offsetHeight*.5;
+      var rr=w<500?Math.min(112,w*.34):Math.min(140,Math.max(125,w*.177));
+      var left=rr/w;
+      var pts=[
+        [left+.015,y1],
+        [1-left-.015,y1],
+        [.52,y2],
+        [left+.015,y2],
+        [left+.015,y3],
+        [.64,y3],
+        [left+.015,y1]
+      ];
+      var segment=2.6;
+      var p=((t/segment)%(pts.length-1)+(pts.length-1))%(pts.length-1);
+      var i=Math.floor(p), f=p-i;
+      f=Math.max(0,(f-.42)/.58);
+      f=f*f*(3-2*f);
+      return [
+        (pts[i][0]+(pts[i+1][0]-pts[i][0])*f)*w,
+        pts[i][1]+(pts[i+1][1]-pts[i][1])*f
+      ];
+    }
 
     function setStep(idx){
       if (idx === activeStep) return;
       activeStep = idx;
       stage.setAttribute('data-step', String(idx));
-      rows.forEach(function(r, i){
+      rows.forEach(function(r,i){
         var on = i === idx;
-        r.classList.toggle('is-active', on);
-        r.setAttribute('aria-selected', on ? 'true' : 'false');
+        r.classList.toggle('is-active',on);
+        r.setAttribute('aria-selected',on ? 'true':'false');
       });
-      panels.forEach(function(p, i){ p.classList.toggle('is-active', i === idx); });
-      if (barTitle) barTitle.textContent = titles[idx] || titles[0];
-      if (barStep) barStep.textContent = '0' + (idx + 1) + ' / 04';
+      panels.forEach(function(p,i){
+        var on = i === idx;
+        p.classList.toggle('is-active',on);
+        p.setAttribute('aria-hidden',on ? 'false':'true');
+        if (on) p.removeAttribute('inert'); else p.setAttribute('inert','');
+      });
+      dragging = false;
+      curtain.classList.remove('is-dragging');
+      xHover = false;
+      if (idx === 1) { curtainStart = performance.now(); }
+      if (idx === 2) {
+        xStart = performance.now();
+        var p = scanPoint(0);
+        setLens(p[0],p[1]);
+        xInit = true;
+      }
+    }
+    rows.forEach(function(row,idx){
+      row.addEventListener('click',function(){setStep(idx);});
+      row.addEventListener('mouseenter',function(){
+        if(window.innerWidth > 1080) setStep(idx);
+      });
+    });
+
+    function pointerCut(e){
+      var r = curtain.getBoundingClientRect();
+      return (e.clientX-r.left)/r.width*100;
+    }
+    curtain.addEventListener('pointerdown',function(e){
+      if(e.pointerType === 'mouse' && e.button !== 0) return;
+      dragging = true;
+      curtain.classList.add('is-dragging');
+      try { curtain.setPointerCapture(e.pointerId); } catch(err) {}
+      setCut(pointerCut(e));
+      cutBase = cut;
+      lastCurtainTouch = performance.now();
+    });
+    curtain.addEventListener('pointermove',function(e){
+      if(!dragging) return;
+      setCut(pointerCut(e));
+      cutBase = cut;
+      lastCurtainTouch = performance.now();
+    });
+    function endDrag(e){
+      if(!dragging) return;
+      dragging = false;
+      curtain.classList.remove('is-dragging');
+      lastCurtainTouch = performance.now();
+      curtainStart = performance.now();
+    }
+    curtain.addEventListener('pointerup',endDrag);
+    curtain.addEventListener('pointercancel',endDrag);
+    curtain.addEventListener('lostpointercapture',endDrag);
+    divider.addEventListener('keydown',function(e){
+      var v = cut;
+      if(e.key === 'ArrowLeft') v -= 5;
+      else if(e.key === 'ArrowRight') v += 5;
+      else if(e.key === 'Home') v = 0;
+      else if(e.key === 'End') v = 100;
+      else return;
+      e.preventDefault();
+      setCut(v); cutBase = cut;
+      lastCurtainTouch = curtainStart = performance.now();
+    });
+
+    function follow(e){
+      var r = xray.getBoundingClientRect();
+      xHover = true;
+      tx = e.clientX-r.left; ty = e.clientY-r.top;
+      setLens(tx,ty);
+    }
+    xray.addEventListener('pointerenter',function(e){ if(e.pointerType !== 'touch') follow(e); });
+    xray.addEventListener('pointermove',follow);
+    xray.addEventListener('pointerdown',follow);
+    function leaveLens(){
+      xHover = false;
+      lastX = performance.now();
+    }
+    xray.addEventListener('pointerleave',leaveLens);
+    xray.addEventListener('pointercancel',leaveLens);
+    xray.addEventListener('pointerup',function(e){ if(e.pointerType === 'touch') leaveLens(); });
+    xray.addEventListener('keydown',function(e){
+      var dx=0,dy=0;
+      if(e.key==='ArrowLeft')dx=-25;
+      else if(e.key==='ArrowRight')dx=25;
+      else if(e.key==='ArrowUp')dy=-25;
+      else if(e.key==='ArrowDown')dy=25;
+      else return;
+      e.preventDefault();
+      setLens(lx+dx,ly+dy);
+      lastX=performance.now();
+    });
+
+    var lastSec = -1;
+    function clock(){
+      var d = new Date();
+      var s = d.getSeconds();
+      var ms = s + d.getMilliseconds()/1000;
+      hand.setAttribute('transform','rotate('+(ms*6).toFixed(2)+' 200 200)');
+      if(s!==lastSec){sec.textContent=String(s).padStart(2,'0');lastSec=s;}
     }
 
-    rows.forEach(function(row, idx){
-      row.addEventListener('click', function(){ setStep(idx); });
-      row.addEventListener('mouseenter', function(){
-        if (window.innerWidth > 1080) setStep(idx);
-      });
-    });
-
-    /* Interactive 01: 72h sprint day switcher + subtle auto-progression */
-    var spDays = scene.querySelectorAll('[data-sp-day]');
-    var spFill = document.getElementById('spFill');
-    var spIdx = 0;
-    function setSpDay(i){
-      spIdx = i;
-      spDays.forEach(function(b, k){ b.classList.toggle('is-on', k === i); });
-      if (spFill) spFill.style.width = ((i + 1) * 33.33) + '%';
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(entries){visible=entries[0].isIntersecting;},{rootMargin:'100px'}).observe(stage);
     }
-    spDays.forEach(function(b, k){ b.addEventListener('click', function(){ setSpDay(k); }); });
-
-    /* Interactive 02: Brief mode switcher */
-    var brTabs = scene.querySelectorAll('[data-br]');
-    var brViews = scene.querySelectorAll('[data-br-view]');
-    brTabs.forEach(function(t, k){
-      t.addEventListener('click', function(){
-        brTabs.forEach(function(x, j){ x.classList.toggle('is-on', j === k); });
-        brViews.forEach(function(v, j){ v.classList.toggle('is-on', j === k); });
-      });
-    });
-
-    /* Interactive 03: Before / After 38-FZ legal check toggle */
-    var lgBtns = scene.querySelectorAll('[data-lg]');
-    var lgPost = document.getElementById('lgPost');
-    lgBtns.forEach(function(b){
-      b.addEventListener('click', function(){
-        var m = b.getAttribute('data-lg');
-        lgBtns.forEach(function(x){ x.classList.toggle('is-on', x === b); });
-        if (lgPost) lgPost.setAttribute('data-mode', m);
-      });
-    });
-
-    /* Interactive 04: 7/0 living day pulse */
-    var rhCols = scene.querySelectorAll('#rhGrid .rh-col');
-    var rhIdx = 0;
-    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduced) {
-      setInterval(function(){
-        if (activeStep === 0) setSpDay((spIdx + 1) % 3);
-        if (activeStep === 3 && rhCols.length) {
-          rhIdx = (rhIdx + 1) % rhCols.length;
-          rhCols.forEach(function(c, k){ c.classList.toggle('is-pulse', k === rhIdx); });
+    var previous = performance.now();
+    function frame(now){
+      var dt = Math.min(64,now-previous); previous=now;
+      if(visible && !document.hidden){
+        if(activeStep===0) clock();
+        if(activeStep===1 && !dragging && !reduced){
+          var idle=now-lastCurtainTouch;
+          if(idle>2600){
+            var elapsed=(now-curtainStart)/1000;
+            // Return gently to the center after manual comparison.
+            cutBase += (50-cutBase)*(1-Math.exp(-dt/1800));
+            var target=cutBase+Math.sin(elapsed*Math.PI*2/5.8)*2.5;
+            setCut(cut+(target-cut)*(1-Math.exp(-dt/180)));
+          }
         }
-      }, 2400);
-
-      var targetRX = 0, targetRY = 0, curRX = 0, curRY = 0;
-      stage.addEventListener('mousemove', function(e){
-        var rect = stage.getBoundingClientRect();
-        var nx = (e.clientX - rect.left) / rect.width;
-        var ny = (e.clientY - rect.top) / rect.height;
-        targetRY = (nx - 0.5) * 9;
-        targetRX = (0.5 - ny) * 6;
-        if (sheen) {
-          sheen.style.setProperty('--mx', (nx * 100).toFixed(1) + '%');
-          sheen.style.setProperty('--my', (ny * 100).toFixed(1) + '%');
+        if(activeStep===2 && !xHover){
+          if(!xInit){var p0=scanPoint(0);setLens(p0[0],p0[1]);xInit=true;}
+          if(!reduced && now-lastX>900){
+            var p=scanPoint((now-xStart)/1000);
+            var k=1-Math.exp(-dt/260);
+            setLens(lx+(p[0]-lx)*k,ly+(p[1]-ly)*k);
+          }
         }
-      });
-      stage.addEventListener('mouseleave', function(){
-        targetRX = 0; targetRY = 0;
-      });
-      (function tick(){
-        curRX += (targetRX - curRX) * 0.09;
-        curRY += (targetRY - curRY) * 0.09;
-        scene.style.transform = 'rotateX(' + curRX.toFixed(2) + 'deg) rotateY(' + curRY.toFixed(2) + 'deg)';
-        requestAnimationFrame(tick);
-      })();
+      }
+      requestAnimationFrame(frame);
     }
+    function resize(){
+      if(xray.clientWidth){
+        if(xInit) setLens(lx,ly);
+        else {var p=scanPoint(0);setLens(p[0],p[1]);xInit=true;}
+      }
+    }
+    if('ResizeObserver' in window) new ResizeObserver(resize).observe(xray);
+    else window.addEventListener('resize',resize);
+    clock();setCut(50);resize();
+    requestAnimationFrame(frame);
   })();
 
   /* ---------- SCREEN 6 · FAQ TABS ---------- */

@@ -57,7 +57,14 @@
     S.forEach(function(s, i){
       var on = i === open;
       s.H.t = on ? 1 : 0; s.R.t = on ? 1 : 0; s.L.t = s.hv && !mob ? 1 : 0;
-      s.E.t = el0 >= .06 + i*.07 ? 1 : 0;
+      var fRun = !mob ? (sec.getBoundingClientRect().height - (innerHeight - (parseFloat(getComputedStyle(document.body).getPropertyValue('--hdr')) || 0))) : 0;
+      if(!mob && fRun > 80){
+        var fHdr = parseFloat(getComputedStyle(document.body).getPropertyValue('--hdr')) || 0;
+        var fP = K.clamp((fHdr - sec.getBoundingClientRect().top) / fRun);
+        s.E.t = fP >= 0.04 + (i / Math.max(1, S.length)) * 0.72 ? 1 : 0;
+      } else {
+        s.E.t = el0 >= .06 + i*.07 ? 1 : 0;
+      }
       [[s.H, 190, 17], [s.R, 210, 16], [s.L, 220, 20], [s.E, 150, 16]].forEach(function(p){
         var sp = p[0];
         if(snap){ sp.x = sp.t; sp.v = 0; return; }
@@ -75,7 +82,14 @@
       s.q.style.transform = 'translate(' + (l*4).toFixed(2) + 'px,' + (-l*2).toFixed(2) + 'px)';
       s.q.style.setProperty('--sq', (4 + l*3).toFixed(2) + 'px');
     });
-    C.t = el0 >= .2 ? 1 : 0;
+    var fRunC = !mob ? (sec.getBoundingClientRect().height - (innerHeight - (parseFloat(getComputedStyle(document.body).getPropertyValue('--hdr')) || 0))) : 0;
+    if(!mob && fRunC > 80){
+      var fHdrC = parseFloat(getComputedStyle(document.body).getPropertyValue('--hdr')) || 0;
+      var fPC = K.clamp((fHdrC - sec.getBoundingClientRect().top) / fRunC);
+      C.t = fPC >= 0.76 ? 1 : 0;
+    } else {
+      C.t = el0 >= .2 ? 1 : 0;
+    }
     if(snap){ C.x = C.t; C.v = 0; } else { K.step(C, 130, 15, dt); mv = mv || Math.abs(C.v) > .002 || Math.abs(C.x - C.t) > .001; }
     cta.style.opacity = K.clamp(C.x*1.8).toFixed(3);
     cta.style.translate = '0 ' + ((1 - C.x)*30).toFixed(2) + 'px';

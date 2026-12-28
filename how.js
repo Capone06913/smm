@@ -16,7 +16,7 @@
   /* пороги в px прокрутки от момента, когда блок встал под шапку; ход секции — в how.css.
      На ПК шаг между порогами равен щелчку колеса (120px): каждый щелчок открывает ровно один шаг,
      шаг 2 открывается щелчком, который приводит блок на место, шаг 4 — пока блок ещё закреплён. */
-  var T_D = [-150, -10, 110, 230], T_M = [-130, 8, 135, 265], HYS = 6;
+  var T_D = [-240, -110, 15, 130], T_M = [-180, -60, 45, 145], HYS = 6;
 
   var C = [], AR = [], BR = [], home = {x: 0, y: 0}, z = 1;
   var pos = {x: 0, y: 0}, fl = null, u = K.sp(1), cs = K.sp(1), cr = K.sp(0), tilt = K.sp(0);
@@ -57,7 +57,16 @@
   function hdr(){ return parseFloat(getComputedStyle(document.body).getPropertyValue('--hdr')) || 0; }
   function target(){
     if(K.reduce) return N;
-    var th = K.mobile() ? T_M : T_D, y = hdr() - sec.getBoundingClientRect().top, w = want;
+    var rect = sec.getBoundingClientRect(), h0 = hdr();
+    var run = rect.height - (innerHeight - h0);
+    var th;
+    if(!K.mobile() && run > 80){
+      th = [];
+      for(var k = 0; k < N; k++) th.push(run * (0.04 + (N > 1 ? k / (N - 1) : 0) * 0.66));
+    } else {
+      th = K.mobile() ? T_M : T_D;
+    }
+    var y = h0 - rect.top, w = want;
     while(w < N && y > th[w] + HYS) w++;
     while(w > 0 && y < th[w - 1] - HYS) w--;
     return w;

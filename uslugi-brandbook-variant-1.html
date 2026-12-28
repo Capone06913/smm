@@ -1,0 +1,2389 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Брендбук за 7 дней · Главная книга вашего бренда · Команда KLIQ (КЛИК)</title>
+<meta name="description" content="Брендбук за 7 дней от команды KLIQ (КЛИК): создание бренда с нуля и обновление существующего стиля. Лицензионные шрифты, проверка названия, исходники и передача прав.">
+<link rel="icon" type="image/svg+xml" href="assets/cursor.svg">
+<style>
+@font-face{font-family:'Montserrat';src:url('assets/fonts/montserrat.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Inter';src:url('assets/fonts/inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url('assets/fonts/playfair-italic.woff2') format('woff2');font-style:italic;font-weight:400 700;font-display:swap}
+
+:root{
+  --bg:#F5F2EC;
+  --paper:#FAF8F5;
+  --surface:#FFFFFF;
+  --surface-soft:#F0ECE4;
+  --ink:#0D0E12;
+  --ink-2:#3C3E46;
+  --muted:#676A73;
+  --line:rgba(13,14,18,.10);
+  --line-strong:rgba(13,14,18,.20);
+  --or:#FF5B02;
+  --or-hover:#E64F00;
+  --or-soft:rgba(255,91,2,.10);
+  --bl:#0047FF;
+  --bl-hover:#0038CC;
+  --bl-soft:rgba(0,71,255,.08);
+  --tg:#2AABEE;
+  --vk:#0077FF;
+  --max:#0092FC;
+  --hdr-h:64px;
+  --wrap:1360px;
+  --r-sm:12px;
+  --r-md:18px;
+  --r-lg:24px;
+  --sh-1:0 2px 10px rgba(13,14,18,.04), 0 1px 2px rgba(13,14,18,.04);
+  --sh-2:0 18px 46px rgba(13,14,18,.08), 0 3px 10px rgba(13,14,18,.04);
+  --sh-or:0 12px 28px rgba(255,91,2,.24);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --spring:cubic-bezier(.34,1.45,.64,1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg);color:var(--ink)}
+body{
+  margin:0;
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  font-size:16px;
+  line-height:1.55;
+  color:var(--ink);
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:clip;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--bl);outline-offset:3px;border-radius:8px}
+
+.wrap{
+  width:100%;
+  max-width:var(--wrap);
+  margin:0 auto;
+  padding:0 clamp(18px,3.2vw,44px);
+}
+.serif{
+  font-family:'Playfair Display',Georgia,serif;
+  font-style:italic;
+  font-weight:500;
+  letter-spacing:-.01em;
+}
+
+/* HEADER & MEGA MENU (Exact KLIQ uslugi-socseti.html structure & hover) */
+.hdr{
+  position:sticky;top:0;z-index:200;
+  background:rgba(250,248,245,.90);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.hdr-prog{
+  position:absolute;left:0;top:0;height:2.5px;width:0;
+  background:linear-gradient(90deg,var(--or),#FF7A33);
+  transition:width .08s linear;
+  pointer-events:none;
+}
+.hdr-in{
+  height:var(--hdr-h);
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.logo{
+  display:inline-flex;align-items:center;flex:0 0 auto;
+  transition:transform .24s var(--ease);
+}
+.logo:hover{transform:translateY(-1px) scale(1.02)}
+.logo img.bb{height:24px;width:auto;display:block}
+
+.nav{display:flex;align-items:center;gap:6px}
+.nav a,.dd-b{
+  position:relative;
+  padding:9px 13px;border-radius:10px;
+  font-size:14px;font-weight:500;color:var(--ink-2);
+  display:inline-flex;align-items:center;gap:6px;
+  transition:color .2s var(--ease), background .2s var(--ease), transform .22s var(--ease);
+}
+.nav a::after,.dd-b::before{
+  content:'';position:absolute;left:13px;right:13px;bottom:5px;height:1.5px;
+  background:var(--or);transform:scaleX(0);transform-origin:left;
+  transition:transform .28s var(--ease);border-radius:2px;
+}
+.nav a:hover,.dd-b:hover{color:var(--ink);background:rgba(13,14,18,.045);transform:translateY(-1px)}
+.nav a:hover::after,.dd-b:hover::before,.hdr.open .dd-b::before{transform:scaleX(1)}
+.dd-b::after{
+  content:'';width:6px;height:6px;
+  border-right:1.7px solid currentColor;border-bottom:1.7px solid currentColor;
+  transform:rotate(45deg) translateY(-1.5px);
+  transition:transform .22s var(--ease);
+}
+.hdr.open .dd-b{color:var(--ink);background:rgba(13,14,18,.06)}
+.hdr.open .dd-b::after{transform:rotate(225deg) translateY(-1.5px)}
+
+.tools{display:flex;align-items:center;gap:10px}
+.tl{
+  position:relative;overflow:hidden;
+  padding:10px 14px;border-radius:10px;
+  font-size:13.5px;font-weight:600;color:var(--ink);
+  border:1px solid transparent;
+  transition:color .22s var(--ease), border-color .22s var(--ease), background .22s var(--ease), transform .24s var(--spring);
+}
+.tl:hover{
+  background:#fff;border-color:var(--line-strong);color:var(--bl);
+  transform:translateY(-2px);box-shadow:var(--sh-1);
+}
+
+.btn{
+  position:relative;overflow:hidden;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:13px 22px;border-radius:12px;
+  font-family:'Inter',system-ui,sans-serif;
+  font-size:14.5px;font-weight:600;line-height:1;
+  transition:transform .26s var(--spring), box-shadow .26s var(--ease), background .22s var(--ease), border-color .22s var(--ease), color .22s var(--ease);
+}
+.btn::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(120deg,transparent 0%,rgba(255,255,255,.22) 48%,transparent 100%);
+  transform:translateX(-110%);
+  transition:transform .52s var(--ease);
+  pointer-events:none;
+}
+.btn:hover::before{transform:translateX(110%)}
+.btn .btn-arr{display:inline-block;transition:transform .26s var(--spring)}
+.btn:hover .btn-arr{transform:translateX(4px)}
+.btn:active{transform:translateY(0) scale(.985)}
+
+.btn.or{background:var(--or);color:#fff;box-shadow:var(--sh-or)}
+.btn.or:hover{background:var(--or-hover);transform:translateY(-2.5px);box-shadow:0 16px 34px rgba(255,91,2,.34)}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line-strong);box-shadow:var(--sh-1)}
+.btn.ghost:hover{border-color:var(--ink);background:#fff;transform:translateY(-2.5px);box-shadow:0 12px 26px rgba(13,14,18,.10)}
+.hdr .btn{padding:11px 18px;font-size:13.5px;border-radius:10px}
+
+.mob-tog{
+  display:none;width:40px;height:40px;border-radius:10px;
+  border:1px solid var(--line-strong);background:#fff;
+  align-items:center;justify-content:center;color:var(--ink);
+  transition:transform .2s var(--ease), border-color .2s var(--ease);
+}
+.mob-tog:hover{border-color:var(--ink);transform:translateY(-1px)}
+
+.mega{
+  position:absolute;left:0;right:0;top:100%;
+  background:rgba(255,255,255,.98);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--line-strong);
+  box-shadow:0 24px 60px rgba(13,14,18,.12);
+  padding:20px 0 24px;
+  opacity:0;visibility:hidden;transform:translateY(-8px);
+  transition:opacity .22s var(--ease), transform .24s var(--ease), visibility .22s;
+}
+.hdr.open .mega{opacity:1;visibility:visible;transform:translateY(0)}
+.mk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mk-i{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 14px;border-radius:13px;
+  border:1px solid var(--line);background:var(--paper);
+  transition:transform .24s var(--spring), border-color .2s var(--ease), background .2s var(--ease), box-shadow .22s var(--ease);
+}
+.mk-i:hover{
+  background:#fff;border-color:var(--or);
+  transform:translateY(-2px);box-shadow:0 10px 24px rgba(13,14,18,.07);
+}
+.mk-i.is-cur{background:#fff;border-color:var(--or);box-shadow:0 6px 18px rgba(255,91,2,.10)}
+.mk-ib{
+  width:38px;height:38px;border-radius:10px;flex:0 0 auto;
+  display:grid;place-items:center;
+  background:#fff;border:1px solid var(--line);color:var(--ink);
+  transition:background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease), transform .24s var(--spring);
+}
+.mk-i:hover .mk-ib,.mk-i.is-cur .mk-ib{
+  background:var(--or-soft);border-color:rgba(255,91,2,.28);color:var(--or);transform:scale(1.06);
+}
+.mk-tx{min-width:0;flex:1}
+.mk-tx b{display:block;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.25}
+.mk-tx span{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.3}
+.mk-ar{color:var(--muted);font-size:14px;transition:transform .24s var(--spring), color .2s}
+.mk-i:hover .mk-ar{transform:translateX(4px);color:var(--or)}
+.mk-mob-links{display:none;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);gap:8px;flex-wrap:wrap}
+.mk-mob-links a{padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper);font-size:13.5px;font-weight:600}
+
+
+/* SCREEN 1 · EDITORIAL COVER HERO (Upgraded C3 Magazine Composition) */
+.s-cover{
+  position:relative;
+  padding:clamp(18px,2.4vh,30px) 0 clamp(28px,4vh,46px);
+  border-bottom:1px solid var(--line);
+  background:radial-gradient(900px 440px at 84% 28%, rgba(11,62,233,.04), transparent 65%), var(--bg);
+}
+.cover-top-title{
+  margin:0;
+  font-family:'Montserrat',sans-serif;
+  font-size:clamp(42px,7.55vw,116px);
+  font-weight:900;line-height:.88;letter-spacing:-.042em;text-transform:uppercase;
+  color:var(--ink);
+}
+.cover-grid{
+  display:grid;
+  grid-template-columns:minmax(310px,4.55fr) minmax(0,7.45fr);
+  gap:clamp(22px,3.2vw,52px);
+  align-items:stretch;
+  margin-top:clamp(14px,2vh,26px);
+}
+.cover-aside{
+  display:flex;flex-direction:column;justify-content:space-between;gap:18px;
+  padding-top:4px;
+}
+.cover-sub-display{
+  display:flex;flex-direction:column;gap:0;
+}
+.cover-sub-solid{
+  font-family:'Montserrat',sans-serif;
+  font-size:clamp(34px,4.3vw,64px);
+  font-weight:900;line-height:.94;letter-spacing:-.038em;text-transform:uppercase;
+  color:var(--ink);
+}
+.cover-sub-serif{
+  font-family:'Literata',Georgia,serif;font-style:italic;font-weight:500;
+  font-size:clamp(48px,6.1vw,92px);
+  line-height:.92;letter-spacing:-.032em;color:var(--bl);
+  margin-top:-2px;
+}
+.cover-copy-block{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.cover-lead-title{
+  margin:0;
+  font-family:'Montserrat',sans-serif;
+  font-size:clamp(17px,1.35vw,21px);
+  font-weight:800;line-height:1.25;letter-spacing:-.02em;color:var(--ink);
+}
+.cover-lead-p{
+  margin:0;font-size:clamp(14.5px,1.02vw,16px);line-height:1.58;color:var(--ink-2);max-width:40ch;
+}
+.cover-facts{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:14px;
+  padding-top:14px;border-top:1px solid var(--line-strong);
+}
+.cover-fact b{
+  display:block;font-family:'Montserrat',sans-serif;
+  font-size:14.5px;font-weight:800;color:var(--ink);letter-spacing:-.015em;
+}
+.cover-fact span{display:block;margin-top:2px;font-size:12.5px;line-height:1.38;color:var(--muted)}
+.scroll-cue{
+  display:inline-flex;align-items:center;gap:10px;align-self:flex-start;
+  padding:8px 14px 8px 0;font-size:14px;font-weight:600;color:var(--ink);
+  border-bottom:1.5px solid var(--line-strong);
+  transition:color .22s var(--ease), border-color .22s var(--ease), transform .24s var(--ease);
+}
+.scroll-cue .cue-arr{
+  display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;
+  border:1px solid var(--line-strong);background:var(--surface);font-size:13px;
+  transition:transform .28s var(--spring), background .22s var(--ease), color .22s var(--ease), border-color .22s var(--ease);
+}
+.scroll-cue:hover{color:var(--bl);border-color:var(--bl);transform:translateX(3px)}
+.scroll-cue:hover .cue-arr{background:var(--bl);border-color:var(--bl);color:#fff;transform:translateY(3px)}
+
+.cover-visual{
+  position:relative;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:12px;box-shadow:var(--sh-2);
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.cover-photo-wrap{
+  position:relative;border-radius:16px;overflow:hidden;
+  aspect-ratio:16/10;background:#E9E4DA;flex:1;
+}
+.cover-photo-wrap img{
+  width:100%;height:100%;object-fit:cover;object-position:center 46%;
+  transition:transform .8s var(--ease);
+}
+.cover-visual:hover .cover-photo-wrap img{transform:scale(1.024)}
+.cover-caption{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:11px 6px 2px;font-size:12.5px;color:var(--muted);
+}
+.cover-caption b{color:var(--ink);font-weight:600}
+
+/* SHARED SECTION HEADING SYSTEM */
+.sec{padding:clamp(54px,7.5vh,96px) 0;border-bottom:1px solid var(--line);scroll-margin-top:64px}
+.sec-white{background:var(--surface)}
+.sec-paper{background:var(--paper)}
+.sec-warm{background:var(--bg)}
+.sec-head{
+  display:grid;grid-template-columns:minmax(0,7.5fr) minmax(240px,4.5fr);
+  gap:clamp(18px,3vw,44px);align-items:end;margin-bottom:clamp(28px,4vh,46px);
+}
+.sec-title{
+  margin:0;font-family:'Montserrat',sans-serif;
+  font-size:clamp(32px,4.1vw,58px);font-weight:900;line-height:1.01;
+  letter-spacing:-.035em;color:var(--ink);text-wrap:balance;
+}
+.sec-title .serif{font-size:1.08em;color:var(--bl);font-weight:500}
+.sec-title .or{color:var(--or)}
+.sec-note{
+  margin:0;font-size:clamp(14.5px,1.02vw,16.5px);line-height:1.58;
+  color:var(--ink-2);max-width:44ch;justify-self:end;
+}
+
+/* SCREEN 2 · BEFORE / AFTER */
+.ba-grid{
+  display:grid;grid-template-columns:minmax(290px,4.6fr) minmax(0,7.4fr);
+  gap:clamp(20px,2.8vw,40px);align-items:stretch;
+}
+.ba-before{
+  display:flex;flex-direction:column;background:var(--paper);
+  border:1px solid var(--line);border-radius:var(--r-lg);padding:18px;box-shadow:var(--sh-1);
+}
+.ba-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:12px;
+}
+.ba-tag::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.ba-tag.is-after{color:var(--bl)}
+.ba-tag.is-after::before{background:var(--bl)}
+.ba-before-img{border-radius:14px;overflow:hidden;aspect-ratio:4/3.6;background:#E7E2D8}
+.ba-before-img img{width:100%;height:100%;object-fit:cover;object-position:center}
+.ba-before-copy{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.ba-before-copy h3{margin:0 0 6px;font-family:'Montserrat',sans-serif;font-size:17px;font-weight:800;letter-spacing:-.015em}
+.ba-before-copy p{margin:0;font-size:14.5px;line-height:1.55;color:var(--ink-2)}
+
+.ba-after{
+  display:flex;flex-direction:column;justify-content:space-between;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:18px 18px 22px;box-shadow:var(--sh-2);
+}
+.ba-after-img{border-radius:16px;overflow:hidden;aspect-ratio:16/9.4;background:#ECE7DD}
+.ba-after-img img{width:100%;height:100%;object-fit:cover;object-position:center}
+.ba-pillars{
+  margin-top:20px;padding-top:18px;border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.ba-pillar h3{margin:0 0 6px;font-family:'Montserrat',sans-serif;font-size:15.5px;font-weight:800;letter-spacing:-.015em;color:var(--ink)}
+.ba-pillar p{margin:0;font-size:13.8px;line-height:1.5;color:var(--muted)}
+
+
+/* SCREEN 3 · INTERACTIVE REALISTIC CURVED PAPER BOOK */
+.book-track{
+  position:relative;height:310vh;background:var(--paper);
+  border-bottom:1px solid var(--line);scroll-margin-top:64px;
+}
+.book-sticky{
+  position:sticky;top:64px;min-height:calc(100vh - 64px);
+  display:flex;align-items:center;padding:clamp(14px,2vh,26px) 0;
+}
+.book-wrap{width:100%}
+.book-top-bar{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  margin-bottom:clamp(12px,1.8vh,20px);
+}
+.book-tabs{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.book-tab{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 15px;border-radius:999px;
+  background:var(--surface);border:1.5px solid var(--line-strong);
+  font-size:13px;font-weight:600;color:var(--ink);
+  box-shadow:var(--sh-1);
+  transition:transform .24s var(--spring), background .22s var(--ease), color .22s var(--ease), border-color .22s var(--ease), box-shadow .22s var(--ease);
+}
+.book-tab .t-num{font-size:11px;font-weight:800;opacity:.6;letter-spacing:.04em}
+.book-tab:hover{transform:translateY(-2px);border-color:var(--bl);color:var(--bl);box-shadow:var(--sh-2)}
+.book-tab.is-active{background:var(--bl);border-color:var(--bl);color:#fff;box-shadow:0 10px 24px rgba(11,62,233,.24)}
+.book-tab.is-active .t-num{opacity:.9}
+
+.book-stage-wrap{
+  position:relative;
+}
+.book-cover-frame{
+  position:relative;
+  max-width:1180px;margin:0 auto;
+  aspect-ratio:16/9.15;
+  max-height:min(66vh,600px);
+  min-height:430px;
+  border-radius:20px;padding:12px 15px 15px;
+  background:linear-gradient(180deg,#EAE3D5 0%,#DFD6C5 100%);
+  box-shadow:0 30px 72px rgba(22,20,16,.18), 0 8px 22px rgba(22,20,16,.09), inset 0 1px 0 rgba(255,255,255,.78);
+}
+.book-pages-shell{
+  position:relative;width:100%;height:100%;
+  border-radius:11px;
+  background:#FAF8F3;
+  box-shadow:inset 0 0 0 1px rgba(16,18,22,.08), 0 3px 8px rgba(16,18,22,.06);
+}
+.book-base-left,.book-base-right{
+  position:absolute;top:0;bottom:0;width:50%;overflow:hidden;
+  background:#FCFBF8;z-index:1;
+}
+.book-base-left{
+  left:0;border-radius:11px 0 0 11px;
+  box-shadow:inset -16px 0 28px -18px rgba(16,18,22,.18);
+}
+.book-base-right{
+  right:0;border-radius:0 11px 11px 0;
+  box-shadow:inset 16px 0 28px -18px rgba(16,18,22,.18);
+}
+.book-spine-shadow{
+  position:absolute;top:0;bottom:0;left:50%;width:42px;margin-left:-21px;z-index:15;pointer-events:none;
+  background:linear-gradient(90deg, transparent 0%, rgba(16,18,22,.09) 42%, rgba(16,18,22,.22) 50%, rgba(16,18,22,.09) 58%, transparent 100%);
+}
+.book-cast-left,.book-cast-right{
+  position:absolute;top:0;bottom:0;width:50%;pointer-events:none;z-index:10;opacity:0;
+}
+.book-cast-left{
+  left:0;border-radius:11px 0 0 11px;
+}
+.book-cast-right{
+  right:0;border-radius:0 11px 11px 0;
+}
+
+/* Single solid opaque 3D paper leaf with real perspective and curved lighting */
+.book-flip-layer{
+  position:absolute;inset:0;z-index:30;
+  perspective:3800px;
+  perspective-origin:50% 50%;
+  pointer-events:none;
+  display:none;
+}
+.book-leaf{
+  position:absolute;top:0;left:50%;width:50%;height:100%;
+  transform-origin:0% 50%;
+  transform-style:preserve-3d;
+  will-change:transform;
+}
+.book-leaf-face{
+  position:absolute;inset:0;overflow:hidden;
+  background:#FCFBF8;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+}
+.book-leaf-face.is-front{
+  border-radius:0 11px 11px 0;
+  box-shadow:inset 16px 0 28px -18px rgba(16,18,22,.18);
+  transform:rotateY(0deg) translateZ(0.4px);
+}
+.book-leaf-face.is-back{
+  border-radius:11px 0 0 11px;
+  box-shadow:inset -16px 0 28px -18px rgba(16,18,22,.18);
+  transform:rotateY(180deg) translateZ(0.4px);
+}
+.book-leaf-content{
+  position:relative;width:100%;height:100%;
+  background:#FCFBF8;
+}
+.book-leaf-shade{
+  position:absolute;inset:0;pointer-events:none;z-index:4;
+}
+.book-leaf-edge{
+  position:absolute;top:0;bottom:0;width:3px;pointer-events:none;z-index:5;opacity:0;
+}
+.book-leaf-face.is-front .book-leaf-edge{
+  right:0;
+  background:linear-gradient(270deg, rgba(22,20,16,.18) 0%, rgba(255,254,250,.7) 55%, transparent 100%);
+}
+.book-leaf-face.is-back .book-leaf-edge{
+  left:0;
+  background:linear-gradient(90deg, rgba(22,20,16,.18) 0%, rgba(255,254,250,.7) 55%, transparent 100%);
+}
+
+/* Rich Editorial Page Typography & Plates */
+.pg{
+  height:100%;padding:clamp(16px,2.1vw,26px) clamp(20px,2.5vw,32px);
+  display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+  box-sizing:border-box;
+  background:#FCFBF8;
+}
+.pg-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  padding-bottom:8px;border-bottom:1px solid var(--line);flex-shrink:0;
+}
+.pg-head b{color:var(--bl);font-weight:700}
+.pg-foot{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:11px;color:var(--muted);padding-top:8px;border-top:1px solid var(--line);flex-shrink:0;
+}
+.pg-title{
+  margin:0;font-family:'Montserrat',sans-serif;
+  font-size:clamp(20px,1.95vw,29px);font-weight:900;line-height:1.05;letter-spacing:-.03em;color:var(--ink);
+}
+.pg-title .serif{font-size:1.06em;color:var(--bl);font-weight:500}
+.pg-p{margin:6px 0 0;font-size:13.2px;line-height:1.5;color:var(--ink-2)}
+.pg-body-col{display:flex;flex-direction:column;justify-content:space-between;gap:10px;flex:1;min-height:0}
+
+/* Spread 1 · Logo Blueprint + Emboss Photo */
+.sp1-left-wrap{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}
+.pg-logo-plate{
+  position:relative;flex:1.25;border-radius:11px;border:1px solid var(--line);
+  background:
+    linear-gradient(to right, rgba(11,62,233,.06) 1px, transparent 1px) 0 0 / 18px 18px,
+    linear-gradient(to bottom, rgba(11,62,233,.06) 1px, transparent 1px) 0 0 / 18px 18px,
+    #fff;
+  display:grid;grid-template-columns:1.2fr .8fr;align-items:center;padding:12px 14px;gap:12px;
+}
+.pg-logo-main{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative}
+.pg-logo-safe{
+  padding:10px 14px;border:1px dashed rgba(11,62,233,.45);border-radius:10px;background:#fff;
+  position:relative;
+}
+.pg-logo-safe::after{
+  content:'2x';position:absolute;top:-8px;right:6px;background:#fff;padding:0 4px;
+  font-size:9px;font-weight:800;color:var(--bl);
+}
+.pg-logo-variants{display:flex;flex-direction:column;gap:6px}
+.pg-var-chip{
+  display:flex;align-items:center;justify-content:space-between;padding:7px 9px;border-radius:8px;
+  font-size:10.5px;font-weight:700;border:1px solid var(--line);background:#FAF8F3;color:var(--ink);
+}
+.pg-var-chip.is-dark{background:#16256B;border-color:#16256B;color:#fff}
+.sp1-bottom-row{display:grid;grid-template-columns:1.15fr .85fr;gap:10px;height:112px;flex-shrink:0}
+.sp-mini-photo{
+  border-radius:10px;overflow:hidden;border:1px solid var(--line);position:relative;background:#E8E3D9;
+}
+.sp-mini-photo img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.sp-mini-photo span{
+  position:absolute;left:8px;bottom:7px;padding:3px 7px;border-radius:6px;
+  background:rgba(255,255,255,.92);font-size:10px;font-weight:700;color:var(--ink);
+}
+.sp1-scale-box{
+  border-radius:10px;border:1px solid var(--line);background:#F6F3EC;padding:9px 11px;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.sp1-scale-box small{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.sp1-scale-dots{display:flex;align-items:flex-end;gap:10px}
+.sp1-dot{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9.5px;color:var(--muted)}
+.sp1-dot i{display:grid;place-items:center;border-radius:6px;background:#fff;border:1px solid var(--line-strong);font-style:normal;font-weight:800;color:var(--bl)}
+.sp-usage-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.sp-usage-pill{
+  padding:8px 10px;border-radius:9px;background:#F5F2EC;border:1px solid var(--line);
+  font-size:11px;line-height:1.3;color:var(--ink-2);
+}
+.sp-usage-pill b{display:block;font-size:11.5px;color:var(--ink);margin-bottom:2px}
+.pg-note-box{
+  padding:11px 13px;border-radius:10px;background:#F5F2EC;border:1px solid var(--line);
+  font-size:12.5px;line-height:1.45;color:var(--ink-2);
+}
+.pg-note-box b{display:block;color:var(--ink);margin-bottom:3px;font-size:12.5px}
+
+/* Spread 2 · Typography Specimen + Commercial License */
+.sp2-left-wrap{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}
+.pg-type-card{
+  flex:1.15;border-radius:11px;border:1px solid var(--line);background:#fff;padding:12px 14px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:8px;
+}
+.pg-type-spec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.pg-type-a{font-family:'Literata',Georgia,serif;font-style:italic;font-size:clamp(44px,4.4vw,64px);line-height:.9;color:var(--bl)}
+.pg-type-b{font-family:'Montserrat',sans-serif;font-weight:900;font-size:clamp(34px,3.3vw,48px);line-height:.9;color:var(--ink)}
+.pg-type-c{font-family:'Inter',sans-serif;font-weight:600;font-size:clamp(22px,2vw,30px);line-height:.95;color:var(--muted)}
+.pg-type-scale{display:flex;flex-direction:column;gap:5px}
+.pg-scale-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--ink-2)}
+.pg-scale-row span:last-child{font-size:10px;color:var(--muted);font-weight:600}
+.sp2-bottom-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;height:112px;flex-shrink:0}
+.sp2-lic-card{
+  border-radius:10px;border:1px solid rgba(11,62,233,.24);background:rgba(11,62,233,.04);padding:10px 12px;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.sp2-lic-tag{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--bl)}
+.sp2-lic-card b{font-family:'Montserrat',sans-serif;font-size:13px;font-weight:800;color:var(--ink);line-height:1.25}
+.sp2-lic-card span{font-size:11px;color:var(--ink-2);line-height:1.35}
+.pg-list{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.pg-list li{
+  position:relative;padding-left:15px;font-size:12.8px;line-height:1.45;color:var(--ink-2);
+}
+.pg-list li::before{
+  content:'';position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:50%;background:var(--bl);
+}
+.sp2-files{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.sp2-file{padding:7px 9px;border-radius:8px;background:#F5F2EC;border:1px solid var(--line);font-size:10.5px;color:var(--ink-2)}
+.sp2-file b{display:block;color:var(--ink);font-size:11.5px}
+
+/* Spread 3 · Palette & Real Carriers */
+.pg-photo-fill{
+  flex:1;min-height:150px;border-radius:11px;overflow:hidden;background:#E8E3D9;border:1px solid var(--line);
+}
+.pg-photo-fill img{width:100%;height:100%;object-fit:cover;object-position:center}
+.pg-swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:8px;flex-shrink:0}
+.pg-sw{
+  border-radius:8px;padding:8px 9px;font-size:10px;font-weight:700;line-height:1.25;
+  display:flex;flex-direction:column;justify-content:space-between;min-height:50px;
+}
+.sp3-thumbs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:8px}
+.sp3-thumb{
+  border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#F5F2EC;
+}
+.sp3-thumb img{width:100%;height:88px;object-fit:cover;object-position:center}
+.sp3-thumb span{display:block;padding:6px 9px;font-size:11px;font-weight:600;color:var(--ink)}
+
+/* Spread 4 · Passport & Rights */
+.sp4-left-wrap{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}
+.sp4-top-row{display:grid;grid-template-columns:1fr 1.05fr;gap:10px;height:122px;flex-shrink:0}
+.sp4-check-card{
+  border-radius:10px;background:#16256B;color:#fff;padding:11px 13px;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.sp4-check-card small{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:rgba(255,255,255,.7)}
+.sp4-check-card b{font-family:'Montserrat',sans-serif;font-size:13.5px;font-weight:800;line-height:1.22}
+.sp4-check-card span{font-size:11px;color:rgba(255,255,255,.82);line-height:1.35}
+.pg-passport-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1}
+.pg-pass-item{
+  padding:10px 11px;border-radius:10px;border:1px solid var(--line);background:#F6F3EC;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.pg-pass-item b{display:block;font-size:12px;color:var(--ink);margin-bottom:2px}
+.pg-pass-item span{font-size:11px;color:var(--muted);line-height:1.32}
+
+.book-controls{
+  max-width:1180px;margin:12px auto 0;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+}
+.book-nav-btns{display:flex;align-items:center;gap:10px}
+.book-nav-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 16px;border-radius:11px;
+  background:var(--surface);border:1.5px solid var(--line-strong);
+  font-size:13px;font-weight:700;color:var(--ink);box-shadow:var(--sh-1);
+  transition:transform .24s var(--spring), border-color .22s var(--ease), color .22s var(--ease), box-shadow .22s var(--ease), background .22s var(--ease);
+}
+.book-nav-btn:hover:not(:disabled){transform:translateY(-2px);border-color:var(--bl);color:var(--bl);box-shadow:var(--sh-2)}
+.book-nav-btn:disabled{opacity:.4;cursor:not-allowed}
+.book-meter{
+  display:flex;align-items:center;gap:12px;font-size:12.5px;font-weight:600;color:var(--muted);
+}
+.book-meter-bar{width:110px;height:4px;border-radius:99px;background:rgba(16,18,22,.1);overflow:hidden}
+.book-meter-fill{height:100%;width:25%;background:var(--bl);border-radius:99px;transition:width .25s var(--ease)}
+
+
+/* SCREEN 4 · AUTHOR'S EDITORIAL RISKS COMPOSITION (Fits 100% in 1440x900 & 1536x740) */
+.risk-tabs-bar{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
+  margin-bottom:20px;
+}
+.risk-btn{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;
+  padding:12px 15px;border-radius:14px;
+  background:var(--paper);border:1.5px solid var(--line-strong);
+  box-shadow:var(--sh-1);
+  transition:transform .24s var(--spring), border-color .22s var(--ease), background .22s var(--ease), box-shadow .22s var(--ease), color .22s var(--ease);
+}
+.risk-btn:hover{
+  transform:translateY(-2.5px);border-color:var(--bl);background:#fff;box-shadow:var(--sh-2);
+}
+.risk-btn.is-active{
+  background:var(--bl);border-color:var(--bl);color:#fff;
+  box-shadow:0 12px 28px rgba(11,62,233,.22);
+}
+.risk-btn-left{display:flex;align-items:center;gap:10px;min-width:0}
+.risk-num{
+  flex-shrink:0;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;
+  font-family:'Montserrat',sans-serif;font-size:11.5px;font-weight:800;
+  background:#fff;color:var(--ink);border:1px solid var(--line);
+  transition:background .22s var(--ease), color .22s var(--ease), border-color .22s var(--ease);
+}
+.risk-btn.is-active .risk-num{background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.3)}
+.risk-btn-title{
+  font-family:'Montserrat',sans-serif;font-size:13.5px;font-weight:800;
+  line-height:1.2;letter-spacing:-.015em;color:var(--ink);
+}
+.risk-btn.is-active .risk-btn-title{color:#fff}
+.risk-btn-arr{
+  flex-shrink:0;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid var(--line-strong);background:#fff;color:var(--ink);font-size:12px;
+  transition:transform .26s var(--spring), background .22s var(--ease), color .22s var(--ease), border-color .22s var(--ease);
+}
+.risk-btn:hover .risk-btn-arr{transform:translateX(3px);border-color:var(--bl);color:var(--bl)}
+.risk-btn.is-active .risk-btn-arr{background:var(--or);border-color:var(--or);color:#fff}
+
+.risk-editorial-stage{
+  display:grid;
+  grid-template-columns:minmax(230px,3.6fr) minmax(250px,3.9fr) minmax(300px,4.5fr);
+  gap:18px;align-items:stretch;
+}
+.risk-photo-col{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+}
+.risk-photo-frame{
+  border-radius:14px;overflow:hidden;flex:1;min-height:240px;max-height:340px;background:#E8E2D7;
+}
+.risk-photo-frame img{width:100%;height:100%;object-fit:cover;object-position:center}
+.risk-photo-cap{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:12px;color:var(--muted);padding:0 4px;
+}
+.risk-photo-cap b{color:var(--ink);font-weight:700}
+
+.risk-specimen-col{
+  background:#FFFFFF;border:1px solid var(--line-strong);border-radius:var(--r-lg);
+  padding:22px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;
+  box-shadow:var(--sh-1);
+}
+.risk-spec-tag{
+  font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--bl);
+}
+.risk-spec-visual{
+  flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;
+  padding:14px 16px;border-radius:14px;background:var(--paper);border:1px solid var(--line);
+}
+.spec-strike{
+  font-family:'Montserrat',sans-serif;font-size:clamp(26px,2.4vw,34px);font-weight:900;
+  color:rgba(16,18,22,.35);text-decoration:line-through;text-decoration-color:var(--or);text-decoration-thickness:3px;
+}
+.spec-big-aa{
+  font-family:'Literata',Georgia,serif;font-style:italic;font-size:clamp(54px,5vw,76px);
+  line-height:.88;color:var(--bl);
+}
+.spec-tm-badge{
+  display:inline-flex;align-items:center;justify-content:center;width:66px;height:66px;border-radius:50%;
+  border:2px solid var(--bl);color:var(--bl);font-family:'Montserrat',sans-serif;font-size:34px;font-weight:900;
+}
+.spec-chaos-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.spec-chaos-1{font-family:'Montserrat',sans-serif;font-weight:900;font-size:24px;color:var(--ink)}
+.spec-chaos-2{font-family:'Literata',Georgia,serif;font-style:italic;font-size:25px;color:var(--bl)}
+.spec-chaos-3{font-family:'Inter',sans-serif;font-weight:700;font-size:19px;letter-spacing:.14em;color:var(--or)}
+.risk-spec-list{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink-2)}
+.risk-spec-list span{display:flex;align-items:center;gap:8px}
+.risk-spec-list span::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--or);flex-shrink:0}
+
+.risk-dossier-col{
+  background:#FBF7F2;border:1px solid rgba(255,91,2,.18);border-radius:var(--r-lg);
+  padding:22px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;
+}
+.risk-dossier-kicker{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--or)}
+.risk-dossier-col h3{
+  margin:6px 0 0;font-family:'Montserrat',sans-serif;
+  font-size:clamp(19px,1.55vw,23px);font-weight:900;line-height:1.18;letter-spacing:-.02em;color:var(--ink);
+}
+.risk-dossier-col p{margin:8px 0 0;font-size:14px;line-height:1.54;color:var(--ink-2)}
+.risk-fix{
+  padding:13px 15px;border-radius:13px;background:#fff;
+  border:1px solid rgba(11,62,233,.18);border-left:3.5px solid var(--bl);
+}
+.risk-fix b{display:block;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--bl);margin-bottom:4px}
+.risk-fix span{font-size:13.5px;line-height:1.48;color:var(--ink)}
+
+/* SCREEN 5 · INDUSTRIES (Single Switcher + Asymmetric Editorial Showcase) */
+.ind-switcher{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  margin-bottom:20px;
+}
+.ind-tab{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 16px;border-radius:999px;
+  background:var(--surface);border:1.5px solid var(--line-strong);
+  font-size:13.5px;font-weight:600;color:var(--ink);box-shadow:var(--sh-1);
+  transition:transform .24s var(--spring), background .22s var(--ease), color .22s var(--ease), border-color .22s var(--ease), box-shadow .22s var(--ease);
+}
+.ind-tab .i-idx{font-size:11px;font-weight:800;opacity:.55}
+.ind-tab:hover{transform:translateY(-2px);border-color:var(--bl);color:var(--bl);box-shadow:var(--sh-2)}
+.ind-tab.is-active{background:var(--bl);border-color:var(--bl);color:#fff;box-shadow:0 10px 24px rgba(11,62,233,.22)}
+.ind-tab.is-active .i-idx{opacity:.9}
+
+.ind-showcase{
+  display:grid;
+  grid-template-columns:minmax(320px,6.3fr) minmax(300px,5.7fr);
+  gap:clamp(18px,2.4vw,30px);align-items:stretch;
+}
+.ind-media-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:12px;box-shadow:var(--sh-2);display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+}
+.ind-media-frame{
+  border-radius:15px;overflow:hidden;background:#E8E2D7;
+  aspect-ratio:16/10.2;max-height:390px;
+}
+.ind-media-frame img{
+  width:100%;height:100%;object-fit:cover;object-position:center 24%;
+  transition:transform .55s var(--ease), opacity .25s var(--ease);
+}
+.ind-media-card:hover .ind-media-frame img{transform:scale(1.022)}
+.ind-media-cap{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:2px 6px 0;font-size:12.5px;color:var(--muted);
+}
+.ind-media-cap b{color:var(--ink);font-weight:700}
+
+.ind-detail-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:clamp(22px,2.4vw,30px);box-shadow:var(--sh-1);
+  display:flex;flex-direction:column;justify-content:space-between;gap:16px;
+}
+.ind-detail-kicker{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--bl)}
+.ind-detail-card h3{
+  margin:6px 0 0;font-family:'Montserrat',sans-serif;
+  font-size:clamp(22px,2vw,30px);font-weight:900;line-height:1.12;letter-spacing:-.025em;color:var(--ink);
+}
+.ind-detail-card p{margin:10px 0 0;font-size:14.5px;line-height:1.58;color:var(--ink-2)}
+.ind-deliverables{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+}
+.ind-deliv{
+  padding:11px 13px;border-radius:12px;background:var(--paper);border:1px solid var(--line);
+  font-size:13px;font-weight:600;line-height:1.38;color:var(--ink);
+  display:flex;align-items:flex-start;gap:8px;
+}
+.ind-deliv::before{
+  content:'';width:6px;height:6px;border-radius:50%;background:var(--bl);margin-top:6px;flex-shrink:0;
+}
+.ind-bottom-note{
+  padding-top:12px;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.ind-bottom-note b{color:var(--ink)}
+
+/* SCREEN 6 · TWO DISTINCT DESIGNER FORMATS (No Orange Top Stripe, Prices Fit 1440x900) */
+.s-formats-tight{padding:clamp(36px,4.5vh,58px) 0 !important}
+.s-formats-tight .sec-head{margin-bottom:clamp(18px,2.4vh,26px)}
+.formats-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);
+  gap:clamp(16px,2vw,24px);align-items:stretch;
+}
+/* Edition A: Warm Archival Parchment Split Card */
+.fmt-card{
+  position:relative;border-radius:var(--r-lg);
+  padding:clamp(18px,2vw,24px);
+  display:flex;flex-direction:column;justify-content:space-between;gap:14px;
+  box-shadow:var(--sh-2);
+  transition:transform .28s var(--spring), box-shadow .28s var(--ease), border-color .22s var(--ease);
+}
+.fmt-card:hover{transform:translateY(-3px);box-shadow:var(--sh-3)}
+.fmt-card.is-refresh{
+  background:#FBF7F0;
+  border:1px solid rgba(16,18,22,.12);
+  box-shadow:inset 6px 0 0 rgba(22,37,107,.08), var(--sh-2);
+}
+/* Edition B: Pure Gallery White Inverted Card (Photo First, NO orange top stripe!) */
+.fmt-card.is-scratch{
+  background:#FFFFFF;
+  border:1px solid rgba(11,62,233,.20);
+  padding:0;overflow:hidden;
+}
+.fmt-scratch-media{
+  position:relative;height:clamp(160px,20vh,200px);overflow:hidden;background:#E8E2D7;
+}
+.fmt-scratch-media img{
+  width:100%;height:100%;object-fit:cover;object-position:center;
+  transition:transform .65s var(--ease);
+}
+.fmt-card.is-scratch:hover .fmt-scratch-media img{transform:scale(1.03)}
+.fmt-scratch-body{
+  padding:clamp(16px,1.9vw,22px) clamp(18px,2vw,24px);
+  display:flex;flex-direction:column;justify-content:space-between;gap:12px;flex:1;
+}
+.fmt-card h3{
+  margin:0;font-family:'Montserrat',sans-serif;
+  font-size:clamp(21px,1.9vw,28px);font-weight:900;line-height:1.06;letter-spacing:-.028em;color:var(--ink);
+}
+.fmt-card h3 .serif{font-size:1.06em;color:var(--bl);font-weight:500}
+.fmt-sub{margin:6px 0 0;font-size:13.5px;line-height:1.48;color:var(--ink-2)}
+.fmt-photo{
+  border-radius:13px;overflow:hidden;height:clamp(148px,18vh,188px);background:#E8E2D7;
+}
+.fmt-photo img{
+  width:100%;height:100%;object-fit:cover;object-position:center;
+  transition:transform .65s var(--ease);
+}
+.fmt-card:hover .fmt-photo img{transform:scale(1.03)}
+.fmt-list{
+  list-style:none;margin:0;padding:0;
+  display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;
+}
+.fmt-list li{
+  position:relative;padding-left:14px;font-size:12.8px;line-height:1.38;color:var(--ink-2);
+}
+.fmt-list li::before{
+  content:'';position:absolute;left:0;top:6px;width:5.5px;height:5.5px;border-radius:50%;background:var(--bl);
+}
+.fmt-card.is-scratch .fmt-list li::before{background:var(--or)}
+.fmt-bottom{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  padding-top:12px;border-top:1px solid var(--line);
+}
+.fmt-price{
+  font-family:'Montserrat',sans-serif;font-size:clamp(25px,2.3vw,34px);
+  font-weight:900;letter-spacing:-.035em;color:var(--bl);line-height:1;
+}
+.fmt-price span{
+  display:block;margin-top:4px;font-family:'Inter',sans-serif;
+  font-size:11.5px;font-weight:500;letter-spacing:0;color:var(--muted);
+}
+.fmt-bottom .btn{padding:11px 18px;font-size:13.5px}
+
+.cadence{
+  margin-top:16px;padding:13px 18px;border-radius:16px;
+  background:var(--surface);border:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+}
+.cad-step{padding-right:10px;border-right:1px solid var(--line)}
+.cad-step:last-child{border-right:0;padding-right:0}
+.cad-day{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--bl)}
+.cad-step b{display:block;margin-top:3px;font-size:13px;color:var(--ink)}
+.cad-step p{margin:2px 0 0;font-size:11.8px;line-height:1.38;color:var(--muted)}
+
+/* SCREEN 7 · FAQ */
+.faq-grid{display:grid;grid-template-columns:minmax(260px,4.2fr) minmax(0,7.8fr);gap:clamp(24px,4vw,56px);align-items:start}
+.faq-aside p{margin:14px 0 0;font-size:15px;line-height:1.6;color:var(--ink-2);max-width:34ch}
+.faq-list{display:flex;flex-direction:column;gap:10px}
+.faq-item{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;transition:border-color .15s var(--ease), box-shadow .18s var(--ease)}
+.faq-item:hover{border-color:var(--line-strong);box-shadow:var(--sh-1)}
+.faq-item.is-open{border-color:var(--bl);box-shadow:0 10px 26px rgba(0,71,255,.08)}
+.faq-q{
+  width:100%;text-align:left;padding:18px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  font-family:'Montserrat',sans-serif;font-size:16px;font-weight:800;letter-spacing:-.015em;color:var(--ink);
+}
+.faq-q:hover{color:var(--bl)}
+.faq-plus{
+  width:30px;height:30px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+  background:var(--paper);border:1px solid var(--line-strong);font-size:18px;font-weight:500;line-height:1;color:var(--ink);
+  transition:transform .14s var(--ease), background .14s, color .14s, border-color .14s;
+}
+.faq-item.is-open .faq-plus{background:var(--bl);border-color:var(--bl);color:#fff;transform:rotate(45deg)}
+.faq-a{display:none;padding:0 20px 20px;font-size:14.8px;line-height:1.6;color:var(--ink-2)}
+.faq-item.is-open .faq-a{display:block}
+
+/* SCREEN 8 · FINAL BLOCK (#lead - Realistic Last Chapter Book, NO photo, NO QR, NO blue border) */
+.s-lead{
+  scroll-margin-top:64px;
+  padding:clamp(54px,7.5vh,92px) 0 clamp(60px,8vh,96px);
+  background:radial-gradient(880px 460px at 50% 45%, rgba(255,255,255,.72), transparent 70%), var(--bg);
+}
+.final-book-outer{
+  position:relative;max-width:1160px;margin:0 auto;padding:14px 16px 16px;border-radius:22px;
+  background:linear-gradient(135deg,#E7E0D3 0%,#DDD4C4 50%,#E6DFD2 100%);
+  box-shadow:0 32px 80px rgba(13,14,18,.15), 0 8px 22px rgba(13,14,18,.08), inset 0 1px 0 rgba(255,255,255,.75);
+}
+.final-ribbon{
+  position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);width:24px;height:44px;
+  background:linear-gradient(180deg,#E64F00 0%,var(--or) 65%,#CC4500 100%);
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);
+  box-shadow:0 8px 16px rgba(13,14,18,.18);pointer-events:none;
+}
+.final-spread{
+  position:relative;display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden;
+  background:#FCFBF7;box-shadow:-7px 0 0 -3px #F1ECE2, 7px 0 0 -3px #F1ECE2, 0 4px 14px rgba(13,14,18,.07);
+}
+.final-spread::after{
+  content:'';position:absolute;top:0;bottom:0;left:50%;width:66px;transform:translateX(-50%);
+  background:linear-gradient(90deg,rgba(13,14,18,0) 0%,rgba(13,14,18,.045) 38%,rgba(13,14,18,.11) 50%,rgba(13,14,18,.045) 62%,rgba(13,14,18,0) 100%);
+  pointer-events:none;
+}
+.final-left,.final-right{
+  padding:clamp(30px,4vw,54px) clamp(26px,3.8vw,52px);
+  display:flex;flex-direction:column;justify-content:space-between;gap:28px;
+}
+.final-left{background:linear-gradient(90deg,#F9F5EE 0%,#FDFCF8 18%,#FCFBF7 92%,#F3EDE3 100%)}
+.final-right{background:linear-gradient(90deg,#F3EDE3 0%,#FCFBF7 8%,#FDFCF8 82%,#F9F5EE 100%)}
+.final-kicker{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:19px;font-weight:500;color:var(--or)}
+.final-left h2{margin:10px 0 0;font-family:'Montserrat',sans-serif;font-size:clamp(34px,3.8vw,54px);font-weight:900;line-height:.98;letter-spacing:-.038em;color:var(--ink)}
+.final-left h2 .serif{display:block;margin-top:6px;font-size:.86em;color:var(--bl);line-height:1.05}
+.final-left-p{margin:18px 0 0;font-size:15.5px;line-height:1.6;color:var(--ink-2);max-width:40ch}
+.final-audit{padding-top:20px;border-top:1px solid var(--line-strong)}
+.final-audit b{display:block;font-family:'Montserrat',sans-serif;font-size:17px;font-weight:800;color:var(--ink)}
+.final-audit p{margin:6px 0 0;font-size:14px;line-height:1.55;color:var(--muted);max-width:42ch}
+
+.final-right h3{margin:0;font-family:'Montserrat',sans-serif;font-size:clamp(24px,2.3vw,32px);font-weight:900;line-height:1.1;letter-spacing:-.03em;color:var(--ink)}
+.final-right h3 .serif{display:block;color:var(--bl);margin-top:3px}
+.final-contacts{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.contact-card{
+  display:grid;grid-template-columns:46px 1fr 34px;align-items:center;gap:14px;
+  padding:15px 16px;border-radius:15px;background:#fff;
+  border:1.5px solid var(--line-strong);box-shadow:0 3px 10px rgba(13,14,18,.04);
+  transition:transform .26s var(--spring), border-color .2s, box-shadow .24s, background .2s;
+}
+.contact-card:hover{transform:translateY(-3px) translateX(4px);box-shadow:0 14px 30px rgba(13,14,18,.10)}
+.contact-card.is-tg:hover{border-color:var(--tg);background:linear-gradient(90deg,rgba(42,171,238,.07),#fff 45%)}
+.contact-card.is-vk:hover{border-color:var(--vk);background:linear-gradient(90deg,rgba(0,119,255,.07),#fff 45%)}
+.contact-card.is-max:hover{border-color:var(--max);background:linear-gradient(90deg,rgba(0,146,252,.07),#fff 45%)}
+.contact-ico{
+  width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+  background:var(--paper);border:1px solid var(--line);
+  transition:transform .26s var(--spring), background .2s;
+}
+.contact-ico img{width:26px;height:26px;object-fit:contain}
+.contact-card:hover .contact-ico{transform:scale(1.08);background:#fff}
+.contact-tx b{display:block;font-family:'Montserrat',sans-serif;font-size:16px;font-weight:800;color:var(--ink)}
+.contact-tx span{display:block;font-size:13.2px;color:var(--muted);margin-top:2px}
+.contact-arr{
+  width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  background:var(--paper);border:1px solid var(--line);font-size:15px;color:var(--ink);
+  transition:transform .26s var(--spring), background .2s, color .2s, border-color .2s;
+}
+.contact-card.is-tg:hover .contact-arr{background:var(--tg);border-color:var(--tg);color:#fff;transform:translate(2px,-2px)}
+.contact-card.is-vk:hover .contact-arr{background:var(--vk);border-color:var(--vk);color:#fff;transform:translate(2px,-2px)}
+.contact-card.is-max:hover .contact-arr{background:var(--max);border-color:var(--max);color:#fff;transform:translate(2px,-2px)}
+.final-colophon{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--muted);
+}
+
+/* FOOTER */
+.foot{background:var(--surface);border-top:1px solid var(--line);padding:34px 0 38px;font-size:13.5px;color:var(--muted)}
+.foot-in{display:flex;align-items:flex-start;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.foot-brand img{height:22px;width:auto}
+.foot-brand p{margin:10px 0 0;max-width:340px;line-height:1.5}
+.foot-links{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.foot-links a{font-weight:600;color:var(--ink-2);transition:color .2s}
+.foot-links a:hover{color:var(--or)}
+.foot-legal{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+
+
+/* RESPONSIVE */
+@media (max-width:1180px){
+  .mk-grid{grid-template-columns:repeat(2,1fr)}
+  .cover-grid{grid-template-columns:1fr;gap:24px}
+  .ba-grid,.formats-grid,.ind-showcase,.faq-grid,.final-spread{grid-template-columns:1fr}
+  .risk-editorial-stage{grid-template-columns:1fr 1fr}
+  .risk-photo-col{grid-column:1 / -1}
+  .risk-photo-frame{max-height:240px}
+  .cadence{grid-template-columns:repeat(2,1fr)}
+  .cad-step:nth-child(2){border-right:0}
+}
+@media (max-width:960px){
+  .nav,.tools .tl,.tools .btn{display:none}
+  .mk-mob-links{display:flex}
+  .mob-tog{display:inline-flex}
+  .sec-head{grid-template-columns:1fr;gap:12px}
+  .sec-note{justify-self:start}
+  .risk-tabs-bar{grid-template-columns:repeat(2,1fr)}
+  .risk-editorial-stage{grid-template-columns:1fr}
+  .ba-pillars{grid-template-columns:1fr;gap:14px}
+  .final-spread::after{display:none}
+  .final-left{border-bottom:1px solid var(--line)}
+  .book-track{height:auto}
+  .book-sticky{position:static;min-height:auto;padding:42px 0}
+  .book-cover-frame{aspect-ratio:auto;max-height:none;min-height:0;padding:10px}
+  .book-pages-shell{box-shadow:none;background:transparent}
+  .book-base-left,.book-base-right,.book-flip-layer,.book-spine-shadow,.book-cast-left,.book-cast-right{display:none !important}
+  .book-mobile-view{display:block}
+}
+@media (min-width:961px){.book-mobile-view{display:none}}
+@media (max-width:600px){
+  .mk-grid{grid-template-columns:1fr}
+  .cover-facts,.fmt-list,.ind-deliverables,.cadence,.risk-tabs-bar{grid-template-columns:1fr}
+  .cad-step{border-right:0;padding-right:0;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .cad-step:last-child{border-bottom:0;padding-bottom:0}
+  .book-tabs{gap:6px}
+  .book-tab{padding:8px 11px;font-size:12.5px}
+  .book-nav-btns{width:100%}
+  .book-nav-btn{flex:1;justify-content:center;padding:10px 10px;font-size:12px;white-space:nowrap}
+  .risk-btn{padding:12px}
+  .contact-card{padding:13px 14px}
+}
+@media (max-height:780px) and (min-width:961px){
+  .s-cover{padding:12px 0 20px}
+  .cover-top-title{font-size:clamp(40px,6.4vw,92px)}
+  .cover-sub-solid{font-size:clamp(30px,3.8vw,52px)}
+  .cover-sub-serif{font-size:clamp(42px,5.2vw,76px)}
+  .cover-grid{margin-top:12px;gap:26px}
+  .cover-aside{gap:12px}
+  .cover-photo-wrap{aspect-ratio:16/9.2;max-height:415px}
+  .sec{padding:clamp(32px,4.5vh,52px) 0}
+  .sec-head{margin-bottom:18px}
+  .book-cover-frame{max-height:min(62vh,490px);min-height:390px}
+  .pg{padding:14px 20px}
+  .risk-photo-frame{max-height:260px;min-height:200px}
+  .risk-specimen-col,.risk-dossier-col{padding:16px 18px}
+  .fmt-photo,.fmt-scratch-media{height:142px}
+  .cadence{margin-top:12px;padding:10px 14px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}
+}
+.mob-spread-card{background:#FCFBF8;border-radius:12px;border:1px solid var(--line);padding:18px 16px;display:flex;flex-direction:column;gap:14px}
+</style>
+</head>
+<body>
+
+<header class="hdr" id="hdr">
+  <div class="hdr-prog" id="hdrProg"></div>
+  <div class="wrap hdr-in">
+    <a class="logo" href="offer-v1-showcase.html"><img class="bb" src="assets/kliq-horizontal.svg" alt="KLIQ КЛИК"></a>
+    <nav class="nav" aria-label="Основная навигация">
+      <div class="dd"><button class="dd-b" type="button" id="ddBtn" aria-expanded="false">Услуги</button></div>
+      <a href="uslugi.html">Все услуги и цены</a>
+      <a href="offer-v1-showcase.html#how">Как работаем</a>
+      <a href="offer-v1-showcase.html#about">Команда KLIQ</a>
+    </nav>
+    <div class="tools">
+      <a class="tl" href="#lead">Бесплатный разбор</a>
+      <a class="btn or" href="#lead">Обсудить брендбук</a>
+      <button class="mob-tog" type="button" id="mobTog" aria-label="Меню услуг" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mega" id="megaMenu">
+    <div class="wrap">
+      <div class="mk-grid">
+        <a class="mk-i" href="uslugi-socseti.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 4 12.5z"/></svg></span><span class="mk-tx"><b>Соцсети под ключ</b><span>Ежедневный ритм 7/0 от 48&nbsp;600&nbsp;₽</span></span><span class="mk-ar">→</span></a>
+        <a class="mk-i" href="uslugi-yandex-poisk.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span><span class="mk-tx"><b>Яндекс Поиск (SEO)</b><span>Статьи и доработка от 39&nbsp;400&nbsp;₽</span></span><span class="mk-ar">→</span></a>
+        <a class="mk-i" href="uslugi-yandex-karty.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><span class="mk-tx"><b>Яндекс Карты</b><span>Карточка и отзывы от 24&nbsp;400&nbsp;₽</span></span><span class="mk-ar">→</span></a>
+        <a class="mk-i" href="uslugi-avito.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span><span class="mk-tx"><b>Авито под ключ</b><span>Упаковка и объявления от 38&nbsp;400&nbsp;₽</span></span><span class="mk-ar">→</span></a>
+        <a class="mk-i" href="uslugi-pr-smi.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5h11a2 2 0 0 1 2 2v12H7a2 2 0 0 1-2-2V5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg></span><span class="mk-tx"><b>PR и голос в СМИ</b><span>Публикации в СМИ от 58&nbsp;400&nbsp;₽</span></span><span class="mk-ar">→</span></a>
+        <a class="mk-i is-cur" href="uslugi-brandbook.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19h16M7 15l5-10 5 10M9 12h6"/></svg></span><span class="mk-tx"><b>Брендбук за 7 дней</b><span>Паспорт бренда от 48&nbsp;600&nbsp;₽</span></span><span class="mk-ar">→</span></a>
+        <a class="mk-i" href="uslugi-site.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="15" rx="2.5"/><path d="M3 9h18"/></svg></span><span class="mk-tx"><b>Сайт под ключ</b><span>Дизайн и запуск от 68&nbsp;600&nbsp;₽</span></span><span class="mk-ar">→</span></a>
+        <a class="mk-i" href="uslugi-marketing.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18l5-5 4 3 7-9"/><path d="M16 7h4v4"/></svg></span><span class="mk-tx"><b>Маркетинг под ключ</b><span>Вся система в одних руках</span></span><span class="mk-ar">→</span></a>
+      </div>
+      <div class="mk-mob-links">
+        <a href="uslugi.html">Все услуги и цены</a>
+        <a href="offer-v1-showcase.html#how">Как работаем</a>
+        <a href="offer-v1-showcase.html#about">Команда KLIQ</a>
+        <a href="#lead">Бесплатный разбор</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+
+<section class="s-cover" id="s1-cover">
+  <div class="wrap">
+    <h1 class="cover-top-title">Главная книга</h1>
+
+    <div class="cover-grid">
+      <div class="cover-aside">
+        <div class="cover-sub-display" aria-hidden="true">
+          <span class="cover-sub-solid">вашего</span>
+          <span class="cover-sub-serif">бренда</span>
+        </div>
+
+        <div class="cover-copy-block">
+          <p class="cover-lead-title">Эта книга объединяет весь облик компании в единую систему.</p>
+          <p class="cover-lead-p">Клиенты узнают бизнес по вывеске, сайту, упаковке и соцсетям ещё до первого разговора. Проверенные названия, лицензионные шрифты и точные правила защищают от переделок и претензий.</p>
+        </div>
+
+        <div class="cover-facts">
+          <div class="cover-fact">
+            <b>Готово за 7 дней</b>
+            <span>С нуля или бережное обновление</span>
+          </div>
+          <div class="cover-fact">
+            <b>Все права у вас</b>
+            <span>Исходники, лицензии и договор</span>
+          </div>
+        </div>
+
+        <a class="scroll-cue" href="#s2-before-after">
+          <span>Листать выпуск</span>
+          <span class="cue-arr" aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      <figure class="cover-visual" style="margin:0">
+        <div class="cover-photo-wrap">
+          <img src="brandbook-variant-1/hero-book.webp" alt="Раскрытая книга бренда АРКА на светлом столе">
+        </div>
+        <figcaption class="cover-caption">
+          <span><b>Пример книги бренда:</b> единый знак, типографика, палитра и носители</span>
+          <span>Команда KLIQ · КЛИК</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-white" id="s2-before-after">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title">Из хаоса <span class="serif">в единую систему</span></h2>
+      <p class="sec-note">Почему брендбук нужен и малому бизнесу: когда сайт, визитки, вывеска и соцсети выглядят как разные компании, клиент сомневается в качестве ещё до звонка.</p>
+    </div>
+
+    <div class="ba-grid">
+      <div class="ba-before">
+        <div class="ba-tag">До брендбука</div>
+        <div class="ba-before-img">
+          <img src="brandbook-variant-1/before-chaos.webp" alt="Разрозненные макеты и случайные шрифты до брендбука" loading="lazy">
+        </div>
+        <div class="ba-before-copy">
+          <h3>Каждый подрядчик рисует по-своему</h3>
+          <p>Разные шрифты, случайные оттенки и несогласованные макеты в каждом канале. Даже сильный продукт начинает выглядеть дешевле, а бюджет уходит на бесконечные переделки.</p>
+        </div>
+      </div>
+
+      <div class="ba-after">
+        <div>
+          <div class="ba-tag is-after">После · книга бренда за 7 дней</div>
+          <div class="ba-after-img">
+            <img src="brandbook-variant-1/after-system.webp" alt="Единая книга бренда, упаковка, конверт и визитки АРКА" loading="lazy">
+          </div>
+        </div>
+        <div class="ba-pillars">
+          <div class="ba-pillar">
+            <h3>Узнаваемость бренда</h3>
+            <p>Единый знак, ритм и палитра на ткани, бумаге, металле и экранах запоминаются с первого касания.</p>
+          </div>
+          <div class="ba-pillar">
+            <h3>Быстрый запуск макетов</h3>
+            <p>Любой дизайнер или типография открывает книгу и сразу собирает макет без долгих объяснений.</p>
+          </div>
+          <div class="ba-pillar">
+            <h3>Доверие до звонка</h3>
+            <p>Собранный, дорогой визуал подтверждает статус компании ещё до того, как клиент услышит цену.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="book-track" id="s3-book" aria-label="Интерактивная книга бренда">
+  <div class="book-sticky">
+    <div class="wrap book-wrap">
+      <div class="book-top-bar">
+        <div>
+          <h2 class="sec-title">Анатомия <span class="serif">главной книги</span></h2>
+        </div>
+        <div class="book-tabs" role="tablist" aria-label="Разделы книги бренда">
+          <button class="book-tab is-active" type="button" role="tab" aria-selected="true" data-spread="0"><span class="t-num">01</span> Знак и логотип</button>
+          <button class="book-tab" type="button" role="tab" aria-selected="false" data-spread="1"><span class="t-num">02</span> Шрифты и лицензии</button>
+          <button class="book-tab" type="button" role="tab" aria-selected="false" data-spread="2"><span class="t-num">03</span> Палитра и носители</button>
+          <button class="book-tab" type="button" role="tab" aria-selected="false" data-spread="3"><span class="t-num">04</span> Паспорт и права</button>
+        </div>
+      </div>
+
+      <div class="book-stage-wrap">
+        <div class="book-cover-frame">
+          <div class="book-pages-shell" id="bookShell">
+            <div class="book-base-left" id="baseLeft"></div>
+            <div class="book-base-right" id="baseRight"></div>
+            <div class="book-cast-left" id="castLeft"></div>
+            <div class="book-cast-right" id="castRight"></div>
+            <div class="book-flip-layer" id="bookFlipLayer" aria-hidden="true"></div>
+            <div class="book-spine-shadow" aria-hidden="true"></div>
+
+            <!-- Mobile fallback view -->
+            <div class="book-mobile-view" id="bookMobileView"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-controls">
+        <div class="book-nav-btns">
+          <button class="book-nav-btn" type="button" id="bookPrev" disabled>← Предыдущий разворот</button>
+          <button class="book-nav-btn" type="button" id="bookNext">Следующий разворот →</button>
+        </div>
+        <div class="book-meter">
+          <span id="bookCounter">Разворот 1 из 4</span>
+          <div class="book-meter-bar"><div class="book-meter-fill" id="bookMeterFill"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden spread templates used to render static pages & 16-segment curved flip strips -->
+  <template id="tpl-spread-0-left">
+    <div class="pg">
+      <div class="pg-head"><span>Раздел 01</span><b>Знак и построение</b></div>
+      <div class="sp1-left-wrap">
+        <div class="pg-logo-plate">
+          <div class="pg-logo-main">
+            <div class="pg-logo-safe">
+              <svg width="60" height="60" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M12 52V28C12 16.954 20.954 8 32 8C43.046 8 52 16.954 52 28V52" stroke="#0B3EE9" stroke-width="5.5" stroke-linecap="round"/>
+                <path d="M22 52V31C22 25.477 26.477 21 32 21C37.523 21 42 25.477 42 31V52" stroke="#FF5B02" stroke-width="5.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div style="font-family:'Montserrat',sans-serif;font-weight:900;font-size:18px;letter-spacing:.26em;color:#101216">АРКА</div>
+            <div style="font-size:10px;color:#666A73">Охранное поле · сетка · min 14 мм</div>
+          </div>
+          <div class="pg-logo-variants">
+            <div class="pg-var-chip"><span>Основной</span><span style="color:#0B3EE9">АРКА</span></div>
+            <div class="pg-var-chip"><span>Монохром</span><span>АРКА</span></div>
+            <div class="pg-var-chip is-dark"><span>Инверсия</span><span>АРКА</span></div>
+          </div>
+        </div>
+        <div class="sp1-bottom-row">
+          <div class="sp-mini-photo">
+            <img src="brandbook-variant-1/after-system.webp" alt="Тиснение знака на обложке и упаковке">
+            <span>Тиснение на льне и коробке</span>
+          </div>
+          <div class="sp1-scale-box">
+            <small>Читаемость масштаба</small>
+            <div class="sp1-scale-dots">
+              <div class="sp1-dot"><i style="width:20px;height:20px;font-size:9px">A</i><span>16px</span></div>
+              <div class="sp1-dot"><i style="width:28px;height:28px;font-size:12px">A</i><span>32px</span></div>
+              <div class="sp1-dot"><i style="width:38px;height:38px;font-size:15px">A</i><span>Фасад</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pg-foot"><span>Книга бренда</span><span>Стр. 02</span></div>
+    </div>
+  </template>
+
+  <template id="tpl-spread-0-right">
+    <div class="pg">
+      <div class="pg-head"><span>Разворот 01 / 04</span><b>Узнаваемость на любом размере</b></div>
+      <div class="pg-body-col">
+        <div>
+          <h3 class="pg-title">Знак и правила <span class="serif">построения</span></h3>
+          <p class="pg-p">Логотип одинаково чисто читается на маленькой аватарке, печати, упаковке и фасадной вывеске. Фиксируем допустимые версии и охранное поле, чтобы символ никогда не искажали.</p>
+          <div class="sp-usage-row">
+            <div class="sp-usage-pill"><b>Аватарки и печать</b>Чистый контур без мелких деталей</div>
+            <div class="sp-usage-pill"><b>Тиснение и бирки</b>Версии для ткани, кожи и металла</div>
+            <div class="sp-usage-pill"><b>Вывеска и авто</b>Точные пропорции на крупном формате</div>
+          </div>
+        </div>
+        <div class="pg-note-box">
+          <b>Что будет с вашим текущим логотипом?</b>
+          Если у компании уже есть узнаваемый знак, мы не ломаем его: аккуратно выравниваем геометрию, подбираем правильные пропорции и выстраиваем систему вокруг него.
+        </div>
+      </div>
+      <div class="pg-foot"><span>Листайте вниз или выберите главу</span><span>Стр. 03</span></div>
+    </div>
+  </template>
+
+  <template id="tpl-spread-1-left">
+    <div class="pg">
+      <div class="pg-head"><span>Раздел 02</span><b>Типографика и лицензии</b></div>
+      <div class="sp2-left-wrap">
+        <div class="pg-type-card">
+          <div class="pg-type-spec">
+            <span class="pg-type-a">Аа</span>
+            <span class="pg-type-b">Бб</span>
+            <span class="pg-type-c">Вв 0123</span>
+          </div>
+          <div class="pg-type-scale">
+            <div class="pg-scale-row"><span style="font-family:'Montserrat',sans-serif;font-weight:900;font-size:15px;color:#101216">Заголовок витрины и обложки</span><span>Montserrat 900 · 48 pt</span></div>
+            <div class="pg-scale-row"><span style="font-family:'Literata',Georgia,serif;font-style:italic;font-size:15px;color:#0B3EE9">Акцентный курсив для заголовков</span><span>Literata Italic · 32 pt</span></div>
+            <div class="pg-scale-row"><span style="font-family:'Inter',sans-serif;font-size:12.5px">Основной текст каталога, сайта и презентации</span><span>Inter 400 · 15 pt</span></div>
+          </div>
+        </div>
+        <div class="sp2-bottom-row">
+          <div class="sp-mini-photo">
+            <img src="brandbook-variant-1/format-scratch.webp" alt="Образцы типографики и эскизов на бумаге">
+            <span>Печать и вёрстка без ошибок</span>
+          </div>
+          <div class="sp2-lic-card">
+            <span class="sp2-lic-tag">Коммерческая лицензия</span>
+            <b>Сайт · Печать · Реклама</b>
+            <span>Подтверждённые права на использование по всей РФ</span>
+          </div>
+        </div>
+      </div>
+      <div class="pg-foot"><span>Шрифтовая пара и права</span><span>Стр. 04</span></div>
+    </div>
+  </template>
+
+  <template id="tpl-spread-1-right">
+    <div class="pg">
+      <div class="pg-head"><span>Разворот 02 / 04</span><b>Юридическая чистота</b></div>
+      <div class="pg-body-col">
+        <div>
+          <h3 class="pg-title">Лицензионные <span class="serif">шрифты и графика</span></h3>
+          <p class="pg-p">Скачанный из сети шрифт или чужая фотография на сайте и в рекламе часто оборачиваются досудебной претензией и штрафом от правообладателя.</p>
+          <ul class="pg-list">
+            <li>Подбираем шрифты с открытой коммерческой лицензией для РФ</li>
+            <li>Фиксируем правила работы с фотографиями, сетками и иконками</li>
+            <li>Передаём архив файлов и ссылки на лицензии в итоговой папке</li>
+          </ul>
+        </div>
+        <div class="sp2-files">
+          <div class="sp2-file"><b>OTF / WOFF2</b>Для веба и печати</div>
+          <div class="sp2-file"><b>Лицензии PDF</b>Документы в архиве</div>
+          <div class="sp2-file"><b>Гайд вёрстки</b>Кегли и интерлиньяж</div>
+        </div>
+      </div>
+      <div class="pg-foot"><span>Защита от штрафов</span><span>Стр. 05</span></div>
+    </div>
+  </template>
+
+  <template id="tpl-spread-2-left">
+    <div class="pg">
+      <div class="pg-head"><span>Раздел 03</span><b>Палитра и носители</b></div>
+      <div class="pg-photo-fill">
+        <img src="brandbook-variant-1/carriers.webp" alt="Образцы фирменных конвертов, бланков и упаковки">
+      </div>
+      <div class="pg-swatches">
+        <div class="pg-sw" style="background:#F4F1EA;color:#101216;border:1px solid rgba(16,18,22,.12)"><span>Бумага</span><span>#F4F1EA</span></div>
+        <div class="pg-sw" style="background:#0B3EE9;color:#fff"><span>Кобальт</span><span>P 2728 C</span></div>
+        <div class="pg-sw" style="background:#FF5B02;color:#fff"><span>Оранж</span><span>P 1655 C</span></div>
+        <div class="pg-sw" style="background:#16256B;color:#fff"><span>Индиго</span><span>#16256B</span></div>
+      </div>
+      <div class="pg-foot"><span>Тёплая бумага · Pantone · CMYK</span><span>Стр. 06</span></div>
+    </div>
+  </template>
+
+  <template id="tpl-spread-2-right">
+    <div class="pg">
+      <div class="pg-head"><span>Разворот 03 / 04</span><b>Готово к типографии и сети</b></div>
+      <div class="pg-body-col">
+        <div>
+          <h3 class="pg-title">Палитра и <span class="serif">живые носители</span></h3>
+          <p class="pg-p">Даём точные формулы цветов для экранов (HEX, RGB) и типографии (CMYK, Pantone), чтобы при печати не появлялись грязные оттенки.</p>
+          <div class="sp3-thumbs">
+            <div class="sp3-thumb">
+              <img src="brandbook-variant-1/ind-beauty.webp" alt="Фирменная упаковка и сертификаты">
+              <span>Упаковка и сертификаты</span>
+            </div>
+            <div class="sp3-thumb">
+              <img src="brandbook-variant-1/ind-build.webp" alt="Каталоги, бланки и папки">
+              <span>Каталоги, папки и вывески</span>
+            </div>
+          </div>
+        </div>
+        <div class="pg-note-box">
+          <b>Любой подрядчик с первого раза попадает в цвет</b>
+          Типография, дизайнер соцсетей и разработчик сайта работают по единым кодам и примерам носителей.
+        </div>
+      </div>
+      <div class="pg-foot"><span>Носители и печать</span><span>Стр. 07</span></div>
+    </div>
+  </template>
+
+  <template id="tpl-spread-3-left">
+    <div class="pg">
+      <div class="pg-head"><span>Раздел 04</span><b>Итоговый архив и права</b></div>
+      <div class="sp4-left-wrap">
+        <div class="sp4-top-row">
+          <div class="sp-mini-photo">
+            <img src="brandbook-variant-1/risks-dossier.webp" alt="Папка с документами и печатью паспорта бренда">
+            <span>Паспорт и договор</span>
+          </div>
+          <div class="sp4-check-card">
+            <small>Проверка до запуска</small>
+            <b>Имя · 45 классов МКТУ</b>
+            <span>Сверяем название на пересечения до вложений в вывеску и печать</span>
+          </div>
+        </div>
+        <div class="pg-passport-grid">
+          <div class="pg-pass-item"><b>Книга бренда (PDF)</b><span>Понятная инструкция для команды и любого подрядчика</span></div>
+          <div class="pg-pass-item"><b>Все исходники</b><span>Векторные оригиналы знака (SVG, AI, EPS) для любого тиража</span></div>
+          <div class="pg-pass-item"><b>Архив лицензий</b><span>Шрифты и подтверждения прав для сайта и рекламы</span></div>
+          <div class="pg-pass-item"><b>Передача прав</b><span>Официальная передача исключительных прав по договору</span></div>
+        </div>
+      </div>
+      <div class="pg-foot"><span>Полный пакет за 7 дней</span><span>Стр. 08</span></div>
+    </div>
+  </template>
+
+  <template id="tpl-spread-3-right">
+    <div class="pg">
+      <div class="pg-head"><span>Разворот 04 / 04</span><b>Срок 7 дней и передача прав</b></div>
+      <div class="pg-body-col">
+        <div>
+          <h3 class="pg-title">Паспорт бренда и <span class="serif">полные права</span></h3>
+          <p class="pg-p">Проверяем название на пересечения до вложений в вывеску и рекламу. Передаём полный архив исходников, инструкцию для команды и исключительные права по договору.</p>
+          <ul class="pg-list">
+            <li>Все файлы остаются у вас навсегда без скрытых подписок</li>
+            <li>Новый дизайнер или типография входят в работу за 10 минут</li>
+            <li>Чёткий график из 4 этапов и сдача готовой книги на 7-й день</li>
+          </ul>
+        </div>
+        <div class="pg-note-box">
+          <b>Сколько времени потребуется от вас?</b>
+          Всего 30-40 минут на стартовое интервью и два коротких шага по ходу работы. Остальное команда KLIQ собирает сама.
+        </div>
+      </div>
+      <div class="pg-foot"><span>Команда KLIQ · КЛИК</span><span>Стр. 09</span></div>
+    </div>
+  </template>
+</section>
+
+
+<section class="sec sec-white" id="s4-risks">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title">Без книги бренда<br>бизнес <span class="or">платит дважды</span></h2>
+      <p class="sec-note">Проверяем название, права на шрифты и изображения и правила использования стиля до того, как вы вложитесь в вывеску, упаковку и рекламу.</p>
+    </div>
+
+    <div class="risk-tabs-bar" role="tablist" aria-label="Выберите риск без брендбука">
+      <button class="risk-btn is-active" type="button" role="tab" aria-selected="true" data-risk="0">
+        <span class="risk-btn-left">
+          <span class="risk-num">01</span>
+          <span class="risk-btn-title">Занятые названия</span>
+        </span>
+        <span class="risk-btn-arr" aria-hidden="true">→</span>
+      </button>
+      <button class="risk-btn" type="button" role="tab" aria-selected="false" data-risk="1">
+        <span class="risk-btn-left">
+          <span class="risk-num">02</span>
+          <span class="risk-btn-title">Штрафы за шрифты и фото</span>
+        </span>
+        <span class="risk-btn-arr" aria-hidden="true">→</span>
+      </button>
+      <button class="risk-btn" type="button" role="tab" aria-selected="false" data-risk="2">
+        <span class="risk-btn-left">
+          <span class="risk-num">03</span>
+          <span class="risk-btn-title">Товарные знаки и патенты</span>
+        </span>
+        <span class="risk-btn-arr" aria-hidden="true">→</span>
+      </button>
+      <button class="risk-btn" type="button" role="tab" aria-selected="false" data-risk="3">
+        <span class="risk-btn-left">
+          <span class="risk-num">04</span>
+          <span class="risk-btn-title">Потеря доверия и переделки</span>
+        </span>
+        <span class="risk-btn-arr" aria-hidden="true">→</span>
+      </button>
+    </div>
+
+    <div class="risk-editorial-stage" id="riskStage" aria-live="polite">
+      <div class="risk-photo-col">
+        <div class="risk-photo-frame">
+          <img src="brandbook-variant-1/risks-dossier.webp" alt="Материалы брендбука и юридическая проверка шрифтов и знака" loading="lazy">
+        </div>
+        <div class="risk-photo-cap">
+          <b>Досье проверки</b>
+          <span id="rdStepCount">Пункт 1 из 4</span>
+        </div>
+      </div>
+
+      <div class="risk-specimen-col">
+        <div class="risk-spec-tag" id="rdSpecTag">Пример уязвимости</div>
+        <div class="risk-spec-visual" id="rdSpecVisual">
+          <div class="spec-strike">Ваше имя</div>
+          <div style="font-size:13px;color:#3E424B;line-height:1.45">Название уже закреплено за другим владельцем в том же классе товаров или услуг.</div>
+        </div>
+        <div class="risk-spec-list" id="rdSpecPoints">
+          <span>Переделка фасадной вывески и упаковки</span>
+          <span>Запрет на использование домена и рекламы</span>
+        </div>
+      </div>
+
+      <div class="risk-dossier-col">
+        <div>
+          <div class="risk-dossier-kicker" id="rdKicker">Риск 01 · Название</div>
+          <h3 id="rdTitle">Занятые названия и принудительный ребрендинг</h3>
+          <p id="rdDesc">Компания вкладывает деньги в вывеску, сайт, упаковку и рекламу, а позже выясняет, что имя уже закреплено за другим владельцем в том же классе товаров или услуг. Приходится менять название и заново перепечатывать все носители.</p>
+        </div>
+        <div class="risk-fix">
+          <b>Как закрываем в KLIQ</b>
+          <span id="rdFix">Перед утверждением знака проверяем название на пересечения по открытым базам и классам деятельности, чтобы вы не строили бренд на чужом имени.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="sec sec-paper" id="s5-industries">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title">Для любой <span class="serif">отрасли</span></h2>
+      <p class="sec-note">Стоимость одинаковая для каждой компании. От небольшой студии красоты до завода металлоконструкций: единый бренд вызывает доверие и окупается.</p>
+    </div>
+
+    <div class="ind-switcher" role="tablist" aria-label="Выберите отрасль бизнеса">
+      <button class="ind-tab is-active" type="button" role="tab" aria-selected="true" data-ind="0"><span class="i-idx">01</span> Салон красоты</button>
+      <button class="ind-tab" type="button" role="tab" aria-selected="false" data-ind="1"><span class="i-idx">02</span> Металлоконструкции</button>
+      <button class="ind-tab" type="button" role="tab" aria-selected="false" data-ind="2"><span class="i-idx">03</span> Строительство домов</button>
+      <button class="ind-tab" type="button" role="tab" aria-selected="false" data-ind="3"><span class="i-idx">04</span> Клиники и рестораны</button>
+      <button class="ind-tab" type="button" role="tab" aria-selected="false" data-ind="4"><span class="i-idx">05</span> Юридическое бюро</button>
+      <button class="ind-tab" type="button" role="tab" aria-selected="false" data-ind="5"><span class="i-idx">06</span> Логистика и производство</button>
+    </div>
+
+    <div class="ind-showcase" aria-live="polite">
+      <figure class="ind-media-card" style="margin:0">
+        <div class="ind-media-frame">
+          <img id="indPhoto" src="brandbook-variant-1/ind-beauty.webp" alt="Пример брендбука для салона красоты" loading="lazy">
+        </div>
+        <figcaption class="ind-media-cap">
+          <b id="indPhotoLabel">Салон красоты · носители и упаковка</b>
+          <span id="indPhotoStep">Отрасль 01 / 06</span>
+        </figcaption>
+      </figure>
+
+      <div class="ind-detail-card">
+        <div>
+          <div class="ind-detail-kicker" id="indKicker">Что входит в стиль для этой ниши</div>
+          <h3 id="indTitle">Салон красоты и бьюти-студия</h3>
+          <p id="indText">В бьюти-сфере клиент покупает ощущение заботы и уровня ещё до записи. Единый визуал помогает поднять средний чек, продавать подарочные сертификаты и удерживать постоянных гостей.</p>
+        </div>
+
+        <div class="ind-deliverables" id="indDeliv">
+          <div class="ind-deliv">Подарочные сертификаты, прайс-лист и визитки мастеров</div>
+          <div class="ind-deliv">Упаковка косметики, пакеты и фирменные стикеры</div>
+          <div class="ind-deliv">Оформление соцсетей, обложек и шаблонов для публикаций</div>
+          <div class="ind-deliv">Вывеска, табличка на вход и навигация в интерьере</div>
+        </div>
+
+        <div class="ind-bottom-note">
+          <span>Срок разработки и стоимость не зависят от сферы</span>
+          <b>Единый срок · 7 дней</b>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="sec sec-warm s-formats-tight" id="s6-formats">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title">Два формата <span class="serif">за 7 дней</span></h2>
+      <p class="sec-note">Цена не зависит от отрасли. Вы выбираете, что нужно вашему бизнесу сейчас: навести порядок вокруг действующего логотипа или собрать новый бренд с нуля.</p>
+    </div>
+
+    <div class="formats-grid">
+      <!-- Edition A: Warm Archival Parchment Card -->
+      <article class="fmt-card is-refresh">
+        <div>
+          <h3>Улучшить<br><span class="serif">существующий бренд</span></h3>
+          <p class="fmt-sub">Для компаний с историей, когда текущий визуал устарел или распался по каналам. Сохраняем узнаваемость логотипа и собираем строгую систему.</p>
+        </div>
+        <div class="fmt-photo">
+          <img src="brandbook-variant-1/format-refresh.webp" alt="Обновление существующего брендбука АРКА" loading="lazy">
+        </div>
+        <ul class="fmt-list">
+          <li>Сохраняем узнаваемый логотип</li>
+          <li>Аудит шрифтов, фото и знака</li>
+          <li>Единая палитра и типографика</li>
+          <li>Книга бренда и исходники за 7 дней</li>
+        </ul>
+        <div class="fmt-bottom">
+          <div class="fmt-price">от 48&nbsp;600&nbsp;₽<span>Срок 7 дней · передача прав по договору</span></div>
+          <a class="btn ghost" href="#lead"><span>Обсудить обновление</span><span class="btn-arr" aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <!-- Edition B: Pure Gallery White Inverted Card (Photo First, NO orange top stripe) -->
+      <article class="fmt-card is-scratch">
+        <div class="fmt-scratch-media">
+          <img src="brandbook-variant-1/format-scratch.webp" alt="Создание нового брендбука с чистого листа" loading="lazy">
+        </div>
+        <div class="fmt-scratch-body">
+          <div>
+            <h3>Создать бренд<br><span class="serif">с чистого листа</span></h3>
+            <p class="fmt-sub">Для запуска новой компании или смелой перезагрузки: создаём цельный образ, который с первого дня вызывает доверие и готов к масштабированию.</p>
+          </div>
+          <ul class="fmt-list">
+            <li>Позиционирование и проверка имени</li>
+            <li>Авторский знак, шрифты и палитра</li>
+            <li>Соцсети, презентация и упаковка</li>
+            <li>Полная книга бренда и права за 7 дней</li>
+          </ul>
+          <div class="fmt-bottom">
+            <div class="fmt-price">от 84&nbsp;600&nbsp;₽<span>Срок 7 дней · передача прав по договору</span></div>
+            <a class="btn or" href="#lead"><span>Создать с нуля</span><span class="btn-arr" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="cadence" aria-label="График работы на 7 дней">
+      <div class="cad-step">
+        <div class="cad-day">Дни 1-2</div>
+        <b>Разбор и проверка имени</b>
+        <p>Интервью 30-40 минут, аудит текущих макетов и сверка названия на пересечения.</p>
+      </div>
+      <div class="cad-step">
+        <div class="cad-day">Дни 3-4</div>
+        <b>Знак, шрифты и палитра</b>
+        <p>Геометрия знака, лицензионные шрифты и точные цветовые формулы.</p>
+      </div>
+      <div class="cad-step">
+        <div class="cad-day">Дни 5-6</div>
+        <b>Носители и правила</b>
+        <p>Показываем стиль на реальных носителях бизнеса и утверждаем макеты.</p>
+      </div>
+      <div class="cad-step">
+        <div class="cad-day">День 7</div>
+        <b>Книга бренда и права</b>
+        <p>Итоговый PDF, архив исходников и передача прав по договору.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-white" id="s7-faq">
+  <div class="wrap">
+    <div class="faq-grid">
+      <div class="faq-aside">
+        <h2 class="sec-title">Частые <span class="serif">вопросы</span></h2>
+        <p>Короткие ответы на главные сомнения перед стартом. Если у вас нестандартная задача, разберём её в переписке за 24 часа.</p>
+      </div>
+
+      <div class="faq-list" id="faqList">
+        <div class="faq-item is-open">
+          <button class="faq-q" type="button" aria-expanded="true">
+            <span>Зачем брендбук небольшому бизнесу, если уже есть логотип?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a">Один логотип не решает, какими шрифтами писать на сайте, какие оттенки печатать на упаковке и как оформлять соцсети. Без единых правил каждый новый дизайнер или типография делает по-своему, и компания выглядит разрозненно. Книга бренда снимает этот хаос раз и навсегда.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>Что будет с нашим существующим логотипом, если клиенты его уже знают?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a">В формате обновления мы сохраняем узнаваемость вашего знака: аккуратно очищаем линии, проверяем читаемость на мелких носителях и выстраиваем вокруг него чистую палитру, лицензионные шрифты и правила применения.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>Сколько моего времени потребуется за эти 7 дней?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a">Около 30-40 минут на старте, чтобы мы поняли ваш продукт, клиентов и планы, и две короткие сверки по 15 минут на этапах концепции и носителей. Всю рутинную подготовку и верстку берёт на себя команда KLIQ.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>Что именно я получу на руки и как передаются права?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a">Вы получаете готовую книгу бренда в PDF, полный архив исходников (SVG, EPS, PDF, PNG для печати и экранов), список и лицензии используемых шрифтов, а также официальную передачу исключительных прав по договору.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>Реально ли уложиться в 7 дней без потери качества?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a">Да, потому что мы работаем по понятному поэтапному графику: дни 1-2 аудит и проверка имени, дни 3-4 знак и шрифтовая система, дни 5-6 носители, день 7 финальная книга и передача файлов. Вы видите промежуточный результат каждые два дня.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>Почему стоимость одинаковая для салона красоты и производства?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a">Состав системы одинаково серьёзен в любой нише: проверка имени, чистая геометрия знака, лицензионная типографика, палитра и ключевые носители. Меняется только характер визуала и набор носителей под ваши реальные задачи.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s-lead" id="lead">
+  <div class="wrap">
+    <div class="final-book-outer">
+      <div class="final-spread">
+        <div class="final-left">
+          <div>
+            <div class="final-kicker">Последняя глава</div>
+            <h2>Ваша история<span class="serif">начинается здесь</span></h2>
+            <p class="final-left-p">Знак, шрифты, цвета и правила собраны в одну книгу. С ней ваша команда говорит с клиентами одним языком, а бренд остаётся узнаваемым на каждом носителе.</p>
+          </div>
+          <div class="final-audit">
+            <b>Бесплатный разбор за 24 часа</b>
+            <p>Пришлите ссылку на сайт, соцсети или текущие макеты. Проверим стиль, шрифты и название и составим понятный план работы на 7 дней.</p>
+          </div>
+        </div>
+
+        <div class="final-right">
+          <div>
+            <h3>Напишите нам<span class="serif">там, где вам удобно</span></h3>
+            <nav class="final-contacts" aria-label="Выберите мессенджер для связи">
+              <a class="contact-card is-tg" href="https://t.me/USERNAME?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%20%D0%B4%D0%BB%D1%8F%20%D0%B1%D1%80%D0%B5%D0%BD%D0%B4%D0%B1%D1%83%D0%BA%D0%B0.%20%D0%A1%D1%81%D1%8B%D0%BB%D0%BA%D0%B0%3A%20" target="_blank" rel="noopener">
+                <span class="contact-ico"><img src="assets/lead-glyphs/telegram-color.svg" alt="Telegram"></span>
+                <span class="contact-tx"><b>Telegram</b><span>Пришлите ссылку и получите разбор</span></span>
+                <span class="contact-arr" aria-hidden="true">↗</span>
+              </a>
+
+              <a class="contact-card is-vk" href="https://vk.me/GROUP" target="_blank" rel="noopener">
+                <span class="contact-ico"><img src="assets/lead-glyphs/vk-color.svg" alt="ВКонтакте"></span>
+                <span class="contact-tx"><b>ВКонтакте</b><span>Покажите сообщество и текущие макеты</span></span>
+                <span class="contact-arr" aria-hidden="true">↗</span>
+              </a>
+
+              <a class="contact-card is-max" href="https://max.ru/" target="_blank" rel="noopener">
+                <span class="contact-ico"><img src="assets/lead-glyphs/max-color.png" alt="MAX"></span>
+                <span class="contact-tx"><b>MAX</b><span>Обсудим ваш бренд в переписке</span></span>
+                <span class="contact-arr" aria-hidden="true">↗</span>
+              </a>
+            </nav>
+          </div>
+          <div class="final-colophon">
+            <span>Команда KLIQ · КЛИК</span>
+            <span>Вся Россия</span>
+          </div>
+        </div>
+      </div>
+      <div class="final-ribbon" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <div class="foot-brand">
+        <a href="offer-v1-showcase.html"><img src="assets/kliq-horizontal.svg" alt="KLIQ КЛИК"></a>
+        <p>Маркетинг, который двигает бизнес. Команда KLIQ («КЛИК»). Работаем по всей России.</p>
+      </div>
+      <div class="foot-links">
+        <a href="uslugi.html">Все услуги и цены</a>
+        <a href="uslugi-socseti.html">Соцсети под ключ</a>
+        <a href="uslugi-yandex-karty.html">Яндекс Карты</a>
+        <a href="uslugi-site.html">Сайт под ключ</a>
+        <a href="#lead">Бесплатный разбор</a>
+      </div>
+    </div>
+    <div class="foot-legal">
+      © 2026 Команда KLIQ («КЛИК»). Цены носят сметный характер, финальный объём фиксируем в договоре.
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var hdr = document.getElementById('hdr');
+  var ddBtn = document.getElementById('ddBtn');
+  var mobTog = document.getElementById('mobTog');
+  var prog = document.getElementById('hdrProg');
+
+  function toggleMenu(e){
+    e.stopPropagation();
+    var isOpen = hdr.classList.toggle('open');
+    if(ddBtn) ddBtn.setAttribute('aria-expanded', String(isOpen));
+    if(mobTog) mobTog.setAttribute('aria-expanded', String(isOpen));
+  }
+  if(ddBtn) ddBtn.addEventListener('click', toggleMenu);
+  if(mobTog) mobTog.addEventListener('click', toggleMenu);
+  document.addEventListener('click', function(e){
+    if(hdr && !hdr.contains(e.target)){
+      hdr.classList.remove('open');
+      if(ddBtn) ddBtn.setAttribute('aria-expanded', 'false');
+      if(mobTog) mobTog.setAttribute('aria-expanded', 'false');
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && hdr){
+      hdr.classList.remove('open');
+      if(ddBtn) ddBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  function updateHeaderProgress(){
+    var h = document.documentElement;
+    var p = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100;
+    if(prog) prog.style.width = Math.min(100, Math.max(0, p)) + '%';
+  }
+
+  /* =========================================================
+     REALISTIC 16-SEGMENT CURVED PAPER PAGE-FLIP ENGINE
+     ========================================================= */
+  var track = document.getElementById('s3-book');
+  var shellEl = document.getElementById('bookShell');
+  var baseLeft = document.getElementById('baseLeft');
+  var baseRight = document.getElementById('baseRight');
+  var flipLayer = document.getElementById('bookFlipLayer');
+  var castLeft = document.getElementById('castLeft');
+  var castRight = document.getElementById('castRight');
+  var mobileView = document.getElementById('bookMobileView');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.book-tab'));
+  var btnPrev = document.getElementById('bookPrev');
+  var btnNext = document.getElementById('bookNext');
+  var counterEl = document.getElementById('bookCounter');
+  var meterFill = document.getElementById('bookMeterFill');
+
+  var totalSpreads = 4;
+  var currentSpread = 0;
+  var activeBaseL = -1;
+  var activeBaseR = -1;
+  var activeFlipLeaf = -1;
+  var leafEl = null;
+  var leafFront = null;
+  var leafBack = null;
+  var leafFrontContent = null;
+  var leafBackContent = null;
+  var leafFrontShade = null;
+  var leafBackShade = null;
+  var leafFrontEdge = null;
+  var leafBackEdge = null;
+
+  var spreadHtml = [];
+  for(var s = 0; s < totalSpreads; s++){
+    var tL = document.getElementById('tpl-spread-' + s + '-left');
+    var tR = document.getElementById('tpl-spread-' + s + '-right');
+    spreadHtml.push({
+      left: tL ? tL.innerHTML : '',
+      right: tR ? tR.innerHTML : ''
+    });
+  }
+
+  function buildLeaf(){
+    if(!flipLayer) return;
+    flipLayer.innerHTML = '';
+
+    leafEl = document.createElement('div');
+    leafEl.className = 'book-leaf';
+
+    leafFront = document.createElement('div');
+    leafFront.className = 'book-leaf-face is-front';
+    leafFrontContent = document.createElement('div');
+    leafFrontContent.className = 'book-leaf-content';
+    leafFrontShade = document.createElement('div');
+    leafFrontShade.className = 'book-leaf-shade';
+    leafFrontEdge = document.createElement('div');
+    leafFrontEdge.className = 'book-leaf-edge';
+    leafFront.appendChild(leafFrontContent);
+    leafFront.appendChild(leafFrontShade);
+    leafFront.appendChild(leafFrontEdge);
+
+    leafBack = document.createElement('div');
+    leafBack.className = 'book-leaf-face is-back';
+    leafBackContent = document.createElement('div');
+    leafBackContent.className = 'book-leaf-content';
+    leafBackShade = document.createElement('div');
+    leafBackShade.className = 'book-leaf-shade';
+    leafBackEdge = document.createElement('div');
+    leafBackEdge.className = 'book-leaf-edge';
+    leafBack.appendChild(leafBackContent);
+    leafBack.appendChild(leafBackShade);
+    leafBack.appendChild(leafBackEdge);
+
+    leafEl.appendChild(leafFront);
+    leafEl.appendChild(leafBack);
+    flipLayer.appendChild(leafEl);
+  }
+  buildLeaf();
+
+  function setBasePages(leftIdx, rightIdx){
+    if(baseLeft && activeBaseL !== leftIdx){
+      baseLeft.innerHTML = spreadHtml[leftIdx].left;
+      activeBaseL = leftIdx;
+    }
+    if(baseRight && activeBaseR !== rightIdx){
+      baseRight.innerHTML = spreadHtml[rightIdx].right;
+      activeBaseR = rightIdx;
+    }
+  }
+
+  function populateFlipLeaf(leafIdx){
+    if(activeFlipLeaf === leafIdx) return;
+    if(leafFrontContent) leafFrontContent.innerHTML = spreadHtml[leafIdx].right;
+    if(leafBackContent) leafBackContent.innerHTML = spreadHtml[leafIdx + 1].left;
+    activeFlipLeaf = leafIdx;
+  }
+
+  function smoothstep(x){
+    return x * x * (3 - 2 * x);
+  }
+
+  function flipEase(t){
+    return 0.32 * t + 0.68 * smoothstep(t);
+  }
+
+  var mobileSpreads = [
+    {
+      kicker: 'Раздел 01 · Знак и построение',
+      title: 'Знак и правила построения',
+      img: 'brandbook-variant-1/after-system.webp',
+      text: 'Логотип одинаково чисто читается на маленькой аватарке, печати, упаковке и фасадной вывеске. Фиксируем допустимые версии, чтобы символ не искажали.',
+      noteTitle: 'Что будет с вашим текущим логотипом?',
+      noteText: 'Если у компании уже есть узнаваемый знак, мы аккуратно выравниваем геометрию и выстраиваем систему вокруг него.'
+    },
+    {
+      kicker: 'Раздел 02 · Типографика и лицензии',
+      title: 'Лицензионные шрифты и графика',
+      img: 'brandbook-variant-1/format-scratch.webp',
+      text: 'Подбираем коммерческие гарнитуры с действующей лицензией для сайта, полиграфии, упаковки и рекламы. Защищаем компанию от претензий правообладателей.',
+      noteTitle: 'Что входит в архив',
+      noteText: 'Файлы шрифтов (OTF/WOFF2), ссылки на лицензии и понятная инструкция по размерам заголовков и основного текста.'
+    },
+    {
+      kicker: 'Раздел 03 · Палитра и носители',
+      title: 'Палитра и живые носители',
+      img: 'brandbook-variant-1/carriers.webp',
+      text: 'Точные формулы цветов для экранов (HEX, RGB) и типографии (CMYK, Pantone), плюс оформленные носители: соцсети, презентации, визитки, бланки и упаковка.',
+      noteTitle: 'Без искажений в печати',
+      noteText: 'Любой подрядчик открывает книгу и сразу видит точные коды оттенков и правила вёрстки.'
+    },
+    {
+      kicker: 'Раздел 04 · Паспорт бренда и права',
+      title: 'Паспорт бренда и полные права',
+      img: 'brandbook-variant-1/risks-dossier.webp',
+      text: 'Проверяем название на пересечения по классам МКТУ, передаём все векторные исходники (SVG, AI, EPS) и закрепляем исключительные права по договору за 7 дней.',
+      noteTitle: 'Сколько времени нужно от вас?',
+      noteText: 'Всего 30-40 минут на стартовое интервью и два коротких шага по ходу работы.'
+    }
+  ];
+
+  function renderMobileSpread(idx){
+    if(!mobileView) return;
+    var item = mobileSpreads[idx] || mobileSpreads[0];
+    mobileView.innerHTML =
+      '<div class="mob-spread-card">' +
+        '<div class="pg-head"><span>' + item.kicker + '</span><b>' + (idx + 1) + ' / 4</b></div>' +
+        '<div style="border-radius:10px;overflow:hidden;height:180px;background:#E8E2D7"><img src="' + item.img + '" alt="" style="width:100%;height:100%;object-fit:cover"></div>' +
+        '<h3 class="pg-title">' + item.title + '</h3>' +
+        '<p class="pg-p">' + item.text + '</p>' +
+        '<div class="pg-note-box"><b>' + item.noteTitle + '</b>' + item.noteText + '</div>' +
+      '</div>';
+  }
+
+  function applyBookProgress(p){
+    var clamped = Math.max(0, Math.min(totalSpreads - 1, p));
+    var leafIdx = Math.min(totalSpreads - 2, Math.floor(clamped));
+    var localT = clamped - leafIdx;
+    var activeIdx = Math.round(clamped);
+    currentSpread = activeIdx;
+
+    if(localT <= 0.002){
+      setBasePages(leafIdx, leafIdx);
+      if(flipLayer) flipLayer.style.display = 'none';
+      if(castLeft) castLeft.style.opacity = '0';
+      if(castRight) castRight.style.opacity = '0';
+    } else if(localT >= 0.998){
+      setBasePages(leafIdx + 1, leafIdx + 1);
+      if(flipLayer) flipLayer.style.display = 'none';
+      if(castLeft) castLeft.style.opacity = '0';
+      if(castRight) castRight.style.opacity = '0';
+    } else {
+      // Mid-flip: single solid opaque 3D paper sheet with curved lighting and tracked cast shadow
+      setBasePages(leafIdx, leafIdx + 1);
+      populateFlipLeaf(leafIdx);
+      if(flipLayer && leafEl){
+        var eased = flipEase(localT);
+        var phi = Math.PI * eased;
+        var deg = -(phi * 180 / Math.PI);
+        var sinP = Math.sin(phi);
+        var showingFront = deg > -90;
+
+        leafEl.style.transform = 'rotateY(' + deg.toFixed(3) + 'deg)';
+        if(leafFront) leafFront.style.visibility = showingFront ? 'visible' : 'hidden';
+        if(leafBack) leafBack.style.visibility = showingFront ? 'hidden' : 'visible';
+
+        // Dynamic curved-paper cylindrical shading & specular highlight
+        if(showingFront){
+          var fProg = Math.min(1, phi / (Math.PI * 0.5));
+          var fSpine = (0.14 * sinP).toFixed(3);
+          var fHi = (0.24 * sinP * (1 - 0.35 * fProg)).toFixed(3);
+          var fMid = (0.04 + 0.14 * fProg) * sinP;
+          var fEdge = (0.08 + 0.22 * fProg) * sinP;
+          var hiPos = Math.round(20 + 26 * fProg);
+          if(leafFrontShade){
+            leafFrontShade.style.background =
+              'linear-gradient(90deg, rgba(22,20,16,' + fSpine + ') 0%, rgba(255,254,250,' + fHi + ') ' + hiPos + '%, rgba(22,20,16,' + fMid.toFixed(3) + ') 76%, rgba(22,20,16,' + fEdge.toFixed(3) + ') 100%)';
+          }
+          if(leafFrontEdge) leafFrontEdge.style.opacity = (sinP * 0.9).toFixed(3);
+          if(leafFront){
+            leafFront.style.boxShadow =
+              'inset 16px 0 28px -18px rgba(16,18,22,.18), ' + (3 + 12 * sinP).toFixed(1) + 'px 0 ' + (14 + 22 * sinP).toFixed(1) + 'px rgba(22,20,16,' + (0.14 * sinP).toFixed(3) + ')';
+          }
+        } else {
+          var bProg = Math.min(1, (phi - Math.PI * 0.5) / (Math.PI * 0.5));
+          var bSpine = (0.14 * sinP).toFixed(3);
+          var bHi = (0.24 * sinP * (0.65 + 0.35 * bProg)).toFixed(3);
+          var bMid = (0.18 - 0.14 * bProg) * sinP;
+          var bEdge = (0.28 - 0.20 * bProg) * sinP;
+          var bHiPos = Math.round(54 + 26 * bProg);
+          if(leafBackShade){
+            leafBackShade.style.background =
+              'linear-gradient(90deg, rgba(22,20,16,' + bEdge.toFixed(3) + ') 0%, rgba(22,20,16,' + bMid.toFixed(3) + ') 24%, rgba(255,254,250,' + bHi + ') ' + bHiPos + '%, rgba(22,20,16,' + bSpine + ') 100%)';
+          }
+          if(leafBackEdge) leafBackEdge.style.opacity = (sinP * 0.9).toFixed(3);
+          if(leafBack){
+            leafBack.style.boxShadow =
+              'inset -16px 0 28px -18px rgba(16,18,22,.18), ' + (-3 - 12 * sinP).toFixed(1) + 'px 0 ' + (14 + 22 * sinP).toFixed(1) + 'px rgba(22,20,16,' + (0.14 * sinP).toFixed(3) + ')';
+          }
+        }
+
+        // Physically tracked cast shadow on underlying pages
+        if(castRight){
+          if(showingFront){
+            var rEdge = Math.max(8, Math.min(100, Math.cos(phi) * 100));
+            var rFade = Math.min(100, rEdge + 22);
+            castRight.style.background =
+              'linear-gradient(90deg, rgba(16,18,22,.22) 0%, rgba(16,18,22,.10) ' + rEdge.toFixed(1) + '%, transparent ' + rFade.toFixed(1) + '%)';
+            castRight.style.opacity = (sinP * 0.85).toFixed(3);
+          } else {
+            var rResidual = Math.max(0, 1 - (phi - Math.PI * 0.5) / (Math.PI * 0.25));
+            castRight.style.background =
+              'linear-gradient(90deg, rgba(16,18,22,.16) 0%, transparent 24%)';
+            castRight.style.opacity = (rResidual * 0.55).toFixed(3);
+          }
+        }
+        if(castLeft){
+          if(!showingFront){
+            var lEdge = Math.max(8, Math.min(100, Math.abs(Math.cos(phi)) * 100));
+            var lFade = Math.min(100, lEdge + 22);
+            castLeft.style.background =
+              'linear-gradient(270deg, rgba(16,18,22,.22) 0%, rgba(16,18,22,.10) ' + lEdge.toFixed(1) + '%, transparent ' + lFade.toFixed(1) + '%)';
+            castLeft.style.opacity = (sinP * 0.85).toFixed(3);
+          } else {
+            var lPre = Math.max(0, (phi - Math.PI * 0.25) / (Math.PI * 0.25));
+            castLeft.style.background =
+              'linear-gradient(270deg, rgba(16,18,22,.16) 0%, transparent 24%)';
+            castLeft.style.opacity = (lPre * 0.55).toFixed(3);
+          }
+        }
+
+        flipLayer.style.display = 'block';
+      }
+    }
+
+    tabs.forEach(function(tb, idx){
+      var on = idx === activeIdx;
+      tb.classList.toggle('is-active', on);
+      tb.setAttribute('aria-selected', String(on));
+    });
+    if(counterEl) counterEl.textContent = 'Разворот ' + (activeIdx + 1) + ' из ' + totalSpreads;
+    if(meterFill) meterFill.style.width = (25 + (clamped / (totalSpreads - 1)) * 75).toFixed(1) + '%';
+    if(btnPrev) btnPrev.disabled = activeIdx === 0;
+    if(btnNext) btnNext.disabled = activeIdx === totalSpreads - 1;
+    renderMobileSpread(activeIdx);
+  }
+
+  function scrollToSpread(idx){
+    var targetIdx = Math.max(0, Math.min(totalSpreads - 1, idx));
+    if(window.innerWidth <= 960){
+      applyBookProgress(targetIdx);
+      return;
+    }
+    var rect = track.getBoundingClientRect();
+    var trackTop = window.scrollY + rect.top - 64;
+    var scrollable = Math.max(1, track.offsetHeight - (window.innerHeight - 64));
+    var ratio = targetIdx / (totalSpreads - 1);
+    window.scrollTo({ top: Math.round(trackTop + scrollable * ratio), behavior: 'smooth' });
+  }
+
+  function syncBookOnScroll(){
+    updateHeaderProgress();
+    if(!track || window.innerWidth <= 960) return;
+    var rect = track.getBoundingClientRect();
+    var stickyH = window.innerHeight - 64;
+    var scrollable = Math.max(1, track.offsetHeight - stickyH);
+    var scrolled = Math.max(0, Math.min(scrollable, -(rect.top - 64)));
+    var p = (scrolled / scrollable) * (totalSpreads - 1);
+    applyBookProgress(p);
+  }
+
+  tabs.forEach(function(tb){
+    tb.addEventListener('click', function(){
+      scrollToSpread(Number(tb.getAttribute('data-spread') || 0));
+    });
+  });
+  if(btnPrev) btnPrev.addEventListener('click', function(){ scrollToSpread(currentSpread - 1); });
+  if(btnNext) btnNext.addEventListener('click', function(){ scrollToSpread(currentSpread + 1); });
+
+  window.addEventListener('scroll', syncBookOnScroll, { passive: true });
+  window.addEventListener('resize', syncBookOnScroll, { passive: true });
+  applyBookProgress(0);
+  syncBookOnScroll();
+  window.__setBookProgress = applyBookProgress;
+
+  /* =========================================================
+     RISKS EDITORIAL STAGE
+     ========================================================= */
+  var risksData = [
+    {
+      step: 'Пункт 1 из 4',
+      kicker: 'Риск 01 · Название',
+      title: 'Занятые названия и принудительный ребрендинг',
+      desc: 'Компания вкладывает деньги в вывеску, сайт, упаковку и рекламу, а позже выясняет, что имя уже закреплено за другим владельцем в том же классе товаров или услуг. Приходится менять название и заново перепечатывать все носители.',
+      fix: 'Перед утверждением знака проверяем название на пересечения по открытым базам и классам деятельности, чтобы вы не строили бренд на чужом имени.',
+      specTag: 'Проверка имени',
+      specHtml: '<div class="spec-strike">Ваше имя</div><div style="font-size:13px;color:#3E424B;line-height:1.45">Название уже закреплено за другим владельцем в том же классе товаров или услуг.</div>',
+      points: ['Переделка фасадной вывески и упаковки', 'Запрет на использование домена и рекламы']
+    },
+    {
+      step: 'Пункт 2 из 4',
+      kicker: 'Риск 02 · Лицензии',
+      title: 'Штрафы и претензии за шрифты и фотографии',
+      desc: 'Одна скачанная без коммерческой лицензии гарнитура или случайное фото на сайте, в презентации или наружной рекламе могут обернуться досудебной претензией и крупной выплатой правообладателю.',
+      fix: 'Используем только проверенные шрифты с коммерческой лицензией и чистые визуалы. Все файлы и подтверждения передаём в архиве книги бренда.',
+      specTag: 'Лицензии на шрифты и фото',
+      specHtml: '<div class="spec-big-aa">Aa</div><div style="font-size:12.5px;color:#3E424B;line-height:1.45"><b>Шрифт для сайта · ШРИФТ ДЛЯ РЕКЛАМЫ</b><br>Коммерческая лицензия обязательна для каждого канала.</div>',
+      points: ['Досудебные претензии за нелицензионную гарнитуру', 'Блокировка макетов в наружной и онлайн-рекламе']
+    },
+    {
+      step: 'Пункт 3 из 4',
+      kicker: 'Риск 03 · Регистрация',
+      title: 'Сложности с товарным знаком и защитой от копирования',
+      desc: 'Если логотип собран из шаблонных заготовок без проверки уникальности и передачи прав, компанию почти невозможно защитить от подражателей и сложно зарегистрировать товарный знак.',
+      fix: 'Создаём авторскую геометрию, готовим чистые векторные исходники и официально передаём вам исключительные права по договору.',
+      specTag: 'Авторский знак и права',
+      specHtml: '<div class="spec-tm-badge">®</div><div style="font-size:13px;color:#3E424B;line-height:1.45">Уникальная геометрия и передача исключительных прав позволяют закрепить марку за вами.</div>',
+      points: ['Отказ в регистрации шаблонного логотипа', 'Копирование вашего стиля конкурентами без защиты']
+    },
+    {
+      step: 'Пункт 4 из 4',
+      kicker: 'Риск 04 · Операционка',
+      title: 'Потеря доверия и постоянные переделки макетов',
+      desc: 'Когда правила оформления нигде не записаны, каждый новый дизайнер, таргетолог или типография рисует по-своему. Бренд рассыпается, клиент не узнаёт компанию и уходит к тем, кто выглядит собраннее.',
+      fix: 'Фиксируем в книге бренда точные цвета, шрифты, сетки и примеры носителей, чтобы любой подрядчик с первого раза выдавал результат в вашем стиле.',
+      specTag: 'Разнобой в каналах',
+      specHtml: '<div class="spec-chaos-row"><span class="spec-chaos-1">АРКА</span><span class="spec-chaos-2">Арка</span><span class="spec-chaos-3">АРКА</span></div><div style="font-size:13px;color:#3E424B;line-height:1.45">Разные шрифты и оттенки на вывеске, в соцсетях и в КП удешевляют даже сильный продукт.</div>',
+      points: ['Бесконечные правки с каждым новым подрядчиком', 'Клиент не узнаёт компанию между сайтом и вывеской']
+    }
+  ];
+
+  var riskBtns = Array.prototype.slice.call(document.querySelectorAll('.risk-btn'));
+  var rdStepCount = document.getElementById('rdStepCount');
+  var rdSpecTag = document.getElementById('rdSpecTag');
+  var rdSpecVisual = document.getElementById('rdSpecVisual');
+  var rdSpecPoints = document.getElementById('rdSpecPoints');
+  var rdKicker = document.getElementById('rdKicker');
+  var rdTitle = document.getElementById('rdTitle');
+  var rdDesc = document.getElementById('rdDesc');
+  var rdFix = document.getElementById('rdFix');
+
+  function selectRisk(idx){
+    var item = risksData[idx] || risksData[0];
+    riskBtns.forEach(function(b, i){
+      var on = i === idx;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+    if(rdStepCount) rdStepCount.textContent = item.step;
+    if(rdSpecTag) rdSpecTag.textContent = item.specTag;
+    if(rdSpecVisual) rdSpecVisual.innerHTML = item.specHtml;
+    if(rdSpecPoints){
+      rdSpecPoints.innerHTML = item.points.map(function(pt){ return '<span>' + pt + '</span>'; }).join('');
+    }
+    if(rdKicker) rdKicker.textContent = item.kicker;
+    if(rdTitle) rdTitle.textContent = item.title;
+    if(rdDesc) rdDesc.textContent = item.desc;
+    if(rdFix) rdFix.textContent = item.fix;
+  }
+  riskBtns.forEach(function(b){
+    b.addEventListener('click', function(){ selectRisk(Number(b.getAttribute('data-risk') || 0)); });
+  });
+
+  /* =========================================================
+     INDUSTRIES SINGLE-SWITCHER SHOWCASE
+     ========================================================= */
+  var indData = [
+    {
+      photo: 'brandbook-variant-1/ind-beauty.webp',
+      alt: 'Пример брендбука для салона красоты',
+      label: 'Салон красоты · упаковка и сертификаты',
+      step: 'Отрасль 01 / 06',
+      title: 'Салон красоты и бьюти-студия',
+      text: 'В бьюти-сфере клиент покупает ощущение заботы и уровня ещё до записи. Единый визуал помогает поднять средний чек, продавать подарочные сертификаты и удерживать постоянных гостей.',
+      items: [
+        'Подарочные сертификаты, прайс-лист и визитки мастеров',
+        'Упаковка косметики, пакеты и фирменные стикеры',
+        'Оформление соцсетей, обложек и шаблонов для публикаций',
+        'Вывеска, табличка на вход и навигация в интерьере'
+      ]
+    },
+    {
+      photo: 'brandbook-variant-1/ind-metal.webp',
+      alt: 'Пример брендбука для завода металлоконструкций',
+      label: 'Металлоконструкции · каски, шильды и тендеры',
+      step: 'Отрасль 02 / 06',
+      title: 'Металлоконструкции и инженерные компании',
+      text: 'В промышленном секторе порядок в визуале воспринимается как порядок в производстве. Собранная презентация, маркировка и форма команды сразу усиливают позиции в переговорах и тендерах.',
+      items: [
+        'Коммерческие предложения и презентации для тендеров',
+        'Маркировка изделий, шильды, бирки и технические паспорта',
+        'Брендирование касок, спецодежды и служебного транспорта',
+        'Фирменные бланки, чертёжные рамки и папки договоров'
+      ]
+    },
+    {
+      photo: 'brandbook-variant-1/ind-build.webp',
+      alt: 'Пример брендбука для строительства домов',
+      label: 'Строительство домов · каталоги и образцы',
+      step: 'Отрасль 03 / 06',
+      title: 'Строительство домов и архитектура',
+      text: 'Когда человек выбирает подрядчика для строительства дома, он ищет надёжность. Аккуратный каталог проектов, папка договора и вывески на объектах создают спокойную уверенность.',
+      items: [
+        'Каталоги типовых проектов и презентации для клиентов',
+        'Папки смет, договоров и актов сдачи-приёмки',
+        'Информационные щиты и баннеры на строительных участках',
+        'Оформление сайта, карточек объектов и соцсетей'
+      ]
+    },
+    {
+      photo: 'brandbook-variant-1/after-system.webp',
+      alt: 'Пример брендбука для клиник и ресторанов',
+      label: 'Клиники и рестораны · печать и интерьер',
+      step: 'Отрасль 04 / 06',
+      title: 'Клиники, стоматологии и рестораны',
+      text: 'В местах, куда люди приходят лично, стиль работает в каждой мелочи: от меню и карты пациента до формы персонала и пакетов навынос.',
+      items: [
+        'Меню, тейбл-тенты, папки счёта или карты пациента',
+        'Упаковка навынос, стаканы, пакеты и бейджи команды',
+        'Навигация внутри помещения и фасадная вывеска',
+        'Единые шаблоны для акций, афиш и соцсетей'
+      ]
+    },
+    {
+      photo: 'brandbook-variant-1/risks-dossier.webp',
+      alt: 'Пример брендбука для юридического бюро',
+      label: 'Юридическое бюро · деловая полиграфия',
+      step: 'Отрасль 05 / 06',
+      title: 'Юридические и консалтинговые бюро',
+      text: 'В экспертных услугах визуал должен говорить о точности и статусе без лишнего шума. Строгая типографика и деловые носители работают на репутацию с первой встречи.',
+      items: [
+        'Деловые бланки, доверенности, папки и конверты',
+        'Презентации кейсов и аналитические отчёты для клиентов',
+        'Визитки партнёров и единый стиль профилей в сети',
+        'Оформление сайта и материалов для выступлений'
+      ]
+    },
+    {
+      photo: 'brandbook-variant-1/carriers.webp',
+      alt: 'Пример брендбука для логистики и производства',
+      label: 'Логистика и производство · упаковка и транспорт',
+      step: 'Отрасль 06 / 06',
+      title: 'Логистика, сервис и локальное производство',
+      text: 'Для транспортных и производственных компаний брендбук делает бизнес заметным на улицах города и упрощает запуск рекламы в новых регионах.',
+      items: [
+        'Оклейка транспорта и брендирование складской зоны',
+        'Упаковочные коробки, скотч, накладные и стикеры',
+        'Форма водителей, курьеров и мастеров выездного сервиса',
+        'Готовые макеты для Авито, Яндекс Карт и сайта'
+      ]
+    }
+  ];
+
+  var indTabs = Array.prototype.slice.call(document.querySelectorAll('.ind-tab'));
+  var indPhoto = document.getElementById('indPhoto');
+  var indPhotoLabel = document.getElementById('indPhotoLabel');
+  var indPhotoStep = document.getElementById('indPhotoStep');
+  var indTitle = document.getElementById('indTitle');
+  var indText = document.getElementById('indText');
+  var indDeliv = document.getElementById('indDeliv');
+
+  function selectIndustry(idx){
+    var item = indData[idx] || indData[0];
+    indTabs.forEach(function(t, i){
+      var on = i === idx;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', String(on));
+    });
+    if(indPhoto){
+      indPhoto.src = item.photo;
+      indPhoto.alt = item.alt;
+    }
+    if(indPhotoLabel) indPhotoLabel.textContent = item.label;
+    if(indPhotoStep) indPhotoStep.textContent = item.step;
+    if(indTitle) indTitle.textContent = item.title;
+    if(indText) indText.textContent = item.text;
+    if(indDeliv){
+      indDeliv.innerHTML = item.items.map(function(txt){
+        return '<div class="ind-deliv">' + txt + '</div>';
+      }).join('');
+    }
+  }
+  indTabs.forEach(function(t){
+    t.addEventListener('click', function(){ selectIndustry(Number(t.getAttribute('data-ind') || 0)); });
+  });
+
+  var faqBtns = Array.prototype.slice.call(document.querySelectorAll('.faq-q'));
+  faqBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.faq-item');
+      var wasOpen = item.classList.contains('is-open');
+      document.querySelectorAll('.faq-item.is-open').forEach(function(openItem){
+        openItem.classList.remove('is-open');
+        var q = openItem.querySelector('.faq-q');
+        if(q) q.setAttribute('aria-expanded', 'false');
+      });
+      if(!wasOpen){
+        item.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

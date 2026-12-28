@@ -1,782 +1,1241 @@
-/* KLIQ · Лента — живая оранжевая лента вдоль секций главной.
-   Путь строится сам по секциям страницы: в каждой секции лента идёт по свободному полю сбоку,
-   на стыке секций переходит на другую сторону (на телефоне — петлёй по левому полю), в подвале
-   завязывается узлом и превращается в курсор KLIQ, который кликает по ссылке.
-   Фразы на ленте берутся из атрибута секции data-lenta="Фраза | Фраза" и пишутся вдоль ленты целыми словами:
-   на горизонталях слева направо, на вертикалях сверху вниз, на изгибах по дуге.
-
-   Подключение:
-     <link rel="stylesheet" href="kliq-lenta.css">          на месте snake.css
-     <script src="kliq-lenta.js"></script>                  в конце body вместо snake.js
-   Необязательные атрибуты тега script:
-     data-sections — какие элементы считать секциями (по умолчанию "body > section, body > footer");
-     data-header   — фиксированная шапка, под ней лента не рисуется (по умолчанию ".hdr, body > header").
-   Ссылка для клика в подвале — элемент с data-lenta-click (иначе ссылка «Бесплатный разбор» в подвале).
-   Секция с data-lenta="off" пропускается. После перестройки страницы скриптом: KliqLenta.rebuild(). */
-(function(){
+/* KLIQ · Лента V17 — мягкие органичные углы (R=2.45*hw), бритвенно-чёткий текст без мыла и обрезки букв, строго C0-непрерывная синхронизация target(scrollY) без скачков, 3D-петелька в финале.
+   База V16 — ОДНА цельная живая 3D-лента-змейка с объёмной сатиновой текстурой,
+   кристально чётким текстом, сохранённой на 100% жёсткой синхронизацией V15 со sticky-блоками
+   и восстановленной фирменной финальной 3D-петелькой + крючком + курсором KLIQ, кликающим по «Бесплатному разбору». */
+(function () {
   'use strict';
-  var SCRIPT = document.currentScript || {getAttribute: function(){ return null; }};
+
+  var SCRIPT = document.currentScript || { getAttribute: function () { return null; } };
   var SEL = SCRIPT.getAttribute('data-sections') || 'body > section, body > footer';
   var HSEL = SCRIPT.getAttribute('data-header') || '.hdr, body > header';
   var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   var reduce = !!(mq && mq.matches);
 
-  var STEP = 4, HW = 0.6, LINE = 0.62, HSSTEP = 8;
-  var PAPER = '#F6F2EC', ORANGE = '#FF5B02', EDGE = 'rgba(150,42,0,.5)', SHADOW = '100,32,0';
-  var LIGHT = [-0.45, -0.89];
+  var STEP = 3;
   var CURSOR = new Path2D('M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z');
 
   document.body.classList.add('kl-lenta');
-  function mk(cls){ var c = document.createElement('canvas'); c.className = 'kl-lenta-cv ' + cls; c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c); return c; }
-  var cvB = mk('kl-lenta-back'), cvF = mk('kl-lenta-front');
-  var gB = cvB.getContext('2d'), gF = cvF.getContext('2d');
 
-  var X, Y, YM, NX, NY, ANG, KAP, HZ, W, ROOM, ROOMC, CI, ENV, K0, LY, SEC;
-  var N = 0, TOTAL = 0, hw = 24, narrow = false, fs = 17, dpr = 1, VW = 0, VH = 0, HDR = 0, maxS = 0, yFront = Infinity;
-  var HS = null, HS0 = 0, KW = 0.02;
-  var head = 0, vel = 0, wob = 0, wobV = 0, last = 0, raf = 0, ready = false;
-  var amp = 0, ampV = 0, phase = 0, vs = 0, lastY = scrollY;
-  var cross = [], lift = null, CUR = null, link = null, clickT = 0, cursorK = 0;
-  var slots = [], atlas = {}, secs = [];
+  // Remove any leftover canvases from older versions
+  var oldCvs = document.querySelectorAll('.kl-lenta-cv, .sl-cv');
+  for (var oi = 0; oi < oldCvs.length; oi++) oldCvs[oi].remove();
 
-  function smooth(e){ e = Math.max(0, Math.min(1, e)); return e*e*(3-2*e); }
-  function abs(el){ var r = el.getBoundingClientRect(); return {l: r.left + scrollX, t: r.top + scrollY, r: r.right + scrollX, b: r.bottom + scrollY}; }
-  function visible(el){ return !el.hidden && el.getAttribute('data-lenta') !== 'off' && el.getBoundingClientRect().height > 0 && getComputedStyle(el).display !== 'none'; }
+  var cv = document.createElement('canvas');
+  cv.className = 'kl-lenta-cv kl-lenta-front';
+  cv.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(cv);
+  var ctx = cv.getContext('2d');
 
-  // Рамка содержимого секции в координатах страницы. У «липкой» сцены низ берём там, где она окажется в конце прокрутки.
-  function content(sec){
-    var w = sec.querySelector(':scope > [data-lenta-content]') || sec.querySelector(':scope > .wrap') || sec.querySelector('.hero-in') || sec;
-    var kids = [].slice.call(w.children).filter(function(k){ return k.getBoundingClientRect().height > 0 && getComputedStyle(k).position !== 'absolute' && getComputedStyle(k).position !== 'fixed'; });
-    var s = abs(sec), top = Infinity, bot = -Infinity, l = Infinity, r = -Infinity;
-    kids.forEach(function(k){ var a = abs(k); top = Math.min(top, a.t); bot = Math.max(bot, a.b); l = Math.min(l, a.l); r = Math.max(r, a.r); });
-    if(!kids.length){ top = s.t; bot = s.b; l = s.l; r = s.r; }
-    if(getComputedStyle(w).position === 'sticky'){ var wa = abs(w); bot = s.b - (wa.b - bot); }
-    return {t: top, b: bot, l: l, r: r, sec: s};
+  // Build subtle 3D satin micro-weave texture pattern once
+  var satinPattern = null;
+  (function buildSatinTexture() {
+    var tc = document.createElement('canvas');
+    tc.width = 48;
+    tc.height = 48;
+    var tctx = tc.getContext('2d');
+    tctx.clearRect(0, 0, 48, 48);
+    tctx.strokeStyle = 'rgba(255, 245, 230, 0.055)';
+    tctx.lineWidth = 1;
+    for (var d = -48; d < 96; d += 6) {
+      tctx.beginPath();
+      tctx.moveTo(d, 0);
+      tctx.lineTo(d + 48, 48);
+      tctx.stroke();
+    }
+    tctx.strokeStyle = 'rgba(130, 28, 0, 0.04)';
+    for (var d2 = -45; d2 < 96; d2 += 6) {
+      tctx.beginPath();
+      tctx.moveTo(d2, 0);
+      tctx.lineTo(d2 + 48, 48);
+      tctx.stroke();
+    }
+    satinPattern = ctx.createPattern(tc, 'repeat');
+  })();
+
+  var VW = 0, VH = 0, HDR = 0, dpr = 1, hw = 26, fs = 18, R = 43;
+  var secs = [];
+  var head = 0, targetHead = 0, headInit = false;
+  var marquee = 0, shimmerT = 0, lastTs = 0, raf = 0;
+  var phraseCache = {};
+  var clickLink = null, clickT = 0, cursorK = 0;
+
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function smooth(e) { e = clamp(e, 0, 1); return e * e * (3 - 2 * e); }
+
+  function isVisible(el) {
+    if (!el || el.hidden || el.getAttribute('data-lenta') === 'off') return false;
+    var cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+    return el.getBoundingClientRect().height > 20;
   }
 
-  function textRects(el){
-    var out = [], r = document.createRange(), tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
-    while((n = tw.nextNode())){
-      if(!n.nodeValue.trim()) continue;
-      r.selectNodeContents(n);
-      [].forEach.call(r.getClientRects(), function(b){
-        if(b.width > 0) out.push({l: b.left + scrollX, t: b.top + scrollY, r: b.right + scrollX, b: b.bottom + scrollY});
+  function findStage(el) {
+    if (el.id === 'problems') return el.querySelector(':scope > .pstage') || el;
+    if (el.classList.contains('hero') || el.tagName === 'FOOTER') return el;
+    return el.querySelector(':scope > .wrap') || el;
+  }
+
+  function textRectsIn(root) {
+    var out = [];
+    if (!root) return out;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    var n;
+    while ((n = w.nextNode())) {
+      if (!n.nodeValue || !n.nodeValue.trim()) continue;
+      var range = document.createRange();
+      range.selectNodeContents(n);
+      var rs = range.getClientRects();
+      for (var i = 0; i < rs.length; i++) {
+        var r = rs[i];
+        if (r.width > 0.5 && r.height > 0.5) out.push(r);
+      }
+    }
+    return out;
+  }
+
+  function collectSections() {
+    var nodes = document.querySelectorAll(SEL);
+    secs = [];
+    clickLink = null;
+    var contentIdx = 0;
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (!isVisible(el)) continue;
+      var isHero = el.classList.contains('hero');
+      var isFoot = el.tagName === 'FOOTER';
+      var raw = (el.getAttribute('data-lenta') || '').split('|').map(function (s) { return s.trim(); }).filter(Boolean);
+      if (!raw.length) raw = ['KLIQ · маркетинг под ключ', 'Живые заявки для вашего бизнеса'];
+      var text = raw.join('   ·   ') + '   ·   ';
+      var side = isHero ? 0 : ((contentIdx % 2 === 0) ? 1 : 0);
+      if (!isHero) contentIdx++;
+      if (isFoot) {
+        clickLink = el.querySelector('[data-lenta-click]') ||
+          [].filter.call(el.querySelectorAll('a'), function (a) { return /бесплатный разбор/i.test(a.textContent); })[0] || null;
+      }
+      secs.push({
+        el: el,
+        stage: findStage(el),
+        isHero: isHero,
+        isFoot: isFoot,
+        side: side,
+        phrases: raw,
+        text: text
       });
     }
-    return out;
+    phraseCache = {};
   }
 
-  function phrasesOf(el){
-    var a = el && el.getAttribute('data-lenta');
-    var list = (a || '').split('|').map(function(s){ return s.trim().toUpperCase(); }).filter(Boolean);
-    return list.length ? list : ['KLIQ'];
+  function measureMetrics() {
+    VW = document.documentElement.clientWidth;
+    VH = window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    var hdrEl = document.querySelector(HSEL);
+    HDR = hdrEl ? Math.max(0, Math.round(hdrEl.getBoundingClientRect().bottom)) : 0;
+
+    if (VW >= 1360) {
+      hw = 26; // Native 52px thickness
+    } else if (VW >= 980) {
+      hw = 24; // 48px on 1280px laptops
+    } else {
+      hw = 10; // Compact mobile
+    }
+    fs = VW >= 980 ? Math.round(hw * 0.70) : 11;
+    R = Math.round(hw * 2.45);
+    phraseCache = {};
+
+    cv.width = Math.round(VW * dpr);
+    cv.height = Math.round(VH * dpr);
+    cv.style.width = VW + 'px';
+    cv.style.height = VH + 'px';
   }
 
-  // Скругление углов ломаной дугами окружности: кривизна на изгибе постоянная, буквы идут по дуге ровно.
-  function rounded(P, R){
-    var out = [P[0]];
-    for(var i = 1; i < P.length - 1; i++){
-      var a = P[i-1], b = P[i], c = P[i+1];
-      var d1 = Math.hypot(b.x-a.x, b.y-a.y), d2 = Math.hypot(c.x-b.x, c.y-b.y);
-      if(d1 < 1 || d2 < 1){ out.push(b); continue; }
-      var u1x = (b.x-a.x)/d1, u1y = (b.y-a.y)/d1, u2x = (c.x-b.x)/d2, u2y = (c.y-b.y)/d2;
-      var cr = u1x*u2y - u1y*u2x, dt = u1x*u2x + u1y*u2y, phi = Math.atan2(Math.abs(cr), dt);
-      var r = b.r != null ? b.r : R;
-      if(phi < 0.01 || r < 1){ out.push(b); continue; }
-      var t = Math.min(r*Math.tan(phi/2), d1/2, d2/2);
-      r = t/Math.tan(phi/2);
-      var p1 = {x: b.x - u1x*t, y: b.y - u1y*t}, sg = cr > 0 ? 1 : -1;
-      var cx = p1.x - u1y*r*sg, cy = p1.y + u1x*r*sg, a0 = Math.atan2(p1.y - cy, p1.x - cx);
-      var k = Math.max(6, Math.ceil(r*phi/2.5));
-      out.push(p1);
-      for(var j = 1; j <= k; j++){ var an = a0 + sg*phi*j/k; out.push({x: cx + Math.cos(an)*r, y: cy + Math.sin(an)*r}); }
-      if(b.tag) out[out.length-1].tag = b.tag;
+  function getPhraseMetrics(secIdx) {
+    var key = String(secIdx) + '_' + fs;
+    var cached = phraseCache[key];
+    if (cached) return cached;
+
+    var secObj = secs[secIdx] || secs[1];
+    var txt = secObj ? secObj.text : 'KLIQ   ·   ';
+    ctx.font = '800 ' + fs + 'px Montserrat, Inter, sans-serif';
+    var fullW = Math.max(40, ctx.measureText(txt).width);
+    var offsets = new Array(txt.length + 1);
+    offsets[0] = 0;
+    for (var i = 1; i <= txt.length; i++) {
+      offsets[i] = ctx.measureText(txt.slice(0, i)).width;
     }
-    out.push(P[P.length-1]);
-    return out;
+    cached = { txt: txt, width: fullW, offsets: offsets };
+    phraseCache[key] = cached;
+    return cached;
   }
 
-  function resample(D){
-    var acc = [0], tags = {};
-    for(var i = 1; i < D.length; i++) acc.push(acc[i-1] + Math.hypot(D[i].x-D[i-1].x, D[i].y-D[i-1].y));
-    for(i = 0; i < D.length; i++) if(D[i].tag) tags[D[i].tag] = Math.round(acc[i]/STEP);
-    TOTAL = acc[acc.length-1];
-    N = Math.floor(TOTAL/STEP) + 1;
-    var F = function(){ return new Float32Array(N); };
-    X = F(); Y = F(); YM = F(); NX = F(); NY = F(); ANG = F(); KAP = F(); HZ = F(); W = F(); ROOM = F(); ROOMC = F(); ENV = F();
-    CI = new Int16Array(N); LY = new Uint8Array(N); SEC = new Int16Array(N); K0 = new Float64Array(N);
-    var j = 0;
-    for(var n = 0; n < N; n++){
-      var s = n*STEP;
-      while(j < D.length-2 && acc[j+1] < s) j++;
-      var seg = acc[j+1]-acc[j] || 1, t = Math.min(1, (s-acc[j])/seg);
-      X[n] = D[j].x + (D[j+1].x-D[j].x)*t; Y[n] = D[j].y + (D[j+1].y-D[j].y)*t;
-      YM[n] = n ? Math.max(YM[n-1], Y[n]) : Y[n];
+  function mapSeam(rawY, Y_TOP, Y_BOT, SH) {
+    if (rawY >= HDR && rawY <= VH) {
+      return Y_TOP + ((rawY - HDR) / SH) * (Y_BOT - Y_TOP);
     }
-    for(n = 0; n < N; n++){
-      var a = Math.max(0, n-1), b = Math.min(N-1, n+1), tx = X[b]-X[a], ty = Y[b]-Y[a], l = Math.hypot(tx, ty) || 1;
-      NX[n] = -ty/l; NY[n] = tx/l; ANG[n] = Math.atan2(ty, tx);
+    if (rawY < HDR) {
+      return Y_TOP + (rawY - HDR);
     }
-    for(n = 0; n < N; n++){
-      var p = Math.max(0, n-1), q = Math.min(N-1, n+1), da = ANG[q] - ANG[p];
-      while(da > Math.PI) da -= 2*Math.PI; while(da < -Math.PI) da += 2*Math.PI;
-      KAP[n] = q > p ? da/((q - p)*STEP) : 0;
-    }
-    return tags;
+    return Y_BOT + (rawY - VH);
   }
 
-  function boxBlur(a, w){
-    var n = a.length, out = new Float64Array(n), sum = 0, cnt = 0;
-    for(var i = -w; i < n; i++){
-      var add = i + w; if(add < n){ sum += a[add]; cnt++; }
-      var rem = i - w - 1; if(rem >= 0){ sum -= a[rem]; cnt--; }
-      if(i >= 0) out[i] = sum/cnt;
-    }
-    return out;
-  }
+  // Compute exact viewport-space geometry for the signature final knot + hook + KLIQ cursor
+  function computeFootInfo(footEl, linkEl, seamTopY) {
+    if (!footEl || !linkEl) return null;
+    var lr = textRectsIn(linkEl);
+    if (!lr.length) return null;
+    var L = lr.reduce(function (u, r) {
+      return {
+        l: Math.min(u.l, r.left),
+        t: Math.min(u.t, r.top),
+        r: Math.max(u.r, r.right),
+        b: Math.max(u.b, r.bottom)
+      };
+    }, { l: Infinity, t: Infinity, r: -Infinity, b: -Infinity });
 
-  // Самый большой радиус изгиба у края поля, при котором лента не заходит на содержимое секции:
-  // изгиб должен закончиться в свободном зазоре между секциями (depth — сколько он занимает по высоте).
-  function bendFit(room, avail, R0){
-    var best = hw*1.1;
-    for(var r = R0; r >= hw*1.1; r -= 2){
-      var sn = Math.max(0, 1 - room/r), depth = r*(1 - Math.sqrt(1 - sn*sn));
-      if(depth <= avail){ best = r; break; }
-    }
-    return {r: best, depth: best*(1 - Math.sqrt(1 - Math.pow(Math.max(0, 1 - room/best), 2)))};
-  }
-
-  // подвал: где кликнуть по ссылке и по какому свободному коридору туда спуститься
-  function footInfo(ft, ln){
-    var fa = abs(ft), fc = content(ft), lr = textRects(ln);
-    if(!lr.length) return null;
-    var L = lr.reduce(function(u, r){ return {l: Math.min(u.l, r.l), t: Math.min(u.t, r.t), r: Math.max(u.r, r.r), b: Math.max(u.b, r.b)}; });
-    // колонка ссылки — предок, справа от которого стоит соседняя колонка
-    var col = null, next = null;
-    for(var el = ln; el && el !== ft; el = el.parentElement){
+    // Find the footer column containing linkEl and the next column to its right
+    var col = null, nextCol = null;
+    for (var el = linkEl; el && el !== footEl; el = el.parentElement) {
       var nx = el.nextElementSibling;
-      if(nx && nx.getBoundingClientRect().width > 0 && abs(nx).l > L.r - 1 && abs(nx).t < L.b){ col = el; next = nx; break; }
+      if (nx && nx.getBoundingClientRect().width > 0) {
+        var nxr = nx.getBoundingClientRect();
+        if (nxr.left > L.r - 1 && nxr.top < L.b) {
+          col = el;
+          nextCol = nx;
+          break;
+        }
+      }
     }
+
     var colR = L.r;
-    if(col) textRects(col).forEach(function(r){ colR = Math.max(colR, r.r); });
-    var chL = colR + 6, chR = next && abs(next).t < L.b ? abs(next).l - 6 : VW - 3;
-    var hwE = Math.max(3, Math.min(hw*0.4, (chR - chL)/2 - 2));
-    var cx = narrow ? VW - 8 : (chL + chR)/2;
-    var floor = fa.b - 20;
-    textRects(ft).forEach(function(r){ if(r.t > L.b + 2 && r.r > L.l - 10 && r.l < cx + 40) floor = Math.min(floor, r.t - 6); });
-    var s = narrow ? 1.05 : Math.max(1.5, Math.min(2.1, hw*0.095));
-    var below = floor - L.b > 19.3*s + (narrow ? 26 : 50);
-    var T = below ? {x: L.r - Math.max(10, Math.min(64, (L.r - L.l)*0.4)), y: L.b + 2} : {x: L.r + 2, y: L.t + (L.b - L.t)*0.3};
-    var E = {x: T.x + 9.25*s, y: T.y + 19.3*s};
-    return {fa: fa, fc: fc, L: L, cx: cx, hwE: hwE, floor: floor, s: s, T: T, E: E};
-  }
-
-  // петля «узлом»: удлинённая циклоида на вертикали x = cx, отходит влево и пересекает сама себя
-  function knot(P, cx, yTop, b){
-    var a = b*0.5, yK = yTop + Math.PI*a;
-    for(var j = 0; j <= 48; j++){
-      var ph = -Math.PI + 2*Math.PI*j/48;
-      var p = {x: cx - b*(1 + Math.cos(ph)), y: yK + a*ph - b*Math.sin(ph), r: 0};
-      if(j === 0) p.tag = 'k0'; if(j === 24) p.tag = 'k1'; if(j === 48) p.tag = 'k2';
-      P.push(p);
+    if (col) {
+      var cr = textRectsIn(col);
+      for (var i = 0; i < cr.length; i++) colR = Math.max(colR, cr[i].right);
     }
-  }
+    var chL = colR + 5;
+    var chR = nextCol ? nextCol.getBoundingClientRect().left - 5 : VW - 12;
+    if (chR - chL < 14) return null;
 
-  // крючок к курсору: вниз под ссылку, разворот и вверх-влево по оси курсора, как стрелка в логотипе
-  function hook(P, fi){
-    var yLow = Math.min(fi.floor - fi.hwE - 2, fi.E.y + (narrow ? 14 : 60));
-    var t = Math.max(4, (yLow - fi.E.y)/0.9017), bx = fi.E.x + 0.4323*t, room = Math.max(4, fi.cx - bx);
-    P.push({x: fi.cx, y: yLow, r: Math.min(narrow ? 8 : 26, room/2)});
-    P.push({x: bx, y: yLow, r: Math.min(narrow ? 8 : 22, room/2, t/2)});
-    P.push({x: fi.E.x, y: fi.E.y, tag: 'end'});
-  }
+    var cx = (chL + chR) / 2;
+    var hwE = clamp((chR - chL) / 2 - 2.2, 5.5, hw * 0.40);
 
-  function build(){
-    VW = document.documentElement.clientWidth; VH = window.innerHeight;
-    dpr = Math.min(2, window.devicePixelRatio || 1);
-    [cvB, cvF].forEach(function(c){ c.width = Math.round(VW*dpr); c.height = Math.round(VH*dpr); c.style.width = VW + 'px'; c.style.height = VH + 'px'; });
-    narrow = VW < 1024;
-    maxS = document.documentElement.scrollHeight - VH;
-    var hd = document.querySelector(HSEL); HDR = hd ? Math.max(0, hd.getBoundingClientRect().bottom) : 0;
-    var all = [].slice.call(document.querySelectorAll(SEL)).filter(visible);
-    var ft = all.length && (all[all.length-1].tagName === 'FOOTER' || all[all.length-1].hasAttribute('data-lenta-final')) ? all.pop() : null;
-    var list = all;
-    ready = false;
-    if(list.length < 2) return;
-    link = ft ? (ft.querySelector('[data-lenta-click]') || [].filter.call(ft.querySelectorAll('a'), function(a){ return /бесплатный разбор/i.test(a.textContent); })[0] || null) : null;
-    var C = list.map(content);
-    secs = list.map(function(s, i){ return {t: C[i].sec.t, b: C[i].sec.b, ph: phrasesOf(s), k: 0}; });
-    if(ft){ var fa0 = abs(ft); secs.push({t: fa0.t, b: fa0.b, ph: phrasesOf(ft), k: 0}); }
-    var lastI = list.length - 1, g = narrow ? 4 : 6, R0 = narrow ? 22 : 64;
-    var P = [], side = [], xs, roomS;
-    cross = []; CUR = null; yFront = Infinity;
-    var fi = null;
-
-    if(narrow){
-      // на телефоне справа поле съедают тени карточек, поэтому вертикали идут по левому полю, а на стыках лента делает петлю
-      var mLn = Infinity;
-      for(var i = 1; i < list.length; i++) mLn = Math.min(mLn, C[i].l);
-      if(!isFinite(mLn)) mLn = 16;
-      hw = Math.max(5, Math.min(7.5, mLn/2 - 1));
-      xs = [mLn/2, VW - mLn/2];
-      roomS = [Math.max(0, mLn/2 - hw - 1.5), 0];
-      for(i = 0; i < list.length; i++) side.push(0);
-    } else {
-      // стороны чередуются; выбираем чередование, при котором поле у ленты шире (офис занимает правый край)
-      var bestP = 0, bestM = -1;
-      for(var p = 0; p < 2; p++){
-        var mm = Infinity;
-        for(i = 1; i < list.length; i++) mm = Math.min(mm, (i + p) % 2 ? VW - C[i].r : C[i].l);
-        if(mm > bestM){ bestM = mm; bestP = p; }
+    // Top of footer columns (keep the knot cleanly above ALL columns with 0px overlap)
+    var cols = footEl.querySelectorAll('.g > div');
+    var colTop = L.t - 60;
+    if (cols.length) {
+      colTop = Infinity;
+      for (var ci = 0; ci < cols.length; ci++) {
+        colTop = Math.min(colTop, cols[ci].getBoundingClientRect().top);
       }
-      var mL = Infinity, mR = Infinity;
-      for(i = 0; i < list.length; i++){ side.push((i + bestP) % 2); if(i){ if(side[i]) mR = Math.min(mR, VW - C[i].r); else mL = Math.min(mL, C[i].l); } }
-      if(!isFinite(mL)) mL = mR; if(!isFinite(mR)) mR = mL;
-      hw = Math.max(12, Math.min(26, Math.min(mL, mR)/2 - g - 4));
-      xs = [mL/2, VW - mR/2];
-      roomS = [Math.max(0, mL/2 - hw - g), Math.max(0, mR/2 - hw - g)];
     }
-    fs = narrow ? Math.round(hw*1.42*2)/2 : Math.round(hw*0.72);
-    // если что-то из секции (рамка, подсказка, декор) заходит в полосу ленты, на вертикали рядом с ней текста нет
-    list.forEach(function(sec, i){
-      var x0 = xs[side[i]] - hw + 1, x1 = xs[side[i]] + hw - 1;
-      secs[i].busy = [].some.call(sec.querySelectorAll('*'), function(e){
-        var r = e.getBoundingClientRect();
-        return r.width > 0 && r.height > 0 && r.width < VW*0.9 && r.right > x0 && r.left < x1;
+
+    // Bottom floor above copyright bar .bt
+    var fa = footEl.getBoundingClientRect();
+    var bt = footEl.querySelector('.bt');
+    var floor = bt ? bt.getBoundingClientRect().top - 10 : fa.bottom - 24;
+
+    var s = clamp(hw * 0.082, 1.55, 2.1);
+    var T = {
+      x: L.r - clamp((L.r - L.l) * 0.38, 12, 64),
+      y: L.b + 2
+    };
+    var E = {
+      x: T.x + 9.25 * s,
+      y: T.y + 19.3 * s
+    };
+
+    var cornerR = Math.min(R, 48);
+    var yTop = seamTopY + Math.max(44, cornerR + 8);
+    var availH = colTop - 16 - hwE - yTop;
+    var kb = clamp(availH / Math.PI, 15, 34);
+
+    // If footer is still mostly below viewport, ensure knot sits neatly above colTop
+    var yLow = Math.min(floor - hwE - 4, E.y + 56);
+    if (yLow < E.y + 18) yLow = E.y + 18;
+
+    var tHook = Math.max(8, (yLow - E.y) / 0.9017);
+    var bx = E.x + 0.4323 * tHook;
+    var wT = Math.min(hwE, 1.85 * s);
+
+    return {
+      L: L,
+      cx: cx,
+      hwE: hwE,
+      wT: wT,
+      colTop: colTop,
+      floor: floor,
+      s: s,
+      T: T,
+      E: E,
+      cornerR: cornerR,
+      yTop: yTop,
+      kb: kb,
+      yLow: yLow,
+      bx: bx,
+      tHook: tHook
+    };
+  }
+
+  function buildLivePath() {
+    var M = secs.length;
+    if (M < 2 || VW < 980) return null;
+
+    var SH = Math.max(240, VH - HDR);
+    var Y_TOP = HDR + hw + 2;
+    var Y_BOT = VH - hw - 2;
+    var xL = hw + 3;
+    var xR = VW - hw - 3;
+
+    var secR = new Array(M);
+    var stgR = new Array(M);
+    for (var i = 0; i < M; i++) {
+      secR[i] = secs[i].el.getBoundingClientRect();
+      stgR[i] = secs[i].stage.getBoundingClientRect();
+    }
+
+    var seamY = new Array(M + 1);
+    for (var i = 1; i < M; i++) {
+      var prevB = stgR[i - 1].bottom;
+      var curT = stgR[i].top;
+      var rawY;
+      if (curT <= HDR + 0.5) {
+        rawY = curT;
+      } else if (prevB >= VH - 0.5) {
+        rawY = prevB;
+      } else {
+        rawY = curT;
+      }
+      seamY[i] = mapSeam(rawY, Y_TOP, Y_BOT, SH);
+    }
+    seamY[M] = mapSeam(stgR[M - 1].bottom, Y_TOP, Y_BOT, SH);
+
+    for (var i = 2; i <= M; i++) {
+      if (seamY[i] < seamY[i - 1] + 4) seamY[i] = seamY[i - 1] + 4;
+    }
+
+    var lastIsFoot = secs[M - 1].isFoot;
+    var fi = lastIsFoot ? computeFootInfo(secs[M - 1].el, clickLink, seamY[M - 1]) : null;
+
+    // Build main polyline for sections 1 .. M-2 (and either foot loop or fallback for M-1)
+    var verts = [];
+    var segSec = [];
+    var segKind = [];
+
+    var startX = secs[1].side === 1 ? xL : xR;
+    verts.push({ x: startX, y: seamY[1] });
+
+    var loopEnd = fi ? (M - 1) : M;
+    for (var i = 1; i < loopEnd; i++) {
+      var sx = secs[i].side === 1 ? xR : xL;
+      verts.push({ x: sx, y: seamY[i] });
+      segSec.push(i);
+      segKind.push('H');
+
+      verts.push({ x: sx, y: seamY[i + 1] });
+      segSec.push(i);
+      segKind.push('V');
+    }
+
+    if (fi) {
+      // Top horizontal of footer goes to x = fi.cx, then turns down to fi.yTop!
+      verts.push({ x: fi.cx, y: seamY[M - 1] });
+      segSec.push(M - 1);
+      segKind.push('H');
+
+      verts.push({ x: fi.cx, y: fi.yTop });
+      segSec.push(M - 1);
+      segKind.push('V_KNOT_IN');
+    } else {
+      var lastSide = secs[M - 1].side;
+      var endX = lastSide === 1 ? xL : xR;
+      verts.push({ x: endX, y: seamY[M] });
+      segSec.push(M - 1);
+      segKind.push('H');
+    }
+
+    var px = [], py = [], ps = [], pnx = [], pny = [], pang = [], pw = [];
+    var segments = [];
+    var mHStart = new Array(M + 1);
+    var mHEnd = new Array(M + 1);
+    var mVEnd = new Array(M + 1);
+
+    var totalLen = 0;
+    function pushPt(x, y, ang, w) {
+      if (px.length > 0) {
+        var dx = x - px[px.length - 1];
+        var dy = y - py[py.length - 1];
+        var d = Math.hypot(dx, dy);
+        if (d < 0.2) return;
+        totalLen += d;
+      }
+      px.push(x);
+      py.push(y);
+      ps.push(totalLen);
+      pang.push(ang);
+      pnx.push(-Math.sin(ang));
+      pny.push(Math.cos(ang));
+      pw.push(w !== undefined ? w : hw);
+    }
+
+    function sampleLine(x0, y0, x1, y1, secIdx, kind, w) {
+      var dx = x1 - x0, dy = y1 - y0;
+      var len = Math.hypot(dx, dy);
+      if (len < 0.5) return;
+      var ang = Math.atan2(dy, dx);
+      var s0 = totalLen;
+      var steps = Math.max(1, Math.ceil(len / STEP));
+      for (var k = 0; k <= steps; k++) {
+        var t = k / steps;
+        pushPt(x0 + dx * t, y0 + dy * t, ang, w);
+      }
+      var s1 = totalLen;
+      segments.push({
+        type: 'line',
+        x0: x0, y0: y0, x1: x1, y1: y1,
+        s0: s0, s1: s1, len: s1 - s0,
+        ang: ang,
+        rtl: Math.cos(ang) < -0.55,
+        secIdx: secIdx,
+        kind: kind
       });
-    });
+    }
 
-    var addCross = function(j, yMin){
-      var a = C[j], b = C[j+1] || (ft ? content(ft) : null);
-      var lo = a.b, hi = b ? b.t : a.sec.b + 80, y = (lo + hi)/2;
-      if(yMin && y < yMin) y = Math.min(yMin, hi - hw - g - 20);
-      var c = {y: y, lo: lo, hi: hi, room: 0};
-      cross.push(c);
-      return c;
-    };
-    // в конце прокрутки переход в подвал не должен уходить под шапку
-    var yFoot = maxS + HDR + hw + 14;
+    function computeCorner(pPrev, pCur, pNext, rad) {
+      var ux = pPrev.x - pCur.x, uy = pPrev.y - pCur.y;
+      var uLen = Math.hypot(ux, uy);
+      var vx = pNext.x - pCur.x, vy = pNext.y - pCur.y;
+      var vLen = Math.hypot(vx, vy);
+      if (uLen < 1 || vLen < 1) return { ax: pCur.x, ay: pCur.y, bx: pCur.x, by: pCur.y, r: 0, da: 0 };
+      ux /= uLen; uy /= uLen;
+      vx /= vLen; vy /= vLen;
 
-    for(var j = 0; j < lastI; j++){
-      var c = addCross(j);
-      if(narrow){
-        var top = c.lo + hw + g, bot = c.hi - hw - g, dS = Math.max(hw*2.6, Math.min(30, (bot - top)*0.4));
-        var rB = Math.max(hw*1.15, Math.min(R0, (bot - top - dS)/2));
-        var y1 = (top + bot)/2 - dS/2, y2 = y1 + dS, xU = VW - 3 - hw - dS/2;
-        if(j === 0) P.push({x: -40, y: y1}); else P.push({x: xs[0], y: y1, r: rB});
-        P.push({x: xU, y: y1, r: dS/2});
-        P.push({x: xU, y: y2, r: dS/2});
-        P.push({x: xs[0], y: y2, r: rB});
-        c.y = (y1 + y2)/2; c.room = Math.max(0, Math.min(6, (bot - top - dS)/2 - rB));
-      } else {
-        var from = side[j], to = side[j+1];
-        var f1 = bendFit(roomS[from], c.y - c.lo - hw - g, R0), f2 = bendFit(roomS[to], c.hi - c.y - hw - g, R0);
-        if(j === 0) P.push({x: to ? -40 : VW + 40, y: c.y});
-        else P.push({x: xs[from], y: c.y, r: f1.r});
-        P.push({x: xs[to], y: c.y, r: f2.r});
-        c.room = Math.max(0, Math.min(36, c.y - c.lo - hw - g - f1.depth, c.hi - c.y - hw - g - f2.depth));
+      var r = Math.min(rad, uLen * 0.45, vLen * 0.45);
+      var ax = pCur.x + ux * r, ay = pCur.y + uy * r;
+      var bx = pCur.x + vx * r, by = pCur.y + vy * r;
+      var cx = ax + vx * r, cy = ay + vy * r;
+      var a0 = Math.atan2(ay - cy, ax - cx);
+      var a1 = Math.atan2(by - cy, bx - cx);
+      var da = a1 - a0;
+      while (da > Math.PI) da -= Math.PI * 2;
+      while (da < -Math.PI) da += Math.PI * 2;
+
+      return { ax: ax, ay: ay, bx: bx, by: by, cx: cx, cy: cy, r: r, a0: a0, da: da };
+    }
+
+    var corners = new Array(verts.length);
+    for (var vi = 1; vi < verts.length - 1; vi++) {
+      var rad = (fi && vi === verts.length - 2) ? fi.cornerR : R;
+      corners[vi] = computeCorner(verts[vi - 1], verts[vi], verts[vi + 1], rad);
+    }
+
+    for (var si = 0; si < verts.length - 1; si++) {
+      var sSec = segSec[si];
+      var sKind = segKind[si];
+      var startPt = si === 0 ? verts[0] : { x: corners[si].bx, y: corners[si].by };
+      var endPt = (si === verts.length - 2) ? verts[si + 1] : { x: corners[si + 1].ax, y: corners[si + 1].ay };
+
+      if (sKind === 'H') {
+        if (si === 0) mHStart[1] = 0;
+        else if (sSec < M) mHStart[sSec] = totalLen;
       }
-    }
-    if(link) fi = footInfo(ft, link);
-    var sl = side[lastI], cF = addCross(lastI, yFoot);
-    var ftTop = ft ? abs(ft).t : Infinity;
-    if(narrow){
-      P.push({x: xs[0], y: cF.y, r: Math.max(hw*1.15, Math.min(R0, cF.y - cF.lo - hw - g))});
-      P.push({x: xs[1], y: cF.y, r: 14});
-    } else {
-      var fF = bendFit(roomS[sl], cF.y - cF.lo - hw - g, R0);
-      P.push({x: xs[sl], y: cF.y, r: fF.r});
-      cF.r = fF.r;
-    }
-    yFront = Math.min(cF.y - (cF.r || 22) - 4, ftTop - 8);
-    if(fi){
-      if(narrow){
-        knot(P, xs[1], fi.L.t - 10 - 4.5 - Math.PI*10, 10);
-      } else {
-        P.push({x: fi.cx, y: cF.y, r: Math.min(R0, 40)});
-        var yTop = cF.y + 48;
-        var kb = Math.max(10, Math.min(32, (fi.fc.t - 14 - fi.hwE - yTop)/Math.PI));
-        knot(P, fi.cx, yTop, kb);
-      }
-      hook(P, fi); CUR = fi;
-    } else P.push({x: narrow ? VW + 40 : xs[1 - sl], y: cF.y});
 
-    var tags = resample(rounded(P, R0));
-    for(var n = 0; n < N; n++){
-      var hz = smooth((Math.abs(NY[n]) - 0.55)/0.4);
-      HZ[n] = hz; W[n] = 1;
-      var best = 0, bd = Infinity;
-      for(var k = 0; k < cross.length; k++){ var d = Math.abs(Y[n] - cross[k].y); if(d < bd){ bd = d; best = k; } }
-      CI[n] = best; ROOMC[n] = cross[best].room;
-      ROOM[n] = narrow ? roomS[0] : roomS[X[n] < VW/2 ? 0 : 1];
-      ENV[n] = smooth(n*STEP/220);
-      LY[n] = YM[n] >= yFront ? 0 : 1;
-      var si = secs.length - 1;
-      for(k = 0; k < secs.length; k++) if(Y[n] < secs[k].b){ si = k; break; }
-      SEC[n] = si;
-    }
-    lift = null;
-    if(CUR && tags.k0 != null){
-      var iK0 = Math.min(N-1, tags.k0), iEnd = N - 1, iLow = tags.k2 || iK0, yl = -1;
-      for(n = tags.k2 || iK0; n < N; n++) if(Y[n] > yl){ yl = Y[n]; iLow = n; }
-      var iF = Math.max(0, iK0 - Math.round((narrow ? 120 : 260)/STEP));
-      var wE = CUR.hwE/hw, wT = Math.min(wE, 1.8*CUR.s/hw);
-      if(narrow) wE = Math.min(wE, 0.65);
-      for(n = iF; n < N; n++){
-        var tw;
-        if(n <= iK0) tw = 1 + (wE - 1)*smooth((n - iF)/Math.max(1, iK0 - iF));
-        else if(n <= iLow) tw = wE;
-        else tw = wE + (wT - wE)*smooth((n - iLow)/Math.max(1, iEnd - iLow));
-        W[n] = Math.min(W[n], tw);
-        ENV[n] *= 1 - smooth((n - iF + 30)/30);
-      }
-      for(n = 0; n < iF; n++) ENV[n] *= 1 - smooth((Y[n] - (Y[iF] - 260))/200);
-      if(tags.k1 != null && tags.k2 != null) lift = [tags.k1, tags.k2];
-    }
-    // ключ прокрутки: горизонтальные участки тоже занимают прокрутку, лента не перескакивает через стык рывком
-    var H = 0, Hn = new Float64Array(N);
-    K0[0] = Y[0];
-    for(n = 1; n < N; n++){ H += HW*Math.abs(X[n] - X[n-1]); Hn[n] = H; K0[n] = Math.max(K0[n-1], YM[n] + H); }
-    var yy0 = Math.floor(Y[0]) - 2 - VH, yy1 = Math.ceil(YM[N-1]) + VH, cnt = Math.ceil((yy1 - yy0)/HSSTEP) + 1;
-    var raw = new Float64Array(cnt), idx = 0;
-    for(var cc = 0; cc < cnt; cc++){
-      var yy = yy0 + cc*HSSTEP;
-      while(idx < N - 1 && YM[idx] < yy) idx++;
-      raw[cc] = Hn[idx];
-    }
-    var bw = Math.max(4, Math.round(VH*0.22/HSSTEP));
-    HS = boxBlur(boxBlur(raw, bw), bw); HS0 = yy0;
-    KW = 2*Math.PI/(narrow ? 200 : 360);
-    layoutText(tags);
-    ready = true;
-    if(reduce) head = TOTAL;
-    kick();
-  }
+      sampleLine(startPt.x, startPt.y, endPt.x, endPt.y, sSec, sKind, hw);
 
-  // ---------- надписи ----------
-  // Участки для текста: лента достаточно широкая и читается без переворота —
-  // по ходу ленты (вправо, вниз и изгибы между ними) или против хода (лента идёт влево).
-  function glyphImg(ch){
-    var key = ch + '|' + fs + '|' + dpr;
-    if(atlas[key]) return atlas[key];
-    var c = document.createElement('canvas'), x = c.getContext('2d');
-    x.font = '800 ' + fs + 'px Montserrat, sans-serif';
-    var w = Math.ceil(x.measureText(ch).width) + 4, h = Math.ceil(fs*1.5);
-    c.width = Math.ceil(w*dpr); c.height = Math.ceil(h*dpr);
-    x = c.getContext('2d'); x.scale(dpr, dpr);
-    x.font = '800 ' + fs + 'px Montserrat, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
-    x.fillStyle = 'rgba(150,40,0,.45)'; x.fillText(ch, w/2, h/2 + fs*0.05 + Math.max(0.6, fs*0.05));
-    x.fillStyle = PAPER; x.fillText(ch, w/2, h/2 + fs*0.05);
-    return (atlas[key] = {c: c, w: w, h: h});
-  }
-
-  function layoutText(tags){
-    slots = []; atlas = {};
-    var mc = document.createElement('canvas').getContext('2d');
-    mc.font = '800 ' + fs + 'px Montserrat, sans-serif';
-    var ls = fs*0.08, cache = {};
-    var cw = function(ch){ return cache[ch] != null ? cache[ch] : (cache[ch] = mc.measureText(ch).width + ls); };
-    var stop = CUR && tags.k0 != null ? tags.k0 - Math.round(hw*1.5/STEP) : N - 1;
-    var edge = narrow ? 6 : 16, hTop = fs*0.42, gapU = fs*2.2, pad = fs*0.6;
-    var cls = function(n){
-      if(n > stop || W[n] < 0.95 || X[n] < edge || X[n] > VW - edge) return 0;
-      if(HZ[n] < 0.5 && secs[SEC[n]].busy) return 0;
-      var d = ANG[n]*180/Math.PI;
-      if(d >= -20 && d <= 112) return 1;
-      if(d >= 158 || d <= -158) return 2;
-      return 0;
-    };
-    var cutY = maxS + HDR + 4;
-    var n = 0;
-    while(n < N){
-      var k = cls(n);
-      if(!k){ n++; continue; }
-      var a = n; while(n < N && cls(n) === k) n++;
-      var b = n - 1;
-      if((b - a)*STEP < fs*4) continue;
-      var len = b - a + 1, T = new Float32Array(len), acc = 0;
-      for(var i = 0; i < len; i++){
-        if(i) acc += STEP*Math.max(0.45, 1 - Math.abs(KAP[a + i])*hTop);
-        T[i] = acc;
-      }
-      var slot = {a: a, b: b, f: k === 2, T: T, len: acc, units: [], slack: 0, ph: (slots.length*0.37) % 1};
-      // целые фразы по теме секции; у ленты, идущей влево, текст раскладывается от конца, чтобы читался слева направо
-      var p = pad, end = acc - pad, rsv = Math.min(fs*3, (end - p)*0.15), prev = null;
-      while(true){
-        var tPos = p, sIdx = sAt(slot, slot.f ? acc - tPos : tPos), sec = secs[SEC[Math.round(sIdx/STEP)]];
-        var pick = null, pw = 0;
-        for(var o = 0; o < sec.ph.length; o++){
-          var str = sec.ph[(sec.k + o) % sec.ph.length], wd = 0;
-          for(var q = 0; q < str.length; q++) wd += cw(str[q]);
-          wd -= ls;
-          if(str !== prev && p + wd <= end - rsv){ pick = str; pw = wd; sec.k = (sec.k + o + 1) % sec.ph.length; break; }
+      if (si < verts.length - 2) {
+        var cn = corners[si + 1];
+        var arcLen = Math.abs(cn.da) * cn.r;
+        var aSteps = Math.max(36, Math.ceil(arcLen / 1.0));
+        var midStep = Math.floor(aSteps / 2);
+        var arcS0 = totalLen;
+        for (var ak = 1; ak <= aSteps; ak++) {
+          var t = ak / aSteps;
+          var a = cn.a0 + cn.da * t;
+          var ptX = cn.cx + Math.cos(a) * cn.r;
+          var ptY = cn.cy + Math.sin(a) * cn.r;
+          var tang = a + (cn.da >= 0 ? Math.PI / 2 : -Math.PI / 2);
+          pushPt(ptX, ptY, tang, hw);
+          if (ak === midStep) {
+            if (sKind === 'H') mHEnd[sSec] = totalLen;
+            else mVEnd[sSec] = totalLen;
+          }
         }
-        if(!pick) break;
-        var u = {off: p, w: pw, g: [], o: slot.units.length}, x0 = 0;
-        for(q = 0; q < pick.length; q++){ var gw = cw(pick[q]); if(pick[q] !== ' ') u.g.push({dx: x0 + (gw - ls)/2, ch: pick[q]}); x0 += gw; }
-        slot.units.push(u); prev = pick;
-        p += pw + gapU;
+        var arcS1 = totalLen;
+        segments.push({
+          type: 'arc',
+          cx: cn.cx, cy: cn.cy, r: cn.r,
+          a0: cn.a0, da: cn.da,
+          s0: arcS0, s1: arcS1, len: arcS1 - arcS0,
+          secIdx: sSec,
+          nextSecIdx: segSec[si + 1],
+          kind: sKind
+        });
+      } else if (!fi) {
+        mHEnd[M] = totalLen;
       }
-      if(!slot.units.length) continue;
-      var used = p - gapU - pad;
-      slot.slack = Math.max(0, acc - 2*pad - used);
-      // в конце прокрутки ни одно слово не должно уходить под шапку
-      var dEnd = drift(slot, maxS);
-      slot.units = slot.units.filter(function(u){
-        var y0 = Infinity, y1 = -Infinity;
-        [u.off, u.off + u.w].forEach(function(t){ var s = sAt(slot, slot.f ? acc - (t + dEnd) : t + dEnd), yy = Y[Math.min(N-1, Math.round(s/STEP))]; y0 = Math.min(y0, yy); y1 = Math.max(y1, yy); });
-        return !(y0 < cutY + fs && y1 > cutY - fs);
-      });
-      slot.units.forEach(function(u, i){ u.dot = i > 0 && slot.units[i-1].o === u.o - 1; });
-      if(slot.units.length) slots.push(slot);
     }
-  }
 
-  // позиция в пространстве текста → длина пути
-  function sAt(slot, t){
-    var T = slot.T, lo = 0, hi = T.length - 1;
-    if(t <= 0) return slot.a*STEP;
-    if(t >= T[hi]) return slot.b*STEP;
-    while(hi - lo > 1){ var m = (lo + hi) >> 1; if(T[m] <= t) lo = m; else hi = m; }
-    return (slot.a + lo + (t - T[lo])/((T[hi] - T[lo]) || 1))*STEP;
-  }
+    // Append signature final KNOT (петелька) + vertical channel + HOOK to KLIQ cursor!
+    var lift = null;
+    var textStopS = totalLen;
+    if (fi) {
+      var iK0 = px.length - 1;
+      var sK0 = totalLen;
+      var b = fi.kb, a = b * 0.5, yK = fi.yTop + Math.PI * a;
+      var knotSteps = 72;
+      var iK1 = iK0, iK2 = iK0;
 
-  // лёгкий бег текста вдоль ленты: при прокрутке фразы плавно смещаются в пределах свободного места участка
-  function drift(slot, sy){
-    var D = slot.slack;
-    if(D < 2) return D/2;
-    if(reduce) return D/2;
-    var p = (sy*0.09 + slot.ph*2*D) % (2*D);
-    return D - Math.abs(p - D);
-  }
-
-  // ---------- рисование ----------
-  function idxAtY(y){
-    var lo = 0, hi = N-1;
-    if(YM[hi] < y) return hi;
-    while(lo < hi){ var m = (lo+hi) >> 1; if(YM[m] < y) lo = m+1; else hi = m; }
-    return lo;
-  }
-  function idxAtK(k){
-    var lo = 0, hi = N-1;
-    if(K0[hi] < k) return hi;
-    while(lo < hi){ var m = (lo+hi) >> 1; if(K0[m] < k) lo = m+1; else hi = m; }
-    return lo;
-  }
-
-  function target(){
-    var y = scrollY + VH*LINE;
-    var c = Math.max(0, Math.min(HS.length - 1, (y + VH*0.1 - HS0)/HSSTEP)), c0 = Math.floor(c), c1 = Math.min(HS.length - 1, c0 + 1);
-    var hs = HS[c0] + (HS[c1] - HS[c0])*(c - c0);
-    if(y + hs <= K0[0]) return 0;
-    var t = idxAtK(y + hs)*STEP;
-    // у самого низа страницы лента дотягивается до конца
-    var eb = smooth((scrollY - (maxS - VH*0.3))/(VH*0.3)); t += Math.max(0, TOTAL - t)*eb;
-    return t;
-  }
-
-  var G = null;
-  function geometry(){
-    G = null;
-    if(!ready || head < STEP) return;
-    var hi = Math.min(N-1, Math.floor(head/STEP));
-    var i0 = idxAtY(scrollY - 160), i1 = Math.min(hi, idxAtY(scrollY + VH + 160));
-    if(hi > i1 && Y[hi] - scrollY < VH + 160) i1 = hi;
-    if(i1 <= i0) return;
-    var g = {hi: hi, i0: i0, e1x: [], e1y: [], e2x: [], e2y: [], cx: [], cy: [], id: [], nx: [], ny: [], w: []};
-    var live = !reduce;
-    for(var i = i0; i <= i1; i++){
-      var d = (hi - i)*STEP, off = d < 200 ? wob*Math.pow(1 - d/200, 2) : 0;
-      if(live){
-        // по полю лента колышется волной, а переход целиком пружинит вверх-вниз и остаётся ровным
-        var hz = HZ[i];
-        off += amp*ENV[i]*((1 - hz)*ROOM[i]*Math.sin(i*STEP*KW - phase) + hz*ROOMC[i]*Math.sin(phase*1.15 + CI[i]*1.7));
+      // Elongated cycloid knot: curves left and crosses over itself with C1 vertical entry & exit
+      for (var kj = 1; kj <= knotSteps; kj++) {
+        var ph = -Math.PI + 2 * Math.PI * kj / knotSteps;
+        var kx = fi.cx - b * (1 + Math.cos(ph));
+        var ky = yK + a * ph - b * Math.sin(ph);
+        var dxdp = b * Math.sin(ph);
+        var dydp = a - b * Math.cos(ph);
+        var kang = Math.atan2(dydp, dxdp);
+        pushPt(kx, ky, kang, fi.hwE);
+        if (kj === Math.floor(knotSteps / 2)) iK1 = px.length - 1;
       }
-      g.cx.push(X[i] + NX[i]*off); g.cy.push(Y[i] - scrollY + NY[i]*off); g.id.push(i);
-    }
-    var L = g.id.length;
-    for(var k = 0; k < L; k++){
-      var nx = NX[g.id[k]], ny = NY[g.id[k]];
-      if(live){
-        var a = Math.max(0, k - 1), b = Math.min(L - 1, k + 1), tx = g.cx[b] - g.cx[a], ty = g.cy[b] - g.cy[a], l = Math.hypot(tx, ty);
-        if(l > 0.5){ nx = -ty/l; ny = tx/l; }
-      }
-      var w = hw*W[g.id[k]];
-      g.nx.push(nx); g.ny.push(ny); g.w.push(w);
-      g.e1x.push(g.cx[k] + nx*w); g.e1y.push(g.cy[k] + ny*w); g.e2x.push(g.cx[k] - nx*w); g.e2y.push(g.cy[k] - ny*w);
-    }
-    g.notch = Math.max(2, Math.round(hw*W[hi]*1.15/STEP));
-    G = g;
-  }
+      iK2 = px.length - 1;
 
-  function runs(layer, from, to){
-    var out = [], cur = null, g = G;
-    for(var k = 0; k < g.id.length; k++){
-      var i = g.id[k];
-      var on = layer < 0 || LY[i] === layer || (layer === 1 && i > 2 && LY[i-3] === 1);
-      if(i < from || i > to || !on){ cur = null; continue; }
-      if(!cur){ cur = []; out.push(cur); }
-      cur.push(k);
-    }
-    return out.filter(function(r){ return r.length > 1; });
-  }
+      // Hook polyline: (cx, knotEndY) -> (cx, yLow) -> (bx, yLow) -> (E.x, E.y)
+      var hVerts = [
+        { x: fi.cx, y: py[px.length - 1] },
+        { x: fi.cx, y: fi.yLow },
+        { x: fi.bx, y: fi.yLow },
+        { x: fi.E.x, y: fi.E.y }
+      ];
+      var room = Math.max(8, fi.cx - fi.bx);
+      var rH1 = Math.min(26, room * 0.46, Math.max(8, (fi.yLow - hVerts[0].y) * 0.45));
+      var rH2 = Math.min(22, room * 0.46, fi.tHook * 0.45);
+      var cH1 = computeCorner(hVerts[0], hVerts[1], hVerts[2], rH1);
+      var cH2 = computeCorner(hVerts[1], hVerts[2], hVerts[3], rH2);
 
-  function ends(r){
-    var g = G, n = r.length, isHead = g.id[r[n-1]] === g.hi && cursorK <= 0, isTail = g.id[r[0]] === 0;
-    return {n: n, isHead: isHead, isTail: isTail, m: isHead ? Math.max(1, n - 1 - g.notch) : n - 1, t: isTail ? Math.min(n - 2, g.notch) : 0};
-  }
-
-  function outline(p, r){
-    var g = G, e = ends(r), k;
-    if(e.isTail){ p.moveTo(g.cx[r[e.t]], g.cy[r[e.t]]); p.lineTo(g.e1x[r[0]], g.e1y[r[0]]); } else p.moveTo(g.e1x[r[0]], g.e1y[r[0]]);
-    for(k = 1; k <= e.m; k++) p.lineTo(g.e1x[r[k]], g.e1y[r[k]]);
-    if(e.isHead){ p.lineTo(g.cx[r[e.n-1]], g.cy[r[e.n-1]]); }
-    p.lineTo(g.e2x[r[e.m]], g.e2y[r[e.m]]);
-    for(k = e.m - 1; k >= 0; k--) p.lineTo(g.e2x[r[k]], g.e2y[r[k]]);
-    if(e.isTail) p.lineTo(g.cx[r[e.t]], g.cy[r[e.t]]);
-    p.closePath();
-  }
-
-  // полоса ленты между долями ширины k0..k1 (от оси; знак — сторона нормали)
-  function band(p, r, i0, i1, k0, k1){
-    var g = G, k, j;
-    for(k = i0; k <= i1; k++){ j = r[k]; var x = g.cx[j] + g.nx[j]*g.w[j]*k0, y = g.cy[j] + g.ny[j]*g.w[j]*k0; if(k === i0) p.moveTo(x, y); else p.lineTo(x, y); }
-    for(k = i1; k >= i0; k--){ j = r[k]; p.lineTo(g.cx[j] + g.nx[j]*g.w[j]*k1, g.cy[j] + g.ny[j]*g.w[j]*k1); }
-    p.closePath();
-  }
-
-  var LS = 0.25, lc = document.createElement('canvas'), lx = lc.getContext('2d');
-  // широкая тень дорогая в полном размере, поэтому её размытие считается на холсте в четверть размера
-  function shadeLow(c, path, blur, oy, alpha){
-    var w = Math.ceil(VW*LS) + 2, h = Math.ceil(VH*LS) + 2;
-    if(lc.width !== w || lc.height !== h){ lc.width = w; lc.height = h; } else lx.clearRect(0, 0, w, h);
-    lx.save();
-    lx.shadowColor = 'rgba(' + SHADOW + ',' + alpha.toFixed(3) + ')';
-    lx.shadowBlur = blur*LS; lx.shadowOffsetX = 10000*LS; lx.shadowOffsetY = oy*LS;
-    lx.setTransform(LS, 0, 0, LS, -10000*LS, 0); lx.fillStyle = '#000'; lx.fill(path);
-    lx.restore();
-    var g = G, pad = blur*1.5 + Math.abs(oy) + hw + 4, clip = new Path2D(), x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-    for(var k = 0; k < g.id.length; k++){
-      x0 = Math.min(x0, g.cx[k]); x1 = Math.max(x1, g.cx[k]); y0 = Math.min(y0, g.cy[k]); y1 = Math.max(y1, g.cy[k]);
-      if(k % 16 === 15 || k === g.id.length - 1){ clip.rect(x0 - pad, y0 - pad, x1 - x0 + pad*2, y1 - y0 + pad*2); x0 = y0 = Infinity; x1 = y1 = -Infinity; }
-    }
-    c.save(); c.clip(clip);
-    c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'low';
-    c.drawImage(lc, 0, 0, w/LS, h/LS);
-    c.restore();
-  }
-
-  // мягкая тень без самой фигуры: фигура уводится за край, на холст попадает только тень
-  function shade(c, path, blur, oy, alpha){
-    c.save();
-    c.shadowColor = 'rgba(' + SHADOW + ',' + alpha.toFixed(3) + ')';
-    c.shadowBlur = blur*dpr; c.shadowOffsetX = 10000*dpr; c.shadowOffsetY = oy*dpr;
-    c.translate(-10000, 0); c.fillStyle = '#000'; c.fill(path);
-    c.restore();
-  }
-
-  function clear(c){ c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, VW, VH); }
-
-  // объём: основной цвет, мягко притенённые края, блик на освещённой стороне и тонкая кромка
-  function paintRun(c, r){
-    var g = G, e = ends(r), body = new Path2D(), k, lit;
-    outline(body, r);
-    c.fillStyle = ORANGE; c.fill(body);
-    c.save(); c.clip(body);
-    var dk = new Path2D(); band(dk, r, 0, r.length - 1, 0.74, 1.05); band(dk, r, 0, r.length - 1, -1.05, -0.74);
-    c.fillStyle = 'rgba(176,50,0,.22)'; c.fill(dk);
-    // освещённость стороны нормали (свет сверху слева), шагами, чтобы рисовать пачками
-    var lvl = [], LV = 5;
-    for(k = 0; k < r.length; k++){ var j = r[k]; lit = g.nx[j]*LIGHT[0] + g.ny[j]*LIGHT[1]; lvl.push(Math.round(lit*LV)); }
-    var hl = {}, sp = {}, sh = {};
-    var seg = function(map, key, a, b, k0, k1){ var p = map[key] || (map[key] = new Path2D()); band(p, r, a, b, k0, k1); };
-    var a0 = 0;
-    for(k = 1; k <= r.length; k++){
-      if(k < r.length && lvl[k] === lvl[a0]) continue;
-      var b = Math.min(r.length - 1, k), L = lvl[a0], sg = L >= 0 ? 1 : -1, m = Math.abs(L);
-      if(m){
-        seg(hl, m, a0, b, sg*0.4, sg*0.82);
-        seg(sp, m, a0, b, sg*0.6, sg*0.66);
-        seg(sh, m, a0, b, -sg*0.3, -sg*0.82);
-      }
-      a0 = k;
-    }
-    Object.keys(hl).forEach(function(m){ var f = m/LV; c.fillStyle = 'rgba(255,214,170,' + (0.2*f).toFixed(3) + ')'; c.fill(hl[m]); });
-    Object.keys(sh).forEach(function(m){ var f = m/LV; c.fillStyle = 'rgba(170,48,0,' + (0.1*f).toFixed(3) + ')'; c.fill(sh[m]); });
-    if(!narrow) Object.keys(sp).forEach(function(m){ var f = m/LV; c.fillStyle = 'rgba(255,240,224,' + (0.38*f).toFixed(3) + ')'; c.fill(sp[m]); });
-    c.restore();
-    var ed = new Path2D();
-    ed.moveTo(g.e1x[r[e.t]], g.e1y[r[e.t]]); for(k = e.t + 1; k <= e.m; k++) ed.lineTo(g.e1x[r[k]], g.e1y[r[k]]);
-    ed.moveTo(g.e2x[r[e.t]], g.e2y[r[e.t]]); for(k = e.t + 1; k <= e.m; k++) ed.lineTo(g.e2x[r[k]], g.e2y[r[k]]);
-    c.strokeStyle = EDGE; c.lineWidth = narrow ? 0.5 : 0.8; c.stroke(ed);
-  }
-
-  function paintAll(c, layer){
-    var parts = lift ? [[0, lift[0]], [lift[0], lift[1]], [lift[1], N]] : [[0, N]];
-    parts.forEach(function(pt, pi){
-      runs(layer, pt[0], pt[1]).forEach(function(r){
-        if(lift && pi === 1){ var p = new Path2D(); outline(p, r); shade(c, p, narrow ? 3 : 7, narrow ? 1.5 : 4, 0.35); }
-        paintRun(c, r);
-      });
-    });
-  }
-
-  // буквы: позиция и поворот берутся с живой формы ленты, поэтому текст идёт по дуге и пружинит вместе с ней
-  function paintText(c, layer){
-    var g = G, k0 = g.id[0], kN = g.id[g.id.length - 1];
-    for(var si = 0; si < slots.length; si++){
-      var sl = slots[si];
-      if(sl.b < k0 || sl.a > kN) continue;
-      var d = drift(sl, scrollY), alP = 0;
-      for(var ui = 0; ui < sl.units.length; ui++, alP = al){
-        var u = sl.units[ui], t0 = u.off + d, t1 = t0 + u.w;
-        var al = reduce ? 1 : smooth(u.al || 0);
-        if(al <= 0.01) continue;
-        var gl = u.dot && alP > 0.01 ? u.g.concat([{dx: -fs*1.1, dot: 1}]) : u.g;
-        for(var gi = 0; gi < gl.length; gi++){
-          var q = gl[gi], tt = t0 + q.dx, s = sAt(sl, sl.f ? sl.len - tt : tt), fl = s/STEP, ia = Math.floor(fl);
-          if(ia < k0 || ia >= kN || LY[ia] !== layer) continue;
-          var la = ia - k0, lb = la + 1, fr = fl - ia;
-          var x = g.cx[la] + (g.cx[lb] - g.cx[la])*fr, y = g.cy[la] + (g.cy[lb] - g.cy[la])*fr;
-          var nx = g.nx[la] + (g.nx[lb] - g.nx[la])*fr, ny = g.ny[la] + (g.ny[lb] - g.ny[la])*fr;
-          var an = Math.atan2(-nx, ny) + (sl.f ? Math.PI : 0), cs = Math.cos(an), sn = Math.sin(an);
-          c.setTransform(dpr*cs, dpr*sn, -dpr*sn, dpr*cs, dpr*x, dpr*y);
-          c.globalAlpha = q.dot ? Math.min(al, alP) : al;
-          if(q.dot){ c.fillStyle = PAPER; c.beginPath(); c.arc(0, 0, fs*0.12, 0, Math.PI*2); c.fill(); }
-          else { var im = glyphImg(q.ch); c.drawImage(im.c, -im.w/2, -im.h/2, im.w, im.h); }
+      function pushSegStraight(p0, p1, w) {
+        var dx = p1.x - p0.x, dy = p1.y - p0.y;
+        var len = Math.hypot(dx, dy);
+        if (len < 0.5) return;
+        var ang = Math.atan2(dy, dx);
+        var st = Math.max(1, Math.ceil(len / 2.5));
+        for (var k = 1; k <= st; k++) {
+          pushPt(p0.x + dx * (k / st), p0.y + dy * (k / st), ang, w);
         }
       }
-    }
-    c.globalAlpha = 1;
-    c.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
+      function pushSegArc(cn, w) {
+        if (!cn || cn.r < 0.5) return;
+        var al = Math.abs(cn.da) * cn.r;
+        var st = Math.max(16, Math.ceil(al / 1.5));
+        for (var k = 1; k <= st; k++) {
+          var angA = cn.a0 + cn.da * (k / st);
+          var tang = angA + (cn.da >= 0 ? Math.PI / 2 : -Math.PI / 2);
+          pushPt(cn.cx + Math.cos(angA) * cn.r, cn.cy + Math.sin(angA) * cn.r, tang, w);
+        }
+      }
 
-  function drawCursor(now){
-    if(!CUR || cursorK <= 0) return;
-    var c = gF, T = CUR.T, E = CUR.E, s = CUR.s, k = cursorK, press = 1;
-    var t = clickT ? (now - clickT)/1000 : -1;
-    if(t >= 0 && t < 0.34 && !reduce) press = 1 - 0.16*Math.sin(Math.PI*t/0.34);
-    var ty = -scrollY;
-    if(t >= 0 && !reduce){
-      for(var rp = 0; rp < 2; rp++){
-        var e = (t - 0.12 - rp*0.2)/0.75;
-        if(e <= 0 || e >= 1) continue;
-        c.beginPath(); c.arc(T.x, T.y + ty, 5 + 30*s/2*e, 0, Math.PI*2);
-        c.strokeStyle = 'rgba(255,91,2,' + (0.55*(1 - e)).toFixed(3) + ')'; c.lineWidth = 2*(1 - e) + 0.6; c.stroke();
+      pushSegStraight(hVerts[0], { x: cH1.ax, y: cH1.ay }, fi.hwE);
+      pushSegArc(cH1, fi.hwE);
+      var iLow = px.length - 1;
+      pushSegStraight({ x: cH1.bx, y: cH1.by }, { x: cH2.ax, y: cH2.ay }, fi.hwE);
+      pushSegArc(cH2, fi.hwE);
+      pushSegStraight({ x: cH2.bx, y: cH2.by }, hVerts[3], fi.wT);
+
+      // Smoothly taper width:
+      // 1) hw -> fi.hwE over the 170px approaching the knot entry (sK0)
+      var taperDist = 170;
+      var sTaper0 = Math.max(0, sK0 - taperDist);
+      textStopS = Math.max(0, sK0 - taperDist * 0.72);
+      var sLow = ps[iLow];
+      var sEnd = totalLen;
+
+      for (var n = 0; n < px.length; n++) {
+        var sn = ps[n];
+        if (sn < sTaper0) {
+          pw[n] = hw;
+        } else if (sn <= sK0) {
+          pw[n] = hw + (fi.hwE - hw) * smooth((sn - sTaper0) / Math.max(1, sK0 - sTaper0));
+        } else if (sn <= sLow) {
+          pw[n] = fi.hwE;
+        } else {
+          pw[n] = fi.hwE + (fi.wT - fi.hwE) * smooth((sn - sLow) / Math.max(1, sEnd - sLow));
+        }
+      }
+
+      // Lift range: upper crossing branch of the knot (iK1 .. iK2 + 6) renders OVER the lower branch with 3D shadow
+      lift = [iK1, Math.min(px.length - 1, iK2 + 6)];
+    }
+
+    // Strictly C0-continuous scroll-synced targetHead (V17):
+    // Maps each section's full scroll span [yLock[i], yLock[i+1]] smoothly across [mHEnd[i], mHEnd[i+1]]
+    // (and final section #lead -> footer smoothly to totalLen) with ZERO kinks, ZERO teleports, ZERO dead zones.
+    var heroSpan = Math.max(1, secR[0].height);
+    var heroP = clamp((HDR - secR[0].top) / heroSpan, 0, 1);
+    var tHead = heroP * (mHEnd[1] || 0);
+
+    for (var i = 1; i < M - 1; i++) {
+      var r = secR[i];
+      if (r.top <= HDR + 0.5) {
+        var span = Math.max(1, r.height);
+        var u = clamp((HDR - r.top) / span, 0, 1);
+        var hStart = mHEnd[i] || 0;
+        var hEnd = (i === M - 2) ? totalLen : (mHEnd[i + 1] || totalLen);
+        tHead = hStart + u * (hEnd - hStart);
       }
     }
-    c.save();
-    c.translate(E.x, E.y + ty); c.scale(k, k); c.translate(T.x - E.x, T.y - E.y);
-    c.scale(s*press, s*press); c.translate(-3, -2);
-    c.save();
-    c.shadowColor = 'rgba(' + SHADOW + ',.34)'; c.shadowBlur = 7*dpr*k; c.shadowOffsetX = 1.5*dpr*k; c.shadowOffsetY = 3.5*dpr*k;
-    var gr = c.createLinearGradient(3, 2, 13, 21);
-    gr.addColorStop(0, '#FFA35A'); gr.addColorStop(0.38, '#FF6E14'); gr.addColorStop(0.8, '#FF5600'); gr.addColorStop(1, '#F04A00');
-    c.fillStyle = gr; c.fill(CURSOR);
-    c.restore();
-    c.save(); c.clip(CURSOR);
-    var hl = c.createRadialGradient(6, 7.5, 0, 6, 7.5, 7.5);
-    hl.addColorStop(0, 'rgba(255,255,255,.5)'); hl.addColorStop(1, 'rgba(255,255,255,0)');
-    c.fillStyle = hl; c.fillRect(-2, -2, 20, 26);
-    c.beginPath(); c.moveTo(3.6, 4.2); c.lineTo(4.1, 17.4); c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 0.55; c.lineCap = 'round'; c.stroke();
-    c.restore();
-    c.strokeStyle = 'rgba(142,44,0,.8)'; c.lineWidth = 0.22; c.lineJoin = 'round'; c.stroke(CURSOR);
-    c.restore();
+
+    var maxScroll = Math.max(1, document.documentElement.scrollHeight - VH);
+    if (window.scrollY >= maxScroll - 2) tHead = totalLen;
+    if (window.scrollY <= 1) tHead = 0;
+
+    return {
+      px: px, py: py, ps: ps, pnx: pnx, pny: pny, pang: pang, pw: pw,
+      segments: segments,
+      totalLen: totalLen,
+      targetHead: tHead,
+      mHStart: mHStart, mHEnd: mHEnd, mVEnd: mVEnd,
+      seamY: seamY,
+      fi: fi,
+      lift: lift,
+      textStopS: textStopS
+    };
   }
 
-  function draw(now){
-    clear(gB); clear(gF);
-    geometry();
-    if(!G) return;
-    var a = Math.min(1, Math.abs(amp));
-    [[gB, 1], [gF, 0]].forEach(function(L){
-      var all = new Path2D(), any = false;
-      runs(L[1], 0, N).forEach(function(r){ outline(all, r); any = true; });
-      if(!any) return;
-      L[0].save();
-      if(yFront < Infinity){
-        var ys = yFront - scrollY, cl = new Path2D();
-        if(L[1]) cl.rect(-50, -50, VW + 100, ys + 50); else cl.rect(-50, ys, VW + 100, VH + 100);
-        L[0].clip(cl);
+  function idxAtS(ps, s) {
+    var lo = 0, hi = ps.length - 1;
+    while (lo < hi) {
+      var mid = (lo + hi) >> 1;
+      if (ps[mid] < s) lo = mid + 1;
+      else hi = mid;
+    }
+    return lo;
+  }
+
+  function sampleAtS(path, s) {
+    var ps = path.ps, px = path.px, py = path.py, pnx = path.pnx, pny = path.pny, pang = path.pang, pw = path.pw;
+    var n = ps.length;
+    if (s <= 0) return { x: px[0], y: py[0], nx: pnx[0], ny: pny[0], ang: pang[0], w: pw[0] };
+    if (s >= ps[n - 1]) return { x: px[n - 1], y: py[n - 1], nx: pnx[n - 1], ny: pny[n - 1], ang: pang[n - 1], w: pw[n - 1] };
+    var hi = idxAtS(ps, s);
+    var lo = Math.max(0, hi - 1);
+    var ds = ps[hi] - ps[lo];
+    var t = ds > 0.0001 ? clamp((s - ps[lo]) / ds, 0, 1) : 0;
+    var x = px[lo] + (px[hi] - px[lo]) * t;
+    var y = py[lo] + (py[hi] - py[lo]) * t;
+    var nx = pnx[lo] + (pnx[hi] - pnx[lo]) * t;
+    var ny = pny[lo] + (pny[hi] - pny[lo]) * t;
+    var nl = Math.hypot(nx, ny) || 1;
+    var w = pw[lo] + (pw[hi] - pw[lo]) * t;
+    return { x: x, y: y, nx: nx / nl, ny: ny / nl, ang: pang[hi], w: w };
+  }
+
+  // Build variable-width ribbon outline Path2D for point range [a, b]
+  function buildBandPath(path, a, b, curHead, isTipPart, tipPt, frac, dyOff) {
+    var px = path.px, py = path.py, ps = path.ps, pnx = path.pnx, pny = path.pny, pw = path.pw;
+    var leftPts = [];
+    var rightPts = [];
+    var hasNose = isTipPart && cursorK <= 0.05;
+    var noseLen = (tipPt ? tipPt.w : hw) * 1.45;
+
+    for (var k = a; k <= b; k++) {
+      var s = ps[k];
+      if (isTipPart && s > curHead) break;
+      var w = pw[k] * frac;
+      if (hasNose && curHead - s < noseLen) {
+        var u = clamp(1 - (curHead - s) / noseLen, 0, 1);
+        w *= Math.sqrt(Math.max(0.015, 1 - u * u));
       }
-      if(narrow){ shade(L[0], all, 2, 1, 0.22); shadeLow(L[0], all, 7 + 6*a, 3 + 3*a, 0.14); }
-      else { shade(L[0], all, 3 + 3*a, 1.5 + 2*a, 0.24); shadeLow(L[0], all, 18 + 18*a, 10 + 12*a, 0.17 - 0.05*a); }
-      L[0].restore();
-      paintAll(L[0], L[1]);
-      paintText(L[0], L[1]);
-    });
-    drawCursor(now);
-    if(HDR){ gB.clearRect(0, 0, VW, HDR); gF.clearRect(0, 0, VW, HDR); }
-  }
-
-  function frame(now){
-    raf = 0;
-    if(!ready) return;
-    var dt = Math.min(0.034, last ? (now - last)/1000 : 1/60); last = now;
-    var busy = false;
-    var dy = scrollY - lastY; lastY = scrollY;
-    if(reduce){ head = TOTAL; wob = 0; amp = 0; }
-    else {
-      var tg = target();
-      var K = 90, Cd = 2*Math.sqrt(K);
-      vel += (K*(tg - head) - Cd*vel)*dt; head += vel*dt;
-      // при быстрой прокрутке голова не отстаёт за верх экрана — лента всё время в кадре
-      var lag = tg - VH*0.42;
-      if(head < lag){ head = lag; vel = Math.max(vel, 0); }
-      if(head < 0){ head = 0; vel = 0; }
-      if(head > TOTAL){ head = TOTAL; vel = 0; }
-      var wl = Math.max(2, hw*0.3), wt = Math.max(-wl, Math.min(wl, -vel*0.006));
-      wobV += (110*(wt - wob) - 2*Math.sqrt(110)*0.55*wobV)*dt; wob += wobV*dt;
-      busy = Math.abs(tg - head) > 0.3 || Math.abs(vel) > 0.5 || Math.abs(wob) > 0.05 || Math.abs(wobV) > 0.2;
-      // скорость прокрутки раскачивает ленту; пружина с малым затуханием — после остановки лента ещё пару раз качнётся и успокоится
-      vs += ((dy/dt) - vs)*Math.min(1, dt*10);
-      var at = Math.min(1, Math.abs(vs)/2200), KA = 38, CA = 2*Math.sqrt(KA)*0.3;
-      ampV += (KA*(at - amp) - CA*ampV)*dt; amp += ampV*dt;
-      amp = Math.max(-1.2, Math.min(1.2, amp));
-      phase += dt*(1.6 + 4.5*Math.abs(amp));
-      busy = busy || Math.abs(amp) > 0.004 || Math.abs(ampV) > 0.004 || Math.abs(vs) > 2;
+      var cy = py[k] + (dyOff ? dyOff * pw[k] : 0);
+      leftPts.push([px[k] + pnx[k] * w, cy + pny[k] * w]);
+      rightPts.push([px[k] - pnx[k] * w, cy - pny[k] * w]);
     }
-    if(!reduce && fadeStep(dt)) busy = true;
-    if(CUR){
-      var span = narrow ? 30 : 56;
-      cursorK = smooth((head - (TOTAL - span))/span);
-      if(head >= TOTAL - 2 && !clickT){ clickT = now; if(link) link.classList.add('kl-lenta-hit'); }
-      if(head < TOTAL - 40 && clickT){ clickT = 0; if(link) link.classList.remove('kl-lenta-hit'); }
-      if(clickT && now - clickT < 1200) busy = true;
-    }
-    draw(now);
-    if(busy) raf = requestAnimationFrame(frame); else last = 0;
-  }
-
-  // фраза проявляется целиком за долю секунды, когда голова прошла её конец; в покое она либо видна полностью, либо скрыта
-  function fadeStep(dt){
-    var moving = false;
-    for(var si = 0; si < slots.length; si++){
-      var sl = slots[si], d = drift(sl, scrollY);
-      for(var ui = 0; ui < sl.units.length; ui++){
-        var u = sl.units[ui], s = Math.max(sAt(sl, sl.f ? sl.len - u.off - d : u.off + d), sAt(sl, sl.f ? sl.len - u.off - u.w - d : u.off + u.w + d));
-        var t = head - s > hw*1.8 ? 1 : 0;
-        if(u.al === undefined) u.al = t;
-        else if(u.al !== t){ u.al = t ? Math.min(1, u.al + dt/0.32) : Math.max(0, u.al - dt/0.32); moving = true; }
+    if (isTipPart && tipPt) {
+      var tw = hasNose ? 0 : tipPt.w * frac;
+      var tcy = tipPt.y + (dyOff ? dyOff * tipPt.w : 0);
+      if (tw > 0.2) {
+        leftPts.push([tipPt.x + tipPt.nx * tw, tcy + tipPt.ny * tw]);
+        rightPts.push([tipPt.x - tipPt.nx * tw, tcy - tipPt.ny * tw]);
+      } else {
+        leftPts.push([tipPt.x, tcy]);
       }
     }
-    return moving;
+    if (leftPts.length < 2) return null;
+
+    var p = new Path2D();
+    p.moveTo(leftPts[0][0], leftPts[0][1]);
+    for (var i = 1; i < leftPts.length; i++) p.lineTo(leftPts[i][0], leftPts[i][1]);
+    for (var j = rightPts.length - 1; j >= 0; j--) p.lineTo(rightPts[j][0], rightPts[j][1]);
+    p.closePath();
+    return p;
   }
 
-  function kick(){ if(!raf) raf = requestAnimationFrame(frame); }
+  function renderPart(path, a, b, curHead, isTipPart, tipPt, isLiftPart, drawTexts) {
+    var px = path.px, py = path.py, ps = path.ps, pnx = path.pnx, pny = path.pny, pw = path.pw;
+    var body = buildBandPath(path, a, b, curHead, isTipPart, tipPt, 1.0, 0);
+    if (!body) return;
 
-  // блоки достраиваются скриптами после загрузки — пересчитываем раскладку, когда меняются размеры
-  var tm;
-  function rebuildSoon(){ clearTimeout(tm); tm = setTimeout(build, 140); }
-  if(window.ResizeObserver){
-    var ro = new ResizeObserver(rebuildSoon);
-    ro.observe(document.body);
-    [].forEach.call(document.querySelectorAll(SEL), function(s){ ro.observe(s); });
+    var avgW = (pw[a] + pw[b]) * 0.5;
+    var wRatio = clamp(avgW / hw, 0.28, 1);
+
+    // 1. Floating 3D Drop Shadow (extra crisp cast shadow on the upper crossing branch of the knot!)
+    ctx.save();
+    if (isLiftPart) {
+      ctx.shadowColor = 'rgba(68, 18, 0, 0.44)';
+      ctx.shadowBlur = 11;
+      ctx.shadowOffsetX = 1.5;
+      ctx.shadowOffsetY = 5;
+    } else {
+      ctx.shadowColor = 'rgba(88, 24, 0, 0.28)';
+      ctx.shadowBlur = 20 * wRatio;
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = 8 * wRatio;
+    }
+    ctx.fillStyle = '#C93800';
+    ctx.fill(body);
+    ctx.restore();
+
+    // 2. Physical 3D Extruded Bottom Rim / Thickness
+    ctx.save();
+    ctx.translate(0, 3.8 * wRatio);
+    ctx.fillStyle = '#B22F00';
+    ctx.fill(body);
+    ctx.restore();
+
+    // 3. Sculpted 3D Cylindrical Satin Body clipped inside smooth body
+    ctx.save();
+    ctx.clip(body);
+
+    ctx.fillStyle = '#DF4000';
+    ctx.fill(body);
+
+    var b1 = buildBandPath(path, a, b, curHead, isTipPart, tipPt, 0.94, 0);
+    if (b1) { ctx.fillStyle = '#F24D00'; ctx.fill(b1); }
+
+    var b2 = buildBandPath(path, a, b, curHead, isTipPart, tipPt, 0.78, 0);
+    if (b2) { ctx.fillStyle = '#FF5B02'; ctx.fill(b2); }
+
+    var b3 = buildBandPath(path, a, b, curHead, isTipPart, tipPt, 0.54, 0);
+    if (b3) { ctx.fillStyle = '#FF6F1F'; ctx.fill(b3); }
+
+    // Sunlit 3D satin crown slightly shifted upward
+    var bCrown = buildBandPath(path, a, b, curHead, isTipPart, tipPt, 0.28, -0.14);
+    if (bCrown) { ctx.fillStyle = 'rgba(255, 162, 96, 0.44)'; ctx.fill(bCrown); }
+
+    // Directional top glossy edge & lower sculpted bevel edge
+    ctx.beginPath();
+    for (var ek = a; ek <= b; ek++) {
+      if (isTipPart && ps[ek] > curHead) break;
+      var ux = px[ek] - pnx[ek] * (pw[ek] * 0.80);
+      var uy = py[ek] - pny[ek] * (pw[ek] * 0.80);
+      if (ek === a) ctx.moveTo(ux, uy); else ctx.lineTo(ux, uy);
+    }
+    ctx.strokeStyle = 'rgba(255, 244, 230, 0.46)';
+    ctx.lineWidth = Math.max(1.2, 2.2 * wRatio);
+    ctx.stroke();
+
+    ctx.beginPath();
+    for (var ek2 = a; ek2 <= b; ek2++) {
+      if (isTipPart && ps[ek2] > curHead) break;
+      var bx = px[ek2] + pnx[ek2] * (pw[ek2] * 0.82);
+      var by = py[ek2] + pny[ek2] * (pw[ek2] * 0.82);
+      if (ek2 === a) ctx.moveTo(bx, by); else ctx.lineTo(bx, by);
+    }
+    ctx.strokeStyle = 'rgba(130, 28, 0, 0.30)';
+    ctx.lineWidth = Math.max(1.4, 2.8 * wRatio);
+    ctx.stroke();
+
+    // Fine 3D satin diagonal micro-texture
+    if (satinPattern) {
+      ctx.fillStyle = satinPattern;
+      ctx.fill(body);
+    }
+
+    // Living Specular Shimmer Waves gliding smoothly along the 3D surface
+    var sVis0 = ps[a];
+    var sVis1 = Math.min(curHead, ps[b]);
+    var shimmerSpan = 640;
+    var firstShimmer = Math.floor(sVis0 / shimmerSpan) * shimmerSpan + (shimmerT % shimmerSpan);
+    for (var ss = firstShimmer - shimmerSpan; ss <= sVis1 + shimmerSpan; ss += shimmerSpan) {
+      if (ss < sVis0 - 120 || ss > sVis1 + 120) continue;
+      var sp = sampleAtS(path, clamp(ss, 0, curHead));
+      if (sp.y < HDR - 120 || sp.y > VH + 120) continue;
+      var radG = sp.w * 4.2;
+      var g = ctx.createRadialGradient(sp.x, sp.y - sp.w * 0.18, 1, sp.x, sp.y, radG);
+      g.addColorStop(0, 'rgba(255, 244, 226, 0.24)');
+      g.addColorStop(0.5, 'rgba(255, 210, 165, 0.09)');
+      g.addColorStop(1, 'rgba(255, 180, 120, 0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(sp.x, sp.y, radG, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Emerging 3D Head Lift / Warm Specular Glint right at the rounded nose
+    if (isTipPart && cursorK <= 0.05 && tipPt && tipPt.y >= HDR - 80 && tipPt.y <= VH + 80) {
+      var noseCenter = sampleAtS(path, Math.max(0, curHead - tipPt.w * 0.72));
+      var ng = ctx.createRadialGradient(noseCenter.x, noseCenter.y - tipPt.w * 0.2, 1, noseCenter.x, noseCenter.y, tipPt.w * 2.1);
+      ng.addColorStop(0, 'rgba(255, 248, 235, 0.42)');
+      ng.addColorStop(0.45, 'rgba(255, 195, 130, 0.16)');
+      ng.addColorStop(1, 'rgba(255, 140, 60, 0)');
+      ctx.fillStyle = ng;
+      ctx.beginPath();
+      ctx.arc(noseCenter.x, noseCenter.y, tipPt.w * 2.1, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 4. RAZOR-SHARP NATIVE-KERNED EMBOSSED TEXT (V17: shadowBlur=0, whole-glyph safe edges, generous smooth arcs)
+    function snapGlyphUp(xTarget, originX, offs, pwM) {
+      var rel = ((xTarget - originX) % pwM + pwM) % pwM;
+      var lo = 0, hi = offs.length - 2;
+      while (lo < hi) {
+        var mid = (lo + hi) >> 1;
+        if (offs[mid + 1] <= rel + 0.05) lo = mid + 1;
+        else hi = mid;
+      }
+      if (rel - offs[lo] < 0.5) return xTarget - (rel - offs[lo]);
+      return xTarget + (offs[lo + 1] - rel);
+    }
+    function snapGlyphDown(xTarget, originX, offs, pwM) {
+      var rel = ((xTarget - originX) % pwM + pwM) % pwM;
+      var lo = 0, hi = offs.length - 2;
+      while (lo < hi) {
+        var mid = (lo + hi) >> 1;
+        if (offs[mid + 1] <= rel + 0.05) lo = mid + 1;
+        else hi = mid;
+      }
+      if (offs[lo + 1] - rel < 0.5) return xTarget + (offs[lo + 1] - rel);
+      return xTarget - (rel - offs[lo]);
+    }
+
+    if (drawTexts) {
+      ctx.font = '800 ' + fs + 'px Montserrat, Inter, sans-serif';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.shadowColor = 'rgba(115, 26, 0, 0.36)';
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = 1;
+
+      var textCutS = Math.min(path.textStopS, Math.max(0, curHead - hw * 1.55));
+      var segs = path.segments;
+
+      for (var si = 0; si < segs.length; si++) {
+        var seg = segs[si];
+        if (seg.s0 >= textCutS) break;
+        if (seg.s1 < sVis0 - 40) continue;
+
+        if (seg.type === 'line') {
+          var minY = Math.min(seg.y0, seg.y1);
+          var maxY = Math.max(seg.y0, seg.y1);
+          if (maxY < HDR - 40 || minY > VH + 40) continue;
+
+          var pm = getPhraseMetrics(seg.secIdx);
+          var txt = pm.txt;
+          var pwM = pm.width;
+          var offsL = pm.offsets;
+
+          var drawEndS = Math.min(seg.s1, textCutS);
+          var drawLen = drawEndS - seg.s0;
+          if (drawLen < 16) continue;
+
+          ctx.save();
+          ctx.textAlign = 'left';
+
+          if (!seg.rtl) {
+            ctx.translate(seg.x0, seg.y0);
+            ctx.rotate(seg.ang);
+
+            var phase = ((seg.s0 - marquee) % pwM + pwM) % pwM;
+            var originX = -phase;
+            var clipL = snapGlyphUp(2, originX, offsL, pwM);
+            var clipR = snapGlyphDown(drawLen - 2, originX, offsL, pwM);
+            if (clipR - clipL >= 8) {
+              ctx.beginPath();
+              ctx.rect(clipL, -hw, clipR - clipL, hw * 2);
+              ctx.clip();
+
+              var x = originX;
+              while (x + pwM < clipL) x += pwM;
+              while (x < clipR + pwM) {
+                ctx.fillText(txt, x, 0);
+                x += pwM;
+              }
+            }
+          } else {
+            var visStartX = seg.len - drawLen;
+            ctx.translate(seg.x1, seg.y1);
+            ctx.rotate(seg.ang + Math.PI);
+
+            var phaseR = ((marquee) % pwM + pwM) % pwM;
+            var originXR = -phaseR;
+            var clipLR = snapGlyphUp(visStartX + 4, originXR, offsL, pwM);
+            var clipRR = snapGlyphDown(seg.len - 4, originXR, offsL, pwM);
+            if (clipRR - clipLR >= 8) {
+              ctx.beginPath();
+              ctx.rect(clipLR, -hw, clipRR - clipLR, hw * 2);
+              ctx.clip();
+
+              var xR = originXR;
+              while (xR + pwM < clipLR) xR += pwM;
+              while (xR < clipRR + pwM) {
+                ctx.fillText(txt, xR, 0);
+                xR += pwM;
+              }
+            }
+          }
+          ctx.restore();
+        } else if (seg.type === 'arc' && seg.r > 8) {
+          if (seg.cy + seg.r < HDR - 40 || seg.cy - seg.r > VH + 40) continue;
+          var arcEndS = Math.min(seg.s1, textCutS);
+          var arcVisLen = arcEndS - seg.s0;
+          if (arcVisLen < 12) continue;
+
+          var sTang = seg.a0 + (seg.da >= 0 ? Math.PI / 2 : -Math.PI / 2);
+          var eTang = seg.a0 + seg.da + (seg.da >= 0 ? Math.PI / 2 : -Math.PI / 2);
+          if (Math.cos(sTang) < -0.55 || Math.cos(eTang) < -0.55) {
+            // RTL corner where reading orientation switches between horizontal and vertical:
+            // draw crisp centered dot accents along the generous curve (zero blurred/reversed glyphs)
+            var dotFracs = [0.32, 0.5, 0.68];
+            ctx.save();
+            ctx.textAlign = 'center';
+            for (var df = 0; df < dotFracs.length; df++) {
+              if (dotFracs[df] * seg.len > arcVisLen - 4) break;
+              var dAng = seg.a0 + seg.da * dotFracs[df];
+              var dotX = seg.cx + Math.cos(dAng) * seg.r;
+              var dotY = seg.cy + Math.sin(dAng) * seg.r;
+              if (dotY >= HDR && dotY <= VH) {
+                ctx.fillText('·', dotX, dotY);
+              }
+            }
+            ctx.restore();
+            continue;
+          }
+
+          var pmA = getPhraseMetrics(seg.secIdx);
+          var txtA = pmA.txt;
+          var pwA = pmA.width;
+          var offs = pmA.offsets;
+
+          ctx.save();
+          ctx.textAlign = 'center';
+
+          var arcTrack = 1.10;
+          var phaseA = ((seg.s0 - marquee) % pwA + pwA) % pwA;
+          var ci = 0;
+          while (ci < txtA.length - 1 && offs[ci + 1] <= phaseA) ci++;
+          var localS = (offs[ci] - phaseA) * arcTrack;
+
+          var guard = 0;
+          while (localS < arcVisLen && guard < 80) {
+            guard++;
+            var cw = (offs[ci + 1] - offs[ci]) * arcTrack;
+            var midS = localS + cw * 0.5;
+            if (localS >= 3 && (localS + cw) <= arcVisLen - 3 && txtA[ci] !== ' ') {
+              var frac = midS / seg.len;
+              var angC = seg.a0 + seg.da * frac;
+              var cxC = seg.cx + Math.cos(angC) * seg.r;
+              var cyC = seg.cy + Math.sin(angC) * seg.r;
+              var tangC = angC + (seg.da >= 0 ? Math.PI / 2 : -Math.PI / 2);
+              if (Math.cos(tangC) < -0.55) tangC += Math.PI;
+              ctx.save();
+              ctx.translate(cxC, cyC);
+              ctx.rotate(tangC);
+              ctx.fillText(txtA[ci], 0, 0);
+              ctx.restore();
+            }
+            localS += cw;
+            ci++;
+            if (ci >= txtA.length) ci = 0;
+          }
+          ctx.restore();
+        }
+      }
+    }
+
+    ctx.restore(); // end clip(body)
+
+    // 5. Crisp sculpted outer rim stroke (only outer left/right edges so layered knot parts have ZERO internal seam!)
+    ctx.strokeStyle = 'rgba(138, 34, 0, 0.34)';
+    ctx.lineWidth = Math.max(0.85, 1.05 * wRatio);
+    var hasNoseEdge = isTipPart && cursorK <= 0.05;
+    var noseLenEdge = (tipPt ? tipPt.w : hw) * 1.45;
+    ctx.beginPath();
+    for (var s1 = a; s1 <= b; s1++) {
+      if (isTipPart && ps[s1] > curHead) break;
+      var w1 = pw[s1];
+      if (hasNoseEdge && curHead - ps[s1] < noseLenEdge) {
+        var u1 = clamp(1 - (curHead - ps[s1]) / noseLenEdge, 0, 1);
+        w1 *= Math.sqrt(Math.max(0.015, 1 - u1 * u1));
+      }
+      var lx1 = px[s1] + pnx[s1] * w1, ly1 = py[s1] + pny[s1] * w1;
+      if (s1 === a) ctx.moveTo(lx1, ly1); else ctx.lineTo(lx1, ly1);
+    }
+    if (isTipPart && tipPt && hasNoseEdge) ctx.lineTo(tipPt.x, tipPt.y);
+    ctx.stroke();
+
+    ctx.beginPath();
+    for (var s2 = a; s2 <= b; s2++) {
+      if (isTipPart && ps[s2] > curHead) break;
+      var w2 = pw[s2];
+      if (hasNoseEdge && curHead - ps[s2] < noseLenEdge) {
+        var u2 = clamp(1 - (curHead - ps[s2]) / noseLenEdge, 0, 1);
+        w2 *= Math.sqrt(Math.max(0.015, 1 - u2 * u2));
+      }
+      var rx2 = px[s2] - pnx[s2] * w2, ry2 = py[s2] - pny[s2] * w2;
+      if (s2 === a) ctx.moveTo(rx2, ry2); else ctx.lineTo(rx2, ry2);
+    }
+    if (isTipPart && tipPt && hasNoseEdge) ctx.lineTo(tipPt.x, tipPt.y);
+    ctx.stroke();
   }
-  window.addEventListener('resize', rebuildSoon);
-  window.addEventListener('load', rebuildSoon);
-  if(document.fonts && document.fonts.ready) document.fonts.ready.then(rebuildSoon);
-  window.addEventListener('scroll', kick, {passive: true});
-  window.KliqLenta = {rebuild: build};
-  build();
+
+  function drawCursor(fi, now) {
+    if (!fi || cursorK <= 0) return;
+    var T = fi.T, E = fi.E, s = fi.s, k = cursorK, press = 1;
+    var t = clickT ? (now - clickT) / 1000 : -1;
+    if (t >= 0 && t < 0.34 && !reduce) press = 1 - 0.16 * Math.sin(Math.PI * t / 0.34);
+
+    // Expanding orange click ripple rings around "Бесплатный разбор"
+    if (t >= 0 && !reduce) {
+      for (var rp = 0; rp < 2; rp++) {
+        var e = (t - 0.10 - rp * 0.20) / 0.80;
+        if (e <= 0 || e >= 1) continue;
+        ctx.beginPath();
+        ctx.arc(T.x, T.y, 5 + 30 * (s / 2) * e, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(255, 91, 2, ' + (0.58 * (1 - e)).toFixed(3) + ')';
+        ctx.lineWidth = 2.2 * (1 - e) + 0.6;
+        ctx.stroke();
+      }
+    }
+
+    ctx.save();
+    ctx.translate(E.x, E.y);
+    ctx.scale(k, k);
+    ctx.translate(T.x - E.x, T.y - E.y);
+    ctx.scale(s * press, s * press);
+    ctx.translate(-3, -2);
+
+    ctx.save();
+    ctx.shadowColor = 'rgba(92, 26, 0, 0.36)';
+    ctx.shadowBlur = 7 * k;
+    ctx.shadowOffsetX = 1.5 * k;
+    ctx.shadowOffsetY = 3.5 * k;
+    var gr = ctx.createLinearGradient(3, 2, 13, 21);
+    gr.addColorStop(0, '#FFA35A');
+    gr.addColorStop(0.38, '#FF6E14');
+    gr.addColorStop(0.8, '#FF5600');
+    gr.addColorStop(1, '#F04A00');
+    ctx.fillStyle = gr;
+    ctx.fill(CURSOR);
+    ctx.restore();
+
+    ctx.save();
+    ctx.clip(CURSOR);
+    var hl = ctx.createRadialGradient(6, 7.5, 0, 6, 7.5, 7.5);
+    hl.addColorStop(0, 'rgba(255, 255, 255, 0.52)');
+    hl.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    ctx.fillStyle = hl;
+    ctx.fillRect(-2, -2, 20, 26);
+    ctx.beginPath();
+    ctx.moveTo(3.6, 4.2);
+    ctx.lineTo(4.1, 17.4);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+    ctx.lineWidth = 0.55;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.strokeStyle = 'rgba(142, 44, 0, 0.82)';
+    ctx.lineWidth = 0.22;
+    ctx.lineJoin = 'round';
+    ctx.stroke(CURSOR);
+    ctx.restore();
+  }
+
+  function render(path, curHead, now) {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, VW, VH);
+
+    if (!path || curHead < 8) return;
+
+    var py = path.py, ps = path.ps;
+    var hi = idxAtS(ps, curHead);
+    if (hi < 2) return;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, HDR, VW, VH - HDR);
+    ctx.clip();
+
+    var i0 = 0, i1 = hi;
+    while (i0 < hi && py[i0] < HDR - 160 && py[Math.min(hi, i0 + 8)] < HDR - 160) i0 += 8;
+    i0 = Math.max(0, i0 - 10);
+    while (i1 > i0 && py[i1] > VH + 160 && py[Math.max(i0, i1 - 8)] > VH + 160) i1 -= 8;
+    i1 = Math.min(hi, i1 + 10);
+    if (i1 - i0 < 2) { ctx.restore(); return; }
+
+    var isAtTip = (i1 === hi);
+    var tipPt = isAtTip ? sampleAtS(path, curHead) : null;
+
+    var lift = path.lift;
+    if (lift && i1 > lift[0]) {
+      // Draw in 3 layered parts so the upper crossing branch of the 3D knot casts a real shadow over the lower branch!
+      var p0End = Math.min(i1, lift[0] + 1);
+      if (p0End - i0 >= 2) {
+        renderPart(path, i0, p0End, curHead, isAtTip && p0End === hi, tipPt, false, true);
+      }
+
+      var p1Start = Math.max(i0, lift[0]);
+      var p1End = Math.min(i1, lift[1]);
+      if (p1End - p1Start >= 2) {
+        renderPart(path, p1Start, p1End, curHead, isAtTip && p1End === hi, tipPt, true, false);
+      }
+
+      if (i1 > lift[1]) {
+        var p2Start = Math.max(i0, lift[1] - 2);
+        if (i1 - p2Start >= 2) {
+          renderPart(path, p2Start, i1, curHead, isAtTip, tipPt, false, false);
+        }
+      }
+    } else {
+      renderPart(path, i0, i1, curHead, isAtTip, tipPt, false, true);
+    }
+
+    if (path.fi && cursorK > 0) {
+      drawCursor(path.fi, now);
+    }
+
+    ctx.restore();
+  }
+
+  function tick(ts) {
+    raf = requestAnimationFrame(tick);
+    var dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
+    lastTs = ts;
+
+    if (!reduce) {
+      marquee += dt * 34;
+      shimmerT += dt * 115;
+    }
+
+    var path = buildLivePath();
+    if (!path) {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, VW, VH);
+      return;
+    }
+
+    targetHead = path.targetHead;
+    if (!headInit || Math.abs(targetHead - head) > 3200) {
+      head = targetHead;
+      headInit = true;
+    } else {
+      var alpha = 1 - Math.exp(-9.5 * dt);
+      head += (targetHead - head) * alpha;
+      if (Math.abs(targetHead - head) < 0.4) head = targetHead;
+    }
+
+    if (path.fi) {
+      var span = 56;
+      cursorK = smooth((head - (path.totalLen - span)) / span);
+      if (head >= path.totalLen - 6 && !clickT) {
+        clickT = ts;
+        if (clickLink) clickLink.classList.add('kl-lenta-hit');
+      }
+      if (head < path.totalLen - 40 && clickT) {
+        clickT = 0;
+        if (clickLink) clickLink.classList.remove('kl-lenta-hit');
+      }
+    } else {
+      cursorK = 0;
+      if (clickT) {
+        clickT = 0;
+        if (clickLink) clickLink.classList.remove('kl-lenta-hit');
+      }
+    }
+
+    render(path, head, ts);
+  }
+
+  function rebuild() {
+    measureMetrics();
+    collectSections();
+    var path = buildLivePath();
+    if (path) {
+      head = targetHead = path.targetHead;
+      headInit = true;
+      if (path.fi) {
+        cursorK = smooth((head - (path.totalLen - 56)) / 56);
+        if (head >= path.totalLen - 6) {
+          if (!clickT) clickT = performance.now();
+          if (clickLink) clickLink.classList.add('kl-lenta-hit');
+        } else {
+          clickT = 0;
+          if (clickLink) clickLink.classList.remove('kl-lenta-hit');
+        }
+      }
+      render(path, head, performance.now());
+    }
+  }
+
+  window.KliqLenta = {
+    rebuild: rebuild,
+    getState: function () {
+      var path = buildLivePath();
+      return {
+        version: 'v17',
+        hw: hw,
+        thickness: hw * 2,
+        fs: fs,
+        R: R,
+        dpr: dpr,
+        head: Math.round(head),
+        targetHead: Math.round(targetHead),
+        totalLen: path ? Math.round(path.totalLen) : 0,
+        cursorK: Number(cursorK.toFixed(3)),
+        hasFootLoop: !!(path && path.fi),
+        footInfo: path && path.fi ? {
+          cx: Math.round(path.fi.cx),
+          hwE: Number(path.fi.hwE.toFixed(1)),
+          yTop: Math.round(path.fi.yTop),
+          kb: Number(path.fi.kb.toFixed(1)),
+          colTop: Math.round(path.fi.colTop),
+          yLow: Math.round(path.fi.yLow),
+          floor: Math.round(path.fi.floor),
+          T: { x: Math.round(path.fi.T.x), y: Math.round(path.fi.T.y) },
+          E: { x: Math.round(path.fi.E.x), y: Math.round(path.fi.E.y) }
+        } : null,
+        sections: secs.map(function (s, idx) {
+          var r = s.el.getBoundingClientRect();
+          var sr = s.stage.getBoundingClientRect();
+          return {
+            idx: idx,
+            id: s.el.id || s.el.className,
+            side: s.side,
+            phrases: s.phrases,
+            secTop: Math.round(r.top),
+            secBot: Math.round(r.bottom),
+            stgTop: Math.round(sr.top),
+            stgBot: Math.round(sr.bottom),
+            seamY: path && path.seamY[idx] !== undefined ? Math.round(path.seamY[idx]) : null
+          };
+        })
+      };
+    }
+  };
+
+  var resizeTimer = 0;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(rebuild, 80);
+  }, { passive: true });
+
+  function start() {
+    rebuild();
+    if (!raf) raf = requestAnimationFrame(tick);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
+  }
+  window.addEventListener('load', function () {
+    setTimeout(rebuild, 150);
+  });
 })();

@@ -86,7 +86,7 @@
     return moving;
   }
 
-  var ctl = window.KS(sec, { td: [-10, 110, 230], tm: [8, 138, 268], layout: layout, frame: frame, rate: 1.55 });
+  var ctl = window.KS(sec, { td: [-260, -140, -20], tm: [-180, -80, 10], layout: layout, frame: frame, rate: 2.3 });
   if(!K.mobile()){
     sec.addEventListener('pointermove', function(e){
       var r = stage.getBoundingClientRect();

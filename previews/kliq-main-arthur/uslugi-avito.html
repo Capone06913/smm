@@ -78,106 +78,134 @@
   ]
 }
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Montserrat:wght@600;700;800;900&family=Onest:wght@400;500;600;700;800&family=Sofia+Sans+Extra+Condensed:wght@800;900&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:'Montserrat';src:url('assets/fonts/montserrat.woff2') format('woff2');font-weight:100 900;font-display:swap}
-@font-face{font-family:'Inter';src:url('assets/fonts/inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
-@font-face{font-family:'Playfair';src:url('assets/fonts/playfair-italic.woff2') format('woff2');font-style:italic;font-weight:400 800;font-display:swap}
-@font-face{font-family:'KliqSerif';src:url('assets/fonts/playfair-italic.woff2') format('woff2');font-style:italic;font-weight:400 800;font-display:swap}
-
 :root{
-  --bg:#FAF6F0;
-  --bg-alt:#F3EDE4;
-  --paper:#F5F0E8;
+  --bg:#F5F0E8;
+  --bg-soft:#FAF6EE;
+  --bg-alt:#EDE6DA;
   --surface:#FFFFFF;
-  --surface-soft:#FDFBF8;
   --ink:#121110;
-  --ink-2:#3C3A36;
-  --muted:#6E6B65;
-  --line:rgba(18,17,16,.10);
-  --line-strong:rgba(18,17,16,.18);
+  --ink-2:#3C3E47;
+  --indigo:#16256B;
+  --muted:#626572;
   --or:#FF4D00;
   --or-hover:#E64500;
-  --or-soft:rgba(255,77,0,.09);
   --bl:#0047FF;
   --bl-hover:#003AD1;
-  --bl-soft:rgba(0,71,255,.08);
   --av-green:#04E061;
-  --ok:#0F8A4B;
-  --ok-soft:rgba(15,138,75,.10);
-  --sh-1:0 2px 8px rgba(18,17,16,.04), 0 1px 2px rgba(18,17,16,.03);
-  --sh-2:0 14px 36px rgba(18,17,16,.07), 0 2px 6px rgba(18,17,16,.04);
-  --sh-3:0 26px 64px rgba(18,17,16,.10), 0 4px 12px rgba(18,17,16,.05);
-  --sh-or:0 12px 28px rgba(255,77,0,.24);
-  --r-sm:10px;
-  --r-md:16px;
-  --r-lg:22px;
-  --wrap:1760px;
-  --hdr-h:74px;
+  --line:rgba(18,17,16,.11);
+  --line-strong:rgba(18,17,16,.22);
+  --sh-1:0 2px 10px rgba(18,17,16,.05);
+  --sh-2:0 14px 36px rgba(18,17,16,.09);
+  --sh-3:0 24px 60px rgba(18,17,16,.13);
+  --sh-poster:7px 7px 0 #121110;
+  --sh-poster-sm:4px 4px 0 #121110;
   --ease:cubic-bezier(.22,1,.36,1);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --hdr-h:72px;
 }
 
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:var(--hdr-h)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg);color:var(--ink)}
 body{
-  margin:0;
   background:var(--bg);
   color:var(--ink);
-  font:400 16px/1.55 'Inter',system-ui,-apple-system,sans-serif;
+  font:400 16px/1.55 'Onest','Inter',system-ui,sans-serif;
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
+  padding-top:var(--hdr-h);
 }
-h1,h2,h3,h4{font-family:'Montserrat',system-ui,sans-serif;margin:0;letter-spacing:-.025em;color:var(--ink)}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
 img{display:block;max-width:100%}
-
-.wrap{width:100%;max-width:min(96vw,var(--wrap));margin:0 auto;padding:0 clamp(16px,2vw,34px)}
-.serif{font-family:'Playfair',Georgia,serif;font-style:italic;font-weight:700}
-.grid-bg{
-  background-color:var(--paper);
-  background-image:
-    linear-gradient(rgba(18,17,16,.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(18,17,16,.055) 1px, transparent 1px);
-  background-size:64px 64px;
-}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+section{scroll-margin-top:76px}
+.wrap{max-width:1360px;margin:0 auto;padding:0 44px}
+.dsp{font-family:'Sofia Sans Extra Condensed','Montserrat',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+.mono{font-family:'JetBrains Mono',monospace}
+.or{color:var(--or)}
+.bl{color:var(--bl)}
 
 /* ==========================================================================
-   BUTTONS & EXPRESSIVE HOVER ANIMATIONS (KLIQ + buttons.md)
+   BUTTONS + KINETIC KH-HOVER (buttons.md + brandbook/pr level)
    ========================================================================== */
 .btn{
-  position:relative;
-  overflow:hidden;
-  isolation:isolate;
+  position:relative;overflow:hidden;isolation:isolate;
   display:inline-flex;align-items:center;justify-content:center;gap:10px;
-  padding:15px 24px;border-radius:12px;
-  font:700 14.5px/1 'Montserrat',sans-serif;
-  transition:transform .32s var(--ease), box-shadow .32s var(--ease), background .28s var(--ease), color .28s var(--ease), border-color .28s var(--ease);
+  padding:15px 26px;border-radius:12px;
+  font:800 14.5px/1 'Montserrat',sans-serif;
+  letter-spacing:-.01em;
+  transition:transform .28s var(--ease), box-shadow .28s var(--ease), background .22s ease, border-color .22s ease, color .22s ease;
   white-space:nowrap;
 }
-.btn::before{
-  content:"";
-  position:absolute;inset:0;z-index:-1;
-  transform:translateY(102%);
-  transition:transform .38s var(--ease);
+.btn.or{
+  background:var(--or);color:#fff;
+  box-shadow:0 10px 24px rgba(255,77,0,.24);
 }
-.btn.or{background:var(--or);color:#fff;box-shadow:var(--sh-or)}
-.btn.or::before{background:#121110}
-.btn.bl{background:var(--bl);color:#fff;box-shadow:0 12px 26px rgba(0,71,255,.22)}
-.btn.bl::before{background:#121110}
-.btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line-strong)}
-.btn.ghost::before{background:var(--or)}
-@media(hover:hover) and (pointer:fine){
-  .btn:hover{transform:translateY(-2px)}
-  .btn:hover::before{transform:translateY(0)}
-  .btn.or:hover{box-shadow:0 16px 34px rgba(18,17,16,.24)}
-  .btn.bl:hover{box-shadow:0 16px 34px rgba(18,17,16,.24)}
-  .btn.ghost:hover{color:#fff;border-color:var(--or);box-shadow:var(--sh-or)}
+.btn.bl{
+  background:var(--bl);color:#fff;
+  box-shadow:0 10px 24px rgba(0,71,255,.22);
 }
+.btn.ink{
+  background:var(--ink);color:#fff;
+  box-shadow:0 10px 24px rgba(18,17,16,.2);
+}
+.btn.poster{
+  background:var(--or);color:#fff;
+  border:2px solid var(--ink);
+  box-shadow:var(--sh-poster-sm);
+  border-radius:10px;
+}
+.btn.poster.bl{background:var(--bl);color:#fff}
+.btn.poster.light{background:#fff;color:var(--ink)}
 .btn:active{transform:scale(.97);transition-duration:.12s}
 .btn:focus-visible, a:focus-visible, button:focus-visible{
-  outline:2px solid var(--bl);
-  outline-offset:3px;
+  outline:2px solid var(--bl);outline-offset:3px;
 }
+@media(hover:hover) and (pointer:fine){
+  .btn.or:hover{background:var(--or-hover);transform:translateY(-2px);box-shadow:0 16px 34px rgba(255,77,0,.32)}
+  .btn.bl:hover{background:var(--bl-hover);transform:translateY(-2px);box-shadow:0 16px 34px rgba(0,71,255,.32)}
+  .btn.ink:hover{background:var(--or);transform:translateY(-2px);box-shadow:0 16px 34px rgba(255,77,0,.3)}
+  .btn.poster:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+  .btn.poster:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+}
+
+/* Kinetic character roll-up + radial fill ripple (from brandbook & PR pages) */
+[data-kh]{position:relative;overflow:hidden;isolation:isolate}
+.kh-fill{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;z-index:-1}
+.kh-fill>i{
+  position:absolute;display:block;
+  left:var(--kh-x,50%);top:var(--kh-y,50%);
+  width:260%;aspect-ratio:1;border-radius:50%;
+  background:var(--kh-bg,rgba(18,17,16,.14));
+  transform:translate(-50%,-50%) scale(0);
+  transition:transform .52s var(--ease);
+}
+[data-kh].kh-on .kh-fill>i,
+[data-kh]:focus-visible .kh-fill>i{transform:translate(-50%,-50%) scale(1)}
+.kh-roll{display:inline-flex;align-items:center;overflow:hidden;line-height:1.15}
+.kh-ch{
+  display:inline-block;position:relative;white-space:pre;
+  transition:transform .38s var(--ease);
+  transition-delay:calc(var(--i,0) * 14ms);
+}
+.kh-ch::after{
+  content:attr(data-c);
+  position:absolute;left:0;top:1.35em;
+}
+[data-kh].kh-on .kh-ch,
+[data-kh]:focus-visible .kh-ch{transform:translateY(-1.35em)}
+.kh-ar{display:inline-block;transition:transform .32s var(--spring)}
+[data-kh].kh-on .kh-ar{transform:translate(4px,-2px)}
+
+/* Scroll reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease), transform .7s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.08s}
+.rv-d2{transition-delay:.16s}
+.rv-d3{transition-delay:.24s}
 
 /* ==========================================================================
    HEADER & MEGA MENU (1-to-1 with uslugi-socseti.html)
@@ -185,26 +213,20 @@ img{display:block;max-width:100%}
 .hdr{
   position:fixed;top:0;left:0;right:0;z-index:100;
   height:var(--hdr-h);
-  background:rgba(250,246,240,.92);
+  background:rgba(250,246,240,.93);
   backdrop-filter:blur(16px);
   border-bottom:1px solid var(--line);
 }
 .hdr-prog{
-  position:absolute;left:0;bottom:0;height:2px;width:0;
+  position:absolute;left:0;bottom:0;height:2.5px;width:0;
   background:linear-gradient(90deg,var(--or),var(--bl));
   transition:width .08s linear;
 }
-.hdr-in{
-  height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;
-}
+.hdr-in{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .logo{display:inline-flex;align-items:center;gap:10px;transition:transform .28s var(--ease)}
 .logo img{height:31px;width:auto}
 .nav{display:flex;align-items:center;gap:28px;font:600 15px/1 'Inter',sans-serif;color:var(--ink-2)}
-.nav > a, .dd-b{
-  position:relative;
-  padding:8px 2px;
-  transition:color .24s var(--ease), transform .24s var(--ease);
-}
+.nav > a, .dd-b{position:relative;padding:8px 2px;transition:color .24s var(--ease), transform .24s var(--ease)}
 .nav > a::after{
   content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;
   background:var(--or);transform:scaleX(0);transform-origin:left;
@@ -220,10 +242,8 @@ img{display:block;max-width:100%}
 .hdr.open .dd-b::after{transform:rotate(-135deg) translateY(-1px)}
 .tools{display:flex;align-items:center;gap:16px}
 .tl{
-  position:relative;
-  font:700 14px/1 'Montserrat',sans-serif;color:var(--ink);
-  padding:8px 4px;
-  transition:color .24s var(--ease), transform .24s var(--ease);
+  position:relative;font:700 14px/1 'Montserrat',sans-serif;color:var(--ink);
+  padding:8px 4px;transition:color .24s var(--ease), transform .24s var(--ease);
 }
 .tl::after{
   content:"";position:absolute;left:4px;right:4px;bottom:2px;height:2px;
@@ -246,13 +266,10 @@ img{display:block;max-width:100%}
   .tl:hover::after{transform:scaleX(1)}
   .mob-tog:hover{border-color:var(--or);color:var(--or)}
 }
-
 .mega{
   position:absolute;left:0;right:0;top:100%;
-  background:var(--surface);
-  border-bottom:1px solid var(--line);
-  box-shadow:var(--sh-3);
-  padding:22px 0;
+  background:var(--surface);border-bottom:1px solid var(--line);
+  box-shadow:var(--sh-3);padding:22px 0;
   opacity:0;pointer-events:none;transform:translateY(-8px);
   transition:opacity .24s var(--ease), transform .24s var(--ease);
 }
@@ -269,1269 +286,918 @@ img{display:block;max-width:100%}
   display:flex;align-items:center;justify-content:center;flex-shrink:0;
   transition:background .24s var(--ease), color .24s var(--ease), transform .26s var(--ease);
 }
-.mk-i.is-cur .mk-ib{background:var(--or-soft);color:var(--or)}
-.mk-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
-.mk-tx b{font:800 13.5px/1.2 'Montserrat',sans-serif}
-.mk-tx span{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mk-ar{margin-left:auto;color:var(--muted);font-weight:700;transition:transform .26s var(--ease), color .24s var(--ease)}
+.mk-i.is-cur .mk-ib{background:var(--or);color:#fff}
+.mk-tx{min-width:0;display:flex;flex-direction:column;gap:2px}
+.mk-tx b{font:700 14px/1.2 'Montserrat',sans-serif;color:var(--ink)}
+.mk-tx span{font:500 12px/1.25 'Onest',sans-serif;color:var(--muted)}
+.mk-ar{margin-left:auto;color:var(--muted);transition:transform .24s var(--ease), color .24s var(--ease)}
 @media(hover:hover) and (pointer:fine){
-  .mk-i:hover{background:var(--bg);border-color:var(--line-strong);transform:translateY(-2px);box-shadow:var(--sh-1)}
-  .mk-i:hover .mk-ib{background:var(--or-soft);color:var(--or);transform:scale(1.06) rotate(-4deg)}
-  .mk-i:hover .mk-ar{color:var(--or);transform:translateX(4px)}
+  .mk-i:hover{background:var(--bg);border-color:rgba(255,77,0,.28);transform:translateY(-2px);box-shadow:var(--sh-1)}
+  .mk-i:hover .mk-ib{background:var(--or);color:#fff;transform:scale(1.06) rotate(-4deg)}
+  .mk-i:hover .mk-ar{transform:translateX(4px);color:var(--or)}
 }
-.mob-links{display:none}
+.mob-links{display:none;flex-direction:column;gap:6px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.mob-links a{padding:10px 12px;border-radius:10px;font:700 15px/1.2 'Montserrat',sans-serif;background:var(--bg)}
 
 /* ==========================================================================
-   SCREEN 1 · APPROVED HERO COVER (V19)
+   BLOCK 1: HERO COVER (Ref 1 enhanced - big 3D АВИТО + green И + parallax)
    ========================================================================== */
-#s1{
+.s1{
   position:relative;
-  margin-top:var(--hdr-h);
-  width:100%;
-  min-height:clamp(680px, calc(100vh - var(--hdr-h)), 860px);
-  background:#F5EFE5;
+  background:#EFE7DC;
+  min-height:calc(100vh - var(--hdr-h));
+  max-height:920px;
+  display:flex;align-items:stretch;
   overflow:hidden;
   border-bottom:1px solid var(--line);
 }
-.s1-canvas{
-  position:relative;
-  width:100%;
-  max-width:1920px;
-  min-height:clamp(680px, calc(100vh - var(--hdr-h)), 860px);
-  margin:0 auto;
-  overflow:hidden;
+.s1-bg-wrap{
+  position:absolute;inset:0;overflow:hidden;pointer-events:none;
 }
 .s1-bg{
-  position:absolute;top:0;right:-16px;bottom:0;
-  width:min(1456px, 102%);
-  height:100%;
-  object-fit:cover;object-position:right center;
-  z-index:1;
+  width:100%;height:100%;object-fit:cover;object-position:76% 52%;
+  transform:scale(1.03) translate3d(var(--px,0px),var(--py,0px),0);
+  transition:transform .35s var(--ease);
+  will-change:transform;
 }
-.s1-mask{
-  position:absolute;top:0;left:0;bottom:0;
-  width:min(520px, 40%);
-  z-index:2;
-  background:linear-gradient(90deg, #F5EFE5 0%, #F5EFE5 74%, rgba(245,239,229,0) 100%);
+.s1-fade{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,#EFE7DC 0%,#EFE7DC 20%,rgba(239,231,220,.82) 31%,rgba(239,231,220,.12) 41%,rgba(239,231,220,0) 48%);
 }
-.s1-left{
-  position:relative;z-index:10;
-  width:min(520px, 44%);
-  min-height:clamp(680px, calc(100vh - var(--hdr-h)), 860px);
-  padding:42px 0 42px clamp(20px, 3.4vw, 56px);
-  display:flex;flex-direction:column;justify-content:space-between;gap:28px;
+.s1-in{
+  position:relative;z-index:3;width:100%;
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:42px 0 38px;
 }
-.av-meta{display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap}
-.av-meta img{height:30px;width:auto}
-.av-meta-sep{width:1px;height:20px;background:rgba(18,17,16,.20)}
-.av-meta-txt{font:600 13.5px/1.2 'Inter',sans-serif;color:var(--ink-2)}
+.s1-top{max-width:470px}
+.s1-brand{
+  display:inline-flex;align-items:center;gap:14px;margin-bottom:26px;
+}
+.s1-brand img{height:34px;width:auto}
+.s1-brand-sep{width:1.5px;height:24px;background:rgba(18,17,16,.2)}
+.s1-brand span{font:600 13.5px/1.25 'Onest',sans-serif;color:var(--ink-2)}
 
+/* Blue Figma-style selection box around ПРОДАЖИ ПОД КЛЮЧ */
 .sel-box{
   position:relative;display:inline-block;
   border:2px solid var(--bl);
-  padding:12px 22px 14px;
-  background:rgba(255,255,255,.58);
+  padding:16px 24px 14px;
+  background:rgba(255,255,255,.32);
+  backdrop-filter:blur(4px);
 }
-.sel-box .h{position:absolute;width:9px;height:9px;background:#fff;border:2px solid var(--bl)}
-.sel-box .h1{top:-5px;left:-5px}
-.sel-box .h2{top:-5px;right:-5px}
-.sel-box .h3{bottom:-5px;left:-5px}
-.sel-box .h4{bottom:-5px;right:-5px}
+.sel-box .nd{
+  position:absolute;width:9px;height:9px;
+  background:#fff;border:2px solid var(--bl);
+}
+.sel-box .nd.tl{left:-5px;top:-5px}
+.sel-box .nd.tr{right:-5px;top:-5px}
+.sel-box .nd.bl{left:-5px;bottom:-5px}
+.sel-box .nd.br{right:-5px;bottom:-5px}
 .s1-h1{
-  font:900 clamp(40px, 4vw, 58px)/.96 'Montserrat',sans-serif;
-  letter-spacing:-.04em;text-transform:uppercase;color:var(--ink);
+  font:900 clamp(44px,4.5vw,66px)/.95 'Montserrat',sans-serif;
+  letter-spacing:-.035em;text-transform:uppercase;color:var(--ink);
 }
-.or-plaque{
-  display:inline-block;margin-top:14px;
+
+.s1-tape{
+  display:inline-block;margin-top:16px;
   background:var(--or);color:#fff;
-  padding:10px 18px 11px;
-  font:900 clamp(17px, 1.55vw, 22px)/1 'Montserrat',sans-serif;
-  letter-spacing:-.01em;text-transform:uppercase;
-  transform:rotate(-1.8deg);
-  box-shadow:0 10px 24px rgba(255,77,0,.25);
+  padding:9px 18px;
+  font:900 clamp(14px,1.4vw,19px)/1.05 'Montserrat',sans-serif;
+  letter-spacing:.01em;text-transform:uppercase;
+  transform:rotate(-2deg);
+  box-shadow:0 10px 24px rgba(255,77,0,.22);
+  transition:transform .35s var(--spring);
 }
+.s1-tape:hover{transform:rotate(-0.5deg) scale(1.03)}
+
 .s1-lead{
-  margin:22px 0 0;max-width:410px;
-  font:500 16.5px/1.55 'Inter',sans-serif;color:var(--ink-2);
+  margin-top:24px;max-width:400px;
+  font:500 16.5px/1.52 'Onest',sans-serif;color:var(--ink-2);
 }
-.s1-actions{
-  margin-top:22px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
-}
+.s1-actions{margin-top:22px;display:flex;align-items:center;gap:12px;flex-wrap:nowrap}
+.s1-actions .btn{padding:13px 18px;font-size:13.5px}
+
+/* Open editorial stat at bottom-left - ZERO white box */
 .s1-stat{
-  padding-top:20px;border-top:1px solid rgba(18,17,16,.14);
-  display:flex;align-items:center;gap:18px;max-width:420px;
+  margin-top:34px;max-width:430px;
+  padding-top:18px;
+  border-top:1px solid rgba(18,17,16,.18);
+  display:flex;align-items:center;gap:18px;
 }
 .s1-stat-num{
-  font:900 clamp(38px, 3.3vw, 48px)/.95 'Montserrat',sans-serif;letter-spacing:-.04em;color:var(--bl);
-  white-space:nowrap;
+  font:900 clamp(40px,3.6vw,54px)/.88 'Montserrat',sans-serif;
+  color:var(--bl);letter-spacing:-.04em;white-space:nowrap;
 }
-.s1-stat-txt{font:700 14px/1.3 'Inter',sans-serif;color:var(--ink)}
-.s1-stat-txt small{display:block;margin-top:3px;font:500 12px/1.2 'Inter',sans-serif;color:var(--muted)}
+.s1-stat-txt{font:700 13.5px/1.3 'Onest',sans-serif;color:var(--ink)}
+.s1-stat-txt small{display:block;margin-top:3px;font:500 11.5px/1.2 'Onest',sans-serif;color:var(--muted)}
 
 /* ==========================================================================
-   SCREEN 2 · VALUE + INTERACTIVE TABS + DRAGGABLE BEFORE/AFTER CURTAIN
+   BLOCK 2: VOLUMETRIC WAVE + 4 AUDIENCES + LIVE AVITO SEARCH (Ref 2 & 3)
    ========================================================================== */
-#s2{
-  padding:clamp(42px, 4vw, 64px) 0;
+.s2{
+  position:relative;
+  background:#FAF6EE;
+  overflow:hidden;
   border-bottom:1px solid var(--line);
 }
-.s2-head{
-  display:flex;align-items:flex-end;justify-content:space-between;gap:28px;
-  margin-bottom:26px;
-}
-.s2-head h2{
-  font:900 clamp(34px, 3.6vw, 54px)/1.02 'Montserrat',sans-serif;
-  letter-spacing:-.035em;
-}
-.s2-head h2 .serif{color:var(--or);font-weight:700}
-.s2-lead{
-  margin:10px 0 0;
-  font:500 16px/1.48 'Inter',sans-serif;
-  color:var(--ink-2);
-  max-width:600px;
-}
-.s2-metrics{
-  display:flex;align-items:center;gap:24px;
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:14px 24px;
-  box-shadow:var(--sh-1);
-  flex-shrink:0;
-}
-.s2-m b{
-  display:block;
-  font:900 28px/1 'Montserrat',sans-serif;
-  letter-spacing:-.03em;
-}
-.s2-m.m-or b{color:var(--or)}
-.s2-m.m-bl b{color:var(--bl)}
-.s2-m.m-ink b{color:var(--ink)}
-.s2-m span{
-  display:block;margin-top:4px;
-  font:600 12px/1.2 'Inter',sans-serif;
-  color:var(--muted);
-}
-.s2-m-sep{width:1px;height:38px;background:var(--line)}
-
-.s2-body{
-  display:grid;
-  grid-template-columns:minmax(340px, 470px) 1fr;
-  gap:24px;
-  align-items:stretch;
-}
-.s2-tabs{
-  display:flex;flex-direction:column;gap:12px;
-}
-.s2-tab{
-  position:relative;overflow:hidden;
-  width:100%;text-align:left;
-  background:var(--surface);
-  border:1.5px solid var(--line);
-  border-radius:18px;
-  padding:18px 20px;
-  display:grid;
-  grid-template-columns:44px 1fr 22px;
-  gap:14px;
-  align-items:start;
-  box-shadow:var(--sh-1);
-  transition:transform .28s var(--ease), border-color .24s var(--ease), box-shadow .28s var(--ease), background .24s var(--ease);
-}
-.s2-tab .num{
-  font:900 24px/1 'Montserrat',sans-serif;
-  letter-spacing:-.03em;
-  color:var(--muted);
-  transition:color .24s var(--ease);
-}
-.s2-tab .tcopy b{
-  display:block;
-  font:800 17px/1.2 'Montserrat',sans-serif;
-  color:var(--ink);
-  margin-bottom:5px;
-}
-.s2-tab .tcopy p{
-  margin:0;
-  font:400 13.5px/1.44 'Inter',sans-serif;
-  color:var(--ink-2);
-}
-.s2-tab .arr{
-  font:800 18px/1 'Montserrat',sans-serif;
-  color:var(--muted);
-  text-align:right;
-  transition:transform .28s var(--ease), color .24s var(--ease);
-}
-.s2-tab.active{
-  background:var(--surface);
-  border:2px solid var(--or);
-  box-shadow:0 16px 34px rgba(255,77,0,.13);
-}
-.s2-tab.active .num,
-.s2-tab.active .arr{color:var(--or)}
-.s2-tab.active .arr{transform:translate(2px,-2px)}
-@media(hover:hover) and (pointer:fine){
-  .s2-tab:hover{transform:translateX(4px);border-color:rgba(255,77,0,.45);box-shadow:var(--sh-2)}
-  .s2-tab:hover .arr{color:var(--or);transform:translate(3px,-3px)}
-}
-.s2-tab:active{transform:scale(.99)}
-
 .s2-stage{
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:22px;
-  padding:20px;
-  box-shadow:var(--sh-2);
-  display:flex;flex-direction:column;gap:14px;
-}
-.s2-stage-top{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-}
-.s2-brand{
-  display:flex;align-items:center;gap:10px;
-}
-.s2-brand img{height:24px;width:auto}
-.s2-brand strong{font:800 14.5px/1 'Montserrat',sans-serif;color:var(--ink)}
-.s2-brand span{font:600 12.5px/1 'Inter',sans-serif;color:var(--muted)}
-.s2-toggle{
-  display:inline-flex;
-  background:var(--bg-alt);
-  border:1px solid var(--line);
-  border-radius:999px;
-  padding:3px;
-  gap:2px;
-}
-.s2-toggle button{
-  font:700 12px/1 'Montserrat',sans-serif;
-  padding:8px 14px;
-  border-radius:999px;
-  color:var(--muted);
-  transition:background .24s var(--ease), color .24s var(--ease), transform .2s var(--ease), box-shadow .24s var(--ease);
-}
-.s2-toggle button.on{
-  background:var(--or);
-  color:#fff;
-  box-shadow:0 6px 14px rgba(255,77,0,.22);
-}
-@media(hover:hover) and (pointer:fine){
-  .s2-toggle button:not(.on):hover{color:var(--ink);background:rgba(18,17,16,.05)}
-}
-
-/* Interactive Before/After curtain: BOTH layers fill 100% of stage! */
-.s2-ba{
   position:relative;
-  flex:1;
-  min-height:370px;
-  border-radius:16px;
-  overflow:hidden;
-  border:1px solid var(--line);
-  background:#EAE4DA;
-  user-select:none;
-  touch-action:none;
-  cursor:ew-resize;
-  --pos:52%;
+  max-width:1440px;margin:0 auto;
+  min-height:820px;
+  padding:52px 44px 48px;
+  display:flex;flex-direction:column;justify-content:space-between;
 }
-.s2-ba img{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  pointer-events:none;
+.s2-wave-wrap{
+  position:absolute;inset:0;pointer-events:none;overflow:hidden;
 }
-.s2-ba .img-before{z-index:1}
-.s2-ba .img-after{
-  z-index:2;
-  clip-path:inset(0 0 0 var(--pos));
+.s2-wave-img{
+  width:100%;height:100%;object-fit:cover;object-position:62% 54%;
+  transform:scale(1.02) translate3d(var(--wx,0px),var(--wy,0px),0);
+  transition:transform .45s var(--ease);
 }
-.s2-ba-line{
-  position:absolute;top:0;bottom:0;left:var(--pos);
-  width:3px;background:#fff;
-  transform:translateX(-1.5px);
-  box-shadow:0 0 14px rgba(18,17,16,.38);
-  z-index:4;pointer-events:none;
+.s2-head{position:relative;z-index:4;max-width:740px}
+.s2-toprow{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.s2-toprow img{height:34px;width:auto}
+.s2-vsep{width:1.5px;height:28px;background:rgba(22,37,107,.22)}
+.s2-sub{font:700 13.5px/1.25 'Onest',sans-serif;color:var(--indigo)}
+.s2-sub span{display:block;font-weight:500;color:var(--muted);margin-top:2px}
+.s2-h2{
+  font-size:clamp(54px,6.2vw,92px);line-height:.87;color:var(--indigo);
 }
-.s2-ba-knob{
-  position:absolute;top:50%;left:var(--pos);
-  transform:translate(-50%,-50%);
-  width:46px;height:46px;border-radius:50%;
-  background:var(--or);color:#fff;
-  border:3px solid #fff;
-  display:flex;align-items:center;justify-content:center;
-  font:900 17px/1 'Inter',sans-serif;
-  box-shadow:0 10px 24px rgba(18,17,16,.28);
-  z-index:5;
-  transition:transform .22s var(--ease), background .22s var(--ease);
-}
-@media(hover:hover) and (pointer:fine){
-  .s2-ba:hover .s2-ba-knob{transform:translate(-50%,-50%) scale(1.08)}
-}
-.s2-ba.is-dragging .s2-ba-knob{transform:translate(-50%,-50%) scale(1.12);background:var(--bl)}
-.ba-tag{
-  position:absolute;top:14px;z-index:4;
-  padding:7px 12px;border-radius:999px;
-  font:800 12px/1 'Montserrat',sans-serif;
-  pointer-events:none;
-  transition:opacity .2s var(--ease);
-}
-.ba-tag.before{left:14px;background:rgba(18,17,16,.84);color:#fff}
-.ba-tag.after{right:14px;background:var(--bl);color:#fff;box-shadow:0 6px 16px rgba(0,71,255,.28)}
-.s2-ba-hint{
-  position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:4;
-  padding:6px 12px;border-radius:999px;
-  background:rgba(18,17,16,.74);color:#fff;
-  font:600 11.5px/1 'Inter',sans-serif;
-  pointer-events:none;white-space:nowrap;
-}
+.s2-h2 .or{color:var(--or)}
 
-.s2-listing{
-  background:var(--paper);
-  border:1px solid var(--line);
+/* Open editorial scale metric (NO white card) */
+.s2-scale{
+  position:relative;z-index:4;margin-top:26px;
+  display:flex;align-items:flex-end;gap:18px;max-width:460px;
+}
+.s2-scale-num{
+  font-size:clamp(54px,5vw,76px);line-height:.82;color:var(--bl);white-space:nowrap;
+}
+.s2-scale-num b{color:var(--or);font-size:.55em;margin-left:3px;vertical-align:top}
+.s2-scale-meta{
+  padding-bottom:3px;border-left:2.5px solid var(--or);padding-left:14px;
+}
+.s2-scale-t{font:700 14.5px/1.28 'Onest',sans-serif;color:var(--indigo)}
+.s2-scale-src{margin-top:4px;font:500 11.5px/1.2 'Onest',sans-serif;color:var(--muted)}
+
+/* 4 audience labels positioned harmoniously around the wave */
+.s2-lbl{
+  position:absolute;z-index:5;
+  transition:transform .3s var(--spring);
+}
+.s2-lbl:hover{transform:translateY(-3px)}
+.s2-lbl h3{font-size:30px;line-height:.94;letter-spacing:.005em}
+.s2-lbl p{margin-top:4px;font:500 13px/1.3 'Onest',sans-serif}
+.s2-lbl.l-master{left:44px;bottom:40px;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.65)}
+.s2-lbl.l-master p{color:rgba(255,255,255,.92)}
+.s2-lbl.l-private{left:47%;bottom:136px;transform:translateX(-50%);text-align:center;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.75)}
+.s2-lbl.l-private:hover{transform:translateX(-50%) translateY(-3px)}
+.s2-lbl.l-private p{color:rgba(255,255,255,.92)}
+.s2-lbl.l-shop{left:43%;top:358px;transform:translateX(-50%);text-align:right}
+.s2-lbl.l-shop:hover{transform:translateX(-50%) translateY(-3px)}
+.s2-lbl.l-shop h3{color:var(--or)}
+.s2-lbl.l-shop p{color:var(--indigo)}
+.s2-lbl.l-factory{right:44px;top:482px;text-align:left}
+.s2-lbl.l-factory h3{color:var(--bl)}
+.s2-lbl.l-factory p{color:var(--indigo)}
+
+/* Bottom bar: open facts + LIVE AVITO SEARCH */
+.s2-bottom{
+  position:relative;z-index:6;
+  margin-top:auto;
+  display:flex;align-items:flex-end;justify-content:flex-end;gap:28px;
+  padding-top:260px;
+}
+.s2-search-box{
+  width:min(470px,100%);
+  background:linear-gradient(180deg,rgba(250,246,238,0) 0%,rgba(250,246,238,.92) 36%,#FAF6EE 100%);
+  padding:8px 4px 4px 12px;
   border-radius:14px;
-  padding:14px 18px;
-  display:grid;
-  grid-template-columns:1fr auto;
-  gap:16px;
-  align-items:center;
-  transition:border-color .24s var(--ease), background .24s var(--ease);
 }
-.s2-listing.is-err{
-  border-color:rgba(255,77,0,.4);
-  background:rgba(255,77,0,.04);
+.s2-search-bar{
+  position:relative;
+  display:flex;align-items:center;gap:10px;
+  background:#fff;
+  border:2px solid var(--ink);
+  border-radius:14px;
+  padding:7px 8px 7px 16px;
+  box-shadow:var(--sh-poster-sm);
 }
-.s2-old{
-  font:500 12.5px/1.3 'Inter',sans-serif;
-  color:var(--muted);
-  margin-bottom:4px;
+.s2-search-ico{color:var(--muted);flex-shrink:0}
+.s2-search-input{
+  flex:1;min-width:0;border:0;outline:0;background:transparent;
+  font:600 15px/1.2 'Onest',sans-serif;color:var(--ink);
 }
-.s2-old s{color:#9E3A26}
-.s2-title{
-  font:800 17px/1.25 'Montserrat',sans-serif;
-  color:var(--ink);
-  margin-bottom:7px;
+.s2-caret{
+  display:inline-block;width:2px;height:18px;background:var(--or);
+  vertical-align:middle;margin-left:2px;
+  animation:blink .9s steps(2) infinite;
 }
-.s2-meta{
-  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.s2-search-btn{
+  position:relative;
+  background:var(--bl);color:#fff;
+  padding:11px 22px;border-radius:10px;
+  font:800 14px/1 'Montserrat',sans-serif;
+  transition:background .2s, transform .22s var(--spring);
 }
-.s2-meta span{
-  font:700 11.5px/1 'Inter',sans-serif;
-  padding:5px 9px;border-radius:999px;
-  background:var(--surface);border:1px solid var(--line);color:var(--ink-2);
+.s2-search-btn:hover{background:var(--or);transform:scale(1.03)}
+.s2-cursor{
+  position:absolute;right:-14px;bottom:-18px;width:30px;height:30px;
+  pointer-events:none;
+  filter:drop-shadow(0 4px 8px rgba(18,17,16,.24));
+  animation:cursorBob 3.2s var(--ease) infinite;
 }
-.s2-meta span.ok{background:var(--ok-soft);border-color:rgba(15,138,75,.25);color:var(--ok)}
-.s2-price{text-align:right}
-.s2-price b{
-  display:block;
-  font:900 26px/1 'Montserrat',sans-serif;
-  letter-spacing:-.03em;
-  color:var(--bl);
+@keyframes cursorBob{
+  0%,100%{transform:translate(0,0) rotate(0deg)}
+  45%{transform:translate(-5px,-4px) rotate(-6deg)}
+  55%{transform:translate(-5px,-4px) scale(.92)}
 }
-.s2-price small{
-  display:block;margin-top:4px;
-  font:700 12px/1 'Inter',sans-serif;
-  color:var(--ok);
+.s2-queries{
+  margin-top:10px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  font:600 12.5px/1.3 'Onest',sans-serif;color:var(--indigo);
 }
+.s2-qlink{
+  border-bottom:1.5px dashed rgba(22,37,107,.38);
+  padding-bottom:1px;transition:color .2s, border-color .2s;
+}
+.s2-qlink:hover, .s2-qlink.is-on{color:var(--or);border-color:var(--or)}
+.s2-live-note{
+  margin-top:8px;min-height:20px;
+  font:600 13px/1.35 'Onest',sans-serif;color:var(--ink-2);
+}
+.s2-live-note b{color:var(--bl)}
 
 /* ==========================================================================
-   SCREEN 3 · ELECTRIC BLUE PANEL + LIVE ANIMATED AVITO CHAT (5 NICHES)
+   BLOCK 3: POSTER COLLAGE "ОТ ОБЪЯВЛЕНИЯ ДО ЗАКАЗА" + MARQUEE (Ref 5, 6, 8)
    ========================================================================== */
-#s3{
-  background:var(--bl);
-  color:#fff;
-  padding:clamp(42px, 4vw, 62px) 0;
-  border-bottom:1px solid rgba(255,255,255,.14);
+.s3{
+  position:relative;
+  background-color:#F6F1E7;
+  background-image:
+    linear-gradient(to right, rgba(18,17,16,.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18,17,16,.045) 1px, transparent 1px);
+  background-size:44px 44px;
+  padding-top:78px;
+  overflow:hidden;
+  border-bottom:1px solid var(--line);
 }
 .s3-grid{
   display:grid;
-  grid-template-columns:minmax(360px, 570px) 1fr;
+  grid-template-columns:280px minmax(0,1fr) 280px;
   gap:28px;
-  align-items:stretch;
+  align-items:center;
 }
-.s3-left{
-  display:flex;flex-direction:column;justify-content:space-between;gap:18px;
-}
-.s3-kicker{
-  display:inline-flex;align-items:center;gap:9px;
-  background:rgba(255,255,255,.14);
-  border:1px solid rgba(255,255,255,.22);
-  border-radius:999px;
-  padding:7px 14px;
-  font:700 12.5px/1 'Montserrat',sans-serif;
-  color:#fff;
-  margin-bottom:14px;
-}
-.s3-kicker img{height:18px;width:auto}
-.s3-title{
-  font:900 clamp(32px, 3.3vw, 48px)/1.02 'Montserrat',sans-serif;
-  letter-spacing:-.035em;
-  color:#fff;
-}
-.s3-title .serif{
-  display:block;margin-top:4px;
-  color:#FFD400;
-  font-size:clamp(30px, 3.1vw, 46px);
-  font-weight:700;
-}
+.s3-col{display:flex;flex-direction:column;gap:26px}
 
-.s3-niches{
-  margin-top:18px;
-  display:grid;
-  grid-template-columns:1.18fr 1fr;
-  gap:12px;
-}
-.s3-niche-main{
-  position:relative;
-  border-radius:18px;
-  overflow:hidden;
-  min-height:300px;
-  border:2px solid #fff;
-  box-shadow:0 16px 34px rgba(0,22,90,.30);
-}
-.s3-niche-main img{
-  width:100%;height:100%;object-fit:cover;object-position:center 22%;
-  transition:transform .45s var(--ease);
-}
-.s3-niche-main::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg, rgba(18,17,16,.06) 35%, rgba(18,17,16,.84) 100%);
-}
-.s3-niche-label{
-  position:absolute;left:14px;right:14px;bottom:12px;z-index:3;
-  color:#fff;text-align:left;
-}
-.s3-niche-label small{
-  display:block;
-  font:700 10.5px/1 'Montserrat',sans-serif;
-  letter-spacing:.04em;text-transform:uppercase;
-  color:rgba(255,255,255,.82);
-  margin-bottom:3px;
-}
-.s3-niche-label b{
-  display:block;
-  font:800 16px/1.15 'Montserrat',sans-serif;
-}
-.s3-live-pill{
-  position:absolute;top:12px;left:12px;z-index:3;
-  background:var(--or);color:#fff;
-  padding:5px 10px;border-radius:999px;
-  font:800 11px/1 'Montserrat',sans-serif;
-}
-
-.s3-niche-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  grid-template-rows:1fr 1fr;
-  gap:10px;
-}
-.s3-niche-sub{
-  position:relative;
-  border-radius:14px;
-  overflow:hidden;
-  min-height:142px;
-  border:1.5px solid rgba(255,255,255,.32);
-  padding:0;
-  transition:transform .28s var(--ease), border-color .24s var(--ease), box-shadow .28s var(--ease);
-}
-.s3-niche-sub img{
-  width:100%;height:100%;object-fit:cover;object-position:center 22%;
-  transition:transform .4s var(--ease);
-}
-.s3-niche-sub::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg, rgba(18,17,16,.06) 35%, rgba(18,17,16,.84) 100%);
-  pointer-events:none;
-}
-.s3-niche-sub .s3-niche-label{left:10px;right:10px;bottom:8px}
-.s3-niche-sub .s3-niche-label b{font-size:12.5px}
-.s3-niche-sub.is-active{
-  border:2px solid #FFD400;
-  box-shadow:0 0 0 2px rgba(255,212,0,.35);
-}
-@media(hover:hover) and (pointer:fine){
-  .s3-niche-sub:hover{transform:translateY(-3px);border-color:#fff;box-shadow:0 12px 24px rgba(0,22,90,.35)}
-  .s3-niche-sub:hover img{transform:scale(1.06)}
-}
-.s3-niche-sub:active{transform:scale(.97)}
-
-/* Niche switcher pill bar (extra fast switching on desktop & mobile) */
-.s3-pills{
-  display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;
-}
-.s3-pill{
-  padding:8px 13px;border-radius:999px;
-  font:700 12.5px/1 'Montserrat',sans-serif;
-  background:rgba(255,255,255,.14);
-  border:1px solid rgba(255,255,255,.26);
-  color:#fff;
-  transition:background .24s var(--ease), color .24s var(--ease), transform .24s var(--ease), border-color .24s var(--ease);
-}
-.s3-pill.is-active{
-  background:#fff;color:var(--bl);border-color:#fff;
-  box-shadow:0 8px 18px rgba(0,22,90,.24);
-}
-@media(hover:hover) and (pointer:fine){
-  .s3-pill:not(.is-active):hover{background:rgba(255,255,255,.24);transform:translateY(-2px)}
-}
-.s3-pill:active{transform:scale(.96)}
-
-.s3-addon{
-  background:rgba(255,255,255,.13);
-  border:1px solid rgba(255,255,255,.24);
-  border-radius:16px;
-  padding:14px 16px;
-  display:flex;align-items:center;gap:14px;
-}
-.s3-addon-badge{
-  background:var(--or);color:#fff;
-  font:900 11px/1.1 'Montserrat',sans-serif;
-  text-transform:uppercase;letter-spacing:.04em;
-  padding:8px 11px;border-radius:10px;
-  white-space:nowrap;
-}
-.s3-addon p{
-  margin:0;
-  font:500 13px/1.38 'Inter',sans-serif;
-  color:rgba(255,255,255,.94);
-}
-
-/* Right: Crisp White Avito Chat Window */
-.s3-chat{
-  background:#FFFFFF;
-  color:var(--ink);
-  border-radius:24px;
-  box-shadow:0 28px 64px rgba(0,22,90,.32);
-  display:flex;flex-direction:column;
-  overflow:hidden;
-}
-.s3-chat-head{
-  padding:16px 22px;
-  background:#FBF9F6;
-  border-bottom:1px solid var(--line);
-  display:flex;align-items:center;justify-content:space-between;gap:14px;
-}
-.s3-chat-item{display:flex;align-items:center;gap:12px;min-width:0}
-.s3-chat-thumb{
-  width:50px;height:50px;border-radius:12px;
-  object-fit:cover;object-position:center 20%;
-  border:1px solid var(--line);flex-shrink:0;
-}
-.s3-chat-item b{
-  display:block;
-  font:800 15.5px/1.2 'Montserrat',sans-serif;
-  color:var(--ink);
-}
-.s3-chat-item span{
-  display:inline-flex;align-items:center;gap:6px;margin-top:3px;
-  font:600 12.5px/1.2 'Inter',sans-serif;
-  color:var(--ok);
-}
-.s3-dot{width:8px;height:8px;border-radius:50%;background:var(--av-green);display:inline-block}
-.s3-chat-right{display:flex;align-items:center;gap:12px;flex-shrink:0}
-.s3-chat-price{
-  font:900 18px/1 'Montserrat',sans-serif;
-  color:var(--bl);
-  background:var(--bl-soft);
-  padding:8px 13px;border-radius:10px;
-  white-space:nowrap;
-}
-.s3-chat-right img{height:24px;width:auto}
-
-.dbody{
-  flex:1;
-  padding:16px 22px;
-  display:flex;flex-direction:column;gap:9px;
-  background:#FFFFFF;
-  min-height:470px;
-}
-.d-day{
-  align-self:center;
-  font:700 11px/1 'Montserrat',sans-serif;
-  color:var(--muted);
-  background:var(--paper);
-  padding:5px 12px;border-radius:999px;
-  margin-bottom:2px;
-}
-.msg{
-  max-width:82%;
-  padding:10px 14px;
-  border-radius:16px;
-  font:400 13.5px/1.4 'Inter',sans-serif;
-  color:var(--ink);
-  opacity:0;
-  transform:translateY(8px);
-  transition:opacity .32s var(--ease), transform .32s var(--ease);
-}
-.msg.is-shown{opacity:1;transform:none}
-.msg.in{
-  align-self:flex-start;
-  background:#F2EFEA;
-  border-bottom-left-radius:5px;
-}
-.msg.out{
-  align-self:flex-end;
-  background:#EBF1FF;
-  border:1px solid rgba(0,71,255,.16);
-  border-bottom-right-radius:5px;
-}
-.msg .meta{
-  display:block;margin-top:4px;
-  font:600 10.5px/1 'Inter',sans-serif;
-  color:var(--muted);
-  text-align:right;
-}
-.s3-status{
-  margin-top:auto;
-  align-self:center;
-  background:var(--ok-soft);
-  color:var(--ok);
-  border:1px solid rgba(15,138,75,.22);
-  padding:7px 14px;border-radius:999px;
-  font:700 12px/1.2 'Montserrat',sans-serif;
-  text-align:center;
-  opacity:0;transform:translateY(6px);
-  transition:opacity .32s var(--ease), transform .32s var(--ease);
-}
-.s3-status.is-shown{opacity:1;transform:none}
-.s3-chat-foot{
-  padding:12px 22px 15px;
-  background:#FBF9F6;
-  border-top:1px solid var(--line);
-  display:flex;align-items:center;gap:12px;
-}
-.s3-input{
-  flex:1;
+/* Poster cards: hard black border + solid offset shadow + 3D tilt - ZERO 01-04 badges! */
+.pcard{
   background:#fff;
-  border:1px solid var(--line);
-  border-radius:999px;
-  padding:10px 16px;
-  font:500 13px/1 'Inter',sans-serif;
-  color:var(--muted);
+  border:2.2px solid var(--ink);
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:var(--sh-poster);
+  transform-style:preserve-3d;
+  transition:transform .35s var(--ease), box-shadow .35s var(--ease);
+  will-change:transform;
 }
-.s3-send{
-  width:38px;height:38px;border-radius:50%;
-  background:var(--bl);color:#fff;
-  display:flex;align-items:center;justify-content:center;
-  font:800 15px/1 'Inter',sans-serif;
-  transition:transform .24s var(--ease), background .24s var(--ease);
-}
+.pcard.t-l1{transform:rotate(-3.2deg)}
+.pcard.t-l2{transform:rotate(2.4deg)}
+.pcard.t-r1{transform:rotate(3deg)}
+.pcard.t-r2{transform:rotate(-2.4deg)}
 @media(hover:hover) and (pointer:fine){
-  .s3-send:hover{background:var(--or);transform:scale(1.08)}
+  .pcard:hover{
+    box-shadow:11px 11px 0 var(--or);
+    z-index:5;
+  }
 }
+.pcard-img{
+  aspect-ratio:4/3;overflow:hidden;background:#F3ECE0;
+  border-bottom:2px solid var(--ink);
+}
+.pcard-img img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .55s var(--ease);
+}
+.pcard:hover .pcard-img img{transform:scale(1.06)}
+.pcard-body{padding:14px 16px 16px}
+.pcard-body h3{font:900 17px/1.15 'Montserrat',sans-serif;color:var(--ink)}
+.pcard-body p{margin-top:5px;font:500 13px/1.38 'Onest',sans-serif;color:var(--muted)}
+
+/* Center poster typography stack */
+.s3-center{text-align:center;display:flex;flex-direction:column;align-items:center}
+.s3-kicker{
+  display:inline-flex;align-items:center;gap:12px;margin-bottom:22px;
+  font:600 14px/1.2 'Onest',sans-serif;color:var(--ink-2);
+}
+.s3-kicker img{height:24px;width:auto}
+.s3-stack{display:flex;flex-direction:column;align-items:center;gap:6px;position:relative}
+.s3-line1{
+  position:relative;display:inline-block;
+  border:2.2px solid var(--bl);
+  background:rgba(255,255,255,.72);
+  padding:10px 24px;
+  font:900 clamp(34px,3.8vw,54px)/1 'Montserrat',sans-serif;
+  letter-spacing:-.03em;text-transform:uppercase;color:var(--ink);
+}
+.s3-line1 .nd{position:absolute;width:8px;height:8px;background:#fff;border:2px solid var(--bl)}
+.s3-line1 .nd.tl{left:-5px;top:-5px}
+.s3-line1 .nd.tr{right:-5px;top:-5px}
+.s3-line1 .nd.bl{left:-5px;bottom:-5px}
+.s3-line1 .nd.br{right:-5px;bottom:-5px}
+
+.s3-line2{
+  display:inline-block;
+  background:var(--or);color:#fff;
+  padding:10px 28px;
+  font:900 clamp(36px,4vw,58px)/1 'Montserrat',sans-serif;
+  letter-spacing:-.03em;text-transform:uppercase;
+  transform:rotate(-1.8deg);
+  box-shadow:5px 5px 0 var(--ink);
+  transition:transform .32s var(--spring);
+}
+.s3-line3{
+  position:relative;display:inline-block;
+  background:var(--bl);color:#fff;
+  padding:12px 34px;
+  font:900 clamp(44px,4.8vw,70px)/.98 'Montserrat',sans-serif;
+  letter-spacing:-.03em;text-transform:uppercase;
+  transform:rotate(1.1deg);
+  box-shadow:6px 6px 0 var(--ink);
+  transition:transform .32s var(--spring);
+}
+.s3-stack:hover .s3-line2{transform:rotate(-.6deg) scale(1.02)}
+.s3-stack:hover .s3-line3{transform:rotate(.3deg) scale(1.02)}
+.s3-cursor{
+  position:absolute;right:-16px;bottom:-22px;width:44px;height:44px;
+  filter:drop-shadow(0 6px 10px rgba(18,17,16,.28));
+  animation:cursorBob 3s var(--ease) infinite;
+}
+.s3-desc{
+  margin-top:30px;max-width:520px;
+  font:500 16.5px/1.55 'Onest',sans-serif;color:var(--ink-2);
+}
+
+/* Open editorial stats directly on graph paper - ZERO white box */
+.s3-stats{
+  margin-top:46px;
+  padding:28px 0 42px;
+  border-top:1.5px solid rgba(18,17,16,.14);
+  display:flex;align-items:center;justify-content:center;gap:56px;flex-wrap:wrap;
+}
+.s3-st{display:flex;align-items:baseline;gap:12px}
+.s3-st strong{
+  font:900 clamp(30px,2.8vw,40px)/1 'Montserrat',sans-serif;
+  letter-spacing:-.035em;
+}
+.s3-st span{font:600 13.5px/1.28 'Onest',sans-serif;color:var(--ink-2);max-width:140px}
+
+/* Living orange marquee */
+.s3-marq{
+  background:var(--or);color:#fff;
+  padding:15px 0;
+  border-top:2px solid var(--ink);
+  overflow:hidden;
+}
+.s3-marq-track{
+  display:flex;width:max-content;gap:34px;
+  font:800 16px/1 'Montserrat',sans-serif;
+  letter-spacing:.01em;
+  animation:marq 28s linear infinite;
+}
+.s3-marq:hover .s3-marq-track{animation-play-state:paused}
+.s3-marq-item{display:inline-flex;align-items:center;gap:34px;white-space:nowrap}
+.s3-marq-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.72)}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* ==========================================================================
-   SCREEN 4 · AUDIENCES & INTERACTIVE AVITO SEARCH
+   BLOCK 4: BEFORE -> AFTER (Ref 7 enhanced - 3 interactive cases, flat tabs)
    ========================================================================== */
-#s4{
-  padding:clamp(42px, 4vw, 64px) 0;
+.s4{
+  background:var(--bg);
+  padding:88px 0 84px;
   border-bottom:1px solid var(--line);
 }
 .s4-top{
-  display:flex;align-items:flex-end;justify-content:space-between;gap:28px;
-  margin-bottom:24px;
+  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);
+  gap:32px;align-items:end;margin-bottom:34px;
 }
-.s4-hl-wrap{position:relative;flex-shrink:0}
-.sel-frame{
-  position:relative;
-  display:inline-block;
-  border:2px solid var(--bl);
-  padding:10px 22px;
-  background:rgba(255,255,255,.72);
+.s4-h2{
+  font:900 clamp(36px,4.2vw,58px)/1.02 'Montserrat',sans-serif;
+  letter-spacing:-.035em;color:var(--ink);
 }
-.sel-frame .h{
-  position:absolute;width:9px;height:9px;background:#fff;border:2px solid var(--bl);
-}
-.sel-frame .tl{top:-5px;left:-5px}
-.sel-frame .tr{top:-5px;right:-5px}
-.sel-frame .bl{bottom:-5px;left:-5px}
-.sel-frame .br{bottom:-5px;right:-5px}
-.sel-frame h2{
-  font:900 clamp(32px, 3.4vw, 50px)/1 'Montserrat',sans-serif;
-  letter-spacing:-.04em;
-  text-transform:uppercase;
-}
-.or-stamp{
-  display:block;width:fit-content;
-  margin-top:8px;
-  background:var(--or);
-  color:#fff;
-  font:900 clamp(17px, 1.5vw, 22px)/1 'Montserrat',sans-serif;
-  letter-spacing:-.01em;
-  text-transform:uppercase;
-  padding:9px 16px;
-  transform:rotate(-1.8deg);
-  box-shadow:0 10px 22px rgba(255,77,0,.22);
+.s4-note{
+  font:500 15.5px/1.55 'Onest',sans-serif;color:var(--ink-2);
+  border-left:2.5px solid var(--or);padding-left:18px;
 }
 
-.s4-right{
-  flex:1;
-  max-width:650px;
-  display:flex;flex-direction:column;gap:12px;
+/* Flat editorial text tabs with orange underline - ZERO pill chips! */
+.s4-tabs{
+  display:flex;align-items:center;gap:32px;flex-wrap:wrap;
+  border-bottom:1.5px solid var(--line-strong);
+  margin-bottom:38px;
 }
-.s4-lead{
-  margin:0;
-  font:500 15.5px/1.46 'Inter',sans-serif;
-  color:var(--ink-2);
+.s4-tab{
+  position:relative;padding:12px 2px 14px;
+  font:800 16px/1.2 'Montserrat',sans-serif;color:var(--muted);
+  transition:color .22s var(--ease);
 }
-.s4-search{
-  position:relative;
-  background:var(--surface);
-  border:2px solid var(--bl);
-  border-radius:14px;
-  padding:8px 8px 8px 16px;
-  display:flex;align-items:center;gap:12px;
-  box-shadow:0 14px 28px rgba(0,71,255,.12);
+.s4-tab::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1.5px;height:3px;
+  background:var(--or);transform:scaleX(0);transform-origin:left;
+  transition:transform .32s var(--ease);
 }
-.s4-search .av-ico{height:24px;width:auto;flex-shrink:0}
-.s4-search .q{
-  flex:1;min-width:0;
-  font:600 14.5px/1.25 'Inter',sans-serif;
-  color:var(--ink);
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.s4-search .btn-find{
-  background:var(--bl);color:#fff;
-  font:800 13.5px/1 'Montserrat',sans-serif;
-  padding:11px 22px;border-radius:10px;
-  flex-shrink:0;
-  transition:background .24s var(--ease), transform .24s var(--ease);
-}
-@media(hover:hover) and (pointer:fine){
-  .s4-search .btn-find:hover{background:var(--or);transform:translateY(-1px)}
-}
-.s4-search .btn-find:active{transform:scale(.96)}
-.s4-cursor{
-  position:absolute;right:14px;bottom:-16px;
-  width:28px;height:28px;
-  filter:drop-shadow(0 6px 10px rgba(18,17,16,.24));
-  pointer-events:none;
-  transition:transform .3s var(--ease);
-}
-.s4-queries{
-  display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px;
-}
-.s4-qbtn{
-  padding:6px 12px;border-radius:999px;
-  background:var(--surface);
-  border:1px solid var(--line-strong);
-  font:600 12px/1 'Inter',sans-serif;
-  color:var(--ink-2);
-  transition:background .22s var(--ease), color .22s var(--ease), border-color .22s var(--ease), transform .22s var(--ease);
-}
-.s4-qbtn.is-active{
-  background:var(--bl);color:#fff;border-color:var(--bl);
-}
-@media(hover:hover) and (pointer:fine){
-  .s4-qbtn:not(.is-active):hover{border-color:var(--or);color:var(--or);transform:translateY(-1px)}
-}
+.s4-tab:hover{color:var(--ink)}
+.s4-tab.is-on{color:var(--ink)}
+.s4-tab.is-on::after{transform:scaleX(1)}
 
-.s4-gallery{
+/* Poster Before -> Arrow -> After stage */
+.s4-stage{
   display:grid;
-  grid-template-columns:repeat(4, minmax(0, 1fr));
-  gap:18px;
+  grid-template-columns:minmax(260px,.36fr) 74px minmax(0,.64fr);
+  gap:16px;align-items:center;
 }
-.s4-frame{
-  background:var(--surface);
-  border:1.5px solid var(--line);
+.ba-before{
+  background:#E7E1D7;
+  border:1.5px solid rgba(18,17,16,.14);
+  border-radius:16px;
+  padding:18px 18px 20px;
+  transform:rotate(-2deg);
+  transition:transform .4s var(--ease), opacity .25s ease;
+}
+.ba-before:hover{transform:rotate(-.6deg)}
+.ba-before-hd{
+  display:flex;align-items:center;justify-content:space-between;
+  font:700 13px/1 'Montserrat',sans-serif;color:var(--ink-2);
+  margin-bottom:12px;
+}
+.ba-before-hd span{font:500 12px/1 'Onest',sans-serif;color:var(--muted)}
+.ba-before-img{
+  aspect-ratio:4/3;border-radius:10px;overflow:hidden;
+  filter:saturate(.55) contrast(.92);
+  margin-bottom:14px;background:#D8D1C5;
+}
+.ba-before-img img{width:100%;height:100%;object-fit:cover}
+.ba-before h3{font:900 22px/1.15 'Montserrat',sans-serif;color:var(--ink)}
+.ba-before p{margin-top:8px;font:500 14px/1.45 'Onest',sans-serif;color:var(--ink-2)}
+.ba-before-err{
+  margin-top:14px;padding-top:12px;border-top:1px solid rgba(18,17,16,.14);
+  font:600 12.5px/1.4 'Onest',sans-serif;color:#7B6F63;
+}
+
+.ba-arrow-wrap{display:flex;justify-content:center}
+.ba-arrow{
+  width:56px;height:56px;border-radius:50%;
+  background:var(--or);color:#fff;
+  border:2px solid var(--ink);
+  box-shadow:3px 3px 0 var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;font-weight:900;
+  animation:arrowPulse 2.4s var(--ease) infinite;
+}
+@keyframes arrowPulse{
+  0%,100%{transform:translateX(0)}
+  50%{transform:translateX(6px)}
+}
+
+.ba-after{
+  position:relative;
+  background:#fff;
+  border:2.2px solid var(--ink);
   border-radius:18px;
+  box-shadow:var(--sh-poster);
   overflow:hidden;
-  display:flex;flex-direction:column;
-  box-shadow:var(--sh-2);
-  transition:transform .32s var(--ease), border-color .24s var(--ease), box-shadow .32s var(--ease);
+  transition:transform .35s var(--ease), opacity .25s ease;
 }
-.s4-frame.is-hi{
-  border-color:var(--bl);
-  box-shadow:0 18px 40px rgba(0,71,255,.16);
-  transform:translateY(-4px);
+.ba-after-hd{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 22px;
+  border-bottom:1.5px solid var(--line);
 }
-@media(hover:hover) and (pointer:fine){
-  .s4-frame:hover{transform:translateY(-5px);box-shadow:var(--sh-3);border-color:rgba(255,77,0,.45)}
-  .s4-frame:hover .s4-photo-box img{transform:scale(1.05)}
+.ba-after-hd b{font:800 15px/1 'Montserrat',sans-serif;color:var(--ink)}
+.ba-after-hd img{height:22px;width:auto}
+.ba-after-body{
+  display:grid;grid-template-columns:minmax(220px,.45fr) minmax(0,.55fr);
+  gap:24px;padding:22px;align-items:center;
 }
-.s4-photo-box{
-  position:relative;
-  aspect-ratio:4 / 4.4;
-  overflow:hidden;
-  background:#E6DFD4;
+.ba-after-img{
+  aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#F4EFE6;
 }
-.s4-photo-box img{
-  width:100%;height:100%;
-  object-fit:cover;object-position:center 18%;
-  transition:transform .45s var(--ease);
+.ba-after-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.ba-after:hover .ba-after-img img{transform:scale(1.04)}
+.ba-cat{font:700 12.5px/1.2 'Onest',sans-serif;color:var(--bl);margin-bottom:8px}
+.ba-after h3{
+  font:900 clamp(24px,2.4vw,34px)/1.06 'Montserrat',sans-serif;
+  letter-spacing:-.03em;color:var(--ink);
 }
-.s4-num{
-  position:absolute;top:12px;left:12px;
-  background:rgba(255,255,255,.94);
-  color:var(--ink);
-  font:900 13px/1 'Montserrat',sans-serif;
-  padding:6px 10px;border-radius:999px;
+.ba-after-desc{margin-top:10px;font:500 14.5px/1.48 'Onest',sans-serif;color:var(--ink-2)}
+.ba-specs{margin-top:16px;border-top:1px solid var(--line)}
+.ba-spec{
+  display:flex;justify-content:space-between;gap:12px;
+  padding:9px 0;border-bottom:1px solid var(--line);
+  font:500 13.5px/1.3 'Onest',sans-serif;
 }
-.s4-age-tag{
-  position:absolute;bottom:12px;left:12px;
-  background:rgba(18,17,16,.84);
-  color:#fff;
-  font:700 11.5px/1 'Montserrat',sans-serif;
-  padding:6px 10px;border-radius:999px;
+.ba-spec span{color:var(--muted)}
+.ba-spec b{font-weight:700;color:var(--ink);text-align:right}
+.ba-after-foot{
+  background:var(--bl);color:#fff;
+  padding:13px 22px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font:700 14px/1.25 'Montserrat',sans-serif;
 }
-.s4-cap{
-  position:relative;
-  padding:16px 18px 20px;
-  border-top:2px solid var(--line);
-  background:var(--surface);
-  flex:1;
+.ba-after-foot span{font:500 12.5px/1.2 'Onest',sans-serif;opacity:.9}
+.ba-after-cur{
+  position:absolute;right:10px;bottom:-12px;width:32px;height:32px;
+  pointer-events:none;
+  filter:drop-shadow(0 4px 8px rgba(18,17,16,.25));
 }
-.s4-cap.c-or{border-top-color:var(--or)}
-.s4-cap.c-bl{border-top-color:var(--bl)}
-.s4-cap b{
-  display:block;
-  font:800 17.5px/1.15 'Montserrat',sans-serif;
-  color:var(--ink);
-  margin-bottom:6px;
+.ba-switching{opacity:.35;transform:translateY(6px)}
+
+/* 3 editorial pillars below (replaces repetitive 4-col orange bar!) */
+.s4-pillars{
+  margin-top:52px;padding-top:34px;
+  border-top:1.5px solid var(--line-strong);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;
 }
-.s4-cap p{
-  margin:0;
-  font:400 13.5px/1.44 'Inter',sans-serif;
-  color:var(--ink-2);
+.s4-pil{
+  border-left:3px solid var(--or);padding-left:20px;
 }
-.s4-sq{
-  position:absolute;right:14px;bottom:12px;
-  width:9px;height:9px;border-radius:2px;
-}
-.sq-or{background:var(--or)}
-.sq-bl{background:var(--bl)}
+.s4-pil:nth-child(2){border-left-color:var(--bl)}
+.s4-pil:nth-child(3){border-left-color:var(--ink)}
+.s4-pil h4{font:900 19px/1.2 'Montserrat',sans-serif;color:var(--ink);margin-bottom:8px}
+.s4-pil p{font:500 14.5px/1.5 'Onest',sans-serif;color:var(--ink-2)}
 
 /* ==========================================================================
-   SCREEN 5 · 3 COLOR-BLOCKED TARIFFS + SEPARATE ADD-ON BAR
+   BLOCK 5: LIVE ANIMATED AVITO CHAT (Photo-preview selector, ZERO pills/badges!)
    ========================================================================== */
-#s5{
-  padding:clamp(42px, 4vw, 64px) 0;
-  background:var(--paper);
+.s5{
+  background:var(--bg-soft);
+  padding:88px 0;
   border-bottom:1px solid var(--line);
 }
-.s5-head{
-  display:flex;align-items:flex-end;justify-content:space-between;gap:28px;
-  margin-bottom:24px;
+.s5-top{
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);
+  gap:32px;align-items:end;margin-bottom:40px;
 }
-.s5-head h2{
-  font:900 clamp(32px, 3.4vw, 48px)/1.02 'Montserrat',sans-serif;
-  letter-spacing:-.035em;
+.s5-h2{
+  font:900 clamp(36px,4vw,54px)/1.03 'Montserrat',sans-serif;
+  letter-spacing:-.035em;color:var(--ink);
 }
-.s5-head h2 .serif{color:var(--bl);font-weight:700}
-.s5-note{
-  margin:0;
-  font:500 14.5px/1.46 'Inter',sans-serif;
-  color:var(--ink-2);
-  max-width:440px;
-  text-align:right;
+.s5-sub{
+  font:500 15.5px/1.55 'Onest',sans-serif;color:var(--ink-2);
+  border-left:2.5px solid var(--bl);padding-left:18px;
+}
+.s5-grid{
+  display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);
+  gap:32px;align-items:stretch;
 }
 
-.s5-cards{
-  display:grid;
-  grid-template-columns:repeat(3, minmax(0, 1fr));
-  gap:20px;
+/* Left: Large active business photo + 5 clean photo-preview thumbnails (NO pills, NO 01-04 badges!) */
+.s5-left{display:flex;flex-direction:column;gap:16px}
+.s5-hero-photo{
+  position:relative;height:365px;
+  border:2.2px solid var(--ink);border-radius:18px;overflow:hidden;
+  box-shadow:var(--sh-poster);background:#EAE3D7;
 }
-.tcard{
-  border-radius:24px;
-  padding:24px;
-  display:flex;flex-direction:column;justify-content:space-between;gap:18px;
-  box-shadow:var(--sh-2);
+.s5-hero-photo img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .6s var(--ease), opacity .3s ease;
+}
+.s5-hero-photo:hover img{transform:scale(1.03)}
+.s5-photo-cap{
+  position:absolute;left:0;right:0;bottom:0;
+  padding:22px 22px 18px;
+  background:linear-gradient(180deg,rgba(18,17,16,0) 0%,rgba(18,17,16,.84) 100%);
+  color:#fff;
+}
+.s5-photo-cap b{display:block;font:900 22px/1.15 'Montserrat',sans-serif}
+.s5-photo-cap span{display:block;margin-top:4px;font:500 13.5px/1.35 'Onest',sans-serif;color:rgba(255,255,255,.88)}
+
+.s5-thumbs{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;
+}
+.s5-thumb{
+  text-align:left;
+  border:2px solid rgba(18,17,16,.18);
+  border-radius:12px;overflow:hidden;background:#fff;
+  transition:transform .26s var(--ease), border-color .22s ease, box-shadow .26s var(--ease);
+}
+.s5-thumb:hover{transform:translateY(-3px);border-color:var(--ink)}
+.s5-thumb.is-on{
+  border-color:var(--or);
+  box-shadow:3px 3px 0 var(--or);
+  transform:translateY(-3px);
+}
+.s5-thumb-img{aspect-ratio:1/1;overflow:hidden;background:#EFE8DC}
+.s5-thumb-img img{width:100%;height:100%;object-fit:cover}
+.s5-thumb-lbl{
+  padding:7px 6px 8px;
+  font:800 11px/1.15 'Montserrat',sans-serif;color:var(--ink);
+  text-align:center;
+}
+.s5-thumb.is-on .s5-thumb-lbl{color:var(--or)}
+
+/* Right: Live Avito Chat Window */
+.chat-win{
+  background:#fff;
+  border:2.2px solid var(--ink);
+  border-radius:18px;
+  box-shadow:var(--sh-poster);
+  display:flex;flex-direction:column;
+  overflow:hidden;
+  min-height:490px;max-height:515px;
+}
+.chat-hd{
+  padding:15px 20px;
+  border-bottom:1.5px solid var(--line);
+  background:#FAF7F2;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.chat-hd-l{display:flex;align-items:center;gap:12px;min-width:0}
+.chat-av{
+  width:38px;height:38px;border-radius:10px;background:#fff;
+  border:1.5px solid var(--line-strong);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.chat-av img{width:22px;height:22px}
+.chat-title{font:800 15px/1.2 'Montserrat',sans-serif;color:var(--ink)}
+.chat-sub{
+  display:flex;align-items:center;gap:6px;margin-top:2px;
+  font:600 12px/1.2 'Onest',sans-serif;color:var(--muted);
+}
+.chat-dot{width:7px;height:7px;border-radius:50%;background:var(--av-green);flex-shrink:0}
+.chat-replay{
+  font:700 12.5px/1 'Montserrat',sans-serif;color:var(--bl);
+  border-bottom:1.5px solid rgba(0,71,255,.35);padding-bottom:2px;
+  transition:color .2s, border-color .2s;
+}
+.chat-replay:hover{color:var(--or);border-color:var(--or)}
+
+.chat-body{
+  flex:1;padding:18px 20px;
+  display:flex;flex-direction:column;gap:10px;
+  overflow-y:auto;
+  background:#FCFBF9;
+}
+.cmsg{
+  max-width:84%;padding:10px 14px;border-radius:14px;
+  font:500 14px/1.42 'Onest',sans-serif;
+  animation:msgPop .32s var(--ease) both;
+}
+.cmsg.in{
+  align-self:flex-start;
+  background:#EFECE6;color:var(--ink);
+  border-bottom-left-radius:4px;
+}
+.cmsg.out{
+  align-self:flex-end;
+  background:var(--bl);color:#fff;
+  border-bottom-right-radius:4px;
+}
+.cmsg-t{
+  display:block;margin-top:4px;font:500 10.5px/1 'Onest',sans-serif;opacity:.65;text-align:right;
+}
+@keyframes msgPop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+
+.chat-typing{
+  align-self:flex-end;
+  display:inline-flex;align-items:center;gap:5px;
+  padding:9px 14px;border-radius:14px;background:rgba(0,71,255,.1);color:var(--bl);
+  font:700 12.5px/1 'Onest',sans-serif;
+}
+.chat-typing i{
+  width:5px;height:5px;border-radius:50%;background:var(--bl);display:inline-block;
+  animation:tpDot 1s infinite;
+}
+.chat-typing i:nth-child(2){animation-delay:.18s}
+.chat-typing i:nth-child(3){animation-delay:.36s}
+@keyframes tpDot{0%,80%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-4px);opacity:1}}
+
+.chat-done{
+  align-self:center;margin-top:6px;
+  font:800 12.5px/1.2 'Montserrat',sans-serif;color:var(--or);
+  border-bottom:2px solid var(--or);padding-bottom:3px;
+  animation:msgPop .35s var(--ease) both;
+}
+.chat-ft{
+  padding:12px 18px;border-top:1.5px solid var(--line);
+  background:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.chat-ft span{font:600 13px/1.3 'Onest',sans-serif;color:var(--muted)}
+.chat-ft a{font:800 13px/1 'Montserrat',sans-serif;color:var(--or)}
+
+/* ==========================================================================
+   BLOCK 6: PRICING & FORMATS (Poster aesthetic, bold numbers, ZERO pills!)
+   ========================================================================== */
+.s6{
+  background:var(--bg);
+  padding:88px 0;
+  border-bottom:1px solid var(--line);
+}
+.s6-top{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap;
+  margin-bottom:44px;
+}
+.s6-h2{
+  font:900 clamp(36px,4.2vw,58px)/1.02 'Montserrat',sans-serif;
+  letter-spacing:-.035em;color:var(--ink);
+}
+.s6-sub{max-width:420px;font:500 15.5px/1.5 'Onest',sans-serif;color:var(--ink-2)}
+
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+.plan{
+  background:#fff;
+  border:2.2px solid var(--ink);
+  border-radius:18px;
+  box-shadow:var(--sh-poster);
+  display:flex;flex-direction:column;overflow:hidden;
   transition:transform .32s var(--ease), box-shadow .32s var(--ease);
 }
 @media(hover:hover) and (pointer:fine){
-  .tcard:hover{transform:translateY(-5px);box-shadow:var(--sh-3)}
+  .plan:hover{transform:translate(-3px,-4px);box-shadow:10px 11px 0 var(--ink)}
+  .plan.is-main:hover{box-shadow:10px 11px 0 var(--or)}
 }
-.tcard.white{background:#FFFFFF;border:1.5px solid var(--line);color:var(--ink)}
-.tcard.blue{background:var(--bl);color:#FFFFFF}
-.tcard.orange{background:var(--or);color:var(--ink)}
+.plan-hd{
+  padding:22px 24px 18px;
+  border-bottom:2px solid var(--ink);
+  background:#FAF6EE;
+}
+.plan.is-main .plan-hd{background:var(--or);color:#fff}
+.plan.is-pro .plan-hd{background:var(--bl);color:#fff}
+.plan-tag{
+  font:700 12px/1 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.04em;
+  opacity:.82;margin-bottom:8px;
+}
+.plan-hd h3{font:900 24px/1.12 'Montserrat',sans-serif;letter-spacing:-.02em}
+.plan-price{
+  padding:24px 24px 0;
+  font-size:clamp(46px,4.2vw,60px);line-height:.92;color:var(--ink);
+}
+.plan.is-main .plan-price{color:var(--or)}
+.plan.is-pro .plan-price{color:var(--bl)}
+.plan-price small{font:700 16px/1 'Onest',sans-serif;color:var(--muted);margin-left:4px;text-transform:none}
+.plan-list{
+  list-style:none;padding:20px 24px 24px;
+  display:flex;flex-direction:column;gap:11px;flex:1;
+}
+.plan-list li{
+  position:relative;padding-left:20px;
+  font:500 14.5px/1.42 'Onest',sans-serif;color:var(--ink-2);
+}
+.plan-list li::before{
+  content:"";position:absolute;left:0;top:7px;width:8px;height:8px;
+  background:var(--or);
+}
+.plan.is-pro .plan-list li::before{background:var(--bl)}
+.plan-ft{padding:0 24px 24px}
+.plan-ft .btn{width:100%}
 
-.tcard-top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
-.tcard-num{
-  width:46px;height:46px;border-radius:14px;
-  display:flex;align-items:center;justify-content:center;
-  font:900 22px/1 'Montserrat',sans-serif;flex-shrink:0;
+/* Separate buyer-reply addon banner (no price stated) */
+.s6-addon{
+  margin-top:32px;
+  background:#fff;
+  border:2.2px solid var(--ink);
+  border-radius:18px;
+  box-shadow:var(--sh-poster);
+  padding:28px 32px;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;
 }
-.tcard.white .tcard-num{background:var(--paper);color:var(--bl)}
-.tcard.blue .tcard-num{background:rgba(255,255,255,.16);color:#fff}
-.tcard.orange .tcard-num{background:rgba(18,17,16,.14);color:var(--ink)}
-
-.tcard-titles small{
-  display:block;
-  font:700 11.5px/1 'Montserrat',sans-serif;
-  text-transform:uppercase;letter-spacing:.05em;
-  opacity:.78;margin-bottom:4px;
-}
-.tcard-titles h3{
-  font:900 22px/1.1 'Montserrat',sans-serif;
-  letter-spacing:-.025em;color:inherit;
-}
-
-.tcard-photos{
-  display:grid;gap:8px;margin-bottom:14px;
-}
-.tcard-photos.p1{grid-template-columns:1fr}
-.tcard-photos.p2{grid-template-columns:1fr 1fr}
-.tcard-photos.p3{grid-template-columns:1fr 1fr 1fr}
-.tph{
-  position:relative;height:112px;border-radius:13px;overflow:hidden;
-}
-.tph img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
-.tph span{
-  position:absolute;left:8px;bottom:7px;
-  background:rgba(18,17,16,.78);color:#fff;
-  font:700 10.5px/1 'Montserrat',sans-serif;
-  padding:4px 8px;border-radius:999px;
-}
-
-.tcard-price{
-  display:flex;align-items:baseline;gap:8px;
-  padding:12px 0;
-  border-top:1px solid rgba(18,17,16,.12);
-  border-bottom:1px solid rgba(18,17,16,.12);
-  margin-bottom:12px;
-}
-.tcard.blue .tcard-price{border-color:rgba(255,255,255,.22)}
-.tcard-price b{
-  font:900 clamp(30px, 2.5vw, 38px)/1 'Montserrat',sans-serif;
-  letter-spacing:-.035em;
-}
-.tcard-price span{
-  font:600 14px/1 'Inter',sans-serif;
-  opacity:.82;
-}
-
-.tcard-list{
-  list-style:none;margin:0;padding:0;
-  display:flex;flex-direction:column;gap:8px;
-}
-.tcard-list li{
-  display:flex;align-items:flex-start;gap:9px;
-  font:500 13.5px/1.38 'Inter',sans-serif;
-}
-.tcard-list .chk{
-  width:18px;height:18px;border-radius:50%;
-  display:inline-flex;align-items:center;justify-content:center;
-  font:900 11px/1 'Inter',sans-serif;
-  flex-shrink:0;margin-top:1px;
-}
-.tcard.white .chk{background:var(--bl-soft);color:var(--bl)}
-.tcard.blue .chk{background:rgba(255,255,255,.20);color:#fff}
-.tcard.orange .chk{background:rgba(18,17,16,.14);color:var(--ink)}
-
-.tcard-btn{
-  position:relative;overflow:hidden;isolation:isolate;
-  width:100%;
-  border-radius:999px;
-  padding:14px 20px;
-  display:flex;align-items:center;justify-content:space-between;
-  font:800 14.5px/1 'Montserrat',sans-serif;
-  transition:transform .28s var(--ease), box-shadow .28s var(--ease), color .26s var(--ease), background .26s var(--ease);
-}
-.tcard-btn::before{
-  content:"";position:absolute;inset:0;z-index:-1;
-  transform:translateY(102%);transition:transform .34s var(--ease);
-}
-.tcard-btn .tarr{transition:transform .28s var(--ease)}
-.tcard.white .tcard-btn{background:var(--bl);color:#fff;box-shadow:0 10px 22px rgba(0,71,255,.22)}
-.tcard.white .tcard-btn::before{background:#121110}
-.tcard.blue .tcard-btn{background:#FFFFFF;color:var(--bl)}
-.tcard.blue .tcard-btn::before{background:#121110}
-.tcard.orange .tcard-btn{background:#FFFFFF;color:var(--ink)}
-.tcard.orange .tcard-btn::before{background:#121110}
-@media(hover:hover) and (pointer:fine){
-  .tcard-btn:hover{transform:translateY(-2px);color:#fff}
-  .tcard-btn:hover::before{transform:translateY(0)}
-  .tcard-btn:hover .tarr{transform:translateX(5px)}
-}
-.tcard-btn:active{transform:scale(.97)}
-
-.s5-bar{
-  margin-top:20px;
-  background:var(--ink);
-  color:#FFFFFF;
-  border-radius:20px;
-  padding:18px 24px;
-  display:flex;align-items:center;justify-content:space-between;gap:24px;
-  box-shadow:var(--sh-2);
-}
-.s5-bar-left{display:flex;align-items:center;gap:16px;flex:1}
-.s5-bar-badge{
-  background:var(--or);color:#fff;
-  font:900 11.5px/1.1 'Montserrat',sans-serif;
-  letter-spacing:.04em;text-transform:uppercase;
-  padding:10px 13px;border-radius:10px;white-space:nowrap;
-}
-.s5-bar-copy b{
-  display:block;
-  font:800 16.5px/1.2 'Montserrat',sans-serif;
-  color:#fff;margin-bottom:4px;
-}
-.s5-bar-copy p{
-  margin:0;
-  font:500 13.5px/1.4 'Inter',sans-serif;
-  color:rgba(255,255,255,.80);
-}
-.s5-bar-right{display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex-shrink:0}
-.s5-sign{font:700 12.5px/1 'Inter',sans-serif;color:rgba(255,255,255,.80)}
-.s5-sign b{color:#fff}
-.s5-msgs{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.mbtn{
-  display:inline-flex;align-items:center;justify-content:center;
-  font:800 13px/1 'Montserrat',sans-serif;
-  color:#fff;
-  padding:11px 18px;border-radius:10px;
-  transition:transform .26s var(--ease), filter .24s var(--ease), box-shadow .26s var(--ease);
-}
-.mbtn.tg{background:#2AABEE}
-.mbtn.vk{background:#0077FF}
-.mbtn.mx{background:#0092FC}
-@media(hover:hover) and (pointer:fine){
-  .mbtn:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 8px 18px rgba(0,0,0,.28)}
-}
-.mbtn:active{transform:scale(.96)}
+.s6-addon h3{font:900 clamp(22px,2.2vw,28px)/1.15 'Montserrat',sans-serif;color:var(--ink)}
+.s6-addon p{margin-top:8px;max-width:740px;font:500 15px/1.52 'Onest',sans-serif;color:var(--ink-2)}
 
 /* ==========================================================================
-   SCREEN 6 · FAQ (7 QUESTIONS IN KLIQ EDITORIAL STYLE)
+   BLOCK 7: 7 FAQ QUESTIONS (Poster accordion)
    ========================================================================== */
-#faq{
-  padding:clamp(48px, 4.8vw, 76px) 0;
-  background:var(--bg-alt);
+.s7{
+  background:var(--bg-soft);
+  padding:88px 0 84px;
   border-bottom:1px solid var(--line);
 }
-.faq-hd{
-  display:flex;align-items:flex-end;justify-content:space-between;gap:28px;
-  margin-bottom:28px;
+.s7-top{margin-bottom:36px;max-width:720px}
+.s7-h2{
+  font:900 clamp(34px,3.8vw,52px)/1.04 'Montserrat',sans-serif;
+  letter-spacing:-.035em;color:var(--ink);
 }
-.faq-hd h2{
-  font:900 clamp(30px, 3vw, 46px)/1.06 'Montserrat',sans-serif;
-  letter-spacing:-.03em;
-}
-.faq-title-frame{
-  position:relative;display:inline-block;
-  border:2px solid var(--bl);
-  padding:2px 12px 4px;
-  margin:0 4px;
-  background:rgba(255,255,255,.65);
-}
-.faq-title-pill{
-  display:inline-block;
-  padding:4px 14px 6px;
-  background:var(--or);color:#fff;
-  transform:rotate(-1.2deg);
-  font-family:'Playfair',Georgia,serif;
-  font-style:italic;font-weight:700;
-}
-.faq-sub{
-  margin:0;max-width:420px;
-  font:500 15.5px/1.48 'Inter',sans-serif;
-  color:var(--muted);
-}
+.s7-sub{margin-top:12px;font:500 15.5px/1.5 'Onest',sans-serif;color:var(--ink-2)}
 
-.faq-grid{
-  display:grid;
-  grid-template-columns:minmax(320px, 1.05fr) minmax(360px, 1fr);
-  gap:22px;
-  align-items:start;
-}
-.faq-list{display:flex;flex-direction:column;gap:10px}
+.faq-list{border-top:2px solid var(--ink)}
+.faq-item{border-bottom:1.5px solid var(--line-strong)}
 .faq-q{
   width:100%;text-align:left;
-  background:var(--surface);
-  border:1.5px solid var(--line);
-  border-radius:16px;
-  padding:16px 18px;
-  display:grid;grid-template-columns:34px 1fr 22px;gap:12px;align-items:center;
-  box-shadow:var(--sh-1);
-  transition:transform .26s var(--ease), border-color .24s var(--ease), box-shadow .26s var(--ease), background .24s var(--ease);
+  padding:22px 6px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  font:800 clamp(17px,1.5vw,20px)/1.3 'Montserrat',sans-serif;color:var(--ink);
+  transition:color .22s ease;
 }
-.faq-qn{
-  font:900 14px/1 'Montserrat',sans-serif;
-  color:var(--muted);
-  transition:color .24s var(--ease);
+.faq-q:hover{color:var(--or)}
+.faq-plus{
+  width:32px;height:32px;flex-shrink:0;
+  border:2px solid var(--ink);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font:800 20px/1 'Montserrat',sans-serif;
+  transition:transform .32s var(--spring), background .22s, color .22s, border-color .22s;
 }
-.faq-q b{
-  font:700 15px/1.35 'Montserrat',sans-serif;
-  color:var(--ink);
+.faq-item.open .faq-plus{
+  transform:rotate(45deg);background:var(--or);color:#fff;border-color:var(--or);
 }
-.faq-ar{
-  font:800 16px/1 'Montserrat',sans-serif;
-  color:var(--muted);text-align:right;
-  transition:transform .26s var(--ease), color .24s var(--ease);
+.faq-a{
+  display:grid;grid-template-rows:0fr;
+  transition:grid-template-rows .36s var(--ease);
 }
-.faq-q.is-active{
-  border-color:var(--or);
-  box-shadow:0 12px 26px rgba(255,77,0,.12);
-}
-.faq-q.is-active .faq-qn,
-.faq-q.is-active .faq-ar{color:var(--or)}
-.faq-q.is-active .faq-ar{transform:translate(2px,-2px)}
-@media(hover:hover) and (pointer:fine){
-  .faq-q:hover{transform:translateX(4px);border-color:rgba(255,77,0,.45)}
-  .faq-q:hover .faq-ar{color:var(--or);transform:translate(3px,-3px)}
-}
-.faq-mob-body{
-  display:none;
-  margin-top:10px;
-  padding-top:10px;
-  border-top:1px solid var(--line);
-  font:400 14px/1.52 'Inter',sans-serif;
-  color:var(--ink-2);
-  grid-column:1 / -1;
-}
-
-.faq-stage{
-  position:sticky;top:calc(var(--hdr-h) + 20px);
-  background:var(--surface);
-  border:1.5px solid var(--line);
-  border-radius:22px;
-  padding:28px;
-  box-shadow:var(--sh-2);
-  min-height:420px;
-  display:flex;flex-direction:column;justify-content:space-between;gap:22px;
-}
-.faq-edge{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  font:800 11.5px/1 'Montserrat',sans-serif;
-  letter-spacing:.05em;color:var(--muted);
-  padding-bottom:14px;border-bottom:1px solid var(--line);
-}
-.faq-dots{display:inline-flex;gap:5px}
-.faq-dots i{width:16px;height:4px;border-radius:99px;background:var(--line-strong);transition:background .25s var(--ease)}
-.faq-dots i.on{background:var(--or)}
-.faq-a-num{
-  font:900 68px/.9 'Montserrat',sans-serif;
-  letter-spacing:-.05em;color:var(--bl);
-  opacity:.18;margin-bottom:8px;
-}
-.faq-a h3{
-  font:900 clamp(22px, 1.8vw, 28px)/1.16 'Montserrat',sans-serif;
-  margin-bottom:14px;
-}
-.faq-a p{
-  margin:0 0 12px;
-  font:400 15.5px/1.58 'Inter',sans-serif;
-  color:var(--ink-2);
-}
-.faq-a-fact{
-  background:var(--paper);
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:14px 16px;
-  display:flex;align-items:center;justify-content:space-between;gap:14px;
-  margin-top:14px;
-}
-.faq-a-fact b{font:900 22px/1 'Montserrat',sans-serif;color:var(--or);white-space:nowrap}
-.faq-a-fact span{font:500 13px/1.38 'Inter',sans-serif;color:var(--ink-2)}
-.faq-cta-row{
-  display:flex;align-items:center;justify-content:space-between;gap:14px;
-  padding-top:16px;border-top:1px solid var(--line);
-}
-.faq-cta-row span{
-  font:italic 700 20px/1.15 'Playfair',Georgia,serif;
-  color:var(--ink);
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-a-in{overflow:hidden}
+.faq-a-in p{
+  padding:0 6px 22px;max-width:860px;
+  font:500 15.5px/1.6 'Onest',sans-serif;color:var(--ink-2);
 }
 
 /* ==========================================================================
    FOOTER (1-to-1 with uslugi-socseti.html)
    ========================================================================== */
-.foot{background:var(--bg-alt);border-top:1px solid var(--line);padding:42px 0 28px}
-.foot-g{display:grid;grid-template-columns:1.4fr 1fr 1fr .9fr;gap:28px;padding-bottom:26px;border-bottom:1px solid var(--line)}
-.foot h4{font:800 14px/1.2 'Montserrat',sans-serif;margin-bottom:12px}
-.foot p{margin:0 0 8px;font-size:13.5px;color:var(--muted)}
-.foot a{transition:color .22s var(--ease)}
+.foot{
+  background:var(--bg);
+  border-top:1px solid var(--line);
+  padding:56px 0 34px;
+  font:500 14px/1.55 'Onest',sans-serif;
+  color:var(--muted);
+}
+.foot-g{
+  display:grid;
+  grid-template-columns:1.35fr 1fr 1fr 1fr;
+  gap:32px;
+  padding-bottom:36px;
+  border-bottom:1px solid var(--line);
+}
+.foot h4{
+  font:800 13.5px/1.2 'Montserrat',sans-serif;
+  color:var(--ink);text-transform:uppercase;letter-spacing:.03em;
+  margin-bottom:12px;
+}
+.foot p{margin-bottom:7px}
+.foot a{transition:color .2s}
 .foot a:hover{color:var(--or)}
 .foot-b{
-  padding-top:18px;
+  padding-top:22px;
   display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
-  font-size:12.5px;color:var(--muted);
+  font-size:12.5px;
 }
 
-.s2-tabs, .s2-stage, .s3-left, .s3-chat, .s4-hl-wrap, .s4-right, .tcard, .faq-list, .faq-stage{min-width:0;max-width:100%}
-main{overflow-x:clip}
 /* ==========================================================================
-   RESPONSIVE (TABLET & MOBILE 390x844)
+   RESPONSIVE (Desktop -> Tablet -> Mobile 390px)
    ========================================================================== */
 @media(max-width:1180px){
-  .mk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .s2-body{grid-template-columns:1fr}
-  .s3-grid{grid-template-columns:1fr}
-  .s4-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .s5-cards{grid-template-columns:1fr}
-  .faq-grid{grid-template-columns:1fr}
-  .faq-stage{display:none}
-  .faq-q.is-active .faq-mob-body{display:block}
+  .wrap{padding:0 28px}
+  .s3-grid{grid-template-columns:220px minmax(0,1fr) 220px;gap:18px}
+  .s4-stage{grid-template-columns:1fr;gap:20px}
+  .ba-before{transform:none}
+  .ba-arrow-wrap{transform:rotate(90deg)}
 }
 @media(max-width:960px){
-  .nav, .tools .tl, .tools .btn{display:none}
+  .nav,.tl{display:none}
   .mob-tog{display:inline-flex}
-  .mob-links{
-    display:flex;flex-wrap:wrap;gap:10px;
-    margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--line);
-  }
-  .mob-links a{
-    padding:8px 12px;border-radius:10px;background:var(--bg);
-    font:700 13px/1 'Montserrat',sans-serif;
-  }
-  .mega{max-height:calc(100vh - var(--hdr-h));overflow-y:auto}
-  .s2-head, .s4-top, .s5-head, .faq-hd{flex-direction:column;align-items:flex-start}
-  .s5-note{text-align:left;max-width:none}
-  .s5-bar{flex-direction:column;align-items:flex-start}
-  .s5-bar-right{align-items:flex-start}
-  .foot-g{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mob-links{display:flex}
+  .mk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .s3-grid{grid-template-columns:1fr;gap:28px}
+  .s3-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .s3-center{order:-1}
+  .pcard.t-l1,.pcard.t-l2,.pcard.t-r1,.pcard.t-r2{transform:none}
+  .s4-top,.s5-top,.s5-grid,.pgrid,.s4-pillars,.s6-addon,.foot-g{grid-template-columns:1fr}
+  .ba-after-body{grid-template-columns:1fr}
 }
-@media(max-width:760px){
+@media(max-width:700px){
   :root{--hdr-h:64px}
-  .logo img{height:26px}
-  .mk-grid, .foot-g{grid-template-columns:1fr}
-
-  /* Hero mobile: show full 3D AVITO cover cleanly on top, copy below */
-  #s1, .s1-canvas{min-height:auto}
-  .s1-bg{
-    position:relative;top:auto;right:auto;bottom:auto;
-    width:100%;height:240px;
-    object-fit:cover;object-position:72% center;
-  }
-  .s1-mask{display:none}
-  .s1-left{
-    width:100%;min-height:auto;
-    padding:22px 16px 28px;
-    gap:20px;
-  }
-  .hdr .wrap{padding:0 16px;max-width:100%}
-  .s1-h1{font-size:34px}
-  .sel-frame{padding:8px 14px}
-  .sel-frame h2{font-size:28px}
-  .or-stamp{font-size:14px;padding:7px 12px}
-  .faq-hd h2{font-size:26px}
-  .or-plaque{font-size:15px;padding:8px 13px}
-  .s1-lead{font-size:15px;margin-top:16px}
-  .s1-stat{padding-top:16px;gap:14px}
-  .s1-stat-num{font-size:34px}
-
-  .s2-metrics{width:100%;justify-content:space-between;padding:12px 14px;gap:10px}
-  .s2-m b{font-size:21px}
-  .s2-ba{min-height:250px}
-  .ba-tag{top:10px;padding:5px 8px;font-size:10px}
-  .ba-tag.before{left:8px}
-  .ba-tag.after{right:8px}
-  .s2-listing{grid-template-columns:1fr}
-  .s2-price{text-align:left}
-
-  .s3-niches{grid-template-columns:1fr}
-  .s3-niche-main{min-height:210px}
-  .s3-niche-grid{display:none}
-  .s3-chat-head{flex-direction:column;align-items:flex-start}
-  .s3-chat-right{width:100%;justify-content:space-between}
-  .dbody{padding:14px;min-height:380px}
-  .msg{max-width:92%;font-size:13px}
-  .s3-addon{flex-direction:column;align-items:flex-start}
-
-  .s4-gallery{grid-template-columns:1fr}
-  .s4-search{padding:6px 6px 6px 12px;gap:8px}
-  .s4-search .q{font-size:13px}
-  .s4-search .btn-find{padding:9px 14px;font-size:12.5px}
-  .s4-cursor{display:none}
-
-  .tcard{padding:18px}
-  .tph{height:92px}
-  .s5-bar{padding:16px}
-  .s5-bar-left{flex-direction:column;align-items:flex-start;gap:10px}
+  .wrap{padding:0 18px}
+  .hdr .btn{padding:10px 14px;font-size:12.5px}
+  .mk-grid{grid-template-columns:1fr}
+  .s1{min-height:auto;max-height:none;flex-direction:column}
+  .s1-bg-wrap{position:relative;height:250px;order:2}
+  .s1-bg{object-position:62% 50%;transform:none}
+  .s1-fade{display:none}
+  .s1-in{padding:28px 0 24px;order:1}
+  .s1-actions{flex-wrap:wrap}
+  .s1-stat{margin-top:22px}
+  .s2-stage{min-height:auto;padding:42px 18px 36px}
+  .s2-wave-wrap{position:relative;height:240px;margin:24px -18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .s2-lbl{position:static;transform:none!important;text-align:left!important;color:var(--ink)!important;text-shadow:none!important;margin-top:14px}
+  .s2-lbl p{color:var(--ink-2)!important}
+  .s2-bottom{padding-top:22px;justify-content:stretch}
+  .s2-search-bar{flex-wrap:wrap;padding:10px}
+  .s2-search-btn{width:100%}
+  .s2-cursor{display:none}
+  .s3{padding-top:56px}
+  .s3-col{grid-template-columns:1fr}
+  .s3-stats{gap:24px;justify-content:flex-start}
+  .s3-cursor{display:none}
+  .s4,.s5,.s6,.s7{padding:58px 0}
+  .s4-tabs{gap:18px}
+  .s5-thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .chat-win{min-height:460px}
+  .s6-addon{padding:22px 20px}
 }
 @media(prefers-reduced-motion:reduce){
-  *{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}
-  .msg, .s3-status{opacity:1!important;transform:none!important}
+  *{animation:none!important;transition-duration:.01ms!important}
+  .rv{opacity:1!important;transform:none!important}
 }
 </style>
 </head>
@@ -1549,7 +1215,7 @@ main{overflow-x:clip}
     </nav>
     <div class="tools">
       <a class="tl" href="#lead">Бесплатный разбор</a>
-      <a class="btn or" href="#lead">Обсудить Авито</a>
+      <a class="btn or" data-kh href="#lead">Обсудить Авито</a>
       <button class="mob-tog" type="button" id="mobTog" aria-controls="services-menu" aria-expanded="false" aria-label="Меню услуг">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -1578,525 +1244,464 @@ main{overflow-x:clip}
 </header>
 
 <main>
-<!-- ==================== SCREEN 1: APPROVED HERO COVER ==================== -->
-<section id="s1">
-  <div class="s1-canvas">
-    <img class="s1-bg" src="assets/avito-v21/hero-avito.webp" alt="Объёмные буквы АВИТО с зелёной буквой И и продавцы разных сфер">
-    <div class="s1-mask" aria-hidden="true"></div>
 
-    <div class="s1-left">
-      <div>
-        <div class="av-meta" style="margin-bottom:22px">
-          <img src="assets/avito-v21/avito.svg" alt="Авито">
-          <span class="av-meta-sep"></span>
-          <span class="av-meta-txt">площадка с 2007 года · вся Россия</span>
-        </div>
-
-        <div class="sel-box">
-          <i class="h h1"></i><i class="h h2"></i><i class="h h3"></i><i class="h h4"></i>
-          <h1 class="s1-h1">ПРОДАЖИ<br>ПОД КЛЮЧ</h1>
-        </div>
-        <div><span class="or-plaque">ОТ ЛИЧНЫХ ВЕЩЕЙ ДО ЗАВОДА</span></div>
-        <p class="s1-lead">Подготовим объявления, возьмём на себя переписку с покупателями и будем вести ваш профиль на Авито каждый день.</p>
-        <div class="s1-actions">
-          <a class="btn or" href="#lead">Бесплатный разбор профиля →</a>
-          <a class="btn ghost" href="#s5">Форматы и цены</a>
-        </div>
+<!-- ==================== БЛОК 1: ОБЛОЖКА (Усиленный Референс 1) ==================== -->
+<section class="s1" id="s1">
+  <div class="s1-bg-wrap">
+    <img class="s1-bg" id="heroImg" src="assets/avito-v22/hero-avito.webp" alt="Объёмные буквы АВИТО с зелёной буквой И и четыре разных продавца">
+  </div>
+  <div class="s1-fade" aria-hidden="true"></div>
+  <div class="wrap s1-in">
+    <div class="s1-top">
+      <div class="s1-brand rv in">
+        <img src="assets/avito-v22/avito.svg" alt="Авито">
+        <span class="s1-brand-sep" aria-hidden="true"></span>
+        <span>площадка с 2007 года · вся Россия</span>
       </div>
+      <div class="sel-box rv in rv-d1">
+        <i class="nd tl"></i><i class="nd tr"></i><i class="nd bl"></i><i class="nd br"></i>
+        <h1 class="s1-h1">ПРОДАЖИ<br>ПОД КЛЮЧ</h1>
+      </div>
+      <div class="rv in rv-d2">
+        <div class="s1-tape">ОТ ЛИЧНЫХ ВЕЩЕЙ ДО ЗАВОДА</div>
+      </div>
+      <p class="s1-lead rv in rv-d2">
+        Подготовим объявления, возьмём на себя переписку с покупателями и будем вести ваш профиль на Авито каждый день.
+      </p>
+      <div class="s1-actions rv in rv-d3">
+        <a class="btn poster" data-kh href="#lead">Получить разбор за 24 часа <span class="kh-ar">→</span></a>
+        <a class="btn poster light" data-kh href="#s6">Смотреть цены</a>
+      </div>
+    </div>
 
-      <div class="s1-stat">
-        <div class="s1-stat-num">72 млн</div>
-        <div class="s1-stat-txt">
-          посетителей Авито<br>каждый месяц
-          <small>Mediascope, июль 2024</small>
-        </div>
+    <div class="s1-stat rv in rv-d3">
+      <div class="s1-stat-num"><span data-count="72">72</span> млн</div>
+      <div class="s1-stat-txt">
+        посетителей Авито каждый месяц
+        <small>Mediascope, июль 2024 года</small>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ==================== SCREEN 2: VALUE + BEFORE/AFTER + 4 TABS ==================== -->
-<section class="grid-bg" id="s2">
+<!-- ==================== БЛОК 2: ОБЪЁМНАЯ ВОЛНА + 4 АУДИТОРИИ + ЖИВОЙ ПОИСК (Реф 2 и 3) ==================== -->
+<section class="s2" id="s2">
+  <div class="s2-stage">
+    <div class="s2-head rv">
+      <div class="s2-toprow">
+        <img src="assets/avito-v22/avito.svg" alt="Авито">
+        <span class="s2-vsep" aria-hidden="true"></span>
+        <div class="s2-sub">Площадка объявлений<span>Работает с 2007 года · Вся Россия · Для всех возрастов</span></div>
+      </div>
+      <h2 class="s2-h2 dsp">АВИТО ПОД КЛЮЧ.<br><span class="or">ОТ НАЧАЛА ДО КОНЦА.</span></h2>
+      <div class="s2-scale">
+        <div class="s2-scale-num dsp"><span data-count="72">72</span><b>МЛН</b></div>
+        <div class="s2-scale-meta">
+          <div class="s2-scale-t">посетителей Авито каждый месяц.<br>Упаковываем и ведём продажи 7/0.</div>
+          <div class="s2-scale-src">Mediascope, июль 2024 года</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s2-wave-wrap">
+      <img class="s2-wave-img" id="waveImg" src="assets/avito-v22/wave-scene.webp" alt="Объёмная оранжево-синяя волна с мастерами, частными продавцами, магазинами и производствами">
+    </div>
+
+    <div class="s2-lbl l-master rv">
+      <h3 class="dsp">МАСТЕРАМ</h3>
+      <p>Ремонт квартир, автосервис, красота и услуги</p>
+    </div>
+    <div class="s2-lbl l-private rv rv-d1">
+      <h3 class="dsp">ЧАСТНЫМ ПРОДАВЦАМ</h3>
+      <p>Авто, техника и личные вещи</p>
+    </div>
+    <div class="s2-lbl l-shop rv rv-d2">
+      <h3 class="dsp">МАГАЗИНАМ</h3>
+      <p>Одежда, электроника и мебель</p>
+    </div>
+    <div class="s2-lbl l-factory rv rv-d3">
+      <h3 class="dsp">ПРОИЗВОДСТВАМ</h3>
+      <p>Автозапчасти, мебель и опт</p>
+    </div>
+
+    <div class="s2-bottom rv">
+      <div class="s2-search-box">
+        <div class="s2-search-bar">
+          <svg class="s2-search-ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
+          <input class="s2-search-input" id="avSearchInput" type="text" value="Ремонт ванной под ключ" aria-label="Пример запроса на Авито">
+          <button class="s2-search-btn" id="avSearchBtn" type="button" data-kh>Найти</button>
+          <img class="s2-cursor" src="assets/cursor.svg" alt="" aria-hidden="true">
+        </div>
+        <div class="s2-queries" aria-label="Популярные запросы">
+          <span>Попробуйте:</span>
+          <button class="s2-qlink is-on" type="button" data-q="Ремонт ванной под ключ">Ремонт ванной</button>
+          <button class="s2-qlink" type="button" data-q="Диван на заказ от производителя">Диван на заказ</button>
+          <button class="s2-qlink" type="button" data-q="Автозапчасти оптом с доставкой">Автозапчасти оптом</button>
+          
+        </div>
+        <div class="s2-live-note" id="avSearchNote">Собираем живой спрос по запросу <b>«Ремонт ванной под ключ»</b> и выводим карточку в первые строки.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== БЛОК 3: ПЛАКАТНЫЙ КОЛЛАЖ + БЕГУЩАЯ СТРОКА (Реф 5, 6, 8) ==================== -->
+<section class="s3" id="s3">
   <div class="wrap">
-    <div class="s2-head">
-      <div>
-        <h2>Товар не продаёт <span class="serif">себя сам.</span></h2>
-        <p class="s2-lead">Без живых продаж сильный продукт стоит ноль. Берём профиль на Авито в работу от первых объявлений до стабильных заявок каждый день.</p>
-      </div>
-      <div class="s2-metrics">
-        <div class="s2-m m-or"><b>72 часа</b><span>на старт работы</span></div>
-        <div class="s2-m-sep"></div>
-        <div class="s2-m m-bl"><b>7/0</b><span>ведение без пауз</span></div>
-        <div class="s2-m-sep"></div>
-        <div class="s2-m m-ink"><b>с 2023</b><span>в маркетинге</span></div>
-      </div>
-    </div>
-
-    <div class="s2-body">
-      <div class="s2-tabs" role="tablist" aria-label="Этапы работы на Авито">
-        <button class="s2-tab active" type="button" role="tab" aria-selected="true" data-stage="0">
-          <span class="num">01</span>
-          <div class="tcopy">
-            <b>Улучшение объявлений</b>
-            <p>Пишем заголовки под живой поиск Авито, делаем светлые обложки и заполняем все параметры, чтобы выбирали вас.</p>
+    <div class="s3-grid">
+      <div class="s3-col">
+        <article class="pcard t-l1 rv" data-tilt>
+          <div class="pcard-img"><img src="assets/avito-v22/card-master.webp" alt="Реставрация кресел и услуги мастеров"></div>
+          <div class="pcard-body">
+            <h3>Мастерам</h3>
+            <p>Ремонт квартир, автосервис, реставрация и понятные условия заказа</p>
           </div>
-          <span class="arr" aria-hidden="true">↗</span>
-        </button>
-        <button class="s2-tab" type="button" role="tab" aria-selected="false" data-stage="1">
-          <span class="num">02</span>
-          <div class="tcopy">
-            <b>Автозагрузка каталога</b>
-            <p>Собираем единую таблицу на десятки и сотни позиций: цены, фото и остатки обновляются по графику.</p>
+        </article>
+        <article class="pcard t-l2 rv rv-d1" data-tilt>
+          <div class="pcard-img"><img src="assets/avito-v22/card-private.webp" alt="Городской велосипед и личные вещи"></div>
+          <div class="pcard-body">
+            <h3>Частным продавцам</h3>
+            <p>Продажа авто, техники и личных вещей без лишних хлопот</p>
           </div>
-          <span class="arr" aria-hidden="true">↗</span>
-        </button>
-        <button class="s2-tab" type="button" role="tab" aria-selected="false" data-stage="2">
-          <span class="num">03</span>
-          <div class="tcopy">
-            <b>Долгосрочное ведение 7/0</b>
-            <p>Каждый день следим за выдачей, рейтингом, отзывами и лимитами, чтобы профиль спокойно рос месяцами.</p>
-          </div>
-          <span class="arr" aria-hidden="true">↗</span>
-        </button>
-        <button class="s2-tab" type="button" role="tab" aria-selected="false" data-stage="3">
-          <span class="num">04</span>
-          <div class="tcopy">
-            <b>Защита по 38-ФЗ и 152-ФЗ</b>
-            <p>Проверяем каждый текст, акцию и формулировку по 38-ФЗ, 152-ФЗ и 168-ФЗ до выхода на площадку.</p>
-          </div>
-          <span class="arr" aria-hidden="true">↗</span>
-        </button>
+        </article>
       </div>
 
-      <div class="s2-stage">
-        <div class="s2-stage-top">
-          <div class="s2-brand">
-            <img src="assets/avito-v21/avito-symbol.svg" alt="Авито">
-            <strong>Витрина Авито</strong>
-            <span id="s2StageSub">· Упаковка карточки «Было и Стало»</span>
-          </div>
-          <div class="s2-toggle" role="group" aria-label="Режим сравнения">
-            <button type="button" class="on" id="s2ModeKliq">Как делает KLIQ</button>
-            <button type="button" id="s2ModeErr">Частая ошибка</button>
-          </div>
-        </div>
-
-        <div class="s2-ba" id="s2Ba" role="slider" tabindex="0" aria-label="Шторка сравнения Было и Стало" aria-valuemin="0" aria-valuemax="100" aria-valuenow="48">
-          <img class="img-before" src="assets/avito-v21/chair-before.webp" alt="Объявление до упаковки: тёмный склад">
-          <img class="img-after" src="assets/avito-v21/chair-after.webp" alt="Объявление после упаковки KLIQ: светлая карточка">
-          <div class="s2-ba-line" aria-hidden="true"></div>
-          <div class="s2-ba-knob" aria-hidden="true">⇄</div>
-          <span class="ba-tag before" id="baTagBefore">Было · тёмный склад</span>
-          <span class="ba-tag after" id="baTagAfter">Стало · карточка продаёт</span>
-          <span class="s2-ba-hint">Потяните шторку влево или вправо</span>
-        </div>
-
-        <div class="s2-listing" id="s2Listing">
-          <div>
-            <div class="s2-old" id="s2Old">Было: <s>Продам кресло бу или новое, пишите, торг</s></div>
-            <div class="s2-title" id="s2Title">Кресло из массива дуба в льняной обивке, в наличии</div>
-            <div class="s2-meta" id="s2Meta">
-              <span class="ok">● Профиль проверен</span>
-              <span>Доставка по России</span>
-              <span>Гарантия 12 месяцев</span>
-              <span>Точные размеры в описании</span>
-            </div>
-          </div>
-          <div class="s2-price">
-            <b id="s2Price">24 900 ₽</b>
-            <small id="s2PriceSub">Сначала органика, потом реклама</small>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ==================== SCREEN 3: BLUE PANEL + LIVE ANIMATED AVITO CHAT ==================== -->
-<section id="s3">
-  <div class="wrap s3-grid">
-    <div class="s3-left">
-      <div>
+      <div class="s3-center rv">
         <div class="s3-kicker">
-          <img src="assets/avito-v21/avito-symbol.svg" alt="Авито">
-          <span>Сообщения Авито · Ответ от вашего имени</span>
+          <img src="assets/avito-v22/avito.svg" alt="Авито">
+          <span>Создание объявлений и постоянное ведение аккаунта</span>
         </div>
-        <h2 class="s3-title">
-          Вы заняты делом.
-          <span class="serif">Мы отвечаем покупателям</span>
-        </h2>
-
-        <div class="s3-pills" role="tablist" aria-label="Выберите нишу для примера переписки">
-          <button class="s3-pill is-active" type="button" role="tab" aria-selected="true" data-niche="0">01 · Магазин одежды</button>
-          <button class="s3-pill" type="button" role="tab" aria-selected="false" data-niche="1">02 · Мастер мебели</button>
-          <button class="s3-pill" type="button" role="tab" aria-selected="false" data-niche="2">03 · Салон красоты</button>
-          <button class="s3-pill" type="button" role="tab" aria-selected="false" data-niche="3">04 · Частный продавец</button>
-          <button class="s3-pill" type="button" role="tab" aria-selected="false" data-niche="4">05 · Производство</button>
-        </div>
-
-        <div class="s3-niches">
-          <div class="s3-niche-main" id="s3MainCard">
-            <img id="s3MainImg" src="assets/avito-v21/biz-boutique.webp" alt="Магазин одежды">
-            <span class="s3-live-pill">● В чате сейчас</span>
-            <div class="s3-niche-label">
-              <small id="s3MainIdx">Ниша 01 из 05</small>
-              <b id="s3MainTitle">Магазин одежды</b>
-            </div>
+        <div class="s3-stack">
+          <div class="s3-line1">
+            <i class="nd tl"></i><i class="nd tr"></i><i class="nd bl"></i><i class="nd br"></i>
+            АВИТО ПОД КЛЮЧ
           </div>
-          <div class="s3-niche-grid" id="s3SubGrid">
-            <button class="s3-niche-sub" type="button" data-niche="1">
-              <img src="assets/avito-v21/biz-furniture.webp" alt="Мастер мебели">
-              <div class="s3-niche-label"><small>02</small><b>Мастер мебели</b></div>
-            </button>
-            <button class="s3-niche-sub" type="button" data-niche="2">
-              <img src="assets/avito-v21/biz-beauty.webp" alt="Салон красоты">
-              <div class="s3-niche-label"><small>03</small><b>Салон красоты</b></div>
-            </button>
-            <button class="s3-niche-sub" type="button" data-niche="3">
-              <img src="assets/avito-v21/age-private.webp" alt="Частный продавец">
-              <div class="s3-niche-label"><small>04</small><b>Частный продавец</b></div>
-            </button>
-            <button class="s3-niche-sub" type="button" data-niche="4">
-              <img src="assets/avito-v21/biz-factory.webp" alt="Производство">
-              <div class="s3-niche-label"><small>05</small><b>Производство</b></div>
-            </button>
+          <div class="s3-line2">ОТ ОБЪЯВЛЕНИЯ</div>
+          <div class="s3-line3">
+            ДО ЗАКАЗА
+            <img class="s3-cursor" src="assets/cursor.svg" alt="" aria-hidden="true">
           </div>
         </div>
+        <p class="s3-desc">
+          Оформляем и улучшаем объявления, ведём ваш магазин на Авито и быстро отвечаем покупателям. Вы занимаетесь своим делом, а аккаунт остаётся в работе каждый день.
+        </p>
       </div>
 
-      <div class="s3-addon">
-        <div class="s3-addon-badge">Отдельная<br>доп. услуга</div>
-        <p>Ответы покупателям входят в полное ведение профиля и подключаются отдельной услугой, если объявления вы ведёте сами.</p>
+      <div class="s3-col">
+        <article class="pcard t-r1 rv" data-tilt>
+          <div class="pcard-img"><img src="assets/avito-v22/card-shop.webp" alt="Магазинам одежды и аксессуаров"></div>
+          <div class="pcard-body">
+            <h3>Магазинам</h3>
+            <p>Одежда, электроника и мебель: ведём всю витрину и обновляем остатки</p>
+          </div>
+        </article>
+        <article class="pcard t-r2 rv rv-d1" data-tilt>
+          <div class="pcard-img"><img src="assets/avito-v22/card-factory.webp" alt="Производствам: детали по чертежам и опт"></div>
+          <div class="pcard-body">
+            <h3>Производствам</h3>
+            <p>Детали по чертежам, мебель и оборудование для розницы и опта</p>
+          </div>
+        </article>
       </div>
     </div>
 
-    <div class="s3-chat" aria-live="polite">
-      <div class="s3-chat-head">
-        <div class="s3-chat-item">
-          <img class="s3-chat-thumb" id="s3ChatThumb" src="assets/avito-v21/biz-boutique.webp" alt="Шерстяное пальто">
+    <div class="s3-stats rv">
+      <div class="s3-st">
+        <strong class="bl">72 часа</strong>
+        <span>на старт и первые объявления</span>
+      </div>
+      <div class="s3-st">
+        <strong class="or">7/0</strong>
+        <span>ведём аккаунт и отвечаем каждый день</span>
+      </div>
+      <div class="s3-st">
+        <strong>с 2023</strong>
+        <span>развиваем продажи по всей России</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="s3-marq" aria-label="Что входит в работу на Авито">
+    <div class="s3-marq-track">
+      <span class="s3-marq-item">Создаём объявления <i class="s3-marq-dot"></i> Улучшаем существующие <i class="s3-marq-dot"></i> Делаем автозагрузку <i class="s3-marq-dot"></i> Ведём магазин 7/0 <i class="s3-marq-dot"></i> Отвечаем покупателям <i class="s3-marq-dot"></i> Проверка по 38-ФЗ, 152-ФЗ и 168-ФЗ <i class="s3-marq-dot"></i></span>
+      <span class="s3-marq-item" aria-hidden="true">Создаём объявления <i class="s3-marq-dot"></i> Улучшаем существующие <i class="s3-marq-dot"></i> Делаем автозагрузку <i class="s3-marq-dot"></i> Ведём магазин 7/0 <i class="s3-marq-dot"></i> Отвечаем покупателям <i class="s3-marq-dot"></i> Проверка по 38-ФЗ, 152-ФЗ и 168-ФЗ <i class="s3-marq-dot"></i></span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== БЛОК 4: БЫЛО -> ПОСЛЕ ДОРАБОТКИ (Усиленный Референс 7) ==================== -->
+<section class="s4" id="s4">
+  <div class="wrap">
+    <div class="s4-top rv">
+      <h2 class="s4-h2">Не просто размещаем.<br><span class="or">Доводим до ума и ведём.</span></h2>
+      <p class="s4-note">
+        Можно начать с нуля или передать нам уже работающий аккаунт. Сначала наводим порядок в бесплатной органике, платное продвижение подключаем только при наличии бюджета.
+      </p>
+    </div>
+
+    <div class="s4-tabs rv" role="tablist" aria-label="Примеры доработки объявлений">
+      <button class="s4-tab is-on" type="button" role="tab" aria-selected="true" data-case="0">Реставрация кресел</button>
+      <button class="s4-tab" type="button" role="tab" aria-selected="false" data-case="1">Магазин одежды</button>
+      <button class="s4-tab" type="button" role="tab" aria-selected="false" data-case="2">Детали по чертежам</button>
+    </div>
+
+    <div class="s4-stage rv" id="baStage">
+      <article class="ba-before" id="baBefore">
+        <div class="ba-before-hd"><b>Было</b><span>Пример объявления</span></div>
+        <div class="ba-before-img"><img id="baBeforeImg" src="assets/avito-v22/chair-before.webp" alt="Объявление до доработки"></div>
+        <h3 id="baBeforeTitle">Кресло</h3>
+        <p id="baBeforeText">Ремонтирую кресла. Подробности в сообщениях.</p>
+        <div class="ba-before-err" id="baBeforeErr">Не указаны объём работ, материалы, сроки и условия получения.</div>
+      </article>
+
+      <div class="ba-arrow-wrap" aria-hidden="true">
+        <div class="ba-arrow">→</div>
+      </div>
+
+      <div style="position:relative"><article class="ba-after" id="baAfter">
+        <div class="ba-after-hd">
+          <b>После доработки</b>
+          <img src="assets/avito-v22/avito.svg" alt="Авито">
+        </div>
+        <div class="ba-after-body">
+          <div class="ba-after-img"><img id="baAfterImg" src="assets/avito-v22/chair-after.webp" alt="Объявление после доработки"></div>
           <div>
-            <b id="s3ChatTitle">Шерстяное пальто свободного кроя</b>
-            <span><i class="s3-dot"></i> Продавец на связи · ответ от вашего имени</span>
+            <div class="ba-cat" id="baCat">Услуги · Ремонт и отделка</div>
+            <h3 id="baAfterTitle">Реставрация деревянных кресел</h3>
+            <p class="ba-after-desc" id="baAfterDesc">Обновим дерево и заменим обивку. Перед началом работы согласуем стоимость, материалы и точный срок.</p>
+            <div class="ba-specs" id="baSpecs">
+              <div class="ba-spec"><span>Что делаем</span><b>Дерево, лак и обивка</b></div>
+              <div class="ba-spec"><span>Как заказать</span><b>Прислать фото в чат</b></div>
+              <div class="ba-spec"><span>Получение</span><b>Самовывоз или доставка</b></div>
+            </div>
           </div>
         </div>
-        <div class="s3-chat-right">
-          <span class="s3-chat-price" id="s3ChatPrice">18 900 ₽</span>
-          <img src="assets/avito-v21/avito-symbol.svg" alt="Авито">
+        <div class="ba-after-foot">
+          <b>Покупателю всё понятно до первого сообщения.</b>
+          <span>Фотографии, заголовок, описание и характеристики</span>
         </div>
+      </article>
+      <img class="ba-after-cur" src="assets/cursor.svg" alt="" aria-hidden="true" style="right:-10px;bottom:-14px;z-index:4"></div>
+    </div>
+
+    <div class="s4-pillars rv">
+      <div class="s4-pil">
+        <h4>Автозагрузка каталога</h4>
+        <p>Собираем единую таблицу на десятки и сотни позиций: цены, фото и остатки обновляются по графику без ручной рутины.</p>
       </div>
-
-      <div class="dbody" id="s3ChatBody"></div>
-
-      <div class="s3-chat-foot">
-        <div class="s3-input">Напишите сообщение...</div>
-        <button class="s3-send" type="button" id="s3ReplayBtn" title="Повторить диалог" aria-label="Повторить анимацию диалога">➤</button>
+      <div class="s4-pil">
+        <h4>Ведение магазина 7/0</h4>
+        <p>Каждый день следим за витриной, выдачей, рейтингом, отзывами и лимитами, чтобы профиль спокойно рос месяцами.</p>
+      </div>
+      <div class="s4-pil">
+        <h4>Защита по 38-ФЗ, 152-ФЗ и 168-ФЗ</h4>
+        <p>Проверяем каждый текст, акцию и формулировку до выхода на площадку, чтобы не ловить штрафы и блокировки.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ==================== SCREEN 4: AUDIENCES & INTERACTIVE SEARCH ==================== -->
-<section class="grid-bg" id="s4">
+<!-- ==================== БЛОК 5: ЖИВОЙ АНИМИРОВАННЫЙ ЧАТ НА АВИТО ==================== -->
+<section class="s5" id="s5">
   <div class="wrap">
-    <div class="s4-top">
-      <div class="s4-hl-wrap">
-        <div class="sel-frame">
-          <span class="h tl"></span><span class="h tr"></span><span class="h bl"></span><span class="h br"></span>
-          <h2>Помогаем всем</h2>
-        </div>
-        <div class="or-stamp">Любой возраст и задача</div>
-      </div>
-
-      <div class="s4-right">
-        <p class="s4-lead">Поддерживаем и тех, кто хочет сам заработать на своих вещах, и тех, кто полностью передаёт нам продажи компании по всей России.</p>
-        <div class="s4-search">
-          <img class="av-ico" src="assets/avito-v21/avito-symbol.svg" alt="Авито">
-          <span class="q" id="s4QueryText">Мебель, ремонт, одежда, техника и опт по всей России</span>
-          <button class="btn-find" type="button" id="s4FindBtn">Найти</button>
-          <img class="s4-cursor" id="s4Cursor" src="assets/cursor.svg" alt="" aria-hidden="true">
-        </div>
-        <div class="s4-queries" aria-label="Популярные запросы на Авито">
-          <button class="s4-qbtn is-active" type="button" data-q="0">Ноутбуки, техника и личные вещи</button>
-          <button class="s4-qbtn" type="button" data-q="1">Мебель из массива и ремонт под ключ</button>
-          <button class="s4-qbtn" type="button" data-q="2">Одежда, обувь и товары для дома</button>
-          <button class="s4-qbtn" type="button" data-q="3">Стеллажи, детали и опт по РФ</button>
-        </div>
-      </div>
+    <div class="s5-top rv">
+      <h2 class="s5-h2">Быстрые ответы покупателям<br><span class="bl">на Авито каждый день</span></h2>
+      <p class="s5-sub">
+        Отвечаем от вашего имени по вашим ценам и условиям, доводя диалог до записи, встречи или заказа. Переписка входит в ведение 7/0 и подключается как отдельная услуга, если объявления вы ведёте сами.
+      </p>
     </div>
 
-    <div class="s4-gallery">
-      <article class="s4-frame" data-aud="0">
-        <div class="s4-photo-box">
-          <img src="assets/avito-v21/age-private.webp" alt="Частный продавец">
-          <span class="s4-num">01</span>
-          <span class="s4-age-tag">Заработать самому</span>
+    <div class="s5-grid rv">
+      <div class="s5-left">
+        <div class="s5-hero-photo">
+          <img id="chatHeroImg" src="assets/avito-v22/biz-boutique.webp" alt="Магазин одежды на Авито">
+          <div class="s5-photo-cap">
+            <b id="chatHeroTitle">Магазин одежды</b>
+            <span id="chatHeroSub">Пример живого диалога: подбор размера, состав ткани и оформление Авито Доставки</span>
+          </div>
         </div>
-        <div class="s4-cap c-or">
-          <b>Частным продавцам</b>
-          <p>Личные вещи, техника и авто: оформим профиль так, чтобы забирали быстрее и без бесконечного торга.</p>
-          <span class="s4-sq sq-or"></span>
-        </div>
-      </article>
 
-      <article class="s4-frame" data-aud="1">
-        <div class="s4-photo-box">
-          <img src="assets/avito-v21/age-master.webp" alt="Мастер">
-          <span class="s4-num">02</span>
-          <span class="s4-age-tag">Стабильная запись</span>
+        <div class="s5-thumbs" role="tablist" aria-label="Выберите вид бизнеса">
+          <button class="s5-thumb is-on" type="button" role="tab" aria-selected="true" data-biz="0">
+            <div class="s5-thumb-img"><img src="assets/avito-v22/biz-boutique.webp" alt="Магазин одежды"></div>
+            <div class="s5-thumb-lbl">Магазин одежды</div>
+          </button>
+          <button class="s5-thumb" type="button" role="tab" aria-selected="false" data-biz="1">
+            <div class="s5-thumb-img"><img src="assets/avito-v22/biz-furniture.webp" alt="Мастер мебели"></div>
+            <div class="s5-thumb-lbl">Мастер мебели</div>
+          </button>
+          <button class="s5-thumb" type="button" role="tab" aria-selected="false" data-biz="2">
+            <div class="s5-thumb-img"><img src="assets/avito-v22/biz-beauty.webp" alt="Салон красоты"></div>
+            <div class="s5-thumb-lbl">Салон красоты</div>
+          </button>
+          <button class="s5-thumb" type="button" role="tab" aria-selected="false" data-biz="3">
+            <div class="s5-thumb-img"><img src="assets/avito-v22/biz-private.webp" alt="Частный продавец"></div>
+            <div class="s5-thumb-lbl">Частный продавец</div>
+          </button>
+          <button class="s5-thumb" type="button" role="tab" aria-selected="false" data-biz="4">
+            <div class="s5-thumb-img"><img src="assets/avito-v22/biz-factory.webp" alt="Производство"></div>
+            <div class="s5-thumb-lbl">Производство</div>
+          </button>
         </div>
-        <div class="s4-cap c-bl">
-          <b>Мастерам и услугам</b>
-          <p>Ремонт, мебель, красота, выездные работы: покажем уровень работ и снимем сомнения до звонка.</p>
-          <span class="s4-sq sq-bl"></span>
-        </div>
-      </article>
+      </div>
 
-      <article class="s4-frame" data-aud="2">
-        <div class="s4-photo-box">
-          <img src="assets/avito-v21/age-shop.webp" alt="Владелица магазина">
-          <span class="s4-num">03</span>
-          <span class="s4-age-tag">Весь ассортимент</span>
+      <div class="chat-win" aria-live="polite">
+        <div class="chat-hd">
+          <div class="chat-hd-l">
+            <div class="chat-av"><img src="assets/avito-v22/avito-symbol.svg" alt="Авито"></div>
+            <div>
+              <div class="chat-title" id="chatWinTitle">Шоурум верхней одежды · Пальто</div>
+              <div class="chat-sub"><i class="chat-dot"></i><span id="chatWinSub">Онлайн на Авито · отвечают по вашим условиям</span></div>
+            </div>
+          </div>
+          <button class="chat-replay" id="chatReplay" type="button">Повторить диалог</button>
         </div>
-        <div class="s4-cap c-or">
-          <b>Магазинам</b>
-          <p>Одежда, электроника, товары для дома: выгрузим весь каталог и настроим обновление цен и остатков.</p>
-          <span class="s4-sq sq-or"></span>
+        <div class="chat-body" id="chatBody"></div>
+        <div class="chat-ft">
+          <span>Отвечаем 7/0 от вашего имени</span>
+          <a href="#lead">Подключить к профилю →</a>
         </div>
-      </article>
-
-      <article class="s4-frame" data-aud="3">
-        <div class="s4-photo-box">
-          <img src="assets/avito-v21/age-factory.webp" alt="Руководитель производства">
-          <span class="s4-num">04</span>
-          <span class="s4-age-tag">Заказы по РФ</span>
-        </div>
-        <div class="s4-cap c-bl">
-          <b>Производствам и опту</b>
-          <p>Цеха, детали, стройматериалы: выведем на покупателей по всей России без зависимости от знакомых.</p>
-          <span class="s4-sq sq-bl"></span>
-        </div>
-      </article>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ==================== SCREEN 5: 3 COLOR-BLOCKED TARIFFS ==================== -->
-<section id="s5">
+<!-- ==================== БЛОК 6: ФОРМАТЫ И ЦЕНЫ ==================== -->
+<section class="s6" id="s6">
   <div class="wrap">
-    <div class="s5-head">
-      <h2>Вы развиваете дело.<br><span class="serif">Мы ведём ваш Авито</span></h2>
-      <p class="s5-note">Понятные условия без скрытых доплат. Бюджет на продвижение внутри Авито оплачивается отдельно в вашем личном кабинете.</p>
+    <div class="s6-top rv">
+      <h2 class="s6-h2">Понятные форматы<br><span class="or">и честные цены</span></h2>
+      <p class="s6-sub">Начинаем с бесплатного разбора вашего профиля или ниши за 24 часа. Бюджет на платное продвижение на Авито оплачивается отдельно в вашем кабинете.</p>
     </div>
 
-    <div class="s5-cards">
-      <div class="tcard white">
-        <div>
-          <div class="tcard-top">
-            <div class="tcard-num">1</div>
-            <div class="tcard-titles">
-              <small>Старт · разово</small>
-              <h3>Разовое оформление</h3>
-            </div>
-          </div>
-          <div class="tcard-photos p1">
-            <div class="tph">
-              <img src="assets/avito-v21/chair-after.webp" alt="Оформление профиля">
-              <span>Старт за 72 часа</span>
-            </div>
-          </div>
-          <div class="tcard-price">
-            <b>24 800 ₽</b>
-            <span>разово</span>
-          </div>
-          <ul class="tcard-list">
-            <li><span class="chk">✓</span><span>Анализ ниши и живых запросов покупателей на Авито</span></li>
-            <li><span class="chk">✓</span><span>Оформление профиля, витрины, текстов и светлых обложек</span></li>
-            <li><span class="chk">✓</span><span>Запуск первых объявлений под ключ без лишних правок</span></li>
-            <li><span class="chk">✓</span><span>Проверка объявлений по 38-ФЗ, 152-ФЗ и 168-ФЗ</span></li>
-          </ul>
+    <div class="pgrid">
+      <article class="plan rv">
+        <div class="plan-hd">
+          <div class="plan-tag">Старт за 72 часа · разово</div>
+          <h3>Оформление профиля</h3>
         </div>
-        <a class="tcard-btn" href="#lead"><span>Обсудить оформление</span><span class="tarr">→</span></a>
-      </div>
+        <div class="plan-price dsp">24 800 ₽ <small>разово</small></div>
+        <ul class="plan-list">
+          <li>Разбор спроса и конкурентов в вашей нише на Авито</li>
+          <li>Оформление витрины профиля и структуры объявлений</li>
+          <li>Подготовка первых карточек со светлыми обложками и сильными заголовками</li>
+          <li>Проверка всех формулировок по 38-ФЗ, 152-ФЗ и 168-ФЗ</li>
+          <li>Рекомендации по бесплатной органике и дальнейшему росту</li>
+        </ul>
+        <div class="plan-ft">
+          <a class="btn poster light" data-kh href="#lead">Выбрать оформление <span class="kh-ar">→</span></a>
+        </div>
+      </article>
 
-      <div class="tcard blue">
-        <div>
-          <div class="tcard-top">
-            <div class="tcard-num">2</div>
-            <div class="tcard-titles">
-              <small>Главный формат</small>
-              <h3>Ведение под ключ</h3>
-            </div>
-          </div>
-          <div class="tcard-photos p2">
-            <div class="tph">
-              <img src="assets/avito-v21/biz-boutique.webp" alt="Витрина">
-              <span>Объявления</span>
-            </div>
-            <div class="tph">
-              <img src="assets/avito-v21/biz-furniture.webp" alt="Ведение 7/0">
-              <span>Ответы 7/0</span>
-            </div>
-          </div>
-          <div class="tcard-price">
-            <b>34 400 ₽</b>
-            <span>в месяц</span>
-          </div>
-          <ul class="tcard-list">
-            <li><span class="chk">✓</span><span>Регулярное обновление и усиление объявлений каждый день</span></li>
-            <li><span class="chk">✓</span><span>Быстрые ответы покупателям в чате от вашего имени</span></li>
-            <li><span class="chk">✓</span><span>Контроль рейтинга, отзывов и правил площадки 7/0</span></li>
-            <li><span class="chk">✓</span><span>Понятный письменный отчёт о работе раз в неделю</span></li>
-          </ul>
+      <article class="plan is-main rv rv-d1">
+        <div class="plan-hd">
+          <div class="plan-tag">Самый частый выбор · 7/0</div>
+          <h3>Ведение под ключ</h3>
         </div>
-        <a class="tcard-btn" href="#lead"><span>Получить разбор профиля</span><span class="tarr">→</span></a>
-      </div>
+        <div class="plan-price dsp">34 400 ₽ <small>/ мес</small></div>
+        <ul class="plan-list">
+          <li>Всё из оформления профиля плюс ежедневное ведение 7/0</li>
+          <li>Регулярное обновление, улучшение и публикация объявлений</li>
+          <li>Быстрые ежедневные ответы покупателям от вашего имени</li>
+          <li>Контроль рейтинга, отзывов, лимитов и позиций в поиске</li>
+          <li>Еженедельный понятный отчёт по просмотрам, обращениям и плану</li>
+        </ul>
+        <div class="plan-ft">
+          <a class="btn poster" data-kh href="#lead">Запустить ведение 7/0 <span class="kh-ar">→</span></a>
+        </div>
+      </article>
 
-      <div class="tcard orange">
-        <div>
-          <div class="tcard-top">
-            <div class="tcard-num">3+</div>
-            <div class="tcard-titles">
-              <small>Большой каталог</small>
-              <h3>Магазин и автозагрузка</h3>
-            </div>
-          </div>
-          <div class="tcard-photos p3">
-            <div class="tph">
-              <img src="assets/avito-v21/age-shop.webp" alt="Каталог">
-              <span>Каталог</span>
-            </div>
-            <div class="tph">
-              <img src="assets/avito-v21/biz-factory.webp" alt="Таблица">
-              <span>Таблица</span>
-            </div>
-            <div class="tph">
-              <img src="assets/avito-v21/biz-beauty.webp" alt="Регионы">
-              <span>Регионы</span>
-            </div>
-          </div>
-          <div class="tcard-price">
-            <b>44 200 ₽</b>
-            <span>в месяц</span>
-          </div>
-          <ul class="tcard-list">
-            <li><span class="chk">✓</span><span>Единая таблица автозагрузки на весь ассортимент</span></li>
-            <li><span class="chk">✓</span><span>Обновление цен, фото и остатков по графику без простоев</span></li>
-            <li><span class="chk">✓</span><span>Полное ведение магазина и переписки с покупателями 7/0</span></li>
-            <li><span class="chk">✓</span><span>Выход на покупателей в других регионах России</span></li>
-          </ul>
+      <article class="plan is-pro rv rv-d2">
+        <div class="plan-hd">
+          <div class="plan-tag">Для витрин и заводов · вся Россия</div>
+          <h3>Магазин и автозагрузка</h3>
         </div>
-        <a class="tcard-btn" href="#lead"><span>Запустить магазин</span><span class="tarr">→</span></a>
-      </div>
+        <div class="plan-price dsp">44 200 ₽ <small>/ мес</small></div>
+        <ul class="plan-list">
+          <li>Сборка и ведение таблицы автозагрузки на десятки и сотни позиций</li>
+          <li>Обновление цен, наличия, фотографий и акций по графику</li>
+          <li>Ежедневные ответы покупателям и сопровождение заказов 7/0</li>
+          <li>Выход на покупателей в других регионах России и оптовые заявки</li>
+          <li>Проверка каталога по 38-ФЗ, 152-ФЗ и 168-ФЗ плюс еженедельный отчёт</li>
+        </ul>
+        <div class="plan-ft">
+          <a class="btn poster bl" data-kh href="#lead">Обсудить магазин <span class="kh-ar">→</span></a>
+        </div>
+      </article>
     </div>
 
-    <div class="s5-bar">
-      <div class="s5-bar-left">
-        <div class="s5-bar-badge">Отдельная<br>доп. услуга</div>
-        <div class="s5-bar-copy">
-          <b>Ответы покупателям на Авито к вашему профилю</b>
-          <p>Если объявления вы размещаете сами, подключим ежедневную переписку от вашего имени. Условия подберём на бесплатном разборе за 24 часа.</p>
-        </div>
+    <div class="s6-addon rv">
+      <div>
+        <h3>Нужны только ответы покупателям на Авито?</h3>
+        <p>Если вы уже сами публикуете объявления и ведёте витрину, но не успеваете быстро отвечать в чате, мы подключим ежедневную переписку 7/0 как отдельную дополнительную услугу. Стоимость рассчитываем после бесплатного разбора под ваш поток обращений.</p>
       </div>
-      <div class="s5-bar-right">
-        <div class="s5-sign"><b>Команда KLIQ</b> · бесплатный разбор за 24 часа</div>
-        <div class="s5-msgs">
-          <a class="mbtn tg" href="https://t.me/USERNAME?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%20%D0%BF%D1%80%D0%BE%D1%84%D0%B8%D0%BB%D1%8F%20%D0%BD%D0%B0%20%D0%90%D0%B2%D0%B8%D1%82%D0%BE.%20%D0%A1%D1%81%D1%8B%D0%BB%D0%BA%D0%B0%3A%20" target="_blank" rel="noopener">Telegram</a>
-          <a class="mbtn vk" href="https://vk.me/GROUP" target="_blank" rel="noopener">ВКонтакте</a>
-          <a class="mbtn mx" href="#lead">MAX</a>
-        </div>
-      </div>
+      <a class="btn poster" data-kh href="#lead">Узнать условия <span class="kh-ar">→</span></a>
     </div>
   </div>
 </section>
 
-<!-- ==================== SCREEN 6: 7 SEO QUESTIONS & ANSWERS ==================== -->
-<section id="faq">
+<!-- ==================== БЛОК 7: 7 ВОПРОСОВ FAQ ==================== -->
+<section class="s7" id="faq">
   <div class="wrap">
-    <div class="faq-hd">
-      <h2>Частые вопросы про <span class="faq-title-frame">Авито</span> <span class="faq-title-pill">под ключ</span></h2>
-      <p class="faq-sub">Короткие и честные ответы на то, что продавцы и владельцы бизнеса спрашивают перед стартом работы.</p>
+    <div class="s7-top rv">
+      <h2 class="s7-h2">Частые вопросы<br><span class="bl">по работе на Авито</span></h2>
+      <p class="s7-sub">Собрали 7 главных вопросов о сроках, автозагрузке, переписке с покупателями и защите профиля.</p>
     </div>
 
-    <div class="faq-grid">
-      <div class="faq-list" id="faqList" role="tablist" aria-orientation="vertical" aria-label="Частые вопросы про Авито под ключ">
-        <button class="faq-q is-active" type="button" role="tab" aria-selected="true" data-faq="0">
-          <span class="faq-qn">01</span>
-          <b>Сколько стоит Авито под ключ и что входит в каждый формат?</b>
-          <span class="faq-ar" aria-hidden="true">↗</span>
-          <div class="faq-mob-body">Есть три формата: разовое оформление профиля за 24 800 ₽, ежемесячное ведение под ключ за 34 400 ₽ и магазин с автозагрузкой каталога за 44 200 ₽ в месяц. В каждый формат входит разбор спроса, упаковка карточек и проверка текстов по 38-ФЗ, 152-ФЗ и 168-ФЗ. Бюджет на платное продвижение внутри Авито вы оплачиваете отдельно в своём кабинете.</div>
+    <div class="faq-list rv">
+      <div class="faq-item open">
+        <button class="faq-q" type="button" aria-expanded="true">
+          <span>Сколько стоит Авито под ключ и что входит в каждый формат?</span>
+          <span class="faq-plus" aria-hidden="true">+</span>
         </button>
-
-        <button class="faq-q" type="button" role="tab" aria-selected="false" data-faq="1">
-          <span class="faq-qn">02</span>
-          <b>За сколько дней запускаете профиль и когда пойдут первые обращения?</b>
-          <span class="faq-ar" aria-hidden="true">↗</span>
-          <div class="faq-mob-body">Стартуем за 72 часа после согласования задачи. Собираем живые поисковые запросы, оформляем витрину, готовим светлые обложки и выводим первые объявления. Первые просмотры и сообщения от покупателей обычно появляются в первые дни после публикации карточек.</div>
-        </button>
-
-        <button class="faq-q" type="button" role="tab" aria-selected="false" data-faq="2">
-          <span class="faq-qn">03</span>
-          <b>Можно ли подключить только ответы покупателям, если объявления я веду сам?</b>
-          <span class="faq-ar" aria-hidden="true">↗</span>
-          <div class="faq-mob-body">Да. Ежедневная переписка с покупателями входит в форматы полного ведения и магазина, а также подключается отдельной дополнительной услугой. Отвечаем от вашего имени по вашим ценам, размерам и условиям доставки, чтобы ни один тёплый покупатель не ушёл к конкурентам.</div>
-        </button>
-
-        <button class="faq-q" type="button" role="tab" aria-selected="false" data-faq="3">
-          <span class="faq-qn">04</span>
-          <b>Как работает автозагрузка, если у меня десятки или сотни товаров?</b>
-          <span class="faq-ar" aria-hidden="true">↗</span>
-          <div class="faq-mob-body">Собираем единую таблицу автозагрузки на весь ассортимент: заголовки, тексты, характеристики, фото, цены и остатки. Карточки обновляются по графику без ручного переноса каждой позиции, а ваш магазин может спокойно выходить на покупателей в других регионах России.</div>
-        </button>
-
-        <button class="faq-q" type="button" role="tab" aria-selected="false" data-faq="4">
-          <span class="faq-qn">05</span>
-          <b>Обязательно ли тратить большой бюджет на платное продвижение внутри Авито?</b>
-          <span class="faq-ar" aria-hidden="true">↗</span>
-          <div class="faq-mob-body">Нет. Сначала мы выстраиваем бесплатную органику: точные заголовки под поиск, все заполненные параметры, понятные тексты и светлые обложки, чтобы карточки сами собирали просмотры. Платное продвижение подключаем только при необходимости и только после вашего одобрения.</div>
-        </button>
-
-        <button class="faq-q" type="button" role="tab" aria-selected="false" data-faq="5">
-          <span class="faq-qn">06</span>
-          <b>Как вы проверяете объявления по 38-ФЗ, 152-ФЗ и 168-ФЗ и бережёте профиль?</b>
-          <span class="faq-ar" aria-hidden="true">↗</span>
-          <div class="faq-mob-body">Проверяем каждый заголовок, описание, акцию и формулировку по требованиям 38-ФЗ, 152-ФЗ, 168-ФЗ и правилам площадки до публикации. Следим за лимитами, уникальностью карточек, рейтингом и отзывами 7/0, чтобы профиль работал стабильно и без блокировок.</div>
-        </button>
-
-        <button class="faq-q" type="button" role="tab" aria-selected="false" data-faq="6">
-          <span class="faq-qn">07</span>
-          <b>Кому подходит услуга: частному продавцу, мастеру, магазину или производству?</b>
-          <span class="faq-ar" aria-hidden="true">↗</span>
-          <div class="faq-mob-body">Работаем с продавцами любого возраста и масштаба: частным продавцам помогаем быстрее продать личные вещи, технику или авто; мастерам и услугам настраиваем стабильную запись; магазинам и производствам выгружаем каталог и ведём продажи по всей России.</div>
-        </button>
+        <div class="faq-a"><div class="faq-a-in"><p>Есть три формата: разовое оформление профиля за 24 800 ₽, ежемесячное ведение под ключ за 34 400 ₽ и магазин с автозагрузкой каталога за 44 200 ₽ в месяц. В каждый формат входит проверка текстов по 38-ФЗ, 152-ФЗ и 168-ФЗ. Бюджет на платное продвижение внутри Авито оплачивается отдельно в вашем кабинете.</p></div></div>
       </div>
-
-      <div class="faq-stage" id="faqStage" aria-live="polite">
-        <div>
-          <div class="faq-edge">
-            <b>KLIQ / ЧАСТЫЕ ВОПРОСЫ</b>
-            <span class="faq-dots" id="faqDots" aria-hidden="true"></span>
-            <span id="faqCounter">ВОПРОС 01 ИЗ 07</span>
-          </div>
-          <div class="faq-a" id="faqAnswerBox">
-            <div class="faq-a-num" id="faqNum">01</div>
-            <h3 id="faqTitle">Три понятных формата от 24 800 ₽ без скрытых доплат</h3>
-            <p id="faqP1">Есть три формата работы: разовое оформление профиля за 24 800 ₽, ежемесячное ведение под ключ за 34 400 ₽ и магазин с автозагрузкой каталога за 44 200 ₽ в месяц.</p>
-            <p id="faqP2">В каждый формат входит разбор спроса, упаковка объявлений и проверка по 38-ФЗ, 152-ФЗ и 168-ФЗ. Бюджет на платное продвижение внутри Авито оплачивается отдельно в вашем личном кабинете.</p>
-            <div class="faq-a-fact">
-              <b id="faqFactVal">от 24 800 ₽</b>
-              <span id="faqFactTxt">фиксируем объём работ и график до старта, без скрытых платежей</span>
-            </div>
-          </div>
-        </div>
-        <div class="faq-cta-row">
-          <span>Разберём ваш профиль бесплатно за 24 часа</span>
-          <a class="btn or" href="#lead">Получить разбор →</a>
-        </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">
+          <span>Как быстро вы запускаете профиль на Авито?</span>
+          <span class="faq-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-in"><p>Стартуем за 72 часа после согласования задачи. За это время разбираем спрос в вашей нише, оформляем витрину, готовим светлые обложки и запускаем первые объявления. Первые просмотры и сообщения от покупателей обычно приходят в первые дни после выхода карточек.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">
+          <span>Можно ли подключить только ответы покупателям, если объявления я веду сам?</span>
+          <span class="faq-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-in"><p>Да. Ежедневная переписка с покупателями входит в форматы полного ведения и магазина, а также подключается отдельной дополнительной услугой к вашему профилю. Мы отвечаем от вашего имени по вашим ценам и условиям, помогая довести диалог до встречи, записи или заказа.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">
+          <span>Как работает автозагрузка, если у магазина или производства десятки и сотни позиций?</span>
+          <span class="faq-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-in"><p>Собираем единую таблицу автозагрузки на весь ассортимент: заголовки, описания, характеристики, фотографии, цены и остатки. Объявления обновляются по графику без ручного переноса каждой позиции, а ваш магазин может выходить на покупателей в других регионах России.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">
+          <span>Нужен ли большой бюджет на платное продвижение внутри Авито?</span>
+          <span class="faq-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-in"><p>Сначала мы наводим порядок в бесплатной органике: собираем живые поисковые запросы, переписываем заголовки, заполняем параметры и делаем светлые обложки, чтобы карточки сами собирали просмотры. Платное продвижение подключаем только там, где оно окупается, и только после вашего согласия.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">
+          <span>Как вы проверяете объявления по законам и защищаете профиль от блокировок?</span>
+          <span class="faq-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-in"><p>Каждое объявление, акцию и формулировку проверяем до публикации по правилам площадки и требованиям 38-ФЗ, 152-ФЗ и 168-ФЗ. Следим за лимитами, уникальностью карточек, рейтингом и отзывами 7/0, чтобы профиль стабильно работал месяцами без неприятных сюрпризов.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">
+          <span>Кому подходит работа с KLIQ на Авито?</span>
+          <span class="faq-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-in"><p>Мы помогаем продавцам любого возраста и масштаба: частным продавцам, которым важно быстрее продать личные вещи, технику или авто; мастерам и услугам для стабильной записи; магазинам с большим ассортиментом; производствам и оптовым компаниям для выхода на заказы по всей России.</p></div></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ==================== SCREEN 7: FINAL FREE AUDIT ENVELOPE ==================== -->
 <style id="kliq-lead-envelope-host">
 section#lead.kliq-lead-envelope{display:block!important;position:relative!important;box-sizing:border-box!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;height:calc(100vh - var(--kliq-lead-header,74px))!important;height:calc(100svh - var(--kliq-lead-header,74px))!important;min-height:0!important;max-height:none!important;overflow:hidden!important;background:#F5F0E8!important;isolation:isolate!important}
 </style>
@@ -2482,6 +2087,7 @@ h2 em{font:italic 700 96px/1.15 KliqSerif;letter-spacing:-.035em;color:#FF4D00;m
  });
 })();
 </script>
+
 </main>
 
 <footer class="foot">
@@ -2522,494 +2128,460 @@ h2 em{font:italic 700 96px/1.15 KliqSerif;letter-spacing:-.035em;color:#FF4D00;m
 </footer>
 
 <script>
-(function(){
-  /* ---------- 1. HEADER MEGA MENU & SCROLL PROGRESS ---------- */
-  var hdr = document.getElementById('hdr');
-  var ddBtn = document.getElementById('ddBtn');
-  var mobTog = document.getElementById('mobTog');
-  var prog = document.getElementById('hdrProg');
+(() => {
+  'use strict';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+  /* 1. Header menu & scroll progress */
+  const hdr = document.getElementById('hdr');
+  const prog = document.getElementById('hdrProg');
+  const ddBtn = document.getElementById('ddBtn');
+  const mobTog = document.getElementById('mobTog');
   function setMenu(open){
-    if(!hdr) return;
     hdr.classList.toggle('open', open);
-    if(ddBtn) ddBtn.setAttribute('aria-expanded', String(open));
-    if(mobTog) mobTog.setAttribute('aria-expanded', String(open));
+    ddBtn.setAttribute('aria-expanded', String(open));
+    mobTog.setAttribute('aria-expanded', String(open));
   }
-  function toggleMenu(e){
+  [ddBtn, mobTog].forEach(b => b.addEventListener('click', e => {
     e.stopPropagation();
     setMenu(!hdr.classList.contains('open'));
-  }
-  if(ddBtn) ddBtn.addEventListener('click', toggleMenu);
-  if(mobTog) mobTog.addEventListener('click', toggleMenu);
-  document.addEventListener('click', function(e){
-    if(hdr && !hdr.contains(e.target)) setMenu(false);
-  });
-  document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape') setMenu(false);
-  });
-  window.addEventListener('scroll', function(){
-    var h = document.documentElement;
-    var p = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100;
-    if(prog) prog.style.width = Math.min(100, Math.max(0, p)) + '%';
-  }, {passive:true});
+  }));
+  document.addEventListener('click', e => { if(!hdr.contains(e.target)) setMenu(false); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') setMenu(false); });
+  addEventListener('scroll', () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    prog.style.width = (max > 0 ? Math.min(100, scrollY / max * 100) : 0) + '%';
+  }, { passive: true });
 
-  /* ---------- 2. SCREEN 2: 4 STAGE TABS + MODE TOGGLE + BEFORE/AFTER CURTAIN ---------- */
-  var STAGES = [
-    {
-      sub: '· Упаковка карточки «Было и Стало»',
-      oldTxt: 'Было: <s>Продам кресло бу или новое, пишите, торг</s>',
-      title: 'Кресло из массива дуба в льняной обивке, в наличии',
-      errTitle: 'Продам кресло бу или новое, пишите, торг',
-      meta: ['● Профиль проверен', 'Доставка по России', 'Гарантия 12 месяцев', 'Точные размеры в описании'],
-      errMeta: ['Фото в тёмном складе', 'Нет размеров и ткани', 'Покупатель уходит к соседу'],
-      price: '24 900 ₽',
-      priceSub: 'Сначала органика, потом реклама',
-      errSub: 'Низкий отклик без упаковки',
-      posKliq: 48,
-      posErr: 86
-    },
-    {
-      sub: '· Автозагрузка каталога из единой таблицы',
-      oldTxt: 'Было: <s>120 позиций вручную, цены устарели ещё в прошлом месяце</s>',
-      title: 'Каталог 180 позиций: цены, фото и остатки обновляются по графику',
-      errTitle: 'Часть товаров висит без фото и с прошлогодней ценой',
-      meta: ['● Единая таблица', 'Обновление по графику', 'Выход на регионы РФ', 'Без ручных ошибок'],
-      errMeta: ['Отказы из-за неверной цены', 'Долгий ручной перенос', 'Простой карточек'],
-      price: '180 поз.',
-      priceSub: 'Вся витрина в актуальном виде',
-      errSub: 'Потеря заявок из-за путаницы',
-      posKliq: 32,
-      posErr: 82
-    },
-    {
-      sub: '· Ежедневное ведение профиля 7/0',
-      oldTxt: 'Было: <s>Объявления выложили один раз и забыли на полгода</s>',
-      title: 'Стабильный профиль 7/0: свежие карточки, рейтинг 5.0 и живые отзывы',
-      errTitle: 'Профиль просел в выдаче, на отзывы никто не отвечает',
-      meta: ['● Ведение 7/0', 'Контроль выдачи', 'Работа с отзывами', 'Отчёт раз в неделю'],
-      errMeta: ['Просадка просмотров', 'Неотвеченные вопросы', 'Срыв лимитов'],
-      price: '7/0',
-      priceSub: 'Рост профиля без пауз',
-      errSub: 'Скачки заявок от случая к случаю',
-      posKliq: 24,
-      posErr: 78
-    },
-    {
-      sub: '· Проверка текстов по 38-ФЗ, 152-ФЗ и 168-ФЗ',
-      oldTxt: 'Было: <s>Спорные обещания в тексте и риск блокировки объявления</s>',
-      title: 'Чистые формулировки по 38-ФЗ, 152-ФЗ и 168-ФЗ без штрафов и банов',
-      errTitle: 'Снятие карточек модерацией и риск претензий по рекламе',
-      meta: ['● Проверка 38-ФЗ', '152-ФЗ и 168-ФЗ', 'Правила площадки', 'Безопасные акции'],
-      errMeta: ['Отклонение карточек', 'Потеря оплаченных показов', 'Риск штрафа'],
-      price: '100%',
-      priceSub: 'Проверка до выхода на площадку',
-      errSub: 'Блокировки в разгар сезона',
-      posKliq: 38,
-      posErr: 84
-    }
-  ];
-
-  var s2Tabs = document.querySelectorAll('#s2 .s2-tab');
-  var s2Ba = document.getElementById('s2Ba');
-  var s2ModeKliq = document.getElementById('s2ModeKliq');
-  var s2ModeErr = document.getElementById('s2ModeErr');
-  var s2Listing = document.getElementById('s2Listing');
-  var s2StageSub = document.getElementById('s2StageSub');
-  var s2Old = document.getElementById('s2Old');
-  var s2Title = document.getElementById('s2Title');
-  var s2Meta = document.getElementById('s2Meta');
-  var s2Price = document.getElementById('s2Price');
-  var s2PriceSub = document.getElementById('s2PriceSub');
-  var baTagBefore = document.getElementById('baTagBefore');
-  var baTagAfter = document.getElementById('baTagAfter');
-
-  var curStage = 0;
-  var curMode = 'kliq';
-
-  function setBaPos(pct){
-    var p = Math.max(0, Math.min(100, pct));
-    if(s2Ba){
-      s2Ba.style.setProperty('--pos', p + '%');
-      s2Ba.setAttribute('aria-valuenow', String(Math.round(p)));
-    }
-    if(baTagBefore) baTagBefore.style.opacity = p < 14 ? '0' : '1';
-    if(baTagAfter) baTagAfter.style.opacity = p > 86 ? '0' : '1';
-  }
-
-  function renderStage(){
-    var st = STAGES[curStage];
-    if(!st) return;
-    s2Tabs.forEach(function(b, idx){
-      var on = idx === curStage;
-      b.classList.toggle('active', on);
-      b.setAttribute('aria-selected', String(on));
-    });
-    if(s2StageSub) s2StageSub.textContent = st.sub;
-    if(s2Old) s2Old.innerHTML = st.oldTxt;
-    var isErr = curMode === 'err';
-    if(s2Listing) s2Listing.classList.toggle('is-err', isErr);
-    if(s2Title) s2Title.textContent = isErr ? st.errTitle : st.title;
-    if(s2Price) s2Price.textContent = st.price;
-    if(s2PriceSub){
-      s2PriceSub.textContent = isErr ? st.errSub : st.priceSub;
-      s2PriceSub.style.color = isErr ? '#B83A18' : '';
-    }
-    if(s2Meta){
-      var items = isErr ? st.errMeta : st.meta;
-      s2Meta.innerHTML = items.map(function(t, i){
-        return '<span' + (!isErr && i === 0 ? ' class="ok"' : '') + '>' + t + '</span>';
-      }).join('');
-    }
-    if(s2ModeKliq) s2ModeKliq.classList.toggle('on', !isErr);
-    if(s2ModeErr) s2ModeErr.classList.toggle('on', isErr);
-    setBaPos(isErr ? st.posErr : st.posKliq);
-  }
-
-  s2Tabs.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      curStage = Number(btn.getAttribute('data-stage')) || 0;
-      renderStage();
-    });
-  });
-  if(s2ModeKliq) s2ModeKliq.addEventListener('click', function(){ curMode = 'kliq'; renderStage(); });
-  if(s2ModeErr) s2ModeErr.addEventListener('click', function(){ curMode = 'err'; renderStage(); });
-
-  if(s2Ba){
-    var dragging = false;
-    function updateFromEvent(e){
-      var rect = s2Ba.getBoundingClientRect();
-      var x = (e.clientX - rect.left) / Math.max(1, rect.width) * 100;
-      setBaPos(x);
-    }
-    s2Ba.addEventListener('pointerdown', function(e){
-      dragging = true;
-      s2Ba.classList.add('is-dragging');
-      if(s2Ba.setPointerCapture) s2Ba.setPointerCapture(e.pointerId);
-      updateFromEvent(e);
-    });
-    s2Ba.addEventListener('pointermove', function(e){
-      if(!dragging) return;
-      updateFromEvent(e);
-    });
-    function endDrag(){
-      dragging = false;
-      s2Ba.classList.remove('is-dragging');
-    }
-    s2Ba.addEventListener('pointerup', endDrag);
-    s2Ba.addEventListener('pointercancel', endDrag);
-    s2Ba.addEventListener('keydown', function(e){
-      var cur = Number(s2Ba.getAttribute('aria-valuenow')) || 50;
-      if(e.key === 'ArrowLeft'){ e.preventDefault(); setBaPos(cur - 8); }
-      if(e.key === 'ArrowRight'){ e.preventDefault(); setBaPos(cur + 8); }
-      if(e.key === 'Home'){ e.preventDefault(); setBaPos(0); }
-      if(e.key === 'End'){ e.preventDefault(); setBaPos(100); }
+  /* 2. Kinetic kh-hover: character roll-up + cursor-origin fill ripple */
+  if(!reduce){
+    document.querySelectorAll('[data-kh]').forEach(el => {
+      const fill = document.createElement('span');
+      fill.className = 'kh-fill';
+      fill.innerHTML = '<i></i>';
+      el.prepend(fill);
+      // Wrap direct text nodes in character roll spans
+      [...el.childNodes].forEach(node => {
+        if(node.nodeType === 3 && node.nodeValue.trim()){
+          const txt = node.nodeValue.trim();
+          const wrap = document.createElement('span');
+          wrap.className = 'kh-roll';
+          wrap.setAttribute('aria-label', txt);
+          [...txt].forEach((ch, idx) => {
+            const sp = document.createElement('span');
+            sp.className = 'kh-ch';
+            sp.dataset.c = ch;
+            sp.style.setProperty('--i', idx);
+            sp.setAttribute('aria-hidden', 'true');
+            sp.textContent = ch;
+            wrap.appendChild(sp);
+          });
+          node.replaceWith(wrap);
+        }
+      });
+      if(fine){
+        el.addEventListener('pointerenter', e => {
+          const r = el.getBoundingClientRect();
+          el.style.setProperty('--kh-x', (e.clientX - r.left) + 'px');
+          el.style.setProperty('--kh-y', (e.clientY - r.top) + 'px');
+          el.classList.add('kh-on');
+        });
+        el.addEventListener('pointerleave', () => el.classList.remove('kh-on'));
+      }
     });
   }
-  renderStage();
 
-  /* ---------- 3. SCREEN 3: 5 BUSINESS NICHES + LIVE ANIMATED AVITO CHAT ---------- */
-  var NICHES = [
-    {
-      idx: 'Ниша 01 из 05',
-      name: 'Магазин одежды',
-      img: 'assets/avito-v21/biz-boutique.webp',
-      product: 'Шерстяное пальто свободного кроя',
-      price: '18 900 ₽',
-      status: '✓ Размеры 46 и 48 отложены на примерку к 19:00',
-      msgs: [
-        {side:'in', txt:'Здравствуйте! Подскажите, пальто в размере 48 ещё в наличии? И какой состав ткани, на холодную осень подойдёт?', meta:'Покупатель · 12:04'},
-        {side:'out', txt:'Здравствуйте! Да, 48 размер есть в магазине. В составе 80% шерсти и 20% кашемира, тёплое, держит форму и подходит до лёгкого минуса.', meta:'Продавец · 12:05 ✓✓'},
-        {side:'in', txt:'Отлично, а оно не маломерит? Обычно ношу 46 или 48, хочу чтобы объёмный свитер спокойно помещался.', meta:'Покупатель · 12:06'},
-        {side:'out', txt:'Крой свободный, под тёплый свитер 48 сядет комфортно. Если любите более точную посадку по плечам, лучше примерить 46.', meta:'Продавец · 12:07 ✓✓'},
-        {side:'in', txt:'Можно сегодня заехать померить оба варианта после работы, около семи вечера?', meta:'Покупатель · 12:08'},
-        {side:'out', txt:'Конечно, работаем до 20:00. Отложу для вас 46 и 48 размеры, адрес и ориентир входа пришлю прямо сюда, чтобы не искать.', meta:'Продавец · 12:09 ✓✓'},
-        {side:'in', txt:'Спасибо, очень удобно! Буду к 19:00.', meta:'Покупатель · 12:10'}
-      ]
-    },
-    {
-      idx: 'Ниша 02 из 05',
-      name: 'Мастер мебели',
-      img: 'assets/avito-v21/biz-furniture.webp',
-      product: 'Обеденный стол из массива дуба на заказ',
-      price: '46 500 ₽',
-      status: '✓ Замер и образцы тонировки согласованы на завтра',
-      msgs: [
-        {side:'in', txt:'Добрый день! Делаете такой стол длиной 180 см и шириной 90 см? Нужен тёплый натуральный оттенок без жёлтого блеска.', meta:'Покупатель · 14:12'},
-        {side:'out', txt:'Добрый день! Да, сделаем ровно 180 на 90 см из цельноламельного дуба. Покрываем матовым маслом, оттенок остаётся спокойным и натуральным.', meta:'Продавец · 14:14 ✓✓'},
-        {side:'in', txt:'А сколько по срокам изготовление и есть ли доставка с подъёмом?', meta:'Покупатель · 14:15'},
-        {side:'out', txt:'Срок 14 дней по договору, привозим и собираем сами. Можем привезти 5 выкрасов дерева на дом, чтобы спокойно выбрали при вашем свете.', meta:'Продавец · 14:16 ✓✓'},
-        {side:'in', txt:'Было бы здорово посмотреть образцы вживую. Завтра днём сможете подъехать?', meta:'Покупатель · 14:18'},
-        {side:'out', txt:'Да, завтра удобно с 13:00 до 15:00. Напишите улицу и удобное время, привезём образцы и сразу посчитаем точную смету.', meta:'Продавец · 14:19 ✓✓'}
-      ]
-    },
-    {
-      idx: 'Ниша 03 из 05',
-      name: 'Салон красоты',
-      img: 'assets/avito-v21/biz-beauty.webp',
-      product: 'Окрашивание airtouch и уход за волосами',
-      price: '9 800 ₽',
-      status: '✓ Запись к колористу на субботу в 14:00 подтверждена',
-      msgs: [
-        {side:'in', txt:'Здравствуйте! Подскажите, цена 9 800 ₽ на длину до лопаток актуальна? Волосы средней густоты, раньше красилась полгода назад.', meta:'Покупатель · 11:20'},
-        {side:'out', txt:'Здравствуйте! Да, на длину до лопаток с тонированием и уходом цена 9 800 ₽, без доплат на месте. Если пришлёте фото волос при дневном свете, уточним время работы.', meta:'Продавец · 11:21 ✓✓'},
-        {side:'in', txt:'Фото отправила, хочу мягкий переход без резких границ при отрастании.', meta:'Покупатель · 11:23'},
-        {side:'out', txt:'Отличная база, переход получится мягким и спокойным, на работу заложим около 4 часов. Удобнее будни или выходные?', meta:'Продавец · 11:24 ✓✓'},
-        {side:'in', txt:'Лучше в субботу днём, часа в два.', meta:'Покупатель · 11:25'},
-        {side:'out', txt:'В субботу в 14:00 есть окно у старшего колориста. Записываю вас, за день напомним и пришлём схему прохода от метро.', meta:'Продавец · 11:26 ✓✓'}
-      ]
-    },
-    {
-      idx: 'Ниша 04 из 05',
-      name: 'Частный продавец',
-      img: 'assets/avito-v21/age-private.webp',
-      product: 'Ноутбук для работы и монтажа, полный комплект',
-      price: '68 000 ₽',
-      status: '✓ Встреча для проверки и покупки сегодня в 18:30',
-      msgs: [
-        {side:'in', txt:'Привет! Ноутбук ещё не забрали? Сколько циклов у батареи и есть ли царапины на экране?', meta:'Покупатель · 16:02'},
-        {side:'out', txt:'Добрый день! В продаже. У батареи 64 цикла, держит около 7 часов работы. Экран и корпус чистые, пользовался аккуратно дома.', meta:'Продавец · 16:04 ✓✓'},
-        {side:'in', txt:'Коробка, зарядка и чек сохранились? И можно будет на месте проверить его под нагрузкой?', meta:'Покупатель · 16:05'},
-        {side:'out', txt:'Да, полный комплект с родной зарядкой и чеком. Конечно, спокойно проверите экран, звук, порты и тесты, торопить не буду.', meta:'Продавец · 16:06 ✓✓'},
-        {side:'in', txt:'Цена окончательная или чуть уступите, если заберу сегодня вечером?', meta:'Покупатель · 16:08'},
-        {side:'out', txt:'Цена уже честная за такое состояние, но при встрече сегодня могу отдать в комплекте чехол. Удобно в 18:30 у торгового центра?', meta:'Продавец · 16:09 ✓✓'},
-        {side:'in', txt:'Договорились, буду в 18:30!', meta:'Покупатель · 16:10'}
-      ]
-    },
-    {
-      idx: 'Ниша 05 из 05',
-      name: 'Производство',
-      img: 'assets/avito-v21/biz-factory.webp',
-      product: 'Стеллажи металлические оптом от цеха',
-      price: '124 000 ₽',
-      status: '✓ Расчёт партии на 30 секций и доставка ТК согласованы',
-      msgs: [
-        {side:'in', txt:'Здравствуйте! Нужны складские стеллажи под нагрузку 300 кг на полку, партия 30 секций. Работаете с оплатой по счёту?', meta:'Покупатель · 10:15'},
-        {side:'out', txt:'Здравствуйте! Да, работаем по счёту с закрывающими документами. Стойки и полки на 300 кг держим в наличии на складе в цехе.', meta:'Продавец · 10:17 ✓✓'},
-        {side:'in', txt:'Отлично, а в Екатеринбург отправите транспортной компанией? И сколько займёт отгрузка?', meta:'Покупатель · 10:18'},
-        {side:'out', txt:'Отправляем по всей России, до Екатеринбурга доезжает за 4-5 дней. Отгрузим со склада в течение 2 рабочих дней после оплаты.', meta:'Продавец · 10:19 ✓✓'},
-        {side:'in', txt:'Пришлите, пожалуйста, расчёт на 30 секций высотой 2000 мм с доставкой.', meta:'Покупатель · 10:21'},
-        {side:'out', txt:'Готово, отправил смету и спецификацию сюда в чат. Если всё подходит, выставим счёт сегодня же.', meta:'Продавец · 10:23 ✓✓'}
-      ]
-    }
-  ];
-
-  var s3Pills = document.querySelectorAll('#s3 .s3-pill');
-  var s3SubGrid = document.getElementById('s3SubGrid');
-  var s3MainImg = document.getElementById('s3MainImg');
-  var s3MainIdx = document.getElementById('s3MainIdx');
-  var s3MainTitle = document.getElementById('s3MainTitle');
-  var s3ChatThumb = document.getElementById('s3ChatThumb');
-  var s3ChatTitle = document.getElementById('s3ChatTitle');
-  var s3ChatPrice = document.getElementById('s3ChatPrice');
-  var s3ChatBody = document.getElementById('s3ChatBody');
-  var s3ReplayBtn = document.getElementById('s3ReplayBtn');
-
-  var curNiche = 0;
-  var chatTimers = [];
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function clearChatTimers(){
-    chatTimers.forEach(function(id){ clearTimeout(id); });
-    chatTimers = [];
+  /* 3. Scroll reveal + animated count-up for 72 млн */
+  const rvs = document.querySelectorAll('.rv');
+  if(!reduce && 'IntersectionObserver' in window){
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if(en.isIntersecting){
+          en.target.classList.add('in');
+          en.target.querySelectorAll('[data-count]').forEach(num => {
+            if(num.dataset.counted) return;
+            num.dataset.counted = '1';
+            const target = Number(num.dataset.count);
+            const t0 = performance.now();
+            const step = now => {
+              const p = Math.min(1, (now - t0) / 800);
+              const eased = 1 - Math.pow(1 - p, 3);
+              num.textContent = String(Math.round(target * eased));
+              if(p < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+          });
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.14 });
+    rvs.forEach(el => io.observe(el));
+  } else {
+    rvs.forEach(el => el.classList.add('in'));
   }
 
-  function renderSubCards(){
-    if(!s3SubGrid) return;
-    var others = [];
-    for(var i=0; i<NICHES.length; i++){
-      if(i !== curNiche) others.push({i:i, n:NICHES[i]});
-    }
-    s3SubGrid.innerHTML = others.map(function(item){
-      var num = '0' + (item.i + 1);
-      return '<button class="s3-niche-sub" type="button" data-niche="' + item.i + '">'
-        + '<img src="' + item.n.img + '" alt="' + item.n.name + '">'
-        + '<div class="s3-niche-label"><small>' + num + '</small><b>' + item.n.name + '</b></div>'
-        + '</button>';
-    }).join('');
-    s3SubGrid.querySelectorAll('.s3-niche-sub').forEach(function(b){
-      b.addEventListener('click', function(){
-        selectNiche(Number(b.getAttribute('data-niche')) || 0, true);
+  /* 4. Gentle mouse parallax on Hero (Block 1) & Wave (Block 2) + 3D tilt on Poster Cards (Block 3) */
+  if(fine && !reduce){
+    const s1 = document.getElementById('s1');
+    const heroImg = document.getElementById('heroImg');
+    s1.addEventListener('pointermove', e => {
+      const r = s1.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5;
+      const ny = (e.clientY - r.top) / r.height - 0.5;
+      heroImg.style.setProperty('--px', (-nx * 18).toFixed(1) + 'px');
+      heroImg.style.setProperty('--py', (-ny * 10).toFixed(1) + 'px');
+    });
+    s1.addEventListener('pointerleave', () => {
+      heroImg.style.setProperty('--px', '0px');
+      heroImg.style.setProperty('--py', '0px');
+    });
+
+    const s2 = document.getElementById('s2');
+    const waveImg = document.getElementById('waveImg');
+    s2.addEventListener('pointermove', e => {
+      const r = s2.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5;
+      const ny = (e.clientY - r.top) / r.height - 0.5;
+      waveImg.style.setProperty('--wx', (-nx * 14).toFixed(1) + 'px');
+      waveImg.style.setProperty('--wy', (-ny * 8).toFixed(1) + 'px');
+    });
+    s2.addEventListener('pointerleave', () => {
+      waveImg.style.setProperty('--wx', '0px');
+      waveImg.style.setProperty('--wy', '0px');
+    });
+
+    document.querySelectorAll('[data-tilt]').forEach(card => {
+      const baseClass = [...card.classList].find(c => c.startsWith('t-'));
+      card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect();
+        const rx = ((e.clientY - r.top) / r.height - 0.5) * -10;
+        const ry = ((e.clientX - r.left) / r.width - 0.5) * 10;
+        card.style.transform = 'perspective(800px) rotateX(' + rx.toFixed(1) + 'deg) rotateY(' + ry.toFixed(1) + 'deg) translateY(-6px)';
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
       });
     });
   }
 
-  function selectNiche(idx, animate){
-    curNiche = idx;
-    var n = NICHES[idx];
-    if(!n) return;
-    clearChatTimers();
+  /* 5. Block 2: Live Avito Search auto-typing & interactive suggestions */
+  const searchInput = document.getElementById('avSearchInput');
+  const searchBtn = document.getElementById('avSearchBtn');
+  const searchNote = document.getElementById('avSearchNote');
+  const qLinks = [...document.querySelectorAll('.s2-qlink')];
+  const queries = [
+    { q: 'Ремонт ванной под ключ', note: 'Собираем живой спрос по запросу <b>«Ремонт ванной под ключ»</b> и выводим карточку в первые строки.' },
+    { q: 'Диван на заказ от производителя', note: 'Подбираем точные характеристики и светлые фото, чтобы по запросу <b>«Диван на заказ»</b> писали именно вам.' },
+    { q: 'Автозапчасти оптом с доставкой', note: 'Загружаем весь каталог через автозагрузку, чтобы по запросу <b>«Автозапчасти оптом»</b> шли заявки со всей России.' },
+    { q: 'Женское пальто шоурум', note: 'Оформляем витрину магазина и отвечаем на вопросы о размерах 7/0 по запросу <b>«Женское пальто»</b>.' }
+  ];
+  let qIdx = 0, qTimer = null, userEdited = false;
 
-    s3Pills.forEach(function(p, i){
-      var on = i === idx;
-      p.classList.toggle('is-active', on);
-      p.setAttribute('aria-selected', String(on));
-    });
-    if(s3MainImg){ s3MainImg.src = n.img; s3MainImg.alt = n.name; }
-    if(s3MainIdx) s3MainIdx.textContent = n.idx;
-    if(s3MainTitle) s3MainTitle.textContent = n.name;
-    if(s3ChatThumb){ s3ChatThumb.src = n.img; s3ChatThumb.alt = n.product; }
-    if(s3ChatTitle) s3ChatTitle.textContent = n.product;
-    if(s3ChatPrice) s3ChatPrice.textContent = n.price;
-    renderSubCards();
-
-    if(!s3ChatBody) return;
-    var html = '<div class="d-day">Сегодня · пример живой переписки на Авито</div>';
-    n.msgs.forEach(function(m){
-      html += '<div class="msg ' + m.side + '">' + m.txt + '<span class="meta">' + m.meta + '</span></div>';
-    });
-    html += '<div class="s3-status">' + n.status + '</div>';
-    s3ChatBody.innerHTML = html;
-
-    var els = s3ChatBody.querySelectorAll('.msg, .s3-status');
-    if(!animate || reduceMotion){
-      els.forEach(function(el){ el.classList.add('is-shown'); });
+  function showQuery(idx, animate){
+    qIdx = idx;
+    const item = queries[idx];
+    qLinks.forEach((b, i) => b.classList.toggle('is-on', i === idx));
+    searchNote.innerHTML = item.note;
+    if(!animate || reduce){
+      searchInput.value = item.q;
       return;
     }
-    els.forEach(function(el, i){
-      var tid = setTimeout(function(){ el.classList.add('is-shown'); }, 70 + i * 160);
-      chatTimers.push(tid);
-    });
+    let pos = 0;
+    clearInterval(qTimer);
+    searchInput.value = '';
+    qTimer = setInterval(() => {
+      pos++;
+      searchInput.value = item.q.slice(0, pos);
+      if(pos >= item.q.length) clearInterval(qTimer);
+    }, 34);
   }
-
-  s3Pills.forEach(function(p){
-    p.addEventListener('click', function(){
-      selectNiche(Number(p.getAttribute('data-niche')) || 0, true);
-    });
+  qLinks.forEach((btn, idx) => btn.addEventListener('click', () => {
+    userEdited = true;
+    showQuery(idx, true);
+  }));
+  searchBtn.addEventListener('click', () => {
+    const val = searchInput.value.trim() || queries[qIdx].q;
+    searchNote.innerHTML = 'Разберём выдачу на Авито по запросу <b>«' + val.replace(/</g,'&lt;') + '»</b> на бесплатном разборе за 24 часа.';
   });
-  if(s3ReplayBtn){
-    s3ReplayBtn.addEventListener('click', function(){ selectNiche(curNiche, true); });
-  }
-  selectNiche(0, false);
-
-  /* ---------- 4. SCREEN 4: INTERACTIVE AVITO SEARCH ---------- */
-  var QUERIES = [
-    'Ноутбуки, техника, авто и личные вещи',
-    'Мебель из массива, ремонт и услуги мастеров',
-    'Одежда, обувь, электроника и товары для дома',
-    'Стеллажи, детали, стройматериалы и опт по РФ'
-  ];
-  var s4QueryText = document.getElementById('s4QueryText');
-  var s4FindBtn = document.getElementById('s4FindBtn');
-  var s4Cursor = document.getElementById('s4Cursor');
-  var s4Qbtns = document.querySelectorAll('#s4 .s4-qbtn');
-  var s4Frames = document.querySelectorAll('#s4 .s4-frame');
-  var curQ = 0;
-
-  function selectQuery(idx){
-    curQ = idx % QUERIES.length;
-    if(s4QueryText) s4QueryText.textContent = QUERIES[curQ];
-    s4Qbtns.forEach(function(b, i){ b.classList.toggle('is-active', i === curQ); });
-    s4Frames.forEach(function(f, i){ f.classList.toggle('is-hi', i === curQ); });
-    if(s4Cursor){
-      s4Cursor.style.transform = 'scale(.88) translate(-3px,-3px)';
-      setTimeout(function(){ s4Cursor.style.transform = ''; }, 220);
-    }
-  }
-  s4Qbtns.forEach(function(b){
-    b.addEventListener('click', function(){ selectQuery(Number(b.getAttribute('data-q')) || 0); });
-  });
-  if(s4FindBtn){
-    s4FindBtn.addEventListener('click', function(){ selectQuery((curQ + 1) % QUERIES.length); });
+  searchInput.addEventListener('input', () => { userEdited = true; clearInterval(qTimer); });
+  if(!reduce){
+    setInterval(() => {
+      if(!userEdited && document.activeElement !== searchInput){
+        showQuery((qIdx + 1) % queries.length, true);
+      }
+    }, 5200);
   }
 
-  /* ---------- 5. SCREEN 6: 7 SEO FAQ QUESTIONS ---------- */
-  var FAQS = [
+  /* 6. Block 4: Interactive Before -> After (3 real cases) */
+  const cases = [
     {
-      num: '01',
-      title: 'Три понятных формата от 24 800 ₽ без скрытых доплат',
-      p1: 'Есть три формата работы: разовое оформление профиля за 24 800 ₽, ежемесячное ведение под ключ за 34 400 ₽ и магазин с автозагрузкой каталога за 44 200 ₽ в месяц.',
-      p2: 'В каждый формат входит разбор спроса, упаковка объявлений и проверка по 38-ФЗ, 152-ФЗ и 168-ФЗ. Бюджет на платное продвижение внутри Авито оплачивается отдельно в вашем личном кабинете.',
-      val: 'от 24 800 ₽',
-      txt: 'фиксируем объём работ и график до старта, без скрытых платежей'
+      bImg: 'assets/avito-v22/chair-before.webp',
+      bTitle: 'Кресло',
+      bText: 'Ремонтирую кресла. Подробности в сообщениях.',
+      bErr: 'Не указаны объём работ, материалы, сроки и условия получения.',
+      aImg: 'assets/avito-v22/chair-after.webp',
+      cat: 'Услуги · Ремонт и отделка',
+      aTitle: 'Реставрация деревянных кресел',
+      aDesc: 'Обновим дерево и заменим обивку. Перед началом работы согласуем стоимость, материалы и точный срок.',
+      specs: [
+        ['Что делаем', 'Дерево, лак и обивка'],
+        ['Как заказать', 'Прислать фото в чат'],
+        ['Получение', 'Самовывоз или доставка']
+      ]
     },
     {
-      num: '02',
-      title: 'Старт за 72 часа, первые просмотры сразу после выхода',
-      p1: 'Запускаем профиль за 72 часа после согласования задачи. За это время собираем живые запросы покупателей, оформляем витрину, готовим светлые обложки и пишем продающие описания.',
-      p2: 'Первые просмотры и сообщения от покупателей обычно приходят в первые дни после публикации карточек. Раз в неделю присылаем понятный письменный отчёт по работе.',
-      val: '72 часа',
-      txt: 'от согласования задачи до первых упакованных объявлений'
+      bImg: 'assets/avito-v22/biz-boutique.webp',
+      bTitle: 'Сумка и пальто недорого',
+      bText: 'Есть разные размеры и цвета, пишите, уточняйте наличие.',
+      bErr: 'Нет замеров, состава ткани, понятной цены и условий Авито Доставки.',
+      aImg: 'assets/avito-v22/card-shop.webp',
+      cat: 'Одежда и аксессуары · Витрина магазина',
+      aTitle: 'Замшевая сумка и верхняя одежда',
+      aDesc: 'Актуальное наличие по цветам и размерам. Отправляем по всей России в день заказа с примеркой при получении.',
+      specs: [
+        ['Материал', 'Натуральная замша и кожа'],
+        ['Доставка', 'Авито Доставка по всей РФ'],
+        ['Наличие', 'Обновляем каталог каждый день']
+      ]
     },
     {
-      num: '03',
-      title: 'Ответы покупателям подключаются и как отдельная услуга',
-      p1: 'Ежедневная переписка в чате Авито входит в форматы полного ведения и магазина, а также подключается отдельной дополнительной услугой к вашему текущему профилю.',
-      p2: 'Если объявления вы размещаете сами, мы возьмём на себя переписку от вашего имени по вашим ценам, размерам и условиям, чтобы ни один покупатель не остался без ответа.',
-      val: '7/0',
-      txt: 'живая переписка от вашего имени без потери тёплых обращений'
-    },
-    {
-      num: '04',
-      title: 'Единая таблица автозагрузки на десятки и сотни позиций',
-      p1: 'Для магазинов и производств собираем единую таблицу автозагрузки на весь ассортимент: заголовки, тексты, параметры, фотографии, актуальные цены и остатки.',
-      p2: 'Объявления обновляются по графику без ручного переноса каждой карточки. Так проще масштабировать ассортимент и выходить на покупателей в других регионах России.',
-      val: 'Вся РФ',
-      txt: 'обновление цен, фото и остатков по графику без простоев'
-    },
-    {
-      num: '05',
-      title: 'Сначала бесплатная органика, потом платное продвижение',
-      p1: 'Мы не начинаем со слива бюджета на платные услуги. Сначала доводим до порядка саму карточку: точный заголовок под поиск, заполненные характеристики, светлая обложка и понятные условия.',
-      p2: 'Когда органика работает ровно, точечно подключаем платное продвижение только там, где оно окупается, и только после вашего явного согласия.',
-      val: 'Органика 1-м шагом',
-      txt: 'рекламу внутри площадки включаем только при понятной экономике'
-    },
-    {
-      num: '06',
-      title: 'Проверка по 38-ФЗ, 152-ФЗ, 168-ФЗ и правилам площадки',
-      p1: 'Перед публикацией проверяем каждый текст, акцию и формулировку по требованиям 38-ФЗ, 152-ФЗ, 168-ФЗ и внутренним правилам Авито.',
-      p2: 'Ежедневно следим за лимитами, уникальностью объявлений, рейтингом и отзывами, чтобы профиль спокойно работал и приносил заявки месяцами.',
-      val: '38-ФЗ · 152-ФЗ',
-      txt: 'проверка каждого объявления и акции до выхода на площадку'
-    },
-    {
-      num: '07',
-      title: 'Помогаем и частным продавцам, и крупным производствам',
-      p1: 'Авито пользуются люди всех возрастов и задач. Мы помогаем частным продавцам быстрее продать личные вещи, технику или авто, а мастерам настроить стабильную запись на услуги.',
-      p2: 'Для магазинов и производств берём на себя весь цикл: от витрины и автозагрузки каталога до ежедневного ведения и переписки с покупателями по всей России.',
-      val: '72 млн',
-      txt: 'ежемесячная аудитория Авито по данным Mediascope (июль 2024)'
+      bImg: 'assets/avito-v22/biz-factory.webp',
+      bTitle: 'Токарные работы',
+      bText: 'Делаем детали на станке. Звоните в рабочее время.',
+      bErr: 'Покупатель не понимает минимальную партию, точность и сроки отгрузки.',
+      aImg: 'assets/avito-v22/card-factory.webp',
+      cat: 'Оборудование и производство · Опт и розница',
+      aTitle: 'Изготовление деталей по чертежам на ЧПУ',
+      aDesc: 'Работаем со сталью, алюминием и латунью. Рассчитаем стоимость партии по вашему чертежу или образцу.',
+      specs: [
+        ['Партия', 'От 1 штуки до серийного опта'],
+        ['Документы', 'Договор, счёт и закрывающие'],
+        ['Отгрузка', 'Транспортной компанией по РФ']
+      ]
     }
   ];
-
-  var faqBtns = document.querySelectorAll('#faqList .faq-q');
-  var faqDots = document.getElementById('faqDots');
-  var faqCounter = document.getElementById('faqCounter');
-  var faqNum = document.getElementById('faqNum');
-  var faqTitle = document.getElementById('faqTitle');
-  var faqP1 = document.getElementById('faqP1');
-  var faqP2 = document.getElementById('faqP2');
-  var faqFactVal = document.getElementById('faqFactVal');
-  var faqFactTxt = document.getElementById('faqFactTxt');
-
-  function selectFaq(idx){
-    var f = FAQS[idx];
-    if(!f) return;
-    faqBtns.forEach(function(b, i){
-      var on = i === idx;
-      b.classList.toggle('is-active', on);
-      b.setAttribute('aria-selected', String(on));
-    });
-    if(faqCounter) faqCounter.textContent = 'ВОПРОС ' + f.num + ' ИЗ 07';
-    if(faqNum) faqNum.textContent = f.num;
-    if(faqTitle) faqTitle.textContent = f.title;
-    if(faqP1) faqP1.textContent = f.p1;
-    if(faqP2) faqP2.textContent = f.p2;
-    if(faqFactVal) faqFactVal.textContent = f.val;
-    if(faqFactTxt) faqFactTxt.textContent = f.txt;
-    if(faqDots){
-      faqDots.innerHTML = FAQS.map(function(_, i){
-        return '<i' + (i === idx ? ' class="on"' : '') + '></i>';
-      }).join('');
-    }
-  }
-
-  faqBtns.forEach(function(b){
-    b.addEventListener('click', function(){
-      selectFaq(Number(b.getAttribute('data-faq')) || 0);
+  const baTabs = [...document.querySelectorAll('.s4-tab')];
+  const baBefore = document.getElementById('baBefore');
+  const baAfter = document.getElementById('baAfter');
+  baTabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => {
+      baTabs.forEach((t, i) => {
+        t.classList.toggle('is-on', i === idx);
+        t.setAttribute('aria-selected', String(i === idx));
+      });
+      const c = cases[idx];
+      baBefore.classList.add('ba-switching');
+      baAfter.classList.add('ba-switching');
+      setTimeout(() => {
+        document.getElementById('baBeforeImg').src = c.bImg;
+        document.getElementById('baBeforeTitle').textContent = c.bTitle;
+        document.getElementById('baBeforeText').textContent = c.bText;
+        document.getElementById('baBeforeErr').textContent = c.bErr;
+        document.getElementById('baAfterImg').src = c.aImg;
+        document.getElementById('baCat').textContent = c.cat;
+        document.getElementById('baAfterTitle').textContent = c.aTitle;
+        document.getElementById('baAfterDesc').textContent = c.aDesc;
+        document.getElementById('baSpecs').innerHTML = c.specs.map(([k, v]) =>
+          '<div class="ba-spec"><span>' + k + '</span><b>' + v + '</b></div>'
+        ).join('');
+        baBefore.classList.remove('ba-switching');
+        baAfter.classList.remove('ba-switching');
+      }, 170);
     });
   });
-  selectFaq(0);
+
+  /* 7. Block 5: Live Animated Avito Chat (5 businesses, natural human dialogues) */
+  const chats = [
+    {
+      img: 'assets/avito-v22/biz-boutique.webp',
+      title: 'Магазин одежды',
+      sub: 'Пример живого диалога: подбор размера, состав ткани и оформление Авито Доставки',
+      winTitle: 'Шоурум верхней одежды · Пальто',
+      done: 'Покупатель оформил Авито Доставку',
+      msgs: [
+        ['in', 'Добрый день! Подскажите, графитовое пальто в размере S ещё в наличии?', '11:04'],
+        ['out', 'Здравствуйте! Да, S есть в наличии. Ткань плотная, 80% шерсть, хорошо держит форму и не скатывается.', '11:05'],
+        ['in', 'А на рост 167 см какая будет длина? И есть ли подкладка?', '11:06'],
+        ['out', 'На 167 см будет чуть ниже колена, длина по спинке 114 см. Подкладка вискоза, рукав можно подвернуть.', '11:07'],
+        ['in', 'Отлично, а в Казань Авито Доставкой отправите сегодня?', '11:08'],
+        ['out', 'Да, если оформите до 17:00, сегодня же передадим в пункт и пришлём фото упаковки перед отправкой.', '11:09']
+      ]
+    },
+    {
+      img: 'assets/avito-v22/biz-furniture.webp',
+      title: 'Мастер мебели',
+      sub: 'Пример живого диалога: оценка реставрации по фото, выбор ткани и запись',
+      winTitle: 'Столярная мастерская · Реставрация',
+      done: 'Клиент прислал фото и записался на забор кресла',
+      msgs: [
+        ['in', 'Здравствуйте! Есть два старых деревянных кресла, шатаются ножки и протёрлась ткань. Возьмётесь?', '14:12'],
+        ['out', 'Добрый день! Да, сделаем полную переклейку каркаса, обновим лак и заменим наполнитель с обивкой.', '14:13'],
+        ['in', 'Сколько примерно по срокам и можно ли выбрать цвет ткани?', '14:14'],
+        ['out', 'По срокам 7 рабочих дней за пару. Привезём с собой палитру износостойкого велюра и рогожки на выбор.', '14:15'],
+        ['in', 'Удобно! Вы сами забираете или нужно привозить к вам?', '14:16'],
+        ['out', 'Можем забрать сами завтра в удобное окно. Пришлите, пожалуйста, фото кресел сюда, и я сразу назову точную цену.', '14:17']
+      ]
+    },
+    {
+      img: 'assets/avito-v22/biz-beauty.webp',
+      title: 'Салон красоты',
+      sub: 'Пример живого диалога: подбор окошка, стоимость и подтверждение записи',
+      winTitle: 'Студия ухода · Окрашивание и укладка',
+      done: 'Клиентка записана на четверг в 18:30',
+      msgs: [
+        ['in', 'Привет! Подскажите, есть ли свободное окошко на сложное окрашивание на этой неделе вечером?', '16:20'],
+        ['out', 'Здравствуйте! Есть свободное время в четверг в 18:30 и в пятницу в 19:00. Какая у вас сейчас длина волос?', '16:21'],
+        ['in', 'Чуть ниже плеч, раньше красилась в русый. Хочу мягкий переход без желтизны.', '16:22'],
+        ['out', 'Поняла вас, сделаем бережное осветление и тонирование с уходом. По времени займёт около 3,5 часов.', '16:23'],
+        ['in', 'Супер, давайте запишусь на четверг в 18:30.', '16:24'],
+        ['out', 'Записала вас на четверг в 18:30! Накануне пришлём напоминание и схему, как удобнее пройти от входа.', '16:25']
+      ]
+    },
+    {
+      img: 'assets/avito-v22/biz-private.webp',
+      title: 'Частный продавец',
+      sub: 'Пример живого диалога: честные ответы о состоянии и договорённость о встрече',
+      winTitle: 'Городской велосипед · Личная продажа',
+      done: 'Договорились о встрече и осмотре сегодня вечером',
+      msgs: [
+        ['in', 'Добрый вечер! Велосипед ещё не продан? Какой у него реальный пробег?', '18:02'],
+        ['out', 'Здравствуйте! Ещё в продаже. Катался одно лето по парку, пробег небольшой, хранился дома в тепле.', '18:03'],
+        ['in', 'Тормоза и переключатель настраивать не придётся?', '18:04'],
+        ['out', 'Перед сезоном сделал полное ТО: всё переключается мягко, колёса ровные, люфтов нет.', '18:05'],
+        ['in', 'А сегодня около 20:00 можно подъехать посмотреть и прокатиться?', '18:06'],
+        ['out', 'Да, конечно! Буду дома после 19:30, адрес в объявлении точный. Напишите за 20 минут, я вынесу его во двор.', '18:07']
+      ]
+    },
+    {
+      img: 'assets/avito-v22/biz-factory.webp',
+      title: 'Производство',
+      sub: 'Пример живого диалога: расчёт партии по чертежу, договор и отгрузка по РФ',
+      winTitle: 'Металлообработка ЧПУ · Партии и опт',
+      done: 'Заказчик отправил чертёж на расчёт партии 120 шт.',
+      msgs: [
+        ['in', 'Добрый день. Нужна партия алюминиевых корпусов 120 штук по нашему чертежу. Работаете по безналу?', '10:30'],
+        ['out', 'Здравствуйте! Да, работаем по договору и безналичному расчёту с полным комплектом закрывающих документов.', '10:31'],
+        ['in', 'Какой срок изготовления такой партии и сможете ли отправить в Екатеринбург?', '10:32'],
+        ['out', 'Срок на 120 штук обычно 9 рабочих дней после согласования первого образца. Отправляем любой ТК до терминала или двери.', '10:33'],
+        ['in', 'Отлично, куда скинуть чертёж в STEP и PDF для расчёта?', '10:34'],
+        ['out', 'Можете прикрепить прямо сюда в чат Авито. Инженер посмотрит сегодня и пришлём точный расчёт с графиком.', '10:35']
+      ]
+    }
+  ];
+
+  const chatBody = document.getElementById('chatBody');
+  const chatThumbs = [...document.querySelectorAll('.s5-thumb')];
+  const chatHeroImg = document.getElementById('chatHeroImg');
+  const chatHeroTitle = document.getElementById('chatHeroTitle');
+  const chatHeroSub = document.getElementById('chatHeroSub');
+  const chatWinTitle = document.getElementById('chatWinTitle');
+  let curBiz = 0, chatTimers = [], chatStarted = false;
+
+  function clearChatTimers(){
+    chatTimers.forEach(t => clearTimeout(t));
+    chatTimers = [];
+  }
+
+  function playChat(idx, instant){
+    clearChatTimers();
+    curBiz = idx;
+    const c = chats[idx];
+    chatThumbs.forEach((b, i) => {
+      b.classList.toggle('is-on', i === idx);
+      b.setAttribute('aria-selected', String(i === idx));
+    });
+    chatHeroImg.src = c.img;
+    chatHeroImg.alt = c.title;
+    chatHeroTitle.textContent = c.title;
+    chatHeroSub.textContent = c.sub;
+    chatWinTitle.textContent = c.winTitle;
+    chatBody.innerHTML = '';
+
+    if(instant || reduce){
+      c.msgs.forEach(([dir, text, time]) => {
+        const d = document.createElement('div');
+        d.className = 'cmsg ' + dir;
+        d.innerHTML = text + '<span class="cmsg-t">' + time + '</span>';
+        chatBody.appendChild(d);
+      });
+      const done = document.createElement('div');
+      done.className = 'chat-done';
+      done.textContent = c.done;
+      chatBody.appendChild(done);
+      chatBody.scrollTop = chatBody.scrollHeight;
+      return;
+    }
+
+    let delay = 150;
+    c.msgs.forEach(([dir, text, time], mIdx) => {
+      if(dir === 'out'){
+        chatTimers.push(setTimeout(() => {
+          const tp = document.createElement('div');
+          tp.className = 'chat-typing';
+          tp.id = 'chatTypingNow';
+          tp.innerHTML = 'печатает <i></i><i></i><i></i>';
+          chatBody.appendChild(tp);
+          chatBody.scrollTop = chatBody.scrollHeight;
+        }, delay));
+        delay += 520;
+      }
+      chatTimers.push(setTimeout(() => {
+        const oldTp = document.getElementById('chatTypingNow');
+        if(oldTp) oldTp.remove();
+        const d = document.createElement('div');
+        d.className = 'cmsg ' + dir;
+        d.innerHTML = text + '<span class="cmsg-t">' + time + '</span>';
+        chatBody.appendChild(d);
+        chatBody.scrollTop = chatBody.scrollHeight;
+        if(mIdx === c.msgs.length - 1){
+          chatTimers.push(setTimeout(() => {
+            const done = document.createElement('div');
+            done.className = 'chat-done';
+            done.textContent = c.done;
+            chatBody.appendChild(done);
+            chatBody.scrollTop = chatBody.scrollHeight;
+          }, 340));
+        }
+      }, delay));
+      delay += (dir === 'in' ? 680 : 780);
+    });
+  }
+
+  chatThumbs.forEach((btn, idx) => btn.addEventListener('click', () => playChat(idx, false)));
+  document.getElementById('chatReplay').addEventListener('click', () => playChat(curBiz, false));
+
+  // Start chat animation when section enters view (or render immediately if reduced motion)
+  const s5El = document.getElementById('s5');
+  if(!reduce && 'IntersectionObserver' in window){
+    playChat(0, true);
+    const cio = new IntersectionObserver(entries => {
+      if(entries.some(e => e.isIntersecting) && !chatStarted){
+        chatStarted = true;
+        playChat(0, false);
+        cio.disconnect();
+      }
+    }, { threshold: 0.25 });
+    cio.observe(s5El);
+  } else {
+    playChat(0, true);
+  }
+
+  /* 8. Block 7: FAQ Accordion */
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(o => {
+        o.classList.remove('open');
+        o.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
 })();
 </script>
 </body>

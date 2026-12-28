@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Авито под ключ · KLIQ</title>
+<style>
+@font-face{font-family:'Montserrat';src:url('assets/fonts/montserrat.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{font-family:'Inter';src:url('assets/fonts/inter.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;}
+
+:root{
+  --bg:#F6F1E9;
+  --ink:#121110;
+  --ink-2:#3C3833;
+  --muted:#6D665E;
+  --or:#FF4D00;
+  --or-d:#E34200;
+  --bl:#0047FF;
+  --line:rgba(18,17,16,.13);
+  --pad-x:clamp(18px, 2vw, 32px);
+  --header-h:68px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{
+  height:100%;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  height:var(--header-h);
+  background:rgba(246,241,233,.95);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(18,17,16,.07);
+}
+.header-inner{
+  width:100%;
+  height:100%;
+  padding-inline:var(--pad-x);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:11px;
+  text-decoration:none;
+  color:var(--ink);
+  flex-shrink:0;
+}
+.brand-word{
+  font-family:'Montserrat',system-ui,sans-serif;
+  font-weight:900;
+  font-size:21px;
+  letter-spacing:-.04em;
+  display:inline-flex;
+  align-items:center;
+}
+.brand-cursor{
+  width:11px;height:11px;
+  margin-left:-3px;
+  transform:translateY(4px);
+}
+.brand-sep{width:1px;height:16px;background:rgba(18,17,16,.22);}
+.brand-ru{
+  font-family:'Montserrat',system-ui,sans-serif;
+  font-weight:800;
+  font-size:11px;
+  letter-spacing:.14em;
+  color:var(--bl);
+  text-transform:uppercase;
+}
+.nav{
+  display:flex;
+  align-items:center;
+  gap:clamp(18px, 2.2vw, 34px);
+}
+.nav a{
+  font-size:14.5px;
+  font-weight:600;
+  color:var(--ink-2);
+  text-decoration:none;
+  transition:color .2s ease;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+}
+.nav a:hover{color:var(--or);}
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:22px;
+  flex-shrink:0;
+}
+.header-link{
+  font-family:'Montserrat',system-ui,sans-serif;
+  font-size:14px;
+  font-weight:700;
+  color:var(--ink);
+  text-decoration:none;
+  transition:color .2s ease;
+}
+.header-link:hover{color:var(--or);}
+.btn-top{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  height:42px;
+  padding:0 22px;
+  border-radius:12px;
+  background:var(--or);
+  color:#fff;
+  font-family:'Montserrat',system-ui,sans-serif;
+  font-size:13.5px;
+  font-weight:800;
+  text-decoration:none;
+  box-shadow:0 8px 20px rgba(255,77,0,.22);
+  transition:transform .22s cubic-bezier(.22,1,.36,1), background .2s ease, box-shadow .22s ease;
+}
+.btn-top:hover{
+  background:var(--or-d);
+  transform:translateY(-2px);
+  box-shadow:0 12px 26px rgba(255,77,0,.32);
+}
+
+.hero{
+  position:relative;
+  width:100%;
+  height:calc(100vh - var(--header-h));
+  min-height:620px;
+  background:linear-gradient(100deg, #F6F1E9 0%, #F5EFE6 32%, #F2E2CE 66%, #EED8BE 100%);
+  overflow:hidden;
+}
+
+.hero-art{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  overflow:hidden;
+}
+.hero-art img{
+  position:absolute;
+  right:0;
+  bottom:0;
+  height:100%;
+  width:auto;
+  min-width:68%;
+  object-fit:contain;
+  object-position:right bottom;
+  display:block;
+  -webkit-mask-image:linear-gradient(90deg, transparent 0%, rgba(0,0,0,.22) 10%, #000 26%, #000 100%);
+  mask-image:linear-gradient(90deg, transparent 0%, rgba(0,0,0,.22) 10%, #000 26%, #000 100%);
+}
+.hero-veil{
+  position:absolute;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+  background:linear-gradient(90deg, #F6F1E9 0%, #F6F1E9 26%, rgba(246,241,233,.82) 36%, rgba(246,241,233,0) 48%);
+}
+
+.hero-inner{
+  position:relative;
+  z-index:3;
+  width:100%;
+  height:100%;
+  padding:clamp(28px, 4.4vh, 48px) var(--pad-x) clamp(24px, 3.6vh, 40px);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  align-items:flex-start;
+}
+
+.hero-top{
+  width:100%;
+  max-width:clamp(430px, 37vw, 600px);
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+}
+
+.avito-meta{
+  display:inline-flex;
+  align-items:center;
+  gap:14px;
+  margin-bottom:clamp(20px, 2.8vh, 32px);
+  animation:fadeUp .55s cubic-bezier(.22,1,.36,1) both;
+}
+.avito-logo{
+  height:clamp(30px, 2.45vw, 38px);
+  width:auto;
+  display:block;
+}
+.avito-sep{
+  width:1px;
+  height:19px;
+  background:rgba(18,17,16,.24);
+}
+.avito-since{
+  font-size:clamp(13.5px, 1vw, 16px);
+  font-weight:500;
+  color:var(--ink-2);
+  letter-spacing:-.01em;
+}
+
+.h1-frame{
+  position:relative;
+  display:inline-block;
+  padding:clamp(15px, 1.55vw, 24px) clamp(20px, 2vw, 30px);
+  border:2px solid var(--bl);
+  background:rgba(255,255,255,.36);
+  margin-bottom:clamp(16px, 2vh, 24px);
+  animation:frameIn .65s cubic-bezier(.22,1,.36,1) .08s both;
+  transition:box-shadow .25s ease, background .25s ease;
+}
+.h1-frame:hover{
+  background:rgba(255,255,255,.55);
+  box-shadow:0 12px 30px rgba(0,71,255,.10);
+}
+.h1-frame h1{
+  font-family:'Montserrat',system-ui,sans-serif;
+  font-weight:900;
+  font-size:clamp(42px, 4.15vw, 66px);
+  line-height:1.02;
+  letter-spacing:-.02em;
+  text-transform:uppercase;
+  color:var(--ink);
+  white-space:nowrap;
+}
+.handle{
+  position:absolute;
+  width:9px;
+  height:9px;
+  background:#fff;
+  border:2px solid var(--bl);
+  transition:transform .25s cubic-bezier(.22,1,.36,1), background .2s ease;
+}
+.h1-frame:hover .handle{
+  background:var(--bl);
+}
+.h-tl{top:-5px;left:-5px;}
+.h-tr{top:-5px;right:-5px;}
+.h-bl{bottom:-5px;left:-5px;}
+.h-br{bottom:-5px;right:-5px;}
+.h-ml{top:50%;left:-5px;transform:translateY(-50%);}
+.h-mr{top:50%;right:-5px;transform:translateY(-50%);}
+
+.ribbon{
+  display:inline-block;
+  background:var(--or);
+  color:#fff;
+  font-family:'Montserrat',system-ui,sans-serif;
+  font-weight:800;
+  font-size:clamp(14px, 1.18vw, 19px);
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  padding:clamp(11px, 0.95vw, 14px) clamp(18px, 1.6vw, 26px);
+  transform:rotate(-1.5deg);
+  transform-origin:left center;
+  box-shadow:0 10px 24px rgba(255,77,0,.22);
+  margin-bottom:clamp(22px, 3vh, 36px);
+  animation:ribbonIn .7s cubic-bezier(.22,1,.36,1) .18s both;
+}
+
+.hero-lead{
+  font-size:clamp(16px, 1.18vw, 19.5px);
+  line-height:1.58;
+  color:var(--ink-2);
+  max-width:40ch;
+  animation:fadeUp .7s cubic-bezier(.22,1,.36,1) .28s both;
+}
+
+.hero-metric{
+  width:clamp(380px, 31vw, 490px);
+  padding-top:clamp(16px, 2vh, 22px);
+  border-top:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  gap:clamp(18px, 1.6vw, 24px);
+  animation:fadeUp .7s cubic-bezier(.22,1,.36,1) .36s both;
+}
+.metric-num{
+  font-family:'Montserrat',system-ui,sans-serif;
+  font-weight:900;
+  font-size:clamp(40px, 3.45vw, 54px);
+  line-height:1;
+  letter-spacing:-.035em;
+  color:var(--bl);
+  white-space:nowrap;
+}
+.metric-text{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+}
+.metric-title{
+  font-size:clamp(13.5px, 0.98vw, 15.5px);
+  font-weight:700;
+  line-height:1.3;
+  color:var(--ink);
+}
+.metric-src{
+  font-size:clamp(12px, 0.85vw, 13.5px);
+  color:var(--muted);
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(14px);}
+  to{opacity:1;transform:translateY(0);}
+}
+@keyframes frameIn{
+  from{opacity:0;transform:translateY(16px) scale(.985);}
+  to{opacity:1;transform:translateY(0) scale(1);}
+}
+@keyframes ribbonIn{
+  from{opacity:0;transform:translateY(12px) rotate(0deg);}
+  to{opacity:1;transform:translateY(0) rotate(-1.5deg);}
+}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;}
+}
+
+@media (max-width: 1120px){
+  .nav, .header-link{display:none;}
+  .hero{
+    height:auto;
+    min-height:calc(100vh - var(--header-h));
+    display:flex;
+    flex-direction:column;
+  }
+  .hero-veil{display:none;}
+  .hero-inner{
+    height:auto;
+    gap:26px;
+    padding:24px 18px 20px;
+  }
+  .hero-top{max-width:100%;}
+  .h1-frame h1{font-size:clamp(32px, 8.8vw, 48px);}
+  .hero-metric{width:100%;}
+  .hero-art{
+    position:relative;
+    height:auto;
+    order:2;
+    margin-top:4px;
+  }
+  .hero-art img{
+    position:relative;
+    width:100%;
+    height:auto;
+    min-width:100%;
+    -webkit-mask-image:linear-gradient(180deg, transparent 0%, #000 10%, #000 100%);
+    mask-image:linear-gradient(180deg, transparent 0%, #000 10%, #000 100%);
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand" aria-label="KLIQ">
+      <span class="brand-word">KLIQ
+        <svg class="brand-cursor" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 3L20 11L12.5 13.2L10 20.5L4 3Z" fill="#FF4D00"/>
+        </svg>
+      </span>
+      <span class="brand-sep"></span>
+      <span class="brand-ru">КЛИК</span>
+    </a>
+
+    <nav class="nav" aria-label="Навигация">
+      <a href="#services">Услуги ▾</a>
+      <a href="#prices">Все услуги и цены</a>
+      <a href="#process">Как работаем</a>
+      <a href="#team">Команда KLIQ</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="#audit" class="header-link">Бесплатный разбор</a>
+      <a href="#discuss" class="btn-top">Обсудить Авито</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" aria-label="Авито под ключ">
+  <div class="hero-art">
+    <img src="assets/avito-v22/hero-avito.webp" alt="Объёмные буквы АВИТО и четыре продавца: мастер, магазин одежды, частный продавец и производство">
+  </div>
+  <div class="hero-veil"></div>
+
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div class="avito-meta">
+        <img class="avito-logo" src="assets/avito-v22/avito.svg" alt="Avito">
+        <span class="avito-sep"></span>
+        <span class="avito-since">площадка с 2007 года · вся Россия</span>
+      </div>
+
+      <div class="h1-frame">
+        <span class="handle h-tl"></span>
+        <span class="handle h-tr"></span>
+        <span class="handle h-bl"></span>
+        <span class="handle h-br"></span>
+        <span class="handle h-ml"></span>
+        <span class="handle h-mr"></span>
+        <h1>ПРОДАЖИ<br>ПОД КЛЮЧ</h1>
+      </div>
+
+      <div class="ribbon">ОТ ЛИЧНЫХ ВЕЩЕЙ ДО ЗАВОДА</div>
+
+      <p class="hero-lead">Подготовим объявления, возьмём на себя переписку с покупателями и будем вести ваш профиль на Авито каждый день.</p>
+    </div>
+
+    <div class="hero-metric">
+      <div class="metric-num" data-target="72">72 млн</div>
+      <div class="metric-text">
+        <span class="metric-title">посетителей Авито каждый месяц</span>
+        <span class="metric-src">Mediascope, июль 2024</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(() => {
+  const el = document.querySelector('.metric-num');
+  if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const target = Number(el.dataset.target || 72);
+  const dur = 950;
+  const start = performance.now();
+  function tick(now) {
+    const t = Math.min(1, (now - start) / dur);
+    const eased = 1 - Math.pow(1 - t, 3);
+    el.textContent = Math.max(1, Math.round(target * eased)) + ' млн';
+    if (t < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+
+</body>
+</html>

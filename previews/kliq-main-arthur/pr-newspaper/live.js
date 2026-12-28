@@ -20,6 +20,7 @@
 
   function setMenu(open) {
     if (!menu) return;
+    if (hdr) hdr.classList.toggle('open', open);
     menu.classList.toggle('open', open);
     if (ddBtn) ddBtn.setAttribute('aria-expanded', String(open));
     if (mobTog) mobTog.setAttribute('aria-expanded', String(open));

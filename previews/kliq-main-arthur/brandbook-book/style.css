@@ -1826,3 +1826,55 @@ body.mobile-mode #live-canvas#live-canvas .screen.s-own .own-merch-grid img{obje
 
 /* Mobile: gentler perspective keeps the turning page within the screen */
 body.mobile-mode #live-canvas .turn-scene{perspective:9000px}
+
+/* Hotfix v85: Brandbook header parity + mobile FAQ 7th question overlap fix */
+body>.hdr{background:rgba(250,246,240,.92)!important}
+body>.hdr.open .dd-b{color:#0047FF!important}
+@media (max-width:720px){
+  body>.hdr .hdr-in{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}
+}
+body.mobile-mode #live-canvas#live-canvas .screen.s6-faq .pr{
+  padding:20px 20px 42px!important;
+  overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch;
+}
+body.mobile-mode #live-canvas#live-canvas .screen.s6-faq .faq-acc{
+  margin-top:10px!important;
+  gap:6px!important;
+  flex:0 0 auto!important;
+}
+body.mobile-mode #live-canvas#live-canvas .screen.s6-faq .faq-row{
+  padding:10px 12px!important;
+  flex:0 0 auto!important;
+  border-radius:10px!important;
+}
+body.mobile-mode #live-canvas#live-canvas .screen.s6-faq .faq-head{
+  gap:8px!important;
+}
+body.mobile-mode #live-canvas#live-canvas .screen.s6-faq .faq-head h4,
+body.mobile-mode #live-canvas#live-canvas .screen.s6-faq .faq-question{
+  font-size:14px!important;
+  line-height:1.22!important;
+}
+body.mobile-mode #live-canvas#live-canvas .screen.s6-faq .faq-btn{
+  width:26px!important;
+  height:26px!important;
+  font-size:16px!important;
+}
+body.mobile-mode #live-canvas#live-canvas .screen.s6-faq .faq-ans{
+  font-size:13px!important;
+  line-height:1.38!important;
+  margin-top:8px!important;
+  padding-top:8px!important;
+}
+body.mobile-mode #live-canvas#live-canvas .screen.s6-faq .faq-foot{
+  margin-top:10px!important;
+  padding:10px 12px!important;
+  flex:0 0 auto!important;
+  position:relative!important;
+  z-index:1!important;
+}
+body.mobile-mode #live-canvas#live-canvas .screen.s6-faq .faq-foot p{
+  font-size:12.5px!important;
+  line-height:1.35!important;
+}

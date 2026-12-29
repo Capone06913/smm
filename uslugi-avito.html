@@ -2758,6 +2758,113 @@ img{display:block;max-width:100%}
   .pr-row .k-btn{width:100%;justify-content:center}
 }
 
+
+/* ==========================================================================
+   СЦЕНА 1: КТО ВЫ НА АВИТО?
+   ========================================================================== */
+.av-sellers {
+  --sellers-orange:#FF4D00;
+  --sellers-blue:#0047FF;
+  position:relative;
+  isolation:isolate;
+  box-sizing:border-box;
+  width:100%;
+  height:calc(100vh - var(--hdr-h,74px));
+  height:calc(100svh - var(--hdr-h,74px));
+  margin:0;
+  padding:0;
+  border:0;
+  overflow:hidden;
+  background:#EADBC3;
+  color:#121110;
+  font-family:Montserrat,sans-serif;
+}
+.av-sellers *, .av-sellers *::before, .av-sellers *::after {box-sizing:border-box}
+.av-sellers .av-sellers__scene {position:absolute;inset:0;overflow:hidden}
+.av-sellers .av-sellers__media {position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 50%}
+.av-sellers video {opacity:0}
+.av-sellers video.is-on {opacity:1}
+.av-sellers .av-sellers__beam {
+  position:absolute;left:0;right:0;bottom:1.8%;height:15.3%;
+  display:flex;align-items:center;gap:clamp(24px,3vw,56px);
+  padding:0 clamp(28px,4vw,72px);z-index:4;
+}
+.av-sellers button {
+  font-family:inherit;border:0;background:none;padding:0;cursor:pointer;color:inherit;
+  font-weight:900;font-size:clamp(22px,2.15vw,38px);line-height:1.2;letter-spacing:-.04em;
+  color:#2B1406;text-shadow:0 1px 0 rgba(255,220,170,.45);
+  transition:transform .3s,color .3s;position:relative;
+}
+.av-sellers button::after {
+  content:"";position:absolute;left:0;right:0;bottom:-10px;height:6px;background:#fff;
+  transform:scaleX(0);transform-origin:left;transition:transform .5s;
+}
+.av-sellers button[aria-pressed=true] {color:#fff;text-shadow:0 2px 5px rgba(40,15,0,.45)}
+.av-sellers button[aria-pressed=true]::after {transform:scaleX(1)}
+.av-sellers button:active {transform:translateY(0) scale(.96)}
+.av-sellers .av-sellers__go {
+  display:inline-flex;gap:14px;align-items:center;position:relative;overflow:hidden;isolation:isolate;
+  margin-left:auto;background:var(--sellers-orange);color:#fff;
+  font:800 17px/1 Montserrat,sans-serif;padding:20px 26px;border-radius:10px;
+  text-decoration:none;white-space:nowrap;transition:transform .25s,box-shadow .25s;
+}
+.av-sellers .av-sellers__go::before {
+  content:"";position:absolute;inset:0;background:var(--sellers-blue);z-index:-1;
+  transform:translateX(-102%) skewX(-14deg);transform-origin:left;
+  transition:transform .4s cubic-bezier(.2,.8,.2,1);
+}
+.av-sellers .av-sellers__go i {font-style:normal;transition:transform .3s}
+.av-sellers .av-sellers__go:active {transform:translateY(0) scale(.97)}
+.av-sellers :focus-visible {outline:3px solid var(--sellers-blue);outline-offset:4px}
+.av-sellers .av-sellers__go:focus-visible {outline-color:#fff;outline-offset:-7px}
+.av-sellers h2 {position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(hover:hover) {
+ .av-sellers button:hover {transform:translateY(-6px) rotate(-2deg);color:#fff;text-shadow:none}
+ .av-sellers button[aria-pressed=false]:hover::after {transform:scaleX(1);opacity:.55}
+ .av-sellers .av-sellers__go:hover {color:#fff;transform:translateY(-4px) rotate(-1deg);box-shadow:0 12px 24px rgba(0,71,255,.22)}
+ .av-sellers .av-sellers__go:hover::before {transform:translateX(0) scaleX(1.3)}
+ .av-sellers .av-sellers__go:hover i {transform:translateX(7px)}
+ .av-sellers .av-sellers__go:active {transform:translateY(0) scale(.97)}
+}
+@media(min-width:761px) and (max-width:1180px) {
+ .av-sellers .av-sellers__beam {gap:20px;padding:0 24px}
+ .av-sellers button {font-size:23px}
+ .av-sellers .av-sellers__go {font-size:14px;padding:14px 18px;gap:8px}
+}
+.av-sellers .av-sellers__detail {display:none}
+@media(max-width:760px), (min-width:761px) and (max-aspect-ratio:13/10) {
+ .av-sellers {
+   display:flex;flex-direction:column;background:#A36B3B;
+   min-height:calc(100svh - var(--hdr-h,74px));
+   height:auto;
+ }
+ .av-sellers .av-sellers__scene {
+   position:relative;inset:auto;flex:0 0 auto;width:100%;
+   aspect-ratio:1600/752;overflow:hidden;
+ }
+ .av-sellers .av-sellers__media {object-position:50% 0}
+ .av-sellers .av-sellers__detail {display:block;position:relative;flex:1 1 0;width:100%;min-height:180px;height:0}
+ .av-sellers .av-sellers__beam {
+   position:relative;bottom:auto;left:auto;right:auto;height:auto!important;
+   flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;
+   align-items:center;gap:8px 20px;padding:16px 20px 20px;
+   background:#A36B3B center/100% 100% no-repeat;
+   border-top:5px solid #E4BC8D;
+ }
+ .av-sellers button {font-size:clamp(28px,8vw,38px);text-align:left;justify-self:start;padding:6px 0 10px}
+ .av-sellers button::after {bottom:0;height:4px}
+ .av-sellers .av-sellers__go {grid-column:1/-1;margin:8px 0 0;justify-content:space-between;padding:18px 22px}
+}
+@media(max-height:560px) and (max-width:760px) {
+ .av-sellers .av-sellers__detail {display:none}
+}
+@media(prefers-reduced-motion:reduce) {
+ .av-sellers *, .av-sellers *::before, .av-sellers *::after {
+   animation:none!important;transition:none!important;
+ }
+ .av-sellers button:hover,.av-sellers button:active,.av-sellers .av-sellers__go:hover,.av-sellers .av-sellers__go:active {transform:none}
+}
+
 </style>
 </head>
 <body>
@@ -2837,6 +2944,25 @@ img{display:block;max-width:100%}
 
     <div class="av-stage" aria-hidden="true">
       <img class="av-photo" src="assets/avito-v4/hero-avito-tight.webp" alt="Объёмные буквы АВИТО и четыре продавца разных категорий">
+    </div>
+  </section>
+  <section class="av-sellers" id="choose-hero" data-stage="Выбор героя" data-hero="master" aria-labelledby="avSellersTitle">
+    <h2 id="avSellersTitle">Кто вы на Авито?</h2>
+    <div class="av-sellers__scene">
+      <img class="av-sellers__media av-sellers__still" data-src="assets/avito-v5/s1.webp" alt="Мастер строгает дуб среди огромных букв МАСТЕР" width="2560" height="1440" decoding="async">
+      <noscript><img class="av-sellers__media" src="assets/avito-v5/s1.webp" alt="Мастер строгает дуб среди огромных букв МАСТЕР" width="2560" height="1440"></noscript>
+      <video class="av-sellers__media" muted playsinline preload="none" data-src="assets/avito-v5/t1.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+      <video class="av-sellers__media" muted playsinline preload="none" data-src="assets/avito-v5/t2.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+      <video class="av-sellers__media" muted playsinline preload="none" data-src="assets/avito-v5/t3.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+      <video class="av-sellers__media" muted playsinline preload="none" data-src="assets/avito-v5/t4.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+    </div>
+    <canvas class="av-sellers__detail" aria-hidden="true"></canvas>
+    <div class="av-sellers__beam" role="group" aria-label="Выберите, кто вы на Авито">
+      <button type="button" data-seller="master" aria-pressed="true">Мастер</button>
+      <button type="button" data-seller="boutique" aria-pressed="false">Шоурум</button>
+      <button type="button" data-seller="camera" aria-pressed="false">Техника</button>
+      <button type="button" data-seller="factory" aria-pressed="false">Завод</button>
+      <a class="av-sellers__go" href="#before-after"><span>Показать путь моего товара</span><i aria-hidden="true">→</i></a>
     </div>
   </section>
 </main>
@@ -3798,6 +3924,368 @@ img{display:block;max-width:100%}
       });
     });
   });
+})();
+
+</script>
+<script>
+(function(){
+  'use strict';
+  var S = document.getElementById('choose-hero');
+  if(!S || !S.classList.contains('av-sellers')) return;
+
+  var keys = ['master','boutique','camera','factory'];
+  var alts = [
+    'Мастер строгает дуб среди огромных букв МАСТЕР',
+    'Хозяйка шоурума взмахивает пальто среди букв ШОУРУМ',
+    'Продавец техники достаёт камеру из коробки среди букв ТЕХНИКА',
+    'Рабочий завода шлифует деталь среди букв ЗАВОД'
+  ];
+  var beam = S.querySelector('.av-sellers__beam');
+  var st = S.querySelector('.av-sellers__still');
+  var V = Array.prototype.slice.call(S.querySelectorAll('video'));
+  var B = Array.prototype.slice.call(S.querySelectorAll('[data-seller]'));
+  var next = S.querySelector('.av-sellers__go');
+  var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var cur = 0, want = 0, touched = false, visible = false, near = false;
+  var run = null, timer = null, paintToken = 0;
+  var cache = {};
+
+  function src(i){ return 'assets/avito-v5/s' + (i+1) + '.webp'; }
+  function active(){ return visible && !document.hidden; }
+  function clear(){ clearTimeout(timer); timer = null; }
+
+  function loadImage(i){
+    if(!cache[i]){
+      var im = new Image();
+      im.decoding = 'async';
+      im.src = src(i);
+      cache[i] = im.decode().catch(function(){}).then(function(){ return im; });
+    }
+    return cache[i];
+  }
+
+  function paint(i){
+    var t = ++paintToken;
+    var url = src(i);
+    return loadImage(i).then(function(){
+      if(t !== paintToken) return false;
+      if(st.getAttribute('src') !== url) st.src = url;
+      st.alt = alts[i];
+      return st.decode().catch(function(){}).then(function(){ requestDetail(); return t === paintToken; });
+    });
+  }
+
+  function mark(){
+    B.forEach(function(b,i){ b.setAttribute('aria-pressed',String(i === want)); });
+    S.setAttribute('data-hero',keys[want]);
+  }
+
+  function hideVideos(){
+    V.forEach(function(v){ v.classList.remove('is-on'); });
+  }
+
+  function schedule(){
+    clear();
+    if(!active() || touched || motion.matches || run || cur !== want) return;
+    timer = setTimeout(function(){
+      if(active() && !touched && !motion.matches) go((cur+1)%4);
+    },2600);
+  }
+
+  function jump(i){
+    clear();
+    var old = run;
+    run = null;
+    if(old) old.v.pause();
+    cur = want = i;
+    mark();
+    if(near || active()){
+      paint(i).then(function(ok){
+        if(ok && !run) hideVideos();
+      });
+    }
+    schedule();
+  }
+
+  function rate(r){
+    r.v.defaultPlaybackRate = r.n === want ? 1.15 : 3;
+    r.v.playbackRate = r.v.defaultPlaybackRate;
+  }
+
+  function play(r){
+    if(run !== r || r.finishing || !active()) return;
+    var v = r.v;
+    if(!v.getAttribute('src')){
+      v.preload = 'auto';
+      v.src = v.getAttribute('data-src');
+    }
+    v.muted = true;
+    rate(r);
+    var attempt = ++r.attempt;
+    var p;
+    try { p = v.play(); }
+    catch(e){ fail(r); return; }
+    if(p && p.catch){
+      p.catch(function(e){
+        if(run !== r || attempt !== r.attempt) return;
+        if(!active()) return;
+        if(e && e.name === 'AbortError') return;
+        fail(r);
+      });
+    }
+  }
+
+  function fail(r){
+    if(run !== r) return;
+    jump(want);
+  }
+
+  function step(){
+    clear();
+    if(run) return;
+    if(cur === want){ schedule(); return; }
+    if(motion.matches){ jump(want); return; }
+    if(!active()) return;
+
+    var i = cur, n = (cur+1)%4, v = V[i];
+    var r = {i:i,n:n,v:v,attempt:0,finishing:false,started:false};
+    run = r;
+    loadImage(n);
+    play(r);
+  }
+
+  V.forEach(function(v,i){
+    v.addEventListener('loadedmetadata',function(){
+      if(run && run.v === v) rate(run);
+    });
+    v.addEventListener('timeupdate',function(){
+      if(run && run.v === v && !run.finishing && run.started && v.currentTime > 0){
+        hideVideos();
+        v.classList.add('is-on');
+        requestDetail();
+      }
+    });
+    v.addEventListener('playing',function(){
+      if(!run || run.v !== v) return;
+      var r = run;
+      r.started = true;
+      if(!active()){ v.pause(); return; }
+      if(v.requestVideoFrameCallback){
+        v.requestVideoFrameCallback(function(){
+          if(run === r && !r.finishing && v.currentTime > 0){
+            hideVideos();
+            v.classList.add('is-on');
+            requestDetail();
+          }
+        });
+      }
+    });
+    v.addEventListener('ended',function(){
+      var r = run;
+      if(!r || r.v !== v || r.finishing) return;
+      r.finishing = true;
+      paint(r.n).then(function(ok){
+        if(!ok || run !== r) return;
+        cur = r.n;
+        v.classList.remove('is-on');
+        v.currentTime = 0;
+        run = null;
+        step();
+      });
+    });
+    v.addEventListener('error',function(){
+      if(run && run.v === v) fail(run);
+    });
+  });
+
+  function go(i){
+    want = i;
+    mark();
+    clear();
+    if(motion.matches || (!active() && !visible)){
+      jump(i);
+      return;
+    }
+    if(run){
+      rate(run);
+      return;
+    }
+    if(!active()) return;
+    if(near || visible) loadImage(i);
+    step();
+  }
+
+  function enter(){
+    if(near) return;
+    near = true;
+    paint(cur);
+    if(getComputedStyle(detail).display !== 'none') loadBeam();
+  }
+
+  function refresh(){
+    if(active()){
+      enter();
+      requestDetail();
+      if(run){
+        if(!run.finishing && run.v.paused) play(run);
+      }else if(cur !== want){
+        step();
+      }else{
+        if(st.getAttribute('src') !== src(cur)) paint(cur);
+        schedule();
+      }
+    }else{
+      clear();
+      V.forEach(function(v){ if(!v.paused) v.pause(); });
+      if(run) run.attempt++;
+    }
+  }
+
+  var detail = S.querySelector('.av-sellers__detail');
+  var detailCtx = detail.getContext('2d');
+  var detailFrame = 0;
+  var centers = [.55,.535,.48,.55];
+
+  function drawDetail(){
+    detailFrame = 0;
+    if(getComputedStyle(detail).display === 'none') return;
+    var w=detail.clientWidth,h=detail.clientHeight;
+    if(!w || !h) return;
+    var m=st;
+    for(var i=0;i<V.length;i++){
+      if(V[i].classList.contains('is-on') && V[i].readyState>=2){m=V[i];break;}
+    }
+    var video=m.tagName==='VIDEO';
+    var mw=video?m.videoWidth:m.naturalWidth;
+    var mh=video?m.videoHeight:m.naturalHeight;
+    if(mw && mh){
+      var dpr=Math.min(window.devicePixelRatio||1,2);
+      var cw=Math.round(w*dpr),ch=Math.round(h*dpr);
+      if(detail.width!==cw)detail.width=cw;
+      if(detail.height!==ch)detail.height=ch;
+      var center=centers[cur];
+      if(video && run){
+        var progress=Math.max(0,Math.min(1,(m.currentTime-.7)/2));
+        progress=progress*progress*(3-2*progress);
+        center=centers[run.i]+(centers[run.n]-centers[run.i])*progress;
+      }
+      var sh=mh*.58;
+      var sw=sh*w/h;
+      if(sw>mw){sw=mw;sh=sw*h/w;}
+      // На узком экране показываем голову и товар целиком.
+      var x=Math.max(0,Math.min(mw-sw,center*mw-sw/2));
+      var y=mh*.255+(mh*.58-sh)/2;
+      detailCtx.drawImage(m,x,y,sw,sh,0,0,cw,ch);
+    }
+    if(run && active())requestDetail();
+  }
+  function requestDetail(){
+    if(!detailFrame)detailFrame=requestAnimationFrame(drawDetail);
+  }
+
+  function loadBeam(){
+    if(!beam.style.backgroundImage) beam.style.backgroundImage="url('assets/avito-v5/beam.webp')";
+  }
+
+  function fit(){
+    if(near && getComputedStyle(detail).display !== 'none') loadBeam();
+    requestDetail();
+    var stacked = getComputedStyle(S).display === 'flex';
+    if(stacked){
+      beam.style.height = '';
+      beam.style.bottom = '';
+      return;
+    }
+    var r = S.getBoundingClientRect();
+    var h = Math.max(r.width/16,r.height/9)*9;
+    var off = (h-r.height)*.5;
+    var top = h*.829-off;
+    var bot = h*.982-off;
+    beam.style.height = Math.min(bot,r.height)-top+'px';
+    beam.style.bottom = Math.max(0,r.height-bot)+'px';
+  }
+
+  B.forEach(function(b,i){
+    b.addEventListener('click',function(){
+      touched = true;
+      enter();
+      go(i);
+      document.dispatchEvent(new CustomEvent('avito:seller-select',{detail:{hero:keys[i]}}));
+    });
+  });
+
+  // Фокус с клавиатуры останавливает автоматическую смену, чтобы выбранный пункт не уезжал.
+  S.addEventListener('focusin',function(e){
+    if(e.target.matches && e.target.matches(':focus-visible')){
+      touched = true;
+      clear();
+    }
+  });
+
+  document.addEventListener('avito:hero-change',function(e){
+    var i = e.detail ? keys.indexOf(e.detail.hero) : -1;
+    if(i < 0) return;
+    touched = true;
+    clear();
+    if(i === want) return;
+    go(i);
+  });
+
+  next.addEventListener('click',function(e){
+    if(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var href = next.getAttribute('href') || '';
+    if(href.charAt(0) !== '#') return;
+    var target = document.getElementById(href.slice(1));
+    if(!target) return;
+    e.preventDefault();
+    if(!touched && want !== 0){
+      document.dispatchEvent(new CustomEvent('avito:seller-select',{detail:{hero:keys[want]}}));
+    }
+    touched = true;
+    clear();
+    schedule();
+    var hdr = document.getElementById('hdr');
+    var top = target.getBoundingClientRect().top + window.scrollY - (hdr ? hdr.getBoundingClientRect().height : 0);
+    window.scrollTo({top:Math.max(0,top),behavior:motion.matches ? 'instant' : 'smooth'});
+    if(history.replaceState) history.replaceState(null,'',href);
+  });
+
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(entries){
+      if(entries.some(function(e){return e.isIntersecting && e.intersectionRect.height > 0;})) enter();
+    },{rootMargin:'0px',threshold:[0,0.01]}).observe(S);
+
+    new IntersectionObserver(function(entries){
+      var e = entries[entries.length-1];
+      var enough = e.isIntersecting && (e.intersectionRatio >= .35 || e.intersectionRect.height >= window.innerHeight*.5);
+      if(enough !== visible){
+        visible = enough;
+        refresh();
+      }
+    },{threshold:[0,.1,.2,.35,.5,.6,.75,1]}).observe(S);
+  }else{
+    var check = function(){
+      var r=S.getBoundingClientRect();
+      var enough=r.bottom>0 && r.top<innerHeight;
+      if(enough) enter();
+      if(enough!==visible){visible=enough;refresh();}
+    };
+    addEventListener('scroll',check,{passive:true});
+    check();
+  }
+
+  document.addEventListener('visibilitychange',refresh);
+  function motionChanged(){
+    clear();
+    if(motion.matches) jump(want);
+    else refresh();
+  }
+  if(motion.addEventListener) motion.addEventListener('change',motionChanged);
+  else if(motion.addListener) motion.addListener(motionChanged);
+
+  fit();
+  if('ResizeObserver' in window) new ResizeObserver(fit).observe(S);
+  addEventListener('resize',fit);
 })();
 
 </script>

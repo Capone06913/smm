@@ -2868,6 +2868,75 @@ img{display:block;max-width:100%}
 
 /* Закреплённая шапка, как в рабочей версии страницы */
 html, body {overflow-x: clip !important;}
+
+
+/* ==========================================================================
+   ПЕРВЫЙ ЭКРАН НА БОЛЬШИХ МОНИТОРАХ: вид как при зуме браузера 125% в окне 1901×949.
+   Окна до 1536 px и телефон не меняются. Масштаб через zoom элементов (как scale125.css
+   на главной), без transform. Внутри увеличенных блоков vw делятся на --av-z.
+   Макет считается как окно, уменьшенное в --av-z раз, поэтому правила ширины и высоты
+   выбираются по размеру макета, а не окна. Значения ниже повторяют правила первого
+   экрана для ширины макета 1381–1679 px.
+   ========================================================================== */
+@media (min-width:1537px) and (min-height:760px){
+  :root{
+    --av-z:max(1, min(100vw / 1521px, 100svh / 759px));
+    --av-vw:calc(100vw / var(--av-z));
+    /* видимая высота шапки: 74px × масштаб */
+    --hdr-h:calc(74px * var(--av-z));
+  }
+  /* высота самой шапки остаётся 74px и растёт только за счёт zoom */
+  .hdr{zoom:var(--av-z);height:74px}
+  .hdr > .wrap{max-width:min(calc(96 * var(--av-vw) / 100), var(--wrap));padding:0 clamp(18px, calc(2.4 * var(--av-vw) / 100), 38px)}
+
+  .av-hero{
+    zoom:var(--av-z);
+    height:calc((100svh - var(--hdr-h)) / var(--av-z));
+    max-height:none;
+  }
+  .av-hero .wrap{max-width:min(calc(96 * var(--av-vw) / 100), var(--wrap));padding:0 clamp(18px, calc(2.4 * var(--av-vw) / 100), 38px)}
+  .av-stage{width:min(calc(71.5 * var(--av-vw) / 100), 1380px);align-items:flex-end}
+  .av-photo{
+    height:86%;max-height:86%;width:auto;max-width:100%;
+    margin-right:clamp(6px, calc(1.1 * var(--av-vw) / 100), 24px);
+    margin-bottom:clamp(4px, calc(1.2 * (100svh / var(--av-z)) / 100), 18px);
+  }
+  .av-inner{justify-content:center;align-items:flex-start;gap:0;padding-top:0;padding-bottom:0}
+  .av-col{flex:0 0 auto;align-self:flex-start;width:auto}
+  .av-brand{gap:16px;margin-bottom:20px}
+  .av-logo{height:38px}
+  .av-sep{height:26px}
+  .av-meta{font:600 17px/1.2 'Inter',sans-serif;color:#2A2825;letter-spacing:-.01em}
+  .av-frame{padding:14px 18px 15px}
+  .av-h1{font-size:72px;line-height:.9;letter-spacing:-.045em}
+  .av-ribbon{margin-top:14px;padding:12px 20px;font-size:21px;letter-spacing:.02em}
+  .av-lead{margin-top:22px;max-width:420px;font:450 19.5px/1.42 'Inter',sans-serif;color:#1E1C1A}
+  .av-stat{align-self:flex-start;margin-top:30px;width:auto;padding-top:18px;gap:22px;align-items:center}
+  .av-num{font:900 69px/.86 'Montserrat',sans-serif;letter-spacing:-.045em;color:#0047FF}
+  .av-stat-txt{gap:5px}
+  .av-stat-txt b{font:700 17px/1.25 'Inter',sans-serif}
+  .av-stat-txt span{font-size:13.5px}
+}
+/* макет 1381–1679 px и высотой от 800 px: буквы 68%, как в правиле min-height:800px */
+@media (min-width:1537px) and (min-height:760px) and (max-aspect-ratio:1521/800){
+  .av-photo{height:68%;max-height:68%;width:auto}
+}
+/* широкий низкий монитор: макет шире 1680 px */
+@media (min-width:1537px) and (min-height:760px) and (min-aspect-ratio:1680/759){
+  .av-stage{width:min(calc(71 * var(--av-vw) / 100), 1390px)}
+  .av-photo{height:94%;max-height:94%;margin-right:clamp(14px, calc(1.8 * var(--av-vw) / 100), 34px)}
+  .av-logo{height:44px}
+  .av-meta{font-size:19px}
+  .av-brand{margin-bottom:26px}
+  .av-frame{padding:18px 24px 20px}
+  .av-h1{font-size:86px}
+  .av-ribbon{margin-top:18px;padding:14px 24px;font-size:26px}
+  .av-lead{margin-top:26px;max-width:500px;font-size:21px}
+  .av-inner{gap:36px}
+  .av-num{font-size:76px}
+  .av-stat-txt b{font-size:19px}
+  .av-stat-txt span{font-size:14.5px}
+}
 </style>
 </head>
 <body>

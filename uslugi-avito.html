@@ -3062,16 +3062,16 @@ html, body {overflow-x: clip !important;}
       </picture>
       <noscript><picture class="av-sellers__pic"><source media="(max-width:760px), (min-width:761px) and (max-aspect-ratio:13/10)" srcset="assets/avito-v5/m-s1.webp"><img class="av-sellers__media" src="assets/avito-v5/s1.webp" alt="Мастер строгает дуб среди огромных букв МАСТЕР" width="2560" height="1440"></picture></noscript>
       <img class="av-sellers__media av-sellers__slide" alt="" aria-hidden="true" decoding="async">
-      <video class="av-sellers__media" muted playsinline preload="none" data-src="assets/avito-v5/t1.mp4" data-m-src="assets/avito-v5/m-l1.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
-      <video class="av-sellers__media" muted playsinline preload="none" data-src="assets/avito-v5/t2.mp4" data-m-src="assets/avito-v5/m-l2.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
-      <video class="av-sellers__media" muted playsinline preload="none" data-src="assets/avito-v5/t3.mp4" data-m-src="assets/avito-v5/m-l3.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+      <video class="av-sellers__media" muted playsinline preload="none" data-src="assets/avito-v5/t1-wine.mp4" data-m-src="assets/avito-v5/m-l1.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+      <video class="av-sellers__media" muted playsinline preload="none" data-src="assets/avito-v5/t2-shop.mp4" data-m-src="assets/avito-v5/m-l2-wine.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+      <video class="av-sellers__media" muted playsinline preload="none" data-src="assets/avito-v5/t3-shop.mp4" data-m-src="assets/avito-v5/m-l3-shop.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
       <video class="av-sellers__media" muted playsinline preload="none" data-src="assets/avito-v5/t4.mp4" data-m-src="assets/avito-v5/m-l4.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
     </div>
     <canvas class="av-sellers__detail" aria-hidden="true"></canvas>
     <div class="av-sellers__beam" role="group" aria-label="Выберите, кто вы на Авито">
       <button type="button" data-seller="master" aria-pressed="true">Мастер</button>
       <button type="button" data-seller="boutique" aria-pressed="false">Шоурум</button>
-      <button type="button" data-seller="camera" aria-pressed="false">Техника</button>
+      <button type="button" data-seller="camera" aria-pressed="false">Магазин</button>
       <button type="button" data-seller="factory" aria-pressed="false">Завод</button>
       <a class="av-sellers__go" href="#before-after"><span>Показать путь моего товара</span><i aria-hidden="true">→</i></a>
     </div>
@@ -4048,7 +4048,7 @@ html, body {overflow-x: clip !important;}
   var alts = [
     'Мастер строгает дуб среди огромных букв МАСТЕР',
     'Хозяйка шоурума взмахивает пальто среди букв ШОУРУМ',
-    'Продавец техники достаёт камеру из коробки среди букв ТЕХНИКА',
+    'Продавец магазина показывает камеру рядом с велосипедом и проигрывателем среди букв МАГАЗИН',
     'Рабочий завода шлифует деталь среди букв ЗАВОД'
   ];
   var beam = S.querySelector('.av-sellers__beam');
@@ -4067,7 +4067,9 @@ html, body {overflow-x: clip !important;}
   var cache = {};
 
   function phone(){ return phoneMode; }
-  function src(i){ return 'assets/avito-v5/' + (phone() ? 'm-s' : 's') + (i+1) + '.webp'; }
+  var deskStills = ['s1.webp','s2-wine.webp','s3-shop-fix.webp','s4.webp'];
+  var mobStills = ['m-s1.webp','m-s2-wine.webp','m-s3-shop.webp','m-s4.webp'];
+  function src(i){ return 'assets/avito-v5/' + (phone() ? mobStills[i] : deskStills[i]); }
   function active(){ return visible && !document.hidden; }
   function clear(){ clearTimeout(timer); timer = null; }
 
@@ -4083,6 +4085,7 @@ html, body {overflow-x: clip !important;}
   }
 
   function showStill(url){
+    st.decoding = 'sync';
     if(phone()){
       if(pic && pic.getAttribute('srcset') !== url) pic.setAttribute('srcset', url);
       if(st.getAttribute('src')) st.removeAttribute('src');
@@ -4220,11 +4223,24 @@ html, body {overflow-x: clip !important;}
       r.finishing = true;
       paint(r.n).then(function(ok){
         if(!ok || run !== r) return;
-        cur = r.n;
-        v.classList.remove('is-on');
-        v.currentTime = 0;
-        run = null;
-        step();
+        var done=false;
+        // Удерживаем последний кадр, пока браузер не отрисовал неподвижное изображение.
+        function finish(){
+          if(done) return;
+          done=true;
+          if(run !== r) return;
+          cur = r.n;
+          v.classList.remove('is-on');
+          v.currentTime = 0;
+          run = null;
+          step();
+        }
+        requestAnimationFrame(function(){
+          requestAnimationFrame(function(){
+            requestAnimationFrame(finish);
+          });
+        });
+        setTimeout(finish,250);
       });
     });
     v.addEventListener('error',function(){

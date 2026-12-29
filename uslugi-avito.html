@@ -2865,6 +2865,41 @@ img{display:block;max-width:100%}
  .av-sellers button:hover,.av-sellers button:active,.av-sellers .av-sellers__go:hover,.av-sellers .av-sellers__go:active {transform:none}
 }
 
+/* Телефон: одна вертикальная сцена на весь блок, переключатель лежит на столе внутри кадра. */
+.av-sellers .av-sellers__pic {position:absolute;inset:0;display:block}
+.av-sellers .av-sellers__slide {opacity:0;z-index:3;pointer-events:none;transition:none}
+.av-sellers .av-sellers__slide.is-on {opacity:1}
+@media(max-width:760px), (min-width:761px) and (max-aspect-ratio:13/10) {
+ .av-sellers {
+   display:block;position:relative;
+   height:calc(100svh - var(--hdr-h,64px));
+   min-height:0;
+   background:#8A5528;
+ }
+ .av-sellers .av-sellers__scene {
+   position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;overflow:hidden;
+ }
+ .av-sellers .av-sellers__media {object-fit:cover;object-position:50% 50%}
+ .av-sellers .av-sellers__detail {display:none}
+ .av-sellers .av-sellers__beam {
+   position:absolute;left:0;right:0;top:auto;bottom:0;height:23%!important;
+   display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;align-content:center;
+   align-items:center;gap:10px 8px;padding:0 18px 10px;z-index:4;
+   background:none;border:0;
+ }
+ .av-sellers button {
+   font-size:clamp(17px,5.1vw,22px);text-align:center;justify-self:center;
+   padding:8px 0 8px;color:#FFF6EA;text-shadow:0 1px 2px rgba(30,12,0,.75),0 0 10px rgba(30,12,0,.45);letter-spacing:-.03em;
+ }
+ .av-sellers button::after {bottom:2px;height:3px;background:#FFF6EA}
+ .av-sellers button[aria-pressed=true] {color:#FFF8F0;text-shadow:0 1px 0 rgba(40,15,0,.55),0 2px 8px rgba(40,15,0,.35)}
+ .av-sellers .av-sellers__go {
+   grid-column:1/-1;justify-self:stretch;margin:2px 0 0;
+   justify-content:space-between;padding:15px 18px;font-size:15px;border-radius:8px;
+ }
+}
+
+
 
 /* Закреплённая шапка, как в рабочей версии страницы */
 html, body {overflow-x: clip !important;}
@@ -3021,12 +3056,16 @@ html, body {overflow-x: clip !important;}
   <section class="av-sellers" id="choose-hero" data-stage="Выбор героя" data-hero="master" aria-labelledby="avSellersTitle">
     <h2 id="avSellersTitle">Кто вы на Авито?</h2>
     <div class="av-sellers__scene">
-      <img class="av-sellers__media av-sellers__still" data-src="assets/avito-v5/s1.webp" alt="Мастер строгает дуб среди огромных букв МАСТЕР" width="2560" height="1440" decoding="async">
-      <noscript><img class="av-sellers__media" src="assets/avito-v5/s1.webp" alt="Мастер строгает дуб среди огромных букв МАСТЕР" width="2560" height="1440"></noscript>
-      <video class="av-sellers__media" muted playsinline preload="none" data-src="assets/avito-v5/t1.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
-      <video class="av-sellers__media" muted playsinline preload="none" data-src="assets/avito-v5/t2.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
-      <video class="av-sellers__media" muted playsinline preload="none" data-src="assets/avito-v5/t3.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
-      <video class="av-sellers__media" muted playsinline preload="none" data-src="assets/avito-v5/t4.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+      <picture class="av-sellers__pic">
+        <source media="(max-width:760px), (min-width:761px) and (max-aspect-ratio:13/10)" data-msrcset="assets/avito-v5/m-s1.webp" width="1080" height="2208">
+        <img class="av-sellers__media av-sellers__still" data-src="assets/avito-v5/s1.webp" alt="Мастер строгает дуб среди огромных букв МАСТЕР" width="2560" height="1440" decoding="async">
+      </picture>
+      <noscript><picture class="av-sellers__pic"><source media="(max-width:760px), (min-width:761px) and (max-aspect-ratio:13/10)" srcset="assets/avito-v5/m-s1.webp"><img class="av-sellers__media" src="assets/avito-v5/s1.webp" alt="Мастер строгает дуб среди огромных букв МАСТЕР" width="2560" height="1440"></picture></noscript>
+      <img class="av-sellers__media av-sellers__slide" alt="" aria-hidden="true" decoding="async">
+      <video class="av-sellers__media" muted playsinline preload="none" data-src="assets/avito-v5/t1.mp4" data-m-src="assets/avito-v5/m-l1.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+      <video class="av-sellers__media" muted playsinline preload="none" data-src="assets/avito-v5/t2.mp4" data-m-src="assets/avito-v5/m-l2.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+      <video class="av-sellers__media" muted playsinline preload="none" data-src="assets/avito-v5/t3.mp4" data-m-src="assets/avito-v5/m-l3.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+      <video class="av-sellers__media" muted playsinline preload="none" data-src="assets/avito-v5/t4.mp4" data-m-src="assets/avito-v5/m-l4.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
     </div>
     <canvas class="av-sellers__detail" aria-hidden="true"></canvas>
     <div class="av-sellers__beam" role="group" aria-label="Выберите, кто вы на Авито">
@@ -4018,22 +4057,39 @@ html, body {overflow-x: clip !important;}
   var B = Array.prototype.slice.call(S.querySelectorAll('[data-seller]'));
   var next = S.querySelector('.av-sellers__go');
   var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var phoneQ = window.matchMedia('(max-width:760px), (min-width:761px) and (max-aspect-ratio:13/10)');
+  var pic = S.querySelector('.av-sellers__pic source');
+  var slide = S.querySelector('.av-sellers__slide');
+  var phoneMode = phoneQ.matches;
+  var slideRun = null;
   var cur = 0, want = 0, touched = false, visible = false, near = false;
   var run = null, timer = null, paintToken = 0;
   var cache = {};
 
-  function src(i){ return 'assets/avito-v5/s' + (i+1) + '.webp'; }
+  function phone(){ return phoneMode; }
+  function src(i){ return 'assets/avito-v5/' + (phone() ? 'm-s' : 's') + (i+1) + '.webp'; }
   function active(){ return visible && !document.hidden; }
   function clear(){ clearTimeout(timer); timer = null; }
 
   function loadImage(i){
-    if(!cache[i]){
+    var key = src(i);
+    if(!cache[key]){
       var im = new Image();
       im.decoding = 'async';
-      im.src = src(i);
-      cache[i] = im.decode().catch(function(){}).then(function(){ return im; });
+      im.src = key;
+      cache[key] = im.decode().catch(function(){}).then(function(){ return im; });
     }
-    return cache[i];
+    return cache[key];
+  }
+
+  function showStill(url){
+    if(phone()){
+      if(pic && pic.getAttribute('srcset') !== url) pic.setAttribute('srcset', url);
+      if(st.getAttribute('src')) st.removeAttribute('src');
+    }else{
+      if(pic && pic.getAttribute('srcset')) pic.removeAttribute('srcset');
+      if(st.getAttribute('src') !== url) st.src = url;
+    }
   }
 
   function paint(i){
@@ -4041,7 +4097,7 @@ html, body {overflow-x: clip !important;}
     var url = src(i);
     return loadImage(i).then(function(){
       if(t !== paintToken) return false;
-      if(st.getAttribute('src') !== url) st.src = url;
+      showStill(url);
       st.alt = alts[i];
       return st.decode().catch(function(){}).then(function(){ requestDetail(); return t === paintToken; });
     });
@@ -4056,6 +4112,11 @@ html, body {overflow-x: clip !important;}
     V.forEach(function(v){ v.classList.remove('is-on'); });
   }
 
+  function stillReady(){
+    if(phone()) return pic && pic.getAttribute('srcset') === src(cur);
+    return st.getAttribute('src') === src(cur);
+  }
+
   function schedule(){
     clear();
     if(!active() || touched || motion.matches || run || cur !== want) return;
@@ -4065,6 +4126,7 @@ html, body {overflow-x: clip !important;}
   }
 
   function jump(i){
+    if(phone()){ mobileJump(i); return; }
     clear();
     var old = run;
     run = null;
@@ -4170,10 +4232,132 @@ html, body {overflow-x: clip !important;}
     });
   });
 
+
+  function loopSrc(i){ return V[i].getAttribute('data-m-src'); }
+
+  function stopLoops(){
+    V.forEach(function(v){
+      if(!v.paused) v.pause();
+      v.classList.remove('is-on');
+    });
+  }
+
+  function playLoop(i){
+    if(!phone() || motion.matches || !active()) return;
+    var v = V[i];
+    V.forEach(function(o,k){ if(k !== i && !o.paused) o.pause(); if(k !== i) o.classList.remove('is-on'); });
+    v.loop = true;
+    v.muted = true;
+    v.playsInline = true;
+    if(v.getAttribute('src') !== loopSrc(i)){
+      v.preload = 'auto';
+      v.src = loopSrc(i);
+    }
+    var show = function(){
+      if(!phone() || cur !== i || slideRun) return;
+      v.classList.add('is-on');
+    };
+    if(v.readyState >= 2) show();
+    else v.addEventListener('loadeddata', show, {once:true});
+    var p = v.play();
+    if(p && p.catch) p.catch(function(){});
+  }
+
+  function clearSlide(){
+    if(!slideRun) return;
+    if(slideRun.anim) slideRun.anim.cancel();
+    slideRun = null;
+    if(slide){
+      slide.classList.remove('is-on');
+      slide.style.transform = '';
+    }
+    S.classList.remove('is-sliding');
+  }
+
+  function mobileJump(i){
+    clear();
+    clearSlide();
+    var old = run;
+    run = null;
+    if(old && old.v) old.v.pause();
+    cur = want = i;
+    mark();
+    stopLoops();
+    if(near || active()){
+      paint(i).then(function(ok){
+        if(ok && !slideRun) playLoop(i);
+      });
+    }
+    schedule();
+  }
+
+  function mobileStep(){
+    clear();
+    if(slideRun) return;
+    if(cur === want){ schedule(); if(!motion.matches) playLoop(cur); return; }
+    if(motion.matches || !slide || !slide.animate){ mobileJump(want); return; }
+    if(!active()) return;
+    var from = cur;
+    var to = (cur + 1) % 4;
+    var dir = 1;
+    // Если выбрали продавца назад по кругу короче, едем влево.
+    var fwd = (want - cur + 4) % 4;
+    var back = (cur - want + 4) % 4;
+    if(back < fwd){ to = (cur + 3) % 4; dir = -1; }
+    var r = {from:from, to:to, dir:dir, anim:null};
+    slideRun = r;
+    loadImage(to).then(function(im){
+      if(slideRun !== r) return;
+      slide.src = src(to);
+      return slide.decode().catch(function(){}).then(function(){
+        if(slideRun !== r) return;
+        slide.classList.add('is-on');
+        slide.style.transform = 'translateX(' + (dir * 100) + '%)';
+        var anim = slide.animate(
+          [{transform:'translateX(' + (dir * 100) + '%)'}, {transform:'translateX(0%)'}],
+          {duration:620, easing:'cubic-bezier(.22,.7,.2,1)', fill:'forwards'}
+        );
+        r.anim = anim;
+        // Уходящая сцена едет в противоположную сторону вместе с кадром.
+        var movers = [st, V[from]].filter(Boolean);
+        movers.forEach(function(el){
+          el.animate(
+            [{transform:'translateX(0%)'}, {transform:'translateX(' + (-dir * 100) + '%)'}],
+            {duration:620, easing:'cubic-bezier(.22,.7,.2,1)', fill:'forwards'}
+          );
+        });
+        anim.onfinish = function(){
+          if(slideRun !== r) return;
+          paint(to).then(function(ok){
+            if(slideRun !== r) return;
+            cur = to;
+            movers.forEach(function(el){
+              el.getAnimations().forEach(function(a){ a.cancel(); });
+              el.style.transform = '';
+            });
+            slide.classList.remove('is-on');
+            slide.style.transform = '';
+            slideRun = null;
+            V[from].classList.remove('is-on');
+            if(!V[from].paused) V[from].pause();
+            playLoop(cur);
+            mobileStep();
+          });
+        };
+      });
+    });
+  }
+
   function go(i){
     want = i;
     mark();
     clear();
+    if(phone()){
+      if(motion.matches || (!active() && !visible)){ mobileJump(i); return; }
+      if(near || visible) loadImage(i);
+      if(!slideRun) mobileStep();
+      return;
+    }
     if(motion.matches || (!active() && !visible)){
       jump(i);
       return;
@@ -4195,6 +4379,22 @@ html, body {overflow-x: clip !important;}
   }
 
   function refresh(){
+    if(phone()){
+      if(active()){
+        enter();
+        if(slideRun) return;
+        if(cur !== want) mobileStep();
+        else {
+          if(!stillReady()) paint(cur).then(function(ok){ if(ok) playLoop(cur); });
+          else playLoop(cur);
+          schedule();
+        }
+      }else{
+        clear();
+        stopLoops();
+      }
+      return;
+    }
     if(active()){
       enter();
       requestDetail();
@@ -4354,6 +4554,30 @@ html, body {overflow-x: clip !important;}
   }
   if(motion.addEventListener) motion.addEventListener('change',motionChanged);
   else if(motion.addListener) motion.addListener(motionChanged);
+
+  function syncMode(){
+    var nextPhone = phoneQ.matches;
+    if(nextPhone === phoneMode) return;
+    phoneMode = nextPhone;
+    clearSlide();
+    stopLoops();
+    V.forEach(function(v){
+      v.removeAttribute('src');
+      v.load();
+      v.loop = false;
+      v.classList.remove('is-on');
+    });
+    if(phone()){
+      if(st.getAttribute('src')) st.removeAttribute('src');
+    }else if(pic && pic.getAttribute('srcset')){
+      pic.removeAttribute('srcset');
+    }
+    cache = {};
+    if(near || visible) paint(cur).then(function(){ if(phone()) playLoop(cur); });
+    fit();
+  }
+  if(phoneQ.addEventListener) phoneQ.addEventListener('change', syncMode);
+  else if(phoneQ.addListener) phoneQ.addListener(syncMode);
 
   fit();
   if('ResizeObserver' in window) new ResizeObserver(fit).observe(S);

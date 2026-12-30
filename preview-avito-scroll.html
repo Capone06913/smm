@@ -2977,6 +2977,10 @@ html, body {overflow-x: clip !important;}
 .av-sellers .av-sellers__slide {opacity:0;z-index:3;pointer-events:none;transition:opacity 550ms cubic-bezier(.22, 1, .36, 1)}
 .av-sellers .av-sellers__slide.is-on {opacity:1}
 @media(prefers-reduced-motion:reduce){.av-sellers .av-sellers__slide{transition:none}}
+.av-sellers video.av-sellers__live{opacity:0;z-index:2;pointer-events:none;transition:opacity 320ms ease}
+.av-sellers video.av-sellers__live.is-on{opacity:1}
+.av-sellers .av-sellers__slide{z-index:4}
+@media(prefers-reduced-motion:reduce){.av-sellers video.av-sellers__live{transition:none}}
 </style>
 </head>
 <body>
@@ -4040,7 +4044,7 @@ html, body {overflow-x: clip !important;}
 
 </script>
 <script>
-/* Превью: «Кто вы на Авито?» без автосмены и без видео. Чистая плавная смена кадров. */
+/* Превью: «Кто вы на Авито?» без автосмены. Каждый продавец оживает в своём живом видео, слайд меняется только скроллом или кнопкой. */
 (function(){
   'use strict';
   var S = document.getElementById('choose-hero');
@@ -4054,18 +4058,24 @@ html, body {overflow-x: clip !important;}
   ];
   var deskStills = ['s1-air.webp','s2-wine-air.webp','s3-shop-air.webp','s4-air.webp'];
   var mobStills = ['m-s1.webp','m-s2-wine.webp','m-s3-shop.webp','m-s4.webp'];
+  var deskLoops = ['t1-air.mp4','t2-air.mp4','t3-air.mp4','t4-air.mp4'];
+  var mobLoops = ['m-l1.mp4','m-l2-wine.mp4','m-l3-shop.mp4','m-l4.mp4'];
   var phoneQ = window.matchMedia('(max-width:760px), (min-width:761px) and (max-aspect-ratio:13/10)');
   var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   var st = S.querySelector('.av-sellers__still');
   var pic = S.querySelector('.av-sellers__pic source');
   var slide = S.querySelector('.av-sellers__slide');
+  var scene = S.querySelector('.av-sellers__scene');
   var B = Array.prototype.slice.call(S.querySelectorAll('[data-seller]'));
   var next = S.querySelector('.av-sellers__go');
   var cur = 0, token = 0, fadeTimer = null;
   var cache = {};
+  var V = [];
+  var visible = false, videoToken = 0, restartOnShow = true;
 
   function phone(){ return phoneQ.matches; }
   function src(i){ return 'assets/avito-v5/' + (phone() ? mobStills[i] : deskStills[i]); }
+  function loopSrc(i){ return 'assets/avito-v5/' + (phone() ? mobLoops[i] : deskLoops[i]); }
   function load(i){
     var key = src(i);
     if(!cache[key]){
@@ -4097,6 +4107,78 @@ html, body {overflow-x: clip !important;}
     slide.classList.remove('is-on');
     slide.style.opacity = '';
   }
+
+  /* ---- Живые видео ---- */
+  for(var k=0;k<4;k++){
+    var v = document.createElement('video');
+    v.className = 'av-sellers__media av-sellers__live';
+    v.muted = true; v.defaultMuted = true;
+    v.playsInline = true; v.setAttribute('playsinline',''); v.setAttribute('muted','');
+    v.loop = true; v.preload = 'none';
+    v.setAttribute('aria-hidden','true'); v.tabIndex = -1;
+    v.disablePictureInPicture = true;
+    scene.appendChild(v);
+    V.push(v);
+  }
+  function active(){ return visible && !document.hidden; }
+  function hideVideo(v){
+    v.classList.remove('is-on');
+    if(!v.paused) v.pause();
+  }
+  function hideAllVideos(except){
+    V.forEach(function(v){ if(v !== except) hideVideo(v); });
+  }
+  function reveal(v, t){
+    if(t !== videoToken || !active() || motion.matches) return;
+    if(v.readyState < 2 || v.currentTime <= 0 || v.paused) return;
+    hideAllVideos(v);
+    v.classList.add('is-on');
+  }
+  function whenFramed(v, t){
+    if(v.requestVideoFrameCallback){
+      v.requestVideoFrameCallback(function(){ reveal(v, t); });
+    }else{
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ reveal(v, t); }); });
+    }
+  }
+  function playLive(i, restart){
+    var t = ++videoToken;
+    if(motion.matches || !active()){ hideAllVideos(); return; }
+    var v = V[i];
+    var url = loopSrc(i);
+    if(v.getAttribute('src') !== url){
+      v.classList.remove('is-on');
+      v.preload = 'auto';
+      v.src = url;
+    }
+    v.muted = true;
+    v.loop = true;
+    if(restart){ try{ v.currentTime = 0; }catch(e){} }
+    // Пока новый ролик не показал кадр, на экране остаётся прежний слой (кадр или прошлое видео).
+    var started = function(){
+      if(t !== videoToken) return;
+      if(!active()){ v.pause(); return; }
+      whenFramed(v, t);
+    };
+    var onPlaying = function(){ v.removeEventListener('playing', onPlaying); started(); };
+    v.addEventListener('playing', onPlaying);
+    var p;
+    try{ p = v.play(); }catch(e){ return; }
+    if(p && p.then) p.then(function(){ /* показ через playing + кадр */ }).catch(function(){ v.removeEventListener('playing', onPlaying); });
+    // Подгружаем остальные ролики этого режима заранее.
+    setTimeout(function(){
+      if(t !== videoToken) return;
+      V.forEach(function(o,j){
+        if(j === i) return;
+        var u = loopSrc(j);
+        if(o.getAttribute('src') !== u){ o.preload = 'auto'; o.src = u; }
+      });
+    }, 900);
+  }
+  V.forEach(function(v){
+    v.addEventListener('error', function(){ v.classList.remove('is-on'); });
+  });
+
   function setSlideSrc(i){
     var url = src(i);
     if(phone()){
@@ -4113,11 +4195,12 @@ html, body {overflow-x: clip !important;}
     var t = ++token;
     mark(i);
     if(i === cur && !slide.classList.contains('is-on')) return;
-    var from = cur;
     cur = i;
-    if(instant || motion.matches || !slide.animate && false){
+    videoToken++; // останавливаем показ незавершённого ролика
+    if(instant || motion.matches){
       resetSlide();
-      load(i).then(function(){ if(t === token) showBase(i); });
+      hideAllVideos();
+      load(i).then(function(){ if(t === token){ showBase(i); playLive(i, true); } });
       return;
     }
     clearTimeout(fadeTimer);
@@ -4138,17 +4221,19 @@ html, body {overflow-x: clip !important;}
           showBase(i);
           var done = function(){
             if(t !== token) return;
+            // Под новым кадром уже лежит его неподвижное изображение: прошлые видео прячем без мигания.
+            hideAllVideos();
             slide.style.transition = 'none';
             slide.classList.remove('is-on');
             requestAnimationFrame(function(){ if(t === token) slide.style.transition = ''; });
+            playLive(i, true);
           };
           if(st.decode){ st.decode().catch(function(){}).then(function(){ requestAnimationFrame(done); }); }
           else requestAnimationFrame(done);
         }, 570);
       });
     });
-    for(var k=0;k<4;k++) load(k);
-    void from;
+    for(var q=0;q<4;q++) load(q);
   }
 
   B.forEach(function(b,i){
@@ -4191,20 +4276,48 @@ html, body {overflow-x: clip !important;}
 
   function syncMode(){
     token++;
+    videoToken++;
     resetSlide();
+    hideAllVideos();
+    V.forEach(function(v){ v.removeAttribute('src'); v.load(); });
     showBase(cur);
+    playLive(cur, true);
   }
   if(phoneQ.addEventListener) phoneQ.addEventListener('change', syncMode);
   else if(phoneQ.addListener) phoneQ.addListener(syncMode);
 
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        var was = visible;
+        visible = en.isIntersecting && en.intersectionRatio > 0.35;
+        if(visible && !was){
+          playLive(cur, restartOnShow);
+          restartOnShow = false;
+        }else if(!visible && was){
+          videoToken++;
+          V.forEach(function(v){ if(!v.paused) v.pause(); });
+        }
+      });
+    }, {threshold:[0, 0.35, 0.6]}).observe(S);
+  }else{
+    visible = true;
+    playLive(cur, true);
+  }
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden){ V.forEach(function(v){ if(!v.paused) v.pause(); }); }
+    else if(visible){ playLive(cur, false); }
+  });
+
   showBase(cur);
   mark(cur);
-  setTimeout(function(){ for(var k=1;k<4;k++) load(k); }, 1200);
+  setTimeout(function(){ for(var q=1;q<4;q++) load(q); }, 1200);
 
   window.KliqSellers = {
     get index(){ return cur; },
     go: function(i){ go(i); },
-    count: 4
+    count: 4,
+    videos: V
   };
 })();
 </script>

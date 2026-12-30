@@ -2973,14 +2973,86 @@ html, body {overflow-x: clip !important;}
   .av-stat-txt span{font-size:14.5px}
 }
 </style>
-<style id="kliq-preview-fade">
-.av-sellers .av-sellers__slide {opacity:0;z-index:3;pointer-events:none;transition:opacity 550ms cubic-bezier(.22, 1, .36, 1)}
-.av-sellers .av-sellers__slide.is-on {opacity:1}
-@media(prefers-reduced-motion:reduce){.av-sellers .av-sellers__slide{transition:none}}
-.av-sellers video.av-sellers__live{opacity:0;z-index:2;pointer-events:none;transition:opacity 320ms ease}
-.av-sellers video.av-sellers__live.is-on{opacity:1}
-.av-sellers .av-sellers__slide{z-index:4}
-@media(prefers-reduced-motion:reduce){.av-sellers video.av-sellers__live{transition:none}}
+<style id="kliq-preview-scaled">
+/* Уменьшаем целиком оригинальную сцену 16:9, не обрезая кадр. */
+@media (min-width:761px){
+  #choose-hero.av-sellers{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:minmax(0,1fr);
+    place-items:center;
+    box-sizing:border-box;
+    height:calc(100svh - var(--hdr-h,74px));
+    min-height:0;
+    padding:clamp(20px,3vh,38px) clamp(24px,4vw,64px);
+    background:#F6F2EA;
+    container-type:size;
+    container-name:choose;
+  }
+  #choose-hero .av-sellers__scene{
+    position:relative;
+    inset:auto;
+    grid-area:1/1;
+    width:min(1480px,100%,calc((100svh - var(--hdr-h,74px) - 2 * clamp(20px,3vh,38px)) * 16 / 9));
+    width:min(1480px,100cqw,calc(100cqh * 16 / 9));
+    height:auto;
+    max-width:min(1480px,100%);
+    max-height:100%;
+    aspect-ratio:16 / 9;
+    overflow:hidden;
+    border-radius:22px;
+    background:#EFEAE1;
+    box-shadow:0 2px 6px rgba(18,17,16,.06),0 14px 36px rgba(18,17,16,.12);
+    container-type:inline-size;
+    container-name:sellerscene;
+  }
+  #choose-hero .av-sellers__media{
+    object-fit:contain;
+    object-position:50% 50%;
+  }
+  #choose-hero .av-sellers__detail{display:none}
+  #choose-hero .av-sellers__beam{
+    position:absolute;
+    left:0;right:0;top:auto;
+    bottom:1.8%;
+    height:15.3%!important;
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+    gap:3cqw;
+    padding:0 4cqw;
+    background:none;
+    border:0;
+    z-index:5;
+  }
+  #choose-hero .av-sellers__beam button{
+    color:#2B1406;
+    text-shadow:0 1px 0 rgba(255,220,170,.45);
+    font-size:clamp(15px,2.5cqw,37px);
+    text-align:left;
+    padding:0;
+    white-space:nowrap;
+  }
+  #choose-hero .av-sellers__beam button::after{bottom:-7px;height:5px;background:#fff}
+  #choose-hero .av-sellers__beam button[aria-pressed=true]{
+    color:#fff;
+    text-shadow:0 2px 5px rgba(40,15,0,.45);
+  }
+  #choose-hero .av-sellers__go{
+    margin-left:auto;
+    justify-content:center;
+    font-size:clamp(12px,1.3cqw,19px);
+    padding:clamp(10px,1.35cqw,20px) clamp(12px,1.75cqw,26px);
+    gap:clamp(6px,.9cqw,14px);
+    border-radius:10px;
+  }
+}
+@media (min-width:761px) and (max-width:1180px){
+  #choose-hero .av-sellers__beam{gap:2cqw;padding:0 3cqw}
+}
+@media (min-width:761px) and (hover:hover){
+  #choose-hero .av-sellers__beam button:hover{color:#fff;text-shadow:none}
+}
 </style>
 </head>
 <body>
@@ -3066,11 +3138,15 @@ html, body {overflow-x: clip !important;}
     <h2 id="avSellersTitle">Кто вы на Авито?</h2>
     <div class="av-sellers__scene">
       <picture class="av-sellers__pic">
-        <source media="(max-width:760px), (min-width:761px) and (max-aspect-ratio:13/10)" srcset="assets/avito-v5/m-s1.webp" data-msrcset="assets/avito-v5/m-s1.webp" width="1080" height="2208">
-        <img class="av-sellers__media av-sellers__still" src="assets/avito-v5/s1-air.webp" data-src="assets/avito-v5/s1-air.webp" alt="Мастер строгает дуб среди огромных букв МАСТЕР" width="2560" height="1440" decoding="async">
+        <source media="(max-width:760px)" data-msrcset="assets/avito-v5/m-s1.webp" width="1080" height="2208">
+        <img class="av-sellers__media av-sellers__still" data-src="assets/avito-v5/s1.webp" alt="Мастер строгает дуб среди огромных букв МАСТЕР" width="2560" height="1440" decoding="async">
       </picture>
-      <noscript><picture class="av-sellers__pic"><source media="(max-width:760px), (min-width:761px) and (max-aspect-ratio:13/10)" srcset="assets/avito-v5/m-s1.webp"><img class="av-sellers__media" src="assets/avito-v5/s1.webp" alt="Мастер строгает дуб среди огромных букв МАСТЕР" width="2560" height="1440"></picture></noscript>
+      <noscript><picture class="av-sellers__pic"><source media="(max-width:760px)" srcset="assets/avito-v5/m-s1.webp"><img class="av-sellers__media" src="assets/avito-v5/s1.webp" alt="Мастер строгает дуб среди огромных букв МАСТЕР" width="2560" height="1440"></picture></noscript>
       <img class="av-sellers__media av-sellers__slide" alt="" aria-hidden="true" decoding="async">
+      <video class="av-sellers__media" muted playsinline preload="none" data-src="assets/avito-v5/t1-wine.mp4" data-m-src="assets/avito-v5/m-l1.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+      <video class="av-sellers__media" muted playsinline preload="none" data-src="assets/avito-v5/t2-shop.mp4" data-m-src="assets/avito-v5/m-l2-wine.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+      <video class="av-sellers__media" muted playsinline preload="none" data-src="assets/avito-v5/t3-shop.mp4" data-m-src="assets/avito-v5/m-l3-shop.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+      <video class="av-sellers__media" muted playsinline preload="none" data-src="assets/avito-v5/t4.mp4" data-m-src="assets/avito-v5/m-l4.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
     </div>
     <canvas class="av-sellers__detail" aria-hidden="true"></canvas>
     <div class="av-sellers__beam" role="group" aria-label="Выберите, кто вы на Авито">
@@ -4044,11 +4120,11 @@ html, body {overflow-x: clip !important;}
 
 </script>
 <script>
-/* Превью: «Кто вы на Авито?» без автосмены. Каждый продавец оживает в своём живом видео, слайд меняется только скроллом или кнопкой. */
 (function(){
   'use strict';
   var S = document.getElementById('choose-hero');
   if(!S || !S.classList.contains('av-sellers')) return;
+
   var keys = ['master','boutique','camera','factory'];
   var alts = [
     'Мастер строгает дуб среди огромных букв МАСТЕР',
@@ -4056,27 +4132,30 @@ html, body {overflow-x: clip !important;}
     'Продавец магазина показывает камеру рядом с велосипедом и проигрывателем среди букв МАГАЗИН',
     'Рабочий завода шлифует деталь среди букв ЗАВОД'
   ];
-  var deskStills = ['s1-air.webp','s2-wine-air.webp','s3-shop-air.webp','s4-air.webp'];
-  var mobStills = ['m-s1.webp','m-s2-wine.webp','m-s3-shop.webp','m-s4.webp'];
-  var deskLoops = ['t1-air.mp4','t2-air.mp4','t3-air.mp4','t4-air.mp4'];
-  var mobLoops = ['m-l1.mp4','m-l2-wine.mp4','m-l3-shop.mp4','m-l4.mp4'];
-  var phoneQ = window.matchMedia('(max-width:760px), (min-width:761px) and (max-aspect-ratio:13/10)');
-  var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var beam = S.querySelector('.av-sellers__beam');
   var st = S.querySelector('.av-sellers__still');
-  var pic = S.querySelector('.av-sellers__pic source');
-  var slide = S.querySelector('.av-sellers__slide');
-  var scene = S.querySelector('.av-sellers__scene');
+  var V = Array.prototype.slice.call(S.querySelectorAll('video'));
   var B = Array.prototype.slice.call(S.querySelectorAll('[data-seller]'));
   var next = S.querySelector('.av-sellers__go');
-  var cur = 0, token = 0, fadeTimer = null;
+  var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var phoneQ = window.matchMedia('(max-width:760px)');
+  var pic = S.querySelector('.av-sellers__pic source');
+  var slide = S.querySelector('.av-sellers__slide');
+  var phoneMode = phoneQ.matches;
+  var slideRun = null;
+  var cur = 0, want = 0, touched = false, visible = false, near = false;
+  var run = null, timer = null, paintToken = 0, backRun = null;
+  var scene = S.querySelector('.av-sellers__scene');
   var cache = {};
-  var V = [];
-  var visible = false, videoToken = 0, restartOnShow = true;
 
-  function phone(){ return phoneQ.matches; }
+  function phone(){ return phoneMode; }
+  var deskStills = ['s1.webp','s2-wine.webp','s3-shop-fix.webp','s4.webp'];
+  var mobStills = ['m-s1.webp','m-s2-wine.webp','m-s3-shop.webp','m-s4.webp'];
   function src(i){ return 'assets/avito-v5/' + (phone() ? mobStills[i] : deskStills[i]); }
-  function loopSrc(i){ return 'assets/avito-v5/' + (phone() ? mobLoops[i] : deskLoops[i]); }
-  function load(i){
+  function active(){ return visible && !document.hidden; }
+  function clear(){ clearTimeout(timer); timer = null; }
+
+  function loadImage(i){
     var key = src(i);
     if(!cache[key]){
       var im = new Image();
@@ -4086,8 +4165,9 @@ html, body {overflow-x: clip !important;}
     }
     return cache[key];
   }
-  function showBase(i){
-    var url = src(i);
+
+  function showStill(url){
+    st.decoding = 'sync';
     if(phone()){
       if(pic && pic.getAttribute('srcset') !== url) pic.setAttribute('srcset', url);
       if(st.getAttribute('src')) st.removeAttribute('src');
@@ -4095,231 +4175,618 @@ html, body {overflow-x: clip !important;}
       if(pic && pic.getAttribute('srcset')) pic.removeAttribute('srcset');
       if(st.getAttribute('src') !== url) st.src = url;
     }
-    st.alt = alts[i];
-  }
-  function mark(i){
-    B.forEach(function(b,k){ b.setAttribute('aria-pressed', String(k === i)); });
-    S.setAttribute('data-hero', keys[i]);
-  }
-  function resetSlide(){
-    clearTimeout(fadeTimer); fadeTimer = null;
-    slide.style.transition = 'none';
-    slide.classList.remove('is-on');
-    slide.style.opacity = '';
   }
 
-  /* ---- Живые видео ---- */
-  for(var k=0;k<4;k++){
-    var v = document.createElement('video');
-    v.className = 'av-sellers__media av-sellers__live';
-    v.muted = true; v.defaultMuted = true;
-    v.playsInline = true; v.setAttribute('playsinline',''); v.setAttribute('muted','');
-    v.loop = true; v.preload = 'none';
-    v.setAttribute('aria-hidden','true'); v.tabIndex = -1;
-    v.disablePictureInPicture = true;
-    scene.appendChild(v);
-    V.push(v);
-  }
-  function active(){ return visible && !document.hidden; }
-  function hideVideo(v){
-    v.classList.remove('is-on');
-    if(!v.paused) v.pause();
-  }
-  function hideAllVideos(except){
-    V.forEach(function(v){ if(v !== except) hideVideo(v); });
-  }
-  function reveal(v, t){
-    if(t !== videoToken || !active() || motion.matches) return;
-    if(v.readyState < 2 || v.currentTime <= 0 || v.paused) return;
-    hideAllVideos(v);
-    v.classList.add('is-on');
-  }
-  function whenFramed(v, t){
-    if(v.requestVideoFrameCallback){
-      v.requestVideoFrameCallback(function(){ reveal(v, t); });
-    }else{
-      requestAnimationFrame(function(){ requestAnimationFrame(function(){ reveal(v, t); }); });
-    }
-  }
-  function playLive(i, restart){
-    var t = ++videoToken;
-    if(motion.matches || !active()){ hideAllVideos(); return; }
-    var v = V[i];
-    var url = loopSrc(i);
-    if(v.getAttribute('src') !== url){
-      v.classList.remove('is-on');
-      v.preload = 'auto';
-      v.src = url;
-    }
-    v.muted = true;
-    v.loop = true;
-    if(restart){ try{ v.currentTime = 0; }catch(e){} }
-    // Пока новый ролик не показал кадр, на экране остаётся прежний слой (кадр или прошлое видео).
-    var started = function(){
-      if(t !== videoToken) return;
-      if(!active()){ v.pause(); return; }
-      whenFramed(v, t);
-    };
-    var onPlaying = function(){ v.removeEventListener('playing', onPlaying); started(); };
-    v.addEventListener('playing', onPlaying);
-    var p;
-    try{ p = v.play(); }catch(e){ return; }
-    if(p && p.then) p.then(function(){ /* показ через playing + кадр */ }).catch(function(){ v.removeEventListener('playing', onPlaying); });
-    // Подгружаем остальные ролики этого режима заранее.
-    setTimeout(function(){
-      if(t !== videoToken) return;
-      V.forEach(function(o,j){
-        if(j === i) return;
-        var u = loopSrc(j);
-        if(o.getAttribute('src') !== u){ o.preload = 'auto'; o.src = u; }
-      });
-    }, 900);
-  }
-  V.forEach(function(v){
-    v.addEventListener('error', function(){ v.classList.remove('is-on'); });
-  });
-
-  function setSlideSrc(i){
+  function paint(i){
+    var t = ++paintToken;
     var url = src(i);
-    if(phone()){
-      slide.removeAttribute('src');
-      slide.srcset = url;
-    }else{
-      slide.removeAttribute('srcset');
-      slide.src = url;
-    }
+    return loadImage(i).then(function(){
+      if(t !== paintToken) return false;
+      showStill(url);
+      st.alt = alts[i];
+      return st.decode().catch(function(){}).then(function(){ requestDetail(); return t === paintToken; });
+    });
   }
 
-  function go(i, instant){
-    i = Math.max(0, Math.min(3, i|0));
-    var t = ++token;
-    mark(i);
-    if(i === cur && !slide.classList.contains('is-on')) return;
-    cur = i;
-    videoToken++; // останавливаем показ незавершённого ролика
-    if(instant || motion.matches){
-      resetSlide();
-      hideAllVideos();
-      load(i).then(function(){ if(t === token){ showBase(i); playLive(i, true); } });
-      return;
-    }
-    clearTimeout(fadeTimer);
-    load(i).then(function(){
-      if(t !== token) return;
-      // Новый кадр кладём верхним слоем и плавно проявляем за 550 мс.
-      slide.style.transition = 'none';
-      slide.classList.remove('is-on');
-      setSlideSrc(i);
-      var dec = slide.decode ? slide.decode().catch(function(){}) : Promise.resolve();
-      dec.then(function(){
-        if(t !== token) return;
-        void slide.offsetWidth;
-        slide.style.transition = '';
+  function mark(){
+    B.forEach(function(b,i){ b.setAttribute('aria-pressed',String(i === want)); });
+    S.setAttribute('data-hero',keys[want]);
+  }
+
+  function hideVideos(){
+    V.forEach(function(v){ v.classList.remove('is-on'); });
+  }
+
+  function stillReady(){
+    if(phone()) return pic && pic.getAttribute('srcset') === src(cur);
+    return st.getAttribute('src') === src(cur);
+  }
+
+  // Слайды меняются только прокруткой или нажатием кнопки.
+  function schedule(){
+    clear();
+  }
+
+  function clearBack(){
+    if(!backRun) return;
+    var b = backRun;
+    backRun = null;
+    slide.classList.remove('is-on');
+    if(b.anim) b.anim.cancel();
+    slide.style.zIndex = '';
+  }
+
+  // Для обратного шага нет отдельного оригинального ролика.
+  // Плавно показываем предыдущую исходную сцену, не прокручивая весь круг.
+  function backTo(target){
+    var b = {to:target, anim:null};
+    backRun = b;
+    loadImage(target).then(function(){
+      if(backRun !== b) return;
+      slide.src = src(target);
+      return slide.decode().catch(function(){}).then(function(){
+        if(backRun !== b) return;
+        if(motion.matches || !slide.animate){
+          clearBack();
+          jump(want);
+          return;
+        }
+        slide.style.zIndex = '4';
         slide.classList.add('is-on');
-        fadeTimer = setTimeout(function(){
-          if(t !== token) return;
-          showBase(i);
-          var done = function(){
-            if(t !== token) return;
-            // Под новым кадром уже лежит его неподвижное изображение: прошлые видео прячем без мигания.
-            hideAllVideos();
-            slide.style.transition = 'none';
-            slide.classList.remove('is-on');
-            requestAnimationFrame(function(){ if(t === token) slide.style.transition = ''; });
-            playLive(i, true);
-          };
-          if(st.decode){ st.decode().catch(function(){}).then(function(){ requestAnimationFrame(done); }); }
-          else requestAnimationFrame(done);
-        }, 570);
+        b.anim = slide.animate([{opacity:0},{opacity:1}], {duration:420, easing:'ease-in-out', fill:'forwards'});
+        function complete(){
+          if(backRun !== b) return;
+          paint(target).then(function(ok){
+            if(backRun !== b) return;
+            cur = target;
+            var done = false;
+            function finish(){
+              if(done || backRun !== b) return;
+              done = true;
+              hideVideos();
+              clearBack();
+              requestDetail();
+              if(active()) step();
+            }
+            requestAnimationFrame(function(){
+              requestAnimationFrame(function(){
+                requestAnimationFrame(finish);
+              });
+            });
+            setTimeout(finish,250);
+          });
+        }
+        b.anim.onfinish = complete;
       });
     });
-    for(var q=0;q<4;q++) load(q);
+  }
+
+  function jump(i){
+    clearBack();
+    if(phone()){ mobileJump(i); return; }
+    clear();
+    var old = run;
+    run = null;
+    if(old) old.v.pause();
+    cur = want = i;
+    mark();
+    if(near || active()){
+      paint(i).then(function(ok){
+        if(ok && !run) hideVideos();
+      });
+    }
+    schedule();
+  }
+
+  function rate(r){
+    r.v.defaultPlaybackRate = r.n === want ? 1.15 : 3;
+    r.v.playbackRate = r.v.defaultPlaybackRate;
+  }
+
+  function play(r){
+    if(run !== r || r.finishing || !active()) return;
+    var v = r.v;
+    if(!v.getAttribute('src')){
+      v.preload = 'auto';
+      v.src = v.getAttribute('data-src');
+    }
+    v.muted = true;
+    rate(r);
+    var attempt = ++r.attempt;
+    var p;
+    try { p = v.play(); }
+    catch(e){ fail(r); return; }
+    if(p && p.catch){
+      p.catch(function(e){
+        if(run !== r || attempt !== r.attempt) return;
+        if(!active()) return;
+        if(e && e.name === 'AbortError') return;
+        fail(r);
+      });
+    }
+  }
+
+  function fail(r){
+    if(run !== r) return;
+    jump(want);
+  }
+
+  function step(){
+    clear();
+    if(run || backRun) return;
+    if(cur === want){ schedule(); return; }
+    if(motion.matches){ jump(want); return; }
+    if(!active()) return;
+
+    // С завода на мастера идёт оригинальный переход t4.
+    if(want < cur && !(cur === 3 && want === 0)){
+      backTo(want);
+      return;
+    }
+
+    var i = cur, n = (cur+1)%4, v = V[i];
+    var r = {i:i,n:n,v:v,attempt:0,finishing:false,started:false};
+    run = r;
+    loadImage(n);
+    play(r);
+  }
+
+  V.forEach(function(v,i){
+    v.addEventListener('loadedmetadata',function(){
+      if(run && run.v === v) rate(run);
+    });
+    v.addEventListener('timeupdate',function(){
+      if(run && run.v === v && !run.finishing && run.started && v.currentTime > 0){
+        hideVideos();
+        v.classList.add('is-on');
+        requestDetail();
+      }
+    });
+    v.addEventListener('playing',function(){
+      if(!run || run.v !== v) return;
+      var r = run;
+      r.started = true;
+      if(!active()){ v.pause(); return; }
+      if(v.requestVideoFrameCallback){
+        v.requestVideoFrameCallback(function(){
+          if(run === r && !r.finishing && v.currentTime > 0){
+            hideVideos();
+            v.classList.add('is-on');
+            requestDetail();
+          }
+        });
+      }
+    });
+    v.addEventListener('ended',function(){
+      var r = run;
+      if(!r || r.v !== v || r.finishing) return;
+      r.finishing = true;
+      paint(r.n).then(function(ok){
+        if(!ok || run !== r) return;
+        var done=false;
+        // Удерживаем последний кадр, пока браузер не отрисовал неподвижное изображение.
+        function finish(){
+          if(done) return;
+          done=true;
+          if(run !== r) return;
+          cur = r.n;
+          v.classList.remove('is-on');
+          v.currentTime = 0;
+          run = null;
+          step();
+        }
+        requestAnimationFrame(function(){
+          requestAnimationFrame(function(){
+            requestAnimationFrame(finish);
+          });
+        });
+        setTimeout(finish,250);
+      });
+    });
+    v.addEventListener('error',function(){
+      if(run && run.v === v) fail(run);
+    });
+  });
+
+
+  function loopSrc(i){ return V[i].getAttribute('data-m-src'); }
+
+  function stopLoops(){
+    V.forEach(function(v){
+      if(!v.paused) v.pause();
+      v.classList.remove('is-on');
+    });
+  }
+
+  function playLoop(i){
+    if(!phone() || motion.matches || !active()) return;
+    var v = V[i];
+    V.forEach(function(o,k){ if(k !== i && !o.paused) o.pause(); if(k !== i) o.classList.remove('is-on'); });
+    v.loop = true;
+    v.muted = true;
+    v.playsInline = true;
+    if(v.getAttribute('src') !== loopSrc(i)){
+      v.preload = 'auto';
+      v.src = loopSrc(i);
+    }
+    var show = function(){
+      if(!phone() || cur !== i || slideRun) return;
+      v.classList.add('is-on');
+    };
+    if(v.readyState >= 2) show();
+    else v.addEventListener('loadeddata', show, {once:true});
+    var p = v.play();
+    if(p && p.catch) p.catch(function(){});
+  }
+
+  function clearSlide(){
+    if(!slideRun) return;
+    if(slideRun.anim) slideRun.anim.cancel();
+    slideRun = null;
+    if(slide){
+      slide.classList.remove('is-on');
+      slide.style.transform = '';
+    }
+    S.classList.remove('is-sliding');
+  }
+
+  function mobileJump(i){
+    clear();
+    clearSlide();
+    var old = run;
+    run = null;
+    if(old && old.v) old.v.pause();
+    cur = want = i;
+    mark();
+    stopLoops();
+    if(near || active()){
+      paint(i).then(function(ok){
+        if(ok && !slideRun) playLoop(i);
+      });
+    }
+    schedule();
+  }
+
+  function mobileStep(){
+    clear();
+    if(slideRun) return;
+    if(cur === want){ schedule(); if(!motion.matches) playLoop(cur); return; }
+    if(motion.matches || !slide || !slide.animate){ mobileJump(want); return; }
+    if(!active()) return;
+    var from = cur;
+    var to = (cur + 1) % 4;
+    var dir = 1;
+    // Если выбрали продавца назад по кругу короче, едем влево.
+    var fwd = (want - cur + 4) % 4;
+    var back = (cur - want + 4) % 4;
+    if(back < fwd){ to = (cur + 3) % 4; dir = -1; }
+    var r = {from:from, to:to, dir:dir, anim:null};
+    slideRun = r;
+    loadImage(to).then(function(im){
+      if(slideRun !== r) return;
+      slide.src = src(to);
+      return slide.decode().catch(function(){}).then(function(){
+        if(slideRun !== r) return;
+        slide.classList.add('is-on');
+        slide.style.transform = 'translateX(' + (dir * 100) + '%)';
+        var anim = slide.animate(
+          [{transform:'translateX(' + (dir * 100) + '%)'}, {transform:'translateX(0%)'}],
+          {duration:620, easing:'cubic-bezier(.22,.7,.2,1)', fill:'forwards'}
+        );
+        r.anim = anim;
+        // Уходящая сцена едет в противоположную сторону вместе с кадром.
+        var movers = [st, V[from]].filter(Boolean);
+        movers.forEach(function(el){
+          el.animate(
+            [{transform:'translateX(0%)'}, {transform:'translateX(' + (-dir * 100) + '%)'}],
+            {duration:620, easing:'cubic-bezier(.22,.7,.2,1)', fill:'forwards'}
+          );
+        });
+        anim.onfinish = function(){
+          if(slideRun !== r) return;
+          paint(to).then(function(ok){
+            if(slideRun !== r) return;
+            cur = to;
+            movers.forEach(function(el){
+              el.getAnimations().forEach(function(a){ a.cancel(); });
+              el.style.transform = '';
+            });
+            slide.classList.remove('is-on');
+            slide.style.transform = '';
+            slideRun = null;
+            V[from].classList.remove('is-on');
+            if(!V[from].paused) V[from].pause();
+            playLoop(cur);
+            mobileStep();
+          });
+        };
+      });
+    });
+  }
+
+  function go(i){
+    want = i;
+    mark();
+    clear();
+    if(phone()){
+      if(motion.matches || (!active() && !visible)){ mobileJump(i); return; }
+      if(near || visible) loadImage(i);
+      if(!slideRun) mobileStep();
+      return;
+    }
+    if(motion.matches || (!active() && !visible)){
+      jump(i);
+      return;
+    }
+    if(run){
+      rate(run);
+      return;
+    }
+    if(backRun) return;
+    if(!active()) return;
+    if(near || visible) loadImage(i);
+    step();
+  }
+
+  function enter(){
+    if(near) return;
+    near = true;
+    paint(cur);
+    for(var k=0;k<4;k++) if(k !== cur) loadImage(k);
+    if(!phone() && !motion.matches){
+      V.forEach(function(v){
+        if(!v.getAttribute('src')){
+          v.preload = 'auto';
+          v.src = v.getAttribute('data-src');
+        }
+      });
+    }
+    if(getComputedStyle(detail).display !== 'none') loadBeam();
+  }
+
+  function refresh(){
+    if(phone()){
+      if(active()){
+        enter();
+        if(slideRun) return;
+        if(cur !== want) mobileStep();
+        else {
+          if(!stillReady()) paint(cur).then(function(ok){ if(ok) playLoop(cur); });
+          else playLoop(cur);
+          schedule();
+        }
+      }else{
+        clear();
+        stopLoops();
+      }
+      return;
+    }
+    if(active()){
+      enter();
+      requestDetail();
+      if(backRun) return;
+      if(run){
+        if(!run.finishing && run.v.paused) play(run);
+      }else if(cur !== want){
+        step();
+      }else{
+        if(st.getAttribute('src') !== src(cur)) paint(cur);
+        schedule();
+      }
+    }else{
+      clear();
+      V.forEach(function(v){ if(!v.paused) v.pause(); });
+      if(run) run.attempt++;
+    }
+  }
+
+  var detail = S.querySelector('.av-sellers__detail');
+  var detailCtx = detail.getContext('2d');
+  var detailFrame = 0;
+  var centers = [.55,.535,.48,.55];
+
+  function drawDetail(){
+    detailFrame = 0;
+    if(getComputedStyle(detail).display === 'none') return;
+    var w=detail.clientWidth,h=detail.clientHeight;
+    if(!w || !h) return;
+    var m=st;
+    for(var i=0;i<V.length;i++){
+      if(V[i].classList.contains('is-on') && V[i].readyState>=2){m=V[i];break;}
+    }
+    var video=m.tagName==='VIDEO';
+    var mw=video?m.videoWidth:m.naturalWidth;
+    var mh=video?m.videoHeight:m.naturalHeight;
+    if(mw && mh){
+      var dpr=Math.min(window.devicePixelRatio||1,2);
+      var cw=Math.round(w*dpr),ch=Math.round(h*dpr);
+      if(detail.width!==cw)detail.width=cw;
+      if(detail.height!==ch)detail.height=ch;
+      var center=centers[cur];
+      if(video && run){
+        var progress=Math.max(0,Math.min(1,(m.currentTime-.7)/2));
+        progress=progress*progress*(3-2*progress);
+        center=centers[run.i]+(centers[run.n]-centers[run.i])*progress;
+      }
+      var sh=mh*.58;
+      var sw=sh*w/h;
+      if(sw>mw){sw=mw;sh=sw*h/w;}
+      // На узком экране показываем голову и товар целиком.
+      var x=Math.max(0,Math.min(mw-sw,center*mw-sw/2));
+      var y=mh*.255+(mh*.58-sh)/2;
+      detailCtx.drawImage(m,x,y,sw,sh,0,0,cw,ch);
+    }
+    if(run && active())requestDetail();
+  }
+  function requestDetail(){
+    if(!detailFrame)detailFrame=requestAnimationFrame(drawDetail);
+  }
+
+  function loadBeam(){
+    if(!beam.style.backgroundImage) beam.style.backgroundImage="url('assets/avito-v5/beam.webp')";
+  }
+
+  function placeBeam(){
+    if(phone()){
+      if(beam.parentNode !== S) S.appendChild(beam);
+    }else if(beam.parentNode !== scene){
+      scene.appendChild(beam);
+    }
+  }
+
+  function fit(){
+    placeBeam();
+    if(near && getComputedStyle(detail).display !== 'none') loadBeam();
+    requestDetail();
+    var stacked = getComputedStyle(S).display === 'flex';
+    if(stacked){
+      beam.style.height = '';
+      beam.style.bottom = '';
+      return;
+    }
+    var r = (phone() ? S : scene).getBoundingClientRect();
+    var h = Math.max(r.width/16,r.height/9)*9;
+    var off = (h-r.height)*.5;
+    var top = h*.829-off;
+    var bot = h*.982-off;
+    beam.style.height = Math.min(bot,r.height)-top+'px';
+    beam.style.bottom = Math.max(0,r.height-bot)+'px';
   }
 
   B.forEach(function(b,i){
-    b.addEventListener('click', function(){
+    b.addEventListener('click',function(){
+      touched = true;
+      enter();
       go(i);
       document.dispatchEvent(new CustomEvent('avito:seller-select',{detail:{hero:keys[i]}}));
     });
   });
 
-  if(next){
-    next.addEventListener('click', function(e){
-      if(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      var href = next.getAttribute('href') || '';
-      if(href.charAt(0) !== '#') return;
-      var target = document.getElementById(href.slice(1));
-      if(!target) return;
-      e.preventDefault();
-      var hdr = document.getElementById('hdr');
-      var top = target.getBoundingClientRect().top + window.scrollY - (hdr ? hdr.getBoundingClientRect().height : 0);
-      window.scrollTo({top:Math.max(0,top), behavior: motion.matches ? 'instant' : 'smooth'});
-      if(history.replaceState) history.replaceState(null,'',href);
-    });
+  // Фокус с клавиатуры останавливает автоматическую смену, чтобы выбранный пункт не уезжал.
+  S.addEventListener('focusin',function(e){
+    if(e.target.matches && e.target.matches(':focus-visible')){
+      touched = true;
+      clear();
+    }
+  });
+
+  document.addEventListener('avito:hero-change',function(e){
+    var i = e.detail ? keys.indexOf(e.detail.hero) : -1;
+    if(i < 0) return;
+    touched = true;
+    clear();
+    if(i === want) return;
+    go(i);
+  });
+
+  next.addEventListener('click',function(e){
+    if(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var href = next.getAttribute('href') || '';
+    if(href.charAt(0) !== '#') return;
+    var target = document.getElementById(href.slice(1));
+    if(!target) return;
+    e.preventDefault();
+    if(!touched && want !== 0){
+      document.dispatchEvent(new CustomEvent('avito:seller-select',{detail:{hero:keys[want]}}));
+    }
+    touched = true;
+    clear();
+    schedule();
+    var hdr = document.getElementById('hdr');
+    var top = target.getBoundingClientRect().top + window.scrollY - (hdr ? hdr.getBoundingClientRect().height : 0);
+    window.scrollTo({top:Math.max(0,top),behavior:motion.matches ? 'instant' : 'smooth'});
+    if(history.replaceState) history.replaceState(null,'',href);
+  });
+
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(entries){
+      if(entries.some(function(e){return e.isIntersecting && e.intersectionRect.height > 0;})) enter();
+    },{rootMargin:'0px',threshold:[0,0.01]}).observe(S);
+
+    new IntersectionObserver(function(entries){
+      var e = entries[entries.length-1];
+      var enough = e.isIntersecting && (e.intersectionRatio >= .35 || e.intersectionRect.height >= window.innerHeight*.5);
+      if(enough !== visible){
+        visible = enough;
+        refresh();
+      }
+    },{threshold:[0,.1,.2,.35,.5,.6,.75,1]}).observe(S);
+  }else{
+    var check = function(){
+      var r=S.getBoundingClientRect();
+      var enough=r.bottom>0 && r.top<innerHeight;
+      if(enough) enter();
+      if(enough!==visible){visible=enough;refresh();}
+    };
+    addEventListener('scroll',check,{passive:true});
+    check();
   }
 
-  // Телефон: горизонтальный свайп меняет слайд, вертикальный скролл пальцем не трогаем.
-  var tx = 0, ty = 0, tracking = false;
-  S.addEventListener('touchstart', function(e){
-    if(!phone() || e.touches.length !== 1) { tracking = false; return; }
-    tx = e.touches[0].clientX; ty = e.touches[0].clientY; tracking = true;
-  }, {passive:true});
-  S.addEventListener('touchend', function(e){
-    if(!tracking) return;
-    tracking = false;
-    var c = e.changedTouches[0];
-    var dx = c.clientX - tx, dy = c.clientY - ty;
-    if(Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
-    if(e.target.closest && e.target.closest('a')) return;
-    go(dx < 0 ? Math.min(3, cur + 1) : Math.max(0, cur - 1));
-  }, {passive:true});
+  document.addEventListener('visibilitychange',refresh);
+  function motionChanged(){
+    clear();
+    if(motion.matches) jump(want);
+    else refresh();
+  }
+  if(motion.addEventListener) motion.addEventListener('change',motionChanged);
+  else if(motion.addListener) motion.addListener(motionChanged);
 
   function syncMode(){
-    token++;
-    videoToken++;
-    resetSlide();
-    hideAllVideos();
-    V.forEach(function(v){ v.removeAttribute('src'); v.load(); });
-    showBase(cur);
-    playLive(cur, true);
+    var nextPhone = phoneQ.matches;
+    if(nextPhone === phoneMode) return;
+    if(backRun) clearBack();
+    phoneMode = nextPhone;
+    clearSlide();
+    stopLoops();
+    V.forEach(function(v){
+      v.removeAttribute('src');
+      v.load();
+      v.loop = false;
+      v.classList.remove('is-on');
+    });
+    if(phone()){
+      if(st.getAttribute('src')) st.removeAttribute('src');
+    }else if(pic && pic.getAttribute('srcset')){
+      pic.removeAttribute('srcset');
+    }
+    cache = {};
+    if(near || visible) paint(cur).then(function(){ if(phone()) playLoop(cur); });
+    fit();
   }
   if(phoneQ.addEventListener) phoneQ.addEventListener('change', syncMode);
   else if(phoneQ.addListener) phoneQ.addListener(syncMode);
 
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        var was = visible;
-        visible = en.isIntersecting && en.intersectionRatio > 0.35;
-        if(visible && !was){
-          playLive(cur, restartOnShow);
-          restartOnShow = false;
-        }else if(!visible && was){
-          videoToken++;
-          V.forEach(function(v){ if(!v.paused) v.pause(); });
-        }
-      });
-    }, {threshold:[0, 0.35, 0.6]}).observe(S);
-  }else{
-    visible = true;
-    playLive(cur, true);
-  }
-  document.addEventListener('visibilitychange', function(){
-    if(document.hidden){ V.forEach(function(v){ if(!v.paused) v.pause(); }); }
-    else if(visible){ playLive(cur, false); }
-  });
-
-  showBase(cur);
-  mark(cur);
-  setTimeout(function(){ for(var q=1;q<4;q++) load(q); }, 1200);
-
   window.KliqSellers = {
-    get index(){ return cur; },
-    go: function(i){ go(i); },
-    count: 4,
-    videos: V
+    get index(){ return want; },
+    go: function(i, entering){
+      touched = true;
+      clear();
+      if(i === want && !entering) return;
+      if(entering){
+        // При входе в блок с другой секции показываем нужного продавца сразу.
+        enter();
+        if(phone()) mobileJump(i);
+        else {
+          jump(i);
+        }
+        return;
+      }
+      enter();
+      if(i !== want || i !== cur) go(i);
+    },
+    count:4,
+    videos:V,
+    get state(){ return {cur:cur,want:want,playing:!!run,back:!!backRun}; }
   };
+
+  fit();
+  if('ResizeObserver' in window){
+    new ResizeObserver(fit).observe(scene);
+  }
+  if('ResizeObserver' in window) new ResizeObserver(fit).observe(S);
+  addEventListener('resize',fit);
 })();
+
 </script>
 <script>window.KLIQ_BLOCK_SCROLL={mode:'sections',sections:['hero','choose-hero','before-after','live-chat','constructor','pricing','approach','lead','footer']};</script>
 <script>
@@ -4475,7 +4942,7 @@ html, body {overflow-x: clip !important;}
     if(t.seller >= 0){
       // Входим в блок продавцов: сверху — «Мастер», снизу — «Завод».
       var want = dir > 0 ? 0 : window.KliqSellers.count - 1;
-      if(window.KliqSellers.index !== want) window.KliqSellers.go(want);
+      if(window.KliqSellers.index !== want || window.KliqSellers.state && (window.KliqSellers.state.playing || window.KliqSellers.state.back)) window.KliqSellers.go(want, true);
       animateTo(t.top);
       return true;
     }

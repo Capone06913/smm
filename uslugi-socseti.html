@@ -8673,6 +8673,214 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
  html body header#hdr#hdr .hdr-in > .nav{grid-area:nav;justify-content:space-between;gap:12px!important}
 }
 </style>
+<style>
+/* === HERO V6 · FULL-SCREEN EXPLOSIVE POSTER + BUILDUP + SCROLL SUCTION === */
+.kv6{
+  position:relative;
+  background-color:#FAF6EE;
+  background-image:
+    linear-gradient(to right, rgba(18,17,16,.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18,17,16,.045) 1px, transparent 1px),
+    radial-gradient(circle at 56% 50%, rgba(255,77,0,.11) 0%, rgba(0,71,255,.06) 36%, rgba(250,246,238,0) 70%);
+  background-size:64px 64px, 64px 64px, 100% 100%;
+  overflow:hidden;
+  isolation:isolate;
+}
+@media (min-width:961px){
+  .kv6{height:calc(100svh - var(--hdr-h, 76px));min-height:600px;}
+}
+.kv6.is-boom{
+  animation:kv6StageShake .38s cubic-bezier(.16,1,.3,1);
+}
+@keyframes kv6StageShake{
+  0%{transform:translate3d(0,0,0)}
+  16%{transform:translate3d(-9px,6px,0)}
+  34%{transform:translate3d(8px,-6px,0)}
+  54%{transform:translate3d(-5px,4px,0)}
+  76%{transform:translate3d(3px,-2px,0)}
+  100%{transform:translate3d(0,0,0)}
+}
+/* Powerful impact strobe flash overlay */
+.kv6-flash{
+  position:absolute;
+  inset:0;
+  z-index:9;
+  pointer-events:none;
+  opacity:0;
+  background:radial-gradient(circle at 60% 50%, rgba(255,255,255,.98) 0%, rgba(255,140,60,.68) 38%, rgba(255,77,0,.22) 72%, rgba(255,255,255,0) 100%);
+  will-change:opacity;
+}
+/* Graphic explosive burst rays behind typography */
+.kv6-rays{
+  position:absolute;
+  inset:-10%;
+  z-index:1;
+  pointer-events:none;
+  opacity:.85;
+  transform-origin:58% 50%;
+  transition:transform .42s cubic-bezier(.16,1,.3,1), opacity .42s ease;
+}
+.kv6.is-boom .kv6-rays{
+  transform:scale(1.12) rotate(2.5deg);
+  opacity:1;
+}
+.kv6-layer{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+.kv6-back{z-index:2;}
+.kv6-front{z-index:6;}
+
+/* Near-lens depth-of-field ceramic accents */
+.kv6-dof{
+  position:absolute;
+  z-index:7;
+  pointer-events:none;
+  border-radius:28px;
+  box-shadow:0 30px 60px rgba(18,17,16,.24);
+  filter:blur(2.4px);
+  transition:transform .55s cubic-bezier(.16,1,.3,1), opacity .45s ease;
+  opacity:0;
+}
+.kv6.is-live .kv6-dof{opacity:.92;}
+.kv6-dof-tl{
+  width:108px;height:108px;
+  top:-26px;right:26px;
+  background:#2AABEE;
+  transform:rotate(-18deg) scale(.4);
+}
+.kv6.is-live .kv6-dof-tl{transform:rotate(-14deg) scale(1);}
+.kv6-dof-br{
+  width:116px;height:116px;
+  bottom:-28px;right:24px;
+  background:#FF4D00;
+  display:flex;align-items:center;justify-content:center;
+  font:900 50px/1 'Montserrat',sans-serif;color:#fff;
+  transform:rotate(16deg) scale(.4);
+}
+.kv6.is-live .kv6-dof-br{transform:rotate(12deg) scale(1);}
+.kv6-dof img{width:100%;height:100%;border-radius:28px;display:block;object-fit:cover;}
+
+/* FULL-SCREEN GIANT 3-COLOR TILTED POSTER TYPOGRAPHY */
+.kv6-poster{
+  position:relative;
+  z-index:4;
+  height:100%;
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:clamp(16px, 2.5vh, 36px) clamp(16px, 3vw, 48px);
+  pointer-events:none;
+  will-change:transform,opacity;
+}
+.kv6-title{
+  margin:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  transform:rotate(-4deg) translateX(-10%);
+  transform-origin:center center;
+  transition:transform .26s cubic-bezier(.16,1,.3,1);
+}
+.kv6.is-boom .kv6-title{
+  animation:kv6Shake .48s cubic-bezier(.16,1,.3,1);
+}
+@keyframes kv6Shake{
+  0%{transform:rotate(-4deg) translateX(-10%) scale(1)}
+  16%{transform:rotate(-5.5deg) translateX(-10%) scale(1.065)}
+  38%{transform:rotate(-2.9deg) translateX(-10%) scale(.98)}
+  64%{transform:rotate(-4.5deg) translateX(-10%) scale(1.018)}
+  100%{transform:rotate(-4deg) translateX(-10%) scale(1)}
+}
+.kv6-line{
+  display:inline-block;
+  font-family:'Montserrat',sans-serif;
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:-.045em;
+  line-height:.88;
+  will-change:transform,opacity;
+}
+.kv6-l1{
+  position:relative;
+  color:#121110;
+  font-size:clamp(46px, 6.2vw, 114px);
+  padding:.08em .18em .06em;
+  border:3px solid #0047FF;
+  background:rgba(250,246,238,.78);
+  box-shadow:0 16px 38px rgba(0,71,255,.10);
+  animation:kv6Slam1 .46s cubic-bezier(.22,1.28,.36,1) both;
+}
+.kv6-l1 i{
+  position:absolute;
+  width:12px;height:12px;
+  background:#FFFFFF;
+  border:3px solid #0047FF;
+  display:block;
+}
+.kv6-l1 i:nth-child(1){top:-7px;left:-7px;}
+.kv6-l1 i:nth-child(2){top:-7px;right:-7px;}
+.kv6-l1 i:nth-child(3){bottom:-7px;left:-7px;}
+.kv6-l1 i:nth-child(4){bottom:-7px;right:-7px;}
+
+.kv6-l2{
+  color:#FFFFFF;
+  background:#FF4D00;
+  font-size:clamp(50px, 6.8vw, 124px);
+  padding:.06em .24em .05em;
+  margin-top:.06em;
+  transform:rotate(-2.2deg);
+  box-shadow:0 22px 46px rgba(255,77,0,.34), 0 4px 0 #C83800;
+  animation:kv6Slam2 .48s .10s cubic-bezier(.22,1.28,.36,1) both;
+}
+.kv6-l3{
+  color:#0047FF;
+  font-size:clamp(56px, 7.8vw, 140px);
+  margin-top:.04em;
+  text-shadow:0 18px 40px rgba(0,71,255,.18);
+  animation:kv6Slam3 .50s .18s cubic-bezier(.22,1.28,.36,1) both;
+}
+@keyframes kv6Slam1{
+  0%{opacity:0;transform:translateY(-70px) scale(1.22)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes kv6Slam2{
+  0%{opacity:0;transform:translateX(-90px) rotate(-8deg) scale(1.18)}
+  100%{opacity:1;transform:translateX(0) rotate(-2.2deg) scale(1)}
+}
+@keyframes kv6Slam3{
+  0%{opacity:0;transform:translateY(80px) scale(1.24)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+
+@media (max-width:960px){
+  .kv6{
+    height:calc(100svh - var(--hdr-h, 64px));
+    min-height:680px;
+  }
+  .kv6-dof{display:none;}
+  .kv6-poster{align-items:flex-start;padding-top:26px;}
+  .kv6-title{transform:rotate(-4deg) translateX(0);}
+  .kv6-l1{font-size:clamp(42px, 12.2vw, 60px);border-width:2px;}
+  .kv6-l1 i{width:9px;height:9px;border-width:2px;}
+  .kv6-l1 i:nth-child(1){top:-5px;left:-5px;}
+  .kv6-l1 i:nth-child(2){top:-5px;right:-5px;}
+  .kv6-l1 i:nth-child(3){bottom:-5px;left:-5px;}
+  .kv6-l1 i:nth-child(4){bottom:-5px;right:-5px;}
+  .kv6-l2{font-size:clamp(46px, 13.4vw, 66px);}
+  .kv6-l3{font-size:clamp(54px, 15.8vw, 76px);}
+}
+@media (prefers-reduced-motion: reduce){
+  .kv6.is-boom,.kv6-l1,.kv6-l2,.kv6-l3,.kv6.is-boom .kv6-title{animation:none!important}
+  .kv6-flash{display:none!important}
+  .kv6-dof{opacity:.92!important;transition:none!important}
+  .kv6-dof-tl{transform:rotate(-14deg) scale(1)!important}
+  .kv6-dof-br{transform:rotate(12deg) scale(1)!important}
+}
+</style>
 </head>
 <body>
 <header class="hdr" id="hdr">
@@ -8710,6 +8918,62 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
 </header>
 
 <main>
+
+<section class="kv6" id="socseti-intro" aria-label="Взрываем вашу ленту: соцсети под ключ KLIQ">
+  <svg class="kv6-rays" viewBox="0 0 1920 960" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g opacity="0.92">
+      <polygon points="1090,480 1920,40 1920,165" fill="#FF4D00" opacity="0.16"/>
+      <polygon points="1090,480 1920,390 1920,515" fill="#0047FF" opacity="0.14"/>
+      <polygon points="1090,480 1920,760 1760,960" fill="#FF4D00" opacity="0.15"/>
+      <polygon points="1090,480 180,0 440,0" fill="#0047FF" opacity="0.12"/>
+      <polygon points="1090,480 0,290 0,430" fill="#FF4D00" opacity="0.13"/>
+      <polygon points="1090,480 0,770 190,960" fill="#0047FF" opacity="0.13"/>
+      <circle cx="1090" cy="480" r="260" stroke="#FF4D00" stroke-width="2" stroke-dasharray="10 14" opacity="0.28"/>
+      <circle cx="1090" cy="480" r="420" stroke="#0047FF" stroke-width="1.5" stroke-dasharray="6 18" opacity="0.24"/>
+    </g>
+  </svg>
+  <div class="kv6-layer kv6-back" id="kv6Back" aria-hidden="true"></div>
+  <div class="kv6-poster" id="kv6Poster">
+    <h1 class="kv6-title">
+      <span class="kv6-line kv6-l1"><i></i><i></i><i></i><i></i>ВЗРЫВАЕМ</span>
+      <span class="kv6-line kv6-l2">ВАШУ</span>
+      <span class="kv6-line kv6-l3">ЛЕНТУ</span>
+    </h1>
+  </div>
+  <div class="kv6-layer kv6-front" id="kv6Front" aria-hidden="true"></div>
+  <div class="kv6-dof kv6-dof-tl" id="kv6DofTl" aria-hidden="true"><img src="assets/logos/telegram-app.svg" alt=""></div>
+  <div class="kv6-dof kv6-dof-br" id="kv6DofBr" aria-hidden="true">+1</div>
+  <div class="kv6-flash" id="kv6Flash" aria-hidden="true"></div>
+</section>
+<script type="module">
+  import { initHeroV6 } from './assets/socseti-hero-v6/hero-v6-scene.js';
+  const heroEl = document.getElementById('socseti-intro');
+  const backEl = document.getElementById('kv6Back');
+  const frontEl = document.getElementById('kv6Front');
+  const flashEl = document.getElementById('kv6Flash');
+  const posterEl = document.getElementById('kv6Poster');
+  const dofTl = document.getElementById('kv6DofTl');
+  const dofBr = document.getElementById('kv6DofBr');
+  if (backEl && frontEl) {
+    initHeroV6(backEl, frontEl, {
+      onBoomChange(active) {
+        if (heroEl) heroEl.classList.toggle('is-boom', !!active);
+      },
+      onTime(t, flash, buildup, scrollP) {
+        if (heroEl) heroEl.classList.toggle('is-live', t >= 1.18 && scrollP < 0.25);
+        if (flashEl) flashEl.style.opacity = (flash * 0.78).toFixed(3);
+        if (posterEl) {
+          const sp = Math.max(0, Math.min(1, scrollP || 0));
+          posterEl.style.transform = 'translate3d(0,' + (-sp * 72).toFixed(1) + 'px,0) scale(' + (1 - sp * 0.14).toFixed(3) + ')';
+          posterEl.style.opacity = String(Math.max(0, 1 - sp * 1.65).toFixed(3));
+        }
+        if (dofTl) dofTl.style.opacity = (t >= 1.18 ? Math.max(0, 0.92 * (1 - (scrollP || 0) * 3.5)) : 0).toFixed(3);
+        if (dofBr) dofBr.style.opacity = (t >= 1.18 ? Math.max(0, 0.92 * (1 - (scrollP || 0) * 3.5)) : 0).toFixed(3);
+      }
+    });
+  }
+</script>
+
 
 <!-- ======================================================================
      SCREEN 1 · HERO (v13: Architectural Configurator + Swipeable 3D Windows + Rhythm Calendar)

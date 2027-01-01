@@ -10626,13 +10626,8 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
 
           <!-- Circular Photo Hub INSIDE the flywheel -->
           <div class="fw-core" id="kliq-myvy-fwCore">
-            <div class="fw-slide kliq-myvy-on" data-s="0"><img loading="lazy" decoding="async" src="assets/socseti-myvy-wheel/skyline.webp" alt="Оформляем профиль в стиле бренда"/></div>
-            <div class="fw-slide" data-s="1"><img loading="lazy" decoding="async" src="assets/socseti-myvy-wheel/architecture.webp" alt="Составляем план на неделю"/></div>
-            <div class="fw-slide" data-s="2"><img loading="lazy" decoding="async" src="assets/socseti-myvy-wheel/manufacturing.webp" alt="Делаем посты о работе бизнеса"/></div>
-            <div class="fw-slide" data-s="3"><img loading="lazy" decoding="async" src="assets/socseti-myvy-wheel/night-city.webp" alt="Публикуем ваши готовые ролики"/></div>
-            <div class="fw-slide" data-s="4"><img loading="lazy" decoding="async" src="assets/socseti-myvy-wheel/portrait.webp" alt="Выходим каждый день 7/0"/></div>
-            <div class="fw-slide" data-s="5"><img loading="lazy" decoding="async" src="assets/socseti-myvy-wheel/skyline.webp" alt="Отвечаем на комментарии и сообщения"/></div>
-            <div class="fw-slide" data-s="6"><img loading="lazy" decoding="async" src="assets/socseti-myvy-wheel/manufacturing.webp" alt="Следим за конкурентами и правим"/></div>
+            <img class="fw-core-poster" loading="lazy" decoding="async" src="assets/socseti-myvy-wheel/core-poster.webp" alt="Вечерний город и производство"/>
+            <video class="fw-core-video" id="kliq-myvy-coreVideo" muted loop playsinline webkit-playsinline preload="none" poster="assets/socseti-myvy-wheel/core-poster.webp" aria-hidden="true" tabindex="-1"></video>
 
             <div class="fw-core-overlay" id="kliq-myvy-coreOverlay">
               <div class="fw-core-we"><b>МЫ</b><em>7/0</em></div>
@@ -10670,8 +10665,6 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
     return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
   }
 
-  // Build 7 geometric wedges + huge bold rim labels right on the blue flywheel
-  // Stage 0 starts centered at 180 deg (9 o'clock, right at the orange strike pointer!)
   const sectorEls = [];
   const labelEls = [];
   const defs = root.querySelector('.fw-rotor-svg defs');
@@ -10686,7 +10679,6 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
     const [x3, y3] = polar(rInner, endDeg);
     const [x4, y4] = polar(rInner, startDeg);
 
-    // Wedge clickable surface
     const wedge = document.createElementNS(NS, 'path');
     wedge.setAttribute('d',
       'M ' + x1.toFixed(1) + ',' + y1.toFixed(1) +
@@ -10694,7 +10686,7 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
       ' L ' + x3.toFixed(1) + ',' + y3.toFixed(1) +
       ' A ' + rInner + ',' + rInner + ' 0 0,0 ' + x4.toFixed(1) + ',' + y4.toFixed(1) + ' Z'
     );
-    wedge.setAttribute('fill', i === 0 ? 'rgba(255,77,0,0.92)' : 'transparent');
+    wedge.setAttribute('fill', i === 0 ? 'rgba(255,77,0,0.94)' : 'transparent');
     wedge.setAttribute('stroke', 'rgba(255,255,255,0.22)');
     wedge.setAttribute('stroke-width', '2');
     wedge.setAttribute('class', 'fw-seg-hit');
@@ -10702,7 +10694,6 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
     gSectors.appendChild(wedge);
     sectorEls.push(wedge);
 
-    // Arc path for curved rim typography (readable upright at 9 o'clock)
     const arcId = 'kliq-myvy-arcLab' + i;
     const [ax1, ay1] = polar(rText, startDeg + 4);
     const [ax2, ay2] = polar(rText, endDeg - 4);
@@ -10727,41 +10718,48 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
   });
 
   const rotor = blockEl.get('kliq-myvy-fwRotor');
-  const slides = Array.from(root.querySelectorAll('.fw-slide'));
+  const machine = root.querySelector('.fw-machine');
   const ysteps = Array.from(root.querySelectorAll('.fw-ystep'));
-  const coreOverlay = blockEl.get('kliq-myvy-coreOverlay');
-  const coreAction = blockEl.get('kliq-myvy-coreAction');
   const impBolt = blockEl.get('kliq-myvy-impBolt');
   const fwShock = blockEl.get('kliq-myvy-fwShock');
   const fwPointer = blockEl.get('kliq-myvy-fwPointer');
-  const platVk = blockEl.get('kliq-myvy-platVk');
-  const platMax = blockEl.get('kliq-myvy-platMax');
-
-  let current = 0;
-  let totalTurns = 0;
-  let timer = null;
+  const video = blockEl.get('kliq-myvy-coreVideo');
 
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let reduced = motion.matches;
+
+  // Wheel angle. It always rests on a whole turn: ПРОФИЛЬ stands at the orange pointer.
+  let angle = 0;
+  let mode = 'idle'; // idle | approach | settle | rest | drag | fling
+  let raf = 0;
   let visible = false;
+  let passed = false; // block was scrolled past upwards
+  let approachFrom = 0;
+  let tween = null;
   let pending = new Set();
 
   function later(fn, delay) {
-    const id = setTimeout(() => {
-      pending.delete(id);
-      fn();
-    }, delay);
+    const id = setTimeout(() => { pending.delete(id); fn(); }, delay);
     pending.add(id);
   }
 
-  function clearMotion() {
-    pending.forEach(id => clearTimeout(id));
-    pending.clear();
-    impBolt.classList.remove('kliq-myvy-fire');
-    fwShock.classList.remove('kliq-myvy-boom');
-    fwPointer.classList.remove('kliq-myvy-hit');
-    coreAction.textContent = stages[current].title;
-    coreOverlay.classList.remove('kliq-myvy-swap');
+  function base() { return window.innerWidth <= 960 ? 90 : 0; }
+  function mod(a) { return ((a % 360) + 360) % 360; }
+  function atRest(a) { return mod(a) < 0.05 || mod(a) > 359.95; }
+
+  function render() {
+    rotor.style.transform = 'rotate(' + (base() + angle).toFixed(2) + 'deg)';
+  }
+
+  function markRest(on) {
+    root.classList.toggle('kliq-myvy-rest', on);
+    sectorEls[0].setAttribute('fill', on ? 'rgba(255,77,0,0.94)' : 'rgba(255,77,0,0.55)');
+  }
+
+  function stopRaf() {
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+    tween = null;
   }
 
   function fireImpulse() {
@@ -10778,122 +10776,326 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
     }, 300);
   }
 
-  function goTo(nextIdx, stepDelta) {
-    clearMotion();
-    const next = (nextIdx + stages.length) % stages.length;
-    if (stepDelta) {
-      totalTurns += stepDelta;
-    } else {
-      let diff = next - current;
-      if (diff <= 0) diff += stages.length;
-      totalTurns += diff;
-    }
-    current = next;
-    const st = stages[current];
-
-    // Physically spin the giant blue flywheel so active sector locks right at the 9-o'clock orange pointer!
-    const baseOffset = window.innerWidth <= 960 ? 90 : 0;
-    const angle = baseOffset - (totalTurns * stepDeg);
-    rotor.style.transform = 'rotate(' + angle.toFixed(2) + 'deg)';
-
-    sectorEls.forEach((w, i) => {
-      w.setAttribute('fill', i === current ? 'rgba(255,77,0,0.94)' : 'transparent');
-    });
-    labelEls.forEach((l, i) => l.classList.toggle('kliq-myvy-on', i === current));
-    slides.forEach((s, i) => s.classList.toggle('kliq-myvy-on', i === current));
-    ysteps.forEach((b, i) => b.classList.toggle('kliq-myvy-on', i === st.youIdx));
-
-    platVk.classList.toggle('kliq-myvy-ping', st.plat === 'vk');
-    platMax.classList.toggle('kliq-myvy-ping', st.plat === 'max');
-
-    if (!reduced) {
-      coreOverlay.classList.add('kliq-myvy-swap');
-      later(() => {
-        coreAction.textContent = st.title;
-        coreOverlay.classList.remove('kliq-myvy-swap');
-      }, 150);
-    } else {
-      coreAction.textContent = st.title;
-    }
-
+  function land() {
+    angle = Math.round(angle / 360) * 360;
+    mode = 'rest';
+    render();
+    markRest(true);
     fireImpulse();
   }
 
-  function stopAuto() {
-    if (timer !== null) clearInterval(timer);
-    timer = null;
+  // Smooth slowdown with a slight overshoot and pull back, ending exactly on ПРОФИЛЬ.
+  function easeSettle(t) {
+    const c1 = 0.9, c3 = c1 + 1;
+    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+  }
+  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+
+  function animateTo(target, duration, ease, done) {
+    stopRaf();
+    const from = angle;
+    const start = performance.now();
+    tween = { target };
+    const tick = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      angle = from + (target - from) * ease(t);
+      render();
+      if (t < 1) { raf = requestAnimationFrame(tick); return; }
+      raf = 0;
+      tween = null;
+      angle = target;
+      render();
+      if (done) done();
+    };
+    raf = requestAnimationFrame(tick);
   }
 
-  function startAuto() {
-    stopAuto();
-    if (reduced || !visible || document.hidden) return;
-    timer = setInterval(() => {
-      if (visible && !document.hidden && !reduced) goTo(current + 1, 1);
-    }, 1500);
+  // Next whole turn in the direction of travel, at least minExtra degrees ahead.
+  function nextRest(dir, minExtra) {
+    if (dir >= 0) {
+      let t = Math.ceil((angle + minExtra) / 360) * 360;
+      if (t <= angle + 1) t += 360;
+      return t;
+    }
+    let t = Math.floor((angle - minExtra) / 360) * 360;
+    if (t >= angle - 1) t -= 360;
+    return t;
   }
 
-  function enter() {
-    startAuto();
-    if (!reduced) fireImpulse();
+  function settle(dir, minExtra) {
+    if (reduced) { angle = 0; mode = 'rest'; render(); markRest(true); return; }
+    mode = 'settle';
+    markRest(false);
+    const target = nextRest(dir, minExtra);
+    const dist = Math.abs(target - angle);
+    const duration = Math.max(900, Math.min(1900, 700 + dist * 1.1));
+    animateTo(target, duration, easeSettle, land);
   }
 
-  function pause() {
-    stopAuto();
-    clearMotion();
+  // Position of the block relative to the screen.
+  function place() {
+    const r = root.getBoundingClientRect();
+    const hdr = document.getElementById('hdr');
+    const hh = hdr ? hdr.getBoundingClientRect().height : 0;
+    const vh = window.innerHeight;
+    const onScreen = r.bottom > hh + 1 && r.top < vh - 1;
+    const p = Math.max(0, Math.min(1, (vh - r.top) / Math.max(1, vh - hh)));
+    const arrived = p >= 0.985;
+    const below = r.top >= vh - 1;
+    const above = r.bottom <= hh + 1;
+    return { onScreen, p, arrived, below, above };
   }
 
-  gSectors.addEventListener('click', (e) => {
-    const target = e.target.closest('[data-i]');
-    if (!target) return;
-    goTo(Number(target.dataset.i), 0);
-    startAuto();
+  function approachAngle(p) {
+    // About two turns while the block travels onto the screen.
+    return approachFrom - 720 * p;
+  }
+
+  function update() {
+    const s = place();
+    if (s.above) passed = true;
+    if (s.below) passed = false;
+
+    if (!s.onScreen) {
+      if (visible) {
+        visible = false;
+        root.classList.remove('is-visible');
+        pauseVideo();
+      }
+      if (mode !== 'idle' && mode !== 'rest') stopRaf();
+      if (s.below) {
+        // Ready for the next approach from below.
+        mode = 'idle';
+        angle = 0;
+        render();
+        markRest(true);
+      } else {
+        // Scrolled past: the next return spins the wheel again.
+        angle = Math.round(angle / 360) * 360;
+        mode = 'idle';
+        render();
+        markRest(true);
+      }
+      return;
+    }
+
+    if (!visible) {
+      visible = true;
+      root.classList.add('is-visible');
+      playVideo();
+    }
+
+    if (reduced) {
+      if (mode !== 'rest') { stopRaf(); angle = 0; mode = 'rest'; render(); markRest(true); }
+      return;
+    }
+
+    if (mode === 'drag' || mode === 'fling' || mode === 'settle') return;
+
+    if (s.arrived) {
+      if (mode === 'approach') {
+        settle(-1, 50);
+      } else if (mode === 'idle') {
+        // Page opened right on the block: spin like a wheel and stop on ПРОФИЛЬ.
+        mode = 'settle';
+        markRest(false);
+        animateTo(angle - 720, 2300, easeSettle, land);
+      } else if (mode === 'rest' && !atRest(angle)) {
+        settle(-1, 20);
+      }
+      return;
+    }
+
+    if (passed) {
+      // Coming back from below: wait until the block stands on screen, then spin.
+      if (mode === 'rest') { mode = 'idle'; }
+      if (mode !== 'approach') return;
+    }
+
+    // Approaching from above: the wheel turns together with the scroll.
+    if (mode !== 'approach') {
+      approachFrom = Math.round(angle / 360) * 360;
+      mode = 'approach';
+      stopRaf();
+      markRest(false);
+    }
+    angle = approachAngle(s.p);
+    render();
+  }
+
+  let queued = false;
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; update(); });
+  }
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', () => { render(); schedule(); });
+
+  // ---------- Video in the circle ----------
+  let videoLoaded = false;
+  function loadVideo() {
+    if (videoLoaded || !video) return;
+    videoLoaded = true;
+    [['assets/socseti-myvy-wheel/core-loop.webm', 'video/webm'], ['assets/socseti-myvy-wheel/core-loop.mp4', 'video/mp4']].forEach(([src, type]) => {
+      const s = document.createElement('source');
+      s.src = src;
+      s.type = type;
+      video.appendChild(s);
+    });
+    video.load();
+  }
+  function playVideo() {
+    if (!video || reduced || document.hidden) return;
+    loadVideo();
+    const p = video.play();
+    if (p && p.catch) p.catch(() => {});
+  }
+  function pauseVideo() {
+    if (video && !video.paused) video.pause();
+  }
+  if (video) {
+    video.addEventListener('playing', () => root.classList.add('kliq-myvy-video-on'));
+  }
+
+  // ---------- User spins the wheel ----------
+  let drag = null;
+  function pointerAngle(e) {
+    const r = machine.getBoundingClientRect();
+    return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI;
+  }
+
+  function fling(velocity) {
+    // velocity in deg/ms
+    mode = 'fling';
+    markRest(false);
+    let v = Math.max(-2.2, Math.min(2.2, velocity));
+    if (Math.abs(v) < 0.35) v = (v < 0 ? -1 : 1) * 0.9;
+    let last = performance.now();
+    stopRaf();
+    const tick = (now) => {
+      const dt = Math.min(40, now - last);
+      last = now;
+      angle += v * dt;
+      v *= Math.pow(0.965, dt / 16.67);
+      render();
+      if (Math.abs(v) > 0.12) { raf = requestAnimationFrame(tick); return; }
+      raf = 0;
+      settle(v >= 0 ? 1 : -1, 40);
+    };
+    raf = requestAnimationFrame(tick);
+  }
+
+  function launch(dir) {
+    if (reduced) return;
+    if (mode === 'drag') return;
+    stopRaf();
+    fling((dir || -1) * 1.6);
+  }
+
+  machine.addEventListener('pointerdown', (e) => {
+    if (reduced || e.button > 0) return;
+    const a = pointerAngle(e);
+    drag = { id: e.pointerId, startX: e.clientX, startY: e.clientY, lastA: a, moved: false, samples: [{ a: angle, t: performance.now() }], type: e.pointerType };
   });
 
+  machine.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.startX, dy = e.clientY - drag.startY;
+    if (!drag.moved) {
+      if (Math.hypot(dx, dy) < 7) return;
+      // On touch, a vertical swipe scrolls the page.
+      if (drag.type === 'touch' && Math.abs(dy) > Math.abs(dx)) { drag = null; return; }
+      drag.moved = true;
+      stopRaf();
+      mode = 'drag';
+      markRest(false);
+      try { machine.setPointerCapture(e.pointerId); } catch (err) {}
+      machine.classList.add('kliq-myvy-grabbing');
+    }
+    let d = pointerAngle(e) - drag.lastA;
+    if (d > 180) d -= 360;
+    if (d < -180) d += 360;
+    drag.lastA += d;
+    angle += d;
+    render();
+    const now = performance.now();
+    drag.samples.push({ a: angle, t: now });
+    while (drag.samples.length > 2 && now - drag.samples[0].t > 120) drag.samples.shift();
+    if (e.cancelable && drag.type !== 'touch') e.preventDefault();
+  });
+
+  function endDrag(e) {
+    if (!drag || (e.pointerId !== undefined && e.pointerId !== drag.id)) return;
+    const d = drag;
+    drag = null;
+    machine.classList.remove('kliq-myvy-grabbing');
+    if (!d.moved) {
+      if (e.type === 'pointerup') launch(-1);
+      return;
+    }
+    const first = d.samples[0], lastS = d.samples[d.samples.length - 1];
+    const dt = Math.max(1, lastS.t - first.t);
+    let v = (lastS.a - first.a) / dt;
+    if (performance.now() - lastS.t > 90) v = 0;
+    if (Math.abs(v) < 0.05) {
+      settle(v < 0 ? -1 : 1, 0);
+    } else {
+      fling(v);
+    }
+  }
+  machine.addEventListener('pointerup', endDrag);
+  machine.addEventListener('pointercancel', endDrag);
+  machine.addEventListener('lostpointercapture', (e) => { if (drag && drag.moved) endDrag(e); });
+  machine.addEventListener('dragstart', (e) => e.preventDefault());
+
+  // Wheel over the wheel spins it; the page keeps scrolling as usual.
+  let wheelAcc = 0;
+  let wheelTimer = 0;
+  machine.addEventListener('wheel', (e) => {
+    if (reduced || mode === 'drag') return;
+    const dy = e.deltaY;
+    if (!dy) return;
+    wheelAcc += dy;
+    if (wheelTimer) clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(() => { wheelAcc = 0; }, 220);
+    if (Math.abs(wheelAcc) < 40) return;
+    const dir = wheelAcc > 0 ? -1 : 1;
+    wheelAcc = 0;
+    if (mode === 'fling' || mode === 'settle') return;
+    stopRaf();
+    fling(dir * 1.5);
+  }, { passive: true });
+
+  // Left list only highlights the chosen client step.
   ysteps.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const yIdx = Number(btn.dataset.y);
-      const match = stages.findIndex((s) => s.youIdx === yIdx);
-      goTo(match >= 0 ? match : 0, 0);
-      startAuto();
+      ysteps.forEach((b) => b.classList.toggle('kliq-myvy-on', b === btn));
     });
   });
 
-  function align() {
-    const baseOffset = window.innerWidth <= 960 ? 90 : 0;
-    rotor.style.transform = 'rotate(' + (baseOffset - totalTurns * stepDeg).toFixed(2) + 'deg)';
-  }
-  align();
-  window.addEventListener('resize', align);
-
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries) => {
-      const entry = entries[entries.length - 1];
-      const bounds = entry.rootBounds;
-      let nextVisible = entry.isIntersecting && entry.intersectionRatio > 0;
-      if (nextVisible && bounds) {
-        const header = document.getElementById('hdr');
-        const top = header ? Math.max(bounds.top, header.getBoundingClientRect().bottom) : bounds.top;
-        const rect = entry.boundingClientRect;
-        nextVisible = rect.bottom > top + 1 && rect.top < bounds.bottom - 1;
-      }
-      if (nextVisible === visible) return;
-      visible = nextVisible;
-      root.classList.toggle('is-visible', visible);
-      if (visible) enter(); else pause();
-    }, {threshold: Array.from({length: 21}, (_, i) => i / 20)});
-    observer.observe(root);
-  }
-
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) pause();
-    else if (visible) startAuto();
+    if (document.hidden) pauseVideo();
+    else if (visible) playVideo();
   });
 
   motion.addEventListener('change', (e) => {
     reduced = e.matches;
-    pause();
-    startAuto();
+    if (reduced) {
+      stopRaf();
+      angle = 0;
+      mode = 'rest';
+      render();
+      markRest(true);
+      pauseVideo();
+    } else if (visible) {
+      playVideo();
+    }
   });
+
+  render();
+  markRest(true);
+  update();
 })();
 </script>
 <!-- ===== VALUE BLOCK 2: GUARANTEES (ГАРАНТИИ) ===== -->
@@ -14869,6 +15071,16 @@ html body main > section#roles.kliq-myvy-wheel .fw-in{width:100% !important;max-
 html body main > section#roles.kliq-myvy-wheel *,html body main > section#roles.kliq-myvy-wheel *::before,html body main > section#roles.kliq-myvy-wheel *::after{transition:none !important;animation:none !important;}
 }
 html body main > section#roles.kliq-myvy-wheel:not(.is-visible) *,html body main > section#roles.kliq-myvy-wheel:not(.is-visible) *::before,html body main > section#roles.kliq-myvy-wheel:not(.is-visible) *::after{animation-play-state:paused !important;}
+
+html body main > section#roles.kliq-myvy-wheel .fw-rotor-wrap{transition:none !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-core-poster,html body main > section#roles.kliq-myvy-wheel .fw-core-video{position:absolute !important;inset:0 !important;width:100% !important;height:100% !important;max-width:none !important;object-fit:cover !important;display:block !important;border:0 !important;pointer-events:none !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-core-poster{z-index:0 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-core-video{z-index:1 !important;opacity:0 !important;transition:opacity .6s ease !important;background:transparent !important;}
+html body main > section#roles.kliq-myvy-wheel.kliq-myvy-video-on .fw-core-video{opacity:1 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-machine{cursor:grab !important;touch-action:pan-y !important;user-select:none !important;-webkit-user-select:none !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-machine.kliq-myvy-grabbing{cursor:grabbing !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-machine svg,html body main > section#roles.kliq-myvy-wheel .fw-machine svg text{cursor:grab !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-machine.kliq-myvy-grabbing svg,html body main > section#roles.kliq-myvy-wheel .fw-machine.kliq-myvy-grabbing svg text{cursor:grabbing !important;}
 </style>
 </body>
 </html>

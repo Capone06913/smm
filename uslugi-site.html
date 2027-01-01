@@ -3273,5 +3273,17 @@ addEventListener('resize',build);setTimeout(build,900);
  html body section.sc9 .sc9-word{width:100%;max-width:100%;height:calc((100vw - 40px) * .195324)}
 }
 </style>
+<script>
+(function(){
+  var mobile = window.matchMedia('(max-width: 760px)').matches;
+  document.querySelectorAll('video.city-video[data-desk-src]').forEach(function(v){
+    if (v.getAttribute('src')) return;
+    v.src = mobile ? v.getAttribute('data-mob-src') : v.getAttribute('data-desk-src');
+    v.load();
+    var play = v.play();
+    if (play && play.catch) play.catch(function(){});
+  });
+})();
+</script>
 </body>
 </html>

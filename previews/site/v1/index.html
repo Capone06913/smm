@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сайт под ключ · KLIQ · макет 1</title>
+<meta name="description" content="Продающий сайт, готовый к поиску Яндекса и ответам Алисы, по закону РФ. Макет KLIQ.">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../proto.css">
+<link rel="stylesheet" href="../../../fit-viewport.css">
+<link rel="stylesheet" href="../../../scale-c.css">
+<style>
+
+body.pg{background:var(--cr)}
+body.pg::before{
+  content:"";position:absolute;z-index:4;pointer-events:none;
+  left:10px;top:128px;bottom:28px;width:14px;border-radius:10px;
+  border:3px solid var(--ink);
+  background:linear-gradient(#FF5B02 0%,#FF5B02 46%,#fff 46%,#fff 54%,#0B3EE9 54%,#0B3EE9 100%);
+}
+.pg-sec{position:relative}
+.pg-sec::after{
+  content:"";position:absolute;z-index:5;left:6px;top:46px;width:22px;height:22px;border-radius:50%;
+  border:3px solid var(--ink);background:#FF5B02;box-shadow:3px 3px 0 var(--ink);
+}
+.pg-sec:nth-of-type(even)::after{background:#0B3EE9}
+.draftbar{background:#fff;color:var(--ink);border-bottom:3px solid var(--ink);font:800 13px/1.2 Montserrat;letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:9px 12px}
+.draftbar b{color:var(--or)}
+.pg-sec .lead{max-width:none;font-size:20px;line-height:1.45;color:#2c3036}
+.pg-sec .kicker{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;font:800 12px/1 Montserrat;letter-spacing:.14em;text-transform:uppercase;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:8px 14px}
+.pg-sec .kicker:before{content:"";width:8px;height:8px;background:var(--or);border-radius:2px}
+.pg-hero .title{align-items:flex-start;margin:8px 0 0}
+.pg-hero .t1{font-size:clamp(32px,4vw,58px);padding:10px 18px 12px}
+.pg-hero .t2{font-size:clamp(26px,3.2vw,42px);padding:10px 16px}
+.pg-hero .t3{font-size:clamp(36px,4.6vw,68px);padding:8px 22px 12px}
+.pg-hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;margin-top:26px;align-items:stretch}
+.pg-copy{display:flex;flex-direction:column;gap:16px}
+.pg-copy .lead{margin:0}
+.price{margin:0;font:800 20px/1.3 Montserrat}
+.price i{display:inline-block;width:18px;height:8px;background:var(--or);border:2px solid var(--ink);margin-right:8px;vertical-align:middle;box-shadow:2px 2px 0 var(--ink)}
+.note{margin:0;font-size:16px;line-height:1.45;color:#3a3e45}
+.pg-hero .cards2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.row{
+  display:block;background:#fff;border:3px solid var(--ink);border-radius:18px;
+  box-shadow:6px 6px 0 var(--ink);padding:20px 20px 18px;transition:transform .25s ease;
+}
+.row:hover{transform:translate(-3px,-3px)}
+.row b{display:block;font:800 22px/1.2 Montserrat;margin:0 0 8px;color:inherit}
+.row p{margin:0;font-size:17px;line-height:1.45;color:#22252b}
+.row em{font-style:normal;font-weight:800;color:var(--or)}
+.rows .row:nth-child(3), .stack .mini:nth-child(2), .film .st:nth-child(3){
+  background:var(--bl);color:#fff;border-color:var(--ink);
+}
+.rows .row:nth-child(3) p, .stack .mini:nth-child(2) p, .film .st:nth-child(3) p{color:#e7ecff}
+.rows .row:nth-child(3) em{color:#fff;background:var(--or);padding:0 .25em;border:2px solid #fff}
+.split,.asym{display:grid;grid-template-columns:0.9fr 1.1fr;gap:26px;align-items:start}
+.docgrid{display:block}
+.chap{display:inline-flex;margin:0 10px 8px 0;background:var(--ink);color:#fff;border-radius:8px;padding:6px 8px;font:800 13px/1 Montserrat}
+.stack{display:grid;gap:14px}
+.mini{background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:18px 18px 16px}
+.mini b{display:block;font:800 22px/1.2 Montserrat;margin:0 0 8px}
+.mini p{margin:0;font-size:17px;line-height:1.45;color:#22252b}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:8px}
+.cols .rows{grid-template-columns:1fr}
+.hair{background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--or);padding:18px}
+.hair.bl{box-shadow:6px 6px 0 var(--bl)}
+.hair h3{font:900 28px/1.1 Montserrat;margin:0 0 8px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px}
+.pair .v{display:none}
+.pair > div{background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);padding:18px}
+.pair > div:last-child{box-shadow:6px 6px 0 var(--bl)}
+.film{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:18px;position:relative}
+.film:before{content:"";position:absolute;left:6%;right:6%;top:28px;height:8px;background:#fff;border:3px solid var(--ink);border-radius:8px;z-index:0}
+.film:after{content:"";position:absolute;left:6%;width:46%;top:28px;height:8px;background:var(--or);border:3px solid var(--ink);border-radius:8px;z-index:0}
+.st{position:relative;z-index:1;background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:14px}
+.st .n{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:36px;padding:0 8px;background:var(--or);color:#fff;border:2px solid var(--ink);border-radius:8px;font:900 16px/1 Montserrat}
+.st b{display:block;margin:10px 0 6px;font:800 18px/1.2 Montserrat}
+.st p{margin:0;font-size:15px;line-height:1.4;color:#22252b}
+.when{display:inline-block;margin-top:8px;background:var(--cr);border:2px solid var(--ink);border-radius:8px;padding:5px 8px;font:800 12px/1.2 Montserrat;color:var(--ink)}
+.faq{margin-top:8px}
+.faq .q{background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:16px 18px;margin:0 0 12px}
+.faq .q b{display:block;font:800 20px/1.25 Montserrat;margin:0 0 6px}
+.faq .q p{margin:0;font-size:17px;line-height:1.45;color:#22252b}
+.swatch{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;list-style:none;padding:0;margin:14px 0 0}
+.swatch li{background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:10px}
+.swatch i{display:block;height:46px;border-radius:8px;border:2px solid var(--ink)}
+.swatch b{display:block;margin-top:8px;font:800 14px/1.2 Montserrat}
+.swatch span,.swatch em{display:block;font-style:normal;font-size:13px;color:#333}
+.types{display:grid;gap:8px;margin-top:12px}
+.ms{margin:0;font:900 28px/1.1 Montserrat}
+.is{margin:0;font:500 18px/1.4 Inter}
+.marklogo{height:64px;width:auto;max-width:280px}
+.big{font:900 clamp(40px,4vw,64px)/.95 Montserrat;letter-spacing:-.04em;margin:0}
+.big .rub{font-size:.45em}
+.num{position:relative;display:inline-block;font-variant-numeric:tabular-nums}
+.num .ghost{visibility:hidden}
+.num .val{position:absolute;left:0;top:0}
+.cta-row,.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.qr{width:120px;background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:8px}
+.qr svg{width:100%;height:auto}
+.qr span{display:block;margin-top:4px;font:800 11px/1.3 Montserrat;text-align:center}
+.foot a{color:inherit;text-decoration:none}
+.foot a:hover{color:var(--bl)}
+.go{font:800 16px/1 Montserrat}
+/* passport */
+.pass{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:stretch;min-height:0}
+.sheet{
+  position:relative;background:#fff;color:var(--ink);
+  border:3px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--ink);
+  padding:12px;min-height:250px;transform-origin:center bottom;
+}
+.sheet b{display:block;font:900 16px/1.1 Montserrat;margin-bottom:8px}
+.sheet small{display:block;margin-top:8px;font:700 11px/1.3 Montserrat}
+.sheet .marklogo{height:34px;max-width:100%}
+.sh1{animation:fan1 .7s cubic-bezier(.16,.84,.32,1) both}
+.sh2{animation:fan2 .7s .1s cubic-bezier(.16,.84,.32,1) both;margin-top:16px}
+.sh3{animation:fan3 .7s .18s cubic-bezier(.16,.84,.32,1) both}
+.dots{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.dots i{height:36px;border-radius:8px;border:2px solid var(--ink);display:block}
+@keyframes fan1{from{opacity:0;transform:translateY(24px) rotate(0)}to{opacity:1;transform:rotate(-4deg)}}
+@keyframes fan2{from{opacity:0;transform:translateY(24px) rotate(0)}to{opacity:1;transform:rotate(2deg)}}
+@keyframes fan3{from{opacity:0;transform:translateY(24px) rotate(0)}to{opacity:1;transform:rotate(5deg)}}
+/* browser */
+.win{background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:8px 8px 0 var(--ink);overflow:hidden;min-height:100%}
+.winbar{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--cr);border-bottom:3px solid var(--ink)}
+.winbar i{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:#fff;display:block}
+.winbar i:nth-child(1){background:var(--or)}
+.winbar i:nth-child(2){background:var(--bl)}
+.winbar i:nth-child(3){background:#16A34A}
+.winbar span{margin-left:8px;font:800 13px/1 Montserrat;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:6px 10px}
+.winbody{padding:18px}
+.winh{font:900 28px/1.05 Montserrat;margin:0 0 8px}
+.winbody p{margin:0 0 14px;font-size:17px}
+.winc{display:inline-flex;background:var(--or);color:#fff;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:12px;padding:10px 14px;font:800 16px/1 Montserrat}
+.ticks{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.ok{display:inline-flex;align-items:center;gap:8px;background:#16A34A;color:#fff;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:12px;padding:10px 12px;font:800 16px/1 Montserrat}
+.ok:before{content:"✓";font:900 18px/1 Montserrat}
+html.js .pg-sec .row,html.js .pg-sec .mini,html.js .pg-sec .st,html.js .pg-sec .q,html.js .pg-sec .hair{
+  opacity:0;transform:translateY(22px)
+}
+html.js .pg-sec.inview .row,html.js .pg-sec.inview .mini,html.js .pg-sec.inview .st,html.js .pg-sec.inview .q,html.js .pg-sec.inview .hair{
+  animation:up .55s cubic-bezier(.16,.84,.32,1) forwards
+}
+html.js .pg-sec.inview .row:nth-child(2),html.js .pg-sec.inview .st:nth-child(2){animation-delay:.06s}
+html.js .pg-sec.inview .row:nth-child(3),html.js .pg-sec.inview .st:nth-child(3){animation-delay:.12s}
+html.js .pg-sec.inview .row:nth-child(4){animation-delay:.16s}
+@keyframes up{to{opacity:1;transform:none}}
+@media (max-width:900px){
+  body.pg::before{left:4px;width:8px}
+  .pg-sec::after{left:0;width:16px;height:16px}
+  .pg-hero-grid,.rows,.cols,.split,.asym,.pair,.film,.swatch,.pg-hero .cards2{grid-template-columns:1fr}
+  .film:before,.film:after{display:none}
+  .pg-hero .t1{font-size:30px}
+  .pg-hero .t2{font-size:22px}
+  .pg-hero .t3{font-size:34px}
+  .pass{min-height:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .pass,.sheet{animation:none}
+  html.js .pg-sec .row,html.js .pg-sec .mini,html.js .pg-sec .st,html.js .pg-sec .q{opacity:1;transform:none}
+}
+
+</style>
+</head>
+<body class="pg">
+
+<div class="draftbar"><b>Макет</b> · страница на показ, в сайт ещё не включена</div><header class="hdr"><div class="wrap"><a class="logo" href="../../../index.html"><span class="w">KLIQ<img src="../../../assets/cursor.svg" alt=""></span><span class="sep"></span><span class="ru">КЛИК</span></a><nav class="nav"><div class="dd"><button class="dd-b" type="button">Услуги</button></div><a href="../../../uslugi.html">Услуги и цены</a><a href="../../../index.html#how">Как работаем</a><a href="../../../blog.html">Блог</a><a href="../../../index.html#about">О специалисте</a></nav><div class="tools"><a class="tl" href="../../../razbor.html">Бесплатный разбор</a><a class="btn or" href="../../../uslugi.html">Рассчитать стоимость</a></div><div class="burger"><span></span><span></span><span></span></div></div><div class="mega mv3"><div class="wrap"><div class="mv3-grid"><div class="mv3-row"><span class="mv3-ib"><svg class="mv3-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 4 12.5z"/></svg></span><span class="mv3-tx"><a class="mv3-t" href="../../../uslugi-socseti.html">Соцсети <span class="mv-arr" aria-hidden="true">→</span></a><span class="mv3-s">Чтобы группа приводила клиентов · <span class="mv3-in">Сообщество ВКонтакте, канал в Дзене, контент-план, тексты и оформление</span></span></span></div><div class="mv3-row"><span class="mv3-ib"><svg class="mv3-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span><span class="mv3-tx"><a class="mv3-t" href="../../../uslugi.html">Сайт в Яндексе <span class="mv-arr" aria-hidden="true">→</span></a><span class="mv3-s">Чтобы вас находили в поиске · <span class="mv3-in">SEO-продвижение сайта, статьи под поиск, ответы Алисы, проверка сайта</span></span></span></div><div class="mv3-row"><span class="mv3-ib"><svg class="mv3-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><span class="mv3-tx"><a class="mv3-t" href="../../../uslugi.html">Яндекс Карты <span class="mv-arr" aria-hidden="true">→</span></a><span class="mv3-s">Чтобы на картах выбирали вас · <span class="mv3-in">Карточка компании, ответы на отзывы, публикации и фото в карточке</span></span></span></div><div class="mv3-row"><span class="mv3-ib"><svg class="mv3-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></svg></span><span class="mv3-tx"><a class="mv3-t" href="../../../uslugi.html">Маркетинг под ключ <span class="mv-arr" aria-hidden="true">→</span></a><span class="mv3-s">Весь маркетинг в одних руках · <span class="mv3-in">Стратегия и план, соцсети, сайт и Карты, проверка текстов и рекламы по закону</span></span></span></div></div></div></div></header><div class="mob mv3m"><div class="mv3m-i"><span class="mv3-ib"><svg class="mv3-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 4 12.5z"/></svg></span><span class="mv3-tx"><a class="mv3m-t" href="../../../uslugi-socseti.html">Соцсети</a><span class="mv3m-in">Сообщество ВКонтакте, канал в Дзене, контент-план, тексты и оформление</span></span></div><div class="mv3m-i"><span class="mv3-ib"><svg class="mv3-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span><span class="mv3-tx"><a class="mv3m-t" href="../../../uslugi.html">Сайт в Яндексе</a><span class="mv3m-in">SEO-продвижение сайта, статьи под поиск, ответы Алисы, проверка сайта</span></span></div><div class="mv3m-i"><span class="mv3-ib"><svg class="mv3-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><span class="mv3-tx"><a class="mv3m-t" href="../../../uslugi.html">Яндекс Карты</a><span class="mv3m-in">Карточка компании, ответы на отзывы, публикации и фото в карточке</span></span></div><div class="mv3m-i"><span class="mv3-ib"><svg class="mv3-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></svg></span><span class="mv3-tx"><a class="mv3m-t" href="../../../uslugi.html">Маркетинг под ключ</a><span class="mv3m-in">Стратегия и план, соцсети, сайт и Карты, проверка текстов и рекламы по закону</span></span></div><div class="plain"><a href="../../../uslugi.html">Услуги и цены</a><a href="../../../index.html#how">Как работаем</a><a href="../../../blog.html">Блог</a><a href="../../../index.html#about">О специалисте</a></div><a class="btn or" href="../../../uslugi.html">Рассчитать стоимость</a><a class="tl2" href="../../../razbor.html">Бесплатный разбор за 24 часа</a></div>
+
+
+<section class="sec pg-sec pg-hero grid-bg" id="hero">
+  <div class="wrap">
+    <p class="kicker">Сайт под ключ</p>
+    <div class="title pg-title"><span class="t1"><b></b><b></b><b></b><b></b>Сайт, который</span><span class="t2">не стыдно открыть</span><span class="t3">и найти</span></div>
+    <div class="pg-hero-grid">
+      <div class="pg-copy">
+        <p class="lead">Сейчас страница либо молчит, либо говорит общими словами. Человек не понимает, чем вы полезны. Поиску Яндекса не за что зацепиться. Алисе нечего прочитать вслух. Внизу пусто: ни правил про данные, ни реквизитов — и спокойствия из-за этого нет.</p>
+        <p class="price"><i></i>от <span class="num" data-to="150000"><span class="ghost">150&nbsp;000</span><span class="val">150&nbsp;000</span></span> ₽</p>
+        <p class="note">Ориентир за продающий сайт. Точную сумму называем после бесплатного разбора. Это не оферта и не обещание места в поиске. Разбор — письменно, за <span class="num" data-to="24"><span class="ghost">24</span><span class="val">24</span></span> часа.</p>
+        <a class="btn or" href="#offer">Что получите</a>
+      </div>
+      <div class="win">
+  <div class="winbar"><i></i><i></i><i></i><span>ваш-сайт.рф</span></div>
+  <div class="winbody">
+    <div class="winh">Чем вы <span class="mark">полезны</span></div>
+    <p>Коротко, с первого экрана. Куда написать — видно сразу.</p>
+    <span class="winc">Написать</span>
+    <div class="ticks"><span class="ok">в поиске</span><span class="ok">по закону</span></div>
+  </div>
+</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec pg-sec" id="pain">
+  <div class="in split">
+    <div>
+      <p class="kicker">Боль</p>
+      <h2 class="h2">Сайт есть, опоры <span class="mark">нет</span></h2>
+      <p class="lead">Люди уходят не потому, что «мало дизайна». Они не поняли предложение, не смогли написать с телефона или не увидели, кто перед ними.</p>
+    </div>
+    <div class="stack">
+      <div class="mini fade"><b>Первый экран ни о чём</b><p>Слово «качество» и кнопка без ясного шага. Человек не понимает, ваша это услуга или чужая, и закрывает вкладку. Поиск видит ту же пустоту: страницу не за что показать тому, кто уже ищет.</p></div>
+      <div class="mini fade" style="--d:60ms"><b>С телефона всё разъехалось</b><p>Текст мелкий, кнопка уехала, читать неудобно. Заявка теряется не в рекламе, а в кривой странице. Вам стыдно скинуть ссылку в переписку.</p></div>
+      <div class="mini fade" style="--d:120ms"><b>Юридическая дыра</b><p>Нет политики и согласия, нет баннера про запоминание визита, нет реквизитов, рекламу не отличить от обычного текста, язык скачет. Это и есть типичные поводы для претензии и блокировки. Суммы мы не рисуем: их определяет ситуация, не наш абзац.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec pg-sec grid-bg" id="dream">
+  <div class="in">
+    <p class="kicker">Мечта и результат</p>
+    <h2 class="h2">Человека поняли за <span class="mark">минуту</span></h2>
+    <p class="lead">Он открыл сайт с телефона, увидел, чем вы полезны, и написал туда, где вы отвечаете. Ссылку не стыдно переслать. Поиск Яндекса читает те же страницы, что и человек. Алиса может опереться на ваши прямые ответы, если сочтёт их подходящими. Рядом закрыты типичные дыры: данные, язык, реклама, реквизиты. Вы защищены от штрафов и блокировок там, где обычно спотыкаются. Юридическую неприкосновенность это не обещает.</p>
+    <div class="rows">
+      <div class="row fade"><b>Ясное предложение</b><p>С первого экрана ясно, что вы делаете и кому. <em>Даёт</em> заявку вместо «посмотреть и уйти».</p></div>
+      <div class="row fade" style="--d:50ms"><b>Вас можно найти</b><p>Страницы говорят об услуге прямо. <em>Даёт</em> шанс быть показанным тем, кто уже ищет. Место в выдаче не обещаем.</p></div>
+      <div class="row fade" style="--d:100ms"><b>Вас можно процитировать</b><p>Ответы короткие и прямые. <em>Даёт</em> шанс попасть в ответ Алисы. Что она выберет вас — не обещаем.</p></div>
+      <div class="row fade" style="--d:150ms"><b>Спокойнее по закону</b><p>Обязательные вещи на месте. <em>Даёт</em> защиту от типичных претензий, не индульгенцию.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec pg-sec" id="offer">
+  <div class="in">
+    <p class="kicker">Что получите</p>
+    <h2 class="h2">Сайт, который продаёт и <span class="mark">читается</span></h2>
+    <p class="lead">В ориентир «от 150 000 ₽» входит продающий сайт компании, сразу подготовленный к поиску Яндекса и к ответам Алисы. Не каталог на сотни карточек: если карточек много, скажем об этом на разборе.</p>
+    <div class="rows">
+      <div class="row fade"><b>Продающая структура</b><p>Первый экран отвечает: что делаете, кому полезно, куда написать. Дальше — как работаете и что входит. <em>Даёт</em> путь к обращению, а не экскурсию ни о чём.</p></div>
+      <div class="row fade" style="--d:40ms"><b>Текст простым языком</b><p>Без воды и канцелярита. Факты ваши, слова собираем мы и согласуем. <em>Даёт</em> понимание с первого экрана.</p></div>
+      <div class="row fade" style="--d:80ms"><b>Телефон и компьютер</b><p>Страница читается с маленького экрана и с большого. Кнопка связи на месте. <em>Даёт</em> обращение, которое не потерялось из-за вёрстки.</p></div>
+      <div class="row fade" style="--d:120ms"><b>Готовность к Яндексу</b><p>У каждой страницы ясная тема и заголовок, совпадающий с тем, что люди пишут в поиск. <em>Даёт</em> страницы, которые поиск может прочитать и показать. Позицию не обещаем.</p></div>
+      <div class="row fade" style="--d:160ms"><b>Ответы для Алисы</b><p>Короткие прямые формулировки на вопросы клиентов. <em>Даёт</em> текст, который можно прочитать вслух. Цитату Алисы не обещаем.</p></div>
+      <div class="row fade" style="--d:200ms"><b>Раздел вопросов</b><p>Ответы лежат на сайте, не только в переписке. <em>Даёт</em> меньше одинаковых вопросов вам и ясную тему для поиска.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec pg-sec grid-bg" id="law">
+  <div class="in">
+    <p class="kicker">Закон как выгода</p>
+    <h2 class="h2">Защищены от штрафов и <span class="mark">блокировок</span></h2>
+    <p class="lead">Сайт собираем так, чтобы закрыть типичные поводы для претензий: данные людей, язык, реклама, реквизиты. Это и есть выгода. Юридическую гарантию не даём и суммы штрафов не называем: их определяет ситуация, не наш текст. Мы не юристы и не обещаем, что претензия невозможна.</p>
+    <div class="cols" style="margin-top:8px">
+      <div class="rows">
+        <div class="row fade"><b>Политика, 152-ФЗ</b><p>Какие данные берёте, зачем и сколько храните, написано прямо. <em>Даёт</em> понятные правила вместо пустого подвала.</p></div>
+        <div class="row fade" style="--d:40ms"><b>Согласие</b><p>Отдельно от политики: человек видит, на что нажимает, оставляя имя и способ связи. <em>Даёт</em> согласие, которое не спрятано.</p></div>
+        <div class="row fade" style="--d:80ms"><b>Баннер cookies</b><p>При заходе видно, зачем сайт запоминает визит. Лишнее можно отклонить. <em>Даёт</em> честный первый шаг, не тихую слежку.</p></div>
+        <div class="row fade" style="--d:120ms"><b>Роскомнадзор</b><p>Готовим уведомление оператора и проходим подачу вместе с вами. Если по вашей ситуации оно не нужно — скажем на разборе. <em>Даёт</em> то, что о вас не «забыли сообщить». Срок ответа ведомства не обещаем.</p></div>
+      </div>
+      <div class="rows">
+        <div class="row fade"><b>Хранение в России</b><p>Персональные данные храним на сервере в РФ. <em>Даёт</em> то, что данные клиентов не уезжают «куда-то».</p></div>
+        <div class="row fade" style="--d:40ms"><b>Русский язык, 168-ФЗ</b><p>Текст для клиентов — на русском. Иностранное слово можно оставить рядом, если русский такой же заметный. Имена знаков не переводим насильно. <em>Даёт</em> понятное предложение, как ждёт закон с 2026 года.</p></div>
+        <div class="row fade" style="--d:80ms"><b>Реклама, 38-ФЗ</b><p>Рекламный блок помечен: видно, что это реклама и кто рекламодатель. <em>Даёт</em> границу между рекламой и обычным текстом сайта.</p></div>
+        <div class="row fade" style="--d:120ms"><b>Реквизиты</b><p>На сайте видно, кто вы. Реквизиты присылаете вы, мы ставим их на видное место и не выдумываем. <em>Даёт</em> имя и опору, а не анонимную страницу.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec pg-sec" id="steps">
+  <div class="in">
+    <p class="kicker">Как идёт работа</p>
+    <h2 class="h2">От разбора до <span class="mark">сдачи</span></h2>
+    <p class="lead">Ориентир до запуска — 4–6 недель. Точный календарь пишем после разбора. Поиск, ответы для Алисы и пакет по закону делаем вместе с сайтом, а не «неделей в конце», когда вёрстка уже застыла. Страниц больше оговорённого — срок называем до старта.</p>
+    <div class="rows">
+      <div class="row fade"><b>01 · Разбор<span class="when"> 24 часа</span></b><p>Бесплатно и письменно. Смотрим задачу и, если сайт уже есть, что с ним не так. <em>Даёт</em> план до старта, а не сюрприз после.</p></div>
+      <div class="row fade" style="--d:40ms"><b>02 · Каркас и тексты<span class="when"> около 7 дней</span></b><p>Смысл экранов, заголовки, ответы на вопросы клиентов. <em>Даёт</em> согласованные слова до сборки.</p></div>
+      <div class="row fade" style="--d:80ms"><b>03 · Сборка<span class="when"> 2–3 недели</span></b><p>Страницы, вид, маленький и большой экран. <em>Даёт</em> сайт, который можно открыть и прочитать.</p></div>
+      <div class="row fade" style="--d:120ms"><b>04 · Поиск, Алиса, закон<span class="when"> внутри срока</span></b><p>Ясные темы для Яндекса, короткие ответы, политика, согласие, cookies, уведомление, русский язык, пометка рекламы, реквизиты, хранение в России. <em>Даёт</em> готовность, а не список «сделаем потом».</p></div>
+      <div class="row fade" style="--d:160ms"><b>05 · Сдача<span class="when"> в конце срока</span></b><p>Показываем, что сайт открывается и что страницы можно прочитать поиску. Письменно. <em>Даёт</em> приёмку по делу, не «посмотрите как-нибудь».</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec pg-sec grid-bg" id="promise">
+  <div class="in">
+    <p class="kicker">Снимаем риск</p>
+    <h2 class="h2">Обещаем только <span class="mark">проверяемое</span></h2>
+    <div class="pair" style="margin-top:12px">
+      <div>
+        <h3>В наших руках</h3>
+        <div class="rows">
+          <div class="row"><b>Сайт работает</b><p>Открывается, с телефона читается, кнопка связи на месте. <em>Даёт</em> вещь, которую можно потрогать в день сдачи.</p></div>
+          <div class="row"><b>Поиск может прочитать</b><p>При сдаче показываем, что страницы доступны поиску. <em>Даёт</em> проверку факта, не прогноз позиции и не число визитов.</p></div>
+          <div class="row"><b>Список по закону собран</b><p>Политика, согласие, cookies, уведомление, русский текст, пометка рекламы, реквизиты, хранение в РФ. <em>Даёт</em> закрытые типичные дыры.</p></div>
+          <div class="row"><b>План до старта</b><p>Состав и срок записаны письменно. <em>Даёт</em> работу по листу, а не по памяти.</p></div>
+        </div>
+      </div>
+      <div class="v"></div>
+      <div>
+        <h3>Не в наших руках</h3>
+        <div class="rows">
+          <div class="row"><b>Место и визиты</b><p>Выдача и число людей зависят от ниши, спроса и времени. <em>Даёт</em> честную цель: мы к ней готовим сайт, гарантию роста не даём.</p></div>
+          <div class="row"><b>Выбор Алисы</b><p>Площадка сама решает, чей ответ показать. <em>Даёт</em> готовность текста, не обещание цитаты.</p></div>
+          <div class="row"><b>Вечная защита</b><p>Мы снижаем типичные риски. Гарантию «штрафа не будет» не даём и суммы не рисуем. <em>Даёт</em> ясную роль: мы собираем сайт, регулятор читает закон.</p></div>
+          <div class="row"><b>Чужие сроки</b><p>Ответ Роскомнадзора и решения площадок не наши. <em>Даёт</em> границу: подачу готовим, чужой календарь не обещаем.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec pg-sec" id="faq">
+  <div class="in split">
+    <div>
+      <p class="kicker">Вопросы</p>
+      <h2 class="h2">До того как <span class="mark">писать</span></h2>
+      <p class="lead">Пять ответов, которые обычно приходят следующим сообщением.</p>
+    </div>
+    <div class="faq">
+      <div class="q"><b>Что именно входит в «от 150 000 ₽»?</b><p>Продающий сайт, готовность к поиску Яндекса, короткие ответы для Алисы, раздел вопросов и пакет по закону со списка выше. Точную сумму и число страниц фиксируем после разбора. Ориентир — не оферта.</p></div>
+      <div class="q"><b>Статьи каждый день входят в эту сумму?</b><p>Нет. Регулярный ритм публикаций в ориентир не входит. Если он нужен, объём и цену назовём отдельно, после разбора, и не спрячем их внутрь 150 000.</p></div>
+      <div class="q"><b>Домен, хостинг и где лежат данные?</b><p>Домен и оплату сервера ведёте вы, на своё имя. Мы подскажем, что купить, если своего ещё нет. Персональные данные — на сервере в России.</p></div>
+      <div class="q"><b>Сайт уже есть. Его выкидывать?</b><p>Нет, пока не посмотрим. На разборе скажем, что разумнее: собрать новый или опереть новый на то, что уже работает. Решение после разбора, не вслепую.</p></div>
+      <div class="q"><b>Вы даёте юридическую гарантию?</b><p>Нет. Мы собираем страницы и обязательные тексты так, как этого ждёт практика по 152-ФЗ, 168-ФЗ и 38-ФЗ. Заключение юриста и обещание «штрафа не будет» — не наша услуга. Суммы штрафов на странице нет специально.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec pg-sec grid-bg" id="contact">
+  <div class="in split">
+    <div>
+      <p class="kicker">Связь</p>
+      <h2 class="h2">Напишите о <span class="mark">задаче</span></h2>
+      <p class="lead">Пришлите ссылку на текущий сайт или абзац, чем занимаетесь. За 24 часа бесплатно и письменно покажем, что мешает, что сделаем и какой ориентир по цене ближе к делу. Звонок не нужен.</p>
+      <p class="note">В макете кнопки без боевых ссылок. QR — место, не живой код.</p>
+      <p class="foot">© 2026 KLIQ · Макет на показ · Ориентир от 150 000 ₽ · не оферта</p>
+    </div>
+    <div class="cta-row">
+      <div class="btns">
+        <a class="btn" href="#">Telegram</a>
+        <a class="btn ghost" href="#">ВКонтакте</a>
+        <a class="btn ghost" href="#">MAX</a>
+      </div>
+      <div class="qr"><svg viewBox="0 0 86 86" aria-hidden="true"><rect width="86" height="86" rx="10" fill="#fff" stroke="rgba(12,13,15,.12)"/><path fill="#0C0D0F" d="M8 8h24v24H8zm6 6h12v12H14zM54 8h24v24H54zm6 6h12v12H60zM8 54h24v24H8zm6 6h12v12H14z"/><path fill="#FF5B02" d="M38 12h6v6h-6zM46 20h6v6h-6zM38 28h8v6h-8zM56 38h6v6h-6zM66 46h8v6h-8zM38 40h6v8h-6zM48 50h8v6h-8zM38 60h6v8h-6zM50 66h8v8h-8zM62 60h8v6h-8zM72 70h6v6h-6zM44 38h4v4h-4z"/></svg><span>Место под QR-код</span></div>
+    </div>
+  </div>
+</section>
+
+
+
+<footer class="foot"><div class="wrap"><div class="g"><div><a class="logo" href="../../../index.html"><span class="w">KLIQ<img src="../../../assets/cursor.svg" alt=""></span><span class="sep"></span><span class="ru">КЛИК</span></a><p style="margin-top:18px;max-width:300px">Маркетинг, который двигает бизнес. Работаем по всей России.</p></div><div><h4>Услуги</h4><p><a href="../../../uslugi-socseti.html">Соцсети</a></p><p><a href="../../../uslugi.html">Сайт в Яндексе</a></p><p><a href="../../../uslugi.html">Яндекс Карты</a></p><p><a href="../../../uslugi.html">Маркетинг под ключ</a></p></div><div><h4>Компания</h4><p><a href="../../../index.html#how">Как работаем</a></p><p><a href="../../../index.html#about">О специалисте</a></p><p><a href="../../../blog.html">Блог</a></p><p><a href="../../../razbor.html">Бесплатный разбор</a></p></div><div><h4>Связь (письменно)</h4><p>Telegram</p><p>ВКонтакте</p><p>MAX</p></div><div><h4>Документы</h4><p>Политика конфиденциальности</p><p>Согласие на обработку данных</p><p>Cookie</p><p>Пользовательское соглашение</p><p>Реквизиты</p></div></div><div class="bt"><span>© 2026 KLIQ · реквизиты — заглушка</span><span>Отвечаем письменно в мессенджере</span></div></div></footer>
+<script src="../../../proto.js"></script>
+<script>
+
+document.documentElement.classList.add("js");
+(function(){
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function fmt(n){return n.toLocaleString("ru-RU")}
+  function run(node){
+    if(node.dataset.done)return; node.dataset.done="1";
+    var to=+node.dataset.to, val=node.querySelector(".val"); if(!val)return;
+    if(reduce){val.textContent=fmt(to);return}
+    var t0=performance.now();
+    function frame(t){
+      var k=Math.min(1,(t-t0)/900); k=1-Math.pow(1-k,3);
+      val.textContent=fmt(Math.round(to*k));
+      if(k<1)requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;
+      e.target.classList.add("inview");
+      e.target.querySelectorAll("[data-to]").forEach(run);
+      io.unobserve(e.target);
+    });
+  },{threshold:.12});
+  document.querySelectorAll(".pg-sec").forEach(function(s){io.observe(s)});
+})();
+
+</script>
+</body>
+</html>

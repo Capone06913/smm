@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Брендбук — паспорт бизнеса · KLIQ · макет 1</title>
+<meta name="description" content="Паспорт бизнеса в двух пакетах: с нуля и если что-то уже есть. Макет KLIQ.">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../proto.css">
+<link rel="stylesheet" href="../../../fit-viewport.css">
+<link rel="stylesheet" href="../../../scale-c.css">
+<style>
+
+body.pg{background:var(--cr)}
+body.pg::before{
+  content:"";position:absolute;z-index:4;pointer-events:none;
+  left:10px;top:128px;bottom:28px;width:14px;border-radius:10px;
+  border:3px solid var(--ink);
+  background:linear-gradient(#FF5B02 0%,#FF5B02 46%,#fff 46%,#fff 54%,#0B3EE9 54%,#0B3EE9 100%);
+}
+.pg-sec{position:relative}
+.pg-sec::after{
+  content:"";position:absolute;z-index:5;left:6px;top:46px;width:22px;height:22px;border-radius:50%;
+  border:3px solid var(--ink);background:#FF5B02;box-shadow:3px 3px 0 var(--ink);
+}
+.pg-sec:nth-of-type(even)::after{background:#0B3EE9}
+.draftbar{background:#fff;color:var(--ink);border-bottom:3px solid var(--ink);font:800 13px/1.2 Montserrat;letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:9px 12px}
+.draftbar b{color:var(--or)}
+.pg-sec .lead{max-width:none;font-size:20px;line-height:1.45;color:#2c3036}
+.pg-sec .kicker{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;font:800 12px/1 Montserrat;letter-spacing:.14em;text-transform:uppercase;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:8px 14px}
+.pg-sec .kicker:before{content:"";width:8px;height:8px;background:var(--or);border-radius:2px}
+.pg-hero .title{align-items:flex-start;margin:8px 0 0}
+.pg-hero .t1{font-size:clamp(32px,4vw,58px);padding:10px 18px 12px}
+.pg-hero .t2{font-size:clamp(26px,3.2vw,42px);padding:10px 16px}
+.pg-hero .t3{font-size:clamp(36px,4.6vw,68px);padding:8px 22px 12px}
+.pg-hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;margin-top:26px;align-items:stretch}
+.pg-copy{display:flex;flex-direction:column;gap:16px}
+.pg-copy .lead{margin:0}
+.price{margin:0;font:800 20px/1.3 Montserrat}
+.price i{display:inline-block;width:18px;height:8px;background:var(--or);border:2px solid var(--ink);margin-right:8px;vertical-align:middle;box-shadow:2px 2px 0 var(--ink)}
+.note{margin:0;font-size:16px;line-height:1.45;color:#3a3e45}
+.pg-hero .cards2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.row{
+  display:block;background:#fff;border:3px solid var(--ink);border-radius:18px;
+  box-shadow:6px 6px 0 var(--ink);padding:20px 20px 18px;transition:transform .25s ease;
+}
+.row:hover{transform:translate(-3px,-3px)}
+.row b{display:block;font:800 22px/1.2 Montserrat;margin:0 0 8px;color:inherit}
+.row p{margin:0;font-size:17px;line-height:1.45;color:#22252b}
+.row em{font-style:normal;font-weight:800;color:var(--or)}
+.rows .row:nth-child(3), .stack .mini:nth-child(2), .film .st:nth-child(3){
+  background:var(--bl);color:#fff;border-color:var(--ink);
+}
+.rows .row:nth-child(3) p, .stack .mini:nth-child(2) p, .film .st:nth-child(3) p{color:#e7ecff}
+.rows .row:nth-child(3) em{color:#fff;background:var(--or);padding:0 .25em;border:2px solid #fff}
+.split,.asym{display:grid;grid-template-columns:0.9fr 1.1fr;gap:26px;align-items:start}
+.docgrid{display:block}
+.chap{display:inline-flex;margin:0 10px 8px 0;background:var(--ink);color:#fff;border-radius:8px;padding:6px 8px;font:800 13px/1 Montserrat}
+.stack{display:grid;gap:14px}
+.mini{background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:18px 18px 16px}
+.mini b{display:block;font:800 22px/1.2 Montserrat;margin:0 0 8px}
+.mini p{margin:0;font-size:17px;line-height:1.45;color:#22252b}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:8px}
+.cols .rows{grid-template-columns:1fr}
+.hair{background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--or);padding:18px}
+.hair.bl{box-shadow:6px 6px 0 var(--bl)}
+.hair h3{font:900 28px/1.1 Montserrat;margin:0 0 8px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px}
+.pair .v{display:none}
+.pair > div{background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);padding:18px}
+.pair > div:last-child{box-shadow:6px 6px 0 var(--bl)}
+.film{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:18px;position:relative}
+.film:before{content:"";position:absolute;left:6%;right:6%;top:28px;height:8px;background:#fff;border:3px solid var(--ink);border-radius:8px;z-index:0}
+.film:after{content:"";position:absolute;left:6%;width:46%;top:28px;height:8px;background:var(--or);border:3px solid var(--ink);border-radius:8px;z-index:0}
+.st{position:relative;z-index:1;background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:14px}
+.st .n{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:36px;padding:0 8px;background:var(--or);color:#fff;border:2px solid var(--ink);border-radius:8px;font:900 16px/1 Montserrat}
+.st b{display:block;margin:10px 0 6px;font:800 18px/1.2 Montserrat}
+.st p{margin:0;font-size:15px;line-height:1.4;color:#22252b}
+.when{display:inline-block;margin-top:8px;background:var(--cr);border:2px solid var(--ink);border-radius:8px;padding:5px 8px;font:800 12px/1.2 Montserrat;color:var(--ink)}
+.faq{margin-top:8px}
+.faq .q{background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:16px 18px;margin:0 0 12px}
+.faq .q b{display:block;font:800 20px/1.25 Montserrat;margin:0 0 6px}
+.faq .q p{margin:0;font-size:17px;line-height:1.45;color:#22252b}
+.swatch{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;list-style:none;padding:0;margin:14px 0 0}
+.swatch li{background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:10px}
+.swatch i{display:block;height:46px;border-radius:8px;border:2px solid var(--ink)}
+.swatch b{display:block;margin-top:8px;font:800 14px/1.2 Montserrat}
+.swatch span,.swatch em{display:block;font-style:normal;font-size:13px;color:#333}
+.types{display:grid;gap:8px;margin-top:12px}
+.ms{margin:0;font:900 28px/1.1 Montserrat}
+.is{margin:0;font:500 18px/1.4 Inter}
+.marklogo{height:64px;width:auto;max-width:280px}
+.big{font:900 clamp(40px,4vw,64px)/.95 Montserrat;letter-spacing:-.04em;margin:0}
+.big .rub{font-size:.45em}
+.num{position:relative;display:inline-block;font-variant-numeric:tabular-nums}
+.num .ghost{visibility:hidden}
+.num .val{position:absolute;left:0;top:0}
+.cta-row,.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.qr{width:120px;background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:8px}
+.qr svg{width:100%;height:auto}
+.qr span{display:block;margin-top:4px;font:800 11px/1.3 Montserrat;text-align:center}
+.foot a{color:inherit;text-decoration:none}
+.foot a:hover{color:var(--bl)}
+.go{font:800 16px/1 Montserrat}
+/* passport */
+.pass{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:stretch;min-height:0}
+.sheet{
+  position:relative;background:#fff;color:var(--ink);
+  border:3px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--ink);
+  padding:12px;min-height:250px;transform-origin:center bottom;
+}
+.sheet b{display:block;font:900 16px/1.1 Montserrat;margin-bottom:8px}
+.sheet small{display:block;margin-top:8px;font:700 11px/1.3 Montserrat}
+.sheet .marklogo{height:34px;max-width:100%}
+.sh1{animation:fan1 .7s cubic-bezier(.16,.84,.32,1) both}
+.sh2{animation:fan2 .7s .1s cubic-bezier(.16,.84,.32,1) both;margin-top:16px}
+.sh3{animation:fan3 .7s .18s cubic-bezier(.16,.84,.32,1) both}
+.dots{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.dots i{height:36px;border-radius:8px;border:2px solid var(--ink);display:block}
+@keyframes fan1{from{opacity:0;transform:translateY(24px) rotate(0)}to{opacity:1;transform:rotate(-4deg)}}
+@keyframes fan2{from{opacity:0;transform:translateY(24px) rotate(0)}to{opacity:1;transform:rotate(2deg)}}
+@keyframes fan3{from{opacity:0;transform:translateY(24px) rotate(0)}to{opacity:1;transform:rotate(5deg)}}
+/* browser */
+.win{background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:8px 8px 0 var(--ink);overflow:hidden;min-height:100%}
+.winbar{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--cr);border-bottom:3px solid var(--ink)}
+.winbar i{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:#fff;display:block}
+.winbar i:nth-child(1){background:var(--or)}
+.winbar i:nth-child(2){background:var(--bl)}
+.winbar i:nth-child(3){background:#16A34A}
+.winbar span{margin-left:8px;font:800 13px/1 Montserrat;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:6px 10px}
+.winbody{padding:18px}
+.winh{font:900 28px/1.05 Montserrat;margin:0 0 8px}
+.winbody p{margin:0 0 14px;font-size:17px}
+.winc{display:inline-flex;background:var(--or);color:#fff;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:12px;padding:10px 14px;font:800 16px/1 Montserrat}
+.ticks{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.ok{display:inline-flex;align-items:center;gap:8px;background:#16A34A;color:#fff;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:12px;padding:10px 12px;font:800 16px/1 Montserrat}
+.ok:before{content:"✓";font:900 18px/1 Montserrat}
+html.js .pg-sec .row,html.js .pg-sec .mini,html.js .pg-sec .st,html.js .pg-sec .q,html.js .pg-sec .hair{
+  opacity:0;transform:translateY(22px)
+}
+html.js .pg-sec.inview .row,html.js .pg-sec.inview .mini,html.js .pg-sec.inview .st,html.js .pg-sec.inview .q,html.js .pg-sec.inview .hair{
+  animation:up .55s cubic-bezier(.16,.84,.32,1) forwards
+}
+html.js .pg-sec.inview .row:nth-child(2),html.js .pg-sec.inview .st:nth-child(2){animation-delay:.06s}
+html.js .pg-sec.inview .row:nth-child(3),html.js .pg-sec.inview .st:nth-child(3){animation-delay:.12s}
+html.js .pg-sec.inview .row:nth-child(4){animation-delay:.16s}
+@keyframes up{to{opacity:1;transform:none}}
+@media (max-width:900px){
+  body.pg::before{left:4px;width:8px}
+  .pg-sec::after{left:0;width:16px;height:16px}
+  .pg-hero-grid,.rows,.cols,.split,.asym,.pair,.film,.swatch,.pg-hero .cards2{grid-template-columns:1fr}
+  .film:before,.film:after{display:none}
+  .pg-hero .t1{font-size:30px}
+  .pg-hero .t2{font-size:22px}
+  .pg-hero .t3{font-size:34px}
+  .pass{min-height:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .pass,.sheet{animation:none}
+  html.js .pg-sec .row,html.js .pg-sec .mini,html.js .pg-sec .st,html.js .pg-sec .q{opacity:1;transform:none}
+}
+
+</style>
+</head>
+<body class="pg">
+
+<div class="draftbar"><b>Макет</b> · страница на показ, в сайт ещё не включена</div><header class="hdr"><div class="wrap"><a class="logo" href="../../../index.html"><span class="w">KLIQ<img src="../../../assets/cursor.svg" alt=""></span><span class="sep"></span><span class="ru">КЛИК</span></a><nav class="nav"><div class="dd"><button class="dd-b" type="button">Услуги</button></div><a href="../../../uslugi.html">Услуги и цены</a><a href="../../../index.html#how">Как работаем</a><a href="../../../blog.html">Блог</a><a href="../../../index.html#about">О специалисте</a></nav><div class="tools"><a class="tl" href="../../../razbor.html">Бесплатный разбор</a><a class="btn or" href="../../../uslugi.html">Рассчитать стоимость</a></div><div class="burger"><span></span><span></span><span></span></div></div><div class="mega mv3"><div class="wrap"><div class="mv3-grid"><div class="mv3-row"><span class="mv3-ib"><svg class="mv3-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 4 12.5z"/></svg></span><span class="mv3-tx"><a class="mv3-t" href="../../../uslugi-socseti.html">Соцсети <span class="mv-arr" aria-hidden="true">→</span></a><span class="mv3-s">Чтобы группа приводила клиентов · <span class="mv3-in">Сообщество ВКонтакте, канал в Дзене, контент-план, тексты и оформление</span></span></span></div><div class="mv3-row"><span class="mv3-ib"><svg class="mv3-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span><span class="mv3-tx"><a class="mv3-t" href="../../../uslugi.html">Сайт в Яндексе <span class="mv-arr" aria-hidden="true">→</span></a><span class="mv3-s">Чтобы вас находили в поиске · <span class="mv3-in">SEO-продвижение сайта, статьи под поиск, ответы Алисы, проверка сайта</span></span></span></div><div class="mv3-row"><span class="mv3-ib"><svg class="mv3-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><span class="mv3-tx"><a class="mv3-t" href="../../../uslugi.html">Яндекс Карты <span class="mv-arr" aria-hidden="true">→</span></a><span class="mv3-s">Чтобы на картах выбирали вас · <span class="mv3-in">Карточка компании, ответы на отзывы, публикации и фото в карточке</span></span></span></div><div class="mv3-row"><span class="mv3-ib"><svg class="mv3-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></svg></span><span class="mv3-tx"><a class="mv3-t" href="../../../uslugi.html">Маркетинг под ключ <span class="mv-arr" aria-hidden="true">→</span></a><span class="mv3-s">Весь маркетинг в одних руках · <span class="mv3-in">Стратегия и план, соцсети, сайт и Карты, проверка текстов и рекламы по закону</span></span></span></div></div></div></div></header><div class="mob mv3m"><div class="mv3m-i"><span class="mv3-ib"><svg class="mv3-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 4 12.5z"/></svg></span><span class="mv3-tx"><a class="mv3m-t" href="../../../uslugi-socseti.html">Соцсети</a><span class="mv3m-in">Сообщество ВКонтакте, канал в Дзене, контент-план, тексты и оформление</span></span></div><div class="mv3m-i"><span class="mv3-ib"><svg class="mv3-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span><span class="mv3-tx"><a class="mv3m-t" href="../../../uslugi.html">Сайт в Яндексе</a><span class="mv3m-in">SEO-продвижение сайта, статьи под поиск, ответы Алисы, проверка сайта</span></span></div><div class="mv3m-i"><span class="mv3-ib"><svg class="mv3-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><span class="mv3-tx"><a class="mv3m-t" href="../../../uslugi.html">Яндекс Карты</a><span class="mv3m-in">Карточка компании, ответы на отзывы, публикации и фото в карточке</span></span></div><div class="mv3m-i"><span class="mv3-ib"><svg class="mv3-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></svg></span><span class="mv3-tx"><a class="mv3m-t" href="../../../uslugi.html">Маркетинг под ключ</a><span class="mv3m-in">Стратегия и план, соцсети, сайт и Карты, проверка текстов и рекламы по закону</span></span></div><div class="plain"><a href="../../../uslugi.html">Услуги и цены</a><a href="../../../index.html#how">Как работаем</a><a href="../../../blog.html">Блог</a><a href="../../../index.html#about">О специалисте</a></div><a class="btn or" href="../../../uslugi.html">Рассчитать стоимость</a><a class="tl2" href="../../../razbor.html">Бесплатный разбор за 24 часа</a></div>
+
+
+<section class="sec pg-sec pg-hero grid-bg" id="hero">
+  <div class="wrap">
+    <p class="kicker">Брендбук</p>
+    <div class="title pg-title"><span class="t1"><b></b><b></b><b></b><b></b>Паспорт бизнеса,</span><span class="t2">по которому вас</span><span class="t3">узнают</span></div>
+    <div class="pg-hero-grid">
+      <div class="pg-copy">
+        <p class="lead">Пока паспорта нет, каждый новый макет спорит с прошлым. Другой цвет, другой тон, другой знак. Человек видит не компанию, а пачку случайных картинок и не запоминает, с кем говорил.</p>
+        <p class="price"><i></i>Цена после бесплатного разбора</p>
+        <p class="note">Одна и та же пометка на обоих пакетах. Сумму называем после разбора, когда понятен объём. Это не оферта.</p>
+        <p class="note">Два пути, не два прайса наугад. Какой ваш — скажем на бесплатном разборе за <span class="num" data-to="24"><span class="ghost">24</span><span class="val">24</span></span> часа, письменно.</p>
+        <a class="btn or" href="#zero">Смотреть оба пакета</a>
+      </div>
+      <div class="pass" aria-hidden="true">
+      <article class="sheet sh3"><b>Шрифты</b><p class="ms">Montserrat</p><p class="is">Inter — обычная речь. У каждого своя роль.</p></article>
+      <article class="sheet sh2"><b>Цвета</b><div class="dots"><i style="background:#0C0D0F"></i><i style="background:#FF5B02"></i><i style="background:#0B3EE9"></i><i style="background:#F6F2EC"></i></div><small>#0C0D0F · #FF5B02 · #0B3EE9 · #F6F2EC</small></article>
+      <article class="sheet sh1"><b>Знак</b><svg class="marklogo" role="img" aria-label="KLIQ" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 737.6 162.0"><g transform="translate(20,20)"><svg x="0.00" y="-5.14" width="420.43" height="135.36" viewBox="-20.0 -736.0 2943.0 947.5" overflow="visible"><defs><linearGradient id="cf2a" x1="0.1" y1="0" x2="0.75" y2="1"><stop offset="0" stop-color="#FFA35A"/><stop offset=".38" stop-color="#FF6E14"/><stop offset=".8" stop-color="#FF5600"/><stop offset="1" stop-color="#F04A00"/></linearGradient>
+<linearGradient id="cs2a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="bv2a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE2C4"/><stop offset=".5" stop-color="#FFB27A" stop-opacity=".2"/><stop offset="1" stop-color="#C24000"/></linearGradient>
+<radialGradient id="rs2a"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<filter id="sh2a" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.6"/></filter>
+<filter id="sh2a2a" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation=".5"/></filter>
+<clipPath id="cc2a"><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z"/></clipPath><mask id="m2a" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6578.0" height="6000"><rect x="-2000" y="-2000" width="6578.0" height="6000" fill="#fff"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(2193.5,306.08) scale(1,-1) rotate(-14) scale(22.06357142857143) translate(-3,-2)" fill="#000" stroke="#000" stroke-width="1.5863252290459386" stroke-linejoin="round"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(2193.5,306.08) scale(1,-1) rotate(-14) scale(22.06357142857143) translate(-3,-2) translate(1.1,1.4)" fill="#000" stroke="#000" stroke-width="1.5863252290459386" stroke-linejoin="round"/></mask></defs><g transform="scale(1,-1)"><g fill="#0C0D0F" ><path d="M268 150 255 409 519 700H776L480 374L349 240ZM57 0V700H289V0ZM517 0 311 272 464 434 790 0Z" transform="translate(0,0)"/><path d="M57 0V700H293V183H609V0Z" transform="translate(759.0,0)"/><path d="M57 0V700H293V0Z" transform="translate(1372.0,0)"/><path d="M424.5 -16Q339 -16 266.5 11.0Q194 38 141.0 87.5Q88 137 58.5 203.97142857142856Q29 270.9428571428571 29 350.4714285714286Q29 430 58.503311258278146 496.2857142857143Q88.00662251655629 562.5714285714286 141.00331125827813 612.2857142857142Q194 662 266.42788461538464 689.0Q338.8557692307692 716 424 716Q510 716 582.0 689.0Q654 662 706.9966887417219 612.2857142857142Q759.9933774834437 562.5714285714286 789.4966887417219 496.2857142857143Q819 430 819 350.4714285714286Q819 270.9428571428571 789.5 203.97142857142856Q760 137 707.0 87.5Q654 38 582.0 11.0Q510 -16 424.5 -16ZM423.95522388059703 175Q457 175 485.5 187.0Q514 199 535.5 221.5Q557 244 569.0 276.5Q581 309 581 350Q581 391 569.0 423.5Q557 456 535.5 478.5Q514 501 485.54477611940297 513.0Q457.089552238806 525 424.04477611940297 525Q391 525 362.5 513.0Q334 501 312.5 478.5Q291 456 279.0 423.5Q267 391 267 350Q267 309 279.0 276.5Q291 244 312.5 221.5Q334 199 362.45522388059703 187.0Q390.91044776119406 175 423.95522388059703 175Z" transform="translate(1730.0,0)" mask="url(#m2a)"/></g><g transform="translate(2193.5,306.08) scale(1,-1) rotate(-14) scale(22.06357142857143) translate(-3,-2)"><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(2.2,3.2)" fill="#2a0e00" opacity="0.28" filter="url(#sh2a)"/>
+<path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(1.2,1.6)" fill="#3a1400" opacity="0.22" filter="url(#sh2a2a)"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(1.350,1.710)" fill="#8A2800"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(1.275,1.615)" fill="#8E2900"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(1.200,1.520)" fill="#922B00"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(1.125,1.425)" fill="#972D00"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(1.050,1.330)" fill="#9B2F00"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.975,1.235)" fill="#9F3100"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.900,1.140)" fill="#A43300"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.825,1.045)" fill="#A83500"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.750,0.950)" fill="#AD3700"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.675,0.855)" fill="#B13900"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.600,0.760)" fill="#B53A00"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.525,0.665)" fill="#BA3C00"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.450,0.570)" fill="#BE3E00"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.375,0.475)" fill="#C34000"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.300,0.380)" fill="#C74200"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.225,0.285)" fill="#CB4400"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.150,0.190)" fill="#D04600"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.075,0.095)" fill="#D44800"/>
+<path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" fill="url(#cf2a)"/>
+<g clip-path="url(#cc2a)">
+ <path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" fill="none" stroke="url(#bv2a)" stroke-width="1.5"/>
+ <ellipse cx="6" cy="7.5" rx="6.5" ry="7.5" fill="url(#rs2a)"/>
+ <path d="M3.6 4.2 L4.1 17.4" stroke="#fff" stroke-opacity=".85" stroke-width=".55" stroke-linecap="round"/>
+ <ellipse cx="11.5" cy="20.5" rx="5" ry="3.5" fill="#B83A00" opacity=".35"/>
+</g>
+<path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" fill="none" stroke="#8E2C00" stroke-width=".2" stroke-linejoin="round" opacity=".8"/></g></g></svg><rect x="432.42857142857144" y="8.0" width="5.0" height="92.0" fill="#0B3EE9"/><g transform="translate(469.42857142857144,70.0)"><g fill="#0B3EE9" transform="scale(0.05714285714285714,-0.05714285714285714)"><path d="M516.5151745068285 0 320.1722306525038 332.654779969651 478.6919575113809 426.51820940819425 740.3118361153263 0ZM70.89529590288315 0V700H268.41578148710164V0ZM210.96661608497723 267.89529590288316V427.51820940819425H465.41578148710164V267.89529590288316ZM497.6578148710167 328.7238239757208 315.4135053110774 348.551593323217 530.067526555387 700H737.5880121396054Z" transform="translate(0,0)"/><path d="M103.75948406676783 -11.758725341426404Q83.62139605462822 -11.758725341426404 61.414264036418814 -8.913884673748104Q39.20713201820941 -6.069044006069802 14 0L24.758725341426405 162.00227617602428Q39.0690440060698 158.69195751138088 52.3103186646434 158.69195751138088Q92.55159332321699 158.69195751138088 113.56866464339909 191.46775417298937Q134.5857359635812 224.24355083459787 143.13732928679818 283.24317147192716Q151.68892261001517 342.24279210925647 154.30955993930198 421.1039453717754L163.61987860394538 700H727.6221547799696V0H532.5500758725341V586.5500758725341L576.1024279210926 543.0667678300456H293.48406676783003L332.9673748103187 588.9294385432473L327.7261001517451 428.5523520485584Q324.7261001517451 326.62139605462824 314.07094081942336 245.36267071320182Q303.41578148710164 164.1039453717754 279.3467374810318 106.62101669195751Q255.27769347496206 49.138088012139605 212.72572078907436 18.6896813353566Q170.17374810318665 -11.758725341426404 103.75948406676783 -11.758725341426404Z" transform="translate(970.0,0)"/><path d="M75.03338391502277 0V700H270.10546282245826V288.52124430955996L559.2048558421851 700H745.2078907435508V0H550.1358118361153V410.47875569044004L261.7261001517451 0Z" transform="translate(1993.0,0)"/><path d="M516.5151745068285 0 320.1722306525038 332.654779969651 478.6919575113809 426.51820940819425 740.3118361153263 0ZM70.89529590288315 0V700H268.41578148710164V0ZM210.96661608497723 267.89529590288316V427.51820940819425H465.41578148710164V267.89529590288316ZM497.6578148710167 328.7238239757208 315.4135053110774 348.551593323217 530.067526555387 700H737.5880121396054Z" transform="translate(3033.0,0)"/></g></g></g></svg><small>У Q нет хвостика. На его месте оранжевый курсор.</small></article>
+    </div>
+    </div>
+    <div class="cards2">
+      <article class="card"><span class="tag or">С нуля</span><h3>Платформа, знак, носители</h3><p>Платформа бренда, логотип, цвета, шрифты, носители и правила соцсетей. Для тех, у кого системы ещё нет или знак ни на что не опирается.</p></article>
+      <article class="card main"><span class="tag or">Если что-то уже есть</span><h3>Аудит и одна система</h3><p>Аудит того, что уже живёт, доработка слабых мест и сведение в одну систему. Сильное не выбрасываем и не рисуем заново ради новизны.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec pg-sec" id="pain">
+  <div class="in split">
+    <div>
+      <p class="kicker">Боль</p>
+      <h2 class="h2">Картинка <span class="mark">живёт</span> сама по себе</h2>
+      <p class="lead">Это не про «красоту». Это про то, что вас путают и вам стыдно отправить ссылку на свои же страницы.</p>
+    </div>
+    <div class="stack">
+      <div class="mini fade" style="--d:40ms">
+        <b>Знак есть, правил нет</b>
+        <p>Его нарисовали один раз. Дальше каждый делает «примерно так». В соцсетях одна обложка, на бланке другая, в подписи письма третья. Новый человек просит файл. Файла нет: есть картинка из переписки. Её растягивают, и знак рассыпается.</p>
+      </div>
+      <div class="mini fade" style="--d:90ms">
+        <b>Тексты звучат как три компании</b>
+        <p>В объявлении вы смелые, на сайте осторожные, в ответе клиенту — как вышло сегодня. Вас не запоминают. Рядом стоит другой, у кого картинка хотя бы повторяется, и выбирают его просто потому, что он узнаваем.</p>
+      </div>
+      <div class="mini fade" style="--d:140ms">
+        <b>Каждый макет начинается с нуля</b>
+        <p>Подрядчик, печать, новый пост — и снова вопрос «а как у нас принято?». Ответа нет, есть вкус конкретного человека в конкретный день. Деньги уходят на одноразовые картинки, которые завтра уже не собрать в одно целое.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec pg-sec grid-bg" id="dream">
+  <div class="in split">
+    <div>
+      <p class="kicker">Мечта и результат</p>
+      <h2 class="h2">Открыли один документ <span class="mark">и</span> сделали</h2>
+    </div>
+    <div>
+      <p class="lead fade">В паспорте лежат знак, цвета, шрифты, тон речи и правила для картинок. Любой, кто делает вам пост, бланк или обложку, собирает это так же, не «на глаз». Вас узнают раньше, чем прочитают название: в ленте, на бумаге и в письме это одна компания.</p>
+      <div class="rows">
+        <div class="row fade" style="--d:60ms"><b>Узнаваемость</b><p>Повторяется лицо, а не случайный кадр. <em>Даёт</em> память: человек видел вас вчера и узнаёт сегодня.</p></div>
+        <div class="row fade" style="--d:110ms"><b>Скорость</b><p>Новый макет не обсуждают с нуля. <em>Даёт</em> спокойные сроки у печати и в ленте.</p></div>
+        <div class="row fade" style="--d:160ms"><b>Один голос</b><p>Слова на сайте и в переписке из одной платформы. <em>Даёт</em> доверие: с вами говорят, а не с тремя разными.</p></div>
+        <div class="row fade" style="--d:210ms"><b>Можно без нас</b><p>Паспорт написан короткими правилами. <em>Даёт</em> свободу: дальше вы пользуетесь системой сами.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec pg-sec" id="zero">
+  <div class="in split">
+    <div>
+      <p class="kicker">Пакет</p>
+      <h2 class="h2">С <span class="mark">нуля</span></h2>
+      <p class="lead">Когда знака нет или он ни на что не опирается. Собираем платформу бренда и всё, чем она живёт снаружи.</p>
+      <p class="price"><i></i>Цена после бесплатного разбора</p>
+    </div>
+    <div class="rows">
+      <div class="row fade" style="--d:30ms"><b>Платформа бренда</b><p>Кто вы, для кого, чем полезны и как говорите. <em>Даёт</em> один смысл: объявление, сайт и ответ клиенту больше не спорят.</p></div>
+      <div class="row fade" style="--d:70ms"><b>Логотип</b><p>Знак и правила: где стоит, какой размер ещё читается, чего делать нельзя. <em>Даёт</em> целый знак, а не обрывок из чата.</p></div>
+      <div class="row fade" style="--d:110ms"><b>Цвета</b><p>Короткая палитра и как цвета стоят рядом. <em>Даёт</em> спокойную картинку без случайного цвета в каждом макете.</p></div>
+      <div class="row fade" style="--d:150ms"><b>Шрифты</b><p>Пара шрифтов: заголовок отдельно, текст отдельно. <em>Даёт</em> ясное чтение, глаз сразу видит главное.</p></div>
+      <div class="row fade" style="--d:190ms"><b>Носители</b><p>Визитка, бланк, подпись письма, аватар, обложка. <em>Даёт</em> образцы, с которых повторяют, а не выдумывают заново.</p></div>
+      <div class="row fade" style="--d:230ms"><b>Соцсети</b><p>Правила аватара, обложки и шаблона публикации. <em>Даёт</em> ленту одной компании, даже если пишут разные люди.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec pg-sec grid-bg" id="have">
+  <div class="in split">
+    <div>
+      <p class="kicker">Пакет</p>
+      <h2 class="h2">Если что-то уже <span class="mark">есть</span></h2>
+      <p class="lead">Знак, цвета или лента уже живут. Не выбрасываем это. Проверяем, оставляем сильное и сшиваем в одну систему.</p>
+      <p class="price"><i></i>Цена после бесплатного разбора</p>
+    </div>
+    <div class="rows">
+      <div class="row fade" style="--d:30ms"><b>Аудит текущего</b><p>Смотрим знак, цвета, шрифты, носители и соцсети как они есть. <em>Даёт</em> карту: что узнают, что путает, чего нет.</p></div>
+      <div class="row fade" style="--d:70ms"><b>Что оставить</b><p>Фиксируем, к чему люди уже привыкли. <em>Даёт</em> экономию: не рисуем заново то, что держит лицо.</p></div>
+      <div class="row fade" style="--d:110ms"><b>Доработка</b><p>Подтягиваем слабое: мелкий размер, спорный цвет, шрифт без пары. <em>Даёт</em> цельную картинку без лишней ломки.</p></div>
+      <div class="row fade" style="--d:150ms"><b>Одна система</b><p>Вместо папки «разное» — один паспорт. <em>Даёт</em> предсказуемый вид, когда файл уходит в печать или в ленту.</p></div>
+      <div class="row fade" style="--d:190ms"><b>Правила на день</b><p>Короткие запреты и живые образцы. <em>Даёт</em> то, что через месяц картинка не расползается обратно.</p></div>
+      <div class="row fade" style="--d:230ms"><b>Файлы знака</b><p>Знак для экрана и для печати вместе с документом. <em>Даёт</em> конец поискам «той самой картинки из чата».</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec pg-sec" id="steps">
+  <div class="in">
+    <p class="kicker">Как идёт работа</p>
+    <h2 class="h2">Пять шагов и честный <span class="mark">срок</span></h2>
+    <p class="lead">Ориентир для обычного объёма: 3–4 недели с нуля и 2–3 недели, если система уже начата. Точный календарь пишем после разбора и держим его в переписке. Если носителей больше базы, срок называем до старта, не в середине.</p>
+    <div class="film">
+      <div class="st fade" style="--d:40ms"><span class="n">01</span><b>Разбор</b><p>Смотрим, что уже есть, и говорим, какой пакет ваш. Письменно и бесплатно.</p><span class="when">24 часа</span></div>
+      <div class="st fade" style="--d:80ms"><span class="n">02</span><b>Смысл</b><p>Платформа бренда: слова, от которых дальше не отходим. Если база есть — этот шаг короче.</p><span class="when">до 7 дней</span></div>
+      <div class="st fade" style="--d:120ms"><span class="n">03</span><b>Знак и шрифт</b><p>Логотип, цвета и шрифты. Показываем и фиксируем то, с чем идём дальше.</p><span class="when">около недели</span></div>
+      <div class="st fade" style="--d:160ms"><span class="n">04</span><b>Носители</b><p>Визитка, бланк, подпись, аватар, обложка и правила соцсетей — образцы, не намёки.</p><span class="when">около недели</span></div>
+      <div class="st fade" style="--d:200ms"><span class="n">05</span><b>Паспорт</b><p>Собираем документ и файлы. Правки — по списку, который записали до старта.</p><span class="when">несколько дней</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec pg-sec grid-bg" id="promise">
+  <div class="in">
+    <p class="kicker">Снимаем риск</p>
+    <h2 class="h2">Только то, что можем <span class="mark">сделать</span></h2>
+    <p class="lead">Паспорт — это документ и файлы. Не талисман и не обещание, что вас полюбят все.</p>
+    <div class="pair" style="margin-top:14px">
+      <div class="fade">
+        <h3>Обещаем</h3>
+        <div class="rows">
+          <div class="row"><b>Состав по плану</b><p>В паспорте будет то, что записали до старта: пакет, правила, файлы. <em>Даёт</em> работу без сюрприза «это отдельно».</p></div>
+          <div class="row"><b>Правки по списку</b><p>Сколько кругов правок — фиксируем письменно заранее. <em>Даёт</em> ясную границу: что входит, то делаем.</p></div>
+          <div class="row"><b>Три жизни знака</b><p>Покажем мелкий размер, бумажный образец и шаблон соцсети. <em>Даёт</em> систему, а не одну красивую картинку.</p></div>
+        </div>
+      </div>
+      <div class="v" aria-hidden="true"></div>
+      <div class="fade" style="--d:80ms">
+        <h3>Не обещаем</h3>
+        <div class="rows">
+          <div class="row"><b>Вкус каждого</b><p>Знак не обязан нравиться всем. <em>Даёт</em> честный разговор: спорим о правилах, не о «мне не зашло».</p></div>
+          <div class="row"><b>Продажи из логотипа</b><p>Картинка сама по себе не приводит клиентов. <em>Даёт</em> трезвое ожидание: паспорт про узнаваемость, не про кассу.</p></div>
+          <div class="row"><b>Регистрацию знака</b><p>В Роспатент этот пакет не ходит. <em>Даёт</em> ясную границу: паспорт готовит знак к работе, регистрация — отдельный шаг, если решите.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec pg-sec" id="sample">
+  <div class="in split">
+    <div>
+      <p class="kicker">Живой пример</p>
+      <h2 class="h2">Паспорт самого <span class="mark">KLIQ</span></h2>
+      <p class="lead">Это наш документ, не история клиента. По нему собран знак, который вы видите на этой странице. Чужие победы мы не рисуем.</p>
+      <svg class="marklogo" role="img" aria-label="KLIQ" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 737.6 162.0"><g transform="translate(20,20)"><svg x="0.00" y="-5.14" width="420.43" height="135.36" viewBox="-20.0 -736.0 2943.0 947.5" overflow="visible"><defs><linearGradient id="cf2b" x1="0.1" y1="0" x2="0.75" y2="1"><stop offset="0" stop-color="#FFA35A"/><stop offset=".38" stop-color="#FF6E14"/><stop offset=".8" stop-color="#FF5600"/><stop offset="1" stop-color="#F04A00"/></linearGradient>
+<linearGradient id="cs2b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="bv2b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE2C4"/><stop offset=".5" stop-color="#FFB27A" stop-opacity=".2"/><stop offset="1" stop-color="#C24000"/></linearGradient>
+<radialGradient id="rs2b"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<filter id="sh2b" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.6"/></filter>
+<filter id="sh2b2b" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation=".5"/></filter>
+<clipPath id="cc2b"><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z"/></clipPath><mask id="m2b" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6578.0" height="6000"><rect x="-2000" y="-2000" width="6578.0" height="6000" fill="#fff"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(2193.5,306.08) scale(1,-1) rotate(-14) scale(22.06357142857143) translate(-3,-2)" fill="#000" stroke="#000" stroke-width="1.5863252290459386" stroke-linejoin="round"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(2193.5,306.08) scale(1,-1) rotate(-14) scale(22.06357142857143) translate(-3,-2) translate(1.1,1.4)" fill="#000" stroke="#000" stroke-width="1.5863252290459386" stroke-linejoin="round"/></mask></defs><g transform="scale(1,-1)"><g fill="#0C0D0F" ><path d="M268 150 255 409 519 700H776L480 374L349 240ZM57 0V700H289V0ZM517 0 311 272 464 434 790 0Z" transform="translate(0,0)"/><path d="M57 0V700H293V183H609V0Z" transform="translate(759.0,0)"/><path d="M57 0V700H293V0Z" transform="translate(1372.0,0)"/><path d="M424.5 -16Q339 -16 266.5 11.0Q194 38 141.0 87.5Q88 137 58.5 203.97142857142856Q29 270.9428571428571 29 350.4714285714286Q29 430 58.503311258278146 496.2857142857143Q88.00662251655629 562.5714285714286 141.00331125827813 612.2857142857142Q194 662 266.42788461538464 689.0Q338.8557692307692 716 424 716Q510 716 582.0 689.0Q654 662 706.9966887417219 612.2857142857142Q759.9933774834437 562.5714285714286 789.4966887417219 496.2857142857143Q819 430 819 350.4714285714286Q819 270.9428571428571 789.5 203.97142857142856Q760 137 707.0 87.5Q654 38 582.0 11.0Q510 -16 424.5 -16ZM423.95522388059703 175Q457 175 485.5 187.0Q514 199 535.5 221.5Q557 244 569.0 276.5Q581 309 581 350Q581 391 569.0 423.5Q557 456 535.5 478.5Q514 501 485.54477611940297 513.0Q457.089552238806 525 424.04477611940297 525Q391 525 362.5 513.0Q334 501 312.5 478.5Q291 456 279.0 423.5Q267 391 267 350Q267 309 279.0 276.5Q291 244 312.5 221.5Q334 199 362.45522388059703 187.0Q390.91044776119406 175 423.95522388059703 175Z" transform="translate(1730.0,0)" mask="url(#m2b)"/></g><g transform="translate(2193.5,306.08) scale(1,-1) rotate(-14) scale(22.06357142857143) translate(-3,-2)"><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(2.2,3.2)" fill="#2a0e00" opacity="0.28" filter="url(#sh2b)"/>
+<path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(1.2,1.6)" fill="#3a1400" opacity="0.22" filter="url(#sh2b2b)"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(1.350,1.710)" fill="#8A2800"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(1.275,1.615)" fill="#8E2900"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(1.200,1.520)" fill="#922B00"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(1.125,1.425)" fill="#972D00"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(1.050,1.330)" fill="#9B2F00"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.975,1.235)" fill="#9F3100"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.900,1.140)" fill="#A43300"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.825,1.045)" fill="#A83500"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.750,0.950)" fill="#AD3700"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.675,0.855)" fill="#B13900"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.600,0.760)" fill="#B53A00"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.525,0.665)" fill="#BA3C00"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.450,0.570)" fill="#BE3E00"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.375,0.475)" fill="#C34000"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.300,0.380)" fill="#C74200"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.225,0.285)" fill="#CB4400"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.150,0.190)" fill="#D04600"/><path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" transform="translate(0.075,0.095)" fill="#D44800"/>
+<path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" fill="url(#cf2b)"/>
+<g clip-path="url(#cc2b)">
+ <path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" fill="none" stroke="url(#bv2b)" stroke-width="1.5"/>
+ <ellipse cx="6" cy="7.5" rx="6.5" ry="7.5" fill="url(#rs2b)"/>
+ <path d="M3.6 4.2 L4.1 17.4" stroke="#fff" stroke-opacity=".85" stroke-width=".55" stroke-linecap="round"/>
+ <ellipse cx="11.5" cy="20.5" rx="5" ry="3.5" fill="#B83A00" opacity=".35"/>
+</g>
+<path d="M3 2 L3 19.5 L7.6 15.2 L10.6 22 L13.9 20.6 L10.9 13.9 L17.4 13.6 Z" fill="none" stroke="#8E2C00" stroke-width=".2" stroke-linejoin="round" opacity=".8"/></g></g></svg><rect x="432.42857142857144" y="8.0" width="5.0" height="92.0" fill="#0B3EE9"/><g transform="translate(469.42857142857144,70.0)"><g fill="#0B3EE9" transform="scale(0.05714285714285714,-0.05714285714285714)"><path d="M516.5151745068285 0 320.1722306525038 332.654779969651 478.6919575113809 426.51820940819425 740.3118361153263 0ZM70.89529590288315 0V700H268.41578148710164V0ZM210.96661608497723 267.89529590288316V427.51820940819425H465.41578148710164V267.89529590288316ZM497.6578148710167 328.7238239757208 315.4135053110774 348.551593323217 530.067526555387 700H737.5880121396054Z" transform="translate(0,0)"/><path d="M103.75948406676783 -11.758725341426404Q83.62139605462822 -11.758725341426404 61.414264036418814 -8.913884673748104Q39.20713201820941 -6.069044006069802 14 0L24.758725341426405 162.00227617602428Q39.0690440060698 158.69195751138088 52.3103186646434 158.69195751138088Q92.55159332321699 158.69195751138088 113.56866464339909 191.46775417298937Q134.5857359635812 224.24355083459787 143.13732928679818 283.24317147192716Q151.68892261001517 342.24279210925647 154.30955993930198 421.1039453717754L163.61987860394538 700H727.6221547799696V0H532.5500758725341V586.5500758725341L576.1024279210926 543.0667678300456H293.48406676783003L332.9673748103187 588.9294385432473L327.7261001517451 428.5523520485584Q324.7261001517451 326.62139605462824 314.07094081942336 245.36267071320182Q303.41578148710164 164.1039453717754 279.3467374810318 106.62101669195751Q255.27769347496206 49.138088012139605 212.72572078907436 18.6896813353566Q170.17374810318665 -11.758725341426404 103.75948406676783 -11.758725341426404Z" transform="translate(970.0,0)"/><path d="M75.03338391502277 0V700H270.10546282245826V288.52124430955996L559.2048558421851 700H745.2078907435508V0H550.1358118361153V410.47875569044004L261.7261001517451 0Z" transform="translate(1993.0,0)"/><path d="M516.5151745068285 0 320.1722306525038 332.654779969651 478.6919575113809 426.51820940819425 740.3118361153263 0ZM70.89529590288315 0V700H268.41578148710164V0ZM210.96661608497723 267.89529590288316V427.51820940819425H465.41578148710164V267.89529590288316ZM497.6578148710167 328.7238239757208 315.4135053110774 348.551593323217 530.067526555387 700H737.5880121396054Z" transform="translate(3033.0,0)"/></g></g></g></svg>
+      <div class="types">
+        <p class="ms">Заголовок — Montserrat</p>
+        <p class="is">Обычная речь — Inter. У каждого шрифта своя роль, они не спорят.</p>
+      </div>
+    </div>
+    <div class="fade" style="--d:60ms">
+      <p class="lead" style="margin-top:0">У буквы Q нет хвостика. На его месте оранжевый курсор: он и есть акцент. Чёрный держит текст и знак. Синий включаем точечно, не заливаем им экран. Тёплый светлый фон нужен, чтобы знаку было чем дышать. Любой новый макет сверяют с этим листом, а не с памятью.</p>
+      <ul class="swatch">
+        <li><i style="background:#0C0D0F"></i><b>Чёрный</b><span>#0C0D0F</span><em>Текст и знак</em></li>
+        <li><i style="background:#FF5B02"></i><b>Оранжевый</b><span>#FF5B02</span><em>Акцент и курсор</em></li>
+        <li><i style="background:#0B3EE9"></i><b>Синий</b><span>#0B3EE9</span><em>Точечно, не фоном</em></li>
+        <li><i style="background:#F6F2EC;box-shadow:inset 0 0 0 1px rgba(12,13,15,.14)"></i><b>Светлый</b><span>#F6F2EC</span><em>Воздух страницы</em></li>
+      </ul>
+      <p class="note">Так и читается паспорт: открыл цвет, увидел роль, сделал материал так же. Без отдельной лекции.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec pg-sec grid-bg" id="faq">
+  <div class="in">
+    <p class="kicker">Вопросы</p>
+    <h2 class="h2">Коротко, до того как <span class="mark">писать</span></h2>
+    <div class="faq" style="margin-top:8px">
+      <div class="q fade"><b>Чем пакеты отличаются по делу?</b><p>«С нуля» — когда системы нет и знак ни на что не опирается. «Если что-то уже есть» — когда есть за что зацепиться и глупо рисовать всё заново. Оба кончаются одним: паспортом, которым можно пользоваться.</p></div>
+      <div class="q fade" style="--d:40ms"><b>Почему на обоих одна и та же цена?</b><p>Цены брендбука ещё нет в утверждённом виде. После бесплатного разбора называем сумму под ваш объём. Пометка одна: «Цена после бесплатного разбора». Для обоих пакетов правило одно.</p></div>
+      <div class="q fade" style="--d:80ms"><b>Что нужно от меня?</b><p>Абзац, чем вы занимаетесь. Кому продаёте. Что бесит в текущей картинке. Файлы и ссылки на соцсети, если они есть. Нет файлов — начнём с разбора, не с упрёка.</p></div>
+      <div class="q fade" style="--d:120ms"><b>Это стиль на все носители мира?</b><p>База: знак, цвет, шрифт, основные носители, соцсети. Сеть филиалов, длинная упаковка, форма для сотрудников — шире базы. Если у вас так, скажем на разборе и не спрячем объём в общую фразу.</p></div>
+      <div class="q fade" style="--d:160ms"><b>Кто сможет пользоваться без вас?</b><p>Вы и те, кто делает тексты, картинки и печать. Правила короткие: что можно, чего нельзя, как выглядит образец. Отдельный словарь для посвящённых не нужен.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec pg-sec" id="contact">
+  <div class="in split">
+    <div>
+      <p class="kicker">Связь</p>
+      <h2 class="h2">Напишите, с какого пакета <span class="mark">начать</span></h2>
+      <p class="lead">Разберём вашу картинку бесплатно и за 24 часа ответим письменно: какой пакет подходит, что войдёт в работу и какая сумма. Звонок не нужен. Номер здесь не просим.</p>
+      <p class="note">Кнопки в макете без боевых ссылок. Место под QR — тоже заглушка, поставим живой код вместе со ссылкой.</p>
+      <p class="foot">© 2026 KLIQ · Макет на показ · Цены брендбука не утверждены</p>
+    </div>
+    <div class="cta-row fade" style="--d:80ms">
+      <div class="btns">
+        <a class="btn" href="#">Telegram</a>
+        <a class="btn ghost" href="#">ВКонтакте</a>
+        <a class="btn ghost" href="#">MAX</a>
+      </div>
+      <div class="qr"><svg viewBox="0 0 86 86" aria-hidden="true"><rect width="86" height="86" rx="10" fill="#fff" stroke="rgba(12,13,15,.12)"/><path fill="#0C0D0F" d="M8 8h24v24H8zm6 6h12v12H14zM54 8h24v24H54zm6 6h12v12H60zM8 54h24v24H8zm6 6h12v12H14z"/><path fill="#FF5B02" d="M38 12h6v6h-6zM46 20h6v6h-6zM38 28h8v6h-8zM56 38h6v6h-6zM66 46h8v6h-8zM38 40h6v8h-6zM48 50h8v6h-8zM38 60h6v8h-6zM50 66h8v8h-8zM62 60h8v6h-8zM72 70h6v6h-6zM44 38h4v4h-4z"/></svg><span>Место под QR-код</span></div>
+    </div>
+  </div>
+</section>
+
+
+
+<footer class="foot"><div class="wrap"><div class="g"><div><a class="logo" href="../../../index.html"><span class="w">KLIQ<img src="../../../assets/cursor.svg" alt=""></span><span class="sep"></span><span class="ru">КЛИК</span></a><p style="margin-top:18px;max-width:300px">Маркетинг, который двигает бизнес. Работаем по всей России.</p></div><div><h4>Услуги</h4><p><a href="../../../uslugi-socseti.html">Соцсети</a></p><p><a href="../../../uslugi.html">Сайт в Яндексе</a></p><p><a href="../../../uslugi.html">Яндекс Карты</a></p><p><a href="../../../uslugi.html">Маркетинг под ключ</a></p></div><div><h4>Компания</h4><p><a href="../../../index.html#how">Как работаем</a></p><p><a href="../../../index.html#about">О специалисте</a></p><p><a href="../../../blog.html">Блог</a></p><p><a href="../../../razbor.html">Бесплатный разбор</a></p></div><div><h4>Связь (письменно)</h4><p>Telegram</p><p>ВКонтакте</p><p>MAX</p></div><div><h4>Документы</h4><p>Политика конфиденциальности</p><p>Согласие на обработку данных</p><p>Cookie</p><p>Пользовательское соглашение</p><p>Реквизиты</p></div></div><div class="bt"><span>© 2026 KLIQ · реквизиты — заглушка</span><span>Отвечаем письменно в мессенджере</span></div></div></footer>
+<script src="../../../proto.js"></script>
+<script>
+
+document.documentElement.classList.add("js");
+(function(){
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function fmt(n){return n.toLocaleString("ru-RU")}
+  function run(node){
+    if(node.dataset.done)return; node.dataset.done="1";
+    var to=+node.dataset.to, val=node.querySelector(".val"); if(!val)return;
+    if(reduce){val.textContent=fmt(to);return}
+    var t0=performance.now();
+    function frame(t){
+      var k=Math.min(1,(t-t0)/900); k=1-Math.pow(1-k,3);
+      val.textContent=fmt(Math.round(to*k));
+      if(k<1)requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;
+      e.target.classList.add("inview");
+      e.target.querySelectorAll("[data-to]").forEach(run);
+      io.unobserve(e.target);
+    });
+  },{threshold:.12});
+  document.querySelectorAll(".pg-sec").forEach(function(s){io.observe(s)});
+})();
+
+</script>
+</body>
+</html>

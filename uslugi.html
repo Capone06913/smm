@@ -642,7 +642,7 @@ var SERVICES=[
  {id:'web',n:'Сайт под ключ',s:'Создание сайта под ключ с базовым SEO для ПК и телефона',ic:'web',price:function(){return X.siteBuild.from},unit:'разово',href:'uslugi-site.html',ready:1},
  {id:'full',n:'Маркетинг под ключ',s:'Комплексное продвижение бизнеса: все каналы, запуск за 72 часа, отчёт по пятницам',ic:'star',price:function(){return X.full[0].p},unit:'/ мес',href:'uslugi-marketing.html',ready:1,flag:1}
 ];
-$('mkGrid').innerHTML=SERVICES.map(function(s){return '<a class="mk-i" href="'+s.href+'"><span class="mk-ib">'+IC[s.ic]+'</span><span class="mk-tx"><b>'+s.n+'</b><span>'+s.s+'</span></span><span class="mk-ar">→</span></a>'}).join('');
+$('mkGrid').innerHTML=SERVICES.map(function(s){return '<a class="mk-i" href="'+s.href+'"><span class="mk-ib">'+IC[s.ic]+'</span><span class="mk-tx"><b>'+s.n+'</b><span>'+({"Соцсети под ключ":"Лента с характером","Яндекс Поиск (SEO)":"Свои в выдаче","Яндекс Карты":"Сюда хочется заехать","Авито под ключ":"Витрина, а не барахолка","PR и голос в СМИ":"Ваше имя в заголовках","Брендбук за 7 дней":"Свой почерк бренда","Сайт под ключ":"Не очередной шаблон","Маркетинг под ключ":"Маркетинг без хаоса"}[s.n]||s.s)+'</span></span><span class="mk-ar">→</span></a>'}).join('');
 $('catGrid').innerHTML=SERVICES.map(function(s){
  var pr=s.price?'<span class="cat-pr">от '+fmt(s.price())+' ₽<small>'+s.unit+'</small></span>':'<span class="cat-pr ask">Цена после разбора</span>';
  var go=s.ready?'Открыть страницу →':'Обсудить на разборе →';

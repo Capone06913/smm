@@ -100,6 +100,18 @@
         }
       }
 
+      if (el.tagName === 'VIDEO' && !el.getAttribute('src')) {
+        var mobile = window.matchMedia('(max-width: 768px)').matches;
+        var candidate = mobile
+          ? (el.getAttribute('data-mob-src') || el.getAttribute('data-desk-src'))
+          : (el.getAttribute('data-desk-src') || el.getAttribute('data-mob-src'));
+        if (candidate && isVideoUrl(candidate)) {
+          rawSetAttribute.call(el, 'src', fix(candidate));
+          el.load();
+          if (el.autoplay || wasPlaying) resume(el);
+        }
+      }
+
       if (el.tagName === 'VIDEO' && srcChanged && hadStarted) {
         el.load();
         if (el.autoplay || wasPlaying) resume(el);

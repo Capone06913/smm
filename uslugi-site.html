@@ -3405,9 +3405,16 @@ addEventListener('resize',build);setTimeout(build,900);
       syncPlayback();
     }
   });
-  window.addEventListener('scroll', function(){
-    if (!reduce.matches) syncPlayback();
-  }, {passive: true});
+  function schedulePlayback(){
+    if (reduce.matches) return;
+    syncPlayback();
+    requestAnimationFrame(function(){
+      syncPlayback();
+      requestAnimationFrame(syncPlayback);
+    });
+  }
+  window.addEventListener('scroll', schedulePlayback, {passive: true});
+  window.addEventListener('scrollend', schedulePlayback);
   if (mobileMq.addEventListener) mobileMq.addEventListener('change', function(){
     if (!reduce.matches) syncWatch();
   });

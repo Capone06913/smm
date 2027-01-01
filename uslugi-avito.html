@@ -6227,7 +6227,7 @@ button,a{font:inherit;color:inherit;text-decoration:none}
     </div>
 
     <div class="d2-mask-wrap">
-      <video class="d2-vid" src="assets/avito-v12/v12/d2-mask.mp4" poster="assets/avito-v12/v12/d2-poster.webp" autoplay muted loop playsinline preload="none"></video>
+      <video class="d2-vid" data-src="assets/avito-v12/v12/d2-mask.mp4" poster="assets/avito-v12/v12/d2-poster.webp" muted loop playsinline preload="none"></video>
       <svg class="d2-svg-cut" viewBox="0 0 1765 390" preserveAspectRatio="xMidYMid meet" aria-label="24 ЧАСА">
         <defs>
           <mask id="d2-cutout-mask">
@@ -7254,21 +7254,23 @@ button,a{font:inherit;color:inherit;text-decoration:none}
     }
   }
 
-  function preloadAll(){
+  function loadSellerMedia(i){
     if(motion.matches) return;
-    var mode = phoneMode ? 'mob' : 'desk';
-    if(preloadedMode === mode) return;
-    preloadedMode = mode;
     var lives = phoneMode ? mobLive : deskLive;
-    for(var i = 0; i < 4; i++){
-      bindVideoSrc(liveVideos[i], lives[i]);
-      if(!phoneMode){
-        bindVideoSrc(transVideos[i], deskTrans[i]);
-      }else if(transVideos[i]){
-        transVideos[i].pause();
-        transVideos[i].classList.remove('is-on');
-      }
+    var idx = ((i % 4) + 4) % 4;
+    var nxt = (idx + 1) % 4;
+    bindVideoSrc(liveVideos[idx], lives[idx]);
+    bindVideoSrc(liveVideos[nxt], lives[nxt]);
+    if(!phoneMode){
+      bindVideoSrc(transVideos[idx], deskTrans[idx]);
+    }else if(transVideos[idx]){
+      transVideos[idx].pause();
+      transVideos[idx].classList.remove('is-on');
     }
+  }
+
+  function preloadAll(){
+    loadSellerMedia(cur);
   }
 
   function safePlay(v, rate){
@@ -7447,7 +7449,8 @@ button,a{font:inherit;color:inherit;text-decoration:none}
   function runMorph(fromIdx, toIdx, isManual){
     var mySeq = ++seq;
     clearTimers();
-    preloadAll();
+    loadSellerMedia(fromIdx);
+    loadSellerMedia(toIdx);
 
     var tV = transVideos[fromIdx];
     var fromV = liveVideos[fromIdx];
@@ -7623,11 +7626,6 @@ button,a{font:inherit;color:inherit;text-decoration:none}
     liveVideos.forEach(function(v){ if(v) v.pause(); });
   }
 
-  // Warm preload all 8 desktop videos shortly after load so clicks are 0ms instant
-  setTimeout(function(){
-    if(!motion.matches) preloadAll();
-  }, 350);
-
   if('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(en){
@@ -7642,15 +7640,19 @@ button,a{font:inherit;color:inherit;text-decoration:none}
     }, { threshold: [0, 0.15, 0.5] });
     io.observe(S);
 
-    var preIo = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if(en.isIntersecting){
-          preloadAll();
-          preIo.disconnect();
-        }
-      });
-    }, { rootMargin: '900px 0px' });
-    preIo.observe(S);
+    var preloadedNear = false;
+    function maybePreloadNear(){
+      if(preloadedNear || !S) return;
+      var top = S.getBoundingClientRect().top;
+      var vh = window.innerHeight || 0;
+      var approaching = top < vh - 2 || (window.scrollY > 8 && top < vh + 220);
+      if(!approaching) return;
+      preloadedNear = true;
+      preloadAll();
+      window.removeEventListener('scroll', maybePreloadNear);
+    }
+    window.addEventListener('scroll', maybePreloadNear, { passive: true });
+    maybePreloadNear();
   }else{
     visible = true;
     onVisible();
@@ -8023,8 +8025,14 @@ button,a{font:inherit;color:inherit;text-decoration:none}
   if (d2Vid && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(entries => {
       entries.forEach(en => {
-        if (en.isIntersecting) d2Vid.play().catch(()=>{});
-        else d2Vid.pause();
+        if (en.isIntersecting) {
+          var src = d2Vid.getAttribute('data-src');
+          if (src && d2Vid.getAttribute('src') !== src) {
+            d2Vid.src = src;
+            d2Vid.load();
+          }
+          d2Vid.play().catch(()=>{});
+        } else d2Vid.pause();
       });
     }, { threshold: 0.12 });
     io.observe(d2Vid);

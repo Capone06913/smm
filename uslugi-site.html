@@ -3307,15 +3307,22 @@ addEventListener('resize',build);setTimeout(build,900);
     return base || mob;
   }
 
-  function rectRatio(video){
+  function rectRatio(video, pad){
     var rect = video.getBoundingClientRect();
     if (!rect.height) return 0;
-    var top = Math.max(rect.top, -200);
-    var bottom = Math.min(rect.bottom, window.innerHeight + 200);
+    pad = pad || 0;
+    var top = Math.max(rect.top, -pad);
+    var bottom = Math.min(rect.bottom, window.innerHeight + pad);
     return Math.max(0, bottom - top) / rect.height;
   }
 
-  function activate(video){
+  function reallyVisible(video){
+    var rect = video.getBoundingClientRect();
+    if (!rect.height && !rect.width) return false;
+    return rect.bottom > 0 && rect.top < window.innerHeight && rect.right > 0 && rect.left < window.innerWidth;
+  }
+
+  function preloadVideo(video){
     if (reduce.matches || !layoutVisible(video)) return;
     var next = pickSrc(video);
     if (!next) return;
@@ -3324,6 +3331,11 @@ addEventListener('resize',build);setTimeout(build,900);
       video.src = next;
       video.load();
     }
+  }
+
+  function activate(video){
+    preloadVideo(video);
+    if (reduce.matches || !reallyVisible(video) || document.hidden) return;
     var play = video.play();
     if (play && play.catch) play.catch(function(){});
   }
@@ -3332,9 +3344,9 @@ addEventListener('resize',build);setTimeout(build,900);
     if (reduce.matches) return;
     videos.forEach(function(video){
       if (video.id === 'seaVideo' || watched.indexOf(video) < 0) return;
-      var ratio = rectRatio(video);
-      if (ratio >= 0.15) activate(video);
-      else if (ratio === 0) {
+      if (rectRatio(video, 200) > 0) preloadVideo(video);
+      if (reallyVisible(video) && !document.hidden) activate(video);
+      else {
         try { video.pause(); } catch (e) {}
       }
     });
@@ -3369,12 +3381,13 @@ addEventListener('resize',build);setTimeout(build,900);
           }
           // SVG letter videos can report a ratio below 0.15 while the
           // painted frame is already on screen, so the rect check decides.
-          if (entry.isIntersecting || rectRatio(video) >= 0.15) activate(video);
-          else if (rectRatio(video) === 0) {
+          if (entry.isIntersecting || rectRatio(video, 200) > 0) preloadVideo(video);
+          if (reallyVisible(video) && !document.hidden) activate(video);
+          else {
             try { video.pause(); } catch (e) {}
           }
         });
-      }, {rootMargin: '200px 0px', threshold: 0.15});
+      }, {rootMargin: '200px 0px', threshold: [0, 0.15]});
     }
     syncWatch();
     syncPlayback();
@@ -3405,20 +3418,17 @@ addEventListener('resize',build);setTimeout(build,900);
       syncPlayback();
     }
   });
-  var settleTimer = 0;
+  var playbackRaf = 0;
   function schedulePlayback(){
-    if (reduce.matches) return;
-    syncPlayback();
-    clearTimeout(settleTimer);
-    var n = 0;
-    (function tick(){
+    if (reduce.matches || playbackRaf) return;
+    playbackRaf = requestAnimationFrame(function(){
+      playbackRaf = 0;
       syncPlayback();
-      n += 1;
-      if (n < 14) settleTimer = setTimeout(tick, 100);
-    })();
+    });
   }
   window.addEventListener('scroll', schedulePlayback, {passive: true});
   window.addEventListener('scrollend', schedulePlayback);
+  document.addEventListener('visibilitychange', schedulePlayback);
   if (mobileMq.addEventListener) mobileMq.addEventListener('change', function(){
     if (!reduce.matches) syncWatch();
   });

@@ -22,6 +22,9 @@
   height: 380px;
   transform-origin: 0 0;
   perspective: 1200px;
+  will-change: auto;
+}
+.v7-scene.is-live .v7-stage {
   will-change: transform;
 }
 .v7-layer {

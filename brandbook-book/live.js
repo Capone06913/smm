@@ -925,7 +925,7 @@ function invalidatePaper(s){
 function makePaperGL(){
  const c=document.createElement('canvas');
  c.className='paper-webgl';
- const gl=c.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:true,preserveDrawingBuffer:true});
+ const gl=c.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:true,preserveDrawingBuffer:false});
  if(!gl)return null;
  const vs='attribute vec3 aPos;attribute vec2 aFront;attribute vec2 aBack;attribute vec2 aInfo;'+
  'uniform vec2 uSize;varying vec2 vFront;varying vec2 vBack;varying vec2 vInfo;'+
@@ -1005,8 +1005,14 @@ function makePaperGL(){
   gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,front?texture(front):null);
   gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,back?texture(back):(front?texture(front):null));
   gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
-  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices),gl.STREAM_DRAW);
-  gl.drawArrays(gl.TRIANGLES,0,vertices.length/9);
+  const count=vertices.length;
+  if(!api._vert||api._vert.length<count){
+   api._vert=new Float32Array(Math.max(count,4096));
+   gl.bufferData(gl.ARRAY_BUFFER,api._vert.byteLength,gl.STREAM_DRAW);
+  }
+  api._vert.set(vertices);
+  gl.bufferSubData(gl.ARRAY_BUFFER,0,api._vert.subarray(0,count));
+  gl.drawArrays(gl.TRIANGLES,0,count/9);
  };
  // Screen-space clockwise winding becomes counter-clockwise after the Y flip.
  gl.frontFace(gl.CW);
@@ -1347,7 +1353,9 @@ function renderGLOpening(t,p){
    alpha:outside?1-trim:1
   };
  }
- const out=[],outer=[];
+ const out=paperGL._meshOut||(paperGL._meshOut=[]);
+ const outer=paperGL._meshOuter||(paperGL._meshOuter=[]);
+ out.length=0;outer.length=0;
  let target=out;
  const push=q=>target.push(q.x,q.y,q.z,q.fu,q.fv,q.bu,q.bv,q.shade,q.alpha);
  const grid=V.map(v=>U.map(u=>coverPoint(u,v)));
@@ -1363,8 +1371,8 @@ function renderGLOpening(t,p){
 
 function preloadPaper(){
  if(!paperGL||paperGL.lost)return;
- const order=[...units];
- order.forEach(s=>getPaperCapture(s));
+ const i=Math.round(current);
+ [i-1,i,i+1].forEach(k=>{if(units[k])getPaperCapture(units[k]);});
  if(units[0])heroTexture($('.hero-cover',units[0]));
 }
 
@@ -1382,6 +1390,7 @@ function render(p){
    u.inert=!active;
    if(active)u.removeAttribute('aria-hidden');else u.setAttribute('aria-hidden','true');
  });
+ if(paperGL&&!paperGL.lost)preloadPaper();
  if(resting)clearTransition();
  else{
    if(transitionKey!==String(i)){

@@ -11752,6 +11752,13 @@ h2 em{font:italic 700 96px/1.15 KliqSerif;letter-spacing:-.035em;color:#FF4D00;m
  .info .promise{white-space:normal;width:825px;font-size:58px;margin-top:16px}
 }
 @media(max-width:760px){.va-qr{display:none}}
+
+@media(max-width:480px){
+ .letter{left:28px;width:calc(100% - 56px);padding-left:11px;padding-right:11px}
+ .sheet{left:31px;width:calc(100% - 62px)}
+ .contacts{padding-left:23px;padding-right:23px}
+ h2 em{font-size:min(35px,calc((100vw - 82px) / 9.45))}
+}
 </style></template>
 </section>
 <script id="kliq-lead-envelope-js">
@@ -14312,5 +14319,18 @@ body > main > section.scr, body main > section#socseti-intro{
   io.observe(sec);
 })();
 </script>
+<style id="mobile-side-fields">
+@media (max-width:480px){
+ html body #included.vhx .vhx-in{width:100%;max-width:100%;margin:0 auto;padding-left:20px;padding-right:20px;box-sizing:border-box}
+ html body #included.vhx .vhx-word{width:100%;max-width:100%}
+ html body #included.vhx .vhx-sub{width:100%;max-width:100%;white-space:normal}
+ html body #included.vhx .vhx-list,html body #included.vhx .vhx-bonus{width:100%;max-width:100%;box-sizing:border-box}
+ html body #showcase > .wrap,html body #faq > .wrap{padding-left:20px;padding-right:20px}
+ html body #showcase .sc-zero-stroke{left:0;right:0;width:100%}
+ html body #faq .sec-hd h2 .f36-title-frame,
+ html body #hero .hero-h1 .h1-frame,
+ html body #why .why3d-frame{margin-left:6px;margin-right:6px}
+}
+</style>
 </body>
 </html>

@@ -2118,7 +2118,7 @@ html body section.c5-pain.p2 .c5-pain-cap{
 
     const znCap=znSize*.72;
     let a,b,depth,dx,dy;
-    const cx=W/2-(mob?3:8);
+    const cx=W/2-(matchMedia('(max-width: 480px)').matches?10:(mob?3:8));
 
     // Previous ribbon height determines the new, visibly thinner ribbon.
     let previousTapeH;
@@ -2146,7 +2146,7 @@ html body section.c5-pain.p2 .c5-pain-cap{
       depth=9;
       const gap1=94;
       const gap2=Math.min(38,Math.max(24,avail*.06));
-      const maxWidth=W-48-depth;
+      const maxWidth=W-(matchMedia('(max-width: 480px)').matches?66:48)-depth;
       const wb=wordWidth('БЮДЖЕТ',100)/100;
       const wa=wordWidth('СЛИЛИ',100)/100;
       const fa=maxWidth/wa;
@@ -2272,7 +2272,7 @@ html body section.c5-pain.p2 .c5-pain-cap{
       a=word('СЛИЛИ',cx,start,fa,tall/wide);
       b=word('БЮДЖЕТ',cx,a.base+gap1,fb,tall/wide);
     }else{
-      const maxWidth=W-48-depth;
+      const maxWidth=W-(matchMedia('(max-width: 480px)').matches?66:48)-depth;
       const wb=wordWidth('БЮДЖЕТ',100)/100;
       const wa=wordWidth('СЛИЛИ',100)/100;
       const fa=maxWidth/wa;
@@ -3253,5 +3253,24 @@ addEventListener('resize',build);setTimeout(build,900);
  sync();
 })();
 </script>
+<style id="mobile-side-fields">
+@media (max-width:480px){
+ html body header.hdr .hdr-in{width:calc(100% - 40px);max-width:calc(100% - 40px)}
+ html body section.c5-hero svg.c5-portal-mob{width:calc(100% - 40px);max-width:calc(100% - 40px)}
+ html body section.c5-hero .c5-portal-mob text{font-size:129px}
+ html body section.c5-hero .ig1c-l,
+ html body section.c5-hero .ig1c-r{left:20px!important;right:20px!important;width:calc(100% - 40px)!important}
+ html body section.c5-pain.p2 .p2-in{width:calc(100% - 40px)}
+ html body #s3.s3-portal svg.portal.pmob{width:calc(100% - 40px);max-width:calc(100% - 40px);margin-left:auto;margin-right:auto}
+ html body #s3 .pmob text:first-of-type{font-size:92px}
+ html body #s3 .pmob text:last-of-type{font-size:59.7px}
+ html body #s3.s3-portal .bens{width:calc(100% - 40px)}
+ html body #s3.s3-portal .side span{font-size:min(19px,calc((100vw - 46px)/18.6));white-space:nowrap}
+ html body #s4 .s4-title{font-size:min(28px,calc((100vw - 44px)/13.35));white-space:normal}
+ html body #s4 .s4-desc{font-size:min(17px,calc((100vw - 44px)/19.95));white-space:normal}
+ html body #s4 #s4scene{transform-box:view-box;transform-origin:center;translate:-3px 0;scale:.97}
+ html body section.sc9 .sc9-word{width:100%;max-width:100%;height:calc((100vw - 40px) * .195324)}
+}
+</style>
 </body>
 </html>

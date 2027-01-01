@@ -46,7 +46,8 @@ body.home > section#problems > .wrap.pstage{
 .p1-dots i{width:18px;height:18px;border:2.5px solid var(--ink);border-radius:5px;background:#fff;transition:background .2s,transform .3s cubic-bezier(.3,1.8,.5,1)}
 .p1-dots i.on{background:var(--or);transform:rotate(-8deg) scale(1.15)}
 .p1-rows{display:flex;flex-direction:column;gap:clamp(8px,1.8vh,20px)}
-.flip{height:clamp(86px,14.6vh,136px);perspective:1600px;will-change:transform}
+.flip{height:clamp(86px,14.6vh,136px);perspective:1600px;will-change:auto}
+#problems:not(.kliq-offscreen) .flip{will-change:transform}
 .flip:nth-child(2){margin-left:5%}
 .flip:nth-child(3){margin-left:10%}
 .flip-in{position:relative;height:100%;transform-style:preserve-3d;will-change:transform}

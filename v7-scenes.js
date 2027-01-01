@@ -796,7 +796,8 @@
       var tpl = TEMPLATES[id];
       if(!tpl) continue;
       el.innerHTML = '<div class="v7-stage"><div class="v7-layer">' + tpl() + '</div></div>';
-      startScene(el, id);
+      el._v9Id = id;
+      el._v9Live = false;
 
       var card = el.closest('.kc-c');
       if(card && !reduce){
@@ -816,12 +817,63 @@
       }
     }
     fitAll();
+    watchScenes();
+  }
+
+  function sceneHost(el){
+    return el.closest('.v7-panel, .kc-c, section, .v7-cinema') || el;
+  }
+
+  function setSceneLive(el, on){
+    if(!el || !el._v9Id) return;
+    if(on){
+      if(el._v9Live) return;
+      el._v9Live = true;
+      el.classList.add('is-live');
+      startScene(el, el._v9Id);
+    }else if(el._v9Live){
+      el._v9Live = false;
+      el.classList.remove('is-live');
+      clearTimers(el);
+    }
+  }
+
+  function watchScenes(){
+    var nodes = document.querySelectorAll('.v7-scene[data-v7]');
+    if(!('IntersectionObserver' in window)){
+      for(var i = 0; i < nodes.length; i++) setSceneLive(nodes[i], true);
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        var el = en.target._v9Scene || en.target;
+        if(!el || !el._v9Id) return;
+        setSceneLive(el, en.isIntersecting && !document.hidden);
+      });
+    }, { rootMargin: '80px 0px', threshold: 0.05 });
+    for(var i = 0; i < nodes.length; i++){
+      var host = sceneHost(nodes[i]);
+      host._v9Scene = nodes[i];
+      io.observe(host);
+    }
+    document.addEventListener('visibilitychange', function(){
+      var live = document.visibilityState !== 'hidden';
+      for(var j = 0; j < nodes.length; j++){
+        var el = nodes[j];
+        var r = el.getBoundingClientRect();
+        var vis = r.bottom > 0 && r.top < (window.innerHeight || 0) && r.width > 0;
+        setSceneLive(el, live && vis);
+      }
+    });
   }
 
   function restartPanel(panel){
     if(!panel) return;
     var el = panel.querySelector('.v7-scene[data-v7]');
-    if(el) startScene(el, el.getAttribute('data-v7'));
+    if(el){
+      el._v9Live = false;
+      setSceneLive(el, true);
+    }
   }
 
   window.KliqV7Scenes = { mount: mount, refit: fitAll, restartPanel: restartPanel };

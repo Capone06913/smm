@@ -58,6 +58,8 @@
   var marquee = 0, shimmerT = 0, lastTs = 0, raf = 0;
   var phraseCache = {};
   var clickLink = null, clickT = 0, cursorK = 0;
+  var geomCache = null, geomScroll = -1, geomKey = '';
+  var lastDrawTs = 0, scrollingUntil = 0, pageVisible = document.visibilityState !== 'hidden';
 
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function smooth(e) { e = clamp(e, 0, 1); return e * e * (3 - 2 * e); }
@@ -128,7 +130,7 @@
   function measureMetrics() {
     VW = document.documentElement.clientWidth;
     VH = window.innerHeight;
-    dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
     var hdrEl = document.querySelector(HSEL);
     HDR = hdrEl ? Math.max(0, Math.round(hdrEl.getBoundingClientRect().bottom)) : 0;
 
@@ -278,6 +280,8 @@
   function buildLivePath() {
     var M = secs.length;
     if (M < 2 || VW < 980) return null;
+    var key = VW + 'x' + VH + 'x' + HDR + 'x' + M;
+    if (geomCache && geomScroll === window.scrollY && geomKey === key) return geomCache;
 
     var SH = Math.max(240, VH - HDR);
     var Y_TOP = HDR + hw + 2;
@@ -584,7 +588,7 @@
     if (window.scrollY >= maxScroll - 2) tHead = totalLen;
     if (window.scrollY <= 1) tHead = 0;
 
-    return {
+    geomCache = {
       px: px, py: py, ps: ps, pnx: pnx, pny: pny, pang: pang, pw: pw,
       segments: segments,
       totalLen: totalLen,
@@ -595,6 +599,9 @@
       lift: lift,
       textStopS: textStopS
     };
+    geomScroll = window.scrollY;
+    geomKey = key;
+    return geomCache;
   }
 
   function idxAtS(ps, s) {
@@ -1104,6 +1111,8 @@
   }
 
   function tick(ts) {
+    raf = 0;
+    if (!pageVisible) return;
     raf = requestAnimationFrame(tick);
     var dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
     lastTs = ts;
@@ -1112,6 +1121,13 @@
       marquee += dt * 34;
       shimmerT += dt * 115;
     }
+
+    var scrolling = ts < scrollingUntil;
+    var settled = headInit && Math.abs(targetHead - head) < 0.4;
+    if (!scrolling && settled && !reduce && lastDrawTs && ts - lastDrawTs < 32) {
+      return;
+    }
+    lastDrawTs = ts;
 
     var path = buildLivePath();
     if (!path) {
@@ -1153,6 +1169,8 @@
   }
 
   function rebuild() {
+    geomCache = null;
+    geomScroll = -1;
     measureMetrics();
     collectSections();
     var path = buildLivePath();
@@ -1225,10 +1243,30 @@
     resizeTimer = setTimeout(rebuild, 80);
   }, { passive: true });
 
+  function startLoop() {
+    if (!raf && pageVisible) raf = requestAnimationFrame(tick);
+  }
+
   function start() {
     rebuild();
-    if (!raf) raf = requestAnimationFrame(tick);
+    startLoop();
   }
+
+  window.addEventListener('scroll', function () {
+    scrollingUntil = performance.now() + 180;
+    geomCache = null;
+  }, { passive: true });
+
+  document.addEventListener('visibilitychange', function () {
+    pageVisible = document.visibilityState !== 'hidden';
+    if (!pageVisible) {
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+      lastTs = 0;
+    } else {
+      startLoop();
+    }
+  });
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', start);

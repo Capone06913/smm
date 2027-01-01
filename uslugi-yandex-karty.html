@@ -6598,8 +6598,32 @@ window.YK61=(function(){
   });
   return cache[name];
  }
- // Preload all 4 local vector city maps immediately so the city is visible from frame 0
- Object.keys(origins).forEach(loadData);
+ // Load the 4 local vector city maps and the Yandex API only when the map section is near.
+ function warmCityMaps(){
+  Object.keys(origins).forEach(loadData);
+ }
+ function mapSectionApproaching(){
+  var target=document.getElementById('hero')||document.getElementById('ykMapStage');
+  if(!target) return true;
+  var top=target.getBoundingClientRect().top;
+  var vh=window.innerHeight||0;
+  if(top < vh - 2) return true;
+  return window.scrollY > 12 && top < vh + 180;
+ }
+ function scheduleWarmCityMaps(){
+  var warmed=false;
+  function maybeWarm(){
+   if(warmed || !mapSectionApproaching()) return;
+   warmed=true;
+   warmCityMaps();
+   loadAPI();
+   window.removeEventListener('scroll', maybeWarm);
+  }
+  window.addEventListener('scroll', maybeWarm, {passive:true});
+  maybeWarm();
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', scheduleWarmCityMaps, {once:true});
+ else scheduleWarmCityMaps();
 
  function renderVectorLayer(m,c,zf){
   const d=window.YK61DATA&&window.YK61DATA[c.name];
@@ -6708,7 +6732,7 @@ window.YK61=(function(){
      clearTimeout(m.releaseTimer);
      m.releaseTimer=setTimeout(()=>{if(!m.inView)m.deactivate();},1200);
     }
-   },{rootMargin:'220px 0px',threshold:0});
+   },{rootMargin:'0px 0px',threshold:0});
    io.observe(host);
   }else{m.inView=true;m.activate();}
 
@@ -7831,7 +7855,7 @@ window.YK62=(function(){
    return b;
   });
   const heroMap=window.YK61.create(yhView,'hero',{controls:true,onChange:()=>yhRender(),onInteract:()=>{manual=true;}});
-  let curStop=0,yhElapsed=0,yhLast=0,yhVisible=true,yhHover=false;
+  let curStop=0,yhElapsed=0,yhLast=0,yhVisible=false,yhHover=false;
   let selected=0,paused=false,manual=false,otherIndex=-1,lastPhase='',lastQuery='';
   const yhDuration=16000;
   const T={results:800,card:2200,press:4600,build:5000,travel:6800,arrive:13800};
@@ -7966,6 +7990,7 @@ window.YK62=(function(){
   let cameraKey='';
   function setStyle(e,k,v){if(e.style[k]!==v)e.style[k]=v;}
   function yhRender(){
+   if(!yhVisible) return;
    const t=reduce?yhDuration:yhElapsed;
    const phase=phaseAt(t),s=STOPS[curStop];
    const main=K.data.routes['hero'+curStop];
@@ -8104,13 +8129,13 @@ window.YK62=(function(){
   $('k60Pause').addEventListener('click',()=>{paused=!paused;syncPause();});
   mapStage.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')yhHover=true;});
   mapStage.addEventListener('pointerleave',()=>{yhHover=false;});
-  if('IntersectionObserver' in window)new IntersectionObserver(es=>{yhVisible=es[0].isIntersecting;if(yhVisible){yhRender();yhStart();}}).observe(mapStage);
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{yhVisible=es[0].isIntersecting;if(yhVisible){yhRender();yhStart();}},{rootMargin:'120px 0px',threshold:0}).observe(mapStage);
+  else { yhVisible=true; yhRender(); yhStart(); }
   document.addEventListener('visibilitychange',yhStart);
   window.addEventListener('resize',yhRender);
   if('ResizeObserver' in window)new ResizeObserver(()=>yhRender()).observe(yhView);
   window.YK60.hero={times:{search:400,results:1500,card:3200,reviews:3200,news:3200,info:3200,build:6000,travel:10300,arrive:15000},seek:(i,t)=>{manual=true;if(i!==curStop)goStop(i);manualTab=false;yhElapsed=t;yhRender();},pause:v=>{paused=v;syncPause();},tab:t=>{manual=true;manualTab=true;setTab(t);}};
   goStop(0);
-  yhStart();
 
 
   /* 5. Showcase layers */
@@ -9235,8 +9260,13 @@ else{
  scenes.forEach(s=>{if(['show','tariffs','lead'].includes(s.id))addControls(s,s.id==='lead'?$('#ylStage'):s.container);});
 
  let last=0,raf=0;
+ function sceneNeedsTick(s){
+  if(!s.visible)return false;
+  if(s.o.customRender)return !s.finished && !reduce;
+  return !reduce;
+ }
  function startLoop(){
-  if(!raf&&!document.hidden&&scenes.some(s=>s.visible)){
+  if(!raf&&!document.hidden&&scenes.some(sceneNeedsTick)){
    last=0;raf=requestAnimationFrame(loop);
   }
  }
@@ -9253,8 +9283,9 @@ else{
     if(!reduce&&(!s.o.canRun||s.o.canRun()))s.elapsed+=dt;
     render(s);return;
    }
+   if(reduce){ render(s); return; }
    any=true;
-   if(!reduce)s.elapsed+=dt;
+   s.elapsed+=dt;
    render(s);
   });
   if(any)raf=requestAnimationFrame(loop);
@@ -9635,5 +9666,6 @@ else{
 })();
 </script>
 <script type="module" src="assets-yandex-karty/karty-hero-scene.js"></script>
+<script src="assets/kliq-offscreen.js"></script>
 </body>
 </html>

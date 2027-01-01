@@ -251,8 +251,8 @@ button{font-family:inherit;cursor:pointer}
 }
 .hero-net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .net-track{fill:none;stroke:rgba(18,17,16,.13);stroke-width:1.6;stroke-dasharray:5 6}
-.net-pulse-or{fill:none;stroke:var(--or);stroke-width:3;stroke-linecap:round;stroke-dasharray:46 280;animation:flowIn 3.4s linear infinite}
-.net-pulse-bl{fill:none;stroke:var(--bl);stroke-width:3;stroke-linecap:round;stroke-dasharray:42 290;animation:flowIn 3.8s linear infinite}
+.net-pulse-or{fill:none;stroke:var(--or);stroke-width:3;stroke-linecap:round;stroke-dasharray:46 280;animation:flowIn 3.4s linear infinite;transform:translateZ(0)}
+.net-pulse-bl{fill:none;stroke:var(--bl);stroke-width:3;stroke-linecap:round;stroke-dasharray:42 290;animation:flowIn 3.8s linear infinite;transform:translateZ(0)}
 @keyframes flowIn{from{stroke-dashoffset:326}to{stroke-dashoffset:0}}
 
 .hero-poster{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none;user-select:none}
@@ -268,7 +268,7 @@ button{font-family:inherit;cursor:pointer}
 @keyframes heroPop{from{opacity:0;transform:translateY(28px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes heroRibbon{from{opacity:0;transform:translateY(24px) rotate(-6deg) scale(.9)}to{opacity:1;transform:translateY(0) rotate(-2.4deg) scale(1)}}
 
-.h-node{position:absolute;z-index:3;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh-3);animation:nodeEnter .85s var(--ease) var(--d,.3s) both,nodeFloat 5.6s ease-in-out var(--f,0s) infinite}
+.h-node{position:absolute;z-index:3;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh-3);animation:nodeEnter .85s var(--ease) var(--d,.3s) both,nodeFloat 5.6s ease-in-out var(--f,0s) infinite;transform:translateZ(0);backface-visibility:hidden}
 .h-node-ico{width:46px;height:46px;border-radius:13px;flex-shrink:0;display:grid;place-items:center;background:var(--bg);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 6px 14px rgba(18,17,16,.08);overflow:hidden}
 .h-node-ico img{width:32px;height:32px;object-fit:contain}
 .h-node-ico.is-vk{background:#0077FF}.h-node-ico.is-ya{background:#FF4D00;color:#fff;font-family:'Montserrat',sans-serif;font-weight:900;font-size:20px}.h-node-ico.is-pr{background:#0047FF;color:#fff;font-family:'Montserrat',sans-serif;font-weight:900;font-size:15px}.h-node-ico.is-av{background:#fff;border:1px solid var(--line)}
@@ -276,7 +276,7 @@ button{font-family:inherit;cursor:pointer}
 .h-node-txt b{font-family:'Montserrat',sans-serif;font-size:14.5px;font-weight:800;color:var(--ink);line-height:1.15;white-space:nowrap}
 .h-node-txt span{font-size:12.5px;font-weight:600;color:var(--muted);margin-top:2px;white-space:nowrap}
 
-.h-photo{position:absolute;z-index:2;width:clamp(124px,11.5vw,186px);padding:7px 7px 10px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh-3);animation:nodeEnter .9s var(--ease) var(--d,.4s) both,photoFloat 6.4s ease-in-out var(--f,0s) infinite}
+.h-photo{position:absolute;z-index:2;width:clamp(124px,11.5vw,186px);padding:7px 7px 10px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh-3);animation:nodeEnter .9s var(--ease) var(--d,.4s) both,photoFloat 6.4s ease-in-out var(--f,0s) infinite;transform:translateZ(0);backface-visibility:hidden}
 .h-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 20%;border-radius:10px}
 .h-photo-cap{margin-top:6px;display:flex;align-items:center;justify-content:space-between;font-family:'Montserrat',sans-serif;font-size:11.5px;font-weight:800;color:var(--ink)}
 .h-photo-cap em{font-style:normal;color:var(--or)}
@@ -951,19 +951,19 @@ button{font-family:inherit;cursor:pointer}
       </svg>
 
       <div class="h-photo hp-p1" aria-hidden="true">
-        <img src="assets/socseti-hero-v6/coffee.jpg" alt="Кофейня в системе KLIQ">
+        <img src="assets/socseti-hero-v6/coffee.webp" alt="Кофейня в системе KLIQ">
         <div class="h-photo-cap"><span>Кофейня</span><em>7/0</em></div>
       </div>
       <div class="h-photo hp-p2" aria-hidden="true">
-        <img src="assets/socseti-hero-v6/beauty.jpg" alt="Студия красоты в системе KLIQ">
+        <img src="assets/socseti-hero-v6/beauty.webp" alt="Студия красоты в системе KLIQ">
         <div class="h-photo-cap"><span>Бьюти</span><em>5.0 ★</em></div>
       </div>
       <div class="h-photo hp-p3" aria-hidden="true">
-        <img src="assets/socseti-hero-v6/showroom.jpg" alt="Шоурум в системе KLIQ">
+        <img src="assets/socseti-hero-v6/showroom.webp" alt="Шоурум в системе KLIQ">
         <div class="h-photo-cap"><span>Шоурум</span><em>СМИ</em></div>
       </div>
       <div class="h-photo hp-p4" aria-hidden="true">
-        <img src="assets/socseti-hero-v6/florist.jpg" alt="Цветочная мастерская в системе KLIQ">
+        <img src="assets/socseti-hero-v6/florist.webp" alt="Цветочная мастерская в системе KLIQ">
         <div class="h-photo-cap"><span>Локальный бренд</span><em>Поиск</em></div>
       </div>
 
@@ -1056,7 +1056,7 @@ button{font-family:inherit;cursor:pointer}
           </div>
           <div class="order-canvas" id="syncStage">
             <div class="case-source">
-              <img id="syncCaseImg" src="assets/socseti-hero-v6/coffee.jpg" alt="Кейс бизнеса">
+              <img id="syncCaseImg" src="assets/socseti-hero-v6/coffee.webp" loading="lazy" alt="Кейс бизнеса">
               <div class="case-source-meta">
                 <b id="syncCaseTitle">Новая обжарка</b>
                 <span>1 кейс</span>
@@ -1117,7 +1117,7 @@ button{font-family:inherit;cursor:pointer}
 
           <div class="we-stage" id="weStage">
             <div class="we-photo-box">
-              <img id="weImg" src="assets/socseti-hero-v6/showroom.jpg" alt="Единая стратегия и медиаплан">
+              <img id="weImg" src="assets/socseti-hero-v6/showroom.webp" loading="lazy" alt="Единая стратегия и медиаплан">
             </div>
             <div>
               <h3 id="weTitle">Единая стратегия и медиаплан</h3>
@@ -1156,7 +1156,7 @@ button{font-family:inherit;cursor:pointer}
             </li>
           </ul>
           <div class="you-card-bottom">
-            <img src="assets/socseti-hero-v6/beauty.jpg" alt="Владелец бизнеса">
+            <img src="assets/socseti-hero-v6/beauty.webp" alt="Владелец бизнеса" loading="lazy">
             <div>
               <b>Вы ведёте бизнес</b>
               <span>Мы держим ритм 7/0 без выходных и больничных</span>
@@ -1388,7 +1388,7 @@ button{font-family:inherit;cursor:pointer}
             <p class="sh-sub">Отвечаем прямо и без скрытых условий. Если остался вопрос, напишите нам в Telegram, ВКонтакте или MAX.</p>
           </div>
           <div class="faq-photo-card">
-            <img src="assets/socseti-hero-v6/ceramics.jpg" alt="Локальный бизнес в работе с командой KLIQ">
+            <img src="assets/socseti-hero-v6/ceramics.webp" alt="Локальный бизнес в работе с командой KLIQ" loading="lazy">
             <div class="faq-photo-foot">
               <div>
                 <b>Бесплатный разбор за 24 часа</b>
@@ -1489,7 +1489,7 @@ button{font-family:inherit;cursor:pointer}
             MAX
           </a>
           <div class="qr-card">
-            <img src="assets/qr-telegram.png" alt="QR-код для перехода в Telegram">
+            <img src="assets/qr-telegram.png" alt="QR-код для перехода в Telegram" loading="lazy">
             <div class="qr-txt">
               <b>Наведите камеру</b>
               <span>Откроется чат в Telegram · отвечаем лично</span>
@@ -1579,9 +1579,9 @@ button{font-family:inherit;cursor:pointer}
 
   /* 3. Screen 2: Live Morphing Scene (5 chats -> 1 unified publishing stream) */
   var SYNC_CASES = [
-    {img:'assets/socseti-hero-v6/coffee.jpg', title:'Новая обжарка'},
-    {img:'assets/socseti-hero-v6/beauty.jpg', title:'Сезонный уход'},
-    {img:'assets/socseti-hero-v6/showroom.jpg', title:'Новая коллекция'}
+    {img:'assets/socseti-hero-v6/coffee.webp', title:'Новая обжарка'},
+    {img:'assets/socseti-hero-v6/beauty.webp', title:'Сезонный уход'},
+    {img:'assets/socseti-hero-v6/showroom.webp', title:'Новая коллекция'}
   ];
   var syncCaseIdx = 0;
   var morphStage = document.getElementById('morphStage');
@@ -1615,37 +1615,37 @@ button{font-family:inherit;cursor:pointer}
   /* 4. Screen 3: Interactive Team Process Switcher */
   var WE_DATA = [
     {
-      img:'assets/socseti-hero-v6/showroom.jpg',
+      img:'assets/socseti-hero-v6/showroom.webp',
       title:'Единая стратегия и медиаплан',
       desc:'Увязываем акции, смыслы и визуал во всех каналах: клиент видит один сильный бренд в поиске, на Картах, в соцсетях и СМИ.',
       right:'Старт за 72 часа'
     },
     {
-      img:'assets/socseti-hero-v6/coffee.jpg',
+      img:'assets/socseti-hero-v6/coffee.webp',
       title:'Соцсети 7/0 без пауз',
       desc:'Ежедневные публикации во ВКонтакте, Telegram, MAX и Одноклассниках с фирменными карточками и живым языком.',
       right:'Стабильный ритм 7/0'
     },
     {
-      img:'assets/socseti-hero-v6/florist.jpg',
+      img:'assets/socseti-hero-v6/florist.webp',
       title:'Яндекс Карты под ключ',
       desc:'Полная упаковка филиалов, прайс-лист, фото, регулярные новости и своевременные ответы на все отзывы клиентов.',
       right:'Чистая репутация'
     },
     {
-      img:'assets/socseti-hero-v6/bakery.jpg',
+      img:'assets/socseti-hero-v6/bakery.webp',
       title:'Яндекс Поиск и Дзен',
       desc:'Экспертные SEO-статьи, доработка страниц сайта и брендированные публикации в Дзене, которые работают на бизнес годами.',
       right:'Долгосрочный актив'
     },
     {
-      img:'assets/socseti-hero-v6/skincare.jpg',
+      img:'assets/socseti-hero-v6/skincare.webp',
       title:'PR в СМИ и Авито по выбору',
       desc:'Подключаем экспертные комментарии в СМИ и системное ведение Авито тогда, когда они усиливают вашу нишу.',
       right:'Гибкая смета'
     },
     {
-      img:'assets/socseti-hero-v6/ceramics.jpg',
+      img:'assets/socseti-hero-v6/ceramics.webp',
       title:'Еженедельный отчёт без воды',
       desc:'Каждую пятницу присылаем короткий отчёт до 10 строк: что сделано, ссылки на все материалы и план на следующую неделю.',
       right:'Каждую пятницу'
@@ -1887,5 +1887,6 @@ button{font-family:inherit;cursor:pointer}
   });
 })();
 </script>
+<script src="assets/kliq-offscreen.js"></script>
 </body>
 </html>

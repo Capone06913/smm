@@ -501,13 +501,14 @@ class LivePhoneScreen {
   }
 }
 
-function makeRenderer(container) {
+function makeRenderer(container, pixelRatio) {
   const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-  r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  r.setPixelRatio(pixelRatio);
   r.toneMapping = THREE.NoToneMapping;
   r.outputColorSpace = THREE.SRGBColorSpace;
   r.shadowMap.enabled = true;
   r.shadowMap.type = THREE.PCFSoftShadowMap;
+  r.shadowMap.autoUpdate = true;
   r.domElement.style.cssText = 'width:100%;height:100%;display:block;';
   container.innerHTML = '';
   container.appendChild(r.domElement);
@@ -519,10 +520,11 @@ export async function initHeroV6(backContainer, frontContainer, opts = {}) {
   const reducedMotion = opts.reducedMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isMobile = () => window.innerWidth <= 960;
 
+  let pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
   let backRenderer, frontRenderer;
   try {
-    backRenderer = makeRenderer(backContainer);
-    frontRenderer = makeRenderer(frontContainer);
+    backRenderer = makeRenderer(backContainer, pixelRatio);
+    frontRenderer = makeRenderer(frontContainer, pixelRatio);
   } catch (e) {
     return null;
   }
@@ -539,8 +541,9 @@ export async function initHeroV6(backContainer, frontContainer, opts = {}) {
     const key = new THREE.DirectionalLight(0xFFFDF8, 1.55);
     key.position.set(-5, 9, 8);
     key.castShadow = true;
-    key.shadow.mapSize.set(1024, 1024);
-    key.shadow.radius = 5;
+    key.shadow.mapSize.set(512, 512);
+    key.shadow.radius = 3;
+    key.shadow.bias = -0.0008;
     sc.add(key);
     const rim = new THREE.DirectionalLight(0xE8F0FF, 0.85);
     rim.position.set(7, 4, -5);
@@ -555,12 +558,12 @@ export async function initHeroV6(backContainer, frontContainer, opts = {}) {
     imgCoffee, imgBeauty, imgShowroom, imgFlorist, imgBakery, imgCeramics,
     logoVK, logoMAX, logoDzen, logoTG
   ] = await Promise.all([
-    loadImg(assetBase + 'coffee.jpg'),
-    loadImg(assetBase + 'beauty.jpg'),
-    loadImg(assetBase + 'showroom.jpg'),
-    loadImg(assetBase + 'florist.jpg'),
-    loadImg(assetBase + 'bakery.jpg'),
-    loadImg(assetBase + 'ceramics.jpg'),
+    loadImg(assetBase + 'coffee.webp'),
+    loadImg(assetBase + 'beauty.webp'),
+    loadImg(assetBase + 'showroom.webp'),
+    loadImg(assetBase + 'florist.webp'),
+    loadImg(assetBase + 'bakery.webp'),
+    loadImg(assetBase + 'ceramics.webp'),
     loadImg(logoBase + 'vk-app.svg'),
     loadImg(logoBase + 'max.png'),
     loadImg(logoBase + 'dzen.png'),
@@ -854,6 +857,10 @@ export async function initHeroV6(backContainer, frontContainer, opts = {}) {
   const projVec = new THREE.Vector3();
   let lastBoom = false;
   let lastTickStep = -1;
+  let lastScreenMs = -1e9;
+  const SCREEN_FRAME_MS = 1000 / 24;
+  let lastFrameMs = 0;
+  let slowFrames = 0;
 
   // Timeline constants:
   // 0.00 - 0.45s: Slam-in of phone + title
@@ -973,7 +980,12 @@ export async function initHeroV6(backContainer, frontContainer, opts = {}) {
       pa.setZ(i, dome * (buildup * 0.32 + launchPulse * 0.10));
     }
     pa.needsUpdate = true;
-    liveScreen.render(t * 165 + Math.pow(buildup, 2.2) * 2600 + suckP * 900, buildup + launchPulse * 0.35 + suckP * 0.35, flash);
+    const screenNow = performance.now();
+    const screenBusy = flash > 0.04 || buildup > 0.18 || launchPulse > 0.08 || suckP > 0.04;
+    if (screenBusy || screenNow - lastScreenMs >= SCREEN_FRAME_MS) {
+      liveScreen.render(t * 165 + Math.pow(buildup, 2.2) * 2600 + suckP * 900, buildup + launchPulse * 0.35 + suckP * 0.35, flash);
+      lastScreenMs = screenNow;
+    }
 
     // Shockwave ripples
     shockWaves.forEach((sw) => {
@@ -1166,9 +1178,58 @@ export async function initHeroV6(backContainer, frontContainer, opts = {}) {
   let startMs = performance.now();
   let manual = false;
   let currentT = 0;
+  let loopOn = false;
+  let heroInView = true;
+  let pageVisible = document.visibilityState !== 'hidden';
+  const heroRoot = backContainer.closest('section') || backContainer.parentElement || backContainer;
+
+  function applyPixelRatio(next) {
+    const clamped = Math.max(1, Math.min(1.5, next));
+    if (Math.abs(clamped - pixelRatio) < 0.01) return;
+    pixelRatio = clamped;
+    backRenderer.setPixelRatio(pixelRatio);
+    frontRenderer.setPixelRatio(pixelRatio);
+    resize();
+  }
+
+  function adaptPixelRatio(now) {
+    if (lastFrameMs) {
+      const dt = now - lastFrameMs;
+      if (dt > 28) slowFrames += 1;
+      else slowFrames = Math.max(0, slowFrames - 1);
+      if (slowFrames >= 10 && pixelRatio > 1) {
+        applyPixelRatio(pixelRatio - 0.25);
+        slowFrames = 0;
+      }
+    }
+    lastFrameMs = now;
+  }
+
+  function shouldRun() {
+    return !reducedMotion && heroInView && pageVisible;
+  }
+
+  function stopLoop() {
+    loopOn = false;
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = 0;
+    lastFrameMs = 0;
+  }
+
+  function startLoop() {
+    if (loopOn || !shouldRun()) return;
+    loopOn = true;
+    startMs = performance.now() - currentT * 1000;
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function syncLoop() {
+    if (shouldRun()) startLoop();
+    else stopLoop();
+  }
 
   window.__KLIQ_V6__ = {
-    setManual(f) { manual = !!f; },
+    setManual(f) { manual = !!f; if (manual) stopLoop(); else syncLoop(); },
     setTime(sec) { currentT = sec; applyState(sec); },
     setScroll(p) {
       manualScroll = true;
@@ -1187,18 +1248,40 @@ export async function initHeroV6(backContainer, frontContainer, opts = {}) {
   }
 
   function tick(now) {
+    if (!loopOn) {
+      rafId = 0;
+      return;
+    }
     rafId = requestAnimationFrame(tick);
     if (manual) return;
     currentT = (now - startMs) / 1000;
     applyState(currentT);
+    adaptPixelRatio(now);
   }
 
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      heroInView = entries[0] ? entries[0].isIntersecting : true;
+      if (heroInView) applyState(currentT);
+      syncLoop();
+    }, { rootMargin: '60px 0px', threshold: 0 });
+    io.observe(heroRoot);
+  }
+
+  const onVis = () => {
+    pageVisible = document.visibilityState !== 'hidden';
+    if (pageVisible && heroInView) applyState(currentT);
+    syncLoop();
+  };
+  document.addEventListener('visibilitychange', onVis);
+
   applyState(0);
-  rafId = requestAnimationFrame(tick);
+  syncLoop();
 
   return {
     destroy() {
-      cancelAnimationFrame(rafId);
+      stopLoop();
+      document.removeEventListener('visibilitychange', onVis);
       window.removeEventListener('resize', resize);
       window.removeEventListener('scroll', readScrollFromWindow);
       backRenderer.dispose();

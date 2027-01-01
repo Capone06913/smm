@@ -974,6 +974,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{
   stroke-linecap:round;
   stroke-dasharray:56 420;
   animation:flowPulse 2.4s linear infinite;
+  transform:translateZ(0);
 }
 @keyframes flowPulse{from{stroke-dashoffset:476}to{stroke-dashoffset:0}}
 .sp-line-blog{
@@ -985,7 +986,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{
 }
 .sp-node-ring{fill:#fff;stroke:var(--or);stroke-width:3.2;transition:r .25s var(--ease)}
 .sp-node-ring.is-hi{fill:var(--or);stroke:#fff;stroke-width:3.5}
-.sp-node-pulse{fill:none;stroke:var(--or);stroke-width:2.4;opacity:0;transform-box:fill-box;transform-origin:center;animation:nodePing 2.1s ease-out infinite}
+.sp-node-pulse{fill:none;stroke:var(--or);stroke-width:2.4;opacity:0;transform-box:fill-box;transform-origin:center;animation:nodePing 2.1s ease-out infinite;will-change:transform,opacity}
 @keyframes nodePing{0%{transform:scale(1);opacity:.75}100%{transform:scale(2.6);opacity:0}}
 
 /* Compact Live Mini-SERP below the Hero Graph */
@@ -1222,11 +1223,11 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{
       <div class="hero-canvas">
         <div class="hero-side" aria-hidden="true">
           <div class="biz-tile is-lit" data-tile="0">
-            <img class="biz-tile-img" src="assets/socseti-hero-v6/beauty.jpg" alt="Бьюти студия в поиске">
+            <img class="biz-tile-img" src="assets/socseti-hero-v6/beauty.webp" alt="Бьюти студия в поиске">
             <div class="biz-tile-cap"><b>Бьюти-студия</b><span>30 статей/мес</span></div>
           </div>
           <div class="biz-tile" data-tile="1">
-            <img class="biz-tile-img" src="assets/socseti-hero-v6/coffee.jpg" alt="Кофейня и пекарня в Дзене">
+            <img class="biz-tile-img" src="assets/socseti-hero-v6/coffee.webp" alt="Кофейня и пекарня в Дзене">
             <div class="biz-tile-cap"><b>Кофейня</b><span>Дзен + блог</span></div>
           </div>
         </div>
@@ -1276,11 +1277,11 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{
 
         <div class="hero-side" aria-hidden="true">
           <div class="biz-tile" data-tile="2">
-            <img class="biz-tile-img" src="assets/socseti-hero-v6/florist.jpg" alt="Цветочная мастерская">
+            <img class="biz-tile-img" src="assets/socseti-hero-v6/florist.webp" alt="Цветочная мастерская">
             <div class="biz-tile-cap"><b>Цветы</b><span>Ответ Алисы</span></div>
           </div>
           <div class="biz-tile" data-tile="3">
-            <img class="biz-tile-img" src="assets/socseti-hero-v6/showroom.jpg" alt="Локальный шоурум">
+            <img class="biz-tile-img" src="assets/socseti-hero-v6/showroom.webp" alt="Локальный шоурум">
             <div class="biz-tile-cap"><b>Шоурум</b><span>Блог бренда</span></div>
           </div>
         </div>
@@ -1349,7 +1350,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{
 
         <div class="ba-visual">
           <div class="bav-live-grid">
-            <img class="bav-photo" id="baNowImg" src="assets/socseti-hero-v6/beauty.jpg" alt="Живой пример бизнеса в поиске">
+            <img class="bav-photo" id="baNowImg" src="assets/socseti-hero-v6/beauty.webp" loading="lazy" alt="Живой пример бизнеса в поиске">
             <div>
               <div class="bav-bar">
                 <span style="color:var(--or)" id="baNowBarL">Сайт + Яндекс Дзен + Алиса</span>
@@ -1703,7 +1704,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{
         </div>
 
         <div class="qr-card">
-          <img src="assets/qr-telegram.png" alt="QR-код для перехода в Telegram">
+          <img src="assets/qr-telegram.png" alt="QR-код для перехода в Telegram" loading="lazy">
           <div>
             <b>Наведите камеру с телефона</b>
             <span>Откроется чат в Telegram · отвечаем лично, созвон с основателем, если нужен</span>
@@ -1888,7 +1889,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{
         'Итоговая сумма растёт вдвое, а общей ответственности за систему нет'
       ],
       nowH: 'Сайт, блог и 30 статей в Дзене в одних руках',
-      nowImg: 'assets/socseti-hero-v6/beauty.jpg',
+      nowImg: 'assets/socseti-hero-v6/beauty.webp',
       nowBarL: 'Сайт + Яндекс Дзен + Алиса', nowBarR: 'Единая смета',
       nowNote: 'Техническая основа сайта, ежедневный Дзен и экспертный блог работают вместе на узнаваемость бренда.',
       now: [
@@ -1907,7 +1908,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{
         'Клиенты не находят полезные ответы и разборы от вашего бренда'
       ],
       nowH: 'Библиотека статей работает на вас годами',
-      nowImg: 'assets/socseti-hero-v6/coffee.jpg',
+      nowImg: 'assets/socseti-hero-v6/coffee.webp',
       nowBarL: 'Собственный актив', nowBarR: 'Навсегда у вас',
       nowNote: 'Каждая статья в блоге и Яндекс Дзене остаётся вашей и продолжает приводить внимание из поиска.',
       now: [
@@ -1926,7 +1927,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{
         'Обезличенные тексты не снимают сомнения до первого сообщения'
       ],
       nowH: 'Экспертные статьи в стиле вашего бренда',
-      nowImg: 'assets/socseti-hero-v6/florist.jpg',
+      nowImg: 'assets/socseti-hero-v6/florist.webp',
       nowBarL: 'Сила бренда и Алиса', nowBarR: 'Без фотостоков',
       nowNote: 'Отвечаем на реальные вопросы клиентов живым языком и оформляем статьи в стиле вашего бренда.',
       now: [
@@ -2166,5 +2167,6 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{
   updateCalc();
 })();
 </script>
+<script src="assets/kliq-offscreen.js"></script>
 </body>
 </html>

@@ -461,7 +461,7 @@ function initKartyHero() {
       loadedCount++;
       onAssetReadyCallbacks.forEach((fn) => fn());
     };
-    im.src = assetBase + k + '.jpg';
+    im.src = assetBase + k + '.webp';
     imgs[k] = im;
   });
 
@@ -475,9 +475,31 @@ function initKartyHero() {
     return;
   }
 
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
   backRenderer.setPixelRatio(dpr);
   frontRenderer.setPixelRatio(dpr);
+  let lastFrameMs = 0;
+  let slowFrames = 0;
+  function applyPixelRatio(next) {
+    const clamped = Math.max(1, Math.min(1.5, next));
+    if (Math.abs(clamped - dpr) < 0.01) return;
+    dpr = clamped;
+    backRenderer.setPixelRatio(dpr);
+    frontRenderer.setPixelRatio(dpr);
+    resize();
+  }
+  function adaptPixelRatio(now) {
+    if (lastFrameMs) {
+      const dt = now - lastFrameMs;
+      if (dt > 28) slowFrames += 1;
+      else slowFrames = Math.max(0, slowFrames - 1);
+      if (slowFrames >= 10 && dpr > 1) {
+        applyPixelRatio(dpr - 0.25);
+        slowFrames = 0;
+      }
+    }
+    lastFrameMs = now;
+  }
   backRenderer.outputColorSpace = THREE.SRGBColorSpace;
   frontRenderer.outputColorSpace = THREE.SRGBColorSpace;
 
@@ -700,7 +722,7 @@ function initKartyHero() {
     const h = Math.max(1, rect.height);
     scrollP = clamp01(-rect.top / (h * 0.85));
   }
-  window.addEventListener('scroll', () => { updateScroll(); if (scrollP < 1) { isVisible = true; renderFrame(performance.now()); } }, { passive: true });
+  window.addEventListener('scroll', () => { updateScroll(); if (scrollP < 1 && isVisible && !document.hidden) { renderFrame(performance.now()); } }, { passive: true });
   updateScroll();
 
   document.fonts.ready.then(() => {
@@ -708,24 +730,50 @@ function initKartyHero() {
     if (t) delete t.dataset.fit;
   });
 
-  // Visibility pause
+  // Visibility pause: cancel the frame loop completely while off-screen or hidden
   let isVisible = true;
+  let pageVisible = document.visibilityState !== 'hidden';
+  let loopOn = false;
+  let rafId = 0;
   const io = new IntersectionObserver((entries) => {
     isVisible = entries[0] ? entries[0].isIntersecting : true;
-    if (isVisible) renderFrame(performance.now());
-  }, { rootMargin: '240px 0px', threshold: 0 });
+    if (isVisible && pageVisible) renderFrame(performance.now());
+    syncLoop();
+  }, { rootMargin: '60px 0px', threshold: 0 });
   io.observe(section);
+  document.addEventListener('visibilitychange', () => {
+    pageVisible = document.visibilityState !== 'hidden';
+    if (pageVisible && isVisible) renderFrame(performance.now());
+    syncLoop();
+  });
 
   const startTime = performance.now();
   let boomFired = false;
-  let lastPlaceSwitch = startTime;
+  let lastPlaceSwitch = 0;
+  let elapsedBase = 0;
+  let runStarted = startTime;
+  let clockRunning = true;
+
+  function sceneMs(now) {
+    return elapsedBase + (clockRunning ? Math.max(0, now - runStarted) : 0);
+  }
+  function pauseClock(now) {
+    if (!clockRunning) return;
+    elapsedBase += Math.max(0, now - runStarted);
+    clockRunning = false;
+  }
+  function resumeClock(now) {
+    if (clockRunning) return;
+    runStarted = now;
+    clockRunning = true;
+  }
 
   function renderFrame(now) {
-    const elapsed = reducedMotion ? 2.5 : Math.max(0, (now - startTime) / 1000);
+    const elapsed = reducedMotion ? 2.5 : Math.max(0, sceneMs(now) / 1000);
 
     // Periodic business card switch
-    if (!reducedMotion && now - lastPlaceSwitch > 4200) {
-      lastPlaceSwitch = now;
+    if (!reducedMotion && sceneMs(now) - lastPlaceSwitch > 4200) {
+      lastPlaceSwitch = sceneMs(now);
       activePlaceIdx = (activePlaceIdx + 1) % PLACES.length;
       redrawCard();
     }
@@ -970,15 +1018,42 @@ function initKartyHero() {
     frontRenderer.render(frontScene, camera);
   }
 
+  function shouldRun() {
+    return !reducedMotion && isVisible && pageVisible;
+  }
+  function stopLoop() {
+    loopOn = false;
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = 0;
+    lastFrameMs = 0;
+    pauseClock(performance.now());
+  }
+  function startLoop() {
+    if (loopOn || !shouldRun()) return;
+    resumeClock(performance.now());
+    loopOn = true;
+    rafId = requestAnimationFrame(loop);
+  }
+  function syncLoop() {
+    if (shouldRun()) startLoop();
+    else stopLoop();
+  }
+  function loop(now) {
+    if (!loopOn) {
+      rafId = 0;
+      return;
+    }
+    rafId = requestAnimationFrame(loop);
+    if (!isVisible || !pageVisible) return;
+    renderFrame(now);
+    adaptPixelRatio(now);
+  }
+
   if (reducedMotion) {
     renderFrame(performance.now());
     onAssetReadyCallbacks.push(() => renderFrame(performance.now()));
   } else {
-    function loop(now) {
-      if (isVisible) renderFrame(now);
-      requestAnimationFrame(loop);
-    }
-    requestAnimationFrame(loop);
+    syncLoop();
   }
 }
 

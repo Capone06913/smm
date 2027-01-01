@@ -5890,6 +5890,636 @@ html body header#hdr#hdr.open .dd-b {
   }
 }
 </style>
+
+<style id="km-v2027-styles">
+/* === 1. NEW FIRST SCREEN: #karty-intro === */
+.km-intro{
+  position:relative;
+  background-color:#FAF6F0;
+  background-image:
+    linear-gradient(to right, rgba(18,17,16,.042) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18,17,16,.042) 1px, transparent 1px),
+    radial-gradient(circle at 58% 50%, rgba(255,77,0,.11) 0%, rgba(0,71,255,.06) 38%, rgba(250,246,240,0) 70%);
+  background-size:64px 64px, 64px 64px, 100% 100%;
+  overflow:hidden;
+  isolation:isolate;
+  height:calc(100svh - var(--hdr-h, 76px));
+  min-height:600px;
+}
+.km-intro.is-boom{
+  animation:kmStageShake .36s cubic-bezier(.16,1,.3,1);
+}
+@keyframes kmStageShake{
+  0%{transform:translate3d(0,0,0)}
+  18%{transform:translate3d(-7px,5px,0)}
+  38%{transform:translate3d(6px,-5px,0)}
+  62%{transform:translate3d(-4px,3px,0)}
+  100%{transform:translate3d(0,0,0)}
+}
+.km-rays{
+  position:absolute;inset:-8%;z-index:1;pointer-events:none;opacity:.88;
+  transform-origin:56% 50%;
+  transition:transform .42s cubic-bezier(.16,1,.3,1), opacity .42s ease;
+}
+.km-intro.is-boom .km-rays{transform:scale(1.1) rotate(2deg);opacity:1;}
+.km-layer{position:absolute;inset:0;pointer-events:none;}
+.km-back{z-index:2;}
+.km-front{z-index:6;}
+.km-layer canvas{width:100%!important;height:100%!important;display:block;}
+.km-flash{
+  position:absolute;inset:0;z-index:9;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at 60% 50%, rgba(255,255,255,.95) 0%, rgba(255,140,60,.55) 36%, rgba(255,77,0,.18) 70%, rgba(255,255,255,0) 100%);
+  will-change:opacity;
+}
+.km-poster{
+  position:relative;z-index:4;height:100%;width:100%;
+  display:flex;align-items:center;justify-content:center;
+  padding:clamp(16px,2.5vh,36px) clamp(16px,3vw,48px);
+  pointer-events:none;will-change:transform,opacity;
+}
+.km-title{
+  margin:0;display:flex;flex-direction:column;align-items:center;text-align:center;
+  transform:rotate(-4deg) translateX(-15%);
+  transform-origin:center center;
+}
+.km-line{
+  display:inline-block;
+  font-family:'Montserrat',sans-serif;font-weight:900;text-transform:uppercase;
+  letter-spacing:-.045em;line-height:.88;will-change:transform,opacity;
+}
+.km-l1{
+  position:relative;color:#121110;
+  font-size:clamp(46px,6.2vw,112px);
+  padding:.08em .22em .06em;
+  border:3px solid #0047FF;
+  background:rgba(250,246,240,.84);
+  box-shadow:0 16px 38px rgba(0,71,255,.11);
+  animation:kmSlam1 .46s cubic-bezier(.22,1.28,.36,1) both;
+}
+.km-l1 i{
+  position:absolute;width:12px;height:12px;background:#FFFFFF;border:3px solid #0047FF;display:block;
+}
+.km-l1 i:nth-child(1){top:-7px;left:-7px;}
+.km-l1 i:nth-child(2){top:-7px;right:-7px;}
+.km-l1 i:nth-child(3){bottom:-7px;left:-7px;}
+.km-l1 i:nth-child(4){bottom:-7px;right:-7px;}
+.km-l2{
+  color:#FFFFFF;background:#FF4D00;
+  font-size:clamp(50px,6.8vw,122px);
+  padding:.06em .24em .05em;margin-top:.06em;
+  transform:rotate(-2.2deg);
+  box-shadow:0 22px 46px rgba(255,77,0,.32), 0 4px 0 #C83800;
+  animation:kmSlam2 .48s .10s cubic-bezier(.22,1.28,.36,1) both;
+}
+.km-l3{
+  color:#0047FF;
+  font-size:clamp(54px,7.6vw,136px);
+  margin-top:.04em;
+  text-shadow:0 18px 40px rgba(0,71,255,.16);
+  animation:kmSlam3 .50s .18s cubic-bezier(.22,1.28,.36,1) both;
+}
+@keyframes kmSlam1{0%{opacity:0;transform:translateY(-64px) scale(1.18)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes kmSlam2{0%{opacity:0;transform:translateX(-80px) rotate(-7deg) scale(1.14)}100%{opacity:1;transform:translateX(0) rotate(-2.2deg) scale(1)}}
+@keyframes kmSlam3{0%{opacity:0;transform:translateY(72px) scale(1.2)}100%{opacity:1;transform:translateY(0) scale(1)}}
+
+/* Keep #hero h2 styled identically to original h1 */
+#hero .hero-top h2{
+  margin:0;
+  font-family:'Montserrat',sans-serif;
+  font-weight:900;
+  font-size:clamp(26px,2.8vw,46px);
+  line-height:1.02;
+  letter-spacing:-.035em;
+  color:#121110;
+}
+
+/* === 2. FULL-SCREEN 100VH RHYTHM ON DESKTOP (no neighbor bleed, no clipping) === */
+@media (min-width:961px){
+  main > section:not(#karty-intro){
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    box-sizing:border-box;
+    padding-top:calc(var(--hdr-h, 74px) + 18px)!important;
+    padding-bottom:22px!important;
+    scroll-margin-top:0;
+  }
+  main > section#hero{
+    padding-top:calc(var(--hdr-h, 74px) + 14px)!important;
+    padding-bottom:18px!important;
+  }
+  main > section#tariffs,
+  main > section#why,
+  main > section#compare,
+  main > section#lead{
+    overflow:visible;
+  }
+}
+
+/* Compact laptop height (1536x740, 1280x800) so everything fits cleanly inside 100vh */
+@media (min-width:961px) and (max-height:820px){
+  main > section:not(#karty-intro){
+    padding-top:calc(var(--hdr-h, 74px) + 10px)!important;
+    padding-bottom:12px!important;
+  }
+  #hero .hero-top{margin-bottom:10px!important;}
+  #hero .hero-top h2{font-size:clamp(22px,2.3vw,36px)!important;}
+  #hero .map-stage{height:auto!important;}
+  #hero .yh-body{height:clamp(370px, 53vh, 425px)!important;min-height:360px!important;}
+  #hero .yh-cases button{padding:10px 14px!important;}
+  #showcase .sec-head,
+  #why .sec-head,
+  #tariffs .sec-head,
+  #lead .yl-head{margin-bottom:10px!important;}
+  #showcase .sec-head h2,
+  #why .sec-head h2,
+  #tariffs .sec-head h2{font-size:clamp(28px,2.8vw,42px)!important;line-height:1.02!important;}
+  #tariffs .v62-tar-photos{height:92px!important;}
+  #tariffs .v62-tar{padding:10px 14px!important;}
+  #tariffs .v62-tar-top{margin-bottom:6px!important;}
+  #tariffs .v62-tar-cta{padding:8px 14px!important;font-size:13px!important;}
+  #tariffs .v62-tar ul{gap:4px!important;margin:6px 0 10px!important;font-size:13px!important;}
+  #tariffs .v62-tar-desc{display:none!important;}
+  #tariffs .v62-tar-price b{font-size:28px!important;}
+  .km-bonus-strip{margin-top:10px!important;gap:10px!important;}
+  .km-bonus-main, .km-bonus-gifts{padding:10px 16px!important;}
+  .km-bonus-main p, .km-bonus-items span{font-size:12.5px!important;line-height:1.32!important;}
+  #why .yw-card{min-height:240px!important;height:268px!important;}
+  #why .yw-days{padding-top:10px!important;padding-bottom:10px!important;}
+  #why .yw-tab{padding:10px 14px!important;}
+  #why .yw-tabs{margin-top:8px!important;}
+  .km-roles-bar{margin-top:10px!important;gap:10px!important;}
+  .km-role{padding:10px 16px!important;}
+  .km-role p{font-size:13px!important;line-height:1.35!important;}
+  .km-guar-card{margin-top:12px!important;padding:12px 16px!important;gap:7px!important;}
+  .km-guar-list li{font-size:12.5px!important;line-height:1.3!important;}
+  .km-guar-note{font-size:11.5px!important;padding-top:7px!important;}
+}
+
+/* === 3. INTEGRATED ROLES BAR IN #why === */
+.km-roles-bar{
+  margin-top:16px;
+  display:grid;
+  grid-template-columns:1.15fr 0.85fr;
+  gap:14px;
+}
+.km-role{
+  border-radius:20px;
+  padding:16px 22px;
+  border:1px solid rgba(18,17,16,.08);
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.km-role--we{
+  background:#0047FF;
+  color:#FFFFFF;
+  border-color:transparent;
+}
+.km-role--you{
+  background:#EFE8DD;
+  color:#121110;
+}
+.km-role-tag{
+  font-family:'Montserrat',sans-serif;
+  font-weight:800;
+  font-size:13px;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+.km-role--we .km-role-tag{color:rgba(255,255,255,.88);}
+.km-role--you .km-role-tag{color:#FF4D00;}
+.km-role p{
+  margin:0;
+  font-family:'Inter',sans-serif;
+  font-size:14.5px;
+  line-height:1.45;
+}
+.km-role--we p{color:#FFFFFF;}
+.km-role--you p{color:#121110;}
+
+/* === 4. INTEGRATED GUARANTEES CARD IN #compare === */
+.km-guar-card{
+  margin-top:18px;
+  padding:18px 20px;
+  border-radius:20px;
+  background:#FFFFFF;
+  border:1px solid rgba(18,17,16,.09);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.km-guar-title{
+  font-family:'Montserrat',sans-serif;
+  font-weight:800;
+  font-size:14px;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  color:#0047FF;
+}
+.km-guar-list{
+  margin:0;padding:0;list-style:none;
+  display:flex;flex-direction:column;gap:7px;
+}
+.km-guar-list li{
+  position:relative;padding-left:18px;
+  font-family:'Inter',sans-serif;font-size:13.5px;line-height:1.38;color:#121110;font-weight:500;
+}
+.km-guar-list li::before{
+  content:"";position:absolute;left:0;top:6px;width:8px;height:8px;border-radius:50%;background:#FF4D00;
+}
+.km-guar-note{
+  margin:4px 0 0;padding-top:10px;
+  border-top:1px solid rgba(18,17,16,.08);
+  font-family:'Inter',sans-serif;font-size:12.5px;line-height:1.4;color:#5A5651;
+}
+
+/* === 5. INTEGRATED "WHAT'S INCLUDED + BONUSES" STRIP IN #tariffs === */
+.km-bonus-strip{
+  margin-top:16px;
+  display:grid;
+  grid-template-columns:1fr 1.35fr;
+  gap:14px;
+}
+.km-bonus-main, .km-bonus-gifts{
+  border-radius:20px;
+  padding:16px 20px;
+  background:#FFFFFF;
+  border:1px solid rgba(18,17,16,.08);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.km-bonus-gifts{
+  background:#FAF6F0;
+  border-color:rgba(255,77,0,.22);
+}
+.km-bonus-kicker{
+  font-family:'Montserrat',sans-serif;
+  font-weight:800;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;
+  color:#0047FF;
+}
+.km-bonus-kicker--accent{color:#FF4D00;}
+.km-bonus-main p{
+  margin:0;font-family:'Inter',sans-serif;font-size:14px;line-height:1.45;color:#121110;
+}
+.km-bonus-items{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+}
+.km-bonus-items b{
+  display:block;font-family:'Montserrat',sans-serif;font-weight:800;font-size:14px;color:#121110;margin-bottom:3px;
+}
+.km-bonus-items span{
+  display:block;font-family:'Inter',sans-serif;font-size:13px;line-height:1.38;color:#5A5651;
+}
+
+/* === 6. QR BLOCK IN #lead (DESKTOP ONLY) === */
+@media (min-width:961px){
+  #lead .yl-contacts{
+    display:grid!important;
+    grid-template-columns:1fr 1fr 1fr 245px!important;
+    align-items:stretch!important;
+  }
+}
+.km-lead-qr{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:10px 14px;
+  border-left:1px solid rgba(18,17,16,.08);
+  background:rgba(250,246,240,.65);
+}
+.km-lead-qr img{
+  width:64px;height:64px;border-radius:8px;display:block;flex-shrink:0;background:#fff;padding:3px;border:1px solid rgba(18,17,16,.08);
+}
+.km-lead-qr b{
+  display:block;font-family:'Montserrat',sans-serif;font-weight:800;font-size:14px;color:#121110;margin-bottom:3px;
+}
+.km-lead-qr span{
+  display:block;font-family:'Inter',sans-serif;font-size:12.5px;line-height:1.35;color:#5A5651;
+}
+
+/* === 7. EXPRESSIVE BUTTON HOVER ANIMATIONS (buttons.md) === */
+.v62-tar-cta{
+  transition:transform .28s cubic-bezier(.16,1,.3,1), box-shadow .28s cubic-bezier(.16,1,.3,1), background-color .25s ease!important;
+}
+.v62-tar-cta:hover{
+  transform:translateY(-2px);
+  box-shadow:0 14px 28px rgba(0,71,255,.24);
+}
+.v62-tar-cta svg{
+  transition:transform .28s cubic-bezier(.16,1,.3,1);
+}
+.v62-tar-cta:hover svg{
+  transform:translateX(5px);
+}
+.yl-contact{
+  transition:transform .28s cubic-bezier(.16,1,.3,1), box-shadow .28s cubic-bezier(.16,1,.3,1), background-color .25s ease, color .25s ease!important;
+}
+.yl-contact:hover{
+  transform:translateY(-3px);
+}
+.yl-contact .yl-arrow svg{
+  transition:transform .28s cubic-bezier(.16,1,.3,1);
+}
+.yl-contact:hover .yl-arrow svg{
+  transform:translate(3px,-3px);
+}
+.v62-tar-cta:focus-visible, .yl-contact:focus-visible{
+  outline:3px solid #FF4D00;outline-offset:3px;
+}
+
+/* === 8. MOBILE (390px) === */
+@media (max-width:960px){
+  main > section:not(#karty-intro){
+    padding-top:82px!important;
+    padding-bottom:36px!important;
+  }
+  .km-intro{
+    height:calc(100svh - var(--hdr-h, 64px));
+    min-height:660px;
+  }
+  .km-poster{align-items:flex-start;padding-top:26px;}
+  .km-title{transform:rotate(-4deg) translateX(0);}
+  .km-l1{font-size:clamp(40px,11.8vw,58px);border-width:2px;}
+  .km-l1 i{width:9px;height:9px;border-width:2px;}
+  .km-l1 i:nth-child(1){top:-5px;left:-5px;}
+  .km-l1 i:nth-child(2){top:-5px;right:-5px;}
+  .km-l1 i:nth-child(3){bottom:-5px;left:-5px;}
+  .km-l1 i:nth-child(4){bottom:-5px;right:-5px;}
+  .km-l2{font-size:clamp(44px,13vw,64px);}
+  .km-l3{font-size:clamp(50px,14.8vw,72px);}
+  .km-roles-bar,
+  .km-bonus-strip,
+  .km-bonus-items,
+  .km-lead-bar{
+    grid-template-columns:1fr;
+  }
+  .km-lead-qr{display:none;}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .km-intro.is-boom,.km-l1,.km-l2,.km-l3{animation:none!important;}
+  .km-flash{display:none!important;}
+}
+</style>
+
+<style id="km-fix3">
+html body main > section#karty-intro{
+ height:var(--km-intro-h,calc(100svh - 74px))!important;
+ min-height:0!important;
+ max-height:none!important;
+ margin:0!important;
+ padding:0!important;
+ box-sizing:border-box!important;
+}
+html body #karty-intro .km-poster{z-index:7;display:block;padding:0;}
+html body #karty-intro .km-title{
+ position:absolute;left:41.5%;top:49%;
+ width:max-content;
+ transform:translate(-50%,-50%) rotate(-2deg);
+}
+html body #karty-intro .km-line{white-space:nowrap;}
+html body #karty-intro .km-l1{font-size:calc(clamp(46px,6.2vw,112px)*var(--km-fit,1))!important;border-width:1px!important;}
+html body #karty-intro .km-l2{font-size:calc(clamp(50px,6.8vw,122px)*var(--km-fit,1))!important;box-shadow:0 22px 46px rgba(255,77,0,.25)!important;}
+html body #karty-intro .km-l3{font-size:calc(clamp(54px,7.6vw,136px)*var(--km-fit,1))!important;}
+html body #karty-intro.is-boom{animation:none!important;}
+@media(max-width:960px){
+ html body #karty-intro .km-title{left:50%;top:20%;transform:translate(-50%,-50%) rotate(-2deg);}
+ html body #karty-intro .km-l1{font-size:calc(46px*var(--km-fit,1))!important;}
+ html body #karty-intro .km-l2{font-size:calc(50px*var(--km-fit,1))!important;}
+ html body #karty-intro .km-l3{font-size:calc(56px*var(--km-fit,1))!important;}
+}
+
+@media(min-width:961px){
+ html body main>section#why,
+ html body main>section#tariffs,
+ html body main>section#hero,
+ html body main>section#compare{
+   height:100svh!important;min-height:100svh!important;
+   padding-top:calc(var(--km-header-h,74px) + 18px)!important;
+   padding-bottom:20px!important;
+   box-sizing:border-box!important;
+ }
+ html body main>section#why>.wrap,
+ html body main>section#tariffs>.wrap,
+ html body main>section#hero>.wrap{
+   display:flex!important;flex-direction:column!important;
+   height:100%!important;min-height:0!important;gap:14px;
+   box-sizing:border-box!important;
+ }
+ html body main>section#why>.wrap>*,
+ html body main>section#tariffs>.wrap>*,
+ html body main>section#hero>.wrap>*{margin-top:0!important;margin-bottom:0!important;flex-shrink:0;}
+
+ html body main>section#why .yr-head,
+ html body main>section#tariffs .sec-head{
+   display:flex!important;flex-direction:row!important;align-items:center!important;
+   justify-content:space-between!important;gap:28px!important;
+ }
+ html body main>section#why .yr-head h2,
+ html body main>section#tariffs .sec-head h2{
+   margin:0!important;font-size:clamp(28px,2.35vw,46px)!important;
+   line-height:1.12!important;white-space:nowrap!important;flex:none;
+ }
+ html body main>section#why .yr-head h2 br,
+ html body main>section#tariffs .sec-head h2 br{display:none!important;}
+ html body main>section#why .yr-head h2 .serif,
+ html body main>section#tariffs .sec-head h2 .serif{margin-left:.2em;}
+ html body main>section#why .yr-head>p,
+ html body main>section#tariffs .sec-head>p{
+   margin:0!important;font-size:16px!important;line-height:1.35!important;
+   color:#121110!important;max-width:480px!important;
+ }
+
+ html body main>section#why>.wrap>.yw-stage{
+   flex:1 1 0!important;height:0!important;min-height:0!important;max-height:none!important;
+ }
+ html body main>section#why .yw-panel.is-active{position:absolute!important;inset:0!important;height:100%!important;min-height:0!important;}
+ html body main>section#why .ym-launch-copy{
+   padding:20px 28px!important;gap:8px!important;justify-content:space-between!important;
+ }
+ html body main>section#why .ym-time>b{font-size:clamp(64px,10svh,112px)!important;line-height:.9!important;}
+ html body main>section#why .ym-time>span{font-size:clamp(20px,1.5vw,28px)!important;max-width:150px!important;}
+ html body main>section#why .ym-launch-copy h3{font-size:clamp(25px,2vw,38px)!important;line-height:1.06!important;margin:0!important;}
+ html body main>section#why .ym-launch-copy>p{font-size:clamp(16px,1.05vw,19px)!important;line-height:1.35!important;color:#fff!important;margin:0!important;}
+ html body main>section#why .ym59-needs{padding-top:10px!important;}
+ html body main>section#why .ym59-needs span{
+   flex-direction:row!important;align-items:center;gap:7px!important;
+   font:600 clamp(15px,1vw,18px)/1.25 Inter,sans-serif!important;color:#fff!important;
+ }
+ html body main>section#why .ym59-needs span:before{font-size:20px!important;flex:none;}
+ html body main>section#why .ym-days>div{padding:13px 16px!important;gap:5px!important;}
+ html body main>section#why .ym-days span{font-size:20px!important;}
+ html body main>section#why .ym-days b{font-size:clamp(17px,1.2vw,23px)!important;}
+ html body main>section#why .ym-days p{font-size:clamp(15px,1vw,18px)!important;line-height:1.35!important;color:#121110!important;}
+ html body main>section#why .ym-days>div:hover p{color:#fff!important;}
+ html body main>section#why .yw-nav{gap:10px!important;}
+ html body main>section#why .yw-tab{min-height:46px!important;height:auto!important;padding:7px 14px!important;}
+ html body main>section#why .yw-tab b,
+ html body main>section#why .yw-tab .yw-tabcopy{font-size:16px!important;line-height:1.2!important;}
+ html body main>section#why .yw-tab .yw-tabcopy small{font-size:14px!important;line-height:1.2!important;}
+ html body main>section#why .km-roles-bar{grid-template-columns:1.15fr .85fr;gap:14px;}
+ html body main>section#why .km-role{
+   display:grid;grid-template-columns:clamp(118px,10.5vw,195px) minmax(0,1fr);
+   align-items:center;gap:16px;padding:14px 20px;border-radius:20px;
+ }
+ html body main>section#why .km-role-tag{
+   font-size:clamp(16px,1.1vw,20px)!important;line-height:1.2!important;
+   text-transform:none;letter-spacing:-.015em;
+ }
+ html body main>section#why .km-role--we .km-role-tag{color:#fff;}
+ html body main>section#why .km-role--you .km-role-tag{color:#121110;}
+ html body main>section#why .km-role p{
+   font-size:clamp(16px,1.08vw,20px)!important;line-height:1.35!important;font-weight:500;
+ }
+
+ html body main>section#tariffs>.wrap>.v62-tars{
+   flex:1 1 0!important;height:0!important;min-height:0!important;
+   display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+   grid-template-rows:minmax(0,1fr)!important;
+ }
+ html body main>section#tariffs .v62-tar{padding:14px 18px!important;min-height:0!important;}
+ html body main>section#tariffs .v62-tar>*{flex-shrink:0;}
+ html body main>section#tariffs .v62-tar-top{margin-bottom:0!important;min-height:44px;}
+ html body main>section#tariffs .v62-tar h3{font-size:clamp(19px,1.4vw,27px)!important;line-height:1.1!important;}
+ html body main>section#tariffs .v62-tar-top .v62-tar-name{font-size:14px!important;}
+ html body main>section#tariffs .v62-tar-photos{
+   flex:1 1 0!important;height:0!important;min-height:64px!important;max-height:none!important;margin:10px 0!important;
+ }
+ html body main>section#tariffs .v62-tar-photo>span{font-size:13px!important;color:#121110!important;}
+ html body main>section#tariffs .v62-tar-price{padding:0!important;margin:0!important;flex-shrink:0!important;}
+ html body main>section#tariffs .v62-tar-price b{font-size:clamp(32px,2.3vw,44px)!important;line-height:1.05!important;}
+ html body main>section#tariffs .v62-tar-price>span{font-size:16px!important;}
+ html body main>section#tariffs .v62-tar ul{gap:4px!important;margin:10px 0 12px!important;}
+ html body main>section#tariffs .v62-tar li{font-size:clamp(15px,1vw,18px)!important;line-height:1.25!important;}
+ html body main>section#tariffs .v62-tar-cta{min-height:44px!important;height:44px!important;padding:8px 14px!important;font-size:16px!important;}
+ html body main>section#tariffs .v62-tar-cta>span{font-size:16px!important;}
+
+ html body main>section#tariffs .km-bonus-strip{grid-template-columns:.95fr 1.55fr;gap:14px;}
+ html body main>section#tariffs .km-bonus-main,
+ html body main>section#tariffs .km-bonus-gifts{
+   padding:12px 18px!important;gap:6px!important;justify-content:center;border-radius:18px;
+ }
+ html body main>section#tariffs .km-bonus-kicker{font-size:15px!important;line-height:1.2!important;letter-spacing:.02em;color:#0047FF;}
+ html body main>section#tariffs .km-bonus-main p,
+ html body main>section#tariffs .km-bonus-items span{
+   font-size:clamp(15px,1vw,18px)!important;line-height:1.32!important;color:#121110!important;
+ }
+ html body main>section#tariffs .km-bonus-items b{font-size:clamp(16px,1.05vw,19px)!important;line-height:1.25!important;margin-bottom:4px!important;color:#121110!important;}
+
+ html body main>section#hero .hero-top{gap:10px 32px!important;}
+ html body main>section#hero>.wrap>.map-stage{
+   display:flex!important;flex-direction:column!important;
+   flex:1 1 0!important;height:0!important;min-height:0!important;
+ }
+ html body main>section#hero .yh-body{flex:1 1 0!important;height:0!important;min-height:0!important;}
+ html body main>section#hero .map-stops{flex:none!important;min-height:56px;}
+
+ html body main>section#compare>.yc-layout{
+   height:100%!important;grid-template-columns:minmax(420px,1fr) minmax(0,1.8fr)!important;
+   align-items:stretch!important;gap:24px!important;
+ }
+ html body main>section#compare .yc-side{justify-content:space-between!important;gap:10px!important;padding:0!important;min-height:0!important;}
+ html body main>section#compare .yc-side>*,html body main>section#compare .yc-side h2,
+ html body main>section#compare .yc-side p{margin-top:0;margin-bottom:0;}
+ html body main>section#compare .yc-side h2{font-size:clamp(32px,2.5vw,48px)!important;line-height:1.02!important;}
+ html body main>section#compare .yc-intro{font-size:16px!important;line-height:1.35!important;color:#121110!important;}
+ html body main>section#compare .yc-tab{padding:6px 14px!important;min-height:0!important;height:auto!important;line-height:1.2!important;}
+ html body main>section#compare .yc-tab b{font-size:17px!important;}
+ html body main>section#compare .km-guar-card{margin:0!important;padding:14px 18px!important;gap:8px!important;}
+ html body main>section#compare .km-guar-title{font-size:16px!important;line-height:1.2!important;}
+ html body main>section#compare .km-guar-list{gap:5px!important;}
+ html body main>section#compare .km-guar-list li{font-size:15px!important;line-height:1.28!important;color:#121110!important;}
+ html body main>section#compare .km-guar-note{font-size:14px!important;line-height:1.3!important;color:#121110!important;padding-top:8px!important;margin:0!important;}
+ html body main>section#compare .yc-stage{height:auto!important;min-height:0!important;}
+}
+@media(min-width:961px) and (max-width:1350px){
+ html body main>section#why .yr-head h2,
+ html body main>section#tariffs .sec-head h2{font-size:27px!important;}
+ html body main>section#why .yr-head>p,
+ html body main>section#tariffs .sec-head>p{font-size:15px!important;}
+}
+@media(min-width:961px) and (max-height:820px){
+ html body main>section#why,
+ html body main>section#tariffs,
+ html body main>section#hero,
+ html body main>section#compare{
+   padding-top:calc(var(--km-header-h,62px) + 12px)!important;
+   padding-bottom:14px!important;
+ }
+ html body main>section#why>.wrap,
+ html body main>section#tariffs>.wrap,
+ html body main>section#hero>.wrap{gap:10px;}
+ html body main>section#why .ym-launch-copy{padding:16px 24px!important;gap:6px!important;}
+ html body main>section#why .ym-days>div{padding:10px 14px!important;gap:3px!important;}
+ html body main>section#why .km-role{padding:12px 18px;}
+ html body main>section#tariffs .v62-tar{padding:12px 16px!important;}
+ html body main>section#tariffs .v62-tar ul{margin:8px 0 10px!important;gap:3px!important;}
+}
+</style>
+
+
+<style id="km-fix3-polish">
+
+@media(min-width:961px){
+ html body main>section#why .yr-head,
+ html body main>section#tariffs .sec-head{
+   display:grid!important;
+   grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)!important;
+   align-items:center!important;gap:36px!important;
+ }
+ html body main>section#why .yr-head h2,
+ html body main>section#tariffs .sec-head h2{
+   white-space:normal!important;
+   font-size:clamp(30px,2.4vw,46px)!important;
+   line-height:1.02!important;
+ }
+ html body main>section#why .yr-head h2 br,
+ html body main>section#tariffs .sec-head h2 br{display:inline!important;}
+ html body main>section#why .yr-head h2 .serif,
+ html body main>section#tariffs .sec-head h2 .serif{margin-left:0!important;}
+ html body main>section#why .yr-head>p,
+ html body main>section#tariffs .sec-head>p{
+   max-width:620px!important;justify-self:end;width:100%;
+   font-size:clamp(16px,1.05vw,19px)!important;line-height:1.35!important;
+ }
+ html body main>section#why .ym-time>span{max-width:none!important;white-space:nowrap!important;}
+}
+@media(min-width:961px) and (max-height:820px){
+ html body main>section#why .yr-head h2,
+ html body main>section#tariffs .sec-head h2{font-size:32px!important;}
+}
+@media(min-width:961px) and (max-width:1350px){
+ html body main>section#why .yr-head h2,
+ html body main>section#tariffs .sec-head h2{font-size:29px!important;}
+ html body main>section#why .ym-time>span{white-space:normal!important;}
+}
+</style>
+
+<style id="km-fix3-spacing">
+@media(min-width:961px){
+ html body main>section#why .yr-head h2,
+ html body main>section#tariffs .sec-head h2{
+   line-height:1.1!important;padding-bottom:5px!important;
+ }
+ html body main>section#why .ym59-needs{
+   grid-template-columns:auto auto auto!important;
+   justify-content:space-between!important;
+   gap:12px!important;
+ }
+ html body main>section#why .ym59-needs span{white-space:nowrap;}
+}
+@media(min-width:961px) and (max-width:1350px){
+ html body main>section#tariffs .v62-tar-count{font-size:34px!important;}
+ html body main>section#tariffs .v62-tar h3{font-size:18px!important;}
+ html body main>section#tariffs .v62-tar li{font-size:14px!important;}
+ html body main>section#tariffs .km-bonus-strip{grid-template-columns:1.1fr 1.6fr;}
+ html body main>section#why .ym59-needs{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;}
+ html body main>section#why .ym59-needs span{white-space:normal;flex-direction:column!important;align-items:flex-start;font-size:15px!important;}
+}
+</style>
 </head>
 <body>
 <script id="yk-maps-v61">
@@ -6441,26 +7071,50 @@ window.YK62=(function(){
   <div class="mega" id="services-menu">
     <div class="wrap">
       <div class="mk-grid">
-        <a class="mk-i" href="uslugi-socseti.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 4 12.5z"/></svg></span><span class="mk-tx"><b>Соцсети под ключ</b><span>Ежедневный ритм 7/0 от 48 600 ₽</span></span><span class="mk-ar">→</span></a>
-        <a class="mk-i" href="uslugi-yandex-poisk.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span><span class="mk-tx"><b>Яндекс Поиск (SEO)</b><span>Статьи и доработка от 39 400 ₽</span></span><span class="mk-ar">→</span></a>
-        <a class="mk-i is-cur" aria-current="page" href="uslugi-yandex-karty.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><span class="mk-tx"><b>Яндекс Карты</b><span>Карточка и отзывы от 24 400 ₽</span></span><span class="mk-ar">→</span></a>
-        <a class="mk-i" href="uslugi-avito.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span><span class="mk-tx"><b>Авито под ключ</b><span>Упаковка и объявления от 38 400 ₽</span></span><span class="mk-ar">→</span></a>
-        <a class="mk-i" href="uslugi-pr-newspaper.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5h11a2 2 0 0 1 2 2v12H7a2 2 0 0 1-2-2V5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg></span><span class="mk-tx"><b>PR и голос в СМИ</b><span>Публикации в СМИ от 58 400 ₽</span></span><span class="mk-ar">→</span></a>
-        <a class="mk-i" href="uslugi-brandbook-book.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19h16M7 15l5-10 5 10M9 12h6"/></svg></span><span class="mk-tx"><b>Брендбук за 7 дней</b><span>Паспорт бренда от 48 600 ₽</span></span><span class="mk-ar">→</span></a>
-        <a class="mk-i" href="uslugi-site.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="15" rx="2.5"/><path d="M3 9h18"/></svg></span><span class="mk-tx"><b>Сайт под ключ</b><span>Дизайн и запуск от 68 600 ₽</span></span><span class="mk-ar">→</span></a>
-        <a class="mk-i" href="uslugi-marketing.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18l5-5 4 3 7-9"/><path d="M16 7h4v4"/></svg></span><span class="mk-tx"><b>Маркетинг под ключ</b><span>Вся система в одних руках</span></span><span class="mk-ar">→</span></a>
+        <a class="mk-i" href="uslugi-socseti.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 4 12.5z"/></svg></span><span class="mk-tx"><b>Соцсети под ключ</b><span>Лента с характером</span></span><span class="mk-ar">→</span></a>
+        <a class="mk-i" href="uslugi-yandex-poisk.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span><span class="mk-tx"><b>Яндекс Поиск (SEO)</b><span>Свои в выдаче</span></span><span class="mk-ar">→</span></a>
+        <a class="mk-i is-cur" aria-current="page" href="uslugi-yandex-karty.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><span class="mk-tx"><b>Яндекс Карты</b><span>Сюда хочется заехать</span></span><span class="mk-ar">→</span></a>
+        <a class="mk-i" href="uslugi-avito.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span><span class="mk-tx"><b>Авито под ключ</b><span>Витрина, а не барахолка</span></span><span class="mk-ar">→</span></a>
+        <a class="mk-i" href="uslugi-pr-newspaper.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5h11a2 2 0 0 1 2 2v12H7a2 2 0 0 1-2-2V5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg></span><span class="mk-tx"><b>PR и голос в СМИ</b><span>Ваше имя в заголовках</span></span><span class="mk-ar">→</span></a>
+        <a class="mk-i" href="uslugi-brandbook-book.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19h16M7 15l5-10 5 10M9 12h6"/></svg></span><span class="mk-tx"><b>Брендбук за 7 дней</b><span>Свой почерк бренда</span></span><span class="mk-ar">→</span></a>
+        <a class="mk-i" href="uslugi-site.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="15" rx="2.5"/><path d="M3 9h18"/></svg></span><span class="mk-tx"><b>Сайт под ключ</b><span>Не очередной шаблон</span></span><span class="mk-ar">→</span></a>
+        <a class="mk-i" href="uslugi-marketing.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18l5-5 4 3 7-9"/><path d="M16 7h4v4"/></svg></span><span class="mk-tx"><b>Маркетинг под ключ</b><span>Маркетинг без хаоса</span></span><span class="mk-ar">→</span></a>
       </div>
     </div>
   </div>
 </header>
 
 <main>
-  <!-- 1. HERO: WIDE 3D YANDEX MAPS FLIGHT -->
-  <section class="hero" id="hero">
+<section class="km-intro" id="karty-intro" aria-label="К вам строят маршрут: Яндекс Карты под ключ KLIQ">
+  <svg class="km-rays" viewBox="0 0 1920 960" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g opacity="0.92">
+      <polygon points="1080,480 1920,30 1920,160" fill="#FF4D00" opacity="0.15"/>
+      <polygon points="1080,480 1920,380 1920,510" fill="#0047FF" opacity="0.13"/>
+      <polygon points="1080,480 1920,760 1750,960" fill="#FF4D00" opacity="0.14"/>
+      <polygon points="1080,480 180,0 440,0" fill="#0047FF" opacity="0.11"/>
+      <polygon points="1080,480 0,290 0,430" fill="#FF4D00" opacity="0.12"/>
+      <polygon points="1080,480 0,770 200,960" fill="#0047FF" opacity="0.12"/>
+      <circle cx="1080" cy="480" r="255" stroke="#FF4D00" stroke-width="2" stroke-dasharray="10 14" opacity="0.28"/>
+      <circle cx="1080" cy="480" r="415" stroke="#0047FF" stroke-width="1.5" stroke-dasharray="6 18" opacity="0.24"/>
+    </g>
+  </svg>
+  <div class="km-layer km-back" id="kmIntroBack" aria-hidden="true"></div>
+  <div class="km-poster" id="kmIntroPoster">
+    <h1 class="km-title">
+      <span class="km-line km-l1"><i></i><i></i><i></i><i></i>К ВАМ</span>
+      <span class="km-line km-l2">СТРОЯТ</span>
+      <span class="km-line km-l3">МАРШРУТ</span>
+    </h1>
+  </div>
+  <div class="km-layer km-front" id="kmIntroFront" aria-hidden="true"></div>
+  <div class="km-flash" id="kmIntroFlash" aria-hidden="true"></div>
+</section>
+
+<section class="hero" id="hero">
  <div class="wrap">
   <div class="hero-top">
    <div class="yh-heading">
-    <h1>Продвижение на Яндекс Картах: <br><span class="hl">к вам строят маршрут</span></h1>
+    <h2>Продвижение на Яндекс Картах: <br><span class="hl">к вам строят маршрут</span></h2>
    </div>
    <div class="hero-right">
     <p class="hero-lead">Клиенты сравнивают места рядом. Покажем ваш вход, услуги и цены, а фото и отзывы возьмём на себя.</p>
@@ -6596,8 +7250,7 @@ window.YK62=(function(){
  </div>
 </section>
 
-  <!-- 2. SHOWCASE: 4 UNIQUE INTERACTIVE ARTIFACTS -->
-  <section id="showcase">
+<section id="showcase">
 <div class="wrap">
 <div class="sec-head">
 <h2>Клиент выбирает вас <br/><span class="serif" style="color:var(--or)">ещё до визита</span></h2>
@@ -6727,41 +7380,7 @@ window.YK62=(function(){
 </div>
 </section>
 
-  <!-- 3. TARIFFS: ARCHITECTURAL SCALE RIBBON + 4-WEEK ROUTE (NO DASHBOARD) -->
-  <section class="sec-warm v61-tariffs" id="tariffs">
-<div class="wrap">
-<div class="sec-head">
-<h2>Вы развиваете бизнес. <br/><span class="serif">Мы ведём ваши филиалы</span></h2>
-<p>Не хотите, чтобы после запуска карточку забросили? Команда KLIQ обновляет каждый филиал весь месяц. Цена известна заранее, а по пятницам вы получаете отчёт о сделанном.</p>
-</div>
-<div class="v62-tar-mobile" role="group" aria-label="Выбор числа филиалов"><button type="button" data-v62-plan="1" aria-pressed="true"><b>1</b><span>Один филиал</span></button><button type="button" data-v62-plan="2" aria-pressed="false"><b>2</b><span>Два филиала</span></button><button type="button" data-v62-plan="3" aria-pressed="false"><b>3+</b><span>Сеть филиалов</span></button></div>
-<div class="yt-scene v62-tars" data-plan="1" id="ytScene"><article class="v62-tar v62-tar-1 is-active" data-plan="1" aria-selected="true">
- <div class="v62-tar-top"><span class="v62-tar-count">1</span><div><span class="v62-tar-name">Один филиал</span><h3>Для бизнеса с одним адресом</h3></div></div>
- <div class="v62-tar-photos"><div class="v62-tar-photo"><img data-v62-src="img/yandex-karty-v62-salon-interior.webp" alt="" loading="lazy" decoding="async"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Ваш адрес</span></div></div>
- <div class="v62-tar-price"><b>24 400 ₽</b><span>в месяц</span></div>
- <p class="v62-tar-desc">Когда у вас одна точка и вы хотите, чтобы её карточку регулярно обновляли.</p>
- <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Витрина услуг с ценами</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Фото и новости одной точки</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Ответы на отзывы вашей компании</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Отчёт по одной точке каждую пятницу</span></li></ul>
- <a class="v62-tar-cta" href="#lead"><span>Получить разбор карточки</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-</article><article class="v62-tar v62-tar-2" data-plan="2" aria-selected="false">
- <div class="v62-tar-top"><span class="v62-tar-count">2</span><div><span class="v62-tar-name">Два филиала</span><h3>Для двух адресов одного бизнеса</h3></div></div>
- <div class="v62-tar-photos"><div class="v62-tar-photo"><img data-v62-src="img/yandex-karty-v62-salon-entrance.webp" alt="" loading="lazy" decoding="async"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Первый адрес</span></div><div class="v62-tar-photo"><img data-v62-src="img/yandex-karty-v62-cafe-interior.webp" alt="" loading="lazy" decoding="async"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Второй адрес</span></div></div>
- <div class="v62-tar-price"><b>29 600 ₽</b><span>в месяц</span></div>
- <p class="v62-tar-desc">Когда у вас две точки и клиентам нужны актуальные данные по каждому адресу.</p>
- <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Синхронный прайс двух филиалов</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Фото и новости по обоим адресам</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Ответы клиентам двух филиалов</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Сводный отчёт по двум филиалам</span></li></ul>
- <a class="v62-tar-cta" href="#lead"><span>Получить разбор карточки</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-</article><article class="v62-tar v62-tar-3" data-plan="3" aria-selected="false">
- <div class="v62-tar-top"><span class="v62-tar-count">3+</span><div><span class="v62-tar-name">Сеть филиалов</span><h3>Для сети от трёх адресов</h3></div></div>
- <div class="v62-tar-photos"><div class="v62-tar-photo"><img data-v62-src="img/yandex-karty-v62-coffee.webp" alt="" loading="lazy" decoding="async"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Филиал 1</span></div><div class="v62-tar-photo"><img data-v62-src="img/yandex-karty-v62-salon-reception.webp" alt="" loading="lazy" decoding="async"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Филиал 2</span></div><div class="v62-tar-photo"><img data-v62-src="img/yandex-karty-v62-hair.webp" alt="" loading="lazy" decoding="async"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Филиал 3+</span></div></div>
- <div class="v62-tar-price"><b>39 200 ₽</b><span>в месяц</span></div>
- <p class="v62-tar-desc">Когда у вас несколько точек и важно, чтобы все карточки выглядели как один бренд.</p>
- <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Единый стандарт витрины всей сети</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Обновления фото и новостей всей сети</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Контроль репутации по всем точкам</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Сводка по всем точкам и общий план роста</span></li></ul>
- <a class="v62-tar-cta" href="#lead"><span>Получить разбор карточки</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-</article></div>
-</div>
-</section>
-
-  <!-- 4. WHY: UNIQUE LOCAL-MAPS ADVANTAGES -->
-  <section id="why">
+<section id="why">
 <div class="wrap" data-group="yw">
 <div class="yr-head">
 <h2>Ваш бизнес в надёжных руках.<br/><span class="serif">Мы отвечаем за карточку</span></h2>
@@ -6836,16 +7455,37 @@ window.YK62=(function(){
 </div>
 </div></div>
 <div aria-label="Почему KLIQ" class="yw-nav" role="tablist"><button aria-controls="yw-panel-0" aria-selected="true" class="yw-tab is-active" data-yw="0" id="yw-tab-0" role="tab" tabindex="0" type="button"><span class="yw-n">01</span><span class="yw-tabcopy"><b>Быстрый старт</b><small>Без лишней нагрузки на вас</small></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button><button aria-controls="yw-panel-1" aria-selected="false" class="yw-tab" data-yw="1" id="yw-tab-1" role="tab" tabindex="-1" type="button"><span class="yw-n">02</span><span class="yw-tabcopy"><b>Сначала органика</b><small>Бережём ваш бюджет</small></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button><button aria-controls="yw-panel-2" aria-selected="false" class="yw-tab" data-yw="2" id="yw-tab-2" role="tab" tabindex="-1" type="button"><span class="yw-n">03</span><span class="yw-tabcopy"><b>Безопасные тексты</b><small>Проверяем до публикации</small></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button><button aria-controls="yw-panel-3" aria-selected="false" class="yw-tab" data-yw="3" id="yw-tab-3" role="tab" tabindex="-1" type="button"><span class="yw-n">04</span><span class="yw-tabcopy"><b>Постоянное ведение</b><small>Вы видите, за что платите</small></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button></div>
+
+<div class="km-roles-bar" aria-label="Что делаем мы и что вы">
+  <div class="km-role km-role--we">
+    <div class="km-role-tag">Делаем мы · Команда KLIQ</div>
+    <p>Заполняем и оформляем карточку, ставим фото, услуги и цены, держим график и данные актуальными, отвечаем на отзывы, публикуем новости и акции, следим за конкурентами рядом.</p>
+  </div>
+  <div class="km-role km-role--you">
+    <div class="km-role-tag">Делаете вы · Минимум времени</div>
+    <p>Даёте доступ к карточке в Яндекс Бизнесе, присылаете фото, сообщаете об изменениях в графике и ценах и просите довольных клиентов оставить отзыв.</p>
+  </div>
+</div>
 </div>
 </section>
 
-  <!-- 5. COMPARE: CLEAN EDITORIAL LEDGER -->
-  <section class="sec-warm" id="compare">
+<section class="sec-warm" id="compare">
 <div class="wrap yc-layout" data-group="yc">
 <div class="yc-side">
 <h2 class="yr-title">Один раз настроить<br/><span class="serif">или вести постоянно?</span></h2>
 <p class="yc-intro">Разовая настройка не учитывает новые цены, праздники и отзывы. KLIQ постоянно ведёт карточку, а вы сохраняете время для клиентов.</p>
 <div aria-label="Сравнение подходов" class="yc-nav" role="tablist"><button aria-controls="yc-panel-0" aria-selected="true" class="yc-tab is-active" data-yc="0" id="yc-tab-0" role="tab" tabindex="0" type="button"><span aria-hidden="true" class="yc-dot"></span><b>Вход</b><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button><button aria-controls="yc-panel-1" aria-selected="false" class="yc-tab" data-yc="1" id="yc-tab-1" role="tab" tabindex="-1" type="button"><span aria-hidden="true" class="yc-dot"></span><b>Цены</b><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button><button aria-controls="yc-panel-2" aria-selected="false" class="yc-tab" data-yc="2" id="yc-tab-2" role="tab" tabindex="-1" type="button"><span aria-hidden="true" class="yc-dot"></span><b>Фото</b><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button><button aria-controls="yc-panel-3" aria-selected="false" class="yc-tab" data-yc="3" id="yc-tab-3" role="tab" tabindex="-1" type="button"><span aria-hidden="true" class="yc-dot"></span><b>Отзывы</b><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button><button aria-controls="yc-panel-4" aria-selected="false" class="yc-tab" data-yc="4" id="yc-tab-4" role="tab" tabindex="-1" type="button"><span aria-hidden="true" class="yc-dot"></span><b>Контроль</b><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button></div>
+
+<div class="km-guar-card" aria-label="Что гарантируем в работе">
+  <div class="km-guar-title">Что гарантируем в работе</div>
+  <ul class="km-guar-list">
+    <li>Старт за 72 часа после доступа и полная актуальность данных</li>
+    <li>Ответ на каждый новый отзыв и публикации по плану</li>
+    <li>Недельный анализ просмотров, маршрутов и звонков, отчёт по пятницам</li>
+    <li>Права владельца карточки всегда остаются у вас</li>
+  </ul>
+  <p class="km-guar-note">Место в выдаче и число обращений определяют алгоритмы Яндекса, их мы не гарантируем. Гарантируем работу, сроки и отчёт.</p>
+</div>
 </div>
 <div class="yc-stage"><div aria-labelledby="yc-tab-0" class="yc-panel yc-s0 is-active" id="yc-panel-0" role="tabpanel" tabindex="0">
 <div class="yc-lane yc-old">
@@ -6925,8 +7565,53 @@ window.YK62=(function(){
 </div>
 </section>
 
-  <!-- 6. FAQ: 1-SCREEN SWISS EDITORIAL -->
-  <section id="faq"><div class="wrap yf-layout" data-group="yf">
+<section class="sec-warm v61-tariffs" id="tariffs">
+<div class="wrap">
+<div class="sec-head">
+<h2>Вы развиваете бизнес. <br/><span class="serif">Мы ведём ваши филиалы</span></h2>
+<p>Не хотите, чтобы после запуска карточку забросили? Команда KLIQ обновляет каждый филиал весь месяц. Цена известна заранее, а по пятницам вы получаете отчёт о сделанном.</p>
+</div>
+<div class="v62-tar-mobile" role="group" aria-label="Выбор числа филиалов"><button type="button" data-v62-plan="1" aria-pressed="true"><b>1</b><span>Один филиал</span></button><button type="button" data-v62-plan="2" aria-pressed="false"><b>2</b><span>Два филиала</span></button><button type="button" data-v62-plan="3" aria-pressed="false"><b>3+</b><span>Сеть филиалов</span></button></div>
+<div class="yt-scene v62-tars" data-plan="1" id="ytScene"><article class="v62-tar v62-tar-1 is-active" data-plan="1" aria-selected="true">
+ <div class="v62-tar-top"><span class="v62-tar-count">1</span><div><span class="v62-tar-name">Один филиал</span><h3>Для бизнеса с одним адресом</h3></div></div>
+ <div class="v62-tar-photos"><div class="v62-tar-photo"><img data-v62-src="img/yandex-karty-v62-salon-interior.webp" alt="" loading="lazy" decoding="async"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Ваш адрес</span></div></div>
+ <div class="v62-tar-price"><b>24 400 ₽</b><span>в месяц</span></div>
+ <p class="v62-tar-desc">Когда у вас одна точка и вы хотите, чтобы её карточку регулярно обновляли.</p>
+ <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Витрина услуг с ценами</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Фото и новости одной точки</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Ответы на отзывы вашей компании</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Отчёт по одной точке каждую пятницу</span></li></ul>
+ <a class="v62-tar-cta" href="#lead"><span>Получить разбор карточки</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</article><article class="v62-tar v62-tar-2" data-plan="2" aria-selected="false">
+ <div class="v62-tar-top"><span class="v62-tar-count">2</span><div><span class="v62-tar-name">Два филиала</span><h3>Для двух адресов одного бизнеса</h3></div></div>
+ <div class="v62-tar-photos"><div class="v62-tar-photo"><img data-v62-src="img/yandex-karty-v62-salon-entrance.webp" alt="" loading="lazy" decoding="async"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Первый адрес</span></div><div class="v62-tar-photo"><img data-v62-src="img/yandex-karty-v62-cafe-interior.webp" alt="" loading="lazy" decoding="async"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Второй адрес</span></div></div>
+ <div class="v62-tar-price"><b>29 600 ₽</b><span>в месяц</span></div>
+ <p class="v62-tar-desc">Когда у вас две точки и клиентам нужны актуальные данные по каждому адресу.</p>
+ <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Синхронный прайс двух филиалов</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Фото и новости по обоим адресам</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Ответы клиентам двух филиалов</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Сводный отчёт по двум филиалам</span></li></ul>
+ <a class="v62-tar-cta" href="#lead"><span>Получить разбор карточки</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</article><article class="v62-tar v62-tar-3" data-plan="3" aria-selected="false">
+ <div class="v62-tar-top"><span class="v62-tar-count">3+</span><div><span class="v62-tar-name">Сеть филиалов</span><h3>Для сети от трёх адресов</h3></div></div>
+ <div class="v62-tar-photos"><div class="v62-tar-photo"><img data-v62-src="img/yandex-karty-v62-coffee.webp" alt="" loading="lazy" decoding="async"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Филиал 1</span></div><div class="v62-tar-photo"><img data-v62-src="img/yandex-karty-v62-salon-reception.webp" alt="" loading="lazy" decoding="async"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Филиал 2</span></div><div class="v62-tar-photo"><img data-v62-src="img/yandex-karty-v62-hair.webp" alt="" loading="lazy" decoding="async"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Филиал 3+</span></div></div>
+ <div class="v62-tar-price"><b>39 200 ₽</b><span>в месяц</span></div>
+ <p class="v62-tar-desc">Когда у вас несколько точек и важно, чтобы все карточки выглядели как один бренд.</p>
+ <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Единый стандарт витрины всей сети</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Обновления фото и новостей всей сети</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Контроль репутации по всем точкам</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Сводка по всем точкам и общий план роста</span></li></ul>
+ <a class="v62-tar-cta" href="#lead"><span>Получить разбор карточки</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</article></div>
+
+<div class="km-bonus-strip" aria-label="Что входит и бонусы при старте">
+  <div class="km-bonus-main">
+    <span class="km-bonus-kicker">Уже входит в каждый тариф</span>
+    <p>Полное оформление карточки, фото и описание услуг, работа с отзывами, публикации, проверка конкурентов рядом, недельный анализ и отчёт по пятницам.</p>
+  </div>
+  <div class="km-bonus-gifts">
+    <span class="km-bonus-kicker km-bonus-kicker--accent">Бонусы при старте · в первые 72 часа</span>
+    <div class="km-bonus-items">
+      <div><b>План фотосъёмки для карточки</b><span>Вход с улицы, вывеска, зал, витрина и живые кадры команды в стиле вашего бренда.</span></div>
+      <div><b>Готовые шаблоны ответов на отзывы</b><span>Вежливые сценарии ответов на благодарности и спорные ситуации от имени компании.</span></div>
+    </div>
+  </div>
+</div>
+</div>
+</section>
+
+<section id="faq"><div class="wrap yf-layout" data-group="yf">
 <div class="yf-stage"><div class="yf-panel yf-blue yf-s0" id="yf-panel-0" role="tabpanel" aria-labelledby="yf-tab-0" tabindex="0"><div class="yf-art">
 <div class="fa fa-search"><div class="fa-searchbar"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><span>Куда сходить рядом</span></div>
 <div class="fa-search-result"><div class="fa-mapline"><div class="yf59-camera">
@@ -6952,8 +7637,7 @@ window.YK62=(function(){
 <div class="yf-nav" role="tablist" aria-label="Вопросы о продвижении на Яндекс Картах"><button type="button" class="yf-tab" id="yf-tab-0" role="tab" aria-selected="false" aria-controls="yf-panel-0" tabindex="0" data-yf="0"><span class="yf-num">01</span><span class="yf-full">Как продвигать свою компанию на Яндекс Картах?</span><span class="yf-short">С чего начать</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="yf-tab" id="yf-tab-1" role="tab" aria-selected="false" aria-controls="yf-panel-1" tabindex="-1" data-yf="1"><span class="yf-num">02</span><span class="yf-full">Нужно ли передавать пароль от Яндекс Бизнеса?</span><span class="yf-short">Доступ</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="yf-tab" id="yf-tab-2" role="tab" aria-selected="false" aria-controls="yf-panel-2" tabindex="-1" data-yf="2"><span class="yf-num">03</span><span class="yf-full">Что делать, если на Яндекс Картах уже есть плохие отзывы?</span><span class="yf-short">Отзывы</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="yf-tab" id="yf-tab-3" role="tab" aria-selected="false" aria-controls="yf-panel-3" tabindex="-1" data-yf="3"><span class="yf-num">04</span><span class="yf-full">Можно ли продвигаться на Картах без платной рекламы?</span><span class="yf-short">Без рекламы</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="yf-tab" id="yf-tab-4" role="tab" aria-selected="false" aria-controls="yf-panel-4" tabindex="-1" data-yf="4"><span class="yf-num">05</span><span class="yf-full">Можно ли гарантировать первое место в Яндекс Картах?</span><span class="yf-short">Гарантии</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="yf-tab" id="yf-tab-5" role="tab" aria-selected="false" aria-controls="yf-panel-5" tabindex="-1" data-yf="5"><span class="yf-num">06</span><span class="yf-full">Сколько времени нужно от меня и кто обновит график в праздники?</span><span class="yf-short">Ваше время</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="yf-tab" id="yf-tab-6" role="tab" aria-selected="false" aria-controls="yf-panel-6" tabindex="-1" data-yf="6"><span class="yf-num">07</span><span class="yf-full">Можно ли продвигать несколько филиалов и что даёт бесплатный разбор?</span><span class="yf-short">Филиалы</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div></div>
 </div></section>
 
-  <!-- 7. FINAL LEAD: UNIQUE ROUTE PASS FOR YANDEX MAPS -->
-  <section class="lead-sec" id="lead">
+<section class="lead-sec" id="lead">
 <div class="wrap">
 <div class="yl-stage" id="ylStage">
 <div aria-hidden="true" class="yl-scene yl59-scene">
@@ -6985,7 +7669,7 @@ window.YK62=(function(){
 <span class="yl-logo"><img decoding="async" loading="lazy" alt="" data-v62-src="assets/lead-glyphs/max-color.png"/><img decoding="async" loading="lazy" alt="" class="yl-logo-white" data-v62-src="assets/lead-glyphs/max-white.png"/></span>
 <span class="yl-contact-copy"><b>MAX</b><small>Получить разбор в MAX</small></span>
 <span aria-hidden="true" class="yl-arrow"><svg viewbox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11" fill="none" stroke="currentColor" stroke-width="2.2"></path></svg></span>
-</a></div>
+</a><div class="km-lead-qr" aria-label="QR-код для перехода в Telegram"><img src="assets/qr-telegram.png" alt="QR-код для перехода в Telegram KLIQ" width="76" height="76" loading="lazy" decoding="async"><div><b>Наведите камеру</b><span>Чат в Telegram · отвечаем лично</span></div></div></div>
 <p class="yl-owner">За разбор и дальнейшую работу лично отвечает основатель KLIQ. Если понадобится, проведём созвон.</p>
 </div>
 </div>
@@ -8932,5 +9616,24 @@ else{
 })();
 
 </script>
+
+<script id="km-fix3-size">
+(() => {
+ const hdr=document.getElementById('hdr'), intro=document.getElementById('karty-intro');
+ function fit(){
+   if(!hdr||!intro)return;
+   const h=hdr.getBoundingClientRect().height;
+   document.documentElement.style.setProperty('--km-header-h',h+'px');
+   const top=intro.getBoundingClientRect().top+window.scrollY;
+   document.documentElement.style.setProperty('--km-intro-h',Math.max(0,window.innerHeight-top)+'px');
+ }
+ fit();
+ window.addEventListener('resize',fit);
+ window.addEventListener('load',fit);
+ if(window.ResizeObserver&&hdr)new ResizeObserver(fit).observe(hdr);
+ if(document.fonts)document.fonts.ready.then(fit);
+})();
+</script>
+<script type="module" src="assets-yandex-karty/karty-hero-scene.js"></script>
 </body>
 </html>

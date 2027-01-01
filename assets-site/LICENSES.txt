@@ -1,0 +1,9 @@
+sea.mp4, sea-m.mp4, sea-poster.jpg
+Title: Waves coming to the beach
+Source: Mixkit
+Source page: https://mixkit.co/free-stock-video/waves-coming-to-the-beach-5016/
+Download: https://assets.mixkit.co/videos/5016/5016-1080.mp4
+License: Mixkit Stock Video Free License
+License URL: https://mixkit.co/license/#videoFree
+Free for commercial and personal use; no attribution required.
+Changes: trimmed, cropped into a panorama following the water and surf, looped with a crossfade, audio removed, encoded for desktop and mobile; poster extracted from the video.

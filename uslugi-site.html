@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
-<link rel="icon" href="assets/cursor.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
@@ -31,86 +30,25 @@
       overflow-x: hidden; -webkit-font-smoothing: antialiased;
     }
 
-    /* HEADER: shared site menu, captions instead of prices */
-    :root {
-      --w: #FFFFFF;
-      --or: #FF4D00;
-      --mut: #2E2B27;
-      --mut2: #44403A;
-      --line2: rgba(18, 17, 16, 0.18);
-      --hdr-h: 74px;
-    }
+    /* HEADER */
     .hdr {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+      position: fixed; top: 0; left: 0; right: 0; height: 74px; z-index: 60;
       background: rgba(250, 246, 240, 0.94); backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--line);
-    }
-    .hdr .wrap, .mega .wrap, .foot .wrap {
-      width: min(96vw, 1760px); height: auto; margin: 0 auto; position: relative;
+      border-bottom: 1px solid var(--line); display: flex; align-items: center;
     }
     .hdr-in {
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      height: var(--hdr-h);
+      width: min(96vw, 1760px); margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
     }
-    .logo { display: inline-flex; align-items: center; flex-shrink: 0; text-decoration: none; }
-    .logo .bb { height: 28px; width: auto; display: block; }
-    .nav { display: flex; align-items: center; gap: 24px; font-size: 14.5px; font-weight: 600; color: #1D1B19; }
-    .nav a, .dd-b { text-decoration: none; color: inherit; transition: color .18s ease; }
-    .nav a:hover, .dd-b:hover { color: var(--or); }
-    .dd-b { background: none; border: 0; padding: 8px 0; font: inherit; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
-    .dd-b::after { content: ''; width: 6px; height: 6px; border-right: 1.8px solid currentColor; border-bottom: 1.8px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .2s; }
-    .hdr.is-open .dd-b::after { transform: rotate(-135deg) translateY(-1px); }
-    .tools { display: flex; align-items: center; gap: 12px; }
-    .tl { font-size: 14px; font-weight: 600; color: var(--ink); padding: 8px 10px; border-radius: 10px; text-decoration: none; }
-    .tl:hover { color: var(--or); }
-    .btn {
-      position: relative; overflow: hidden; isolation: isolate;
-      display: inline-flex; align-items: center; justify-content: center;
-      padding: 11px 20px; border-radius: 12px; text-decoration: none;
-      font-family: 'Montserrat', sans-serif; font-size: 14.5px; font-weight: 700;
-      border: 1px solid transparent; white-space: nowrap;
-    }
-    .btn.or { background: var(--or); color: #fff; }
-    .mob-tog { display: none; background: var(--w); border: 1px solid var(--line2); border-radius: 10px; width: 40px; height: 40px; align-items: center; justify-content: center; cursor: pointer; }
-    .mega {
-      display: none; position: absolute; left: 0; right: 0; top: 100%;
-      background: var(--w); border-bottom: 1px solid var(--line2);
-      box-shadow: 0 24px 48px rgba(18,17,16,.11);
-      padding: 20px 0 24px;
-    }
-    .hdr.is-open .mega { display: block; }
-    .mk-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-    .mk-i { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); text-decoration: none; color: inherit; }
-    .mk-i:hover, .mk-i.is-cur { border-color: rgba(255,77,0,.45); background: #FFF5EF; }
-    .mk-ib { width: 36px; height: 36px; border-radius: 10px; background: var(--w); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; color: var(--or); flex-shrink: 0; }
-    .mk-tx { display: flex; flex-direction: column; min-width: 0; }
-    .mk-tx b { font-size: 14px; font-weight: 700; line-height: 1.25; }
-    .mk-tx span { font-size: 12.5px; color: var(--mut2); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .mk-ar { margin-left: auto; color: var(--mut2); font-size: 14px; }
-    .foot { background: var(--bg); border-top: 1px solid var(--line); padding: 42px 0 28px; font-size: 14px; color: var(--mut); }
-    .foot-g { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 28px; margin-bottom: 28px; }
-    .foot h4 { font-size: 14px; font-weight: 800; color: var(--ink); margin-bottom: 10px; }
-    .foot p { margin-bottom: 6px; line-height: 1.45; }
-    .foot a { color: inherit; text-decoration: none; }
-    .foot a:hover { color: var(--or); }
-    .foot-b {
-      padding-top: 18px; border-top: 1px solid var(--line);
-      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-      font-size: 13px;
-    }
-    @media (max-width: 1180px) {
-      .mk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 960px) {
-      .nav, .tl { display: none; }
-      .mob-tog { display: inline-flex; }
-      .foot-g { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 600px) {
-      .hdr-in { gap: 10px; }
-      .tools .btn { padding: 9px 13px; font-size: 13px; }
-      .mk-grid, .foot-g { grid-template-columns: 1fr; }
-      .logo .bb { height: 22px; }
+    .hdr-logo img { height: 28px; display: block; }
+    .hdr-nav { display: flex; gap: 34px; font-size: 15px; font-weight: 500; }
+    .hdr-nav a { text-decoration: none; color: inherit; }
+    .hdr-actions { display: flex; gap: 20px; align-items: center; }
+    .hdr-link { font-size: 15px; font-weight: 600; color: var(--ink); text-decoration: none; }
+    .hdr-cta {
+      background: var(--orange); color: #fff; text-decoration: none;
+      font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 14px;
+      padding: 12px 24px; border-radius: 999px;
     }
 
     .screen {
@@ -261,11 +199,10 @@
       .get-item { padding: 6px 0 8px; }
     }
     @media (max-width: 768px) {
-      :root { --hdr-h: 62px; }
-      .nav, .tl { display: none; }
-      .mob-tog { display: inline-flex; }
-      .logo .bb { height: 22px; }
-      .tools .btn { padding: 9px 15px; font-size: 12px; }
+      .hdr { height: 62px; }
+      .hdr-nav, .hdr-link { display: none; }
+      .hdr-logo img { height: 22px; }
+      .hdr-cta { padding: 9px 15px; font-size: 12px; }
       .screen { height: 844px; padding-top: 62px; }
       .c5-portal-svg { display: none; }
       .c5-portal-mob { display: block; }
@@ -373,8 +310,6 @@
 @media (max-width:768px){
  .s3-portal{height:auto;min-height:844px}
  .s3-portal .portal.pdesk{display:none}.s3-portal .pmob{display:block;width:calc(100% - 28px);margin:0 auto}
- .s3-portal .pmob text{font-size:86px;letter-spacing:-3px}
- .s3-portal .pmob text:nth-of-type(2){font-size:56px;letter-spacing:-2px}
  .s3-portal .stage{justify-content:center;padding-top:16px}
  .s3-portal .side{position:static;transform:none!important}
  .s3-portal .side span{writing-mode:horizontal-tb;transform:none!important;letter-spacing:.06em;font-size:19px}
@@ -1433,12 +1368,12 @@ html body section.sc7 .sc7-num-svg{width:100%;height:100%;display:block;overflow
 html body section.rv6 .rv6-in{gap:clamp(12px,2vh,24px)}
 html body section.rv6 .rv6-stage{
   position:relative;flex:1 1 0;min-height:0;width:100%;
-  touch-action:none;user-select:none;
+  touch-action:auto;user-select:auto;
 }
 html body section.rv6 .rv6-layer{
   position:absolute;inset:0;display:flex;flex-direction:column;
 }
-html body section.rv6 .rv6-right{clip-path:inset(0 0 0 50%)}
+html body section.rv6 .rv6-right{clip-path:none}
 html body section.rv6 .rv6-words{
   flex:1 1 0;min-height:0;display:grid;grid-template-columns:1fr 1fr;
   align-items:center;
@@ -1462,20 +1397,6 @@ html body section.rv6 .rv6-lines-r p{color:#121110;grid-column:2;position:relati
 html body section.rv6 .rv6-lines-r p::before{
   content:"";position:absolute;left:0;top:-1px;width:46px;height:2px;background:#FF4D00;
 }
-html body section.rv6 .rv6-handle{
-  position:absolute;top:0;bottom:0;left:50%;width:56px;margin-left:-28px;
-  z-index:5;cursor:ew-resize;touch-action:none;
-}
-html body section.rv6 .rv6-handle::before{
-  content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:#FF4D00;
-}
-html body section.rv6 .rv6-knob{
-  position:absolute;left:50%;top:42%;width:56px;height:56px;margin:-28px 0 0 -28px;
-  border-radius:50%;background:#FAF6F0;border:1.5px solid #FF4D00;
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:0 8px 22px rgba(18,17,16,.10);
-}
-html body section.rv6 .rv6-handle:focus-visible .rv6-knob{outline:2px solid #0047FF;outline-offset:3px}
 
 html body section.rv7a .rv7a-in{justify-content:center;align-items:center;gap:clamp(18px,3.2vh,36px)}
 html body section.rv7a .rv7a-word{
@@ -1566,8 +1487,6 @@ html body section.rv7b .rv7b-foot{display:flex;flex-direction:column;gap:8px;ali
   html body section.rv6 .rv6-half{padding:0 6px}
   html body section.rv6 .rv6-lines{gap:0 12px}
   html body section.rv6 .rv6-lines p{font-size:15px;padding:8px 0;line-height:1.2}
-  html body section.rv6 .rv6-knob{top:84px}
-  html body section.rv6 .rv6-handle{width:56px}
 
   html body section.rv7a .rv7a-in{gap:18px}
   html body section.rv7a .rv7a-word{flex:none;width:100%}
@@ -1598,7 +1517,6 @@ html body section.rv6 .rv6-half .rv-svg{width:auto;height:clamp(72px,16vh,150px)
   html body section.rv6 .rv6-half:last-child{justify-content:flex-end;padding-right:0;padding-left:34px}
   html body section.rv6 .rv6-stage{padding-bottom:8px}
   html body section.rv6 .rv6-lines p{font-size:16px}
-  html body section.rv6 .rv6-knob{top:78px}
 }
 @media(min-width:769px){
   html body section.rv7b .rv7b-col h3{white-space:nowrap;font-size:clamp(22px,1.55vw,32px)}
@@ -1611,7 +1529,6 @@ html body section.rv6 .rv6-half .rv-svg{width:auto;height:clamp(72px,16vh,150px)
   html body section.rv6 .rv6-stage{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
   html body section.rv6 .rv6-words{height:190px}
   html body section.rv6 .rv6-half .rv-svg{height:54px}
-  html body section.rv6 .rv6-knob{top:96px}
   html body section.rv6 .rv6-lines{margin-top:28px}
   html body section.rv6 .rv6-lines p{font-size:18px;padding:14px 0;line-height:1.25}
 }
@@ -1677,7 +1594,6 @@ html body section.rv6 .rv6-half .rv-svg{width:auto;height:clamp(72px,16vh,150px)
  html body section.rv6 .rv6-left::after{
    content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#FF4D00;
  }
- html body section.rv6 .rv6-handle{display:none}
 
  html body section.rv7b{
    height:auto!important;padding-top:92px;padding-bottom:40px;overflow:visible!important;
@@ -1791,37 +1707,79 @@ html body section.rv7a .rv7a-foot .rv7-bonus{margin:0;font-size:18px;line-height
  html body section.rv7a .rv7a-items p{font-size:20px;padding:12px 0}
 }
 </style>
+
+<style id="compare-v3">
+html body section.rv6 .rv6-left,
+html body section.rv6 .rv6-right{clip-path:none!important}
+html body section.rv6 .rv6-divider{
+ position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;
+ background:#FF4D00;pointer-events:none;z-index:3;
+}
+html body section.rv6 .rv6-shine{
+ position:absolute;inset:0;display:block;pointer-events:none;
+ background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.12) 30%,rgba(255,250,235,.65) 50%,rgba(255,255,255,.12) 70%,transparent 100%);
+ transform:translateX(-110%);opacity:0;
+}
+@keyframes cmpLeft{from{opacity:0}to{opacity:1}}
+@keyframes cmpWord{from{opacity:0}to{opacity:1}}
+@keyframes cmpColor{
+ from{filter:grayscale(1) contrast(.92) brightness(.84)}
+ to{filter:grayscale(0) saturate(1.22) contrast(1.06) brightness(1)}
+}
+@keyframes cmpShine{
+ 0%{transform:translateX(-110%);opacity:0}
+ 15%{opacity:1}
+ 80%{opacity:1}
+ 100%{transform:translateX(110%);opacity:0}
+}
+@keyframes cmpLine{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+@keyframes cmpAccent{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+@media(prefers-reduced-motion:no-preference){
+ html body section.rv6.cmp-wait .rv6-left,
+ html body section.rv6.cmp-wait .rv6-right .rv-svg,
+ html body section.rv6.cmp-wait .rv6-lines-r p{opacity:0}
+ html body section.rv6.cmp-wait .rv6-right video{filter:grayscale(1) contrast(.92) brightness(.84)!important}
+
+ html body section.rv6.cmp-play .rv6-left{animation:cmpLeft .7s ease-out both}
+ html body section.rv6.cmp-play .rv6-right .rv-svg{animation:cmpWord .45s ease-out .7s both}
+ html body section.rv6.cmp-play .rv6-right video{animation:cmpColor 1.3s ease-in-out .75s both}
+ html body section.rv6.cmp-play .rv6-shine{animation:cmpShine 1.2s ease-in-out .75s both}
+ html body section.rv6.cmp-play .rv6-lines-r p{animation:cmpLine .6s cubic-bezier(.22,1,.36,1) var(--cmp-delay,1.5s) both}
+ html body section.rv6 .rv6-lines-r p::before{transform-origin:left center}
+ html body section.rv6.cmp-play .rv6-lines-r p::before{animation:cmpAccent .5s cubic-bezier(.22,1,.36,1) calc(var(--cmp-delay,1.5s) + .12s) both}
+}
+@media(max-width:768px){
+ html body section.rv6 .rv6-divider{display:none}
+}
+</style>
+<style id="sea-v4">
+html body section.sc9 .sc9-word-svg .s3d-ext{fill:#C5B5A5}
+@media(max-width:768px){
+ html body section.sc9 .sc9-word{
+   flex:none;width:96vw;max-width:none;height:calc(96vw * 238.1 / 1219);
+ }
+ html body section.sc9 .sc9-word-svg{
+   width:100%;height:100%;
+   transform:none;
+   transform-origin:center;
+ }
+}
+</style>
 </head>
 <body>
-<header class="hdr" id="hdr">
-  <div class="wrap hdr-in">
-    <a class="logo" href="offer-v1-showcase.html"><img class="bb" src="assets/kliq-horizontal.svg" alt="KLIQ КЛИК"></a>
-    <nav class="nav" aria-label="Основная навигация">
-      <div class="dd"><button class="dd-b" type="button" id="ddBtn" aria-controls="services-menu" aria-expanded="false">Услуги</button></div>
-      <a href="uslugi.html">Все услуги и цены</a>
-      <a href="kak-my-rabotaem.html">Как работаем</a>
-      <a href="komanda-kliq.html">Команда KLIQ</a>
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="hdr-logo" href="#"><img src="assets-site/kliq-horizontal.svg" alt="KLIQ КЛИК"></a>
+    <nav class="hdr-nav">
+      <a href="#">Услуги ▾</a>
+      <a href="#">Все услуги и цены</a>
+      <a href="#">Как работаем</a>
+      <a href="#">Команда KLIQ</a>
     </nav>
-    <div class="tools">
-      <a class="tl" href="#s9">Бесплатный разбор</a>
-      <a class="btn or" href="#s9">Обсудить сайт</a>
-      <button class="mob-tog" type="button" id="mobTog" aria-controls="services-menu" aria-expanded="false" aria-label="Меню услуг">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-    </div>
-  </div>
-  <div class="mega" id="services-menu">
-    <div class="wrap">
-      <div class="mk-grid">
-        <a class="mk-i" href="uslugi-socseti.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 4 12.5z"/></svg></span><span class="mk-tx"><b>Соцсети под ключ</b><span>Лента с характером</span></span><span class="mk-ar">→</span></a>
-        <a class="mk-i" href="uslugi-yandex-poisk.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span><span class="mk-tx"><b>Яндекс Поиск (SEO)</b><span>Свои в выдаче</span></span><span class="mk-ar">→</span></a>
-        <a class="mk-i" href="uslugi-yandex-karty.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><span class="mk-tx"><b>Яндекс Карты</b><span>Сюда хочется заехать</span></span><span class="mk-ar">→</span></a>
-        <a class="mk-i" href="uslugi-avito.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span><span class="mk-tx"><b>Авито под ключ</b><span>Витрина, а не барахолка</span></span><span class="mk-ar">→</span></a>
-        <a class="mk-i" href="uslugi-pr-newspaper.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5h11a2 2 0 0 1 2 2v12H7a2 2 0 0 1-2-2V5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg></span><span class="mk-tx"><b>PR и голос в СМИ</b><span>Ваше имя в заголовках</span></span><span class="mk-ar">→</span></a>
-        <a class="mk-i" href="uslugi-brandbook-book.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19h16M7 15l5-10 5 10M9 12h6"/></svg></span><span class="mk-tx"><b>Брендбук за 7 дней</b><span>Свой почерк бренда</span></span><span class="mk-ar">→</span></a>
-        <a class="mk-i is-cur" aria-current="page" href="uslugi-site.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="15" rx="2.5"/><path d="M3 9h18"/></svg></span><span class="mk-tx"><b>Сайт под ключ</b><span>Не очередной шаблон</span></span><span class="mk-ar">→</span></a>
-        <a class="mk-i" href="uslugi-marketing.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18l5-5 4 3 7-9"/><path d="M16 7h4v4"/></svg></span><span class="mk-tx"><b>Маркетинг под ключ</b><span>Маркетинг без хаоса</span></span><span class="mk-ar">→</span></a>
-      </div>
+    <div class="hdr-actions">
+      <a class="hdr-link" href="#s9">Бесплатный разбор</a>
+      <a class="hdr-cta" href="#s9">Обсудить сайт</a>
     </div>
   </div>
 </header>
@@ -1959,14 +1917,10 @@ html body section.rv7a .rv7a-foot .rv7-bonus{margin:0;font-size:18px;line-height
         <div class="rv6-lines rv6-lines-l"><p>Сроки сдвигаются</p><p>Сайт на чужой площадке</p><p>Тексты пишете сами</p><p>Непонятно, кто отвечает</p></div>
       </div>
       <div class="rv6-layer rv6-right">
-        <div class="rv6-words"><div class="rv6-half"></div><div class="rv6-half"><svg class="rv-svg" viewBox="-1.00 -72.80 355.00 78.91" preserveAspectRatio="none" role="img" aria-label="У нас" data-ratio="4.4985"><defs><clipPath id="rv6R" clipPathUnits="userSpaceOnUse" transform="scale(1 1.0)"><path d="M33.10,-28.50L38.95,-40.47L25.10,-70.00L0.20,-70.00L27.02,-20.64L31.10,-26.30L33.10,-28.50ZM158.20,-25.80L158.20,-45.20L136.40,-45.20L136.40,-25.80L158.20,-25.80ZM134.80,-45.20L136.40,-45.20L136.40,-70.00L112.80,-70.00L112.80,0.00L136.40,0.00L136.40,-25.80L134.80,-25.80L134.80,-45.20ZM159.80,-45.20L159.80,-25.80L158.20,-25.80L158.20,0.00L181.80,0.00L181.80,-70.00L158.20,-70.00L158.20,-45.20L159.80,-45.20ZM225.72,-29.20L232.50,-46.83L239.28,-29.20L246.90,-29.20L252.90,-12.20L245.81,-12.20L250.50,0.00L274.90,0.00L244.30,-70.00L221.10,-70.00L190.50,0.00L214.50,0.00L219.19,-12.20L208.70,-12.20L214.70,-29.20L225.72,-29.20ZM323.80,1.37L326.19,1.09L328.51,0.69L331.85,-0.13L335.03,-1.19L337.05,-2.05L338.99,-3.01L341.75,-4.63L343.48,-5.83L345.12,-7.12L347.43,-9.24L348.86,-10.77L350.20,-12.40L335.30,-25.70L334.11,-24.30L332.88,-23.02L331.61,-21.87L329.83,-20.52L328.45,-19.65L327.01,-18.92L325.50,-18.34L323.93,-17.91L322.29,-17.63L320.58,-17.51L318.64,-17.54L316.48,-17.80L314.84,-18.18L313.30,-18.70L311.85,-19.37L310.51,-20.18L309.58,-20.87L308.42,-21.92L307.38,-23.10L306.45,-24.39L305.64,-25.81L305.11,-26.95L304.52,-28.57L304.17,-29.85L303.83,-31.64L303.68,-33.05L303.60,-35.00L303.68,-36.95L303.83,-38.36L304.17,-40.15L304.65,-41.84L305.28,-43.44L306.24,-45.26L307.63,-47.21L309.28,-48.88L310.84,-50.04L312.93,-51.15L314.84,-51.83L317.32,-52.33L319.54,-52.50L321.73,-52.42L323.93,-52.09L326.01,-51.48L327.98,-50.61L329.83,-49.48L331.61,-48.13L333.71,-46.14L335.30,-44.30L350.20,-57.60L348.86,-59.25L346.68,-61.54L345.12,-62.94L342.63,-64.85L339.93,-66.54L338.03,-67.54L335.03,-68.84L332.93,-69.58L329.64,-70.46L327.36,-70.91L323.80,-71.38L321.34,-71.54L318.80,-71.60L315.69,-71.51L312.68,-71.23L309.75,-70.76L305.98,-69.85L302.36,-68.61L298.97,-67.07L295.81,-65.26L292.89,-63.16L290.20,-60.78L287.80,-58.16L285.69,-55.32L283.87,-52.25L282.35,-48.96L281.43,-46.36L280.53,-42.75L279.98,-38.96L279.80,-35.00L279.98,-31.04L280.53,-27.25L281.43,-23.64L282.35,-21.04L283.87,-17.75L285.69,-14.68L287.80,-11.84L290.20,-9.22L292.89,-6.84L295.81,-4.74L298.97,-2.93L302.36,-1.39L305.98,-0.15L308.79,0.56L311.69,1.09L315.69,1.51L320.08,1.59L323.80,1.37ZM11.65,0.48L13.74,0.96L15.80,1.31L17.84,1.53L19.84,1.61L21.82,1.57L23.77,1.40L25.68,1.10L27.54,0.67L29.37,0.11L31.15,-0.57L33.74,-1.83L35.42,-2.83L37.05,-3.95L38.63,-5.20L40.16,-6.57L41.63,-8.05L43.04,-9.66L45.04,-12.30L46.31,-14.21L47.52,-16.24L76.20,-70.00L53.40,-70.00L38.95,-40.47L45.60,-26.30L32.80,-10.00L27.02,-20.64L25.93,-19.50L24.41,-18.33L22.78,-17.57L21.50,-17.25L19.58,-17.11L17.32,-17.24L14.73,-17.63L11.80,-18.30L6.30,-1.30L8.46,-0.49L11.65,0.48ZM225.72,-29.20L219.19,-12.20L245.81,-12.20L239.28,-29.20L225.72,-29.20Z" fill-rule="evenodd"/></clipPath></defs><g transform="scale(1 1.0)" fill="#C5B5A5"><path d="M26.30,-19.85L25.18,-18.87L24.01,-18.11L22.78,-17.57L21.05,-17.19L19.05,-17.12L16.71,-17.31L14.73,-17.63L11.80,-18.30L6.30,-1.30L8.90,2.00L11.06,2.81L13.19,3.49L16.34,4.26L18.40,4.61L20.44,4.83L23.44,4.91L25.40,4.80L28.28,4.40L31.06,3.71L32.86,3.09L34.62,2.34L37.18,0.99L39.65,-0.65L41.23,-1.90L42.76,-3.27L44.23,-4.75L45.64,-6.36L47.64,-9.00L48.91,-10.91L50.12,-12.94L78.80,-66.70L76.20,-70.00L53.40,-70.00L39.49,-41.57L27.70,-66.70L25.10,-70.00L0.20,-70.00L27.02,-20.64L26.30,-19.85ZM29.62,-17.34L33.70,-23.00L35.70,-25.20L41.02,-36.07L45.60,-26.30L33.28,-10.61L29.62,-17.34ZM136.40,-70.00L112.80,-70.00L112.80,0.00L115.40,3.30L139.00,3.30L139.00,-22.50L158.20,-22.50L158.20,0.00L160.80,3.30L184.40,3.30L184.40,-66.70L181.80,-70.00L158.20,-70.00L158.20,-45.20L139.00,-45.20L139.00,-66.70L136.40,-70.00ZM190.50,0.00L193.10,3.30L217.10,3.30L221.79,-8.90L247.08,-8.90L250.50,0.00L253.10,3.30L277.50,3.30L246.90,-66.70L244.30,-70.00L221.10,-70.00L190.50,0.00ZM241.88,-25.90L248.06,-25.90L252.90,-12.20L247.14,-12.20L241.88,-25.90ZM239.28,-29.20L229.59,-29.20L234.43,-41.80L239.28,-29.20ZM219.19,-12.20L212.46,-12.20L217.30,-25.90L224.45,-25.90L219.19,-12.20ZM285.69,-55.32L283.87,-52.25L282.35,-48.96L281.17,-45.48L280.36,-41.82L279.90,-37.99L279.81,-33.99L280.08,-30.07L280.72,-26.33L281.43,-23.64L282.02,-21.90L282.70,-20.20L284.30,-16.96L286.19,-13.95L290.40,-8.54L292.17,-6.55L294.79,-4.11L297.65,-1.94L300.75,-0.05L304.09,1.55L307.66,2.87L311.39,3.86L315.28,4.53L319.32,4.86L323.94,4.84L327.61,4.54L331.11,3.99L334.45,3.17L337.63,2.11L339.65,1.25L341.59,0.29L344.35,-1.33L346.08,-2.53L347.72,-3.82L350.03,-5.94L351.46,-7.47L352.80,-9.10L350.20,-12.40L335.30,-25.70L333.71,-23.86L331.61,-21.87L329.38,-20.21L327.50,-19.15L325.50,-18.34L323.39,-17.80L321.16,-17.53L318.64,-17.54L316.06,-17.88L313.68,-18.55L311.51,-19.56L309.58,-20.87L308.74,-21.61L307.88,-23.26L307.12,-25.27L306.58,-27.44L306.24,-30.23L306.20,-32.20L306.28,-33.65L306.67,-36.41L306.99,-37.70L307.55,-39.35L308.24,-40.89L308.84,-41.96L310.23,-43.91L311.30,-45.06L312.18,-45.83L314.11,-47.14L315.53,-47.85L317.05,-48.41L318.66,-48.82L320.36,-49.08L322.14,-49.20L323.76,-49.17L325.44,-48.99L327.06,-48.66L328.61,-48.18L330.10,-47.55L331.52,-46.77L332.88,-45.87L334.21,-44.83L335.48,-43.68L336.71,-42.40L337.90,-41.00L352.80,-54.30L349.54,-58.44L347.43,-60.80L345.12,-62.94L342.63,-64.85L340.85,-66.00L338.99,-67.05L336.05,-68.44L332.93,-69.58L330.76,-70.19L328.51,-70.70L326.19,-71.09L323.80,-71.38L320.08,-71.59L315.69,-71.51L312.68,-71.23L310.71,-70.94L306.90,-70.11L303.25,-68.95L299.79,-67.48L296.58,-65.74L293.59,-63.71L290.85,-61.40L289.57,-60.15L287.80,-58.16L285.69,-55.32Z" fill-rule="evenodd"/></g><g clip-path="url(#rv6R)"><foreignObject x="-1.00" y="-72.80" width="355.00" height="78.91"><div xmlns="http://www.w3.org/1999/xhtml" style="width:100%;height:100%;overflow:hidden"><video autoplay muted loop playsinline preload="metadata" poster="assets-site/city-hero-poster.jpg" style="width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.22) contrast(1.06);"><source src="assets-site/city-hero.mp4" type="video/mp4"></video></div></foreignObject></g></svg></div></div>
+        <div class="rv6-words"><div class="rv6-half"></div><div class="rv6-half"><svg class="rv-svg" viewBox="-1.00 -72.80 355.00 78.91" preserveAspectRatio="none" role="img" aria-label="У нас" data-ratio="4.4985"><defs><clipPath id="rv6R" clipPathUnits="userSpaceOnUse" transform="scale(1 1.0)"><path d="M33.10,-28.50L38.95,-40.47L25.10,-70.00L0.20,-70.00L27.02,-20.64L31.10,-26.30L33.10,-28.50ZM158.20,-25.80L158.20,-45.20L136.40,-45.20L136.40,-25.80L158.20,-25.80ZM134.80,-45.20L136.40,-45.20L136.40,-70.00L112.80,-70.00L112.80,0.00L136.40,0.00L136.40,-25.80L134.80,-25.80L134.80,-45.20ZM159.80,-45.20L159.80,-25.80L158.20,-25.80L158.20,0.00L181.80,0.00L181.80,-70.00L158.20,-70.00L158.20,-45.20L159.80,-45.20ZM225.72,-29.20L232.50,-46.83L239.28,-29.20L246.90,-29.20L252.90,-12.20L245.81,-12.20L250.50,0.00L274.90,0.00L244.30,-70.00L221.10,-70.00L190.50,0.00L214.50,0.00L219.19,-12.20L208.70,-12.20L214.70,-29.20L225.72,-29.20ZM323.80,1.37L326.19,1.09L328.51,0.69L331.85,-0.13L335.03,-1.19L337.05,-2.05L338.99,-3.01L341.75,-4.63L343.48,-5.83L345.12,-7.12L347.43,-9.24L348.86,-10.77L350.20,-12.40L335.30,-25.70L334.11,-24.30L332.88,-23.02L331.61,-21.87L329.83,-20.52L328.45,-19.65L327.01,-18.92L325.50,-18.34L323.93,-17.91L322.29,-17.63L320.58,-17.51L318.64,-17.54L316.48,-17.80L314.84,-18.18L313.30,-18.70L311.85,-19.37L310.51,-20.18L309.58,-20.87L308.42,-21.92L307.38,-23.10L306.45,-24.39L305.64,-25.81L305.11,-26.95L304.52,-28.57L304.17,-29.85L303.83,-31.64L303.68,-33.05L303.60,-35.00L303.68,-36.95L303.83,-38.36L304.17,-40.15L304.65,-41.84L305.28,-43.44L306.24,-45.26L307.63,-47.21L309.28,-48.88L310.84,-50.04L312.93,-51.15L314.84,-51.83L317.32,-52.33L319.54,-52.50L321.73,-52.42L323.93,-52.09L326.01,-51.48L327.98,-50.61L329.83,-49.48L331.61,-48.13L333.71,-46.14L335.30,-44.30L350.20,-57.60L348.86,-59.25L346.68,-61.54L345.12,-62.94L342.63,-64.85L339.93,-66.54L338.03,-67.54L335.03,-68.84L332.93,-69.58L329.64,-70.46L327.36,-70.91L323.80,-71.38L321.34,-71.54L318.80,-71.60L315.69,-71.51L312.68,-71.23L309.75,-70.76L305.98,-69.85L302.36,-68.61L298.97,-67.07L295.81,-65.26L292.89,-63.16L290.20,-60.78L287.80,-58.16L285.69,-55.32L283.87,-52.25L282.35,-48.96L281.43,-46.36L280.53,-42.75L279.98,-38.96L279.80,-35.00L279.98,-31.04L280.53,-27.25L281.43,-23.64L282.35,-21.04L283.87,-17.75L285.69,-14.68L287.80,-11.84L290.20,-9.22L292.89,-6.84L295.81,-4.74L298.97,-2.93L302.36,-1.39L305.98,-0.15L308.79,0.56L311.69,1.09L315.69,1.51L320.08,1.59L323.80,1.37ZM11.65,0.48L13.74,0.96L15.80,1.31L17.84,1.53L19.84,1.61L21.82,1.57L23.77,1.40L25.68,1.10L27.54,0.67L29.37,0.11L31.15,-0.57L33.74,-1.83L35.42,-2.83L37.05,-3.95L38.63,-5.20L40.16,-6.57L41.63,-8.05L43.04,-9.66L45.04,-12.30L46.31,-14.21L47.52,-16.24L76.20,-70.00L53.40,-70.00L38.95,-40.47L45.60,-26.30L32.80,-10.00L27.02,-20.64L25.93,-19.50L24.41,-18.33L22.78,-17.57L21.50,-17.25L19.58,-17.11L17.32,-17.24L14.73,-17.63L11.80,-18.30L6.30,-1.30L8.46,-0.49L11.65,0.48ZM225.72,-29.20L219.19,-12.20L245.81,-12.20L239.28,-29.20L225.72,-29.20Z" fill-rule="evenodd"/></clipPath></defs><g transform="scale(1 1.0)" fill="#C5B5A5"><path d="M26.30,-19.85L25.18,-18.87L24.01,-18.11L22.78,-17.57L21.05,-17.19L19.05,-17.12L16.71,-17.31L14.73,-17.63L11.80,-18.30L6.30,-1.30L8.90,2.00L11.06,2.81L13.19,3.49L16.34,4.26L18.40,4.61L20.44,4.83L23.44,4.91L25.40,4.80L28.28,4.40L31.06,3.71L32.86,3.09L34.62,2.34L37.18,0.99L39.65,-0.65L41.23,-1.90L42.76,-3.27L44.23,-4.75L45.64,-6.36L47.64,-9.00L48.91,-10.91L50.12,-12.94L78.80,-66.70L76.20,-70.00L53.40,-70.00L39.49,-41.57L27.70,-66.70L25.10,-70.00L0.20,-70.00L27.02,-20.64L26.30,-19.85ZM29.62,-17.34L33.70,-23.00L35.70,-25.20L41.02,-36.07L45.60,-26.30L33.28,-10.61L29.62,-17.34ZM136.40,-70.00L112.80,-70.00L112.80,0.00L115.40,3.30L139.00,3.30L139.00,-22.50L158.20,-22.50L158.20,0.00L160.80,3.30L184.40,3.30L184.40,-66.70L181.80,-70.00L158.20,-70.00L158.20,-45.20L139.00,-45.20L139.00,-66.70L136.40,-70.00ZM190.50,0.00L193.10,3.30L217.10,3.30L221.79,-8.90L247.08,-8.90L250.50,0.00L253.10,3.30L277.50,3.30L246.90,-66.70L244.30,-70.00L221.10,-70.00L190.50,0.00ZM241.88,-25.90L248.06,-25.90L252.90,-12.20L247.14,-12.20L241.88,-25.90ZM239.28,-29.20L229.59,-29.20L234.43,-41.80L239.28,-29.20ZM219.19,-12.20L212.46,-12.20L217.30,-25.90L224.45,-25.90L219.19,-12.20ZM285.69,-55.32L283.87,-52.25L282.35,-48.96L281.17,-45.48L280.36,-41.82L279.90,-37.99L279.81,-33.99L280.08,-30.07L280.72,-26.33L281.43,-23.64L282.02,-21.90L282.70,-20.20L284.30,-16.96L286.19,-13.95L290.40,-8.54L292.17,-6.55L294.79,-4.11L297.65,-1.94L300.75,-0.05L304.09,1.55L307.66,2.87L311.39,3.86L315.28,4.53L319.32,4.86L323.94,4.84L327.61,4.54L331.11,3.99L334.45,3.17L337.63,2.11L339.65,1.25L341.59,0.29L344.35,-1.33L346.08,-2.53L347.72,-3.82L350.03,-5.94L351.46,-7.47L352.80,-9.10L350.20,-12.40L335.30,-25.70L333.71,-23.86L331.61,-21.87L329.38,-20.21L327.50,-19.15L325.50,-18.34L323.39,-17.80L321.16,-17.53L318.64,-17.54L316.06,-17.88L313.68,-18.55L311.51,-19.56L309.58,-20.87L308.74,-21.61L307.88,-23.26L307.12,-25.27L306.58,-27.44L306.24,-30.23L306.20,-32.20L306.28,-33.65L306.67,-36.41L306.99,-37.70L307.55,-39.35L308.24,-40.89L308.84,-41.96L310.23,-43.91L311.30,-45.06L312.18,-45.83L314.11,-47.14L315.53,-47.85L317.05,-48.41L318.66,-48.82L320.36,-49.08L322.14,-49.20L323.76,-49.17L325.44,-48.99L327.06,-48.66L328.61,-48.18L330.10,-47.55L331.52,-46.77L332.88,-45.87L334.21,-44.83L335.48,-43.68L336.71,-42.40L337.90,-41.00L352.80,-54.30L349.54,-58.44L347.43,-60.80L345.12,-62.94L342.63,-64.85L340.85,-66.00L338.99,-67.05L336.05,-68.44L332.93,-69.58L330.76,-70.19L328.51,-70.70L326.19,-71.09L323.80,-71.38L320.08,-71.59L315.69,-71.51L312.68,-71.23L310.71,-70.94L306.90,-70.11L303.25,-68.95L299.79,-67.48L296.58,-65.74L293.59,-63.71L290.85,-61.40L289.57,-60.15L287.80,-58.16L285.69,-55.32Z" fill-rule="evenodd"/></g><g clip-path="url(#rv6R)"><foreignObject x="-1.00" y="-72.80" width="355.00" height="78.91"><div xmlns="http://www.w3.org/1999/xhtml" class="rv6-color-wrap" style="position:relative;width:100%;height:100%;overflow:hidden"><video autoplay muted loop playsinline preload="metadata" poster="assets-site/city-hero-poster.jpg" style="width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.22) contrast(1.06);"><source src="assets-site/city-hero.mp4" type="video/mp4"></video><span class="rv6-shine" aria-hidden="true"></span></div></foreignObject></g></svg></div></div>
         <div class="rv6-lines rv6-lines-r"><p>Сроки закреплены заранее</p><p>Сайт и исходники ваши</p><p>Тексты и структуру пишем мы</p><p>Отчёт каждую пятницу</p></div>
       </div>
-      <div class="rv6-handle" id="rv6handle" role="slider" tabindex="0" aria-label="Сравнение: обычно и у нас" aria-valuemin="8" aria-valuemax="92" aria-valuenow="50" aria-orientation="horizontal">
-        <span class="rv6-knob" aria-hidden="true">
-          <svg viewBox="0 0 32 24" width="28" height="20" aria-hidden="true"><path d="M12 5 5 12l7 7" fill="none" stroke="#FF4D00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 5l7 7-7 7" fill="none" stroke="#FF4D00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-      </div>
+      <div class="rv6-divider" aria-hidden="true"></div>
     </div>
   </div>
 </section>
@@ -2003,14 +1957,14 @@ html body section.rv7a .rv7a-foot .rv7-bonus{margin:0;font-size:18px;line-height
   <div class="grid"></div>
   <div class="sc-in sc9-in">
     <div class="sc9-hero">
-      <div class="sc9-word"><svg class="s3d-svg sc9-word-svg" viewBox="0 0 1280 250" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Обсудим"><defs><clipPath id="sc9clip"><text class="s3d-clip-t" x="640" y="200" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="220" letter-spacing="-8.8">ОБСУДИМ</text></clipPath></defs><text class="s3d-ext" x="640" y="200" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="220" letter-spacing="-8.8" fill="rgb(184,170,152)" transform="translate(16.8 20.3)">ОБСУДИМ</text><text class="s3d-ext" x="640" y="200" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="220" letter-spacing="-8.8" fill="rgb(187,173,155)" transform="translate(15.6 18.85)">ОБСУДИМ</text><text class="s3d-ext" x="640" y="200" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="220" letter-spacing="-8.8" fill="rgb(190,176,158)" transform="translate(14.4 17.4)">ОБСУДИМ</text><text class="s3d-ext" x="640" y="200" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="220" letter-spacing="-8.8" fill="rgb(193,179,162)" transform="translate(13.2 15.95)">ОБСУДИМ</text><text class="s3d-ext" x="640" y="200" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="220" letter-spacing="-8.8" fill="rgb(196,182,165)" transform="translate(12.0 14.5)">ОБСУДИМ</text><text class="s3d-ext" x="640" y="200" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="220" letter-spacing="-8.8" fill="rgb(199,185,168)" transform="translate(10.8 13.05)">ОБСУДИМ</text><text class="s3d-ext" x="640" y="200" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="220" letter-spacing="-8.8" fill="rgb(202,188,171)" transform="translate(9.6 11.6)">ОБСУДИМ</text><text class="s3d-ext" x="640" y="200" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="220" letter-spacing="-8.8" fill="rgb(204,192,175)" transform="translate(8.4 10.15)">ОБСУДИМ</text><text class="s3d-ext" x="640" y="200" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="220" letter-spacing="-8.8" fill="rgb(207,195,178)" transform="translate(7.2 8.7)">ОБСУДИМ</text><text class="s3d-ext" x="640" y="200" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="220" letter-spacing="-8.8" fill="rgb(210,198,181)" transform="translate(6.0 7.25)">ОБСУДИМ</text><text class="s3d-ext" x="640" y="200" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="220" letter-spacing="-8.8" fill="rgb(213,201,184)" transform="translate(4.8 5.8)">ОБСУДИМ</text><text class="s3d-ext" x="640" y="200" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="220" letter-spacing="-8.8" fill="rgb(216,204,188)" transform="translate(3.6 4.35)">ОБСУДИМ</text><text class="s3d-ext" x="640" y="200" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="220" letter-spacing="-8.8" fill="rgb(219,207,191)" transform="translate(2.4 2.9)">ОБСУДИМ</text><text class="s3d-ext" x="640" y="200" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="220" letter-spacing="-8.8" fill="rgb(222,210,194)" transform="translate(1.2 1.45)">ОБСУДИМ</text><g class="sc9-sea-fill" clip-path="url(#sc9clip)"><foreignObject x="0" y="0" width="1280" height="250"><div xmlns="http://www.w3.org/1999/xhtml" style="width:100%;height:100%;overflow:hidden;"><img src="assets-site/city-coast.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.12) contrast(1.04);"></div></foreignObject></g><text class="s3d-face" x="640" y="200" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="220" letter-spacing="-8.8" fill="none" stroke="rgba(40,30,22,0.28)" stroke-width="1.5">ОБСУДИМ</text></svg></div>
+      <div class="sc9-word"><svg class="s3d-svg sc9-word-svg" viewBox="0 0 1280 250" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Обсудим"><defs><clipPath id="sc9clip"><text class="s3d-clip-t" x="640" y="200" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="220" letter-spacing="-8.8">ОБСУДИМ</text></clipPath></defs><text class="s3d-ext" x="640" y="200" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="220" letter-spacing="-8.8" fill="#C5B5A5" transform="translate(16.8 20.3)">ОБСУДИМ</text><text class="s3d-ext" x="640" y="200" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="220" letter-spacing="-8.8" fill="#C5B5A5" transform="translate(15.6 18.85)">ОБСУДИМ</text><text class="s3d-ext" x="640" y="200" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="220" letter-spacing="-8.8" fill="#C5B5A5" transform="translate(14.4 17.4)">ОБСУДИМ</text><text class="s3d-ext" x="640" y="200" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="220" letter-spacing="-8.8" fill="#C5B5A5" transform="translate(13.2 15.95)">ОБСУДИМ</text><text class="s3d-ext" x="640" y="200" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="220" letter-spacing="-8.8" fill="#C5B5A5" transform="translate(12.0 14.5)">ОБСУДИМ</text><text class="s3d-ext" x="640" y="200" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="220" letter-spacing="-8.8" fill="#C5B5A5" transform="translate(10.8 13.05)">ОБСУДИМ</text><text class="s3d-ext" x="640" y="200" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="220" letter-spacing="-8.8" fill="#C5B5A5" transform="translate(9.6 11.6)">ОБСУДИМ</text><text class="s3d-ext" x="640" y="200" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="220" letter-spacing="-8.8" fill="#C5B5A5" transform="translate(8.4 10.15)">ОБСУДИМ</text><text class="s3d-ext" x="640" y="200" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="220" letter-spacing="-8.8" fill="#C5B5A5" transform="translate(7.2 8.7)">ОБСУДИМ</text><text class="s3d-ext" x="640" y="200" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="220" letter-spacing="-8.8" fill="#C5B5A5" transform="translate(6.0 7.25)">ОБСУДИМ</text><text class="s3d-ext" x="640" y="200" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="220" letter-spacing="-8.8" fill="#C5B5A5" transform="translate(4.8 5.8)">ОБСУДИМ</text><text class="s3d-ext" x="640" y="200" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="220" letter-spacing="-8.8" fill="#C5B5A5" transform="translate(3.6 4.35)">ОБСУДИМ</text><text class="s3d-ext" x="640" y="200" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="220" letter-spacing="-8.8" fill="#C5B5A5" transform="translate(2.4 2.9)">ОБСУДИМ</text><text class="s3d-ext" x="640" y="200" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="220" letter-spacing="-8.8" fill="#C5B5A5" transform="translate(1.2 1.45)">ОБСУДИМ</text><g class="sc9-sea-fill" clip-path="url(#sc9clip)"><foreignObject x="0" y="0" width="1280" height="250"><div xmlns="http://www.w3.org/1999/xhtml" style="width:100%;height:100%;overflow:hidden;"><video id="seaVideo" muted loop playsinline webkit-playsinline preload="none" poster="assets-site/sea-poster.jpg" data-src="assets-site/sea.mp4" data-src-mobile="assets-site/sea-m.mp4" aria-hidden="true" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;filter:saturate(1.3) contrast(1.14) brightness(.92);"></video><img id="seaStill" src="assets-site/sea-poster.jpg" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:none;filter:saturate(1.3) contrast(1.14) brightness(.92);"></div></foreignObject></g><text class="s3d-face" x="640" y="200" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="220" letter-spacing="-8.8" fill="none" stroke="rgba(70,55,42,0.45)" stroke-width="1.5">ОБСУДИМ</text></svg></div>
       <h2 class="sc9-sub">ваш сайт</h2>
     </div>
     <div class="sc9-bottom">
       <p class="sc9-lead">Сделаем бесплатный разбор вашего сайта</p>
       <div class="sc9-contact">
-        <div class="msg-row"><a class="kbtn kbtn-tg" href="https://t.me/USERNAME?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%BF%D0%BE%D0%B4%20%D0%BA%D0%BB%D1%8E%D1%87.%20%D0%91%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%20/%20%D1%81%D1%81%D1%8B%D0%BB%D0%BA%D0%B0%3A%20" target="_blank" rel="noopener"><span>Написать в Telegram</span><span class="arr" aria-hidden="true">→</span></a><a class="kbtn kbtn-vk" href="https://vk.me/GROUP" target="_blank" rel="noopener"><span>Написать в ВК</span><span class="arr" aria-hidden="true">→</span></a><a class="kbtn kbtn-max" href="https://max.ru/" target="_blank" rel="noopener"><span>Написать в MAX</span><span class="arr" aria-hidden="true">→</span></a></div>
-        <img class="sc9-qr" src="assets/qr-telegram.png" alt="QR-код для перехода в Telegram KLIQ" width="112" height="112">
+        <div class="msg-row"><a class="kbtn kbtn-tg" href="https://t.me/" target="_blank" rel="noopener"><span>Написать в Telegram</span><span class="arr" aria-hidden="true">→</span></a><a class="kbtn kbtn-vk" href="https://vk.com/" target="_blank" rel="noopener"><span>Написать в ВК</span><span class="arr" aria-hidden="true">→</span></a><a class="kbtn kbtn-max" href="https://max.ru/" target="_blank" rel="noopener"><span>Написать в MAX</span><span class="arr" aria-hidden="true">→</span></a></div>
+        <img class="sc9-qr" src="assets-site/qr-tg.svg" alt="QR-код для перехода в Telegram KLIQ КЛИК" width="112" height="112">
       </div>
     </div>
   </div>
@@ -2877,6 +2831,7 @@ addEventListener('resize',build);setTimeout(build,900);
       entries.forEach(en=>{
         if(en.isIntersecting) en.target.classList.add('in-view');
         en.target.querySelectorAll('video').forEach(v=>{
+          if(v.id==='seaVideo') return;
           v.muted = true;
           if(en.isIntersecting){ const p=v.play(); if(p&&p.catch)p.catch(()=>{}); }
           else { try{v.pause();}catch(_){} }
@@ -3187,158 +3142,91 @@ addEventListener('resize',build);setTimeout(build,900);
 
 </script>
 
-<script id="rv6-slider">
+
+
+
+<script id="compare-sea-v3">
 (function(){
-  const stage=document.getElementById('rv6stage');
-  const handle=document.getElementById('rv6handle');
-  if(!stage||!handle) return;
-  const right=stage.querySelector('.rv6-right');
-  const reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let pos=50, played=false, dragging=false;
-  function clamp(v){return Math.max(8, Math.min(92, v));}
-  function apply(v){
-    pos=clamp(v);
-    right.style.clipPath='inset(0 0 0 '+pos+'%)';
-    handle.style.left=pos+'%';
-    handle.setAttribute('aria-valuenow', String(Math.round(pos)));
-  }
-  function fromEvent(e){
-    const r=stage.getBoundingClientRect();
-    return ((e.clientX-r.left)/r.width)*100;
-  }
-  apply(reduce?50:100);
-  function play(){
-    if(played) return;
-    played=true;
-    if(reduce){apply(50);return;}
-    const t0=performance.now(), dur=1100;
-    function step(now){
-      const p=Math.min(1,(now-t0)/dur);
-      const e=1-Math.pow(1-p,3);
-      apply(100+(50-100)*e);
-      if(p<1 && !dragging) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-  if('IntersectionObserver' in window){
-    const io=new IntersectionObserver(es=>{
-      es.forEach(en=>{ if(en.isIntersecting){ play(); io.disconnect(); } });
-    },{threshold:.35});
-    io.observe(stage);
-  } else play();
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const s6=document.getElementById('s6');
+ if(s6){
+   s6.querySelectorAll('.rv6-lines-r p').forEach((el,i)=>el.style.setProperty('--cmp-delay',(1.5+i*.16)+'s'));
+   if(!reduce.matches && 'IntersectionObserver' in window){
+     s6.classList.add('cmp-wait');
+     const io=new IntersectionObserver(entries=>{
+       if(entries.some(e=>e.isIntersecting)){
+         s6.classList.remove('cmp-wait');
+         s6.classList.add('cmp-play');
+         io.disconnect();
+       }
+     },{threshold:.3});
+     io.observe(s6.querySelector('.rv6-stage'));
+   }
+ }
 
-  function down(e){if(window.matchMedia('(max-width:768px)').matches)return;
-    dragging=true; played=true;
-    handle.setPointerCapture && handle.setPointerCapture(e.pointerId);
-    apply(fromEvent(e));
-    e.preventDefault();
-  }
-  function move(e){ if(dragging) apply(fromEvent(e)); }
-  function up(){ dragging=false; }
-  handle.addEventListener('pointerdown', down);
-  stage.addEventListener('pointerdown', function(e){
-    if(e.target.closest('.rv6-handle')) return;
-    down(e);
-  });
-  window.addEventListener('pointermove', move);
-  window.addEventListener('pointerup', up);
-  window.addEventListener('pointercancel', up);
-  handle.addEventListener('keydown', function(e){
-    let d=0;
-    if(e.key==='ArrowLeft' || e.key==='ArrowDown') d=-4;
-    if(e.key==='ArrowRight' || e.key==='ArrowUp') d=4;
-    if(e.key==='Home'){apply(8); e.preventDefault(); return;}
-    if(e.key==='End'){apply(92); e.preventDefault(); return;}
-    if(!d) return;
-    played=true;
-    apply(pos+d);
-    e.preventDefault();
-  });
-})();
-</script>
+ const wordSvg=document.querySelector('#s9 .sc9-word-svg');
+ if(wordSvg){
+   const wordMobile=window.matchMedia('(max-width:768px)');
+   const fitWord=()=>wordSvg.setAttribute('viewBox',wordMobile.matches?'37 5.95 1219 238.1':'0 0 1280 250');
+   fitWord();
+   wordMobile.addEventListener('change',fitWord);
+ }
 
+ const v=document.getElementById('seaVideo');
+ const s9=document.getElementById('s9');
+ const still=document.getElementById('seaStill');
+ if(!v||!s9||!still)return;
+ const mobile=window.matchMedia('(max-width:768px)');
+ let near=false,visible=false;
 
-<footer class="foot">
-  <div class="wrap">
-    <div class="foot-g">
-      <div>
-        <a class="logo" href="offer-v1-showcase.html"><img class="bb" src="assets/kliq-horizontal.svg" alt="KLIQ КЛИК"></a>
-        <p style="margin-top:10px;max-width:300px">Маркетинг, который двигает бизнес. Команда KLIQ («КЛИК»). Работаем по всей России.</p>
-      </div>
-      <div>
-        <h4>Основные услуги</h4>
-        <p><a href="uslugi-marketing.html">Маркетинг под ключ</a></p>
-        <p><a href="uslugi-socseti.html">Соцсети под ключ (7/0)</a></p>
-        <p><a href="uslugi-yandex-poisk.html">Яндекс Поиск (SEO)</a></p>
-        <p><a href="uslugi-yandex-karty.html">Яндекс Карты</a></p>
-      </div>
-      <div>
-        <h4>Упаковка и рост</h4>
-        <p><a href="uslugi-pr-newspaper.html">PR и голос в СМИ</a></p>
-        <p><a href="uslugi-brandbook-book.html">Брендбук за 7 дней</a></p>
-        <p><a href="uslugi-site.html">Сайт под ключ</a></p>
-        <p><a href="uslugi-avito.html">Авито под ключ</a></p>
-      </div>
-      <div>
-        <h4>Навигация</h4>
-        <p><a href="offer-v1-showcase.html">Главная KLIQ</a></p>
-        <p><a href="uslugi.html">Каталог и подбор</a></p>
-        <p><a href="kak-my-rabotaem.html">Как работаем</a></p>
-        <p><a href="komanda-kliq.html">Команда KLIQ</a></p>
-        <p><a href="#s9">Бесплатный разбор</a></p>
-      </div>
-    </div>
-    <div class="foot-b">
-      <span>© 2026 Команда KLIQ («КЛИК»). Цены носят сметный характер, финальный объём фиксируем в договоре.</span>
-      <span>Работаем письменно · Telegram · ВКонтакте · MAX</span>
-    </div>
-  </div>
-</footer>
-
-<script>
-(function(){
-  var mq = window.matchMedia('(max-width: 768px)');
-  function srcFor(v){
-    return mq.matches ? (v.getAttribute('data-mob-src') || v.getAttribute('data-desk-src')) : v.getAttribute('data-desk-src');
-  }
-  function applyCitySrc(){
-    document.querySelectorAll('video.city-video[data-desk-src]').forEach(function(v){
-      var src = srcFor(v);
-      if(!src || v.getAttribute('src') === src) return;
-      v.setAttribute('src', src);
-      v.load();
-      var play = v.play();
-      if(play && play.catch) play.catch(function(){});
-    });
-  }
-  applyCitySrc();
-  if(mq.addEventListener) mq.addEventListener('change', applyCitySrc);
-  else if(mq.addListener) mq.addListener(applyCitySrc);
-})();
-</script>
-<script>
-(function(){
-  var hdr = document.getElementById('hdr');
-  var dd = document.getElementById('ddBtn');
-  var mt = document.getElementById('mobTog');
-  function setOpen(open){
-    if(!hdr) return;
-    hdr.classList.toggle('is-open', open);
-    if(dd) dd.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if(mt) mt.setAttribute('aria-expanded', open ? 'true' : 'false');
-  }
-  function toggleHdr(e){
-    e.stopPropagation();
-    setOpen(!hdr.classList.contains('is-open'));
-  }
-  if(dd) dd.addEventListener('click', toggleHdr);
-  if(mt) mt.addEventListener('click', toggleHdr);
-  document.addEventListener('click', function(e){
-    if(hdr && !hdr.contains(e.target)) setOpen(false);
-  });
-  document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape') setOpen(false);
-  });
+ function load(){
+   if(reduce.matches)return;
+   const src=mobile.matches?v.dataset.srcMobile:v.dataset.src;
+   if(v.getAttribute('src')!==src){
+     v.preload='auto';
+     v.src=src;
+     v.load();
+   }
+ }
+ function sync(){
+   if(reduce.matches){
+     v.pause();
+     v.style.display='none';
+     still.style.display='block';
+     if(v.hasAttribute('src')){
+       v.removeAttribute('src');
+       v.preload='none';
+       v.load();
+     }
+     return;
+   }
+   still.style.display='none';
+   v.style.display='block';
+   v.muted=true;
+   if(near||visible)load();
+   if(visible && !document.hidden){
+     const pr=v.play();
+     if(pr&&pr.catch)pr.catch(()=>{});
+   }else{
+     v.pause();
+   }
+ }
+ if('IntersectionObserver' in window){
+   new IntersectionObserver(entries=>{
+     near=entries[entries.length-1].isIntersecting;
+     sync();
+   },{rootMargin:'600px 0px',threshold:0}).observe(s9);
+   new IntersectionObserver(entries=>{
+     visible=entries[entries.length-1].isIntersecting;
+     sync();
+   },{threshold:.05}).observe(s9);
+ }else{
+   near=true;visible=true;
+ }
+ reduce.addEventListener('change',sync);
+ mobile.addEventListener('change',sync);
+ document.addEventListener('visibilitychange',sync);
+ sync();
 })();
 </script>
 </body>

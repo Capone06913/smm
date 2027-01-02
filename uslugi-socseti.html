@@ -11461,61 +11461,453 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
      SCREEN 1 · HERO (v13: Architectural Configurator + Swipeable 3D Windows + Rhythm Calendar)
      ====================================================================== -->
 <!-- ===== VALUE BLOCK 3: INCLUDED (ЧТО ВХОДИТ) ===== -->
-<section class="scr kv2-sec kv2-sec--soc vin" id="included" style="background:#FAF6F0">
-<div class="vin-in">
-<div class="vin-copy">
-<h2 class="vin-h2">
-<span class="vin-all">Всё, что</span>
-<span class="vin-sel">Входит<i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></span>
-</h2>
-<p class="vin-sub">в ведение соцсетей под ключ</p>
-<div class="vin-bonus">
-<p class="vin-bonus-lbl">Бонусы при старте</p>
-<div class="vin-b">
-<b>Разбор пяти конкурентов с выводами</b>
-<span>Темы, форматы и слабые места в вашей нише, чтобы ваши площадки сразу выделялись.</span>
+<section id="included" class="kv3b-sec" aria-labelledby="kv3b-title">
+<style>
+.kv3b-sec{
+  position:relative;
+  width:100%;
+  min-height:min(100vh,900px);
+  background:#FAF6F0;
+  color:#121110;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:clamp(90px,10.5vh,106px) clamp(24px,4vw,64px) clamp(28px,3.6vh,40px);
+  scroll-margin-top:72px;
+  box-sizing:border-box;
+  font-family:'Inter',system-ui,sans-serif;
+  isolation:isolate;
+}
+.kv3b-sec *{box-sizing:border-box}
+
+.kv3b-top{
+  position:relative;
+  z-index:4;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:20px;
+  border-bottom:1px solid rgba(18,17,16,.10);
+  padding-bottom:clamp(14px,1.8vh,20px);
+}
+.kv3b-title{
+  position:relative;
+  margin:0;
+  font-family:'Montserrat',system-ui,sans-serif;
+  font-weight:900;
+  font-size:clamp(32px, 3.8vw, 54px);
+  line-height:0.96;
+  letter-spacing:-0.035em;
+  color:#121110;
+}
+.kv3b-title em{
+  font-style:normal;
+  color:#0047FF;
+}
+.kv3b-top-right{
+  display:flex;
+  align-items:baseline;
+  gap:18px;
+  font-family:'Montserrat',system-ui,sans-serif;
+}
+.kv3b-hint{
+  font-size:13px;
+  font-weight:600;
+  color:#5A5651;
+  letter-spacing:0.01em;
+}
+.kv3b-step{
+  font-variant-numeric:tabular-nums;
+  font-weight:900;
+  font-size:clamp(22px, 2.1vw, 30px);
+  color:#FF4D00;
+  letter-spacing:-0.03em;
+  line-height:1;
+}
+.kv3b-step span{
+  color:rgba(18,17,16,.30);
+  font-size:0.62em;
+  font-weight:700;
+}
+
+.kv3b-stage{
+  position:relative;
+  z-index:2;
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:clamp(8px,1.5vh,18px) 0;
+  cursor:none;
+}
+
+.kv3b-wall{
+  position:relative;
+  width:100%;
+  user-select:none;
+}
+
+.kv3b-layer{
+  display:flex;
+  flex-direction:column;
+  gap:clamp(18px, 3vh, 34px);
+  width:100%;
+}
+.kv3b-row{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:clamp(12px, 1.8vw, 28px);
+  width:100%;
+  will-change:transform;
+  transition:transform .85s cubic-bezier(.16,1,.3,1), opacity .75s ease;
+}
+
+.kv3b-sec:not(.is-visible) .kv3b-row--1{transform:translate3d(-32px,0,0); opacity:0}
+.kv3b-sec:not(.is-visible) .kv3b-row--2{transform:translate3d(32px,0,0); opacity:0}
+.kv3b-sec:not(.is-visible) .kv3b-row--3{transform:translate3d(-26px,0,0); opacity:0}
+
+/* Carefully sized so even the widest pair fits 100% cleanly at 1440px with zero clipping */
+.kv3b-phrase{
+  font-family:'Montserrat',system-ui,sans-serif;
+  font-weight:900;
+  font-size:clamp(28px, 3.35vw, 49px);
+  line-height:1.06;
+  letter-spacing:-0.032em;
+  white-space:nowrap;
+}
+.kv3b-sep{
+  font-family:'Montserrat',system-ui,sans-serif;
+  font-weight:800;
+  font-size:clamp(20px, 2.2vw, 34px);
+  line-height:1;
+  flex:0 0 auto;
+}
+
+/* Clean Swiss outline with paint-order: stroke fill so variable font glyph overlaps are 100% hidden */
+.kv3b-layer--base .kv3b-phrase{
+  color:#FAF6F0;
+  paint-order:stroke fill;
+  -webkit-text-stroke:2.6px rgba(18,17,16,.38);
+}
+.kv3b-layer--base .kv3b-sep{
+  color:rgba(255,77,0,.44);
+}
+
+/* Solid vibrant brand ink clipped by the living optical lens */
+.kv3b-layer--fill{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  --lx: 32%;
+  --ly: 46%;
+  --lr: 255px;
+  clip-path:circle(var(--lr) at var(--lx) var(--ly));
+  -webkit-clip-path:circle(var(--lr) at var(--lx) var(--ly));
+  will-change:clip-path;
+}
+.kv3b-layer--fill .kv3b-phrase--ink{color:#121110}
+.kv3b-layer--fill .kv3b-phrase--blue{color:#0047FF}
+.kv3b-layer--fill .kv3b-phrase--orange{color:#FF4D00}
+.kv3b-layer--fill .kv3b-sep{color:#FF4D00}
+
+/* Pure airy optical lens rim (no purple: soft warm cream -> light blue ring) */
+.kv3b-lens-ring{
+  position:absolute;
+  top:0;left:0;
+  width:510px;height:510px;
+  margin:-255px 0 0 -255px;
+  border-radius:50%;
+  border:1.5px solid rgba(0,71,255,.24);
+  background:radial-gradient(circle, rgba(255,77,0,.055) 0%, rgba(250,246,240,.0) 58%, rgba(0,71,255,.04) 92%, rgba(250,246,240,0) 100%);
+  pointer-events:none;
+  z-index:1;
+  will-change:transform;
+  transform:translate3d(460px, 240px, 0);
+}
+.kv3b-lens-dot{
+  position:absolute;
+  top:0;left:0;
+  width:10px;height:10px;
+  margin:-5px 0 0 -5px;
+  border-radius:50%;
+  background:#FF4D00;
+  pointer-events:none;
+  z-index:5;
+  will-change:transform;
+  transform:translate3d(460px, 240px, 0);
+}
+
+.kv3b-hits{
+  position:absolute;
+  inset:0;
+  z-index:3;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:repeat(3, 1fr);
+}
+.kv3b-hit{
+  background:transparent;
+  border:none;
+  cursor:none;
+  padding:0;
+  outline:none;
+}
+.kv3b-hit:focus-visible{
+  outline:2px solid #0047FF;
+  outline-offset:-4px;
+}
+
+.kv3b-foot{
+  position:relative;
+  z-index:4;
+  border-top:1px solid rgba(18,17,16,.12);
+  padding-top:clamp(14px,1.8vh,20px);
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:clamp(18px,3vw,44px);
+  flex-wrap:wrap;
+}
+.kv3b-foot-lbl{
+  margin:0;
+  font-family:'Montserrat',system-ui,sans-serif;
+  font-weight:900;
+  font-size:13px;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:#FF4D00;
+}
+.kv3b-gifts{
+  display:flex;
+  align-items:baseline;
+  gap:clamp(20px,3.6vw,52px);
+  flex-wrap:wrap;
+}
+.kv3b-gift{
+  margin:0;
+  font-family:'Montserrat',system-ui,sans-serif;
+  font-weight:700;
+  font-size:clamp(15px,1.25vw,18px);
+  letter-spacing:-0.015em;
+  color:#121110;
+  position:relative;
+  padding-bottom:3px;
+}
+.kv3b-gift::after{
+  content:"";
+  position:absolute;
+  left:0;right:0;bottom:0;
+  height:2px;
+  background:#0047FF;
+  transform:scaleX(0.22);
+  transform-origin:left center;
+  transition:transform .4s cubic-bezier(.16,1,.3,1);
+}
+.kv3b-gift:hover::after{transform:scaleX(1)}
+
+@media (max-width: 960px){
+  .kv3b-sec{
+    min-height:auto;
+    padding:96px 22px 44px;
+    gap:22px;
+  }
+  .kv3b-hint{display:none}
+  .kv3b-top{padding-bottom:14px}
+  .kv3b-stage{margin:0;padding:8px 0;cursor:auto}
+  .kv3b-layer{gap:14px}
+  .kv3b-row{flex-direction:column;align-items:flex-start;gap:14px}
+  .kv3b-sep{display:none}
+  .kv3b-phrase{
+    font-size:clamp(26px, 7.3vw, 36px);
+    line-height:1.08;
+    white-space:normal;
+  }
+  .kv3b-layer--base .kv3b-phrase{
+    -webkit-text-stroke:2px rgba(18,17,16,.40);
+  }
+  .kv3b-layer--fill{--lr: 125px}
+  .kv3b-lens-ring{width:250px;height:250px;margin:-125px 0 0 -125px}
+  .kv3b-lens-dot{display:none}
+  .kv3b-hits{grid-template-columns:1fr;grid-template-rows:repeat(6, 1fr)}
+  .kv3b-hit{cursor:pointer}
+  .kv3b-foot{flex-direction:column;gap:12px;padding-top:16px}
+  .kv3b-gifts{flex-direction:column;gap:10px}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .kv3b-row{transition:none!important;transform:none!important;opacity:1!important}
+  .kv3b-layer--fill{clip-path:none!important;-webkit-clip-path:none!important}
+  .kv3b-lens-ring,.kv3b-lens-dot{display:none!important}
+}
+</style>
+
+<header class="kv3b-top">
+  <h2 class="kv3b-title" id="kv3b-title">Всё, что <em>входит</em></h2>
+  <div class="kv3b-top-right">
+    <span class="kv3b-hint">Наведите на любую задачу</span>
+    <div class="kv3b-step"><b id="kv3b-num">01</b> <span>/ 06</span></div>
+  </div>
+</header>
+
+<div class="kv3b-stage" id="kv3b-stage">
+  <div class="kv3b-lens-ring" id="kv3b-ring" aria-hidden="true"></div>
+  <div class="kv3b-lens-dot" id="kv3b-dot" aria-hidden="true"></div>
+
+  <div class="kv3b-wall" id="kv3b-wall">
+    <div class="kv3b-layer kv3b-layer--base" aria-hidden="true">
+      <div class="kv3b-row kv3b-row--1">
+        <span class="kv3b-phrase">Профиль и шапка</span>
+        <span class="kv3b-sep">↗</span>
+        <span class="kv3b-phrase">План на месяц</span>
+      </div>
+      <div class="kv3b-row kv3b-row--2">
+        <span class="kv3b-phrase">Посты каждый день</span>
+        <span class="kv3b-sep">↗</span>
+        <span class="kv3b-phrase">Ваши готовые ролики</span>
+      </div>
+      <div class="kv3b-row kv3b-row--3">
+        <span class="kv3b-phrase">Ответы на комментарии</span>
+        <span class="kv3b-sep">↗</span>
+        <span class="kv3b-phrase">Разбор конкурентов</span>
+      </div>
+    </div>
+
+    <div class="kv3b-layer kv3b-layer--fill" id="kv3b-fill">
+      <div class="kv3b-row kv3b-row--1">
+        <span class="kv3b-phrase kv3b-phrase--ink">Профиль и шапка</span>
+        <span class="kv3b-sep">↗</span>
+        <span class="kv3b-phrase kv3b-phrase--blue">План на месяц</span>
+      </div>
+      <div class="kv3b-row kv3b-row--2">
+        <span class="kv3b-phrase kv3b-phrase--orange">Посты каждый день</span>
+        <span class="kv3b-sep">↗</span>
+        <span class="kv3b-phrase kv3b-phrase--ink">Ваши готовые ролики</span>
+      </div>
+      <div class="kv3b-row kv3b-row--3">
+        <span class="kv3b-phrase kv3b-phrase--blue">Ответы на комментарии</span>
+        <span class="kv3b-sep">↗</span>
+        <span class="kv3b-phrase kv3b-phrase--orange">Разбор конкурентов</span>
+      </div>
+    </div>
+
+    <div class="kv3b-hits" aria-label="Шесть задач ведения соцсетей">
+      <button type="button" class="kv3b-hit" data-i="1" aria-label="Профиль и шапка"></button>
+      <button type="button" class="kv3b-hit" data-i="2" aria-label="План на месяц"></button>
+      <button type="button" class="kv3b-hit" data-i="3" aria-label="Посты каждый день"></button>
+      <button type="button" class="kv3b-hit" data-i="4" aria-label="Ваши готовые ролики"></button>
+      <button type="button" class="kv3b-hit" data-i="5" aria-label="Ответы на комментарии"></button>
+      <button type="button" class="kv3b-hit" data-i="6" aria-label="Разбор конкурентов"></button>
+    </div>
+  </div>
 </div>
-<div class="vin-b">
-<b>Готовые ответы на частые вопросы клиентов</b>
-<span>Согласованные сценарии для комментариев и сообщений про запись, стоимость и условия работы.</span>
-</div>
-</div>
-</div>
-<div class="vin-stage">
-<div class="vin-win">
-<div class="vin-bar">
-<span class="vin-bar-l"><img alt="ВКонтакте" src="assets/logos/vk-app.svg"><b>ВКонтакте</b></span>
-<span class="vin-bar-r"><img alt="Telegram" src="assets/logos/telegram-app.svg"><img alt="MAX" src="assets/logos/max.png"></span>
-</div>
-<div class="vin-cover">
-<img alt="Ночной город" src="assets/socseti-vhodit/skyline.webp" loading="lazy">
-<p class="vin-cap vin-cap-cover">Оформление профиля и шапки</p>
-<div class="vin-ava"><img alt="" src="assets/socseti-vhodit/portrait.webp" loading="lazy"></div>
-</div>
-<div class="vin-body">
-<div class="vin-plan">
-<b>контент-план на месяц</b>
-<div class="vin-days"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
-</div>
-<div class="vin-posts">
-<figure class="vin-p1"><img alt="Портрет предпринимательницы" src="assets/socseti-vhodit/portrait.webp" loading="lazy"><figcaption>ежедневные посты</figcaption></figure>
-<figure class="vin-p2"><img alt="Предпринимательница с телефоном" src="img/roles-owner-phone.webp" loading="lazy"></figure>
-<figure class="vin-reel vin-p3"><img alt="Ночной город" src="assets/socseti-vhodit/night-city.webp" loading="lazy"><span class="vin-play" aria-hidden="true"></span><figcaption>публикация ваших готовых роликов, если они нужны</figcaption></figure>
-</div>
-<div class="vin-low">
-<div class="vin-comment">
-<img alt="" src="assets/logos/vk-app.svg">
-<p>ответы на комментарии</p>
-</div>
-<div class="vin-foot">
-<p>разбор конкурентов в нише</p>
-<p>недельный анализ и отчёт по пятницам</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
+
+<footer class="kv3b-foot" aria-label="Бонусы при старте">
+  <p class="kv3b-foot-lbl">Бонусы при старте</p>
+  <div class="kv3b-gifts">
+    <p class="kv3b-gift">Разбор пяти конкурентов с выводами</p>
+    <p class="kv3b-gift">Готовые ответы на частые вопросы клиентов</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var sec = document.getElementById('included');
+  if (!sec || !sec.classList.contains('kv3b-sec')) return;
+  var stage = document.getElementById('kv3b-stage');
+  var wall = document.getElementById('kv3b-wall');
+  var fill = document.getElementById('kv3b-fill');
+  var ring = document.getElementById('kv3b-ring');
+  var dot = document.getElementById('kv3b-dot');
+  var numEl = document.getElementById('kv3b-num');
+  var hits = Array.prototype.slice.call(sec.querySelectorAll('.kv3b-hit'));
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var hovering = false;
+  var tx = 0, ty = 0, cx = 0, cy = 0;
+  var startT = performance.now();
+
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) sec.classList.add('is-visible');
+      });
+    }, { threshold: 0.15 });
+    io.observe(sec);
+  } else {
+    sec.classList.add('is-visible');
+  }
+
+  function updateStep(xRatio, yRatio){
+    if (!numEl) return;
+    var isMob = window.innerWidth <= 960;
+    var idx = 1;
+    if (isMob){
+      idx = Math.min(6, Math.max(1, Math.floor(yRatio * 6) + 1));
+    } else {
+      var row = Math.min(2, Math.max(0, Math.floor(yRatio * 3)));
+      var col = xRatio < 0.5 ? 0 : 1;
+      idx = row * 2 + col + 1;
+    }
+    numEl.textContent = '0' + idx;
+  }
+
+  stage.addEventListener('mouseenter', function(){ hovering = true; });
+  stage.addEventListener('mouseleave', function(){ hovering = false; });
+  stage.addEventListener('mousemove', function(e){
+    hovering = true;
+    var wr = wall.getBoundingClientRect();
+    tx = e.clientX - wr.left;
+    ty = e.clientY - wr.top;
+    updateStep(tx / Math.max(wr.width, 1), ty / Math.max(wr.height, 1));
+  }, { passive: true });
+
+  hits.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var wr = wall.getBoundingClientRect();
+      var br = btn.getBoundingClientRect();
+      tx = (br.left - wr.left) + br.width * 0.5;
+      ty = (br.top - wr.top) + br.height * 0.5;
+      hovering = true;
+      if (numEl) numEl.textContent = '0' + btn.getAttribute('data-i');
+    });
+  });
+
+  if (!reduced){
+    function loop(now){
+      var wr = wall.getBoundingClientRect();
+      var sr = stage.getBoundingClientRect();
+      var isMob = window.innerWidth <= 960;
+      if (!hovering){
+        var t = (now - startT) * 0.0006;
+        if (isMob){
+          tx = wr.width * 0.42;
+          ty = wr.height * (0.5 + 0.42 * Math.sin(t * 1.4));
+        } else {
+          tx = wr.width * (0.5 + 0.37 * Math.sin(t * 1.35));
+          ty = wr.height * (0.5 + 0.36 * Math.sin(t * 2.7));
+        }
+        updateStep(tx / Math.max(wr.width, 1), ty / Math.max(wr.height, 1));
+      }
+      if (cx === 0 && cy === 0){ cx = tx; cy = ty; }
+      cx += (tx - cx) * 0.11;
+      cy += (ty - cy) * 0.11;
+
+      fill.style.setProperty('--lx', cx.toFixed(1) + 'px');
+      fill.style.setProperty('--ly', cy.toFixed(1) + 'px');
+
+      var rx = (wr.left - sr.left) + cx;
+      var ry = (wr.top - sr.top) + cy;
+      ring.style.transform = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0)';
+      dot.style.transform = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0)';
+
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
 </section>
 
 <section class="scr scr-hero" id="hero">

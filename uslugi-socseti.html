@@ -10527,7 +10527,7 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
 
         <div class="fw-you-head">
           <div class="fw-you-word">ВЫ</div>
-          <div class="fw-you-min">15 минут<br/>в неделю</div>
+          <div class="fw-you-min">15 минут<br/> в неделю</div>
         </div>
 
         <div class="fw-you-list" role="tablist" aria-label="Что делает клиент">
@@ -10539,13 +10539,22 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
         <div class="fw-foot">
           <p class="fw-rest">Остальное берёт команда KLIQ</p>
           <div class="fw-plats" aria-label="Площадки ведения">
-            <div class="fw-plat fw-plat--vk" id="kliq-myvy-platVk">
-              <img loading="lazy" decoding="async" src="assets/socseti-myvy-wheel/vk-color.svg" alt="ВКонтакте"/>
-              <span>ВКонтакте</span>
+            <div class="fw-plat-row">
+              <div class="fw-plat fw-plat--vk" id="kliq-myvy-platVk" data-fw-pl="vk" title="ВКонтакте"><img loading="lazy" decoding="async" src="assets/socseti-myvy-wheel/vk-color.svg" alt="ВКонтакте"/><span>ВКонтакте</span></div>
+              <div class="fw-plat" data-fw-pl="tg" title="Telegram"><img loading="lazy" decoding="async" src="assets/logos/telegram-app.svg" alt="Telegram"/><span>Telegram</span></div>
+              <div class="fw-plat fw-plat--max" id="kliq-myvy-platMax" data-fw-pl="mx" title="MAX"><img loading="lazy" decoding="async" src="assets/socseti-myvy-wheel/max-color.png" alt="MAX"/><span>MAX</span></div>
+              <div class="fw-plat" data-fw-pl="ok" title="Одноклассники"><img loading="lazy" decoding="async" src="assets/logos/odnoklassniki-app.svg" alt="Одноклассники"/><span>Одноклассники</span></div>
+              <div class="fw-plat" data-fw-pl="dz" title="Яндекс Дзен"><img loading="lazy" decoding="async" src="assets/logos/dzen.png" alt="Яндекс Дзен"/><span>Дзен</span></div>
+              <div class="fw-plat" data-fw-pl="vc" title="VC.ru"><img loading="lazy" decoding="async" src="assets/logos/vc.png" alt="VC.ru"/><span>VC.ru</span></div>
             </div>
-            <div class="fw-plat fw-plat--max" id="kliq-myvy-platMax">
-              <img loading="lazy" decoding="async" src="assets/socseti-myvy-wheel/max-color.png" alt="MAX"/>
-              <span>MAX</span>
+            <div class="fw-plat-row">
+              <div class="fw-plat" data-fw-pl="pk" title="Пикабу"><img loading="lazy" decoding="async" src="assets/logos/pikabu.png" alt="Пикабу"/><span>Пикабу</span></div>
+              <div class="fw-plat" data-fw-pl="hb" title="Хабр"><img loading="lazy" decoding="async" src="assets/logos/habr.png" alt="Хабр"/><span>Хабр</span></div>
+              <div class="fw-plat" data-fw-pl="tc" title="TenChat"><img loading="lazy" decoding="async" src="assets/logos/tenchat.png" alt="TenChat"/><span>TenChat</span></div>
+              <div class="fw-plat" data-fw-pl="st" title="Сетка"><img loading="lazy" decoding="async" src="assets/logos/setka.png" alt="Сетка"/><span>Сетка</span></div>
+              <div class="fw-plat" data-fw-pl="li" title="LinkedIn"><img loading="lazy" decoding="async" src="assets/socseti-myvy-wheel/linkedin-color.svg" alt="LinkedIn"/><span>LinkedIn</span></div>
+              <div class="fw-plat" data-fw-pl="vd" title="VK Видео"><img loading="lazy" decoding="async" src="assets/socseti-myvy-wheel/vk-color.svg" alt="VK Видео"/><span>VK Видео</span></div>
+              <div class="fw-plat" data-fw-pl="rt" title="RuTube"><img loading="lazy" decoding="async" src="assets/socseti-myvy-wheel/rutube-color.svg" alt="RuTube"/><span>RuTube</span></div>
             </div>
           </div>
         </div>
@@ -15327,6 +15336,147 @@ async function fitMobileWord(){
  html body #inside#inside > .wrap{flex:1 0 auto}
  html body #inside#inside .in-grid{flex:1 0 auto;grid-template-rows:minmax(600px,1fr)}
  html body #inside#inside .in-stage{min-height:600px}
+}
+</style>
+<style id="kliq-myvy-wheel-text-css">
+@media (min-width:961px){
+html body main > section#roles.kliq-myvy-wheel{--fw-wheel:min(86vh,690px,48.5vw) !important;--fw-left:min(800px,calc(100vw - var(--fw-wheel) - var(--fw-gap) - 100px)) !important;--fw-gap:clamp(64px,4.8vw,90px) !important;background:radial-gradient(circle at calc(50% + (var(--fw-left) + var(--fw-gap))/2) 50%,#EFE8DD 0%,#FAF6F0 58%) !important; }
+html body main > section#roles.kliq-myvy-wheel .fw-in{width:100% !important;max-width:none !important;margin:0 auto !important;padding:clamp(28px,4vh,44px) 32px !important;display:flex !important;flex-direction:row !important;justify-content:center !important;align-items:center !important;gap:var(--fw-gap) !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-left{flex:0 0 var(--fw-left) !important;width:var(--fw-left) !important;gap:clamp(28px,3.8vh,38px) !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-right{flex:0 0 var(--fw-wheel) !important;width:var(--fw-wheel) !important;height:var(--fw-wheel) !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-machine{width:var(--fw-wheel) !important;height:var(--fw-wheel) !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-h2{font-size:clamp(52px,calc(var(--fw-left) / 8.55),92px) !important;line-height:1.04 !important;letter-spacing:-.045em !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-h2 span{display:block !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-you-head{align-items:center !important;gap:clamp(18px,1.5vw,28px) !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-you-word{font-size:clamp(80px,calc(var(--fw-left) / 7.2),110px) !important;line-height:.9 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-you-min br{display:none !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-you-min{font-size:clamp(28px,calc(var(--fw-left) / 19.5),40px) !important;line-height:1.08 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-you-list{gap:clamp(12px,1.9vh,20px) !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-ystep{font-size:clamp(24px,calc(var(--fw-left) / 20.2),39px) !important;line-height:1.2 !important;color:#121110 !important;padding:0 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-ystep.kliq-myvy-on,html body main > section#roles.kliq-myvy-wheel .fw-ystep.kliq-myvy-on:hover{color:var(--or) !important;transform:translateX(10px) !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-ystep:hover{color:var(--or) !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-foot{gap:18px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-rest{font-size:clamp(24px,calc(var(--fw-left) / 24),33px) !important;font-weight:900 !important;line-height:1.15 !important;letter-spacing:-.03em !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-impulse-lane{left:calc(50% + (var(--fw-left) - var(--fw-gap) - var(--fw-wheel)) / 2 - 12px) !important;width:calc(var(--fw-gap) - 12px) !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-impulse-bolt{width:calc(var(--fw-gap) / 2.6) !important;height:8px !important;}
+}
+@media (min-width:1400px){
+html body main > section#roles.kliq-myvy-wheel{--fw-wheel:min(86vh,690px) !important;}
+}
+@media (min-width:1400px) and (max-width:1599px) and (min-height:801px){
+html body main > section#roles.kliq-myvy-wheel{--fw-wheel:min(86vh,640px) !important;}
+}
+@media (min-width:1400px) and (max-height:800px){
+html body main > section#roles.kliq-myvy-wheel{--fw-wheel:min(88vh,620px) !important;--fw-left:min(680px,calc(100vw - var(--fw-wheel) - var(--fw-gap) - 112px)) !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-in{padding:22px 32px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-left{gap:27px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-h2{font-size:clamp(52px,calc(var(--fw-left) / 9.4),74px) !important;line-height:1.02 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-you-word{font-size:88px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-you-min{font-size:32px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-you-list{gap:11px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-ystep{font-size:clamp(24px,calc(var(--fw-left) / 21),32px) !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-foot{gap:14px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-rest{font-size:28px !important;}
+}
+@media (min-width:1024px) and (max-width:1399px) and (max-height:800px){
+html body main > section#roles.kliq-myvy-wheel .fw-in{padding:20px 32px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-left{gap:26px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-h2{font-size:clamp(48px,calc(var(--fw-left) / 8.6),72px) !important;line-height:1.02 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-you-word{font-size:80px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-you-min{font-size:27px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-you-list{gap:10px !important;}
+}
+html body main > section#roles.kliq-myvy-wheel .fw-plats{display:flex !important;flex-direction:column !important;align-items:stretch !important;gap:16px !important;width:100% !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plat-row{display:flex !important;align-items:flex-start !important;justify-content:space-between !important;gap:8px !important;width:100% !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat{display:inline-flex !important;flex:0 1 auto !important;min-width:0 !important;flex-direction:column !important;align-items:center !important;justify-content:flex-start !important;gap:8px !important;font:700 14px/1.15 'Montserrat',sans-serif !important;color:#121110 !important;text-align:center !important;white-space:nowrap !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat-row .fw-plat{flex:0 0 auto !important;align-items:center !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat-row .fw-plat:first-child{align-items:center !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat img{width:44px !important;height:44px !important;max-width:none !important;object-fit:contain !important;border-radius:11px !important;transition:transform .35s var(--kick) !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat:hover img{transform:translateY(-4px) scale(1.1) rotate(-5deg) !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat.kliq-myvy-ping{transform:scale(1.14) !important;}
+@media (min-width:1680px){
+html body main > section#roles.kliq-myvy-wheel .fw-plats{gap:18px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat{font-size:16px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat img{width:48px !important;height:48px !important;border-radius:12px !important;}
+}
+@media (min-width:1024px) and (max-height:800px){
+html body main > section#roles.kliq-myvy-wheel .fw-plats{gap:12px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat{font-size:13px !important;gap:6px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat img{width:36px !important;height:36px !important;border-radius:9px !important;}
+}
+@media (min-width:1400px) and (max-height:800px){
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat{font-size:14px !important;}
+}
+@media (max-width:960px){
+html body main > section#roles.kliq-myvy-wheel{background:radial-gradient(circle at 50% 75%,#EFE8DD 0%,#FAF6F0 60%) !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-in{padding:30px 20px 32px !important;row-gap:30px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-left{gap:24px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-h2{font-size:clamp(34px,10vw,40px) !important;line-height:1.04 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-h2 span{display:block !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-you-head{align-items:center !important;gap:22px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-you-word{font-size:72px !important;line-height:.9 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-you-min{font-size:27px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-you-list{gap:12px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-ystep{font-size:22px !important;color:#121110 !important;padding:0 !important;letter-spacing:-.04em !important;text-wrap:balance !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-ystep.kliq-myvy-on{color:var(--or) !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-foot{gap:16px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-rest{font-size:23px !important;font-weight:900 !important;letter-spacing:-.04em !important;line-height:1.15 !important;text-wrap:balance !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats{display:flex !important;flex-direction:row !important;flex-wrap:wrap !important;justify-content:space-between !important;align-items:flex-start !important;gap:14px 8px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plat-row{display:contents !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat,html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat-row .fw-plat,html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat-row .fw-plat:first-child{display:inline-flex !important;flex:1 0 auto !important;flex-direction:column !important;align-items:center !important;font-size:12px !important;gap:6px !important;letter-spacing:-.025em !important;white-space:nowrap !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat img{width:34px !important;height:34px !important;border-radius:9px !important;}
+}
+@media (max-width:360px){
+html body main > section#roles.kliq-myvy-wheel .fw-h2{font-size:31px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-you-word{font-size:62px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-you-min{font-size:24px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-ystep{font-size:18px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-rest{font-size:20px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat,html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat-row .fw-plat{font-size:11px !important;}
+}
+@media (prefers-reduced-motion:reduce){
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat img,html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat:hover img{transition:none !important;transform:none !important;}
+}
+@media (min-width:1400px) and (max-width:1599px) and (max-height:800px){
+html body main > section#roles.kliq-myvy-wheel{--fw-left:min(660px,calc(100vw - var(--fw-wheel) - var(--fw-gap) - 160px)) !important;}
+}
+@media (min-width:1024px) and (max-width:1399px){
+html body main > section#roles.kliq-myvy-wheel{--fw-left:calc(100vw - var(--fw-wheel) - var(--fw-gap) - 88px) !important;--fw-gap:68px !important;}
+}
+@media (max-width:960px){
+html body main > section#roles.kliq-myvy-wheel .fw-plats{display:grid !important;grid-template-columns:repeat(60,minmax(0,1fr)) !important;gap:14px 0 !important;align-items:start !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat,R .fw-plats .fw-plat-row .fw-plat,R .fw-plats .fw-plat-row .fw-plat:first-child{grid-column:span 15 !important;align-items:center !important;font-size:12px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat[data-fw-pl="vk"]{grid-column:span 16 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat[data-fw-pl="tg"]{grid-column:span 14 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat[data-fw-pl="mx"]{grid-column:span 10 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat[data-fw-pl="ok"]{grid-column:span 20 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat[data-fw-pl="tc"],R .fw-plats .fw-plat[data-fw-pl="li"]{grid-column:span 12 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat[data-fw-pl="st"],R .fw-plats .fw-plat[data-fw-pl="rt"]{grid-column:span 11 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat[data-fw-pl="vd"]{grid-column:span 14 !important;}
+}
+@media (max-width:360px){
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat,R .fw-plats .fw-plat-row .fw-plat,R .fw-plats .fw-plat-row .fw-plat:first-child{font-size:10.5px !important;letter-spacing:-.04em !important;}
+}
+@media (min-width:1600px){
+html body main > section#roles.kliq-myvy-wheel .fw-h2{font-size:88px !important;line-height:1 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-left{gap:34px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats{gap:14px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat{gap:7px !important;}
+}
+@media (max-width:960px){
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat-row .fw-plat[data-fw-pl="vk"]{grid-row:1 !important;grid-column:1 / 17 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat-row .fw-plat[data-fw-pl="tg"]{grid-row:1 !important;grid-column:17 / 31 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat-row .fw-plat[data-fw-pl="mx"]{grid-row:1 !important;grid-column:31 / 41 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat-row .fw-plat[data-fw-pl="ok"]{grid-row:1 !important;grid-column:41 / 61 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat-row .fw-plat[data-fw-pl="dz"]{grid-row:2 !important;grid-column:1 / 16 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat-row .fw-plat[data-fw-pl="vc"]{grid-row:2 !important;grid-column:16 / 31 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat-row .fw-plat[data-fw-pl="pk"]{grid-row:2 !important;grid-column:31 / 46 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat-row .fw-plat[data-fw-pl="hb"]{grid-row:2 !important;grid-column:46 / 61 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat-row .fw-plat[data-fw-pl="tc"]{grid-row:3 !important;grid-column:1 / 13 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat-row .fw-plat[data-fw-pl="st"]{grid-row:3 !important;grid-column:13 / 24 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat-row .fw-plat[data-fw-pl="li"]{grid-row:3 !important;grid-column:24 / 36 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat-row .fw-plat[data-fw-pl="vd"]{grid-row:3 !important;grid-column:36 / 50 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat-row .fw-plat[data-fw-pl="rt"]{grid-row:3 !important;grid-column:50 / 61 !important;}
 }
 </style>
 </body>

@@ -1,0 +1,1511 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M8 5l18 9-8 3-3 8z' fill='%23FF4D00'/%3E%3C/svg%3E">
+<title>Маркетинг под ключ · Что вы получаете (3D-история) | KLIQ («Клик»)</title>
+<style>
+@font-face{font-family:'Montserrat';src:url('assets/fonts/montserrat.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Inter';src:url('assets/fonts/inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
+
+:root{
+  --bg:#FAF6F0;
+  --bg-deep:#F2EBE0;
+  --ink:#121110;
+  --muted:#5A5651;
+  --or:#FF4D00;
+  --or-dark:#E04200;
+  --bl:#0047FF;
+  --tg:#2AABEE;
+  --vk:#0077FF;
+  --mx:#0092FC;
+  --ya:#FC3F1D;
+  --line:rgba(18,17,16,.10);
+  --line-strong:rgba(18,17,16,.20);
+  --wrap:min(96vw,1760px);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --hdr:68px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg);color:var(--ink);overflow-x:clip}
+body{
+  margin:0;
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:clip;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+h1,h2,h3,h4{margin:0;font-family:'Montserrat',sans-serif;letter-spacing:-.035em;line-height:.96}
+
+/* ================= HEADER (1-в-1 как на одобренном экране) ================= */
+.hdr{
+  position:fixed;top:0;left:0;right:0;z-index:60;
+  height:var(--hdr);
+  background:rgba(250,246,240,.92);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.hdr-in{
+  width:var(--wrap);height:100%;margin:0 auto;padding-inline:24px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+}
+.brand{display:inline-flex;align-items:center;gap:10px}
+.brand-ru{
+  font-family:'Montserrat',sans-serif;font-weight:700;font-size:12px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--bl);
+  padding-left:10px;border-left:1px solid var(--line-strong);
+}
+.nav{display:flex;align-items:center;gap:28px;font-size:14px;font-weight:500;color:var(--muted)}
+.nav a{position:relative;padding:6px 0;transition:color .25s var(--ease)}
+.nav a::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:2px;
+  background:var(--or);transform:scaleX(0);transform-origin:left;
+  transition:transform .3s var(--ease);
+}
+.nav a:hover{color:var(--ink)}
+.nav a:hover::after{transform:scaleX(1)}
+.btn-or{
+  position:relative;display:inline-flex;align-items:center;gap:10px;
+  padding:12px 24px;border-radius:999px;overflow:hidden;
+  background:var(--or);color:#fff;
+  font-family:'Montserrat',sans-serif;font-weight:700;font-size:14px;letter-spacing:-.01em;
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .25s var(--ease);
+}
+.btn-or::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.28) 50%,transparent 80%);
+  transform:translateX(-120%);transition:transform .6s var(--ease);
+}
+.btn-or:hover{background:var(--or-dark);transform:translateY(-2px);box-shadow:0 12px 28px rgba(255,77,0,.28)}
+.btn-or:hover::before{transform:translateX(120%)}
+.btn-or .btn-arr{display:inline-block;transition:transform .3s var(--ease)}
+.btn-or:hover .btn-arr{transform:translateX(4px)}
+
+/* ================= DESKTOP SCROLL STORY (700vh sticky) ================= */
+#story-track{
+  position:relative;
+  height:700vh;
+  background:var(--bg);
+}
+.story-stage{
+  position:sticky;
+  top:0;
+  height:100vh;
+  width:100%;
+  padding-top:var(--hdr);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  background:var(--bg);
+}
+
+/* 3D Canvas architectural space (Igloo grid + Active Theory light) */
+#bg3d{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+  pointer-events:none;
+}
+
+/* Ambient subtle vignette to keep edges pure #FAF6F0 */
+.stage-veil{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 70% at 68% 52%, transparent 45%, rgba(250,246,240,.72) 100%),
+    linear-gradient(180deg, rgba(250,246,240,.85) 0%, transparent 14%, transparent 86%, rgba(250,246,240,.92) 100%);
+}
+
+/* Top HUD inside the stage */
+.stage-top{
+  position:relative;z-index:12;
+  width:var(--wrap);margin:0 auto;
+  padding:18px 24px 0;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
+}
+.stage-kicker{
+  display:flex;align-items:center;gap:14px;
+}
+.stage-kicker-label{
+  font-family:'Montserrat',sans-serif;font-weight:800;font-size:12px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+}
+.stage-kicker-line{
+  width:44px;height:1px;background:var(--line-strong);
+}
+.stage-kicker-sub{
+  font-size:13px;font-weight:600;color:var(--ink);
+}
+
+/* Big sculptural progress counter 01 / 06 */
+.counter-wrap{
+  display:flex;align-items:baseline;gap:10px;
+  font-family:'Montserrat',sans-serif;
+  line-height:1;
+}
+.counter-cur{
+  font-size:clamp(42px,4.2vw,66px);
+  font-weight:900;
+  letter-spacing:-.05em;
+  color:var(--ink);
+  font-variant-numeric:tabular-nums;
+  transition:color .3s var(--ease);
+}
+.counter-cur.is-final{color:var(--or)}
+.counter-sep{
+  font-size:clamp(22px,2vw,30px);
+  font-weight:300;
+  color:rgba(18,17,16,.28);
+}
+.counter-tot{
+  font-size:clamp(20px,1.8vw,28px);
+  font-weight:700;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+
+/* Main viewport for overlapping 3D scenes */
+.scenes-viewport{
+  position:relative;z-index:8;
+  flex:1;
+  width:var(--wrap);margin:0 auto;
+  padding:0 24px;
+  perspective:1600px;
+  perspective-origin:62% 48%;
+}
+
+/* Individual scene layer */
+.scene{
+  position:absolute;
+  inset:0 24px;
+  display:grid;
+  grid-template-columns:minmax(380px, 41%) minmax(0, 59%);
+  align-items:center;
+  gap:clamp(24px, 3.2vw, 52px);
+  opacity:0;
+  pointer-events:none;
+  will-change:transform,opacity,filter;
+  transform-style:preserve-3d;
+}
+.scene.is-active{pointer-events:auto}
+
+/* Left Editorial Column */
+.scene-copy{
+  display:flex;flex-direction:column;gap:22px;
+  position:relative;z-index:4;
+  will-change:transform,opacity;
+}
+.scene-eyebrow{
+  font-family:'Montserrat',sans-serif;font-weight:800;font-size:13px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--or);
+}
+.scene-title{
+  font-size:clamp(38px, 3.55vw, 58px);
+  font-weight:900;
+  line-height:.96;
+  letter-spacing:-.04em;
+  color:var(--ink);
+  text-wrap:balance;
+}
+.scene-title .accent{color:var(--or)}
+.scene-title .accent-bl{color:var(--bl)}
+.scene-lead{
+  margin:0;
+  font-size:clamp(16px, 1.15vw, 19px);
+  line-height:1.45;
+  color:var(--muted);
+  max-width:44ch;
+  font-weight:500;
+}
+
+/* Concrete client outcomes (architectural hairlines, NO white cards) */
+.outcomes{
+  display:flex;flex-direction:column;gap:0;
+  margin-top:4px;
+  border-top:1px solid var(--line-strong);
+}
+.outcome{
+  display:grid;
+  grid-template-columns:36px 1fr;
+  gap:14px;
+  padding:14px 0;
+  border-bottom:1px solid var(--line);
+  align-items:baseline;
+}
+.outcome-num{
+  font-family:'Montserrat',sans-serif;font-weight:800;font-size:13px;
+  color:var(--or);letter-spacing:.04em;
+  font-variant-numeric:tabular-nums;
+}
+.outcome-body strong{
+  display:block;
+  font-family:'Montserrat',sans-serif;font-weight:800;font-size:16px;
+  color:var(--ink);letter-spacing:-.02em;margin-bottom:3px;
+}
+.outcome-body span{
+  display:block;font-size:14.5px;line-height:1.4;color:var(--muted);
+}
+
+.scene-fact{
+  display:flex;align-items:center;gap:12px;
+  font-size:13.5px;font-weight:600;color:var(--ink);
+  padding-top:2px;
+}
+.scene-fact-bar{
+  width:28px;height:2px;background:var(--or);flex:none;
+}
+
+/* Right 3D Visual + Detailed UI Stage */
+.scene-visual{
+  position:relative;
+  height:min(70vh, 620px);
+  display:flex;align-items:center;justify-content:center;
+  transform-style:preserve-3d;
+  will-change:transform,opacity,filter;
+}
+
+/* Seamless 3D render container */
+.art3d-wrap{
+  position:relative;
+  width:88%;
+  height:100%;
+  display:flex;align-items:center;justify-content:center;
+  transform-style:preserve-3d;
+  will-change:transform,filter;
+}
+.art3d-img{
+  width:100%;height:100%;
+  object-fit:contain;
+  border-radius:28px;
+  /* Soft edge feathering into #FAF6F0 so no rectangular box ever shows */
+  -webkit-mask-image:radial-gradient(ellipse 68% 66% at 50% 50%, #000 48%, rgba(0,0,0,.6) 70%, transparent 92%);
+  mask-image:radial-gradient(ellipse 68% 66% at 50% 50%, #000 48%, rgba(0,0,0,.6) 70%, transparent 92%);
+  mix-blend-mode:multiply;
+  filter:contrast(1.03) saturate(1.08) brightness(1.015);
+  transform:translateZ(0);
+}
+
+/* Igloo-inspired scan beam overlay active during transitions */
+.scan-beam{
+  position:absolute;
+  left:-8%;right:-8%;height:4px;
+  top:50%;
+  background:linear-gradient(90deg, transparent 0%, rgba(255,77,0,.85) 35%, #fff 50%, rgba(0,71,255,.85) 65%, transparent 100%);
+  box-shadow:0 0 28px 8px rgba(255,77,0,.35), 0 0 48px 14px rgba(0,71,255,.22);
+  opacity:0;
+  pointer-events:none;
+  z-index:10;
+  border-radius:999px;
+}
+
+/* Floating detailed real-channel UI module (glassmorphic-real studio product card, depth Z) */
+.ui-float{
+  position:absolute;
+  z-index:6;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(18,17,16,.09);
+  border-radius:20px;
+  box-shadow:
+    0 28px 64px -18px rgba(18,17,16,.18),
+    0 6px 18px -6px rgba(18,17,16,.08),
+    inset 0 1px 0 rgba(255,255,255,.9);
+  color:var(--ink);
+  will-change:transform,opacity;
+}
+.ui-float-secondary{
+  position:absolute;
+  z-index:7;
+  background:rgba(255,255,255,.96);
+  border:1px solid rgba(18,17,16,.08);
+  border-radius:16px;
+  box-shadow:0 20px 44px -14px rgba(18,17,16,.16);
+  padding:12px 16px;
+  will-change:transform,opacity;
+}
+.example-tag{
+  display:inline-block;
+  font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--muted);
+  background:rgba(18,17,16,.06);
+  padding:3px 7px;border-radius:6px;
+}
+
+/* ---- Scene 1 UI: ВКонтакте + MAX live feed ---- */
+.ui-soc{
+  right:0;bottom:22px;width:min(365px, 47%);
+  padding:16px;
+}
+.ui-soc-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding-bottom:11px;border-bottom:1px solid var(--line);
+}
+.ui-soc-brand{display:flex;align-items:center;gap:10px}
+.vk-ico{
+  width:34px;height:34px;border-radius:10px;background:var(--vk);color:#fff;
+  display:grid;place-items:center;font-family:'Montserrat',sans-serif;font-weight:900;font-size:13px;
+}
+.mx-ico{
+  width:24px;height:24px;border-radius:7px;background:var(--mx);color:#fff;
+  display:grid;place-items:center;font-family:'Montserrat',sans-serif;font-weight:900;font-size:10px;
+}
+.ui-soc-name{font-weight:800;font-size:13.5px;line-height:1.15}
+.ui-soc-sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+.ui-soc-post{
+  margin-top:12px;
+  background:var(--bg);
+  border-radius:14px;
+  padding:12px;
+}
+.ui-soc-media{
+  height:92px;border-radius:10px;overflow:hidden;position:relative;
+  background:linear-gradient(135deg,#E7DDD0 0%,#D3C4B0 48%,#B9A58D 100%);
+  display:flex;align-items:flex-end;padding:10px;
+}
+.ui-soc-media::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 75% 28%, rgba(255,77,0,.28), transparent 55%),
+    linear-gradient(180deg, transparent 35%, rgba(18,17,16,.55) 100%);
+}
+.ui-soc-media-cap{
+  position:relative;z-index:1;color:#fff;font-family:'Montserrat',sans-serif;
+  font-weight:800;font-size:12.5px;line-height:1.2;
+}
+.ui-soc-text{
+  margin:9px 0 0;font-size:12.5px;line-height:1.38;color:var(--ink);
+}
+.ui-soc-meta{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:10px;padding-top:9px;border-top:1px solid rgba(18,17,16,.07);
+  font-size:12px;font-weight:700;color:var(--muted);
+}
+.ui-soc-likes{display:flex;align-items:center;gap:12px}
+.ui-soc-like{color:var(--or);display:inline-flex;align-items:center;gap:4px}
+.ui-soc-badge{
+  left:4px;top:28px;
+  display:flex;align-items:center;gap:10px;
+}
+.ui-soc-badge-txt strong{display:block;font-size:13px;font-weight:800}
+.ui-soc-badge-txt span{display:block;font-size:11.5px;color:var(--muted)}
+
+/* ---- Scene 2 UI: Сайт под ключ ---- */
+.ui-site{
+  right:0;bottom:24px;width:min(395px, 50%);
+  overflow:hidden;
+}
+.ui-browser-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--line);
+}
+.ui-dots{display:flex;gap:5px}
+.ui-dots i{width:8px;height:8px;border-radius:50%;background:rgba(18,17,16,.18);display:block}
+.ui-dots i:first-child{background:var(--or)}
+.ui-url{font-size:11.5px;font-weight:600;color:var(--muted)}
+.ui-site-body{padding:16px}
+.ui-site-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.ui-site-logo{font-family:'Montserrat',sans-serif;font-weight:900;font-size:14px;letter-spacing:-.02em}
+.ui-site-h{
+  font-family:'Montserrat',sans-serif;font-weight:900;font-size:19px;line-height:1.05;
+  letter-spacing:-.03em;margin-bottom:8px;
+}
+.ui-site-h span{color:var(--or)}
+.ui-site-p{font-size:12.5px;line-height:1.4;color:var(--muted);margin:0 0 13px}
+.ui-site-cta-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ui-site-btn{
+  padding:8px 14px;border-radius:999px;background:var(--or);color:#fff;
+  font-family:'Montserrat',sans-serif;font-weight:700;font-size:12px;
+}
+.ui-site-ch{
+  padding:7px 11px;border-radius:999px;font-size:11.5px;font-weight:700;color:#fff;
+}
+.ui-site-ch.tg{background:var(--tg)}
+.ui-site-ch.vk{background:var(--vk)}
+.ui-site-ch.mx{background:var(--mx)}
+.ui-site-metrics{
+  left:4px;top:30px;display:flex;gap:16px;align-items:center;
+}
+.ui-metric-item strong{display:block;font-family:'Montserrat',sans-serif;font-weight:900;font-size:16px;color:var(--bl)}
+.ui-metric-item span{display:block;font-size:11px;color:var(--muted)}
+
+/* ---- Scene 3 UI: Яндекс Поиск и Карты ---- */
+.ui-maps{
+  right:0;bottom:22px;width:min(385px, 49%);
+  padding:16px;
+}
+.ui-maps-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.ya-badge{
+  display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:12.5px;
+}
+.ya-pin{
+  width:22px;height:22px;border-radius:50%;background:var(--ya);color:#fff;
+  display:grid;place-items:center;font-family:'Montserrat',sans-serif;font-weight:900;font-size:12px;
+}
+.ui-maps-title{font-family:'Montserrat',sans-serif;font-weight:900;font-size:17px;margin-bottom:4px}
+.ui-maps-rating{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;margin-bottom:12px}
+.ui-stars{color:#FF9500;letter-spacing:1px}
+.ui-maps-rev{
+  background:var(--bg);border-radius:12px;padding:11px 12px;font-size:12.5px;line-height:1.38;
+}
+.ui-maps-rev-auth{font-weight:700;margin-bottom:4px;display:flex;justify-content:space-between}
+.ui-maps-reply{
+  margin-top:8px;padding:9px 11px;border-radius:10px;
+  background:rgba(0,71,255,.06);border-left:2px solid var(--bl);
+  font-size:12px;line-height:1.36;
+}
+.ui-maps-reply strong{display:block;color:var(--bl);font-size:11px;margin-bottom:2px}
+.ui-maps-serp{
+  left:4px;top:24px;max-width:250px;
+}
+.ui-maps-serp-k{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ya);margin-bottom:4px}
+.ui-maps-serp-t{font-family:'Montserrat',sans-serif;font-weight:800;font-size:13px;line-height:1.25}
+.ui-maps-serp-s{font-size:11.5px;color:var(--muted);margin-top:3px}
+
+/* ---- Scene 4 UI: Авито ---- */
+.ui-avito{
+  right:0;bottom:22px;width:min(380px, 48%);
+  padding:16px;
+}
+.avito-dots{display:inline-flex;align-items:center;gap:4px;margin-right:6px}
+.avito-dots i{width:8px;height:8px;border-radius:50%;display:block}
+.ui-avito-shop{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.ui-avito-verify{
+  font-size:11px;font-weight:700;color:var(--bl);
+  background:rgba(0,71,255,.08);padding:4px 8px;border-radius:7px;
+}
+.ui-avito-card{
+  margin-top:12px;display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;
+}
+.ui-avito-thumb{
+  height:84px;border-radius:12px;
+  background:linear-gradient(135deg,#EFE8DD,#D8CBB8);
+  display:grid;place-items:center;
+  font-family:'Montserrat',sans-serif;font-weight:900;font-size:11px;color:var(--muted);text-align:center;padding:6px;
+}
+.ui-avito-name{font-family:'Montserrat',sans-serif;font-weight:800;font-size:14.5px;line-height:1.2}
+.ui-avito-price{font-family:'Montserrat',sans-serif;font-weight:900;font-size:16px;color:var(--ink);margin-top:4px}
+.ui-avito-desc{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.35}
+.ui-avito-chat{
+  margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--bg);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;
+}
+.ui-avito-pill{
+  left:4px;top:28px;
+}
+.ui-avito-pill strong{display:block;font-family:'Montserrat',sans-serif;font-weight:800;font-size:13.5px}
+.ui-avito-pill span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+
+/* ---- Scene 5 UI: Дзен ---- */
+.ui-dzen{
+  right:0;bottom:24px;width:min(390px, 49%);
+  padding:16px;
+}
+.ui-dzen-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.dzen-mark{display:inline-flex;align-items:center;gap:7px;font-family:'Montserrat',sans-serif;font-weight:900;font-size:13px}
+.ui-dzen-title{
+  font-family:'Montserrat',sans-serif;font-weight:900;font-size:17.5px;line-height:1.15;
+  letter-spacing:-.025em;margin-bottom:8px;
+}
+.ui-dzen-excerpt{font-size:12.5px;line-height:1.42;color:var(--muted);margin:0 0 12px}
+.ui-dzen-prog-wrap{background:var(--bg);border-radius:10px;padding:10px 12px}
+.ui-dzen-prog-top{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;margin-bottom:6px}
+.ui-dzen-bar{height:5px;border-radius:999px;background:rgba(18,17,16,.1);overflow:hidden}
+.ui-dzen-bar i{display:block;height:100%;width:84%;background:linear-gradient(90deg,var(--or),var(--bl));border-radius:999px}
+.ui-dzen-link{
+  left:4px;top:30px;max-width:235px;
+}
+.ui-dzen-link strong{display:block;font-size:12.5px;font-weight:800;color:var(--ink)}
+.ui-dzen-link span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+
+/* ---- Scene 6 UI: PR и СМИ ---- */
+.ui-pr{
+  right:0;bottom:24px;width:min(395px, 50%);
+  padding:18px;
+}
+.ui-pr-pub{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-bottom:9px;border-bottom:2px solid var(--ink);margin-bottom:12px;
+}
+.ui-pr-pub-name{font-family:'Montserrat',sans-serif;font-weight:900;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.ui-pr-rubric{font-size:11px;font-weight:700;color:var(--or);text-transform:uppercase;letter-spacing:.08em}
+.ui-pr-h{font-family:'Montserrat',sans-serif;font-weight:900;font-size:17px;line-height:1.15;margin-bottom:10px}
+.ui-pr-quote{
+  margin:0;padding:10px 12px;border-left:3px solid var(--or);background:var(--bg);
+  border-radius:0 10px 10px 0;font-size:12.5px;line-height:1.42;font-style:italic;color:var(--ink);
+}
+.ui-pr-author{margin-top:10px;display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--muted);font-weight:600}
+.ui-pr-note{left:4px;top:28px}
+.ui-pr-note strong{display:block;font-size:13px;font-weight:800;color:var(--ink)}
+.ui-pr-note span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+
+/* ---- Scene 7 UI: Пятничный отчёт (финал) ---- */
+.ui-report{
+  right:0;bottom:18px;width:min(415px, 52%);
+  padding:16px 18px;
+}
+.ui-rep-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-bottom:10px;border-bottom:1px solid var(--line-strong);margin-bottom:10px;
+}
+.ui-rep-title{font-family:'Montserrat',sans-serif;font-weight:900;font-size:15px}
+.ui-rep-day{
+  font-family:'Montserrat',sans-serif;font-weight:800;font-size:11px;
+  color:#fff;background:var(--or);padding:4px 9px;border-radius:999px;
+}
+.ui-rep-rows{display:flex;flex-direction:column;gap:7px}
+.ui-rep-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  font-size:12.5px;padding:6px 9px;border-radius:9px;background:var(--bg);
+}
+.ui-rep-row strong{font-weight:800;color:var(--ink)}
+.ui-rep-row span{color:var(--muted);font-weight:600;text-align:right}
+.ui-rep-foot{
+  margin-top:10px;padding-top:9px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--bl);
+}
+
+/* ================= BOTTOM CHAPTER RAIL ================= */
+.stage-rail{
+  position:relative;z-index:12;
+  width:var(--wrap);margin:0 auto;
+  padding:0 24px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.rail-steps{
+  display:flex;align-items:center;gap:6px;flex:1;
+}
+.rail-btn{
+  position:relative;
+  flex:1;
+  padding:10px 8px 8px;
+  text-align:left;
+  border-top:2px solid var(--line-strong);
+  transition:border-color .3s var(--ease), color .3s var(--ease), transform .25s var(--ease);
+}
+.rail-btn::before{
+  content:"";position:absolute;top:-2px;left:0;height:2px;width:0;
+  background:var(--or);transition:width .35s var(--ease);
+}
+.rail-btn.is-passed::before{width:100%;background:var(--bl)}
+.rail-btn.is-current::before{width:100%;background:var(--or)}
+.rail-btn:hover{transform:translateY(-2px)}
+.rail-btn-num{
+  display:block;font-family:'Montserrat',sans-serif;font-weight:800;font-size:10.5px;
+  color:var(--muted);letter-spacing:.08em;margin-bottom:2px;
+}
+.rail-btn.is-current .rail-btn-num{color:var(--or)}
+.rail-btn-name{
+  display:block;font-family:'Montserrat',sans-serif;font-weight:700;font-size:12.5px;
+  color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.rail-btn.is-current .rail-btn-name{color:var(--ink);font-weight:800}
+
+.scroll-cue{
+  display:flex;align-items:center;gap:8px;
+  font-size:12px;font-weight:700;color:var(--muted);
+  white-space:nowrap;padding-left:12px;
+}
+.scroll-cue-wheel{
+  width:18px;height:28px;border-radius:999px;border:1.5px solid var(--line-strong);
+  position:relative;
+}
+.scroll-cue-wheel::after{
+  content:"";position:absolute;left:50%;top:6px;width:3px;height:6px;
+  margin-left:-1.5px;border-radius:999px;background:var(--or);
+  animation:wheelPulse 1.8s var(--ease) infinite;
+}
+@keyframes wheelPulse{
+  0%{transform:translateY(0);opacity:1}
+  70%{transform:translateY(9px);opacity:.2}
+  100%{transform:translateY(0);opacity:1}
+}
+
+/* ================= MOBILE VERTICAL STORY (< 960px) ================= */
+@media (max-width: 959px){
+  .hdr-in{padding-inline:20px}
+  .nav{display:none}
+  .btn-or{padding:9px 14px;font-size:12.5px;white-space:nowrap;gap:6px}
+
+  #story-track{height:auto !important}
+  .story-stage{
+    position:relative;height:auto;overflow:visible;
+    padding-top:calc(var(--hdr) + 18px);
+    padding-bottom:40px;
+  }
+  #bg3d,.stage-veil,.stage-rail,.counter-wrap{display:none}
+  .stage-top{padding:0 20px 18px;display:block}
+  .stage-kicker{flex-wrap:wrap;gap:8px}
+  .stage-kicker-line{width:24px}
+
+  .scenes-viewport{
+    position:static;padding:0 20px;perspective:none;
+    display:flex;flex-direction:column;gap:44px;
+  }
+  .scene{
+    position:static !important;
+    inset:auto !important;
+    opacity:1 !important;
+    transform:none !important;
+    filter:none !important;
+    pointer-events:auto !important;
+    display:flex;flex-direction:column;gap:20px;
+    padding-top:26px;
+    border-top:1px solid var(--line-strong);
+  }
+  .scene:first-child{padding-top:0;border-top:0}
+  .scene-copy,.scene-visual,.art3d-wrap,.ui-float,.ui-float-secondary{
+    transform:none !important;opacity:1 !important;filter:none !important;
+  }
+  .scene-copy{gap:14px}
+  .scene-title{font-size:32px}
+  .scene-lead{font-size:15.5px}
+  .outcome{padding:11px 0;grid-template-columns:28px 1fr;gap:10px}
+  .outcome-body strong{font-size:15px}
+  .outcome-body span{font-size:14px}
+
+  .scene-visual{
+    height:auto;display:flex;flex-direction:column;gap:14px;align-items:stretch;
+  }
+  .art3d-wrap{width:100%;height:260px}
+  .art3d-img{-webkit-mask-image:radial-gradient(ellipse 86% 84% at 50% 50%, #000 72%, transparent 100%);mask-image:radial-gradient(ellipse 86% 84% at 50% 50%, #000 72%, transparent 100%)}
+  .ui-float,.ui-float-secondary{
+    position:static !important;width:100% !important;max-width:none !important;
+    box-shadow:0 14px 32px -12px rgba(18,17,16,.14);
+  }
+  .ui-float-secondary{display:none}
+  .scan-beam{display:none}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .scroll-cue-wheel::after{animation:none}
+  *{transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="#story-track" aria-label="KLIQ (Клик)">
+      <svg width="82" height="24" viewBox="0 0 82 24" fill="none" aria-hidden="true">
+        <path d="M2 3H6.6V10.6L13.3 3H18.9L11.7 11.1L19.4 21H13.7L8.3 13.7L6.6 15.6V21H2V3Z" fill="#121110"/>
+        <path d="M22.2 3H26.8V16.8H35.2V21H22.2V3Z" fill="#121110"/>
+        <path d="M38.2 3H42.8V21H38.2V3Z" fill="#121110"/>
+        <path d="M56.2 2.4C61.8 2.4 65.8 6.4 65.8 11.9C65.8 14.3 64.9 16.4 63.5 18L60.2 14.9C60.8 14 61.1 13 61.1 11.9C61.1 8.8 59 6.7 56.2 6.7C53.3 6.7 51.2 8.8 51.2 11.9C51.2 15 53.3 17.1 56.2 17.1C56.8 17.1 57.4 17 57.9 16.8L59.4 20.8C58.4 21.2 57.3 21.4 56.2 21.4C50.5 21.4 46.5 17.4 46.5 11.9C46.5 6.4 50.5 2.4 56.2 2.4Z" fill="#121110"/>
+        <path d="M58.4 13.2L70.2 17.2L64.8 19.3L62.7 23.6L58.4 13.2Z" fill="#FF4D00"/>
+      </svg>
+      <span class="brand-ru">Клик</span>
+    </a>
+    <nav class="nav" aria-label="Разделы страницы">
+      <a href="#story-track">Выгоды</a>
+      <a href="#paket">Собрать отдел</a>
+      <a href="#sravnenie">Сравнение</a>
+      <a href="#pricing">Цены</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <a class="btn-or" href="#contact">Обсудить проект <span class="btn-arr" aria-hidden="true">→</span></a>
+  </div>
+</header>
+
+<section id="story-track" aria-label="Что вы получаете: шесть каналов и пятничный отчёт">
+  <div class="story-stage">
+    <canvas id="bg3d" aria-hidden="true"></canvas>
+    <div class="stage-veil" aria-hidden="true"></div>
+
+    <div class="stage-top">
+      <div class="stage-kicker">
+        <span class="stage-kicker-label">Что вы получаете</span>
+        <span class="stage-kicker-line" aria-hidden="true"></span>
+        <span class="stage-kicker-sub" id="kicker-sub">Один отдел KLIQ ведёт шесть каналов и сводит всё в отчёт</span>
+      </div>
+      <div class="counter-wrap" aria-live="polite">
+        <span class="counter-cur" id="cnt-cur">01</span>
+        <span class="counter-sep" id="cnt-sep">/</span>
+        <span class="counter-tot" id="cnt-tot">06</span>
+      </div>
+    </div>
+
+    <div class="scenes-viewport">
+
+      <!-- ==================== SCENE 01: СОЦСЕТИ ==================== -->
+      <article class="scene is-active" data-idx="0" data-cur="01" data-tot="06" data-sub="Канал 01 · Соцсети в ритме 7/0">
+        <div class="scene-copy">
+          <div class="scene-eyebrow">01 · Соцсети 7/0</div>
+          <h2 class="scene-title">Соцсети <span class="accent">каждый день.</span></h2>
+          <p class="scene-lead">Живые сообщества ВКонтакте и MAX в стиле вашего бренда: без выходных, отпусков и провалов в ленте.</p>
+          <div class="outcomes">
+            <div class="outcome">
+              <span class="outcome-num">01</span>
+              <div class="outcome-body">
+                <strong>Единое оформление и контент-план</strong>
+                <span>Обложки, рубрики, тексты и визуалы собраны в фирменной палитре вашего бизнеса.</span>
+              </div>
+            </div>
+            <div class="outcome">
+              <span class="outcome-num">02</span>
+              <div class="outcome-body">
+                <strong>Посты и ваши готовые ролики в сетке</strong>
+                <span>Пишем посты и публикуем ваши готовые видео с заголовками и описаниями.</span>
+              </div>
+            </div>
+            <div class="outcome">
+              <span class="outcome-num">03</span>
+              <div class="outcome-body">
+                <strong>Модерация и живой контакт</strong>
+                <span>Следим за комментариями и вопросами подписчиков в рабочем ритме.</span>
+              </div>
+            </div>
+          </div>
+          <div class="scene-fact"><span class="scene-fact-bar"></span>Ритм 7/0 без пауз · ВКонтакте и MAX</div>
+        </div>
+
+        <div class="scene-visual">
+          <div class="art3d-wrap">
+            <img class="art3d-img" src="assets/s1-socseti.jpg" alt="3D-композиция канала Соцсети KLIQ">
+            <div class="scan-beam"></div>
+          </div>
+          <div class="ui-float-secondary ui-soc-badge">
+            <span class="mx-ico">M</span>
+            <div class="ui-soc-badge-txt">
+              <strong>Синхронно в MAX</strong>
+              <span>Выход по графику · 7/0</span>
+            </div>
+          </div>
+          <div class="ui-float ui-soc">
+            <div class="ui-soc-head">
+              <div class="ui-soc-brand">
+                <span class="vk-ico">ВК</span>
+                <div>
+                  <div class="ui-soc-name">Фабрика «Клён»</div>
+                  <div class="ui-soc-sub">ВКонтакте · сегодня в 10:00</div>
+                </div>
+              </div>
+              <span class="example-tag">пример</span>
+            </div>
+            <div class="ui-soc-post">
+              <div class="ui-soc-media">
+                <div class="ui-soc-media-cap">Серийный цех: от раскроя массива до отгрузки партии</div>
+              </div>
+              <p class="ui-soc-text">Показали этапы сборки новой линейки столов для кафе и ответили на частые вопросы по срокам поставки.</p>
+              <div class="ui-soc-meta">
+                <div class="ui-soc-likes">
+                  <span class="ui-soc-like">♥ <span class="live-like" data-base="142">142</span></span>
+                  <span>↗ 28</span>
+                </div>
+                <span>Опубликовано по графику</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== SCENE 02: САЙТ ==================== -->
+      <article class="scene" data-idx="1" data-cur="02" data-tot="06" data-sub="Канал 02 · Сайт и посадочные страницы">
+        <div class="scene-copy">
+          <div class="scene-eyebrow">02 · Сайт бизнеса</div>
+          <h2 class="scene-title">Сайт, который <span class="accent">ведёт к заявке.</span></h2>
+          <p class="scene-lead">Делаем и развиваем сайт в едином стиле: понятная структура услуг, быстрый мобильный экран и прямой выход в мессенджер.</p>
+          <div class="outcomes">
+            <div class="outcome">
+              <span class="outcome-num">01</span>
+              <div class="outcome-body">
+                <strong>Чистые страницы услуг под ваш спрос</strong>
+                <span>Без перегруза: выгоды, реальные факты компании, ответы на частые вопросы.</span>
+              </div>
+            </div>
+            <div class="outcome">
+              <span class="outcome-num">02</span>
+              <div class="outcome-body">
+                <strong>Регулярные правки и обновление акций</strong>
+                <span>Меняем блоки, цены и предложения без долгого ожидания и срывов сроков.</span>
+              </div>
+            </div>
+            <div class="outcome">
+              <span class="outcome-num">03</span>
+              <div class="outcome-body">
+                <strong>Быстрая работа на телефоне и компьютере</strong>
+                <span>Свободные поля, крупный читаемый шрифт и связь в Telegram, ВК и MAX.</span>
+              </div>
+            </div>
+          </div>
+          <div class="scene-fact"><span class="scene-fact-bar"></span>Запуск первых задач за 72 часа после брифа</div>
+        </div>
+
+        <div class="scene-visual">
+          <div class="art3d-wrap">
+            <img class="art3d-img" src="assets/s2-site.jpg" alt="3D-композиция канала Сайт KLIQ">
+            <div class="scan-beam"></div>
+          </div>
+          <div class="ui-float-secondary ui-site-metrics">
+            <div class="ui-metric-item"><strong>100%</strong><span>адаптив 390 px</span></div>
+            <div class="ui-metric-item"><strong>0,8 с</strong><span>первый экран</span></div>
+          </div>
+          <div class="ui-float ui-site">
+            <div class="ui-browser-bar">
+              <div class="ui-dots"><i></i><i></i><i></i></div>
+              <span class="ui-url">vega-prom.ru / katalog</span>
+              <span class="example-tag">пример</span>
+            </div>
+            <div class="ui-site-body">
+              <div class="ui-site-top">
+                <span class="ui-site-logo">ВЕГА · ПРОМ</span>
+                <span style="font-size:11px;font-weight:700;color:var(--muted)">Производство с 2016 года</span>
+              </div>
+              <div class="ui-site-h">Линии фасовки <span>под задачу цеха</span></div>
+              <p class="ui-site-p">Подбираем комплектацию, считаем смету и сроки поставки в день обращения. Работаем по всей России.</p>
+              <div class="ui-site-cta-row">
+                <span class="ui-site-btn">Получить расчёт</span>
+                <span class="ui-site-ch tg">Telegram</span>
+                <span class="ui-site-ch vk">ВК</span>
+                <span class="ui-site-ch mx">MAX</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== SCENE 03: ЯНДЕКС ПОИСК И КАРТЫ ==================== -->
+      <article class="scene" data-idx="2" data-cur="03" data-tot="06" data-sub="Канал 03 · Яндекс Поиск и Яндекс Карты">
+        <div class="scene-copy">
+          <div class="scene-eyebrow">03 · Яндекс Поиск и Карты</div>
+          <h2 class="scene-title">На виду в <span class="accent">Поиске и Картах.</span></h2>
+          <p class="scene-lead">Когда клиент ищет услугу рядом, он видит ухоженную карточку компании с живыми фото, прайсом и ответами на отзывы.</p>
+          <div class="outcomes">
+            <div class="outcome">
+              <span class="outcome-num">01</span>
+              <div class="outcome-body">
+                <strong>Полное заполнение карточки и витрины</strong>
+                <span>Услуги, цены, фото пространства, новости компании и актуальный график работы.</span>
+              </div>
+            </div>
+            <div class="outcome">
+              <span class="outcome-num">02</span>
+              <div class="outcome-body">
+                <strong>Вежливые ответы на каждый отзыв</strong>
+                <span>Отвечаем на благодарности и сложные ситуации в тоне вашего бренда.</span>
+              </div>
+            </div>
+            <div class="outcome">
+              <span class="outcome-num">03</span>
+              <div class="outcome-body">
+                <strong>Порядок в поисковой выдаче Яндекса</strong>
+                <span>Структурируем страницы и тексты так, чтобы компания понятно отвечала на запросы.</span>
+              </div>
+            </div>
+          </div>
+          <div class="scene-fact"><span class="scene-fact-bar"></span>Регулярное обновление карточек каждую неделю</div>
+        </div>
+
+        <div class="scene-visual">
+          <div class="art3d-wrap">
+            <img class="art3d-img" src="assets/s3-maps.jpg" alt="3D-композиция канала Яндекс Карты и Поиск KLIQ">
+            <div class="scan-beam"></div>
+          </div>
+          <div class="ui-float-secondary ui-maps-serp">
+            <div class="ui-maps-serp-k">Яндекс Поиск · карточка</div>
+            <div class="ui-maps-serp-t">Клиника «Аврора» · запись и цены</div>
+            <div class="ui-maps-serp-s">Услуги, маршруты и свежие отзывы в одном окне</div>
+          </div>
+          <div class="ui-float ui-maps">
+            <div class="ui-maps-head">
+              <span class="ya-badge"><span class="ya-pin">Я</span> Яндекс Карты</span>
+              <span class="example-tag">пример</span>
+            </div>
+            <div class="ui-maps-title">Клиника «Аврора»</div>
+            <div class="ui-maps-rating">
+              <span class="ui-stars">★★★★★</span>
+              <span>4,9</span>
+              <span style="color:var(--muted);font-weight:500">· 148 отзывов · Открыто</span>
+            </div>
+            <div class="ui-maps-rev">
+              <div class="ui-maps-rev-auth">
+                <span>Елена К.</span>
+                <span style="color:#FF9500">★★★★★</span>
+              </div>
+              Удобная парковка, приняли точно по времени, врач всё подробно объяснил без спешки.
+              <div class="ui-maps-reply">
+                <strong>Ответ клиники «Аврора»</strong>
+                Елена, спасибо за тёплые слова! Передали благодарность доктору. Будем рады видеть вас снова.
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== SCENE 04: АВИТО ==================== -->
+      <article class="scene" data-idx="3" data-cur="04" data-tot="06" data-sub="Канал 04 · Магазин и объявления на Авито">
+        <div class="scene-copy">
+          <div class="scene-eyebrow">04 · Авито для бизнеса</div>
+          <h2 class="scene-title">Авито как <span class="accent">витрина бренда.</span></h2>
+          <p class="scene-lead">Превращаем профиль на Авито в аккуратный магазин компании с понятными предложениями, единым стилем и быстрой реакцией.</p>
+          <div class="outcomes">
+            <div class="outcome">
+              <span class="outcome-num">01</span>
+              <div class="outcome-body">
+                <strong>Оформленный профиль и серия объявлений</strong>
+                <span>Сильные заголовки, чёткие фото, структурированное описание без воды.</span>
+              </div>
+            </div>
+            <div class="outcome">
+              <span class="outcome-num">02</span>
+              <div class="outcome-body">
+                <strong>Синхронизация с сайтом и соцсетями</strong>
+                <span>Единые цены, акции и подача, чтобы клиент сразу узнавал вашу компанию.</span>
+              </div>
+            </div>
+            <div class="outcome">
+              <span class="outcome-num">03</span>
+              <div class="outcome-body">
+                <strong>Контроль показов и сценариев диалога</strong>
+                <span>Регулярно обновляем витрину и собираем факты по просмотрам и обращениям.</span>
+              </div>
+            </div>
+          </div>
+          <div class="scene-fact"><span class="scene-fact-bar"></span>Единая подача по всей линейке товаров и услуг</div>
+        </div>
+
+        <div class="scene-visual">
+          <div class="art3d-wrap">
+            <img class="art3d-img" src="assets/s4-avito.jpg" alt="3D-композиция канала Авито KLIQ">
+            <div class="scan-beam"></div>
+          </div>
+          <div class="ui-float-secondary ui-avito-pill">
+            <strong>Витрина обновлена</strong>
+            <span>24 активных объявления в одном стиле</span>
+          </div>
+          <div class="ui-float ui-avito">
+            <div class="ui-avito-shop">
+              <div style="display:flex;align-items:center;font-weight:800;font-size:13.5px">
+                <span class="avito-dots">
+                  <i style="background:#00AAFF"></i><i style="background:#965EEB"></i><i style="background:#04E061"></i><i style="background:#FF4053"></i>
+                </span>
+                Кухни «Север»
+              </div>
+              <span class="example-tag">пример</span>
+            </div>
+            <div class="ui-avito-card">
+              <div class="ui-avito-thumb">МАССИВ<br>ДУБА</div>
+              <div>
+                <div class="ui-avito-name">Кухонный гарнитур от фабрики по размерам</div>
+                <div class="ui-avito-price">от 185 000 ₽</div>
+                <div class="ui-avito-desc">Собственное производство, договор, точный замер и доставка по региону.</div>
+              </div>
+            </div>
+            <div class="ui-avito-chat">
+              <span><strong>Статус профиля:</strong> Документы проверены</span>
+              <span class="ui-avito-verify">Магазин</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== SCENE 05: ДЗЕН ==================== -->
+      <article class="scene" data-idx="4" data-cur="05" data-tot="06" data-sub="Канал 05 · Экспертные статьи в Дзене">
+        <div class="scene-copy">
+          <div class="scene-eyebrow">05 · Дзен и экспертный контент</div>
+          <h2 class="scene-title">Статьи, которые <span class="accent">дочитывают.</span></h2>
+          <p class="scene-lead">Показываем глубину вашего продукта через полезные разборы, кейсы и ответы на вопросы покупателей перед заказом.</p>
+          <div class="outcomes">
+            <div class="outcome">
+              <span class="outcome-num">01</span>
+              <div class="outcome-body">
+                <strong>Темы из реального опыта вашего бизнеса</strong>
+                <span>Пишем простым русским языком, опираясь на ваши факты, кейсы и детали производства.</span>
+              </div>
+            </div>
+            <div class="outcome">
+              <span class="outcome-num">02</span>
+              <div class="outcome-body">
+                <strong>Сильные обложки и ясная структура</strong>
+                <span>Статью легко прочитать с телефона, а внутри стоят аккуратные переходы на сайт.</span>
+              </div>
+            </div>
+            <div class="outcome">
+              <span class="outcome-num">03</span>
+              <div class="outcome-body">
+                <strong>Доверие до первого звонка или сообщения</strong>
+                <span>Читатель заранее понимает ваш подход и приходит уже с предметным запросом.</span>
+              </div>
+            </div>
+          </div>
+          <div class="scene-fact"><span class="scene-fact-bar"></span>Экспертные материалы работают на бренд месяцами</div>
+        </div>
+
+        <div class="scene-visual">
+          <div class="art3d-wrap">
+            <img class="art3d-img" src="assets/s5-dzen.jpg" alt="3D-композиция канала Дзен KLIQ">
+            <div class="scan-beam"></div>
+          </div>
+          <div class="ui-float-secondary ui-dzen-link">
+            <strong>Переход из статьи</strong>
+            <span>Прямая ссылка на каталог и мессенджер</span>
+          </div>
+          <div class="ui-float ui-dzen">
+            <div class="ui-dzen-top">
+              <span class="dzen-mark">✦ Дзен · Блог компании</span>
+              <span class="example-tag">пример</span>
+            </div>
+            <div class="ui-dzen-title">Как выбрать фасовочную линию для цеха и не переплатить за лишние узлы</div>
+            <p class="ui-dzen-excerpt">Разбираем три типовые ошибки при подборе оборудования, реальные сроки пусконаладки и на что смотреть в паспорте станка.</p>
+            <div class="ui-dzen-prog-wrap">
+              <div class="ui-dzen-prog-top">
+                <span>Время чтения · 4 минуты</span>
+                <span style="color:var(--or)">Статья в ленте</span>
+              </div>
+              <div class="ui-dzen-bar"><i></i></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== SCENE 06: PR И СМИ ==================== -->
+      <article class="scene" data-idx="5" data-cur="06" data-tot="06" data-sub="Канал 06 · PR и публикации в деловых СМИ">
+        <div class="scene-copy">
+          <div class="scene-eyebrow">06 · PR и публикации в СМИ</div>
+          <h2 class="scene-title">Голос владельца <span class="accent">в деловых СМИ.</span></h2>
+          <p class="scene-lead">Находим профильные запросы журналистов, готовим экспертные комментарии от вашего имени и согласуем каждое слово до отправки.</p>
+          <div class="outcomes">
+            <div class="outcome">
+              <span class="outcome-num">01</span>
+              <div class="outcome-body">
+                <strong>Комментарии и колонки в профильной прессе</strong>
+                <span>Выступаете как эксперт рынка в деловых и отраслевых изданиях России.</span>
+              </div>
+            </div>
+            <div class="outcome">
+              <span class="outcome-num">02</span>
+              <div class="outcome-body">
+                <strong>Полное согласование текста с владельцем</strong>
+                <span>Ни одна цитата не уходит в редакцию без вашего финального подтверждения.</span>
+              </div>
+            </div>
+            <div class="outcome">
+              <span class="outcome-num">03</span>
+              <div class="outcome-body">
+                <strong>Вес бренда в поиске и переговорах</strong>
+                <span>Вышедшие публикации усиливают сайт, соцсети и коммерческие предложения.</span>
+              </div>
+            </div>
+          </div>
+          <div class="scene-fact"><span class="scene-fact-bar"></span>Личные созвоны с основателем KLIQ по мере необходимости</div>
+        </div>
+
+        <div class="scene-visual">
+          <div class="art3d-wrap">
+            <img class="art3d-img" src="assets/s6-pr.jpg" alt="3D-композиция канала PR и СМИ KLIQ">
+            <div class="scan-beam"></div>
+          </div>
+          <div class="ui-float-secondary ui-pr-note">
+            <strong>Согласовано с владельцем</strong>
+            <span>Готовый комментарий отправлен в редакцию</span>
+          </div>
+          <div class="ui-float ui-pr">
+            <div class="ui-pr-pub">
+              <span class="ui-pr-pub-name">Деловой квартал</span>
+              <span class="ui-pr-rubric">Мнение рынка</span>
+            </div>
+            <div class="ui-pr-h">Почему российские фабрики переходят на прямые продажи через цифровые каналы</div>
+            <blockquote class="ui-pr-quote">«Клиенту сегодня важно видеть живое производство, прозрачные сроки и понятный ответ в одном окне, а не десяток разрозненных страниц».</blockquote>
+            <div class="ui-pr-author">
+              <span>Комментарий руководителя компании</span>
+              <span class="example-tag">пример</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== SCENE 07: ФИНАЛ · ПЯТНИЧНЫЙ ОТЧЁТ ==================== -->
+      <article class="scene" data-idx="6" data-cur="ИТОГ" data-tot="ПТ" data-sub="Финал · Все шесть каналов сходятся в Пятничном отчёте">
+        <div class="scene-copy">
+          <div class="scene-eyebrow">Финал · Единая точка контроля</div>
+          <h2 class="scene-title">Пятничный отчёт: <span class="accent">всё в одних руках.</span></h2>
+          <p class="scene-lead">Вместо пяти разных чатов и тишины вы каждую пятницу получаете ясную сводку по фактам: что сделано по всем шести каналам и что идёт в работу дальше.</p>
+          <div class="outcomes">
+            <div class="outcome">
+              <span class="outcome-num">01</span>
+              <div class="outcome-body">
+                <strong>Факты по каждому каналу на одном экране</strong>
+                <span>Ссылки на вышедшие посты, статьи, ответы на отзывы, правки сайта и запросы в СМИ.</span>
+              </div>
+            </div>
+            <div class="outcome">
+              <span class="outcome-num">02</span>
+              <div class="outcome-body">
+                <strong>Понятный план на следующую неделю</strong>
+                <span>Вы видите приоритеты вперёд и вносите корректировки за пару минут.</span>
+              </div>
+            </div>
+            <div class="outcome">
+              <span class="outcome-num">03</span>
+              <div class="outcome-body">
+                <strong>Одна команда с опытом с 2023 года</strong>
+                <span>Стартуем за 72 часа после короткого брифа, держим ритм 7/0 без провалов.</span>
+              </div>
+            </div>
+          </div>
+          <div class="scene-fact"><span class="scene-fact-bar"></span>Опыт команды с 2023 года · Отчёт каждую пятницу</div>
+        </div>
+
+        <div class="scene-visual">
+          <div class="art3d-wrap">
+            <img class="art3d-img" src="assets/s7-report.jpg" alt="3D-синтез шести каналов в Пятничный отчёт KLIQ">
+            <div class="scan-beam"></div>
+          </div>
+          <div class="ui-float ui-report">
+            <div class="ui-rep-head">
+              <div>
+                <div class="ui-rep-title">Пятничный отчёт KLIQ</div>
+                <span class="example-tag" style="margin-top:4px">пример сводки за неделю</span>
+              </div>
+              <span class="ui-rep-day">Пятница · 17:00</span>
+            </div>
+            <div class="ui-rep-rows">
+              <div class="ui-rep-row"><strong>01 · Соцсети</strong><span>7 постов ВК и MAX · 2 ваших ролика</span></div>
+              <div class="ui-rep-row"><strong>02 · Сайт</strong><span>Обновлена страница каталога и акции</span></div>
+              <div class="ui-rep-row"><strong>03 · Поиск и Карты</strong><span>Новые фото + ответы на 6 отзывов</span></div>
+              <div class="ui-rep-row"><strong>04 · Авито</strong><span>Обновлена витрина из 24 объявлений</span></div>
+              <div class="ui-rep-row"><strong>05 · Дзен</strong><span>Вышла экспертная статья + ссылка на сайт</span></div>
+              <div class="ui-rep-row"><strong>06 · PR и СМИ</strong><span>Комментарий владельца в редакции</span></div>
+            </div>
+            <div class="ui-rep-foot">
+              <span>Статус: все 6 каналов в ритме</span>
+              <span>План на неделю готов →</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="stage-rail">
+      <div class="rail-steps" role="tablist" aria-label="Каналы маркетинга">
+        <button class="rail-btn is-current" data-jump="0" type="button"><span class="rail-btn-num">01</span><span class="rail-btn-name">Соцсети</span></button>
+        <button class="rail-btn" data-jump="1" type="button"><span class="rail-btn-num">02</span><span class="rail-btn-name">Сайт</span></button>
+        <button class="rail-btn" data-jump="2" type="button"><span class="rail-btn-num">03</span><span class="rail-btn-name">Поиск и Карты</span></button>
+        <button class="rail-btn" data-jump="3" type="button"><span class="rail-btn-num">04</span><span class="rail-btn-name">Авито</span></button>
+        <button class="rail-btn" data-jump="4" type="button"><span class="rail-btn-num">05</span><span class="rail-btn-name">Дзен</span></button>
+        <button class="rail-btn" data-jump="5" type="button"><span class="rail-btn-num">06</span><span class="rail-btn-name">PR и СМИ</span></button>
+        <button class="rail-btn" data-jump="6" type="button"><span class="rail-btn-num">ПТ</span><span class="rail-btn-name">Отчёт</span></button>
+      </div>
+      <div class="scroll-cue" aria-hidden="true">
+        <span class="scroll-cue-wheel"></span>
+        <span>Листайте вниз</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(() => {
+  const track = document.getElementById('story-track');
+  const scenes = Array.from(document.querySelectorAll('.scene'));
+  const railBtns = Array.from(document.querySelectorAll('.rail-btn'));
+  const cntCur = document.getElementById('cnt-cur');
+  const cntSep = document.getElementById('cnt-sep');
+  const cntTot = document.getElementById('cnt-tot');
+  const kickerSub = document.getElementById('kicker-sub');
+  const canvas = document.getElementById('bg3d');
+  const ctx = canvas.getContext('2d');
+
+  const MAX_IDX = scenes.length - 1; // 6
+  let targetProgress = 0;
+  let currentProgress = 0;
+  let manualOverride = null;
+  let time = 0;
+
+  // Color accents per scene for subtle architectural light beams (brand palette only: #FF4D00 & #0047FF)
+  const sceneLights = [
+    { ox: 0.72, oy: 0.44, bx: 0.56, by: 0.68, yaw: -0.18 },
+    { ox: 0.66, oy: 0.36, bx: 0.78, by: 0.62, yaw: -0.06 },
+    { ox: 0.68, oy: 0.52, bx: 0.54, by: 0.40, yaw:  0.08 },
+    { ox: 0.75, oy: 0.42, bx: 0.60, by: 0.66, yaw:  0.16 },
+    { ox: 0.62, oy: 0.48, bx: 0.76, by: 0.38, yaw: -0.12 },
+    { ox: 0.74, oy: 0.50, bx: 0.58, by: 0.36, yaw:  0.10 },
+    { ox: 0.68, oy: 0.46, bx: 0.68, by: 0.54, yaw:  0.00 }
+  ];
+
+  // Lightweight 3D architectural grid + particles (Igloo coordinate space + Active Theory light)
+  const particles = Array.from({ length: 46 }, (_, i) => ({
+    x: ((i * 73) % 100) / 100 * 2 - 1,
+    y: ((i * 41) % 100) / 100 * 2 - 1,
+    z: ((i * 29) % 100) / 100 * 1.4 + 0.3,
+    r: (i % 3) * 0.9 + 1.1,
+    isOr: i % 3 !== 0
+  }));
+
+  function resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function smoothstep(t) { return t * t * (3 - 2 * t); }
+
+  function renderBg3D(p) {
+    if (window.innerWidth < 960) return;
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    ctx.clearRect(0, 0, w, h);
+
+    const i0 = Math.floor(clamp(p, 0, MAX_IDX));
+    const i1 = Math.min(MAX_IDX, i0 + 1);
+    const frac = clamp(p - i0, 0, 1);
+    const sFrac = smoothstep(frac);
+
+    const L0 = sceneLights[i0];
+    const L1 = sceneLights[i1];
+    const ox = lerp(L0.ox, L1.ox, sFrac) * w;
+    const oy = lerp(L0.oy, L1.oy, sFrac) * h;
+    const bx = lerp(L0.bx, L1.bx, sFrac) * w;
+    const by = lerp(L0.by, L1.by, sFrac) * h;
+    const yaw = lerp(L0.yaw, L1.yaw, sFrac) + Math.sin(time * 0.45) * 0.02;
+
+    // Transition intensity peaks mid-transition (0.5)
+    const transPeak = Math.sin(frac * Math.PI);
+
+    // 1. Soft architectural brand light blooms on #FAF6F0
+    const gOr = ctx.createRadialGradient(ox, oy, 10, ox, oy, w * (0.34 + transPeak * 0.07));
+    gOr.addColorStop(0, 'rgba(255, 77, 0, ' + (0.11 + transPeak * 0.07).toFixed(3) + ')');
+    gOr.addColorStop(0.55, 'rgba(255, 77, 0, ' + (0.03 + transPeak * 0.03).toFixed(3) + ')');
+    gOr.addColorStop(1, 'rgba(250, 246, 240, 0)');
+    ctx.fillStyle = gOr;
+    ctx.fillRect(0, 0, w, h);
+
+    const gBl = ctx.createRadialGradient(bx, by, 10, bx, by, w * (0.30 + transPeak * 0.06));
+    gBl.addColorStop(0, 'rgba(0, 71, 255, ' + (0.085 + transPeak * 0.055).toFixed(3) + ')');
+    gBl.addColorStop(0.55, 'rgba(0, 71, 255, ' + (0.022 + transPeak * 0.02).toFixed(3) + ')');
+    gBl.addColorStop(1, 'rgba(250, 246, 240, 0)');
+    ctx.fillStyle = gBl;
+    ctx.fillRect(0, 0, w, h);
+
+    // 2. 3D perspective coordinate floor & horizon lines (Igloo architectural grid)
+    ctx.save();
+    ctx.strokeStyle = 'rgba(18, 17, 16, ' + (0.048 + transPeak * 0.035).toFixed(3) + ')';
+    ctx.lineWidth = 1;
+
+    const cx = w * 0.64 + yaw * 240;
+    const horizonY = h * 0.48;
+    const fov = 560;
+
+    // Perspective radial rays
+    for (let x = -8; x <= 8; x++) {
+      const worldX = x * 140;
+      const sx1 = cx + (worldX * fov) / (fov + 1200);
+      const sy1 = horizonY + (210 * fov) / (fov + 1200);
+      const sx2 = cx + (worldX * fov) / (fov + 60);
+      const sy2 = horizonY + (210 * fov) / (fov + 60);
+      ctx.beginPath();
+      ctx.moveTo(sx1, sy1);
+      ctx.lineTo(sx2, sy2);
+      ctx.stroke();
+    }
+
+    // Horizontal depth planes moving with scroll progress
+    const zOffset = (p * 180) % 120;
+    for (let d = 0; d < 10; d++) {
+      const z = 80 + d * 120 - zOffset;
+      if (z <= 20) continue;
+      const py = horizonY + (210 * fov) / (fov + z);
+      const halfW = (1200 * fov) / (fov + z);
+      ctx.beginPath();
+      ctx.moveTo(cx - halfW, py);
+      ctx.lineTo(cx + halfW, py);
+      ctx.stroke();
+    }
+
+    // Subtle geometric orbital ring behind the 3D centerpiece
+    ctx.strokeStyle = 'rgba(255, 77, 0, ' + (0.12 + transPeak * 0.14).toFixed(3) + ')';
+    ctx.lineWidth = 1.25;
+    ctx.beginPath();
+    ctx.ellipse(w * 0.67, h * 0.50, w * 0.21, h * 0.26, yaw * 0.8, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(0, 71, 255, ' + (0.09 + transPeak * 0.10).toFixed(3) + ')';
+    ctx.beginPath();
+    ctx.ellipse(w * 0.67, h * 0.50, w * 0.24, h * 0.21, -yaw * 1.1 + 0.4, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // 3. Depth particles drifting with camera transition
+    for (const pt of particles) {
+      const angle = yaw * 1.8 + time * 0.08;
+      const rx = pt.x * Math.cos(angle) - (pt.z - 1) * Math.sin(angle);
+      const rz = pt.x * Math.sin(angle) + (pt.z - 1) * Math.cos(angle) + 1.4;
+      const scale = 320 / Math.max(0.35, rz);
+      const px = w * 0.64 + rx * scale;
+      const py = h * 0.50 + pt.y * scale * 0.62 - transPeak * 18 * (pt.isOr ? 1 : -1);
+      if (px < 0 || px > w || py < 0 || py > h) continue;
+      ctx.fillStyle = pt.isOr
+        ? 'rgba(255, 77, 0, ' + (0.22 + transPeak * 0.25).toFixed(3) + ')'
+        : 'rgba(0, 71, 255, ' + (0.18 + transPeak * 0.22).toFixed(3) + ')';
+      ctx.beginPath();
+      ctx.arc(px, py, pt.r * (0.7 + transPeak * 0.45), 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function applyScenes(p) {
+    if (window.innerWidth < 960) return;
+
+    const activeIdx = Math.round(clamp(p, 0, MAX_IDX));
+    const activeScene = scenes[activeIdx];
+
+    // Update top counter & kicker
+    cntCur.textContent = activeScene.dataset.cur;
+    cntTot.textContent = activeScene.dataset.tot;
+    cntCur.classList.toggle('is-final', activeIdx === MAX_IDX);
+    cntSep.textContent = activeIdx === MAX_IDX ? '·' : '/';
+    kickerSub.textContent = activeScene.dataset.sub;
+
+    // Update bottom chapter rail
+    railBtns.forEach((btn, idx) => {
+      btn.classList.toggle('is-current', idx === activeIdx);
+      btn.classList.toggle('is-passed', idx < activeIdx);
+    });
+
+    // Morph each scene smoothly based on signed distance d = idx - p
+    scenes.forEach((sc, idx) => {
+      const d = idx - p; // 0 = centered, >0 = incoming, <0 = outgoing
+      const absD = Math.abs(d);
+
+      if (absD >= 1.15) {
+        sc.style.opacity = '0';
+        sc.style.visibility = 'hidden';
+        sc.classList.remove('is-active');
+        return;
+      }
+
+      sc.style.visibility = 'visible';
+      sc.classList.toggle('is-active', absD < 0.45);
+
+      // Keep container visible during wide 3D morph, control copy & visual opacity separately
+      const visualOpacity = clamp(1 - Math.pow(absD / 0.90, 1.4), 0, 1);
+      sc.style.opacity = '1';
+
+      const copy = sc.querySelector('.scene-copy');
+      const visual = sc.querySelector('.scene-visual');
+      const art = sc.querySelector('.art3d-wrap');
+      const uiMain = sc.querySelector('.ui-float');
+      const uiSec = sc.querySelector('.ui-float-secondary');
+      const beam = sc.querySelector('.scan-beam');
+
+      // Left copy switches cleanly around mid-transition (never double-exposes overlapping text)
+      const copyOpacity = clamp(1 - Math.pow(absD / 0.44, 1.8), 0, 1);
+      const copyY = d * 54;
+      copy.style.opacity = copyOpacity.toFixed(4);
+      copy.style.transform = 'translate3d(0, ' + copyY.toFixed(1) + 'px, 0)';
+
+      // Right 3D stage has rich cinematic overlap + scan-beam morph
+      visual.style.opacity = visualOpacity.toFixed(4);
+
+      // 3D centerpiece rotates, scales, and drifts in 3D space (Igloo morph feeling)
+      const rotY = d * 34;
+      const rotX = d * -8;
+      const scale3d = 1 - absD * 0.22;
+      const tx = d * 120;
+      const ty = d * 24 + Math.sin(time * 1.1 + idx) * 4;
+      const blurPx = absD > 0.12 ? (absD - 0.12) * 5.5 : 0;
+
+      art.style.transform = 'translate3d(' + tx.toFixed(1) + 'px, ' + ty.toFixed(1) + 'px, ' + (-absD * 140).toFixed(1) + 'px) rotateY(' + rotY.toFixed(2) + 'deg) rotateX(' + rotX.toFixed(2) + 'deg) scale(' + scale3d.toFixed(3) + ')';
+      art.style.filter = blurPx > 0.1 ? 'blur(' + blurPx.toFixed(2) + 'px)' : 'none';
+
+      // Scan beam sweeps across the 3D object during transition (absD in 0.15..0.85)
+      if (beam) {
+        const beamVis = absD > 0.08 && absD < 0.88 ? Math.sin(((absD - 0.08) / 0.80) * Math.PI) : 0;
+        beam.style.opacity = (beamVis * 0.92).toFixed(3);
+        const beamTop = d > 0 ? lerp(88, 12, clamp(1 - absD, 0, 1)) : lerp(12, 88, clamp(absD, 0, 1));
+        beam.style.top = beamTop.toFixed(1) + '%';
+      }
+
+      // Detailed UI floats on a closer Z plane with counter-parallax during transition
+      if (uiMain) {
+        const ux = d * 170;
+        const uy = d * 36;
+        const uScale = 1 - absD * 0.14;
+        uiMain.style.opacity = clamp(1 - Math.pow(absD / 0.62, 1.6), 0, 1).toFixed(4);
+        uiMain.style.transform = 'translate3d(' + ux.toFixed(1) + 'px, ' + uy.toFixed(1) + 'px, 40px) rotateY(' + (d * 16).toFixed(2) + 'deg) scale(' + uScale.toFixed(3) + ')';
+      }
+      if (uiSec) {
+        const sx = d * -90;
+        const sy = d * 42;
+        uiSec.style.transform = 'translate3d(' + sx.toFixed(1) + 'px, ' + sy.toFixed(1) + 'px, 60px) scale(' + (1 - absD * 0.18).toFixed(3) + ')';
+      }
+    });
+  }
+
+  function readScrollProgress() {
+    const rect = track.getBoundingClientRect();
+    const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
+    const scrolled = clamp(-rect.top, 0, scrollable);
+    return (scrolled / scrollable) * MAX_IDX;
+  }
+
+  // Click chapter rail to jump smoothly to any scene
+  railBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.jump);
+      manualOverride = null;
+      const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
+      const top = track.offsetTop + (idx / MAX_IDX) * scrollable;
+      window.scrollTo({ top, behavior: 'smooth' });
+    });
+  });
+
+  // Subtle live tick on VK like counter
+  const likeEl = document.querySelector('.live-like');
+  if (likeEl) {
+    let base = Number(likeEl.dataset.base || 142);
+    setInterval(() => {
+      base = base >= 149 ? 142 : base + 1;
+      likeEl.textContent = String(base);
+    }, 2600);
+  }
+
+  // Deterministic API for screenshot inspection of every scene & transition frame
+  window.setStoryProgress = function(val) {
+    manualOverride = clamp(Number(val), 0, MAX_IDX);
+    currentProgress = manualOverride;
+    targetProgress = manualOverride;
+    renderBg3D(currentProgress);
+    applyScenes(currentProgress);
+  };
+
+  function tick() {
+    time += 0.016;
+    if (manualOverride === null) {
+      targetProgress = readScrollProgress();
+      currentProgress += (targetProgress - currentProgress) * 0.14;
+      if (Math.abs(targetProgress - currentProgress) < 0.0005) currentProgress = targetProgress;
+    }
+    renderBg3D(currentProgress);
+    applyScenes(currentProgress);
+    requestAnimationFrame(tick);
+  }
+
+  // Initial synchronous render
+  renderBg3D(0);
+  applyScenes(0);
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

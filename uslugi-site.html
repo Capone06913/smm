@@ -30,27 +30,6 @@
       overflow-x: hidden; -webkit-font-smoothing: antialiased;
     }
 
-    /* HEADER */
-    .hdr {
-      position: fixed; top: 0; left: 0; right: 0; height: 74px; z-index: 60;
-      background: rgba(250, 246, 240, 0.94); backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--line); display: flex; align-items: center;
-    }
-    .hdr-in {
-      width: min(96vw, 1760px); margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .hdr-logo img { height: 28px; display: block; }
-    .hdr-nav { display: flex; gap: 34px; font-size: 15px; font-weight: 500; }
-    .hdr-nav a { text-decoration: none; color: inherit; }
-    .hdr-actions { display: flex; gap: 20px; align-items: center; }
-    .hdr-link { font-size: 15px; font-weight: 600; color: var(--ink); text-decoration: none; }
-    .hdr-cta {
-      background: var(--orange); color: #fff; text-decoration: none;
-      font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 14px;
-      padding: 12px 24px; border-radius: 999px;
-    }
-
     .screen {
       width: 100%; height: 960px; position: relative; overflow: hidden; padding-top: 74px;
     }
@@ -199,10 +178,6 @@
       .get-item { padding: 6px 0 8px; }
     }
     @media (max-width: 768px) {
-      .hdr { height: 62px; }
-      .hdr-nav, .hdr-link { display: none; }
-      .hdr-logo img { height: 22px; }
-      .hdr-cta { padding: 9px 15px; font-size: 12px; }
       .screen { height: 844px; padding-top: 62px; }
       .c5-portal-svg { display: none; }
       .c5-portal-mob { display: block; }
@@ -369,10 +344,6 @@
 .kbtn-tg{background:#2AABEE}
 .kbtn-vk{background:#0077FF}
 .kbtn-max{background:#0092FC}
-.hdr-cta{position:relative;overflow:hidden;isolation:isolate;transition:transform .25s ease}
-.hdr-cta::before{content:"";position:absolute;inset:0;z-index:-1;background:#121110;transform:translateX(-101%);transition:transform .35s cubic-bezier(.22,1,.36,1)}
-.hdr-cta:hover::before,.hdr-cta:focus-visible::before{transform:translateX(0)}
-.hdr-cta:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 
 /* Accordion shared */
 .faq-list{width:100%;display:flex;flex-direction:column}
@@ -1826,18 +1797,36 @@ html body section.c5-pain.p2 .c5-pain-cap{
 <script src="assets/githack-video-fix.js"></script>
 </head>
 <body>
-<header class="hdr">
-  <div class="hdr-in">
-    <a class="hdr-logo" href="#"><img src="assets-site/kliq-horizontal.svg" alt="KLIQ КЛИК"></a>
-    <nav class="hdr-nav">
-      <a href="#">Услуги ▾</a>
-      <a href="#">Все услуги и цены</a>
-      <a href="#">Как работаем</a>
-      <a href="#">Команда KLIQ</a>
+<header class="hdr" id="hdr">
+  <div class="hdr-prog" id="hdrProg"></div>
+  <div class="wrap hdr-in">
+    <a class="logo" href="offer-v1-showcase.html"><img class="bb" src="assets/kliq-horizontal.svg" alt="KLIQ КЛИК"></a>
+    <nav class="nav" aria-label="Основная навигация">
+      <div class="dd"><button class="dd-b" type="button" id="ddBtn" aria-controls="services-menu" aria-expanded="false">Услуги</button></div>
+      <a href="uslugi.html">Все услуги и цены</a>
+      <a href="kak-my-rabotaem.html">Как работаем</a>
+      <a href="komanda-kliq.html">Команда KLIQ</a>
     </nav>
-    <div class="hdr-actions">
-      <a class="hdr-link" href="#s9">Бесплатный разбор</a>
-      <a class="hdr-cta" href="#s9">Обсудить сайт</a>
+    <div class="tools">
+      <a class="tl" href="#s9">Бесплатный разбор</a>
+      <a class="btn or" href="#s9">Обсудить сайт</a>
+      <button class="mob-tog" type="button" id="mobTog" aria-controls="services-menu" aria-expanded="false" aria-label="Меню услуг">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mega" id="services-menu">
+    <div class="wrap">
+      <div class="mk-grid">
+        <a class="mk-i" href="uslugi-socseti.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 4 12.5z"/></svg></span><span class="mk-tx"><b>Соцсети под ключ</b><span>Лента с характером</span></span><span class="mk-ar">→</span></a>
+        <a class="mk-i" href="uslugi-yandex-poisk.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span><span class="mk-tx"><b>Яндекс Поиск (SEO)</b><span>Свои в выдаче</span></span><span class="mk-ar">→</span></a>
+        <a class="mk-i" href="uslugi-yandex-karty.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><span class="mk-tx"><b>Яндекс Карты</b><span>Сюда хочется заехать</span></span><span class="mk-ar">→</span></a>
+        <a class="mk-i" href="uslugi-avito.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span><span class="mk-tx"><b>Авито под ключ</b><span>Витрина, а не барахолка</span></span><span class="mk-ar">→</span></a>
+        <a class="mk-i" href="uslugi-pr-newspaper.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5h11a2 2 0 0 1 2 2v12H7a2 2 0 0 1-2-2V5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg></span><span class="mk-tx"><b>PR и голос в СМИ</b><span>Ваше имя в заголовках</span></span><span class="mk-ar">→</span></a>
+        <a class="mk-i" href="uslugi-brandbook-book.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19h16M7 15l5-10 5 10M9 12h6"/></svg></span><span class="mk-tx"><b>Брендбук за 7 дней</b><span>Свой почерк бренда</span></span><span class="mk-ar">→</span></a>
+        <a class="mk-i is-cur" href="uslugi-site.html" aria-current="page"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="15" rx="2.5"/><path d="M3 9h18"/></svg></span><span class="mk-tx"><b>Сайт под ключ</b><span>Не очередной шаблон</span></span><span class="mk-ar">→</span></a>
+        <a class="mk-i" href="uslugi-marketing.html"><span class="mk-ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18l5-5 4 3 7-9"/><path d="M16 7h4v4"/></svg></span><span class="mk-tx"><b>Маркетинг под ключ</b><span>Маркетинг без хаоса</span></span><span class="mk-ar">→</span></a>
+      </div>
     </div>
   </div>
 </header>
@@ -3267,7 +3256,6 @@ addEventListener('resize',build);setTimeout(build,900);
 </script>
 <style id="mobile-side-fields">
 @media (max-width:480px){
- html body header.hdr .hdr-in{width:calc(100% - 40px);max-width:calc(100% - 40px)}
  html body section.c5-hero svg.c5-portal-mob{width:calc(100% - 40px);max-width:calc(100% - 40px)}
  html body section.c5-hero .c5-portal-mob text{font-size:129px}
  html body section.c5-hero .ig1c-l,
@@ -3437,6 +3425,546 @@ addEventListener('resize',build);setTimeout(build,900);
     else start();
   });
 })();
+</script>
+<style id="yk-shared-nav-v65">
+@font-face{font-family:"KLIQ Header Montserrat";src:url("assets/fonts/montserrat.woff2") format("woff2");font-weight:100 900}
+@font-face{font-family:"KLIQ Header Inter";src:url("assets/fonts/inter.woff2") format("woff2");font-weight:100 900}
+:where(#hdr){--b: 3px solid #0C0D0F;--rs: 12px;--sh: 6px 6px 0 #0C0D0F;--ink: #0C0D0F;--w: #fff;--or: #FF5B02;--shs: 4px 4px 0 #0C0D0F;--mut: #55585F;--bl: #0B3EE9;font:400 17px/1.55 "KLIQ Header Inter",sans-serif;}
+:is(#hdr, #hdr *):is(*){box-sizing: border-box;}
+:is(#hdr, #hdr *):is(.wrap){max-width: 1240px; margin: 0px auto; padding: 0px 32px;}
+:is(#hdr, #hdr *):is(.btn){display: inline-flex; align-items: center; justify-content: center; gap: 10px; font: 800 17px / 1 "KLIQ Header Montserrat"; padding: 20px 28px; border: var(--b); border-radius: var(--rs); box-shadow: var(--sh); text-decoration: none; color: var(--ink); background: var(--w); white-space: nowrap;}
+:is(#hdr, #hdr *):is(.btn.or){background: var(--or); color: var(--w);}
+:is(#hdr, #hdr *):is(.hdr){position: sticky; top: 0px; z-index: 50; background: rgba(246, 242, 236, 0.94); border-bottom: var(--b);}
+:is(#hdr, #hdr *):is(.hdr > .wrap){display: flex; align-items: center; justify-content: space-between; height: 80px;}
+:is(#hdr, #hdr *):is(.logo){display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--ink);}
+:is(#hdr, #hdr *):is(.nav){display: flex; gap: 34px; font-weight: 600; font-size: 16px;}
+:is(#hdr, #hdr *):is(.nav a){text-decoration: none; color: var(--ink);}
+:is(#hdr, #hdr *):is(.hdr .btn){padding: 14px 20px; font-size: 15px; box-shadow: var(--shs);}
+@media (max-width: 640px){:where(#hdr){font-size:16px;}}
+@media (max-width: 640px){:is(#hdr, #hdr *):is(.wrap){padding: 0px 16px;}}
+@media (max-width: 640px){:is(#hdr, #hdr *):is(.hdr > .wrap){height: 64px;}}
+@media (max-width: 640px){:is(#hdr, #hdr *):is(.nav){display: none;}}
+@media (max-width: 640px){:is(#hdr, #hdr *):is(.hdr .btn){display: none;}}
+@media (max-width: 640px){:is(#hdr, #hdr *):is(.btn){width: 100%; padding: 19px 18px; font-size: 16px; box-shadow: var(--shs);}}
+:is(#hdr, #hdr *):is(.hdr .nav){align-items: center;}
+:is(#hdr, #hdr *):is(.nav .dd){position: relative;}
+:is(#hdr, #hdr *):is(.nav button.dd-b){font: 600 16px / 1 "KLIQ Header Inter"; background: none; border: 0px; padding: 0px; cursor: pointer; color: var(--ink); display: flex; gap: 8px; align-items: center;}
+:is(#hdr, #hdr *):is(.nav button.dd-b)::after{content: ""; width: 8px; height: 8px; border-right: 3px solid var(--ink); border-bottom: 3px solid var(--ink); transform: rotate(45deg) translateY(-2px);}
+:is(#hdr, #hdr *):is(.hdr .tools){display: flex; align-items: center; gap: 22px;}
+:is(#hdr, #hdr *):is(.hdr .tl){font: 700 15px / 1 "KLIQ Header Inter"; color: var(--ink); text-decoration: underline 2px; text-underline-offset: 4px;}
+:is(#hdr, #hdr *):is(.mega){display: none; position: absolute; left: 0px; right: 0px; top: 100%; background: var(--w); border-bottom: var(--b); box-shadow: rgba(12, 13, 15, 0.12) 0px 8px 0px; padding: 30px 0px 34px;}
+:is(#hdr, #hdr *):is(.mega.open){display: block;}
+:is(#hdr, #hdr *):is(.mega a){display: block; text-decoration: none; color: var(--ink); font-weight: 600; font-size: 15px; padding: 6px 0px; border-top: 2px dashed rgba(12, 13, 15, 0.18);}
+:is(#hdr, #hdr *):is(.mega a:hover){color: var(--bl);}
+@media (max-width: 1100px){:is(#hdr, #hdr *):is(.nav){gap: 22px;}}
+@media (max-width: 1100px){:is(#hdr, #hdr *):is(.hdr .tl){display: none;}}
+@media (max-width: 640px){:is(#hdr, #hdr *):is(.nav){display: none;}}
+@media (max-width: 640px){:is(#hdr, #hdr *):is(.hdr .tools){display: none;}}
+@media (max-width: 640px){:is(#hdr, #hdr *):is(.hdr){position: sticky;}}
+:is(#hdr, #hdr *):is(.hdr){z-index: 100;}
+:is(#hdr, #hdr *):is(.mega){display: block; visibility: hidden; opacity: 0; transform: translateY(-10px); pointer-events: none; position: absolute; left: 0px; right: 0px; top: 100%; z-index: 5; background: rgb(255, 255, 255); border-bottom: 1px solid rgba(12, 13, 15, 0.09); box-shadow: rgba(12, 13, 15, 0.22) 0px 30px 60px -24px, rgba(12, 13, 15, 0.03) 0px 1px 0px; padding: 30px 0px 36px; transition: opacity 0.22s, transform 0.22s, visibility linear 0.22s;}
+:is(#hdr, #hdr *):is(.mega.open){visibility: visible; opacity: 1; transform: none; pointer-events: auto; transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), visibility;}
+:is(#hdr, #hdr *):is(.mega > .wrap){display: block; height: auto;}
+:is(#hdr, #hdr *):is(.mega a){display: block; text-decoration: none; color: var(--ink); font-weight: 500; font-size: 15px; line-height: 1.35; padding: 9px 12px; margin: 0px -12px; border-top: 1px solid rgba(12, 13, 15, 0.07); border-radius: 10px; transition: background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);}
+:is(#hdr, #hdr *):is(.mega a:hover){color: var(--bl); background: rgb(246, 242, 236); transform: translateX(3px);}
+:is(#hdr, #hdr *):is(.mega a:active){transform: translateX(3px) scale(0.97); background: rgb(239, 235, 229);}
+:is(#hdr, #hdr *):is(.mega a:focus-visible){outline: 2px solid var(--bl); outline-offset: 1px;}
+:is(#hdr, #hdr *):is(.nav button.dd-b){transition: color 0.25s;}
+:is(#hdr, #hdr *):is(.nav button.dd-b:hover){color: var(--bl);}
+:is(#hdr, #hdr *):is(.nav button.dd-b[aria-expanded="true"]){color: var(--bl);}
+:is(#hdr, #hdr *):is(.nav button.dd-b:active){transform: scale(0.96);}
+:is(#hdr, #hdr *):is(.nav button.dd-b:focus-visible){outline: 2px solid var(--bl); outline-offset: 4px; border-radius: 6px;}
+:is(#hdr, #hdr *):is(.nav button.dd-b)::after{width: 7px; height: 7px; border-right: 2px solid; border-bottom: 2px solid; transform: rotate(45deg) translate(-1px, -1px); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);}
+:is(#hdr, #hdr *):is(.nav button.dd-b[aria-expanded="true"])::after{transform: rotate(225deg) translate(-1px, -1px);}
+:is(#hdr, #hdr *):is(.nav > a){transition: color 0.25s;}
+:is(#hdr, #hdr *):is(.nav > a:hover){color: var(--bl);}
+@media (prefers-reduced-motion: reduce){:is(#hdr, #hdr *):is(.mega){transition: none;}}
+@media (prefers-reduced-motion: reduce){:is(#hdr, #hdr *):is(.mega.open){transition: none;}}
+@media (prefers-reduced-motion: reduce){:is(#hdr, #hdr *):is(.mega a){transition: none;}}
+@media (prefers-reduced-motion: reduce){:is(#hdr, #hdr *):is(.nav button.dd-b)::after{transition: none;}}
+@media (max-width: 640px){:is(#hdr, #hdr *):is(.mega){display: none;}}
+@media (max-width: 640px){:is(#hdr, #hdr *):is(.mega.open){display: none;}}
+:is(#hdr, #hdr *):is(.nav > a){white-space: nowrap;}
+:is(#hdr, #hdr *):is(.nav button.dd-b){white-space: nowrap;}
+:is(#hdr, #hdr *):is(.hdr .tl){white-space: nowrap;}
+@media (max-width: 1600px){:is(#hdr, #hdr *):is(.nav){gap: 14px;}}
+@media (max-width: 1600px){:is(#hdr, #hdr *):is(.hdr .tools){gap: 12px;}}
+@media (max-width: 1600px){:is(#hdr, #hdr *):is(.hdr .btn){padding: 12px 14px;}}
+@media (min-width: 1024px){:is(#hdr, #hdr *):is(.mega){top: calc(100% + 3px);}}
+:is(#hdr, #hdr *):is(.hdr .logo img.bb){height: 36px; width: auto; display: block;}
+@media (max-width: 1023px){:is(#hdr, #hdr *):is(body:is(body) .hdr > .wrap){height: 64px;}}
+@media (max-width: 1023px){:is(#hdr, #hdr *):is(.hdr .logo img.bb){height: 28px;}}
+@media (min-width: 1024px){:where(#hdr){--zh: 1.25;}}
+@media (min-width: 1024px){:is(#hdr, #hdr *):is(body:is(body) .hdr){zoom: var(--zh); --z: var(--zh);}}
+@media (min-width: 1024px){:is(#hdr, #hdr *):is(body:is(body) .hdr > .wrap){height: 72px; padding: 0px 28px;}}
+@media (min-width: 1024px){:is(#hdr, #hdr *):is(body:is(body) .hdr .logo img.bb){height: 33px;}}
+@media (min-width: 1024px){:is(#hdr, #hdr *):is(body:is(body) .hdr .nav){gap: 24px;}}
+@media (min-width: 1024px){:is(#hdr, #hdr *):is(body:is(body) .hdr .tools){gap: 16px;}}
+@media (min-width: 1024px){:is(#hdr, #hdr *):is(body:is(body) .hdr .btn){padding: 12px 18px;}}
+@media (min-width: 1024px) and (max-width: 1599px){:is(#hdr, #hdr *):is(body:is(body) .hdr .tl){display: none;}}
+:is(#hdr, #hdr *):is(html body header#hdr){margin: revert; padding: revert; border: revert; border-radius: revert; background: revert; box-shadow: revert; transform: revert; translate: revert; rotate: revert; scale: revert; transition: revert; animation: revert; width: revert; min-width: revert; max-width: revert; height: revert; min-height: revert; max-height: revert; display: revert; position: revert; inset: revert; z-index: revert; overflow: revert; visibility: revert; opacity: revert; pointer-events: revert; outline: revert; text-decoration: revert; letter-spacing: revert; white-space: revert; flex: revert; gap: revert; align-items: revert; justify-content: revert;}
+:is(#hdr, #hdr *):is(html body header#hdr :not(svg):not(svg *)){margin: revert; padding: revert; border: revert; border-radius: revert; background: revert; box-shadow: revert; transform: revert; translate: revert; rotate: revert; scale: revert; transition: revert; animation: revert; width: revert; min-width: revert; max-width: revert; height: revert; min-height: revert; max-height: revert; display: revert; position: revert; inset: revert; z-index: revert; overflow: revert; visibility: revert; opacity: revert; pointer-events: revert; outline: revert; text-decoration: revert; letter-spacing: revert; white-space: revert; flex: revert; gap: revert; align-items: revert; justify-content: revert;}
+:is(#hdr, #hdr *):is(html body header#hdr :not(svg):not(svg *))::before{margin: revert; padding: revert; border: revert; border-radius: revert; background: revert; box-shadow: revert; transform: revert; translate: revert; rotate: revert; scale: revert; transition: revert; animation: revert; width: revert; min-width: revert; max-width: revert; height: revert; min-height: revert; max-height: revert; display: revert; position: revert; inset: revert; z-index: revert; overflow: revert; visibility: revert; opacity: revert; pointer-events: revert; outline: revert; text-decoration: revert; letter-spacing: revert; white-space: revert; flex: revert; gap: revert; align-items: revert; justify-content: revert;}
+:is(#hdr, #hdr *):is(html body header#hdr :not(svg):not(svg *))::after{margin: revert; padding: revert; border: revert; border-radius: revert; background: revert; box-shadow: revert; transform: revert; translate: revert; rotate: revert; scale: revert; transition: revert; animation: revert; width: revert; min-width: revert; max-width: revert; height: revert; min-height: revert; max-height: revert; display: revert; position: revert; inset: revert; z-index: revert; overflow: revert; visibility: revert; opacity: revert; pointer-events: revert; outline: revert; text-decoration: revert; letter-spacing: revert; white-space: revert; flex: revert; gap: revert; align-items: revert; justify-content: revert;}
+:is(#hdr, #hdr *):is(html body header#hdr :not(svg):not(svg *))::before{content: none;}
+:is(#hdr, #hdr *):is(html body header#hdr :not(svg):not(svg *))::after{content: none;}
+:is(#hdr, #hdr *):is(html body header#hdr){font: 400 16px / 1.55 "KLIQ Header Inter", system-ui, -apple-system, sans-serif; color: var(--ink); text-align: start; letter-spacing: normal; text-transform: none; word-spacing: normal;}
+@media (min-width: 1400px) and (min-height: 845px){:is(#hdr, #hdr *):is(html body header#hdr){font-size: 17px;}}
+@media (min-width: 1680px) and (min-height: 860px){:is(#hdr, #hdr *):is(html body header#hdr){font-size: 17.5px;}}
+:is(#hdr, #hdr *):is(html body #hdr:is(#hdr):is(#hdr)){--bg: #FAF6F0; --bg-alt: #F3EDE4; --surface: #FFFFFF; --surface-soft: #FDFBF8; --ink: #121110; --ink-2: #3C3A36; --muted: #6E6B65; --line: rgba(18,17,16,.10); --line-strong: rgba(18,17,16,.18); --or: #FF4D00; --or-hover: #E64500; --or-soft: rgba(255,77,0,.09); --bl: #0047FF; --bl-soft: rgba(0,71,255,.08); --ok: #0F8A4B; --ok-soft: rgba(15,138,75,.10); --sh-1: 0 2px 8px rgba(18,17,16,.04), 0 1px 2px rgba(18,17,16,.03); --sh-2: 0 14px 36px rgba(18,17,16,.07), 0 2px 6px rgba(18,17,16,.04); --sh-3: 0 26px 64px rgba(18,17,16,.10), 0 4px 12px rgba(18,17,16,.05); --sh-or: 0 12px 28px rgba(255,77,0,.24); --r-sm: 10px; --r-md: 16px; --r-lg: 22px; --wrap: 1760px; --hdr-h: 74px; --ease: cubic-bezier(.22,1,.36,1);}
+@media (min-width: 1400px) and (min-height: 845px){:is(#hdr, #hdr *):is(html body #hdr:is(#hdr):is(#hdr)){--wrap: 1780px; --hdr-h: 74px;}}
+@media (min-width: 1680px) and (min-height: 860px){:is(#hdr, #hdr *):is(html body #hdr:is(#hdr):is(#hdr)){--wrap: 1820px; --hdr-h: 76px;}}
+@media (min-width: 1100px) and (max-height: 840px){:is(#hdr, #hdr *):is(html body #hdr:is(#hdr):is(#hdr)){--hdr-h: 62px;}}
+:is(#hdr, #hdr *):is(html body #hdr:is(#hdr):is(#hdr)){--kh-ease: cubic-bezier(.22,1,.36,1); --kh-spring: cubic-bezier(.34,1.45,.64,1);}
+:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(*)){box-sizing: border-box;}
+:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(*))::before{box-sizing: border-box;}
+:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(*))::after{box-sizing: border-box;}
+:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(a)){color: inherit; text-decoration: none;}
+:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(button)){font: inherit; color: inherit; cursor: pointer; background: none; border: 0px; padding: 0px;}
+:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(img)){display: block; max-width: 100%;}
+:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.wrap)){width: 100%; max-width: min(96vw,var(--wrap)); margin: 0px auto; padding: 0px clamp(16px, 2vw, 34px);}
+:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.btn)){display: inline-flex; align-items: center; justify-content: center; gap: 9px; font: 800 14.5px / 1 "KLIQ Header Montserrat", sans-serif; padding: 15px 24px; border-radius: 12px; white-space: nowrap; transition: transform .24s var(--ease), box-shadow .24s var(--ease), background .2s ease;}
+:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.btn.or)){background: var(--or); color: rgb(255, 255, 255); box-shadow: var(--sh-or);}
+@media (hover: hover) and (pointer: fine){:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.btn.or:hover)){background: var(--or-hover); transform: translateY(-2px); box-shadow: rgba(255, 77, 0, 0.3) 0px 16px 34px;}}
+:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.hdr)){position: sticky; top: 0px; z-index: 80; height: var(--hdr-h); background: rgba(250, 246, 240, 0.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line);}
+:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.hdr-prog)){position: absolute; left: 0px; bottom: -1px; height: 2px; width: 0px; background: linear-gradient(90deg,var(--or),var(--bl)); transition: width 0.1s linear;}
+:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.hdr-in)){height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px;}
+:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.logo)){display: inline-flex; align-items: center; gap: 10px;}
+:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.logo img.bb)){height: 31px; width: auto;}
+:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.nav)){display: flex; align-items: center; gap: 30px; font: 600 15px / 1 "KLIQ Header Inter", sans-serif; color: var(--ink-2);}
+@media (hover: hover) and (pointer: fine){:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.nav a:hover)){color: var(--or);}}
+@media (hover: hover) and (pointer: fine){:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.dd-b:hover)){color: var(--or);}}
+:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.dd-b)){display: inline-flex; align-items: center; gap: 6px; font: 600 15px / 1 "KLIQ Header Inter", sans-serif;}
+:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.dd-b))::after{content: ""; width: 6px; height: 6px; border-right: 1.8px solid; border-bottom: 1.8px solid; transform: rotate(45deg) translateY(-2px); transition: transform 0.2s;}
+:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.hdr.open .dd-b))::after{transform: rotate(-135deg) translateY(-1px);}
+:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.tools)){display: flex; align-items: center; gap: 16px;}
+:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.tl)){font: 700 14px / 1 "KLIQ Header Montserrat", sans-serif; color: var(--ink); transition: color 0.2s;}
+@media (hover: hover) and (pointer: fine){:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.tl:hover)){color: var(--or);}}
+:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.hdr .btn)){padding: 11px 18px; font-size: 13.5px; border-radius: 10px;}
+:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.mob-tog)){display: none; width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface); align-items: center; justify-content: center;}
+:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.mega)){position: absolute; left: 0px; right: 0px; top: 100%; background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: var(--sh-3); padding: 22px 0px; opacity: 0; pointer-events: none; transform: translateY(-8px); transition: opacity .22s var(--ease), transform .22s var(--ease);}
+:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.hdr.open .mega)){opacity: 1; pointer-events: auto; transform: none;}
+:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.mk-grid)){display: grid; grid-template-columns: repeat(4, minmax(0px, 1fr)); gap: 10px;}
+:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.mk-i)){display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; border: 1px solid transparent; transition: background 0.18s, border-color 0.18s, transform 0.18s;}
+@media (hover: hover) and (pointer: fine){:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.mk-i:hover)){background: var(--bg); border-color: var(--line);}}
+:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.mk-i.is-cur)){background: var(--bg); border-color: var(--line);}
+:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.mk-i.is-cur)){border-color: rgba(255, 77, 0, 0.35);}
+:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.mk-ib)){width: 36px; height: 36px; border-radius: 10px; background: var(--bg-alt); color: var(--ink); display: flex; align-items: center; justify-content: center; flex-shrink: 0;}
+:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.mk-i.is-cur .mk-ib)){background: var(--or-soft); color: var(--or);}
+:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.mk-tx)){display: flex; flex-direction: column; gap: 2px; min-width: 0px;}
+:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.mk-tx b)){font: 800 13.5px / 1.2 "KLIQ Header Montserrat", sans-serif;}
+:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.mk-tx span)){font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.mk-ar)){margin-left: auto; color: var(--muted); font-weight: 700;}
+@media (min-width: 1400px) and (min-height: 845px){:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.nav)){font-size: 15.5px; gap: 32px;}}
+@media (min-width: 1400px) and (min-height: 845px){:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.hdr .btn)){padding: 12px 20px; font-size: 14px;}}
+@media (max-width: 1080px){:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.mk-grid)){grid-template-columns: repeat(2, minmax(0px, 1fr));}}
+@media (max-width: 720px){:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.nav)){display: none;}}
+@media (max-width: 720px){:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.tools .tl)){display: none;}}
+@media (max-width: 720px){:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.tools .btn)){display: none;}}
+@media (max-width: 720px){:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.mob-tog)){display: inline-flex;}}
+@media (max-width: 720px){:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(.mk-grid)){grid-template-columns: 1fr;}}
+@media (prefers-reduced-motion: reduce){:is(#hdr, #hdr *):is(:is(#hdr, #hdr *):is(#hdr, #hdr *):is(*)){animation-duration: 0.01ms !important; transition-duration: 0.01ms !important;}}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is([data-kh])){-webkit-tap-highlight-color: transparent; transition: transform .38s var(--kh-ease),translate .38s var(--kh-ease),scale .3s var(--kh-ease),rotate .38s var(--kh-ease),background-color .3s,border-color .3s,color .3s,box-shadow .38s var(--kh-ease);}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.kh-has-fill)){isolation: isolate;}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.kh-fill)){position: absolute; inset: 0px; overflow: hidden; border-radius: inherit; pointer-events: none; z-index: -1; display: block; margin: 0px; padding: 0px;}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.kh-fill > i)){position: absolute; display: block; left: var(--kh-x,50%); top: var(--kh-y,50%); width: var(--kh-d,200%); height: var(--kh-d,200%); border-radius: 50%; background: var(--kh-c,#0047FF); transform: translate(-50%, -50%) scale(0); transition: transform .48s var(--kh-ease); pointer-events: none;}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is([data-kh]:is(.kh-on, .kh-key) .kh-fill > i)){transform: translate(-50%, -50%) scale(1);}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.kh-roll)){display: inline-block; position: relative; white-space: pre; clip-path: inset(-0.08em -0.08em -0.1em); vertical-align: baseline; line-height: inherit;}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.kh-ch)){display: inline-block; position: relative; white-space: pre; transition:transform .46s var(--kh-ease);transition-delay:0ms;}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.kh-ch))::after{content: attr(data-c) / ""; position: absolute; left: 0px; top: 0px; transform: translateY(1.6em); pointer-events: none;}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(:is(.kh-on, .kh-key) .kh-ch)){transform: translateY(-1.6em);}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.kh-cta)){translate: var(--kh-mx,0px) var(--kh-my,0px); transition: translate .28s var(--kh-ease),scale .25s var(--kh-ease),box-shadow .35s var(--kh-ease),color .2s;}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.kh-cta:is(.kh-on, .kh-key))){color: rgb(255, 255, 255) !important; box-shadow: rgba(0, 71, 255, 0.32) 0px 14px 32px !important;}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.hdr .tl > .kh-fill)){inset: -9px -12px; border-radius: 10px;}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.hdr .tl)){--kh-c: #0047FF;}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.hdr .tl > .kh-fill > i)){left: calc(var(--kh-x,50%) + 12px); top: calc(var(--kh-y,50%) + 9px);}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.hdr .btn)){--kh-c: #0047FF;}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.hdr .btn:is(.kh-on, .kh-key))){background: rgb(255, 77, 0);}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.logo img)){transition: translate .45s var(--kh-spring),rotate .45s var(--kh-spring),scale .45s var(--kh-spring); transform-origin: 20% 60%;}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.logo:is(.kh-on, .kh-key) img)){translate: 3px -2px; rotate: -4deg; scale: 1.07;}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.kh-line)){position: absolute; left: 0px; right: 0px; bottom: -5px; height: 2px; background: rgb(0, 71, 255); transform: scaleX(0); transform-origin: right center; transition: transform .35s var(--kh-ease); pointer-events: none; display: block;}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.kh-link:is(.kh-on, .kh-key))){color: rgb(0, 71, 255) !important;}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.kh-link:is(.kh-on, .kh-key) .kh-line)){transform: scaleX(1); transform-origin: left center;}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.dd-b))::after{transition: rotate .4s var(--kh-spring),translate .4s var(--kh-spring);}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.dd-b:is(.kh-on, .kh-key)))::after{rotate: 180deg; translate: 0px 2px;}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.hdr.open .dd-b))::after{rotate: 180deg;}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.mob-tog)){transition: scale .3s var(--kh-spring),background-color .3s,rotate .3s;}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.mob-tog:is(.kh-on, .kh-key))){scale: 1.08; rotate: -8deg; background: rgb(0, 71, 255) !important; color: rgb(255, 255, 255) !important;}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.hdr .mk-i)){--kh-c: #0047FF;}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.hdr .mk-i.is-cur)){--kh-c: #FFE1D2;}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.mk-ib)){transition: translate .42s var(--kh-spring),rotate .42s var(--kh-spring),scale .42s var(--kh-spring),background-color .3s,color .3s;}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.mk-tx)){transition: translate .42s var(--kh-spring),rotate .42s var(--kh-spring),scale .42s var(--kh-spring),background-color .3s,color .3s;}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.mk-ar)){transition: translate .42s var(--kh-spring),rotate .42s var(--kh-spring),scale .42s var(--kh-spring),background-color .3s,color .3s;}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.hdr .mk-i:not(.is-cur):is(.kh-on, .kh-key))){color: rgb(255, 255, 255);}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.hdr .mk-i:not(.is-cur):is(.kh-on, .kh-key))){color: rgb(255, 255, 255) !important;}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.hdr .mk-i:not(.is-cur):is(.kh-on, .kh-key) *)){color: rgb(255, 255, 255) !important;}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.hdr .mk-i:is(.kh-on, .kh-key) .mk-ib)){rotate: -10deg; scale: 1.18; translate: 2px -2px;}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.hdr .mk-i:is(.kh-on, .kh-key) .mk-tx)){translate: 5px;}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.hdr .mk-i:is(.kh-on, .kh-key) .mk-ar)){translate: 5px -3px; rotate: -40deg;}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.hdr .mk-i:nth-child(2):is(.kh-on, .kh-key) .mk-ib svg)){animation: 1.8s ease-in-out 0.35s infinite normal none running kh-search;}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.hdr .mk-i:nth-child(3):is(.kh-on, .kh-key) .mk-ib svg)){animation: 1.8s ease-in-out 0.35s infinite normal none running kh-pin;}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.hdr .mk-i:nth-child(1):is(.kh-on, .kh-key) .mk-ib svg)){animation: 1.8s ease-in-out 0.35s infinite normal none running kh-talk;}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.hdr .mk-i:nth-child(5):is(.kh-on, .kh-key) .mk-ib svg)){animation: 1.8s ease-in-out 0.35s infinite normal none running kh-write;}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.hdr .mk-i > .kh-fill > i)){left: 0px; top: 0px; width: 100%; height: 100%; border-radius: 0px; transform: none; clip-path: polygon(0px 0px, 0px 0px, -22% 100%, -22% 100%); transition: clip-path 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.hdr .mk-i:is(.kh-on, .kh-key) > .kh-fill > i)){clip-path: polygon(0px 0px, 122% 0px, 100% 100%, -22% 100%);}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.hdr .mk-i:not(.is-cur):is(.kh-on, .kh-key) .mk-ib)){color: rgb(0, 71, 255) !important;}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.hdr .mk-i:not(.is-cur):is(.kh-on, .kh-key) .mk-ib *)){color: rgb(0, 71, 255) !important;}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.hdr .mk-i:not(.is-cur):is(.kh-on, .kh-key) .mk-ib)){background: rgb(255, 255, 255) !important;}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is([data-kh="control"].kh-press)){scale: 0.965 !important; transition-duration: 0.1s;}
+:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is([data-kh="control"]:focus-visible)){outline: 2px solid rgb(0, 71, 255) !important; outline-offset: 3px !important;}
+@media (prefers-reduced-motion: reduce){:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is([data-kh])){transition: none !important;}}
+@media (prefers-reduced-motion: reduce){:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is([data-kh] *)){transition: none !important;}}
+@media (prefers-reduced-motion: reduce){:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is([data-kh]))::before{transition: none !important;}}
+@media (prefers-reduced-motion: reduce){:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is([data-kh]))::after{transition: none !important;}}
+@media (prefers-reduced-motion: reduce){:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is([data-kh]:is(.kh-on, .kh-key))){transition: none !important;}}
+@media (prefers-reduced-motion: reduce){:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is([data-kh].kh-on *)){transition: none !important;}}
+@media (prefers-reduced-motion: reduce){:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is([data-kh].kh-key *)){transition: none !important;}}
+@media (prefers-reduced-motion: reduce){:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.kh-fill > i)){transition: none !important;}}
+@media (prefers-reduced-motion: reduce){:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.kh-ch)){transition: none !important;}}
+@media (prefers-reduced-motion: reduce){:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.kh-line)){transition: none !important;}}
+@media (prefers-reduced-motion: reduce){:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is([data-kh].kh-on)){translate: none !important; rotate: none !important; scale: none !important; animation: auto ease 0s 1 normal none running none !important;}}
+@media (prefers-reduced-motion: reduce){:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is([data-kh].kh-key)){translate: none !important; rotate: none !important; scale: none !important; animation: auto ease 0s 1 normal none running none !important;}}
+@media (prefers-reduced-motion: reduce){:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is([data-kh].kh-press)){translate: none !important; rotate: none !important; scale: none !important; animation: auto ease 0s 1 normal none running none !important;}}
+@media (prefers-reduced-motion: reduce){:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is([data-kh].kh-on *)){translate: none !important; rotate: none !important; scale: none !important; animation: auto ease 0s 1 normal none running none !important;}}
+@media (prefers-reduced-motion: reduce){:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is([data-kh].kh-key *)){translate: none !important; rotate: none !important; scale: none !important; animation: auto ease 0s 1 normal none running none !important;}}
+@media (prefers-reduced-motion: reduce){:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is([data-kh].kh-press *)){translate: none !important; rotate: none !important; scale: none !important; animation: auto ease 0s 1 normal none running none !important;}}
+@media (prefers-reduced-motion: reduce){:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is([data-kh].kh-on))::after{translate: none !important; rotate: none !important; scale: none !important; animation: auto ease 0s 1 normal none running none !important;}}
+@media (prefers-reduced-motion: reduce){:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is([data-kh].kh-key))::after{translate: none !important; rotate: none !important; scale: none !important; animation: auto ease 0s 1 normal none running none !important;}}
+@media (prefers-reduced-motion: reduce){:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is([data-kh] .kh-ch)){transform: none !important;}}
+@media (prefers-reduced-motion: reduce){:is(#hdr, #hdr *):is(html body :is(#hdr, #hdr *):is(#hdr, #hdr *):is(.kh-fill > i)){transition: none !important;}}
+:is(#hdr, #hdr *):is(header#hdr .wrap){max-width: var(--wrap,1760px) !important; width: 100% !important; margin: 0px auto !important; padding: 0px clamp(16px, 2.4vw, 36px) !important;}
+:is(#hdr, #hdr *):is(html body header#hdr#hdr #services-menu .mk-tx){flex: 1 1 auto; min-width: 0px;}
+:is(#hdr, #hdr *):is(html body header#hdr#hdr #services-menu .mk-tx > b){display: block; overflow-wrap: break-word; max-width: 100%; white-space: normal !important; overflow: visible !important; text-overflow: clip !important;}
+:is(#hdr, #hdr *):is(html body header#hdr#hdr #services-menu .mk-tx > span){display: block; overflow-wrap: break-word; max-width: 100%; white-space: normal !important; overflow: visible !important; text-overflow: clip !important;}
+:is(#hdr, #hdr *):is(html body header#hdr#hdr #services-menu .mk-tx > span){line-height: 1.35;}
+:is(#hdr, #hdr *):is(html body header#hdr#hdr #services-menu .mk-ar){flex: 0 0 auto;}
+:is(#hdr, #hdr *):is(html body header#hdr#hdr .logo){flex-shrink: 0 !important;}
+@media (min-width: 721px) and (max-width: 1359px){:is(#hdr, #hdr *):is(html body header#hdr#hdr #services-menu .mk-grid){grid-template-columns: repeat(2, minmax(0px, 1fr)) !important;}}
+@media (min-width: 1360px) and (max-width: 1439px){:is(#hdr, #hdr *):is(html body header#hdr#hdr #services-menu .mk-i){gap: 8px !important; padding-left: 10px !important; padding-right: 10px !important;}}
+@media (min-width: 721px) and (max-width: 1099px){:is(#hdr, #hdr *):is(html body header#hdr#hdr){height: auto !important; min-height: 0px !important;}}
+@media (min-width: 721px) and (max-width: 1099px){:is(#hdr, #hdr *):is(html body header#hdr#hdr .hdr-in){grid-template-columns: minmax(0px, 1fr) auto; grid-template-areas: "logo tools" "nav nav"; display: grid !important; gap: 8px 12px !important; height: auto !important; padding-top: 10px !important; padding-bottom: 10px !important;}}
+@media (min-width: 721px) and (max-width: 1099px){:is(#hdr, #hdr *):is(html body header#hdr#hdr .hdr-in > .logo){grid-area: logo; justify-self: start;}}
+@media (min-width: 721px) and (max-width: 1099px){:is(#hdr, #hdr *):is(html body header#hdr#hdr .hdr-in > .tools){grid-area: tools; justify-self: end;}}
+@media (min-width: 721px) and (max-width: 1099px){:is(#hdr, #hdr *):is(html body header#hdr#hdr .hdr-in > .nav){grid-area: nav; justify-content: space-between; gap: 12px !important;}}
+@media (min-width: 1400px){:is(#hdr, #hdr *):is(html body:is(body) header#hdr#hdr #services-menu){zoom: calc(1 / var(--zh,1.25));}}
+@media (min-width: 1024px) and (max-width: 1399px){:is(#hdr, #hdr *):is(html body:is(body) header#hdr#hdr){zoom: 1 !important;}}
+html body header#hdr#hdr#hdr#hdr {
+ position: fixed;
+ top: 0;
+ left: 0;
+ right: 0;
+}
+</style>
+<script id="yk-shared-nav-v65-js">
+(function(){
+  var hdr = document.getElementById('hdr');
+  var ddBtn = document.getElementById('ddBtn');
+  var mobTog = document.getElementById('mobTog');
+  var prog = document.getElementById('hdrProg');
+
+  function toggleMenu(e){
+    e.stopPropagation();
+    hdr.classList.toggle('open');
+  }
+  if(ddBtn) ddBtn.addEventListener('click', toggleMenu);
+  if(mobTog) mobTog.addEventListener('click', toggleMenu);
+  document.addEventListener('click', function(e){
+    if(hdr && !hdr.contains(e.target)) hdr.classList.remove('open');
+  });
+  window.addEventListener('scroll', function(){
+    var h = document.documentElement;
+    var p = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100;
+    if(prog) prog.style.width = Math.min(100, Math.max(0, p)) + '%';
+  }, {passive:true});
+
+})();
+
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  const ctaSel = '.hdr .btn, .hdr .tl';
+  const linkSel = '.hdr .nav > a, .hdr .dd-b';
+  const rowSel = '.hdr .mk-i';
+  const passiveSel = '.hdr .mega';
+  const controlSel = '.hdr a[href], .hdr button';
+  const allSel = controlSel;
+  const fillSel = ctaSel + ',' + rowSel;
+
+  function makeRoll(node, host) {
+    const raw = node.nodeValue;
+    const text = raw.trim();
+    if (!text) return;
+    const frag = document.createDocumentFragment();
+    if (/^\s/.test(raw)) frag.appendChild(document.createTextNode(' '));
+    let label = text;
+    let arrow = '';
+    const m = host.matches('.cmp-cta') ? null : label.match(/^(.*?)\s*(→)$/);
+    if (m) { label = m[1]; arrow = m[2]; }
+    const roll = document.createElement('span');
+    roll.className = 'kh-roll';
+    roll.setAttribute('aria-hidden', 'true');
+    const s = document.createElement('span');
+    s.className = 'kh-ch';
+    s.textContent = label;
+    s.setAttribute('data-c', label);
+    s.style.setProperty('--kh-i', '0');
+    roll.appendChild(s);
+    frag.appendChild(roll);
+    if (arrow) {
+      const a = document.createElement('span');
+      a.className = 'kh-arrow';
+      a.setAttribute('aria-hidden', 'true');
+      a.textContent = arrow;
+      frag.appendChild(a);
+    }
+    if (/\s$/.test(raw)) frag.appendChild(document.createTextNode(' '));
+    node.parentNode.replaceChild(frag, node);
+    if (!host.hasAttribute('aria-label')) {
+      host.setAttribute('aria-label', host.dataset.khLabel);
+    }
+  }
+
+  function init(el) {
+    if (el.hasAttribute('data-kh')) return;
+    if (el.matches('#why .k34-xray, #why .k34-divider, #why .k34-day')) {
+      el.setAttribute('data-kh', 'scene');
+      return;
+    }
+    el.setAttribute('data-kh', el.matches(controlSel) ? 'control' : 'visual');
+    const cs = getComputedStyle(el);
+    if (el.matches(ctaSel) || el.matches(linkSel)) {
+      el.dataset.khLabel = el.textContent.replace(/\s+/g, ' ').trim();
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walker.nextNode()) {
+        const n = walker.currentNode;
+        if (!n.nodeValue.trim()) continue;
+        if (n.parentElement.closest('svg,[aria-hidden="true"]')) continue;
+        nodes.push(n);
+      }
+      nodes.forEach(n => makeRoll(n, el));
+      delete el.dataset.khLabel;
+      el.classList.add(el.matches(ctaSel) ? 'kh-cta' : 'kh-link');
+      el.querySelectorAll(':scope > span[aria-hidden="true"]:not(.kh-fill)').forEach(s => {
+        if (s.textContent.trim() === '→') s.classList.add('kh-arrow');
+      });
+    }
+    if (el.matches(fillSel)) {
+      if (cs.position === 'static') el.style.position = 'relative';
+      el.classList.add('kh-has-fill');
+      const fill = document.createElement('span');
+      fill.className = 'kh-fill';
+      fill.setAttribute('aria-hidden', 'true');
+      fill.appendChild(document.createElement('i'));
+      el.appendChild(fill);
+    }
+    if (el.matches(linkSel)) {
+      if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+      const line = document.createElement('span');
+      line.className = 'kh-line';
+      line.setAttribute('aria-hidden', 'true');
+      el.appendChild(line);
+    }
+  }
+
+  function scan(root) {
+    if (root.nodeType !== 1 && root.nodeType !== 9) return;
+    if (root.nodeType === 1 && root.matches(allSel)) init(root);
+    root.querySelectorAll(allSel).forEach(init);
+  }
+  scan(document);
+
+  let current = new Set();
+  let lastX = -1, lastY = -1, pointerType = 'mouse';
+  let touchTimer = 0;
+  let raf = 0;
+
+  function chain(target) {
+    const found = new Set();
+    if (!(target instanceof Element)) return found;
+    let el = target.closest(allSel);
+    while (el) {
+      init(el);
+      found.add(el);
+      el = el.parentElement ? el.parentElement.closest(allSel) : null;
+    }
+    return found;
+  }
+
+  function setOrigin(el, x, y) {
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const sx = el.offsetWidth ? r.width / el.offsetWidth : 1;
+    const sy = el.offsetHeight ? r.height / el.offsetHeight : 1;
+    const px = Math.max(0, Math.min(r.width, x - r.left)) / (sx || 1);
+    const py = Math.max(0, Math.min(r.height, y - r.top)) / (sy || 1);
+    const w = el.offsetWidth || r.width, h = el.offsetHeight || r.height;
+    const d = 2 * Math.hypot(Math.max(px, w - px), Math.max(py, h - py)) + 60;
+    el.style.setProperty('--kh-x', px.toFixed(1) + 'px');
+    el.style.setProperty('--kh-y', py.toFixed(1) + 'px');
+    el.style.setProperty('--kh-d', d.toFixed(1) + 'px');
+  }
+
+  function enter(el, x, y) {
+    setOrigin(el, x, y);
+    el.classList.add('kh-on');
+  }
+  function leave(el) {
+    el.classList.remove('kh-on', 'kh-press');
+    el.style.removeProperty('--kh-mx');
+    el.style.removeProperty('--kh-my');
+    el.style.removeProperty('--kh-px');
+    el.style.removeProperty('--kh-py');
+  }
+  function update(next, x, y) {
+    current.forEach(el => { if (!next.has(el)) leave(el); });
+    next.forEach(el => { if (!current.has(el)) enter(el, x, y); });
+    current = next;
+  }
+  function clear() {
+    current.forEach(leave);
+    current.clear();
+  }
+
+  document.addEventListener('pointerover', e => {
+    pointerType = e.pointerType;
+    if (e.pointerType !== 'mouse') return;
+    lastX = e.clientX; lastY = e.clientY;
+    update(chain(e.target), e.clientX, e.clientY);
+  }, {passive:true});
+
+  document.addEventListener('pointermove', e => {
+    pointerType = e.pointerType;
+    if (e.pointerType !== 'mouse') return;
+    lastX = e.clientX; lastY = e.clientY;
+    const next = chain(e.target);
+    let same = next.size === current.size;
+    if (same) next.forEach(el => { if (!current.has(el)) same = false; });
+    if (!same) update(next, e.clientX, e.clientY);
+    if (reduce.matches) return;
+    current.forEach(el => {
+      if (!el.classList.contains('kh-cta')) return;
+      const r = el.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) / Math.max(1, r.width / 2);
+      const dy = (e.clientY - (r.top + r.height / 2)) / Math.max(1, r.height / 2);
+      const lim = v => Math.max(-1, Math.min(1, v));
+      el.style.setProperty('--kh-mx', (lim(dx) * 5).toFixed(2) + 'px');
+      el.style.setProperty('--kh-my', (lim(dy) * 3 - 1).toFixed(2) + 'px');
+    });
+  }, {passive:true});
+
+  document.addEventListener('pointerout', e => {
+    if (e.pointerType === 'mouse' && !e.relatedTarget) clear();
+  }, {passive:true});
+
+  document.addEventListener('pointerdown', e => {
+    document.querySelectorAll('.kh-key').forEach(el => el.classList.remove('kh-key'));
+    pointerType = e.pointerType;
+    const next = chain(e.target);
+    if (e.pointerType !== 'mouse') {
+      clearTimeout(touchTimer);
+      clear();
+      update(next, e.clientX, e.clientY);
+    }
+    next.forEach(el => { if (el.matches(controlSel)) el.classList.add('kh-press'); });
+  }, {passive:true});
+
+  function release(e) {
+    document.querySelectorAll('.kh-press').forEach(el => el.classList.remove('kh-press'));
+    if (e.pointerType !== 'mouse') {
+      clearTimeout(touchTimer);
+      touchTimer = setTimeout(clear, e.type === 'pointercancel' ? 0 : 320);
+    }
+  }
+  document.addEventListener('pointerup', release, {passive:true});
+  document.addEventListener('pointercancel', release, {passive:true});
+
+  document.addEventListener('focusin', e => {
+    const el = e.target instanceof Element ? e.target.closest(allSel) : null;
+    if (!el) return;
+    init(el);
+    if (el.matches(':focus-visible')) {
+      const r = el.getBoundingClientRect();
+      setOrigin(el, r.left + r.width * .2, r.top + r.height / 2);
+      el.classList.add('kh-key');
+    }
+  });
+  document.addEventListener('focusout', e => {
+    if (e.target instanceof Element) {
+      const el = e.target.closest(allSel);
+      if (el && !el.contains(e.relatedTarget)) el.classList.remove('kh-key');
+    }
+  });
+
+  window.addEventListener('scroll', () => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      if (pointerType !== 'mouse' || lastX < 0) return;
+      const hit = document.elementFromPoint(lastX, lastY);
+      update(chain(hit), lastX, lastY);
+    });
+  }, {passive:true});
+  window.addEventListener('blur', clear);
+
+  const observer = new MutationObserver(records => {
+    let changed = false;
+    for (const rec of records) {
+      for (const n of rec.addedNodes) {
+        if (n.nodeType !== 1) continue;
+        if (n.matches('.kh-fill,.kh-roll,.kh-line,.kh-arrow')) continue;
+        if (n.matches(allSel) || n.querySelector(allSel)) { scan(n); changed = true; }
+      }
+    }
+    if (changed) {
+      current.forEach(el => { if (!el.isConnected) current.delete(el); });
+    }
+  });
+  observer.observe(document.getElementById('hdr'), {childList:true, subtree:true});
+
+
+  // Prevent pre-existing CSS :hover styles from sticking on touch screens.
+  function splitSelectors(text) {
+    const out=[];let depth=0,cur='';
+    for(const ch of text){
+      if(ch==='('||ch==='[')depth++;
+      if(ch===')'||ch===']')depth--;
+      if(ch===','&&depth===0){out.push(cur.trim());cur='';}
+      else cur+=ch;
+    }
+    if(cur.trim())out.push(cur.trim());
+    return out;
+  }
+  function isolateTouchHover(sheet) {
+    if(!sheet)return;
+    try{if(!sheet.cssRules)return;}catch(e){return;}
+    function walk(parent){
+      const list=parent.cssRules;
+      for(let i=list.length-1;i>=0;i--){
+        const rule=list[i];
+        if(rule.selectorText && rule.selectorText.includes(':hover')){
+          const sels=splitSelectors(rule.selectorText);
+          const hover=sels.filter(s=>s.includes(':hover'));
+          const rest=sels.filter(s=>!s.includes(':hover'));
+          const hoverCss=hover.join(',')+'{'+rule.style.cssText+'}';
+          try{
+            parent.insertRule('@media (hover:hover) and (pointer:fine){'+hoverCss+'}',i+1);
+            if(rest.length)rule.selectorText=rest.join(',');
+            else parent.deleteRule(i);
+          }catch(err){}
+        }else if(rule.cssRules){
+          if(rule.media && /hover\s*:\s*hover/.test(rule.media.mediaText))continue;
+          walk(rule);
+        }
+      }
+    }
+    walk(sheet);
+  }
+
+  isolateTouchHover(document.getElementById('yk-shared-nav-v65').sheet);
+})();
+
+
 </script>
 </body>
 </html>

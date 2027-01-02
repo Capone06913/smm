@@ -1037,6 +1037,8 @@ export async function initHeroV6(backContainer, frontContainer, opts = {}) {
       return;
     }
     parallax.active = true;
+    parallax.clientX = e.clientX;
+    parallax.clientY = e.clientY;
     parallax.tx = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1));
     parallax.ty = Math.max(-1, Math.min(1, -(((e.clientY - rect.top) / Math.max(1, rect.height)) * 2 - 1)));
   }, { passive: true });
@@ -1076,6 +1078,550 @@ export async function initHeroV6(backContainer, frontContainer, opts = {}) {
   resize();
   window.addEventListener('resize', resize);
 
+function rectGap(a, b) {
+  const dx = Math.max(a[0] - b[2], b[0] - a[2]);
+  const dy = Math.max(a[1] - b[3], b[1] - a[3]);
+  if (dx < 0 && dy < 0) return Math.max(dx, dy);
+  if (dx < 0) return dy;
+  if (dy < 0) return dx;
+  return Math.hypot(dx, dy);
+}
+
+// Deterministic placement. Larger, more important objects choose first.
+function solveLayout(nodes, obstacles, W, H, gap, edge) {
+  const n = nodes.length;
+  const pos = nodes.map(nd => [nd.px, nd.py]);
+  const placed = new Array(n).fill(false);
+
+  const box = (i, x, y) => [
+    x - nodes[i].w / 2, y - nodes[i].h / 2,
+    x + nodes[i].w / 2, y + nodes[i].h / 2
+  ];
+
+  function cost(i, x, y, useAll) {
+    const nd = nodes[i];
+    const b = box(i, x, y);
+    let c = 0;
+    for (let j = 0; j < obstacles.length; j++) {
+      const o = obstacles[j];
+      const dx = Math.max(b[0] - o[2], o[0] - b[2]);
+      const dy = Math.max(b[1] - o[3], o[1] - b[3]);
+      if (dx >= gap || dy >= gap) continue;
+      const d = dx < 0 && dy < 0 ? Math.max(dx, dy) :
+        (dx < 0 ? dy : (dy < 0 ? dx : Math.hypot(dx, dy)));
+      if (d < gap) c += (gap - d + 2) * (gap - d + 2) * 2500;
+    }
+    for (let j = 0; j < n; j++) {
+      if (j === i || (!useAll && !placed[j])) continue;
+      const dx = Math.abs(x - pos[j][0]) - (nd.w + nodes[j].w) / 2;
+      if (dx >= gap) continue;
+      const dy = Math.abs(y - pos[j][1]) - (nd.h + nodes[j].h) / 2;
+      if (dy >= gap) continue;
+      const d = dx < 0 && dy < 0 ? Math.max(dx, dy) :
+        (dx < 0 ? dy : (dy < 0 ? dx : Math.hypot(dx, dy)));
+      if (d < gap) c += (gap - d + 2) * (gap - d + 2) * 2500;
+    }
+    const ax = x - nd.px, ay = y - nd.py;
+    c += (ax * ax + ay * ay) * (nd.weight || 1);
+    return c;
+  }
+
+  function limits(i) {
+    return [
+      edge + nodes[i].w / 2, W - edge - nodes[i].w / 2,
+      edge + nodes[i].h / 2, H - edge - nodes[i].h / 2
+    ];
+  }
+  function confine(i, x, y) {
+    const l = limits(i);
+    return [Math.max(l[0], Math.min(l[1], x)), Math.max(l[2], Math.min(l[3], y))];
+  }
+
+  const order = nodes.map((_, i) => i).sort((a, b) => (nodes[b].priority || 0) - (nodes[a].priority || 0));
+
+  function search(i, useAll, full) {
+    const [x0, x1, y0, y1] = limits(i);
+    let best = confine(i, useAll ? pos[i][0] : nodes[i].px, useAll ? pos[i][1] : nodes[i].py);
+    let bc = cost(i, best[0], best[1], useAll);
+    const base = confine(i, nodes[i].px, nodes[i].py);
+    const baseCost = cost(i, base[0], base[1], useAll);
+    if (baseCost < bc) { best = base; bc = baseCost; }
+
+    let step = full ? Math.max(12, Math.min(W, H) / 32) : Math.max(8, Math.min(W, H) / 48);
+    const cx = best[0], cy = best[1];
+    // Scan radial candidates around the preferred location first.
+    const radius = full ? Math.max(W, H) : Math.max(90, Math.min(W, H) * .35);
+    const origin = full ? base : [cx, cy];
+    for (let ring = 0; ring <= 1; ring++) {
+      const sx0 = Math.max(x0, origin[0] - radius), sx1 = Math.min(x1, origin[0] + radius);
+      const sy0 = Math.max(y0, origin[1] - radius), sy1 = Math.min(y1, origin[1] + radius);
+      for (let y = sy0; y <= sy1 + .01; y += step) {
+        for (let x = sx0; x <= sx1 + .01; x += step) {
+          // Lower bound: distance alone already worse.
+          const lower = ((x - nodes[i].px) ** 2 + (y - nodes[i].py) ** 2) * (nodes[i].weight || 1);
+          if (lower >= bc) continue;
+          const c = cost(i, x, y, useAll);
+          if (c < bc) { bc = c; best = [x, y]; }
+        }
+      }
+      break;
+    }
+    for (let s = step / 2; s >= 2; s /= 2) {
+      let improved = true;
+      let guard = 0;
+      while (improved && guard++ < 5) {
+        improved = false;
+        const ox = best[0], oy = best[1];
+        for (let yy = -1; yy <= 1; yy++) for (let xx = -1; xx <= 1; xx++) {
+          if (!xx && !yy) continue;
+          const p = confine(i, ox + xx * s, oy + yy * s);
+          const c = cost(i, p[0], p[1], useAll);
+          if (c < bc - .001) {
+            bc = c; best = p; improved = true;
+          }
+        }
+      }
+    }
+    pos[i] = best;
+  }
+
+  for (const i of order) {
+    search(i, false, true);
+    placed[i] = true;
+  }
+  for (let sweep = 0; sweep < 4; sweep++) {
+    const seq = sweep % 2 ? order.slice().reverse() : order;
+    for (const i of seq) search(i, true, false);
+  }
+
+  // Move any remaining conflicting object to a free area.
+  const conflict = i => cost(i, pos[i][0], pos[i][1], true) -
+    ((pos[i][0] - nodes[i].px) ** 2 + (pos[i][1] - nodes[i].py) ** 2) * (nodes[i].weight || 1);
+  for (let pass = 0; pass < 3; pass++) {
+    let any = false;
+    for (const i of order.slice().reverse()) {
+      if (conflict(i) > 100) {
+        any = true;
+        search(i, true, true);
+      }
+    }
+    if (!any) break;
+  }
+
+  let violations = 0;
+  let minGap = Infinity;
+  for (let i = 0; i < n; i++) {
+    const a = box(i, pos[i][0], pos[i][1]);
+    for (const o of obstacles) {
+      const d = rectGap(a, o);
+      minGap = Math.min(minGap, d);
+      if (d < gap - .5) violations += gap - d;
+    }
+    for (let j = i + 1; j < n; j++) {
+      const d = rectGap(a, box(j, pos[j][0], pos[j][1]));
+      minGap = Math.min(minGap, d);
+      if (d < gap - .5) violations += gap - d;
+    }
+  }
+  return { pos, violations, minGap };
+}
+
+function spreadLayout(nodes, obstacles, W, H, initial, desired, edge, iterations=180) {
+ const n=nodes.length;
+ const pos=initial.map(p=>p.slice());
+ for(let step=0;step<iterations;step++){
+   const F=nodes.map(()=>[0,0]);
+   const push=(i,a,b,other,strength)=>{
+     const dx=a[0]-b[0],dy=a[1]-b[1];
+     const sx=Math.abs(dx)-(a[2]+b[2])/2;
+     const sy=Math.abs(dy)-(a[3]+b[3])/2;
+     if(sx>=desired||sy>=desired)return null;
+     let d;
+     if(sx<0&&sy<0)d=Math.max(sx,sy);
+     else if(sx<0)d=sy;
+     else if(sy<0)d=sx;
+     else d=Math.hypot(sx,sy);
+     if(d>=desired)return null;
+     let fx=0,fy=0;
+     if(sx>0&&sy>0){
+       fx=Math.sign(dx||1)*sx/d*(desired-d);
+       fy=Math.sign(dy||1)*sy/d*(desired-d);
+     }else if(sx>sy){
+       fx=Math.sign(dx||1)*(desired-sx);
+     }else{
+       fy=Math.sign(dy||1)*(desired-sy);
+     }
+     F[i][0]+=fx*strength;F[i][1]+=fy*strength;
+     return [fx,fy];
+   };
+   const A=nodes.map((nd,i)=>[pos[i][0],pos[i][1],nd.w,nd.h]);
+   for(let i=0;i<n;i++){
+     for(let j=i+1;j<n;j++){
+       const f=push(i,A[i],A[j],j,.22);
+       if(f){F[j][0]-=f[0]*.22;F[j][1]-=f[1]*.22;}
+     }
+     for(const o of obstacles){
+       push(i,A[i],[(o[0]+o[2])/2,(o[1]+o[3])/2,o[2]-o[0],o[3]-o[1]],-1,.45);
+     }
+   }
+   for(let i=0;i<n;i++){
+     const nd=nodes[i];
+     pos[i][0]=Math.max(edge+nd.w/2,Math.min(W-edge-nd.w/2,pos[i][0]+Math.max(-8,Math.min(8,F[i][0]))));
+     pos[i][1]=Math.max(edge+nd.h/2,Math.min(H-edge-nd.h/2,pos[i][1]+Math.max(-8,Math.min(8,F[i][1]))));
+   }
+ }
+ return pos;
+}
+function layoutScore(nodes,obstacles,pos,gap){
+ let violations=0,minGap=Infinity;
+ const box=i=>[pos[i][0]-nodes[i].w/2,pos[i][1]-nodes[i].h/2,pos[i][0]+nodes[i].w/2,pos[i][1]+nodes[i].h/2];
+ for(let i=0;i<nodes.length;i++){
+  const a=box(i);
+  for(const o of obstacles){const d=rectGap(a,o);minGap=Math.min(minGap,d);if(d<gap)violations+=gap-d;}
+  for(let j=i+1;j<nodes.length;j++){const d=rectGap(a,box(j));minGap=Math.min(minGap,d);if(d<gap)violations+=gap-d;}
+ }
+ return {violations,minGap};
+}
+
+  // Final positions are arranged on the screen; the release flights end at these points.
+  const desktopLayout = [
+    [.075,.155], [.845,.195], [.835,.725], [.075,.805],
+    [.585,.105], [.275,.885],
+    [.105,.490], [.205,.800], [.925,.450],
+    [.535,.900], [.305,.120],
+    [.405,.910], [.685,.100], [.175,.110],
+    [.935,.610],
+    [.185,.320], [.950,.885],
+    [.435,.110], [.665,.920]
+  ];
+  const mobileLayout = [
+    [.155,.375], [.835,.350], [.840,.825], [.155,.825],
+    [.460,.310], [.850,.955],
+    [.150,.555], [.155,.700], [.850,.575],
+    [.650,.950], [.650,.315],
+    [.300,.430], [.835,.455], [.200,.285],
+    [.850,.705],
+    [.120,.955], [.650,.435],
+    [.475,.420], [.360,.950]
+  ];
+  const desktopFactors = [.96,.94,.91,.94,.88,.89,.84,.85,.84,.82,.82,.82,.82,.86,.81,.83,.81];
+  const mobileFactors  = [1.0,.96,.95,.97,.90,.90,.90,.88,.88,.82,.84,.82,.82,.86,.82,.86,.84];
+  const restingTilts = [-.20,.17,-.13,.20,.24,-.22,-.11,.10,.08,-.14,.13,-.11,.09,.12,-.08,-.20,.18];
+
+  items.forEach((it, i) => {
+    const f = (a, b, k) => a + (b - a) * (((i * k) % 17) / 16);
+    it.rz = restingTilts[i];
+    it.floatMotion = {
+      ax: f(3.0, 6.2, 5),
+      ay: f(3.2, 6.8, 7),
+      sx: f(.48, 1.12, 3),
+      sy: f(.55, 1.23, 11),
+      sr: f(.43, 1.05, 13),
+      px: (i * 2.39996 + .35) % (Math.PI * 2),
+      py: (i * 1.713 + 1.2) % (Math.PI * 2),
+      pr: (i * 2.897 + 2.1) % (Math.PI * 2),
+      rot: f(.035, .078, 9)
+    };
+    // Keep distant objects calmer to preserve the sense of depth.
+    if (it.layer === 'back') {
+      it.floatMotion.ax *= .72;
+      it.floatMotion.ay *= .72;
+    }
+    it.baseScale = { sc: it.sc, mobSc: it.mobSc };
+    it.sc *= desktopFactors[i];
+    it.mobSc *= mobileFactors[i];
+  });
+
+  const cornerEls = [
+    trailSection.querySelector('#kv6DofTl'),
+    trailSection.querySelector('#kv6DofBr')
+  ];
+  const cornerAngles = [-14 * Math.PI / 180, 12 * Math.PI / 180];
+
+  const cornerCache = new WeakMap();
+  function localBoxCorners(group) {
+    if (cornerCache.has(group)) return cornerCache.get(group);
+    group.updateMatrixWorld(true);
+    const inv = new THREE.Matrix4().copy(group.matrixWorld).invert();
+    const result = [];
+    group.traverse(o => {
+      if (!o.isMesh || !o.geometry || o.material.map === shadowTex || o === phoneGlowMesh) return;
+      if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+      const b = o.geometry.boundingBox;
+      // Use the actual vertices for rounded bodies; cache a reduced set of extremes below.
+      const rel = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld);
+      const p = o.geometry.attributes.position;
+      // Sample vertices and always include directional extremes in local space.
+      const pts = [];
+      const step = Math.max(1, Math.floor(p.count / 96));
+      for (let k = 0; k < p.count; k += step) {
+        pts.push(new THREE.Vector3().fromBufferAttribute(p, k).applyMatrix4(rel));
+      }
+      const positions = [];
+      for (let k = 0; k < p.count; k++) positions.push(new THREE.Vector3().fromBufferAttribute(p, k).applyMatrix4(rel));
+      for (let a = 0; a < 24; a++) {
+        const ang = a / 24 * Math.PI * 2;
+        for (const dz of [-.35, 0, .35]) {
+          const dx = Math.cos(ang), dy = Math.sin(ang);
+          let best = null, value = -Infinity;
+          for (const v of positions) {
+            const q = v.x * dx + v.y * dy + v.z * dz;
+            if (q > value) { value = q; best = v; }
+          }
+          if (best) pts.push(best);
+        }
+      }
+      result.push(...pts);
+    });
+    const unique = new Map();
+    for (const v of result) unique.set(v.x.toFixed(4) + ',' + v.y.toFixed(4) + ',' + v.z.toFixed(4), v);
+    cornerCache.set(group, [...unique.values()]);
+    return result;
+  }
+
+  const layoutMatrix = new THREE.Matrix4();
+  const layoutQuat = new THREE.Quaternion();
+  const layoutEuler = new THREE.Euler();
+  const layoutPos = new THREE.Vector3();
+  const layoutScale = new THREE.Vector3();
+  const layoutVec = new THREE.Vector3();
+
+  function boundsAt(group, x, y, z, sc, rx, ry, rz, view) {
+    layoutEuler.set(rx, ry, rz, group.rotation.order);
+    layoutQuat.setFromEuler(layoutEuler);
+    layoutPos.set(x, y, z);
+    layoutScale.set(sc, sc, sc);
+    layoutMatrix.compose(layoutPos, layoutQuat, layoutScale);
+    return projectPoints(localBoxCorners(group), layoutMatrix, view);
+  }
+
+  function projectPoints(points, matrix, view) {
+    let l = Infinity, t = Infinity, r = -Infinity, b = -Infinity;
+    const tan = Math.tan(camera.fov * Math.PI / 360);
+    for (let i = 0; i < points.length; i++) {
+      layoutVec.copy(points[i]).applyMatrix4(matrix);
+      const d = Math.max(.1, view.camZ - layoutVec.z) * tan;
+      const x = view.W * .5 + layoutVec.x / (d * camera.aspect) * view.W * .5;
+      const y = view.H * .5 - layoutVec.y / d * view.H * .5;
+      if (x < l) l = x;
+      if (x > r) r = x;
+      if (y < t) t = y;
+      if (y > b) b = y;
+    }
+    return [l, t, r, b];
+  }
+
+  function currentBounds(group, view) {
+    group.updateMatrixWorld(true);
+    return projectPoints(localBoxCorners(group), group.matrixWorld, view);
+  }
+
+  function finalDOMBounds(rect) {
+    const lines = [...trailSection.querySelectorAll('.kv6-line')];
+    const poster = trailSection.querySelector('.kv6-poster');
+    const title = trailSection.querySelector('.kv6-title');
+    const corners = cornerEls.filter(Boolean);
+    const els = [...lines, poster, title, ...corners].filter(Boolean);
+    const saved = els.map(el => el.getAttribute('style'));
+    lines.forEach((line, idx) => {
+      line.style.setProperty('animation', 'none', 'important');
+      line.style.setProperty('transform', idx === 1 ? 'rotate(-2.2deg)' : 'none', 'important');
+    });
+    if (poster) poster.style.setProperty('transform', 'none', 'important');
+    if (title) title.style.setProperty('animation', 'none', 'important');
+    corners.forEach(el => {
+      const idx = cornerEls.indexOf(el);
+      el.style.setProperty('transform', 'rotate(' + (idx === 0 ? -14 : 12) + 'deg)', 'important');
+    });
+    const local = el => {
+      const b = el.getBoundingClientRect();
+      return [b.left - rect.left, b.top - rect.top, b.right - rect.left, b.bottom - rect.top];
+    };
+    const titles = lines.map(local);
+    const cornerBoxes = cornerEls.map(el => {
+      if (!el || getComputedStyle(el).display === 'none') return null;
+      return local(el);
+    });
+    els.forEach((el, i) => {
+      if (saved[i] === null) el.removeAttribute('style');
+      else el.setAttribute('style', saved[i]);
+    });
+    return { titles, corners: cornerBoxes };
+  }
+
+  let sceneLayout = null;
+  let layoutDirty = true;
+  if (document.fonts) {
+    document.fonts.ready.then(() => { layoutDirty = true; });
+    if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => { layoutDirty = true; });
+  }
+
+  function expandBounds(b, x, y = x) {
+    return [b[0] - x, b[1] - y, b[2] + x, b[3] + y];
+  }
+
+  function getSceneLayout(view, mob, narrowT, spreadX) {
+    const { W, H, camZ } = view;
+    const key = [W, H, mob, camera.aspect.toFixed(4)].join(':');
+    if (sceneLayout && sceneLayout.key === key && !layoutDirty) return sceneLayout;
+    layoutDirty = false;
+
+    const tan = Math.tan(camera.fov * Math.PI / 360);
+    const toWorld = (x, y, z) => {
+      const hh = (camZ - z) * tan;
+      return [((x / W) * 2 - 1) * hh * camera.aspect, (1 - (y / H) * 2) * hh];
+    };
+    const toScreen = (x, y, z) => {
+      const hh = (camZ - z) * tan;
+      return [W / 2 + x / (hh * camera.aspect) * W / 2, H / 2 - y / hh * H / 2];
+    };
+
+    const dom = finalDOMBounds(view.rect);
+    const phoneX = mob ? 0 : 2.68 * spreadX;
+    const phoneY = mob ? -1.32 : -.10;
+    const phoneZ = mob ? 0 : .36;
+    const phoneSc = mob ? .76 : lerp(1.05, .94, narrowT);
+    let phone = [Infinity, Infinity, -Infinity, -Infinity];
+    for (const a of [-.035, .035]) {
+      for (const dz of [0, .07]) {
+        const b = boundsAt(phoneGroup, phoneX, phoneY, phoneZ + dz, phoneSc, -.06, -.26 + a, -.08, view);
+        phone = [Math.min(phone[0], b[0]), Math.min(phone[1], b[1]), Math.max(phone[2], b[2]), Math.max(phone[3], b[3])];
+      }
+    }
+    const obstacles = [expandBounds(phone, 5, 3), ...dom.titles.map(b => expandBounds(b, 3, 3))];
+    dom.corners.forEach(b => { if (b) obstacles.push(expandBounds(b, 4, 4)); });
+
+    const prefs = mob ? mobileLayout : desktopLayout;
+    const descriptors = [];
+    items.forEach((it, i) => {
+      const z = mob ? it.fz * .55 : it.fz;
+      const sc = mob ? it.mobSc : it.sc * lerp(1, .92, narrowT);
+      const fm = it.floatMotion;
+      const mobileMotion = mob ? .42 : 1;
+      descriptors.push({
+        group: it.group, z, sc, rx: it.rx, ry: it.ry, rz: it.rz,
+        padX: fm.ax * mobileMotion + (mob ? 1.5 : 4),
+        padY: fm.ay * mobileMotion + (mob ? 1.5 : 4),
+        rot: fm.rot
+      });
+    });
+    descriptors.push({
+      group: launchGroup, z: mob ? .55 : .92,
+      sc: (mob ? .36 : .62 * lerp(1, .90, narrowT)),
+      rx: .04, ry: -.12, rz: .06,
+      padX: mob ? 2 : 5, padY: mob ? 2 : 5, rot: .06
+    });
+    descriptors.push({
+      group: notifs[0].mesh, z: 1.55,
+      sc: mob ? .44 : .76 * lerp(1, .90, narrowT),
+      rx: 0, ry: 0, rz: 0,
+      padX: 2, padY: 2, rot: 0
+    });
+
+    const gap = mob ? 17 : 21;
+    const edge = mob ? 9 : 16;
+    let best = null;
+
+    for (let attempt = 0; attempt < 5; attempt++) {
+      const nodes = descriptors.map((d, i) => {
+        // Secondary posts and reactions shrink first only if a viewport is unusually crowded.
+        const factor = attempt === 0 ? 1 : Math.pow(i < 4 ? .96 : .91, attempt);
+        const sc = d.sc * factor;
+        const [wx, wy] = toWorld(W / 2, H / 2, d.z);
+        let union = [Infinity, Infinity, -Infinity, -Infinity];
+        const poses = [[0, 0, 0]];
+        for (const ax of [-1, 1]) for (const ay of [-1, 1]) for (const az of [-1, 1]) poses.push([ax, ay, az]);
+        for (const q of poses) {
+          const b = boundsAt(d.group, wx, wy, d.z, sc * (i >= 11 && i < 17 ? 1.035 : 1),
+            d.rx + q[0] * d.rot * .65, d.ry + q[1] * d.rot * .75, d.rz + q[2] * d.rot, view);
+          union = [Math.min(union[0], b[0]), Math.min(union[1], b[1]), Math.max(union[2], b[2]), Math.max(union[3], b[3])];
+        }
+        const w = union[2] - union[0] + d.padX * 2;
+        const h = union[3] - union[1] + d.padY * 2;
+        return {
+          w, h, sc, z: d.z,
+          offsetX: (union[0] + union[2]) / 2 - W / 2,
+          offsetY: (union[1] + union[3]) / 2 - H / 2,
+          px: prefs[i][0] * W, py: prefs[i][1] * H,
+          priority: (i < 4 ? 100000 : 0) + w * h,
+          weight: i < 4 ? 1.5 : 1
+        };
+      });
+
+      const solved = solveLayout(nodes, obstacles, W, H, gap, edge);
+      let pos = spreadLayout(nodes, obstacles, W, H, solved.pos, mob ? 21 : 43, edge, mob ? 100 : 180);
+      let score = layoutScore(nodes, obstacles, pos, gap);
+      const originalScore = layoutScore(nodes, obstacles, solved.pos, gap);
+      if (originalScore.violations + .1 < score.violations) {
+        pos = solved.pos;
+        score = originalScore;
+      }
+      const result = { nodes, pos, score };
+      if (!best || score.violations < best.score.violations) best = result;
+      if (score.violations < 1) break;
+    }
+
+    const entries = best.nodes.map((nd, i) => {
+      const cx = best.pos[i][0], cy = best.pos[i][1];
+      const [x, y] = toWorld(cx - nd.offsetX, cy - nd.offsetY, nd.z);
+      return {
+        x, y, z: nd.z, sc: nd.sc, cx, cy,
+        w: nd.w, h: nd.h,
+        box: [cx - nd.w / 2, cy - nd.h / 2, cx + nd.w / 2, cy + nd.h / 2]
+      };
+    });
+
+    sceneLayout = {
+      key, entries, toWorld, toScreen, obstacles, phone, corners: dom.corners,
+      score: best.score
+    };
+    return sceneLayout;
+  }
+
+  function makeHover() {
+    return {
+      x: 0, y: 0, rx: 0, ry: 0, rz: 0, a: 0,
+      v: { x: 0, y: 0, rx: 0, ry: 0, rz: 0, a: 0 },
+      direct: false, pulseAt: -10, pulse: 0
+    };
+  }
+  const itemHover = items.map(makeHover);
+  const phoneHover = makeHover();
+  const launchHover = makeHover();
+  const cornerHover = [makeHover(), makeHover()];
+
+  function stepHover(h, target, dt) {
+    if (dt <= 0) return;
+    const steps = Math.max(1, Math.ceil(dt / (1 / 120)));
+    const s = dt / steps;
+    const omega = 14.5;
+    const damping = .76;
+    for (const k of ['x', 'y', 'rx', 'ry', 'rz', 'a']) {
+      const goal = target[k] || 0;
+      for (let j = 0; j < steps; j++) {
+        const acc = omega * omega * (goal - h[k]) - 2 * damping * omega * h.v[k];
+        h.v[k] += acc * s;
+        h[k] += h.v[k] * s;
+      }
+      if (Math.abs(goal - h[k]) < .0001 && Math.abs(h.v[k]) < .0001) {
+        h[k] = goal;
+        h.v[k] = 0;
+      }
+    }
+  }
+
+  function resetHover(h) {
+    for (const k of ['x', 'y', 'rx', 'ry', 'rz', 'a']) {
+      h[k] = 0;
+      h.v[k] = 0;
+    }
+    h.direct = false;
+    h.pulse = 0;
+    h.pulseAt = -10;
+  }
+
+  const allHover = [...itemHover, phoneHover, launchHover, ...cornerHover];
+
   const projVec = new THREE.Vector3();
   let lastBoom = false;
   let lastTickStep = -1;
@@ -1098,26 +1644,6 @@ export async function initHeroV6(backContainer, frontContainer, opts = {}) {
     const mob = isMobile();
 
     const canParallax = parallaxAllowed();
-    if (!canParallax) {
-      releaseParallax();
-      parallax.x = parallax.y = parallax.vx = parallax.vy = 0;
-    } else if (t <= INTRO_END) {
-      parallax.x = parallax.y = parallax.vx = parallax.vy = 0;
-    } else if (parallaxDt > 0) {
-      const k = 1 - Math.exp(-parallaxDt * 6.8);
-      const txm = parallax.active ? parallax.tx : 0;
-      const tym = parallax.active ? parallax.ty : 0;
-      parallax.vx = lerp(parallax.vx, txm, k);
-      parallax.vy = lerp(parallax.vy, tym, k);
-      parallax.x = lerp(parallax.x, parallax.vx, k);
-      parallax.y = lerp(parallax.y, parallax.vy, k);
-      if (!parallax.active && Math.abs(parallax.x) + Math.abs(parallax.y) < .0001) {
-        parallax.x = parallax.y = parallax.vx = parallax.vy = 0;
-      }
-    }
-    const interaction = canParallax ? smoothstep(INTRO_END, INTRO_END + .45, t) * (1 - smoothstep(0, .45, scrollP)) : 0;
-    const mouseX = parallax.x * interaction;
-    const mouseY = parallax.y * interaction;
 
     scrollP = manualScroll ? scrollTarget : lerp(scrollP, scrollTarget, 0.16);
 
@@ -1133,6 +1659,113 @@ export async function initHeroV6(backContainer, frontContainer, opts = {}) {
     const boomDt = t - BOOM_T;
     const buildup = .65 * smoothstep(.48, BOOM_T, t) * (1 - smoothstep(BOOM_T, BOOM_T + .70, t));
     const flash = 0;
+
+    const viewRect = frontContainer.getBoundingClientRect();
+    const view = {
+      W: Math.max(1, frontContainer.clientWidth || window.innerWidth),
+      H: Math.max(1, frontContainer.clientHeight || window.innerHeight),
+      camZ: baseCamZ,
+      rect: viewRect
+    };
+    camera.position.set(0, 0, baseCamZ);
+    camera.lookAt(0, 0, 0);
+    camera.updateMatrixWorld(true);
+    const layout = getSceneLayout(view, mob, narrowT, spreadX);
+
+    const interaction = canParallax ? smoothstep(INTRO_END, INTRO_END + .45, t) * (1 - smoothstep(0, .45, scrollP)) : 0;
+    let cursorX = 0, cursorY = 0;
+    let cursorInside = false;
+    if (canParallax && parallax.active && interaction > 0) {
+      cursorX = (parallax.clientX - viewRect.left) * view.W / Math.max(1, viewRect.width);
+      cursorY = (parallax.clientY - viewRect.top) * view.H / Math.max(1, viewRect.height);
+      cursorInside = cursorX >= 0 && cursorY >= 0 && cursorX <= view.W && cursorY <= view.H;
+    }
+
+    const candidates = [];
+    items.forEach((it, i) => {
+      candidates.push({ h: itemHover[i], box: it.baseBox || layout.entries[i].box, enabled: it.group.visible !== false });
+    });
+    candidates.push({ h: launchHover, box: launchGroup.userData.baseBox || layout.entries[17].box, enabled: launchGroup.visible && !!launchGroup.userData.settled });
+    cornerEls.forEach((el, i) => {
+      if (layout.corners[i] && !mob) {
+        candidates.push({ h: cornerHover[i], box: layout.corners[i], enabled: true });
+      }
+    });
+
+    const pointDistance = (x, y, b) => Math.hypot(
+      Math.max(b[0] - x, 0, x - b[2]),
+      Math.max(b[1] - y, 0, y - b[3])
+    );
+    let selected = null;
+    let bestScore = Infinity;
+    const phoneBox = phoneGroup.userData.baseBox || layout.phone;
+    const overPhone = cursorInside && pointDistance(cursorX, cursorY, phoneBox) === 0;
+
+    if (cursorInside && !overPhone) {
+      for (const c of candidates) {
+        if (!c.enabled) continue;
+        const b = c.box;
+        const w = Math.max(1, b[2] - b[0]), h = Math.max(1, b[3] - b[1]);
+        const cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2;
+        const dist = Math.hypot(cursorX - cx, cursorY - cy);
+        const outside = pointDistance(cursorX, cursorY, b);
+        const reach = Math.max(w, h) * 1.5;
+        // React near this object only. The closest object receives the response.
+        const localReach = Math.min(reach, Math.hypot(w, h) * .5 + Math.max(w, h) * .75);
+        if (dist > localReach) continue;
+        const score = outside === 0 ? -1 + dist / Math.max(1, localReach) * .5 :
+          dist / localReach + outside / Math.max(w, h) * .25;
+        if (score < bestScore) {
+          bestScore = score;
+          selected = { ...c, cx, cy, w, height: h, dist, localReach, outside };
+        }
+      }
+    }
+
+    const hoverTargets = new Map();
+    if (selected) {
+      const c = selected;
+      const dx = cursorX - c.cx, dy = cursorY - c.cy;
+      const direct = c.outside === 0;
+      const influence = (1 - smoothstep(c.localReach * .55, c.localReach, c.dist)) * interaction;
+      const pull = Math.min(21, c.dist * .55) * influence;
+      const ux = c.dist > .001 ? dx / c.dist : 0;
+      const uy = c.dist > .001 ? dy / c.dist : 0;
+      let nx = dx / Math.max(12, c.w * .62);
+      let ny = dy / Math.max(12, c.height * .62);
+      const norm = Math.hypot(nx, ny);
+      if (norm > 1) { nx /= norm; ny /= norm; }
+      const tilt = 18 * Math.PI / 180;
+      hoverTargets.set(c.h, {
+        x: ux * pull, y: uy * pull,
+        rx: ny * tilt * influence,
+        ry: nx * tilt * influence,
+        rz: nx * .045 * influence,
+        a: influence
+      });
+      if (direct && !c.h.direct) c.h.pulseAt = t;
+    }
+    for (const c of candidates) {
+      c.h.direct = !!(selected && selected.h === c.h && selected.outside === 0);
+    }
+
+    if (overPhone) {
+      const cx = (phoneBox[0] + phoneBox[2]) / 2, cy = (phoneBox[1] + phoneBox[3]) / 2;
+      const nx = Math.max(-1, Math.min(1, (cursorX - cx) / Math.max(1, (phoneBox[2] - phoneBox[0]) / 2)));
+      const ny = Math.max(-1, Math.min(1, (cursorY - cy) / Math.max(1, (phoneBox[3] - phoneBox[1]) / 2)));
+      hoverTargets.set(phoneHover, { x: 0, y: 0, rx: ny * .075 * interaction, ry: nx * .10 * interaction, rz: 0, a: interaction });
+    }
+
+    for (const h of allHover) {
+      if (!canParallax || t <= INTRO_END) {
+        resetHover(h);
+      } else {
+        stepHover(h, hoverTargets.get(h) || {}, parallaxDt);
+        const age = t - h.pulseAt;
+        h.pulse = age >= 0 && age < .85 ? Math.sin(age / .85 * Math.PI * 2) * Math.exp(-age * 3.4) * interaction : 0;
+      }
+    }
+    const mouseX = 0, mouseY = 0;
 
     // Periodic post launch out of phone every 2.8s starting at t = 2.8s
     const launchPeriod = 2.8;
@@ -1157,7 +1790,7 @@ export async function initHeroV6(backContainer, frontContainer, opts = {}) {
       lastBoom = isBoom;
       if (opts.onBoomChange) opts.onBoomChange(isBoom, t);
     }
-    if (opts.onTime) opts.onTime(t, flash, buildup, scrollP, mouseX, mouseY);
+    if (opts.onTime) opts.onTime(t, flash, buildup, scrollP, mouseX, mouseY, cornerHover);
 
     // Scroll transition curves (smooth, bidirectional!)
     const suckP = smoothstep(0.0, 0.64, scrollP);
@@ -1174,15 +1807,15 @@ export async function initHeroV6(backContainer, frontContainer, opts = {}) {
     const phoneHomeY = mob ? -1.32 : -0.10;
     const phoneHomeZ = mob ? 0.0 : 0.36;
 
-    let px = phoneHomeX - mouseX * .035;
-    let py = lerp(phoneHomeY - (mob ? .85 : 1.05), phoneHomeY, enter) - mouseY * .025 - exitP * (mob ? 3.8 : 4.3);
+    let px = phoneHomeX;
+    let py = lerp(phoneHomeY - (mob ? .85 : 1.05), phoneHomeY, enter) - exitP * (mob ? 3.8 : 4.3);
     let pz = lerp(phoneHomeZ - 2.15, phoneHomeZ, enter) - exitP * 0.8;
 
     const phoneSpring = Math.sin(phoneP * Math.PI) * (1 - phoneP);
     const turn = enter + phoneSpring * .16;
-    let prY = -.26 - (25 * Math.PI / 180) * (1 - turn) + Math.sin(t * .65) * .035 * smoothstep(.8, 2, t) + mouseX * .045;
-    let prX = -.06 + (12 * Math.PI / 180) * (1 - turn) + exitP * .48 - mouseY * .035;
-    let prZ = lerp(-.20, -.08, enter) - exitP * .18 - mouseX * .012;
+    let prY = -.26 - (25 * Math.PI / 180) * (1 - turn) + Math.sin(t * .65) * .035 * smoothstep(.8, 2, t);
+    let prX = -.06 + (12 * Math.PI / 180) * (1 - turn) + exitP * .48;
+    let prZ = lerp(-.20, -.08, enter) - exitP * .18;
 
     if (launchPulse > 0.01 && scrollP < 0.15) {
       pz += launchPulse * 0.07;
@@ -1193,6 +1826,13 @@ export async function initHeroV6(backContainer, frontContainer, opts = {}) {
     const basePhoneSc = mob ? 0.76 : lerp(1.05, 0.94, narrowT);
     phoneGroup.scale.setScalar(basePhoneSc * lerp(.78, 1, enter) * (1 - exitP * 0.22));
     phoneGroup.visible = phoneAlpha > .001;
+    if (t > INTRO_END && scrollP < .45) {
+      phoneGroup.userData.baseBox = currentBounds(phoneGroup, view);
+      phoneGroup.rotation.x += phoneHover.rx;
+      phoneGroup.rotation.y += phoneHover.ry;
+    } else {
+      phoneGroup.userData.baseBox = null;
+    }
 
     // Glowing halo behind phone during buildup, suction, or post-launch!
     const glowAmt = Math.max(buildup * .75, launchPulse * .24, suckP * (1 - exitP) * .72);
@@ -1262,41 +1902,40 @@ export async function initHeroV6(backContainer, frontContainer, opts = {}) {
       }
       it.group.visible = true;
 
-      let tx = mob ? it.mobX : (it.fx * spreadX);
-      let ty = mob ? it.mobY : it.fy;
-      const tz = mob ? (it.fz * 0.55) : it.fz;
-      const scBase = mob ? it.mobSc : (it.sc * lerp(1.0, 0.92, narrowT));
+      const home = layout.entries[it.index];
+      const tx = home.x;
+      const ty = home.y;
+      const tz = home.z;
+      const scBase = home.sc;
 
-      // Clamp target coordinates inside exact visible camera frustum at depth tz!
       const distZ = Math.max(2.0, camZ - tz);
       const visHalfH = distZ * tanHalfFov;
       const visHalfW = visHalfH * aspect;
-      const padX = (it.halfW || 0.5) * (scBase / (it.sc || 1)) + 0.16;
-      const padY = (it.halfH || 0.5) * (scBase / (it.sc || 1)) + 0.16;
-      tx = Math.max(-visHalfW + padX, Math.min(visHalfW - padX, tx));
-      ty = Math.max(-visHalfH + padY, Math.min(visHalfH - padY, ty));
+      const unitsPerPixel = 2 * visHalfH / view.H;
+      const padX = home.w * .5 * unitsPerPixel + .04;
+      const padY = home.h * .5 * unitsPerPixel + .04;
 
       const p = clamp01(dt / it.duration);
       const ease = burstCurve(p);
 
-      // Gentle floating fades in only after the object has reached its place.
+      // Each object floats independently with its own amplitude, speed and phase.
       const floatT = Math.max(0, dt - .65);
       const floatIn = smoothstep(0, 1.35, floatT);
-      const dx = (Math.sin(floatT * .62 + it.phase) - Math.sin(it.phase)) * it.orbitAmpX * .36 * floatIn;
-      const dy = Math.sin(floatT * .72 + it.phase * .5) * it.orbitAmpY * .48 * floatIn;
+      const fm = it.floatMotion;
+      const motionScale = mob ? .42 : 1;
+      const dx = Math.sin(floatT * fm.sx + fm.px) * fm.ax * motionScale * unitsPerPixel * floatIn;
+      const dy = Math.sin(floatT * fm.sy + fm.py) * fm.ay * motionScale * unitsPerPixel * floatIn;
 
-      const loX = -visHalfW + padX, hiX = visHalfW - padX;
-      const loY = -visHalfH + padY, hiY = visHalfH - padY;
-      const tx2 = Math.max(loX, Math.min(hiX, tx + dx));
-      const ty2 = Math.max(loY, Math.min(hiY, ty + dy));
+      const loX = Math.min(-visHalfW + padX, tx - Math.abs(fm.ax * motionScale * unitsPerPixel));
+      const hiX = Math.max(visHalfW - padX, tx + Math.abs(fm.ax * motionScale * unitsPerPixel));
+      const loY = Math.min(-visHalfH + padY, ty - Math.abs(fm.ay * motionScale * unitsPerPixel));
+      const hiY = Math.max(visHalfH - padY, ty + Math.abs(fm.ay * motionScale * unitsPerPixel));
+      const tx2 = tx + dx;
+      const ty2 = ty + dy;
 
       const depth = clamp01((it.fz + .9) / 2.28);
-      const depthDir = it.layer === 'back' ? -1 : 1;
-      const depthAmt = depthDir * lerp(.28, 1, depth);
-      const mx = mouseX * .25 * depthAmt;
-      const my = mouseY * .16 * depthAmt;
-      const targetX = addWithin(tx2, mx, loX, hiX);
-      const targetY = addWithin(ty2, my, loY, hiY);
+      const targetX = tx2;
+      const targetY = ty2;
 
       const vx = targetX - phoneHomeX, vy = targetY - phoneHomeY;
       const len = Math.max(.001, Math.hypot(vx, vy));
@@ -1343,38 +1982,47 @@ export async function initHeroV6(backContainer, frontContainer, opts = {}) {
         z = lerp(z, pz + 0.1, suckP);
       }
 
-      // Heartbeat pulse when mouse hovers near Like badge!
-      let heartBoost = 1.0;
-      if (it === likeItem && !mob && scrollP < 0.15) {
-        projVec.set(x, y, z).project(camera);
-        const dHover = Math.hypot(pointer.tx - projVec.x, pointer.ty - projVec.y);
-        const isHovering = forcedLikeHover || (pointer.active && dHover < 0.30);
-        it.hover = lerp(it.hover || 0, isHovering ? 1 : 0, .12);
-        if (it.hover > .001) {
-          const beatPhase = (t * 2.2) % 1;
-          const beat = Math.exp(-Math.pow((beatPhase - 0.14) / 0.07, 2)) + 0.72 * Math.exp(-Math.pow((beatPhase - 0.34) / 0.08, 2));
-          heartBoost = 1 + (0.12 + beat * 0.22) * it.hover;
-          z += 0.35 * it.hover;
-        }
-      }
-
-      it.group.position.set(x, y, z);
-
+      const h = itemHover[it.index];
       const popScale = it.isReaction ? (1 + launchPulse * .035) : 1.0;
       const suckScale = 1 - Math.pow(suckP, 1.35);
       const grow = burstCurve(clamp01(dt / (it.duration * .78)));
-      const finalSc = scBase * lerp(.12, 1, grow) * popScale * heartBoost * suckScale;
-      it.group.scale.setScalar(Math.max(0.001, finalSc));
-      setFade(it.fade, smoothstep(0, .16, dt));
+      const finalSc = scBase * lerp(.12, 1, grow) * popScale * suckScale;
 
       const spinLeft = 1 - softSpringFlight(p);
       const dir = it.index % 2 === 0 ? 1 : -1;
-      const tilt = lerp(.07, .21, depth);
-      it.group.rotation.set(
-        it.rx + Math.sin(floatT * .58 + it.phase) * .035 * floatIn + spinLeft * .72 * dir + suckP * 1.4 - mouseY * tilt * .72,
-        it.ry + Math.cos(floatT * .52 + it.phase) * .045 * floatIn + spinLeft * 1.35 * dir + suckP * 2.1 + mouseX * tilt,
-        it.rz + Math.sin(floatT * .48 + it.phase) * .025 * floatIn + spinLeft * .48 * dir + suckP * 1.8 - mouseX * tilt * .16
-      );
+      const baseRX = it.rx + Math.sin(floatT * fm.sy + fm.pr) * fm.rot * .65 * floatIn + spinLeft * .72 * dir + suckP * 1.4;
+      const baseRY = it.ry + Math.cos(floatT * fm.sx + fm.px) * fm.rot * .75 * floatIn + spinLeft * 1.35 * dir + suckP * 2.1;
+      const baseRZ = it.rz + Math.sin(floatT * fm.sr + fm.pr + .8) * fm.rot * floatIn + spinLeft * .48 * dir + suckP * 1.8;
+
+      it.group.position.set(x, y, z);
+      it.group.scale.setScalar(Math.max(.001, finalSc));
+      it.group.rotation.set(baseRX, baseRY, baseRZ);
+      setFade(it.fade, smoothstep(0, .16, dt));
+
+      it.baseBox = currentBounds(it.group, view);
+      const hoverActive = t > INTRO_END && suckP < .2 &&
+        (Math.abs(h.x) + Math.abs(h.y) + Math.abs(h.a) * 20 + Math.abs(h.rx) + Math.abs(h.ry)) > .002;
+      it.hoverPose = null;
+      if (hoverActive) {
+        const likeBeat = it === likeItem ? Math.sin(t * 8.8) * .008 * Math.max(0, h.a) : 0;
+        it.hoverPose = {
+          x, y, z, sc: finalSc, rx: baseRX, ry: baseRY, rz: baseRZ,
+          dx: h.x * unitsPerPixel,
+          dy: -h.y * unitsPerPixel,
+          drx: h.rx, dry: h.ry,
+          drz: h.rz + h.pulse * .11 * dir,
+          ds: Math.max(-.02, Math.min(.12, h.a * .10 + likeBeat)),
+          unitsPerPixel
+        };
+      }
+
+      const shadow = it.group.children[0];
+      if (shadow && shadow.material && shadow.material.map === shadowTex) {
+        const lift = hoverActive ? Math.max(0, Math.min(1.12, h.a)) : 0;
+        shadow.position.set(.08 + .07 * lift, -.14 - .10 * lift, -.14);
+        shadow.scale.setScalar(1 + .10 * lift);
+        shadow.material.opacity = clamp01(shadow.material.opacity * (1 + .38 * lift));
+      }
 
       it.trails.forEach((tr, k) => {
         const lag = .065 + k * .06;
@@ -1403,14 +2051,23 @@ export async function initHeroV6(backContainer, frontContainer, opts = {}) {
 
       const flyIn = softSpring(clamp01(launchLocalT / 1.10));
       const fadeOut = launchLocalT > 2.10 ? smoothstep(2.10, launchPeriod, launchLocalT) : 0;
-      const orbitX = mob ? 0.0 : (0.78 * spreadX);
-      const orbitY = mob ? 0.28 : 1.82;
-      const orbitZ = mob ? 0.55 : 0.92;
+      const launchHome = layout.entries[17];
+      const orbitX = launchHome.x;
+      const orbitY = launchHome.y;
+      const orbitZ = launchHome.z;
+      const launchUnit = 2 * (camZ - orbitZ) * tanHalfFov / view.H;
 
-      const arcY = Math.sin(clamp01(launchLocalT / 1.10) * Math.PI) * 0.25;
-      let lx = lerp(px, orbitX + Math.sin(launchLocalT * 1.5) * 0.14, flyIn);
-      let ly = lerp(py + 0.2, orbitY + Math.cos(launchLocalT * 1.3) * 0.10, flyIn) + arcY + fadeOut * 0.7;
-      let lz = lerp(pz + 0.2, orbitZ, clamp01(flyIn));
+      const arcY = Math.sin(clamp01(launchLocalT / 1.10) * Math.PI) * .25;
+      const destX = orbitX + Math.sin(launchLocalT * 1.5) * 3 * launchUnit;
+      const destY = orbitY + Math.cos(launchLocalT * 1.3) * 3 * launchUnit;
+      // Rise from the phone before moving across the upper part of the scene.
+      const f = clamp01(flyIn);
+      const extra = flyIn - f;
+      const controlX = lerp(px, destX, .18);
+      const controlY = destY;
+      let lx = (1-f)*(1-f)*px + 2*(1-f)*f*controlX + f*f*destX + extra*(destX-px);
+      let ly = (1-f)*(1-f)*(py+.2) + 2*(1-f)*f*controlY + f*f*destY + extra*(destY-py-.2);
+      let lz = lerp(pz + .2, orbitZ, clamp01(flyIn));
 
       if (suckP > 0.001) {
         lx = lerp(lx, px, suckP);
@@ -1419,66 +2076,141 @@ export async function initHeroV6(backContainer, frontContainer, opts = {}) {
       }
 
       const launchInteraction = smoothstep(.15, .9, launchLocalT) * (1 - suckP);
-      launchGroup.position.set(lx + mouseX * .12 * launchInteraction, ly + mouseY * .08 * launchInteraction, lz);
-      const lBaseSc = mob ? 0.42 : (0.76 * lerp(1.0, 0.90, narrowT));
+      launchGroup.position.set(lx, ly, lz);
+      const lBaseSc = launchHome.sc;
       const lSc = lBaseSc * lerp(.30, 1, easeOutSoft(launchLocalT / 1.0)) * (1 - .18 * fadeOut) * (1 - suckP);
-      launchGroup.scale.setScalar(Math.max(0.001, lSc));
+      launchGroup.scale.setScalar(Math.max(.001, lSc));
       setFade(launchFade, smoothstep(0, .40, launchLocalT) * (1 - fadeOut));
       launchGroup.rotation.set(
-        0.04 + (1 - easeOutSoft(launchLocalT / 1.1)) * 0.20,
-        -0.12 + (1 - easeOutSoft(launchLocalT / 1.1)) * 0.35 + Math.sin(launchLocalT * .9) * 0.06,
-        0.06 - fadeOut * 0.25
+        .04 + (1 - easeOutSoft(launchLocalT / 1.1)) * .20,
+        -.12 + (1 - easeOutSoft(launchLocalT / 1.1)) * .35 + Math.sin(launchLocalT * .9) * .04,
+        .06 - fadeOut * .25
       );
-      launchGroup.rotation.x -= mouseY * .08 * launchInteraction;
-      launchGroup.rotation.y += mouseX * .12 * launchInteraction;
+      if (suckP < .2) {
+        const b = currentBounds(launchGroup, view);
+        const shiftX = b[0] < 8 ? 8 - b[0] : (b[2] > view.W - 8 ? view.W - 8 - b[2] : 0);
+        const shiftY = b[1] < 8 ? 8 - b[1] : (b[3] > view.H - 8 ? view.H - 8 - b[3] : 0);
+        if (shiftX || shiftY) {
+          const unit = 2 * (camZ - lz) * tanHalfFov / view.H;
+          lx += shiftX * unit;
+          ly -= shiftY * unit;
+          launchGroup.position.set(lx, ly, lz);
+        }
+      }
+      launchGroup.userData.settled = launchLocalT >= 1.10;
+      launchGroup.userData.baseBox = currentBounds(launchGroup, view);
+      if (launchGroup.userData.settled && suckP < .2) {
+        const h = launchHover;
+        launchGroup.position.x += h.x * launchUnit;
+        launchGroup.position.y -= h.y * launchUnit;
+        launchGroup.rotation.x += h.rx * .65;
+        launchGroup.rotation.y += h.ry * .65;
+        launchGroup.scale.setScalar(Math.max(.001, lSc * (1 + Math.max(0, h.a) * .08)));
+        launchGroup.userData.hoverBase = {
+          x: lx, y: ly, z: lz, sc: lSc,
+          rx: launchGroup.rotation.x - h.rx * .65,
+          ry: launchGroup.rotation.y - h.ry * .65,
+          rz: .06 - fadeOut * .25,
+          dx: h.x * launchUnit, dy: -h.y * launchUnit,
+          drx: h.rx * .65, dry: h.ry * .65, drz: 0,
+          ds: Math.max(0, h.a) * .08
+        };
+      } else {
+        launchGroup.userData.hoverBase = null;
+      }
     } else {
       launchGroup.visible = false;
     }
 
-    // --- (B) POP-UP NOTIFICATION BUBBLES ON BRAND ICONS ---
-    notifs.forEach((nf) => {
+    // --- (B) POP-UP NOTIFICATIONS IN THEIR OWN FREE SPACE ---
+    const notificationHome = layout.entries[18];
+    notifs.forEach((nf, i) => {
       const parent = brandMap[nf.parentId];
-      if (!parent || !parent.group.visible || boomDt < 0.75 || suckP > 0.25) {
+      if (!parent || !parent.group.visible || boomDt < .75 || suckP > .25) {
         nf.mesh.visible = false;
         return;
       }
-      const cyclePos = ((boomDt - 0.75 - nf.startOffset) % 6.4 + 6.4) % 6.4;
-      if (cyclePos < 0 || cyclePos > 2.2) {
+      const elapsed = boomDt - .75;
+      const period = 2.4 * notifs.length;
+      const cyclePos = ((elapsed - i * 2.4) % period + period) % period;
+      if (cyclePos > 2.2 || (elapsed < period && elapsed < i * 2.4)) {
         nf.mesh.visible = false;
         return;
       }
       nf.mesh.visible = true;
-      const inP = easeOutSoft(clamp01(cyclePos / 0.65));
+      const inP = easeOutSoft(clamp01(cyclePos / .65));
       const outP = cyclePos > 1.65 ? smoothstep(1.65, 2.2, cyclePos) : 0;
       const vis = smoothstep(0, .40, cyclePos) * (1 - outP) * (1 - suckP * 4);
-
-      const nSc = (mob ? 0.64 : lerp(0.95, 0.86, narrowT)) * lerp(.82, 1, inP);
-      nf.mesh.scale.setScalar(nSc);
+      nf.mesh.scale.setScalar(notificationHome.sc * lerp(.88, 1, inP));
       nf.mat.opacity = clamp01(vis);
+      nf.mesh.position.set(notificationHome.x, notificationHome.y, notificationHome.z);
+    });
 
-      const pos = parent.group.position;
-      let nx = pos.x + nf.ox * (mob ? 0.55 : 1.0);
-      let ny = pos.y + nf.oy * (mob ? 0.70 : 1.0) + (1 - vis) * -0.12;
-      const nz = pos.z + 0.32;
-
-      // Keep notification bubble inside frustum too!
-      const dZ = Math.max(2.0, camZ - nz);
-      const vH = dZ * tanHalfFov;
-      const vW = vH * aspect;
-      nx = Math.max(-vW + 0.85 * nSc, Math.min(vW - 0.85 * nSc, nx));
-      ny = Math.max(-vH + 0.28 * nSc, Math.min(vH - 0.28 * nSc, ny));
-      if (!mob && nf.parentId === 'max') {
-        const cornerW = frontContainer.clientWidth || window.innerWidth;
-        const cornerH = frontContainer.clientHeight || window.innerHeight;
-        const reservedX = vW - (112 / cornerW) * 2 * vW;
-        const reservedY = vH - (112 / cornerH) * 2 * vH;
-        if (nx + .78 * nSc > reservedX && ny + .16 * nSc > reservedY) {
-          nx = reservedX - .78 * nSc;
+    // Keep the hovered object clear of its neighbours while preserving its 3D response.
+    if (t > INTRO_END && suckP < .2) {
+      const moving = [];
+      items.forEach((it, i) => {
+        if (it.group.visible && it.hoverPose) moving.push({ group: it.group, pose: it.hoverPose });
+      });
+      if (launchGroup.visible && launchGroup.userData.hoverBase) {
+        const h = launchHover;
+        if (Math.abs(h.x) + Math.abs(h.y) + Math.abs(h.a) > .002) {
+          moving.push({ group: launchGroup, pose: launchGroup.userData.hoverBase });
+        } else {
+          launchGroup.position.set(launchGroup.userData.hoverBase.x, launchGroup.userData.hoverBase.y, launchGroup.userData.hoverBase.z);
         }
       }
 
-      nf.mesh.position.set(nx, ny, nz);
-    });
+      const setPose = (group, q, amount, rotationOnly = false) => {
+        group.position.set(q.x + q.dx * amount, q.y + q.dy * amount, q.z);
+        const r = rotationOnly ? .35 : amount;
+        group.rotation.set(q.rx + q.drx * r, q.ry + q.dry * r, q.rz + q.drz * r);
+        group.scale.setScalar(Math.max(.001, q.sc * (1 + q.ds * amount)));
+      };
+
+      for (const m of moving) {
+        const others = [...layout.obstacles];
+        for (const it of items) {
+          if (it.group.visible && it.group !== m.group) others.push(currentBounds(it.group, view));
+        }
+        if (launchGroup.visible && launchGroup !== m.group && launchGroup.userData.settled && launchLocalT < 2.35) {
+          others.push(currentBounds(launchGroup, view));
+        }
+        for (const nf of notifs) {
+          if (nf.mesh.visible && nf.mat.opacity > .1) others.push(currentBounds(nf.mesh, view));
+        }
+
+        const safe = amount => {
+          setPose(m.group, m.pose, amount);
+          const b = currentBounds(m.group, view);
+          if (b[0] < 3 || b[1] < 3 || b[2] > view.W - 3 || b[3] > view.H - 3) return false;
+          for (const o of others) {
+            if (rectGap(b, o) < 16.6) return false;
+          }
+          return true;
+        };
+
+        if (!safe(1)) {
+          let lo = 0, hi = 1;
+          for (let k = 0; k < 9; k++) {
+            const mid = (lo + hi) / 2;
+            if (safe(mid)) lo = mid; else hi = mid;
+          }
+          // A small rotation can remain visible even when translation is limited.
+          setPose(m.group, m.pose, lo);
+          const baseTilt = Math.min(.45, lo + .25);
+          const q = m.pose;
+          const oldRX = m.group.rotation.x, oldRY = m.group.rotation.y;
+          m.group.rotation.x = q.rx + q.drx * baseTilt;
+          m.group.rotation.y = q.ry + q.dry * baseTilt;
+          const b = currentBounds(m.group, view);
+          if (others.some(o => rectGap(b, o) < 16.6) || b[0] < 3 || b[1] < 3 || b[2] > view.W - 3 || b[3] > view.H - 3) {
+            m.group.rotation.x = oldRX;
+            m.group.rotation.y = oldRY;
+          }
+        }
+      }
+    }
 
     backRenderer.render(backScene, camera);
     frontRenderer.render(frontScene, camera);
@@ -1580,9 +2312,15 @@ export async function initHeroV6(backContainer, frontContainer, opts = {}) {
         pixelRatio,
         parallax: { x: parallax.x, y: parallax.y, active: parallax.active },
         phoneTilt: [phoneGroup.rotation.x, phoneGroup.rotation.y, phoneGroup.position.x, phoneGroup.position.y],
+        hover: items.map((it, i) => ({ x: itemHover[i].x, y: itemHover[i].y, rx: itemHover[i].rx, ry: itemHover[i].ry, a: itemHover[i].a, rotation: [it.group.rotation.x, it.group.rotation.y, it.group.rotation.z] })),
+        phoneHover: { rx: phoneHover.rx, ry: phoneHover.ry, a: phoneHover.a },
+        layoutScore: sceneLayout ? sceneLayout.score : null,
         trailsVisible: items.reduce((n, it) => n + it.trails.filter(tr => tr.mesh.visible).length, 0),
         phone: { visible: phoneGroup.visible, opacity: phoneFade[0].mat.opacity, scale: phoneGroup.scale.x, bounds: measure(phoneGroup) },
-        icons: items.filter(it => it.id).map(it => ({ id: it.id, visible: it.group.visible, opacity: it.fade[1].mat.opacity, bounds: measure(it.group) }))
+        icons: items.filter(it => it.id).map(it => ({ id: it.id, visible: it.group.visible, opacity: it.fade[1].mat.opacity, bounds: measure(it.group) })),
+        all: items.map((it, idx) => ({ idx, id: it.id || it.kind || it.brand || ('item'+idx), layer: it.layer, visible: it.group.visible, bounds: measure(it.group), pos: [it.group.position.x, it.group.position.y, it.group.position.z].map(v=>+v.toFixed(3)), scale: +it.group.scale.x.toFixed(3) })),
+        notifs: notifs.map(nf => ({ id: nf.parentId, visible: nf.mesh.visible, opacity: +nf.mat.opacity.toFixed(2), bounds: measure(nf.mesh) })),
+        launch: { visible: launchGroup.visible, bounds: measure(launchGroup) }
       };
     },
   };

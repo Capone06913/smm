@@ -9711,7 +9711,7 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
       onBoomChange(active) {
         if (heroEl) heroEl.classList.toggle('is-boom', !!active);
       },
-      onTime(t, flash, buildup, scrollP, mouseX = 0, mouseY = 0) {
+      onTime(t, flash, buildup, scrollP, mouseX = 0, mouseY = 0, corners = null) {
         const unit = (v) => Math.max(0, Math.min(1, v));
         titleLines.forEach((line, idx) => {
           const base = idx === 1 ? -2.2 : 0;
@@ -9743,7 +9743,7 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
           posterEl.style.transform = 'translate3d(0,' + (-sp * 72).toFixed(1) + 'px,0) scale(' + (1 - sp * 0.14).toFixed(3) + ')';
           posterEl.style.opacity = String(Math.max(0, 1 - sp * 1.65).toFixed(3));
         }
-        const corner = (el, delay, angle) => {
+        const corner = (el, delay, angle, index) => {
           if (!el) return;
           const q = Math.max(0, Math.min(1, (t - delay) / 1.0));
           const e = q >= 1 ? 1 : 1 - Math.pow(1 - q, 3) * Math.cos(q * Math.PI * 1.5);
@@ -9751,12 +9751,22 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
           const o = Math.max(0, Math.min(1, (t - delay) / .65));
           const fade = o * o * (3 - 2 * o);
           const idle = Math.max(0, Math.min(1, (t - delay - 1.0) / 1.2));
-          const floatY = Math.sin((t - delay - 1.2) * .72) * 3 * idle;
+          const h = corners && corners[index];
+          const cornerLift = h && !titleMotionOff ? Math.max(0, h.a) : 0;
+          const hx = h && !titleMotionOff ? Math.min(0, h.x * .65) - cornerLift * 5 : 0;
+          const hy = h && !titleMotionOff ? (index === 0 ? Math.max(0, h.y * .65) : Math.min(0, h.y * .65)) + (index === 0 ? 1 : -1) * cornerLift * 4 : 0;
+          const tiltX = h && !titleMotionOff ? -h.rx * 180 / Math.PI : 0;
+          const tiltY = h && !titleMotionOff ? h.ry * 180 / Math.PI : 0;
+          const lift = h && !titleMotionOff ? Math.max(0, h.a) * .08 : 0;
+          const motionOff = titleMotionOff;
+          const floatY = motionOff ? 0 : Math.sin((t - delay) * (index === 0 ? .81 : 1.07) + (index === 0 ? .6 : 2.4)) * (index === 0 ? 3.2 : 2.5) * idle;
+          const floatX = motionOff ? 0 : Math.sin((t - delay) * (index === 0 ? .63 : .94) + (index === 0 ? 1.7 : .3)) * 2 * idle;
+          const floatR = motionOff ? 0 : Math.sin(t * (index === 0 ? .71 : .89) + index * 2) * 1.6 * idle;
           el.style.opacity = (.92 * fade * Math.max(0, 1 - (scrollP || 0) * 3.5)).toFixed(3);
-          el.style.transform = 'translate3d(' + (-mouseX * 5).toFixed(2) + 'px,' + ((1 - settled) * 12 + floatY + mouseY * 3).toFixed(2) + 'px,0) perspective(600px) rotateY(' + (mouseX * 7).toFixed(2) + 'deg) rotate(' + angle + 'deg) scale(' + (.86 + .14 * settled).toFixed(3) + ')';
+          el.style.transform = 'translate3d(' + (floatX + hx).toFixed(2) + 'px,' + ((1 - settled) * 12 + floatY + hy).toFixed(2) + 'px,0) perspective(600px) rotateX(' + tiltX.toFixed(2) + 'deg) rotateY(' + tiltY.toFixed(2) + 'deg) rotate(' + (angle + floatR).toFixed(2) + 'deg) scale(' + ((.86 + .14 * settled) * (1 + lift)).toFixed(3) + ')';
         };
-        corner(dofTl, 1.02, -14);
-        corner(dofBr, 1.10, 12);
+        corner(dofTl, 1.02, -14, 0);
+        corner(dofBr, 1.10, 12, 1);
       }
     });
   }

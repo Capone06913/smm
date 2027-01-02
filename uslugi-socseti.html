@@ -9311,35 +9311,6 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
 }
 .kv2-doc-foot span:last-child{color:#FF4D00;}
 
-/* ----- BLOCK 3: INCLUDED + START BONUSES + EXPRESSIVE CTA BUTTON ----- */
-.kv2-inc-grid{
-  display:grid;
-  grid-template-columns:minmax(0,46%) minmax(0,54%);
-  gap:clamp(24px,3.2vw,56px);
-  align-items:center;
-}
-.kv2-inc-text{
-  font-family:'Inter',system-ui,sans-serif;
-  font-size:clamp(20px,1.55vw,25px);
-  line-height:1.45;
-  font-weight:500;
-  color:#121110;
-  margin:clamp(16px,2.2vh,28px) 0 clamp(16px,2.2vh,26px);
-}
-.kv2-inc-bonus{
-  padding-top:clamp(14px,1.8vh,22px);
-  border-top:1px solid rgba(18,17,16,.16);
-  font-size:clamp(18.5px,1.4vw,23px);
-  line-height:1.42;
-  color:#121110;
-  margin:0 0 clamp(22px,2.8vh,34px);
-}
-.kv2-inc-bonus strong{
-  font-family:'Montserrat',system-ui,sans-serif;
-  font-weight:900;
-  color:#0047FF;
-}
-
 /* Expressive CTA button from web-ux-creators/training/buttons.md (fill sweep + arrow swap + active press) */
 .kv2-btn{
   position:relative;
@@ -9574,7 +9545,7 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
   .kv2-btn,.kv2-btn::before,.kv2-btn-arr span{transition:none;}
 }
 
-/* Stretch #guarantees and #included to fill ~86-90% of desktop viewport */
+/* Stretch #guarantees to fill ~86-90% of desktop viewport */
 @media (min-width:1024px){
   #guarantees .kv2-g-grid{height:90%;align-items:stretch;}
   #guarantees .kv2-g-grid > div:first-child{display:flex;flex-direction:column;justify-content:space-between;}
@@ -9582,26 +9553,8 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
   #guarantees .kv2-doc-num b{font-size:clamp(38px,3.6vw,62px);}
   #guarantees .kv2-doc-line{font-size:clamp(17px,1.32vw,22px);line-height:1.42;}
 
-  #included .kv2-inc-grid{height:90%;align-items:stretch;}
-  #included .kv2-inc-grid > div:first-child{display:flex;flex-direction:column;justify-content:space-between;}
-  #included .kv2-h2{font-size:clamp(54px,5.5vw,98px);}
-  #included .kv2-inc-text{font-size:clamp(21px,1.62vw,26px);line-height:1.46;margin:0;}
-  #included .kv2-inc-bonus{font-size:clamp(19.5px,1.45vw,24px);margin:0;padding-top:18px;}
-  #included .kv2-folder{height:100%;padding:clamp(28px,3vw,46px);}
-  #included .kv2-stack{flex:1;justify-content:space-between;gap:clamp(16px,2.2vh,26px);}
-  #included .kv2-sheet-main,#included .kv2-sheet-reply{flex:1;display:flex;flex-direction:column;justify-content:center;}
-  #included .kv2-sheet-main{display:grid;align-content:center;padding:clamp(22px,2.5vw,34px);}
-  #included .kv2-sheet-reply{padding:clamp(22px,2.5vw,34px);}
-  #included .kv2-sheet-num{font-size:clamp(68px,6.4vw,108px);}
-  #included .kv2-sheet-photo{width:clamp(160px,15vw,230px);height:clamp(130px,18vh,185px);}
-  #included .kv2-sheet-copy b,#included .kv2-sheet-reply strong{font-size:clamp(21px,1.65vw,28px);}
-  #included .kv2-sheet-copy p,#included .kv2-sheet-reply p{font-size:clamp(16.5px,1.25vw,20.5px);}
 }
 @media (min-width:1024px) and (max-height:800px){
-  #included .kv2-h2{font-size:clamp(50px,4.6vw,74px);}
-  #included .kv2-inc-text{font-size:clamp(20px,1.45vw,23px);}
-  #included .kv2-inc-bonus{font-size:clamp(18.5px,1.35vw,21.5px);}
-  #included .kv2-sheet-photo{height:126px;}
   #guarantees .kv2-doc{padding:24px 30px;}
   #guarantees .kv2-doc-num b{font-size:clamp(34px,3vw,50px);}
 }
@@ -10574,7 +10527,7 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
 
         <div class="fw-you-head">
           <div class="fw-you-word">ВЫ</div>
-          <div class="fw-you-min">15 минут<br/>в неделю</div>
+          <div class="fw-you-min">15 минут<br/> в неделю</div>
         </div>
 
         <div class="fw-you-list" role="tablist" aria-label="Что делает клиент">
@@ -10586,13 +10539,22 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
         <div class="fw-foot">
           <p class="fw-rest">Остальное берёт команда KLIQ</p>
           <div class="fw-plats" aria-label="Площадки ведения">
-            <div class="fw-plat fw-plat--vk" id="kliq-myvy-platVk">
-              <img loading="lazy" decoding="async" src="assets/socseti-myvy-wheel/vk-color.svg" alt="ВКонтакте"/>
-              <span>ВКонтакте</span>
+            <div class="fw-plat-row">
+              <div class="fw-plat fw-plat--vk" id="kliq-myvy-platVk" data-fw-pl="vk" title="ВКонтакте"><img loading="lazy" decoding="async" src="assets/socseti-myvy-wheel/vk-color.svg" alt="ВКонтакте"/><span>ВКонтакте</span></div>
+              <div class="fw-plat" data-fw-pl="tg" title="Telegram"><img loading="lazy" decoding="async" src="assets/logos/telegram-app.svg" alt="Telegram"/><span>Telegram</span></div>
+              <div class="fw-plat fw-plat--max" id="kliq-myvy-platMax" data-fw-pl="mx" title="MAX"><img loading="lazy" decoding="async" src="assets/socseti-myvy-wheel/max-color.png" alt="MAX"/><span>MAX</span></div>
+              <div class="fw-plat" data-fw-pl="ok" title="Одноклассники"><img loading="lazy" decoding="async" src="assets/logos/odnoklassniki-app.svg" alt="Одноклассники"/><span>Одноклассники</span></div>
+              <div class="fw-plat" data-fw-pl="dz" title="Яндекс Дзен"><img loading="lazy" decoding="async" src="assets/logos/dzen.png" alt="Яндекс Дзен"/><span>Дзен</span></div>
+              <div class="fw-plat" data-fw-pl="vc" title="VC.ru"><img loading="lazy" decoding="async" src="assets/logos/vc.png" alt="VC.ru"/><span>VC.ru</span></div>
             </div>
-            <div class="fw-plat fw-plat--max" id="kliq-myvy-platMax">
-              <img loading="lazy" decoding="async" src="assets/socseti-myvy-wheel/max-color.png" alt="MAX"/>
-              <span>MAX</span>
+            <div class="fw-plat-row">
+              <div class="fw-plat" data-fw-pl="pk" title="Пикабу"><img loading="lazy" decoding="async" src="assets/logos/pikabu.png" alt="Пикабу"/><span>Пикабу</span></div>
+              <div class="fw-plat" data-fw-pl="hb" title="Хабр"><img loading="lazy" decoding="async" src="assets/logos/habr.png" alt="Хабр"/><span>Хабр</span></div>
+              <div class="fw-plat" data-fw-pl="tc" title="TenChat"><img loading="lazy" decoding="async" src="assets/logos/tenchat.png" alt="TenChat"/><span>TenChat</span></div>
+              <div class="fw-plat" data-fw-pl="st" title="Сетка"><img loading="lazy" decoding="async" src="assets/logos/setka.png" alt="Сетка"/><span>Сетка</span></div>
+              <div class="fw-plat" data-fw-pl="li" title="LinkedIn"><img loading="lazy" decoding="async" src="assets/socseti-myvy-wheel/linkedin-color.svg" alt="LinkedIn"/><span>LinkedIn</span></div>
+              <div class="fw-plat" data-fw-pl="vd" title="VK Видео"><img loading="lazy" decoding="async" src="assets/socseti-myvy-wheel/vk-color.svg" alt="VK Видео"/><span>VK Видео</span></div>
+              <div class="fw-plat" data-fw-pl="rt" title="RuTube"><img loading="lazy" decoding="async" src="assets/socseti-myvy-wheel/rutube-color.svg" alt="RuTube"/><span>RuTube</span></div>
             </div>
           </div>
         </div>
@@ -10724,20 +10686,21 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
   const fwShock = blockEl.get('kliq-myvy-fwShock');
   const fwPointer = blockEl.get('kliq-myvy-fwPointer');
   const video = blockEl.get('kliq-myvy-coreVideo');
+  const coreAction = blockEl.get('kliq-myvy-coreAction');
+  const N = stages.length;
 
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let reduced = motion.matches;
 
-  // Wheel angle. It always rests on a whole turn: ПРОФИЛЬ stands at the orange pointer.
+  // Угол колеса. Пункт i стоит у стрелки, когда angle = -i * stepDeg (mod 360).
   let angle = 0;
-  let mode = 'idle'; // idle | approach | settle | rest | drag | fling
+  let mode = 'idle'; // idle | intro | rest | drag | inertia | snap
   let raf = 0;
   let visible = false;
-  let passed = false; // block was scrolled past upwards
-  let approachFrom = 0;
-  let tween = null;
-  let pending = new Set();
+  let introDone = false;
+  let shown = -1;
 
+  const pending = new Set();
   function later(fn, delay) {
     const id = setTimeout(() => { pending.delete(id); fn(); }, delay);
     pending.add(id);
@@ -10745,21 +10708,43 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
 
   function base() { return window.innerWidth <= 960 ? 90 : 0; }
   function mod(a) { return ((a % 360) + 360) % 360; }
-  function atRest(a) { return mod(a) < 0.05 || mod(a) > 359.95; }
+  function indexAt(a) { return ((Math.round(-a / stepDeg) % N) + N) % N; }
+  function nearestStop(a) { return Math.round(a / stepDeg) * stepDeg; }
 
   function render() {
     rotor.style.transform = 'rotate(' + (base() + angle).toFixed(2) + 'deg)';
   }
 
-  function markRest(on) {
-    root.classList.toggle('kliq-myvy-rest', on);
-    sectorEls[0].setAttribute('fill', on ? 'rgba(255,77,0,0.94)' : 'rgba(255,77,0,0.55)');
+  function highlight(i) {
+    sectorEls.forEach((el, k) => el.setAttribute('fill', k === i ? 'rgba(255,77,0,0.94)' : 'transparent'));
+    labelEls.forEach((el, k) => el.classList.toggle('kliq-myvy-on', k === i));
+  }
+
+  function showStage(i, animateText) {
+    if (i === shown) return;
+    shown = i;
+    const st = stages[i];
+    highlight(i);
+    if (coreAction) {
+      if (animateText && !reduced) {
+        coreAction.style.opacity = '0';
+        coreAction.style.transform = 'translateY(6px)';
+        later(() => {
+          coreAction.textContent = st.title;
+          coreAction.style.opacity = '1';
+          coreAction.style.transform = 'translateY(0)';
+        }, 160);
+      } else {
+        coreAction.textContent = st.title;
+      }
+    }
+    ysteps.forEach((b, k) => b.classList.toggle('kliq-myvy-on', k === st.youIdx));
+    root.dataset.stage = String(i);
   }
 
   function stopRaf() {
     if (raf) cancelAnimationFrame(raf);
     raf = 0;
-    tween = null;
   }
 
   function fireImpulse() {
@@ -10776,33 +10761,19 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
     }, 300);
   }
 
-  function land() {
-    angle = Math.round(angle / 360) * 360;
-    mode = 'rest';
-    render();
-    markRest(true);
-    fireImpulse();
-  }
-
-  // Smooth slowdown with a slight overshoot and pull back, ending exactly on ПРОФИЛЬ.
-  function easeSettle(t) {
-    const c1 = 0.9, c3 = c1 + 1;
-    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
-  }
   function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+  function easeInOut(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
   function animateTo(target, duration, ease, done) {
     stopRaf();
     const from = angle;
     const start = performance.now();
-    tween = { target };
     const tick = (now) => {
       const t = Math.min(1, (now - start) / duration);
       angle = from + (target - from) * ease(t);
       render();
       if (t < 1) { raf = requestAnimationFrame(tick); return; }
       raf = 0;
-      tween = null;
       angle = target;
       render();
       if (done) done();
@@ -10810,127 +10781,88 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
     raf = requestAnimationFrame(tick);
   }
 
-  // Next whole turn in the direction of travel, at least minExtra degrees ahead.
-  function nextRest(dir, minExtra) {
-    if (dir >= 0) {
-      let t = Math.ceil((angle + minExtra) / 360) * 360;
-      if (t <= angle + 1) t += 360;
-      return t;
-    }
-    let t = Math.floor((angle - minExtra) / 360) * 360;
-    if (t >= angle - 1) t -= 360;
-    return t;
-  }
-
-  function settle(dir, minExtra) {
-    if (reduced) { angle = 0; mode = 'rest'; render(); markRest(true); return; }
-    mode = 'settle';
-    markRest(false);
-    const target = nextRest(dir, minExtra);
-    const dist = Math.abs(target - angle);
-    const duration = Math.max(900, Math.min(1900, 700 + dist * 1.1));
-    animateTo(target, duration, easeSettle, land);
-  }
-
-  // Position of the block relative to the screen.
-  function place() {
-    const r = root.getBoundingClientRect();
-    const hdr = document.getElementById('hdr');
-    const hh = hdr ? hdr.getBoundingClientRect().height : 0;
-    const vh = window.innerHeight;
-    const onScreen = r.bottom > hh + 1 && r.top < vh - 1;
-    const p = Math.max(0, Math.min(1, (vh - r.top) / Math.max(1, vh - hh)));
-    const arrived = p >= 0.985;
-    const below = r.top >= vh - 1;
-    const above = r.bottom <= hh + 1;
-    return { onScreen, p, arrived, below, above };
-  }
-
-  function approachAngle(p) {
-    // About two turns while the block travels onto the screen.
-    return approachFrom - 720 * p;
-  }
-
-  function update() {
-    const s = place();
-    if (s.above) passed = true;
-    if (s.below) passed = false;
-
-    if (!s.onScreen) {
-      if (visible) {
-        visible = false;
-        root.classList.remove('is-visible');
-        pauseVideo();
-      }
-      if (mode !== 'idle' && mode !== 'rest') stopRaf();
-      if (s.below) {
-        // Ready for the next approach from below.
-        mode = 'idle';
-        angle = 0;
-        render();
-        markRest(true);
-      } else {
-        // Scrolled past: the next return spins the wheel again.
-        angle = Math.round(angle / 360) * 360;
-        mode = 'idle';
-        render();
-        markRest(true);
-      }
-      return;
-    }
-
-    if (!visible) {
-      visible = true;
-      root.classList.add('is-visible');
-      playVideo();
-    }
-
-    if (reduced) {
-      if (mode !== 'rest') { stopRaf(); angle = 0; mode = 'rest'; render(); markRest(true); }
-      return;
-    }
-
-    if (mode === 'drag' || mode === 'fling' || mode === 'settle') return;
-
-    if (s.arrived) {
-      if (mode === 'approach') {
-        settle(-1, 50);
-      } else if (mode === 'idle') {
-        // Page opened right on the block: spin like a wheel and stop on ПРОФИЛЬ.
-        mode = 'settle';
-        markRest(false);
-        animateTo(angle - 720, 2300, easeSettle, land);
-      } else if (mode === 'rest' && !atRest(angle)) {
-        settle(-1, 20);
-      }
-      return;
-    }
-
-    if (passed) {
-      // Coming back from below: wait until the block stands on screen, then spin.
-      if (mode === 'rest') { mode = 'idle'; }
-      if (mode !== 'approach') return;
-    }
-
-    // Approaching from above: the wheel turns together with the scroll.
-    if (mode !== 'approach') {
-      approachFrom = Math.round(angle / 360) * 360;
-      mode = 'approach';
-      stopRaf();
-      markRest(false);
-    }
-    angle = approachAngle(s.p);
+  function land(impulse) {
+    angle = nearestStop(angle);
+    mode = 'rest';
     render();
+    root.classList.add('kliq-myvy-rest');
+    showStage(indexAt(angle), true);
+    if (impulse) fireImpulse();
+  }
+
+  // Доворот до ближайшего пункта у стрелки.
+  function snapNearest(dir) {
+    let target = nearestStop(angle);
+    if (dir && Math.abs(target - angle) < 0.5) target = angle;
+    const dist = Math.abs(target - angle);
+    if (reduced || dist < 0.3) { land(false); return; }
+    mode = 'snap';
+    root.classList.remove('kliq-myvy-rest');
+    animateTo(target, Math.max(420, Math.min(900, 380 + dist * 18)), easeOut, () => land(true));
+  }
+
+  // Короткий плавный поворот к выбранному пункту (клик, клавиатура).
+  function goTo(i, dirHint) {
+    introDone = true;
+    stopRaf();
+    drag = null;
+    machine.classList.remove('kliq-myvy-grabbing');
+    i = ((i % N) + N) % N;
+    let target = -i * stepDeg;
+    target += Math.round((angle - target) / 360) * 360;
+    if (dirHint && Math.abs(target - angle) < 0.5) target += dirHint * 360;
+    if (reduced) { angle = target; land(false); return; }
+    mode = 'snap';
+    root.classList.remove('kliq-myvy-rest');
+    const dist = Math.abs(target - angle);
+    animateTo(target, Math.max(520, Math.min(1100, 460 + dist * 3.2)), easeInOut, () => land(true));
+  }
+
+  // ---------- Появление блока: один раз прокрутка и остановка на «Профиль» ----------
+  function onScreenEnough() {
+    const r = root.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const seen = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+    return seen >= Math.min(r.height, vh) * 0.45;
+  }
+
+  function startIntro() {
+    introDone = true;
+    if (reduced) { angle = 0; land(false); return; }
+    mode = 'intro';
+    root.classList.remove('kliq-myvy-rest');
+    angle = 0;
+    animateTo(-360, 2400, easeInOut, () => land(true));
+  }
+
+  function checkIntro() {
+    if (introDone) return;
+    if (onScreenEnough()) startIntro();
   }
 
   let queued = false;
   function schedule() {
     if (queued) return;
     queued = true;
-    requestAnimationFrame(() => { queued = false; update(); });
+    requestAnimationFrame(() => { queued = false; checkIntro(); });
   }
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', () => { render(); schedule(); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(() => schedule(), { threshold: [0, 0.25, 0.45, 0.6, 0.8] }).observe(root);
+  }
+
+  // Видимость для видео в круге.
+  function watchVisible() {
+    const r = root.getBoundingClientRect();
+    const on = r.bottom > 0 && r.top < window.innerHeight;
+    if (on !== visible) {
+      visible = on;
+      root.classList.toggle('is-visible', on);
+      if (on) playVideo(); else pauseVideo();
+    }
+  }
+  window.addEventListener('scroll', () => requestAnimationFrame(watchVisible), { passive: true });
 
   // ---------- Video in the circle ----------
   let videoLoaded = false;
@@ -10958,60 +10890,70 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
     video.addEventListener('playing', () => root.classList.add('kliq-myvy-video-on'));
   }
 
-  // ---------- User spins the wheel ----------
+  // ---------- Перетаскивание и инерция барабана ----------
   let drag = null;
   function pointerAngle(e) {
     const r = machine.getBoundingClientRect();
     return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI;
   }
 
-  function fling(velocity) {
-    // velocity in deg/ms
-    mode = 'fling';
-    markRest(false);
-    let v = Math.max(-2.2, Math.min(2.2, velocity));
-    if (Math.abs(v) < 0.35) v = (v < 0 ? -1 : 1) * 0.9;
+  const MAX_V = 0.55;   // град/мс, предел скорости
+  const TAU = 900;      // мс, плавное замедление
+  function inertia(v) {
+    if (reduced) { snapNearest(0); return; }
+    v = Math.max(-MAX_V, Math.min(MAX_V, v));
+    mode = 'inertia';
+    root.classList.remove('kliq-myvy-rest');
     let last = performance.now();
     stopRaf();
     const tick = (now) => {
       const dt = Math.min(40, now - last);
       last = now;
       angle += v * dt;
-      v *= Math.pow(0.965, dt / 16.67);
+      v *= Math.exp(-dt / TAU);
       render();
-      if (Math.abs(v) > 0.12) { raf = requestAnimationFrame(tick); return; }
+      if (Math.abs(v) > 0.018) { raf = requestAnimationFrame(tick); return; }
       raf = 0;
-      settle(v >= 0 ? 1 : -1, 40);
+      snapNearest(0);
     };
     raf = requestAnimationFrame(tick);
   }
 
-  function launch(dir) {
-    if (reduced) return;
-    if (mode === 'drag') return;
-    stopRaf();
-    fling((dir || -1) * 1.6);
+  function sectorFromTarget(t) {
+    const el = t && t.closest ? t.closest('[data-i]') : null;
+    if (!el || !machine.contains(el)) return -1;
+    const i = parseInt(el.dataset.i, 10);
+    return Number.isFinite(i) ? i : -1;
   }
 
   machine.addEventListener('pointerdown', (e) => {
-    if (reduced || e.button > 0) return;
-    const a = pointerAngle(e);
-    drag = { id: e.pointerId, startX: e.clientX, startY: e.clientY, lastA: a, moved: false, samples: [{ a: angle, t: performance.now() }], type: e.pointerType };
+    if (e.button > 0) return;
+    introDone = true;
+    if (reduced) {
+      drag = { id: e.pointerId, moved: false, reducedTap: true, target: e.target, startX: e.clientX, startY: e.clientY };
+      return;
+    }
+    stopRaf();
+    if (mode === 'inertia' || mode === 'snap' || mode === 'intro') { mode = 'rest'; root.classList.add('kliq-myvy-rest'); }
+    drag = {
+      id: e.pointerId, startX: e.clientX, startY: e.clientY, lastA: pointerAngle(e),
+      moved: false, samples: [{ a: angle, t: performance.now() }], type: e.pointerType, target: e.target
+    };
   });
 
   machine.addEventListener('pointermove', (e) => {
-    if (!drag || e.pointerId !== drag.id) return;
+    if (!drag || e.pointerId !== drag.id || drag.reducedTap) return;
     const dx = e.clientX - drag.startX, dy = e.clientY - drag.startY;
     if (!drag.moved) {
       if (Math.hypot(dx, dy) < 7) return;
-      // On touch, a vertical swipe scrolls the page.
-      if (drag.type === 'touch' && Math.abs(dy) > Math.abs(dx)) { drag = null; return; }
+      // На телефоне вертикальный свайп прокручивает страницу, круговой и горизонтальный жест крутит колесо.
+      if (drag.type === 'touch' && Math.abs(dy) > Math.abs(dx) * 1.15) { drag = null; if (mode !== 'rest') snapNearest(0); return; }
       drag.moved = true;
-      stopRaf();
       mode = 'drag';
-      markRest(false);
+      root.classList.remove('kliq-myvy-rest');
       try { machine.setPointerCapture(e.pointerId); } catch (err) {}
       machine.classList.add('kliq-myvy-grabbing');
+      drag.lastA = pointerAngle(e);
     }
     let d = pointerAngle(e) - drag.lastA;
     if (d > 180) d -= 360;
@@ -11021,7 +10963,7 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
     render();
     const now = performance.now();
     drag.samples.push({ a: angle, t: now });
-    while (drag.samples.length > 2 && now - drag.samples[0].t > 120) drag.samples.shift();
+    while (drag.samples.length > 2 && now - drag.samples[0].t > 140) drag.samples.shift();
     if (e.cancelable && drag.type !== 'touch') e.preventDefault();
   });
 
@@ -11031,43 +10973,41 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
     drag = null;
     machine.classList.remove('kliq-myvy-grabbing');
     if (!d.moved) {
-      if (e.type === 'pointerup') launch(-1);
+      if (e.type !== 'pointerup') return;
+      const i = sectorFromTarget(d.target);
+      if (i >= 0) goTo(i);
+      else if (mode !== 'rest') snapNearest(0);
       return;
     }
+    if (e.type === 'pointercancel') { snapNearest(0); return; }
     const first = d.samples[0], lastS = d.samples[d.samples.length - 1];
     const dt = Math.max(1, lastS.t - first.t);
     let v = (lastS.a - first.a) / dt;
-    if (performance.now() - lastS.t > 90) v = 0;
-    if (Math.abs(v) < 0.05) {
-      settle(v < 0 ? -1 : 1, 0);
-    } else {
-      fling(v);
-    }
+    if (performance.now() - lastS.t > 100) v = 0;
+    if (Math.abs(v) < 0.04) snapNearest(0);
+    else inertia(v);
   }
   machine.addEventListener('pointerup', endDrag);
   machine.addEventListener('pointercancel', endDrag);
-  machine.addEventListener('lostpointercapture', (e) => { if (drag && drag.moved) endDrag(e); });
+  // lostpointercapture не завершает жест: при setPointerCapture событие всплывает от дочернего элемента.
+  machine.addEventListener('lostpointercapture', (e) => { if (drag && drag.moved && e.target === machine && !machine.hasPointerCapture(e.pointerId)) endDrag(e); });
   machine.addEventListener('dragstart', (e) => e.preventDefault());
 
-  // Wheel over the wheel spins it; the page keeps scrolling as usual.
-  let wheelAcc = 0;
-  let wheelTimer = 0;
-  machine.addEventListener('wheel', (e) => {
-    if (reduced || mode === 'drag') return;
-    const dy = e.deltaY;
-    if (!dy) return;
-    wheelAcc += dy;
-    if (wheelTimer) clearTimeout(wheelTimer);
-    wheelTimer = setTimeout(() => { wheelAcc = 0; }, 220);
-    if (Math.abs(wheelAcc) < 40) return;
-    const dir = wheelAcc > 0 ? -1 : 1;
-    wheelAcc = 0;
-    if (mode === 'fling' || mode === 'settle') return;
-    stopRaf();
-    fling(dir * 1.5);
-  }, { passive: true });
+  // Колесо мыши над колесом больше не крутит его: страница прокручивается как обычно.
 
-  // Left list only highlights the chosen client step.
+  // ---------- Клавиатура ----------
+  machine.setAttribute('tabindex', '0');
+  machine.setAttribute('role', 'group');
+  machine.setAttribute('aria-label', 'Колесо дел команды KLIQ: стрелки влево и вправо переключают пункты');
+  machine.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    const cur = shown < 0 ? indexAt(angle) : shown;
+    if (e.key === 'ArrowRight') goTo(cur + 1);
+    else goTo(cur - 1);
+  });
+
+  // Левый список: выбор шага клиента вручную.
   ysteps.forEach((btn) => {
     btn.addEventListener('click', () => {
       ysteps.forEach((b) => b.classList.toggle('kliq-myvy-on', b === btn));
@@ -11083,19 +11023,21 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
     reduced = e.matches;
     if (reduced) {
       stopRaf();
-      angle = 0;
-      mode = 'rest';
-      render();
-      markRest(true);
+      angle = nearestStop(angle);
+      land(false);
       pauseVideo();
     } else if (visible) {
       playVideo();
     }
   });
 
+  highlight(0);
+  shown = 0;
+  root.dataset.stage = '0';
   render();
-  markRest(true);
-  update();
+  root.classList.add('kliq-myvy-rest');
+  watchVisible();
+  checkIntro();
 })();
 </script>
 <!-- ===== VALUE BLOCK 2: GUARANTEES (ГАРАНТИИ) ===== -->
@@ -11460,63 +11402,6 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
 <!-- ======================================================================
      SCREEN 1 · HERO (v13: Architectural Configurator + Swipeable 3D Windows + Rhythm Calendar)
      ====================================================================== -->
-<!-- ===== VALUE BLOCK 3: INCLUDED (ЧТО ВХОДИТ) ===== -->
-<section class="scr kv2-sec kv2-sec--soc vin" id="included" style="background:#FAF6F0">
-<div class="vin-in">
-<div class="vin-copy">
-<h2 class="vin-h2">
-<span class="vin-all">Всё, что</span>
-<span class="vin-sel">Входит<i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></span>
-</h2>
-<p class="vin-sub">в ведение соцсетей под ключ</p>
-<div class="vin-bonus">
-<p class="vin-bonus-lbl">Бонусы при старте</p>
-<div class="vin-b">
-<b>Разбор пяти конкурентов с выводами</b>
-<span>Темы, форматы и слабые места в вашей нише, чтобы ваши площадки сразу выделялись.</span>
-</div>
-<div class="vin-b">
-<b>Готовые ответы на частые вопросы клиентов</b>
-<span>Согласованные сценарии для комментариев и сообщений про запись, стоимость и условия работы.</span>
-</div>
-</div>
-</div>
-<div class="vin-stage">
-<div class="vin-win">
-<div class="vin-bar">
-<span class="vin-bar-l"><img alt="ВКонтакте" src="assets/logos/vk-app.svg"><b>ВКонтакте</b></span>
-<span class="vin-bar-r"><img alt="Telegram" src="assets/logos/telegram-app.svg"><img alt="MAX" src="assets/logos/max.png"></span>
-</div>
-<div class="vin-cover">
-<img alt="Ночной город" src="assets/socseti-vhodit/skyline.webp" loading="lazy">
-<p class="vin-cap vin-cap-cover">Оформление профиля и шапки</p>
-<div class="vin-ava"><img alt="" src="assets/socseti-vhodit/portrait.webp" loading="lazy"></div>
-</div>
-<div class="vin-body">
-<div class="vin-plan">
-<b>контент-план на месяц</b>
-<div class="vin-days"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
-</div>
-<div class="vin-posts">
-<figure class="vin-p1"><img alt="Портрет предпринимательницы" src="assets/socseti-vhodit/portrait.webp" loading="lazy"><figcaption>ежедневные посты</figcaption></figure>
-<figure class="vin-p2"><img alt="Предпринимательница с телефоном" src="img/roles-owner-phone.webp" loading="lazy"></figure>
-<figure class="vin-reel vin-p3"><img alt="Ночной город" src="assets/socseti-vhodit/night-city.webp" loading="lazy"><span class="vin-play" aria-hidden="true"></span><figcaption>публикация ваших готовых роликов, если они нужны</figcaption></figure>
-</div>
-<div class="vin-low">
-<div class="vin-comment">
-<img alt="" src="assets/logos/vk-app.svg">
-<p>ответы на комментарии</p>
-</div>
-<div class="vin-foot">
-<p>разбор конкурентов в нише</p>
-<p>недельный анализ и отчёт по пятницам</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
 
 <section class="scr scr-hero" id="hero">
 <div class="wrap">
@@ -14881,142 +14766,8 @@ body > main > section.scr, body main > section#socseti-intro{
 #faq{padding-top:12px!important;padding-bottom:12px!important;}
 }
 </style>
-<style id="vin-included-css">
-#included.vin{background:#FAF6F0!important;overflow:clip}
-#included.vin .vin-in{width:min(96vw,1760px);max-width:min(96vw,1760px);margin:0 auto;padding:0;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(18px,2vw,40px);align-items:center;height:100%}
-#included.vin .vin-copy{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,1.3vh,16px)}
-#included.vin .vin-h2{margin:0;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(4px,.7vh,10px);font-family:'Montserrat',sans-serif;font-weight:900;letter-spacing:-.04em;line-height:.9;color:#121110}
-#included.vin .vin-all{font-size:clamp(40px,3.6vw,72px)}
-#included.vin .vin-sel{position:relative;display:inline-block;color:#0047FF;font-size:clamp(64px,6.2vw,118px);line-height:.88;text-transform:uppercase;padding:.03em .07em;margin:.1em .12em .06em .1em}
-#included.vin .vin-sel:before{content:"";position:absolute;inset:0;border:2px solid #0047FF;pointer-events:none}
-#included.vin .vin-sel i{position:absolute;width:12px;height:12px;background:#FAF6F0;border:2px solid #0047FF;box-sizing:border-box}
-#included.vin .vin-sel .tl{left:-7px;top:-7px}
-#included.vin .vin-sel .tr{right:-7px;top:-7px}
-#included.vin .vin-sel .bl{left:-7px;bottom:-7px}
-#included.vin .vin-sel .br{right:-7px;bottom:-7px}
-#included.vin .vin-sub{margin:0;font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(22px,1.9vw,38px);line-height:1.12;color:#FF4D00;letter-spacing:-.02em}
-#included.vin .vin-bonus{margin-top:clamp(4px,1vh,14px);display:flex;flex-direction:column;gap:clamp(10px,1.4vh,18px);border-top:1px solid rgba(18,17,16,.16);padding-top:clamp(10px,1.4vh,18px)}
-#included.vin .vin-bonus-lbl{margin:0;font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(16px,1.1vw,22px);letter-spacing:.04em;color:#FF4D00;text-transform:uppercase}
-#included.vin .vin-b{display:flex;flex-direction:column;gap:4px;min-width:0}
-#included.vin .vin-b b{font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(20px,1.55vw,32px);line-height:1.18;color:#121110}
-#included.vin .vin-b span{font-family:'Inter',sans-serif;font-weight:500;font-size:clamp(16px,1.05vw,20px);line-height:1.35;color:#3E3A36}
-#included.vin .vin-stage{min-width:0;height:100%;display:flex;align-items:center;justify-content:stretch;padding:8px 0;box-sizing:border-box}
-#included.vin .vin-win{width:100%;max-height:100%;background:#fff;border:1px solid rgba(18,17,16,.08);border-radius:22px;box-shadow:0 28px 64px rgba(18,17,16,.14),0 8px 18px rgba(18,17,16,.06);overflow:hidden;display:flex;flex-direction:column}
-#included.vin .vin-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:#FBF9F6;border-bottom:1px solid rgba(18,17,16,.08);flex:none}
-#included.vin .vin-bar-l,#included.vin .vin-bar-r{display:flex;align-items:center;gap:8px}
-#included.vin .vin-bar img{width:28px;height:28px;display:block;border-radius:8px}
-#included.vin .vin-bar b{font-family:'Montserrat',sans-serif;font-weight:800;font-size:18px;color:#121110}
-#included.vin .vin-cover{position:relative;height:clamp(132px,20vh,210px);flex:none}
-#included.vin .vin-cover>img{width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block}
-#included.vin .vin-cover:after{content:"";position:absolute;inset:auto 0 0 0;height:58%;background:linear-gradient(180deg,rgba(18,17,16,0),rgba(18,17,16,.62));pointer-events:none}
-#included.vin .vin-cap-cover{position:absolute;left:22px;right:110px;bottom:16px;margin:0;z-index:2;color:#fff;font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(22px,1.8vw,34px);line-height:1.12;letter-spacing:-.02em}
-#included.vin .vin-ava{position:absolute;right:20px;bottom:-30px;width:84px;height:84px;border-radius:50%;overflow:hidden;border:3px solid #fff;background:#fff;box-shadow:0 10px 22px rgba(18,17,16,.16);z-index:3}
-#included.vin .vin-ava img{width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block}
-#included.vin .vin-body{padding:40px 20px 18px;display:flex;flex-direction:column;gap:12px;min-height:0}
-#included.vin .vin-plan b{font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(20px,1.5vw,30px);color:#121110;letter-spacing:-.02em}
-#included.vin .vin-days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px}
-#included.vin .vin-days span{font-family:'Montserrat',sans-serif;font-weight:700;font-size:clamp(15px,1.05vw,18px);text-align:center;color:#3E3A36;padding:6px 0 7px;border-bottom:2px solid rgba(18,17,16,.12)}
-#included.vin .vin-days span:nth-child(5){color:#FF4D00;border-bottom-color:#FF4D00}
-#included.vin .vin-posts{display:grid;grid-template-columns:1.05fr .92fr 1.15fr;gap:12px;align-items:stretch}
-#included.vin .vin-posts figure{margin:0;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:5/4;background:#EFE8DD;box-shadow:0 10px 22px rgba(18,17,16,.10)}
-#included.vin .vin-posts img{width:100%;height:100%;object-fit:cover;display:block}
-#included.vin .vin-p1 img{object-position:center 22%}
-#included.vin .vin-p2 img{object-position:center 28%}
-#included.vin .vin-posts figcaption{position:absolute;left:0;right:0;bottom:0;font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(16px,1.15vw,22px);line-height:1.15;color:#fff;background:linear-gradient(180deg,rgba(18,17,16,0),rgba(18,17,16,.78));padding:28px 12px 12px}
-#included.vin .vin-play{position:absolute;left:50%;top:42%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(250,246,240,.94);box-shadow:0 8px 18px rgba(18,17,16,.22)}
-#included.vin .vin-play:after{content:"";position:absolute;left:21px;top:16px;border-style:solid;border-width:11px 0 11px 17px;border-color:transparent transparent transparent #FF4D00}
-#included.vin .vin-low{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:14px;align-items:stretch}
-#included.vin .vin-comment{background:#F3EDE4;border-radius:18px 18px 18px 6px;padding:14px 16px;display:flex;gap:10px;align-items:center;min-width:0}
-#included.vin .vin-comment img{width:28px;height:28px;flex:none}
-#included.vin .vin-comment p,#included.vin .vin-foot p{margin:0;font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(17px,1.25vw,24px);line-height:1.2;color:#121110}
-#included.vin .vin-foot{display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0;padding:2px 2px}
-#included.vin .vin-copy,#included.vin .vin-win{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
-#included.vin .vin-bar,#included.vin .vin-cover,#included.vin .vin-plan,#included.vin .vin-posts figure,#included.vin .vin-low{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,1,.36,1)}
-#included.vin.is-in .vin-copy,#included.vin.is-in .vin-win{opacity:1;transform:none}
-#included.vin.is-in .vin-bar,#included.vin.is-in .vin-cover{opacity:1;transform:none;transition-delay:.12s}
-#included.vin.is-in .vin-plan{opacity:1;transform:none;transition-delay:.32s}
-#included.vin.is-in .vin-p1{opacity:1;transform:none;transition-delay:.5s}
-#included.vin.is-in .vin-p2{opacity:1;transform:none;transition-delay:.66s}
-#included.vin.is-in .vin-p3{opacity:1;transform:none;transition-delay:.82s}
-#included.vin.is-in .vin-low{opacity:1;transform:none;transition-delay:1s}
-@media (prefers-reduced-motion:reduce){
- #included.vin .vin-copy,#included.vin .vin-win,#included.vin .vin-bar,#included.vin .vin-cover,#included.vin .vin-plan,#included.vin .vin-posts figure,#included.vin .vin-low{transition:none!important;opacity:1!important;transform:none!important}
-}
-@media (max-height:820px) and (min-width:1024px){
- #included.vin .vin-cover{height:clamp(112px,18vh,156px)}
- #included.vin .vin-body{padding-top:34px;gap:8px;padding-bottom:12px}
- #included.vin .vin-posts figure{aspect-ratio:5/4}
- #included.vin .vin-all{font-size:clamp(36px,3.6vw,64px)}
- #included.vin .vin-sel{font-size:clamp(64px,7.4vw,118px)}
- #included.vin .vin-stage{padding:6px 0 8px}
-}
-@media (max-width:1180px) and (min-width:1024px){
- #included.vin .vin-in{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:16px}
- #included.vin .vin-sel{font-size:clamp(58px,7vw,92px)}
- #included.vin .vin-all{font-size:clamp(32px,3.4vw,48px)}
-}
-@media (max-width:1023px){
- #included.vin{height:auto!important;min-height:0!important;max-height:none!important;padding:32px 0 36px;overflow:visible}
- #included.vin .vin-in{grid-template-columns:1fr;height:auto;gap:22px;width:100%;max-width:100%;padding-left:24px;padding-right:24px}
- #included.vin .vin-stage{height:auto;padding:0}
- #included.vin .vin-win{width:100%;max-height:none}
- #included.vin .vin-cover{height:180px}
- #included.vin .vin-posts figure{aspect-ratio:3/4}
-}
-@media (max-width:480px){
- #included.vin .vin-in{padding-left:24px!important;padding-right:24px!important;box-sizing:border-box!important;width:100%!important;max-width:100%!important}
- #included.vin .vin-all{font-size:40px}
- #included.vin .vin-sel{font-size:72px}
- #included.vin .vin-sub{font-size:24px}
- #included.vin .vin-cover{height:158px}
- #included.vin .vin-cap-cover{font-size:22px;right:78px}
- #included.vin .vin-posts{grid-template-columns:1fr 1fr}
- #included.vin .vin-posts figure:nth-child(2){display:none}
- #included.vin .vin-posts figcaption{font-size:16px}
- #included.vin .vin-low{grid-template-columns:1fr}
- #included.vin .vin-ava{width:64px;height:64px;bottom:-24px}
-}
-
-@media (min-width:1400px) and (min-height:860px){
- #included.vin .vin-posts figure{aspect-ratio:1/1}
- #included.vin .vin-cover{height:clamp(150px,18vh,200px)}
-}
-@media (max-width:480px){
- #included.vin .vin-sel{font-size:56px;margin-right:.16em}
-}
-
-@media (min-width:1600px) and (min-height:860px){
- #included.vin .vin-cover{height:clamp(120px,15vh,156px)}
- #included.vin .vin-posts figure{aspect-ratio:4/3}
- #included.vin .vin-body{padding-top:12px;padding-bottom:12px}
-}
-@media (min-width:1400px) and (max-width:1599px) and (max-height:820px){
- #included.vin .vin-sel{font-size:96px}
- #included.vin .vin-cover{height:118px}
- #included.vin .vin-in{grid-template-columns:minmax(0,.80fr) minmax(0,1.20fr);gap:20px}
-}
-@media (min-width:1181px) and (max-width:1399px) and (max-height:820px){
- #included.vin .vin-sel{font-size:72px}
- #included.vin .vin-in{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:20px}
-}
-</style>
-<script id="vin-included-js">
-(function(){
-  var sec=document.getElementById('included');
-  if(!sec||!sec.classList.contains('vin'))return;
-  if(!('IntersectionObserver' in window)){sec.classList.add('is-in');return;}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){sec.classList.add('is-in');io.disconnect();}})},{threshold:.12});
-  io.observe(sec);
-})();
-</script>
-
-
 <style id="mobile-side-fields">
 @media (max-width:480px){
- html body #included.vhx .vhx-in{width:100%;max-width:100%;margin:0 auto;padding-left:20px;padding-right:20px;box-sizing:border-box}
- html body #included.vhx .vhx-word{width:100%;max-width:100%}
- html body #included.vhx .vhx-sub{width:100%;max-width:100%;white-space:normal}
- html body #included.vhx .vhx-list,html body #included.vhx .vhx-bonus{width:100%;max-width:100%;box-sizing:border-box}
  html body #showcase > .wrap,html body #faq > .wrap{padding-left:20px;padding-right:20px}
  html body #showcase .sc-zero-stroke{left:0;right:0;width:100%}
  html body #faq .sec-hd h2 .f36-title-frame,
@@ -15392,5 +15143,341 @@ async function fitMobileWord(){
 })();
 
 </script>
+<style id="inside-spacing-fix-20270102">
+/* Точечная правка 02.01.2027: отступы в шагах 1-2-3 вкладки 02, ничего не обрезано во вкладках 04 и 05.
+   Где высоты не хватает, плотность чуть снижается (кегль цифры, межстрочный, вторичный текст), без обрезания.
+   Композиция блоков не меняется. */
+@media (min-width:1041px){
+  /* Вкладка 02: шаги 1, 2, 3 */
+  #inside .v38-l-day{padding:12px 24px 12px 18px;gap:clamp(18px,1.7vw,30px);grid-template-columns:clamp(58px,4.6vw,92px) minmax(0,1fr)}
+  #inside .v38-l-n{font-size:clamp(50px,4vw,80px);line-height:1;padding:0 2px}
+  #inside .v38-l-day .v38-k{margin-bottom:5px;line-height:1.2}
+  #inside .v38-l-day b{line-height:1.14;margin-bottom:5px}
+  #inside .v38-l-day p{line-height:1.34}
+
+  /* Вкладка 04: статья целиком, ссылка внизу окна видна */
+  #inside .v38-a-text{padding:14px 22px 18px;gap:8px}
+  #inside .v38-a-text h4{font-size:clamp(22px,1.5vw,30px);line-height:1.08}
+  #inside .v38-a-text>p{line-height:1.34}
+  #inside .v38-a-sub{padding-top:8px}
+  #inside .v38-a-sub span{line-height:1.3}
+
+  /* Вкладка 05: подписи и текст каждого пункта видны целиком */
+  #inside .v38-o-work ul{padding:2px 18px}
+  #inside .v38-o-work li{gap:4px;padding:7px 2px}
+  #inside .v38-o-work li>span{line-height:1.2}
+  #inside .v38-o-work li>b{font-size:clamp(14px,.88vw,17px);line-height:1.26}
+}
+@media (min-width:1680px) and (max-height:930px){
+  #inside .v38-l-day{padding:10px 22px 10px 16px}
+  #inside .v38-l-n{font-size:64px}
+  #inside .v38-l-day b{font-size:26px;margin-bottom:4px}
+  #inside .v38-l-day p{font-size:16px;line-height:1.32}
+  #inside .v38-a-text{padding:12px 20px 16px;gap:6px}
+  #inside .v38-a-text h4{font-size:26px}
+  #inside .v38-a-text>p{font-size:16px;line-height:1.32}
+  #inside .v38-a-sub{padding-top:6px}
+  #inside .v38-o-work li>b{font-size:15.5px;line-height:1.24}
+}
+@media (min-width:1367px) and (max-height:790px){
+  #inside .v38-a-text{padding:8px 18px 12px;gap:4px}
+  #inside .v38-a-text h4{font-size:21px;line-height:1.06}
+  #inside .v38-a-text>p{font-size:14px;line-height:1.28}
+  #inside .v38-a-sub{padding-top:4px}
+  #inside .v38-a-sub b{margin-bottom:2px}
+  #inside .v38-a-sub span{font-size:13.5px;line-height:1.25}
+}
+@media (min-width:1041px) and (max-width:1366px){
+  #inside .v38-l-day{padding:9px 16px 9px 12px;gap:14px}
+  #inside .v38-l-n{font-size:50px}
+  #inside .v38-l-day b{font-size:19px;margin-bottom:3px}
+  #inside .v38-l-day p{font-size:14px;line-height:1.3}
+  #inside .v38-a-text{padding:10px 14px 14px;gap:5px}
+  #inside .v38-a-text h4{font-size:21px}
+  #inside .v38-a-text>p{font-size:14px;line-height:1.3}
+  #inside .v38-a-sub{padding-top:5px}
+  #inside .v38-o-work li{padding:5px 2px;gap:3px}
+  #inside .v38-o-work li>b{font-size:13.5px;line-height:1.24}
+}
+@media (max-width:1040px){
+  #inside .v38-l-day{padding:16px 16px;gap:16px;grid-template-columns:56px minmax(0,1fr)}
+  #inside .v38-l-day .v38-k{margin-bottom:5px}
+  #inside .v38-l-day b{margin-bottom:5px;line-height:1.14}
+  #inside .v38-l-day p{line-height:1.36}
+  #inside .v38-o-work ul{padding:4px 16px}
+  #inside .v38-o-work li{padding:14px 2px;gap:6px}
+  #inside .v38-o-work li>b{line-height:1.3}
+  #inside .v38-a-text{padding:18px 18px 20px;gap:12px}
+}
+</style>
+<style id="inside-laptop-spacing-20270102">
+/* Отступы и расположение вкладок блока «6 опор» на ноутбуках 1280 и 1366. */
+@media (min-width:1100px) and (max-width:1366px) and (max-height:820px){
+ html body #inside#inside{padding-top:14px;padding-bottom:14px}
+ html body #inside#inside .in-hd{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:32px;row-gap:5px;padding-bottom:10px;margin-bottom:12px;align-content:center}
+ html body #inside#inside .in-grid{grid-template-columns:minmax(0,39fr) minmax(0,61fr);gap:16px}
+ html body #inside#inside .in-item-tx b{font-size:16px}
+ html body #inside#inside .in-h2{grid-area:1/1;font-size:35px;line-height:1.08;align-self:end}
+ html body #inside#inside .in-lead{grid-area:2/1;align-self:start;text-wrap:balance;margin:0;padding-right:0}
+ html body #inside#inside .in-ed-stat{grid-area:1/2/3/2;align-self:center;gap:10px}
+ html body #inside#inside .in-ed-copy{width:245px;gap:3px}
+ html body #inside#inside .in-ed-num{font-size:30px;line-height:32px}
+ html body #inside#inside .in-ed-slash{height:40px}
+ html body #inside#inside .in-ed-num-wrap{padding-bottom:5px}
+
+ html body #inside#inside .in-list > .in-item{flex:1 0 auto;padding-top:10px;padding-bottom:10px;min-height:min-content}
+ html body #inside#inside :is(.v38-launch,.v38-art,.v38-org){padding:18px 20px;gap:12px}
+ html body #inside#inside :is(.v38-launch,.v38-art,.v38-org) .v38-hd h3{font-size:26px;line-height:1.1;margin-bottom:6px}
+ html body #inside#inside :is(.v38-launch,.v38-art,.v38-org) .v38-hd p{font-size:14.5px;line-height:1.35;margin:0;max-width:none}
+
+ /* 02 */
+ html body #inside#inside .v38-l-main{display:flex;flex-direction:column;gap:10px}
+ html body #inside#inside .v38-l-days{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:10px}
+ html body #inside#inside .v38-l-day{display:grid;grid-template-columns:26px minmax(0,1fr);grid-template-rows:auto auto auto;align-items:center;align-content:start;padding:18px 16px 16px;column-gap:8px;row-gap:5px}
+ html body #inside#inside .v38-l-day>div{display:contents}
+ html body #inside#inside .v38-l-day .v38-k{grid-column:2;grid-row:1;margin:0;font-size:12px;line-height:1.2}
+ html body #inside#inside .v38-l-n{grid-column:1;grid-row:1;font-size:34px;line-height:1;text-align:left;padding:0}
+ html body #inside#inside .v38-l-day b{grid-column:1/-1;grid-row:2;font-size:19px;line-height:1.15;margin:2px 0 0}
+ html body #inside#inside .v38-l-day p{grid-column:1/-1;grid-row:3;font-size:14px;line-height:1.35;margin:0}
+ html body #inside#inside .v38-l-week{flex:none;padding:12px 16px;gap:8px}
+ html body #inside#inside .v38-l-weekhd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:7px}
+ html body #inside#inside .v38-l-weekhd b{font-size:19px;line-height:1.15}
+ html body #inside#inside .v38-l-weekhd span{margin:0;font-size:13.5px;line-height:1.2}
+ html body #inside#inside .v38-l-list{flex:none;display:flex;justify-content:space-between;gap:12px}
+ html body #inside#inside .v38-l-list>div{display:flex;flex:1 0 auto;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding:0;border:0;min-width:0}
+ html body #inside#inside .v38-l-list>div::before{display:none}
+ html body #inside#inside .v38-l-list>div>b{font-size:13px;line-height:1.2;white-space:nowrap}
+ html body #inside#inside .v38-l-list>div>span{font-size:13px;line-height:1.2;white-space:nowrap}
+ html body #inside#inside .v38-l-list>div>i{display:grid;place-items:center;width:16px;height:16px;font-size:10px;position:absolute;right:0;bottom:0}
+ html body #inside#inside .v38-l-notes{padding-top:10px;gap:18px}
+ html body #inside#inside .v38-l-notes b{margin-bottom:3px;font-size:14px;line-height:1.2}
+ html body #inside#inside .v38-l-notes span{font-size:13.5px;line-height:1.3}
+
+ /* 04 */
+ html body #inside#inside .v38-a-main{display:flex;flex-direction:column;gap:10px}
+ html body #inside#inside .v38-a-paper{flex:1;min-height:0}
+ html body #inside#inside .v38-a-bar{padding:5px 14px}
+ html body #inside#inside .v38-a-tabs button{padding:5px 12px}
+ html body #inside#inside .v38-a-spread{display:grid;flex:1;min-height:0;grid-template-columns:225px minmax(0,1fr) 190px;grid-template-rows:auto minmax(0,1fr) auto;row-gap:8px;column-gap:0;padding:0}
+ html body #inside#inside .v38-a-text{display:contents}
+ html body #inside#inside .v38-a-cover{grid-column:1;grid-row:1/4;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;padding:12px;gap:8px;min-height:0;overflow:hidden}
+ html body #inside#inside .v38-a-caption{display:flex;flex-direction:column;align-items:stretch;gap:5px}
+ html body #inside#inside .v38-a-coverbrand{display:flex;flex-direction:row;align-items:baseline;justify-content:flex-start;gap:5px;padding:0;font-size:20px;line-height:1}
+ html body #inside#inside .v38-a-coverbrand>span:first-child{font-size:20px;line-height:1}
+ html body #inside#inside .v38-a-caption b{display:block;font-size:13.5px;line-height:1.3;margin:0 0 2px}
+ html body #inside#inside .v38-a-caption>div:last-child>span{display:block;font-size:13px;line-height:1.3}
+ html body #inside#inside .v38-a-text h4{grid-column:2/4;grid-row:1;font-size:22px;line-height:1.08;margin:16px 18px 0}
+ html body #inside#inside .v38-a-text>p{grid-column:2/4;grid-row:2;font-size:14px;line-height:1.35;margin:0 18px 12px;align-self:start}
+ html body #inside#inside .v38-a-sub{grid-column:2;grid-row:3;margin:4px 16px 16px 18px;padding-top:10px}
+ html body #inside#inside .v38-a-sub b{display:inline;font-size:13.5px;margin:0 6px 0 0;line-height:1.35}
+ html body #inside#inside .v38-a-sub span{display:inline;font-size:13.5px;line-height:1.35}
+ html body #inside#inside .v38-a-link{grid-column:3;grid-row:3;align-self:stretch;margin:4px 18px 16px 0;border-top:1px solid var(--v-line);padding-top:10px;font-size:13.5px;line-height:1.25;gap:6px}
+ html body #inside#inside .v38-a-link b{font-size:20px;line-height:1}
+
+ html body #inside#inside .v38-a-path{display:grid;grid-template-columns:minmax(0,1fr);flex:none;padding:12px 16px 14px;gap:12px}
+ html body #inside#inside .v38-a-pathhead{display:flex;align-items:baseline;gap:12px}
+ html body #inside#inside .v38-a-pathhead h4{white-space:nowrap;font-size:18px;line-height:1.1}
+ html body #inside#inside .v38-a-pathhead p{margin:0;font-size:13.5px;line-height:1.3}
+ html body #inside#inside .v38-a-path ol{padding-top:12px;gap:18px}
+ html body #inside#inside .v38-a-dot{left:0;top:-18px;margin:0;width:12px;height:12px}
+ html body #inside#inside .v38-a-path li b{font-size:16px;line-height:1.15;margin-bottom:4px}
+ html body #inside#inside .v38-a-path li p{font-size:13.5px;line-height:1.3}
+
+ /* 05 */
+ html body #inside#inside .v38-org.is-active{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:12px;row-gap:12px}
+ html body #inside#inside .v38-org .v38-hd{grid-column:1/-1;grid-row:1}
+ html body #inside#inside .v38-o-main{display:contents}
+ html body #inside#inside .v38-o-base{grid-column:1;grid-row:2;display:grid;grid-template-columns:118px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;padding:16px;gap:10px}
+ html body #inside#inside .v38-o-head{grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}
+ html body #inside#inside .v38-o-head>div:first-child{display:contents}
+ html body #inside#inside .v38-o-head .v38-k{grid-column:1;grid-row:1}
+ html body #inside#inside .v38-o-head h4{grid-column:1/-1;grid-row:2;font-size:20px;line-height:1.1;margin:4px 0 0;text-wrap:balance}
+ html body #inside#inside .v38-o-zero{grid-column:2;grid-row:1;flex-direction:row;align-items:baseline;gap:6px}
+ html body #inside#inside .v38-o-zero strong{font-size:23px;line-height:1}
+ html body #inside#inside .v38-o-zero span{margin:0;font-size:13px}
+
+ html body #inside#inside .v38-o-work{display:contents}
+ html body #inside#inside .v38-o-photo{grid-column:1;grid-row:2/4;display:grid;padding:8px;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;min-height:0}
+ html body #inside#inside .v38-o-photo>div{display:flex;flex-direction:row;align-items:center;padding:8px 4px 4px;gap:5px}
+ html body #inside#inside .v38-o-photo>div img{width:18px;height:18px}
+ html body #inside#inside .v38-o-photo b{font-size:13px;line-height:1.2;min-width:0}
+ html body #inside#inside .v38-o-work ul{grid-column:2;grid-row:2;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,minmax(0,1fr));padding:2px 14px;min-height:0}
+ html body #inside#inside .v38-o-work li{display:block;align-self:stretch;padding:8px 0;border-bottom:1px solid var(--v-line);width:100%}
+ html body #inside#inside .v38-o-work li:last-child{border-bottom:0}
+ html body #inside#inside .v38-o-work li>span{display:inline;line-height:1.3;margin-right:6px}
+ html body #inside#inside .v38-o-work li>b{display:inline;font-size:14px;line-height:1.3}
+ html body #inside#inside .v38-o-bottom{grid-column:2;grid-row:3;display:block;font-size:13.5px;line-height:1.3}
+ html body #inside#inside .v38-o-bottom b{display:inline;margin-right:6px}
+
+ html body #inside#inside .v38-org .v38-o-foot{grid-column:1/-1;grid-row:3}
+ html body #inside#inside .v38-org.is-active{grid-template-rows:auto minmax(0,1fr) auto}
+ html body #inside#inside .v38-o-base{grid-template-rows:auto minmax(0,1fr) auto}
+ html body #inside#inside .v38-o-paid{grid-column:2;grid-row:2;display:flex;flex-direction:column;padding:16px;gap:10px}
+ html body #inside#inside .v38-o-paid h4{font-size:20px;line-height:1.08}
+ html body #inside#inside .v38-o-choice{padding:10px 0}
+ html body #inside#inside .v38-o-choice .v38-o-switch{font-size:14px;gap:8px}
+ html body #inside#inside .v38-o-choice .v38-o-state{margin-top:6px;font-size:13.5px;line-height:1.3}
+ html body #inside#inside .v38-o-paid ul{gap:8px}
+ html body #inside#inside .v38-o-paid li{font-size:13.5px;line-height:1.3}
+
+ html body #inside#inside .v38-o-foot{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;padding:10px 2px 0;border-top:1px solid var(--v-line)}
+ html body #inside#inside .v38-o-foot b,html body #inside#inside .v38-o-foot span{display:inline;font-size:13.5px;line-height:1.35}
+ html body #inside#inside .v38-o-foot b{margin:0 7px 0 0}
+}
+@media (min-width:1301px) and (max-width:1366px) and (max-height:820px){
+ html body #inside#inside .in-h2{font-size:39px}
+ html body #inside#inside .in-ed-copy{width:280px}
+}
+
+/* На низких экранах ноутбуков блок увеличивается по высоте,
+   чтобы у содержимого оставались нормальные отступы. */
+@media (min-width:1100px) and (max-width:1366px) and (max-height:820px){
+ html body #inside#inside{height:auto;min-height:calc(100vh - var(--hdr-h,62px))}
+ html body #inside#inside > .wrap{flex:1 0 auto}
+ html body #inside#inside .in-grid{flex:1 0 auto;grid-template-rows:minmax(600px,1fr)}
+ html body #inside#inside .in-stage{min-height:600px}
+}
+</style>
+<style id="kliq-myvy-wheel-text-css">
+@media (min-width:961px){
+html body main > section#roles.kliq-myvy-wheel{--fw-wheel:min(86vh,690px,48.5vw) !important;--fw-left:min(800px,calc(100vw - var(--fw-wheel) - var(--fw-gap) - 100px)) !important;--fw-gap:clamp(64px,4.8vw,90px) !important;background:radial-gradient(circle at calc(50% + (var(--fw-left) + var(--fw-gap))/2) 50%,#EFE8DD 0%,#FAF6F0 58%) !important; }
+html body main > section#roles.kliq-myvy-wheel .fw-in{width:100% !important;max-width:none !important;margin:0 auto !important;padding:clamp(28px,4vh,44px) 32px !important;display:flex !important;flex-direction:row !important;justify-content:center !important;align-items:center !important;gap:var(--fw-gap) !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-left{flex:0 0 var(--fw-left) !important;width:var(--fw-left) !important;gap:clamp(28px,3.8vh,38px) !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-right{flex:0 0 var(--fw-wheel) !important;width:var(--fw-wheel) !important;height:var(--fw-wheel) !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-machine{width:var(--fw-wheel) !important;height:var(--fw-wheel) !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-h2{font-size:clamp(52px,calc(var(--fw-left) / 8.55),92px) !important;line-height:1.04 !important;letter-spacing:-.045em !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-h2 span{display:block !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-you-head{align-items:center !important;gap:clamp(18px,1.5vw,28px) !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-you-word{font-size:clamp(80px,calc(var(--fw-left) / 7.2),110px) !important;line-height:.9 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-you-min br{display:none !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-you-min{font-size:clamp(28px,calc(var(--fw-left) / 19.5),40px) !important;line-height:1.08 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-you-list{gap:clamp(12px,1.9vh,20px) !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-ystep{font-size:clamp(24px,calc(var(--fw-left) / 20.2),39px) !important;line-height:1.2 !important;color:#121110 !important;padding:0 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-ystep.kliq-myvy-on,html body main > section#roles.kliq-myvy-wheel .fw-ystep.kliq-myvy-on:hover{color:var(--or) !important;transform:translateX(10px) !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-ystep:hover{color:var(--or) !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-foot{gap:18px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-rest{font-size:clamp(24px,calc(var(--fw-left) / 24),33px) !important;font-weight:900 !important;line-height:1.15 !important;letter-spacing:-.03em !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-impulse-lane{left:calc(50% + (var(--fw-left) - var(--fw-gap) - var(--fw-wheel)) / 2 - 12px) !important;width:calc(var(--fw-gap) - 12px) !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-impulse-bolt{width:calc(var(--fw-gap) / 2.6) !important;height:8px !important;}
+}
+@media (min-width:1400px){
+html body main > section#roles.kliq-myvy-wheel{--fw-wheel:min(86vh,690px) !important;}
+}
+@media (min-width:1400px) and (max-width:1599px) and (min-height:801px){
+html body main > section#roles.kliq-myvy-wheel{--fw-wheel:min(86vh,640px) !important;}
+}
+@media (min-width:1400px) and (max-height:800px){
+html body main > section#roles.kliq-myvy-wheel{--fw-wheel:min(88vh,620px) !important;--fw-left:min(680px,calc(100vw - var(--fw-wheel) - var(--fw-gap) - 112px)) !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-in{padding:22px 32px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-left{gap:27px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-h2{font-size:clamp(52px,calc(var(--fw-left) / 9.4),74px) !important;line-height:1.02 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-you-word{font-size:88px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-you-min{font-size:32px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-you-list{gap:11px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-ystep{font-size:clamp(24px,calc(var(--fw-left) / 21),32px) !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-foot{gap:14px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-rest{font-size:28px !important;}
+}
+@media (min-width:1024px) and (max-width:1399px) and (max-height:800px){
+html body main > section#roles.kliq-myvy-wheel .fw-in{padding:20px 32px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-left{gap:26px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-h2{font-size:clamp(48px,calc(var(--fw-left) / 8.6),72px) !important;line-height:1.02 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-you-word{font-size:80px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-you-min{font-size:27px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-you-list{gap:10px !important;}
+}
+html body main > section#roles.kliq-myvy-wheel .fw-plats{display:flex !important;flex-direction:column !important;align-items:stretch !important;gap:16px !important;width:100% !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plat-row{display:flex !important;align-items:flex-start !important;justify-content:space-between !important;gap:8px !important;width:100% !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat{display:inline-flex !important;flex:0 1 auto !important;min-width:0 !important;flex-direction:column !important;align-items:center !important;justify-content:flex-start !important;gap:8px !important;font:700 14px/1.15 'Montserrat',sans-serif !important;color:#121110 !important;text-align:center !important;white-space:nowrap !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat-row .fw-plat{flex:0 0 auto !important;align-items:center !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat-row .fw-plat:first-child{align-items:center !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat img{width:44px !important;height:44px !important;max-width:none !important;object-fit:contain !important;border-radius:11px !important;transition:transform .35s var(--kick) !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat:hover img{transform:translateY(-4px) scale(1.1) rotate(-5deg) !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat.kliq-myvy-ping{transform:scale(1.14) !important;}
+@media (min-width:1680px){
+html body main > section#roles.kliq-myvy-wheel .fw-plats{gap:18px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat{font-size:16px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat img{width:48px !important;height:48px !important;border-radius:12px !important;}
+}
+@media (min-width:1024px) and (max-height:800px){
+html body main > section#roles.kliq-myvy-wheel .fw-plats{gap:12px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat{font-size:13px !important;gap:6px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat img{width:36px !important;height:36px !important;border-radius:9px !important;}
+}
+@media (min-width:1400px) and (max-height:800px){
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat{font-size:14px !important;}
+}
+@media (max-width:960px){
+html body main > section#roles.kliq-myvy-wheel{background:radial-gradient(circle at 50% 75%,#EFE8DD 0%,#FAF6F0 60%) !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-in{padding:30px 20px 32px !important;row-gap:30px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-left{gap:24px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-h2{font-size:clamp(34px,10vw,40px) !important;line-height:1.04 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-h2 span{display:block !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-you-head{align-items:center !important;gap:22px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-you-word{font-size:72px !important;line-height:.9 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-you-min{font-size:27px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-you-list{gap:12px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-ystep{font-size:22px !important;color:#121110 !important;padding:0 !important;letter-spacing:-.04em !important;text-wrap:balance !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-ystep.kliq-myvy-on{color:var(--or) !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-foot{gap:16px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-rest{font-size:23px !important;font-weight:900 !important;letter-spacing:-.04em !important;line-height:1.15 !important;text-wrap:balance !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats{display:flex !important;flex-direction:row !important;flex-wrap:wrap !important;justify-content:space-between !important;align-items:flex-start !important;gap:14px 8px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plat-row{display:contents !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat,html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat-row .fw-plat,html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat-row .fw-plat:first-child{display:inline-flex !important;flex:1 0 auto !important;flex-direction:column !important;align-items:center !important;font-size:12px !important;gap:6px !important;letter-spacing:-.025em !important;white-space:nowrap !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat img{width:34px !important;height:34px !important;border-radius:9px !important;}
+}
+@media (max-width:360px){
+html body main > section#roles.kliq-myvy-wheel .fw-h2{font-size:31px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-you-word{font-size:62px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-you-min{font-size:24px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-ystep{font-size:18px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-rest{font-size:20px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat,html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat-row .fw-plat{font-size:11px !important;}
+}
+@media (prefers-reduced-motion:reduce){
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat img,html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat:hover img{transition:none !important;transform:none !important;}
+}
+@media (min-width:1400px) and (max-width:1599px) and (max-height:800px){
+html body main > section#roles.kliq-myvy-wheel{--fw-left:min(660px,calc(100vw - var(--fw-wheel) - var(--fw-gap) - 160px)) !important;}
+}
+@media (min-width:1024px) and (max-width:1399px){
+html body main > section#roles.kliq-myvy-wheel{--fw-left:calc(100vw - var(--fw-wheel) - var(--fw-gap) - 88px) !important;--fw-gap:68px !important;}
+}
+@media (max-width:960px){
+html body main > section#roles.kliq-myvy-wheel .fw-plats{display:grid !important;grid-template-columns:repeat(60,minmax(0,1fr)) !important;gap:14px 0 !important;align-items:start !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat,R .fw-plats .fw-plat-row .fw-plat,R .fw-plats .fw-plat-row .fw-plat:first-child{grid-column:span 15 !important;align-items:center !important;font-size:12px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat[data-fw-pl="vk"]{grid-column:span 16 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat[data-fw-pl="tg"]{grid-column:span 14 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat[data-fw-pl="mx"]{grid-column:span 10 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat[data-fw-pl="ok"]{grid-column:span 20 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat[data-fw-pl="tc"],R .fw-plats .fw-plat[data-fw-pl="li"]{grid-column:span 12 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat[data-fw-pl="st"],R .fw-plats .fw-plat[data-fw-pl="rt"]{grid-column:span 11 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat[data-fw-pl="vd"]{grid-column:span 14 !important;}
+}
+@media (max-width:360px){
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat,R .fw-plats .fw-plat-row .fw-plat,R .fw-plats .fw-plat-row .fw-plat:first-child{font-size:10.5px !important;letter-spacing:-.04em !important;}
+}
+@media (min-width:1600px){
+html body main > section#roles.kliq-myvy-wheel .fw-h2{font-size:88px !important;line-height:1 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-left{gap:34px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats{gap:14px !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat{gap:7px !important;}
+}
+@media (max-width:960px){
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat-row .fw-plat[data-fw-pl="vk"]{grid-row:1 !important;grid-column:1 / 17 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat-row .fw-plat[data-fw-pl="tg"]{grid-row:1 !important;grid-column:17 / 31 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat-row .fw-plat[data-fw-pl="mx"]{grid-row:1 !important;grid-column:31 / 41 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat-row .fw-plat[data-fw-pl="ok"]{grid-row:1 !important;grid-column:41 / 61 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat-row .fw-plat[data-fw-pl="dz"]{grid-row:2 !important;grid-column:1 / 16 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat-row .fw-plat[data-fw-pl="vc"]{grid-row:2 !important;grid-column:16 / 31 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat-row .fw-plat[data-fw-pl="pk"]{grid-row:2 !important;grid-column:31 / 46 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat-row .fw-plat[data-fw-pl="hb"]{grid-row:2 !important;grid-column:46 / 61 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat-row .fw-plat[data-fw-pl="tc"]{grid-row:3 !important;grid-column:1 / 13 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat-row .fw-plat[data-fw-pl="st"]{grid-row:3 !important;grid-column:13 / 24 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat-row .fw-plat[data-fw-pl="li"]{grid-row:3 !important;grid-column:24 / 36 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat-row .fw-plat[data-fw-pl="vd"]{grid-row:3 !important;grid-column:36 / 50 !important;}
+html body main > section#roles.kliq-myvy-wheel .fw-plats .fw-plat-row .fw-plat[data-fw-pl="rt"]{grid-row:3 !important;grid-column:50 / 61 !important;}
+}
+</style>
 </body>
 </html>

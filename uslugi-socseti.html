@@ -8994,6 +8994,45 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
   .kv6-smooth .kv6-dof-tl{transform:rotate(-14deg) scale(1)!important;}
   .kv6-smooth .kv6-dof-br{transform:rotate(12deg) scale(1)!important;}
 }
+
+/* Energetic entrance, synchronized with the scene once it is ready. */
+@keyframes kv6Power1{
+  0%{opacity:0;transform:scale(1.15) rotate(-6deg)}
+  22%{opacity:1}
+  58%{opacity:1;transform:scale(.965) rotate(1.8deg)}
+  80%{transform:scale(1.015) rotate(-.7deg)}
+  100%{opacity:1;transform:scale(1) rotate(0deg)}
+}
+@keyframes kv6Power2{
+  0%{opacity:0;transform:scale(1.15) rotate(5deg)}
+  22%{opacity:1}
+  58%{opacity:1;transform:scale(.965) rotate(-4deg)}
+  80%{transform:scale(1.015) rotate(-1.5deg)}
+  100%{opacity:1;transform:scale(1) rotate(-2.2deg)}
+}
+@keyframes kv6Power3{
+  0%{opacity:0;transform:scale(1.15) rotate(-5deg)}
+  22%{opacity:1}
+  58%{opacity:1;transform:scale(.965) rotate(1.6deg)}
+  80%{transform:scale(1.015) rotate(-.6deg)}
+  100%{opacity:1;transform:scale(1) rotate(0deg)}
+}
+.kv6-smooth .kv6-l1{animation:kv6Power1 .62s cubic-bezier(.22,.8,.3,1) both;}
+.kv6-smooth .kv6-l2{animation:kv6Power2 .62s .14s cubic-bezier(.22,.8,.3,1) both;}
+.kv6-smooth .kv6-l3{animation:kv6Power3 .62s .28s cubic-bezier(.22,.8,.3,1) both;}
+.kv6-smooth .kv6-rays,.kv6-smooth.is-boom .kv6-rays{
+  transition:none;
+  transform-origin:70% 50%;
+}
+@media (prefers-reduced-motion:reduce){
+  .kv6-smooth .kv6-l1,.kv6-smooth .kv6-l2,.kv6-smooth .kv6-l3{
+    animation:none!important;
+    opacity:1!important;
+  }
+  .kv6-smooth .kv6-l1,.kv6-smooth .kv6-l3{transform:none!important;}
+  .kv6-smooth .kv6-l2{transform:rotate(-2.2deg)!important;}
+  .kv6-smooth .kv6-rays{opacity:.85!important;transform:none!important;}
+}
 </style>
 <style id="kliq-value-v2-css">
 /* ===== KLIQ VALUE BLOCKS v2 , EDITORIAL FULL-SCREEN SCALE ===== */
@@ -9664,12 +9703,39 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
   const posterEl = document.getElementById('kv6Poster');
   const dofTl = document.getElementById('kv6DofTl');
   const dofBr = document.getElementById('kv6DofBr');
+  const titleLines = heroEl ? [...heroEl.querySelectorAll('.kv6-line')] : [];
+  const raysEl = heroEl ? heroEl.querySelector('.kv6-rays') : null;
+  const titleMotionOff = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (backEl && frontEl) {
     initHeroV6(backEl, frontEl, {
       onBoomChange(active) {
         if (heroEl) heroEl.classList.toggle('is-boom', !!active);
       },
-      onTime(t, flash, buildup, scrollP) {
+      onTime(t, flash, buildup, scrollP, mouseX = 0, mouseY = 0) {
+        const unit = (v) => Math.max(0, Math.min(1, v));
+        titleLines.forEach((line, idx) => {
+          const base = idx === 1 ? -2.2 : 0;
+          const q = titleMotionOff ? 1 : unit((t - idx * .14) / .62);
+          line.style.animation = 'none';
+          const remain = 1 - q;
+          const wave = q >= 1 ? 0 : Math.cos(q * Math.PI * 1.75) * Math.pow(remain, 2);
+          const scale = 1 + .15 * wave;
+          const turn = (idx === 1 ? 7.2 : (idx === 0 ? -6 : -5)) * wave;
+          line.style.opacity = String(unit(q / .20));
+          line.style.transform = q >= 1 && idx !== 1 ? 'none' :
+            'scale(' + scale.toFixed(4) + ') rotate(' + (base + turn).toFixed(3) + 'deg)';
+        });
+        if (raysEl) {
+          const before = unit(t / .86);
+          const wave = t < .86 ? 0 : unit((t - .86) / 1.25);
+          const bloom = t < .86 ? 0 : Math.sin(Math.PI * Math.pow(wave, .65)) * (1 - wave * .25);
+          const spread = t < .86 ? .90 + .04 * before : .94 + .06 * (1 - Math.pow(1 - wave, 3));
+          raysEl.style.transformOrigin = window.innerWidth <= 960 ? '50% 73%' : '70% 50%';
+          raysEl.style.transform = titleMotionOff ? 'none' :
+            'scale(' + (spread + bloom * .10).toFixed(4) + ') rotate(' + ((1 - (t < .86 ? 0 : 1 - Math.pow(1 - wave, 3))) * -1.5).toFixed(3) + 'deg)';
+          raysEl.style.opacity = titleMotionOff ? '.85' :
+            (t < .86 ? .65 + .20 * before : .85 + .15 * bloom).toFixed(3);
+        }
         if (heroEl) heroEl.classList.toggle('is-live', t >= .92 && scrollP < .25);
         if (flashEl) flashEl.style.opacity = (flash * 0.78).toFixed(3);
         if (posterEl) {
@@ -9679,16 +9745,17 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
         }
         const corner = (el, delay, angle) => {
           if (!el) return;
-          const q = Math.max(0, Math.min(1, (t - delay) / 1.2));
-          const e = 1 - Math.pow(1 - q, 4);
+          const q = Math.max(0, Math.min(1, (t - delay) / 1.0));
+          const e = q >= 1 ? 1 : 1 - Math.pow(1 - q, 3) * Math.cos(q * Math.PI * 1.5);
+          const settled = e;
           const o = Math.max(0, Math.min(1, (t - delay) / .65));
           const fade = o * o * (3 - 2 * o);
-          const idle = Math.max(0, Math.min(1, (t - delay - 1.2) / 1.2));
+          const idle = Math.max(0, Math.min(1, (t - delay - 1.0) / 1.2));
           const floatY = Math.sin((t - delay - 1.2) * .72) * 3 * idle;
           el.style.opacity = (.92 * fade * Math.max(0, 1 - (scrollP || 0) * 3.5)).toFixed(3);
-          el.style.transform = 'translate3d(0,' + ((1 - e) * 12 + floatY).toFixed(2) + 'px,0) rotate(' + angle + 'deg) scale(' + (.86 + .14 * e).toFixed(3) + ')';
+          el.style.transform = 'translate3d(' + (-mouseX * 5).toFixed(2) + 'px,' + ((1 - settled) * 12 + floatY + mouseY * 3).toFixed(2) + 'px,0) perspective(600px) rotateY(' + (mouseX * 7).toFixed(2) + 'deg) rotate(' + angle + 'deg) scale(' + (.86 + .14 * settled).toFixed(3) + ')';
         };
-        corner(dofTl, .98, -14);
+        corner(dofTl, 1.02, -14);
         corner(dofBr, 1.10, 12);
       }
     });

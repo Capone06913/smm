@@ -120,11 +120,11 @@ function makeShockwaveTex(c1, c2, c3) {
   c.width = S; c.height = S;
   const ctx = c.getContext('2d');
   const cx = S / 2, cy = S / 2, r = S / 2;
-  const g = ctx.createRadialGradient(cx, cy, r * 0.56, cx, cy, r);
+  const g = ctx.createRadialGradient(cx, cy, r * 0.70, cx, cy, r);
   g.addColorStop(0.0, 'rgba(255,255,255,0)');
-  g.addColorStop(0.48, c1);
-  g.addColorStop(0.72, c2);
-  g.addColorStop(0.86, c3);
+  g.addColorStop(0.42, c1);
+  g.addColorStop(0.64, c2);
+  g.addColorStop(0.78, c3);
   g.addColorStop(1.0, 'rgba(255,255,255,0)');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, S, S);
@@ -134,17 +134,18 @@ function makeShockwaveTex(c1, c2, c3) {
 }
 
 function makeEdgeGlowTex() {
-  const W = 512, H = 768;
+  const S = 512;
   const c = document.createElement('canvas');
-  c.width = W; c.height = H;
+  c.width = S; c.height = S;
   const ctx = c.getContext('2d');
-  const g = ctx.createRadialGradient(W / 2, H / 2, 70, W / 2, H / 2, 340);
-  g.addColorStop(0.0, 'rgba(255,77,0,0.95)');
-  g.addColorStop(0.42, 'rgba(255,95,20,0.72)');
-  g.addColorStop(0.70, 'rgba(0,71,255,0.45)');
+  const g = ctx.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2 - 2);
+  g.addColorStop(0.0, 'rgba(255,77,0,0.90)');
+  g.addColorStop(0.35, 'rgba(255,95,20,0.66)');
+  g.addColorStop(0.62, 'rgba(255,120,60,0.20)');
+  g.addColorStop(0.76, 'rgba(0,71,255,0.14)');
   g.addColorStop(1.0, 'rgba(0,71,255,0)');
   ctx.fillStyle = g;
-  ctx.fillRect(0, 0, W, H);
+  ctx.fillRect(0, 0, S, S);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
@@ -707,7 +708,7 @@ export async function initHeroV6(backContainer, frontContainer, opts = {}) {
   const waveSpecs = [
     { tex: makeShockwaveTex('rgba(255,77,0,0.12)', 'rgba(255,77,0,0.92)', 'rgba(255,140,60,0.32)'), delay: 0.0, maxSc: 10.4 },
     { tex: makeShockwaveTex('rgba(0,71,255,0.08)', 'rgba(0,71,255,0.82)', 'rgba(90,150,255,0.26)'), delay: 0.05, maxSc: 8.8 },
-    { tex: makeShockwaveTex('rgba(255,255,255,0.16)', 'rgba(255,255,255,0.96)', 'rgba(255,77,0,0.28)'), delay: 0.10, maxSc: 7.2 },
+    { tex: makeShockwaveTex('rgba(255,77,0,0.04)', 'rgba(255,77,0,0.55)', 'rgba(255,140,60,0.12)'), delay: 0.12, maxSc: 7.2 },
   ];
   const waveGeo = new THREE.PlaneGeometry(1.6, 1.6);
   waveSpecs.forEach((ws) => {
@@ -928,12 +929,12 @@ export async function initHeroV6(backContainer, frontContainer, opts = {}) {
 
   items.forEach((it, idx) => {
     it.fade = prepareFade(it.group);
-    // Distribute the release across the scene instead of firing almost everything at once.
-    const order = idx;
-    it.delay = order < 4 ? [0, .055, .11, .165][order] :
-      order < 6 ? .20 + (order - 4) * .05 :
-      .025 + ((order - 6) % 11) * .025;
-    it.duration = 1.02 + (idx % 4) * .055;
+    // Three overlapping streams, each releasing an object every 70 ms.
+    if (idx < 6) it.delay = idx * .07;
+    else if (idx < 11) it.delay = .035 + (idx - 6) * .07;
+    else it.delay = .07 + (idx - 11) * .07;
+    it.duration = idx < 4 ? 1.02 : .94 + (idx % 3) * .025;
+    it.index = idx;
   });
 
   const phoneFade = [];
@@ -951,6 +952,73 @@ export async function initHeroV6(backContainer, frontContainer, opts = {}) {
   // The launch loop replaces this material's texture, so use the cloned material.
   const launchFaceMaterial = launchFace.material;
 
+  // Short-lived translucent copies follow the flight path only during the release.
+  const trailSection = backContainer.closest('section') || backContainer.parentElement;
+  items.forEach((it, idx) => {
+    it.trails = [];
+    if (reducedMotion) return;
+    const face = it.group.children[it.group.children.length - 1];
+    const count = idx < 4 ? 2 : 1;
+    for (let k = 0; k < count; k++) {
+      const mat = new THREE.MeshBasicMaterial({
+        map: face.material.map,
+        transparent: true,
+        opacity: 0,
+        depthWrite: false,
+        color: idx % 2 ? 0xC9D8FF : 0xFFD2BE
+      });
+      const mesh = new THREE.Mesh(face.geometry, mat);
+      mesh.visible = false;
+      mesh.renderOrder = 2;
+      (it.layer === 'back' ? backScene : frontScene).add(mesh);
+      it.trails.push({ mesh, mat });
+    }
+  });
+
+  function burstCurve(t) {
+    t = clamp01(t);
+    if (t <= 0) return 0;
+    if (t >= 1) return 1;
+    // Fast initial release followed by a visible but damped overshoot.
+    const u = 1 - Math.pow(1 - t, 1.12);
+    const f = (v) => 1 - Math.exp(-6.1 * v) * (Math.cos(6.8 * v) + .24 * Math.sin(6.8 * v));
+    const value = f(u) + (1 - f(1)) * smoothstep(.65, 1, u);
+    return value;
+  }
+
+  function softSpringFlight(t) {
+    t = clamp01(t);
+    if (t <= 0) return 0;
+    if (t >= 1) return 1;
+    return 1 - Math.cos(t * Math.PI * 1.5) * Math.pow(1 - t, 2.1);
+  }
+
+  function addWithin(base, delta, lo, hi) {
+    if (delta > 0) {
+      const room = Math.max(0, hi - base);
+      return room > 0 ? base + room * (1 - Math.exp(-delta / room)) : base;
+    }
+    if (delta < 0) {
+      const room = Math.max(0, base - lo);
+      return room > 0 ? base - room * (1 - Math.exp(delta / room)) : base;
+    }
+    return base;
+  }
+
+  const motionMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const touchMedia = window.matchMedia('(hover: none) and (pointer: coarse)');
+  const parallax = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, active: false };
+  let parallaxDt = 0;
+  const pointerSection = trailSection;
+  function parallaxAllowed() {
+    return !reducedMotion && !motionMedia.matches && !isMobile() && !touchMedia.matches;
+  }
+  function releaseParallax() {
+    parallax.active = false;
+    parallax.tx = 0;
+    parallax.ty = 0;
+  }
+
   // Mouse tracking + interactive Like hover heartbeat!
   const pointer = { x: 0, y: 0, tx: 0, ty: 0, active: false };
   let forcedLikeHover = false;
@@ -958,8 +1026,30 @@ export async function initHeroV6(backContainer, frontContainer, opts = {}) {
     pointer.tx = (e.clientX / window.innerWidth) * 2 - 1;
     pointer.ty = -((e.clientY / window.innerHeight) * 2 - 1);
     pointer.active = true;
+
+    if (!parallaxAllowed() || e.pointerType === 'touch') {
+      releaseParallax();
+      return;
+    }
+    const rect = pointerSection.getBoundingClientRect();
+    if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) {
+      releaseParallax();
+      return;
+    }
+    parallax.active = true;
+    parallax.tx = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1));
+    parallax.ty = Math.max(-1, Math.min(1, -(((e.clientY - rect.top) / Math.max(1, rect.height)) * 2 - 1)));
   }, { passive: true });
-  window.addEventListener('pointerleave', () => { pointer.active = false; pointer.tx = 0; pointer.ty = 0; });
+  pointerSection.addEventListener('pointerleave', () => {
+    releaseParallax();
+    pointer.active = false;
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', releaseParallax, { passive: true });
+  window.addEventListener('blur', releaseParallax);
+  window.addEventListener('pointerleave', () => {
+    pointer.active = false; pointer.tx = 0; pointer.ty = 0;
+    releaseParallax();
+  });
 
   // Scroll transition state (smoothly linked to scrollY, bidirectional!)
   let scrollTarget = 0;
@@ -997,14 +1087,37 @@ export async function initHeroV6(backContainer, frontContainer, opts = {}) {
 
   // Timeline constants:
   // 0.00 - 0.45s: Slam-in of phone + title
-  // Phone rises softly for 1.2 s; the feed releases icons once it has almost settled.
-  const PHONE_IN = 1.20;
-  const BOOM_T = 0.80;
+  // Phone rises from depth; the feed releases icons when the phone has settled.
+  const PHONE_IN = 0.94;
+  const BOOM_T = 0.86;
+  const INTRO_END = 2.40;
   let lastBlur = '';
 
   function applyState(tRaw) {
     const t = Math.max(0, tRaw);
     const mob = isMobile();
+
+    const canParallax = parallaxAllowed();
+    if (!canParallax) {
+      releaseParallax();
+      parallax.x = parallax.y = parallax.vx = parallax.vy = 0;
+    } else if (t <= INTRO_END) {
+      parallax.x = parallax.y = parallax.vx = parallax.vy = 0;
+    } else if (parallaxDt > 0) {
+      const k = 1 - Math.exp(-parallaxDt * 6.8);
+      const txm = parallax.active ? parallax.tx : 0;
+      const tym = parallax.active ? parallax.ty : 0;
+      parallax.vx = lerp(parallax.vx, txm, k);
+      parallax.vy = lerp(parallax.vy, tym, k);
+      parallax.x = lerp(parallax.x, parallax.vx, k);
+      parallax.y = lerp(parallax.y, parallax.vy, k);
+      if (!parallax.active && Math.abs(parallax.x) + Math.abs(parallax.y) < .0001) {
+        parallax.x = parallax.y = parallax.vx = parallax.vy = 0;
+      }
+    }
+    const interaction = canParallax ? smoothstep(INTRO_END, INTRO_END + .45, t) * (1 - smoothstep(0, .45, scrollP)) : 0;
+    const mouseX = parallax.x * interaction;
+    const mouseY = parallax.y * interaction;
 
     scrollP = manualScroll ? scrollTarget : lerp(scrollP, scrollTarget, 0.16);
 
@@ -1014,10 +1127,11 @@ export async function initHeroV6(backContainer, frontContainer, opts = {}) {
     const spreadX = mob ? 1.0 : lerp(1.0, 0.79, narrowT);
     const baseCamZ = mob ? 10.8 : lerp(8.75, 9.75, narrowT);
 
-    const enter = easeOutSoft(t / PHONE_IN);
-    const phoneAlpha = smoothstep(0, 0.72, t);
+    const phoneP = clamp01((t - .04) / (PHONE_IN - .04));
+    const enter = 1 - Math.pow(1 - phoneP, 3);
+    const phoneAlpha = smoothstep(.02, .38, t);
     const boomDt = t - BOOM_T;
-    const buildup = 0.20 * smoothstep(0.48, BOOM_T, t) * (1 - smoothstep(BOOM_T, BOOM_T + .85, t));
+    const buildup = .65 * smoothstep(.48, BOOM_T, t) * (1 - smoothstep(BOOM_T, BOOM_T + .70, t));
     const flash = 0;
 
     // Periodic post launch out of phone every 2.8s starting at t = 2.8s
@@ -1043,13 +1157,13 @@ export async function initHeroV6(backContainer, frontContainer, opts = {}) {
       lastBoom = isBoom;
       if (opts.onBoomChange) opts.onBoomChange(isBoom, t);
     }
-    if (opts.onTime) opts.onTime(t, flash, buildup, scrollP);
+    if (opts.onTime) opts.onTime(t, flash, buildup, scrollP, mouseX, mouseY);
 
     // Scroll transition curves (smooth, bidirectional!)
     const suckP = smoothstep(0.0, 0.64, scrollP);
     const exitP = smoothstep(0.32, 1.0, scrollP);
 
-    // Stable camera: no impact shake and no mouse parallax.
+    // Stable camera: objects themselves respond to the cursor according to depth.
     const camX = 0, camY = 0;
     const camZ = baseCamZ;
     camera.position.set(camX, camY, camZ);
@@ -1060,13 +1174,15 @@ export async function initHeroV6(backContainer, frontContainer, opts = {}) {
     const phoneHomeY = mob ? -1.32 : -0.10;
     const phoneHomeZ = mob ? 0.0 : 0.36;
 
-    let px = phoneHomeX;
-    let py = lerp(phoneHomeY - (mob ? .38 : .48), phoneHomeY, enter) - exitP * (mob ? 3.8 : 4.3);
-    let pz = lerp(phoneHomeZ - .65, phoneHomeZ, enter) - exitP * 0.8;
+    let px = phoneHomeX - mouseX * .035;
+    let py = lerp(phoneHomeY - (mob ? .85 : 1.05), phoneHomeY, enter) - mouseY * .025 - exitP * (mob ? 3.8 : 4.3);
+    let pz = lerp(phoneHomeZ - 2.15, phoneHomeZ, enter) - exitP * 0.8;
 
-    let prY = lerp(-.42, -.26, enter) + Math.sin(t * .65) * .035 * smoothstep(.8, 2, t);
-    let prX = lerp(.10, -.06, enter) + exitP * .48;
-    let prZ = lerp(-.13, -.08, enter) - exitP * .18;
+    const phoneSpring = Math.sin(phoneP * Math.PI) * (1 - phoneP);
+    const turn = enter + phoneSpring * .16;
+    let prY = -.26 - (25 * Math.PI / 180) * (1 - turn) + Math.sin(t * .65) * .035 * smoothstep(.8, 2, t) + mouseX * .045;
+    let prX = -.06 + (12 * Math.PI / 180) * (1 - turn) + exitP * .48 - mouseY * .035;
+    let prZ = lerp(-.20, -.08, enter) - exitP * .18 - mouseX * .012;
 
     if (launchPulse > 0.01 && scrollP < 0.15) {
       pz += launchPulse * 0.07;
@@ -1075,21 +1191,26 @@ export async function initHeroV6(backContainer, frontContainer, opts = {}) {
     phoneGroup.position.set(px, py, pz);
     phoneGroup.rotation.set(prX, prY, prZ);
     const basePhoneSc = mob ? 0.76 : lerp(1.05, 0.94, narrowT);
-    phoneGroup.scale.setScalar(basePhoneSc * lerp(.92, 1, enter) * (1 - exitP * 0.22));
+    phoneGroup.scale.setScalar(basePhoneSc * lerp(.78, 1, enter) * (1 - exitP * 0.22));
     phoneGroup.visible = phoneAlpha > .001;
 
     // Glowing halo behind phone during buildup, suction, or post-launch!
-    const glowAmt = Math.max(buildup * .55, launchPulse * .24, suckP * (1 - exitP) * .72);
+    const glowAmt = Math.max(buildup * .75, launchPulse * .24, suckP * (1 - exitP) * .72);
+    screenMesh.material.color.setRGB(
+      lerp(.30, 1, smoothstep(.16, .48, t)),
+      lerp(.32, 1, smoothstep(.16, .48, t)),
+      lerp(.40, 1, smoothstep(.16, .48, t))
+    );
     setFade(phoneFade, phoneAlpha);
     phoneGlowMat.opacity = clamp01(glowAmt) * phoneAlpha;
     phoneGlowMesh.scale.setScalar(.95 + glowAmt * .35);
-    const shadowAmt = smoothstep(.05, 1.15, t);
+    const shadowAmt = smoothstep(.05, .94, t);
     phoneShadow.material.opacity = .88 * shadowAmt;
     phoneShadow.scale.setScalar(lerp(.65, 1, enter));
     phoneShadow.position.set(lerp(.08, .18, enter), lerp(-.10, -.25, enter), -.35);
 
     // Blur only at the very beginning, before any front-layer icons are released.
-    const blur = t < BOOM_T ? 5 * (1 - easeOutSoft(t / .72)) : 0;
+    const blur = t < BOOM_T ? 4 * (1 - smoothstep(0, .42, t)) : 0;
     const filter = blur > .04 ? 'blur(' + blur.toFixed(2) + 'px)' : '';
     if (filter !== lastBlur) {
       frontContainer.style.filter = filter;
@@ -1106,18 +1227,19 @@ export async function initHeroV6(backContainer, frontContainer, opts = {}) {
     pa.needsUpdate = true;
     const screenNow = performance.now();
     if (forceScreen || screenNow - lastScreenMs >= SCREEN_FRAME_MS) {
-      liveScreen.render(t * 165 + suckP * 900, buildup * .30 + launchPulse * .12 + suckP * .35, 0);
+      liveScreen.render(t * 165 + 1536 * easeOutSoft((t - .18) / .76) + suckP * 900, buildup * .16 + launchPulse * .12 + suckP * .35, 0);
       lastScreenMs = screenNow;
     }
 
     // Soft expanding ripples accompany the release.
-    shockWaves.forEach((sw) => {
-      const dt = boomDt - sw.delay * 2;
-      if (dt > 0 && dt < 1.65 && scrollP < 0.35) {
-        const p = dt / 1.65;
+    shockWaves.forEach((sw, idx) => {
+      const dt = boomDt - sw.delay;
+      if (dt > 0 && dt < 1.25 && scrollP < 0.35 && !reducedMotion) {
+        const p = dt / 1.25;
         sw.mesh.position.set(phoneHomeX, phoneHomeY, -0.5);
-        sw.mesh.scale.setScalar(lerp(.8, sw.maxSc * .82, easeOutSoft(p)));
-        sw.mat.opacity = smoothstep(0, .18, p) * Math.pow(1 - p, 1.7) * .34 * (1 - scrollP * 2.5);
+        const e = 1 - Math.pow(1 - p, 2.6);
+        sw.mesh.scale.setScalar(lerp(.9, sw.maxSc * (idx === 2 ? .65 : .95), e));
+        sw.mat.opacity = smoothstep(0, .08, p) * Math.pow(1 - p, 1.45) * (idx === 2 ? .38 : .82) * (1 - scrollP * 2.5);
       } else if (launchPulse > 0.01 && sw.delay === 0 && scrollP < 0.15) {
         sw.mesh.position.set(px, py, -0.5);
         sw.mesh.scale.setScalar(1.2 + launchPulse * 3.0);
@@ -1135,6 +1257,7 @@ export async function initHeroV6(backContainer, frontContainer, opts = {}) {
       const dt = boomDt - it.delay;
       if (dt <= 0 || suckP >= 0.99) {
         it.group.visible = false;
+        it.trails.forEach((tr) => { tr.mesh.visible = false; });
         return;
       }
       it.group.visible = true;
@@ -1154,7 +1277,7 @@ export async function initHeroV6(backContainer, frontContainer, opts = {}) {
       ty = Math.max(-visHalfH + padY, Math.min(visHalfH - padY, ty));
 
       const p = clamp01(dt / it.duration);
-      const ease = softSpring(p);
+      const ease = burstCurve(p);
 
       // Gentle floating fades in only after the object has reached its place.
       const floatT = Math.max(0, dt - .65);
@@ -1162,15 +1285,54 @@ export async function initHeroV6(backContainer, frontContainer, opts = {}) {
       const dx = (Math.sin(floatT * .62 + it.phase) - Math.sin(it.phase)) * it.orbitAmpX * .36 * floatIn;
       const dy = Math.sin(floatT * .72 + it.phase * .5) * it.orbitAmpY * .48 * floatIn;
 
-      let tx2 = tx + dx;
-      let ty2 = ty + dy;
-      tx2 = Math.max(-visHalfW + padX, Math.min(visHalfW - padX, tx2));
-      ty2 = Math.max(-visHalfH + padY, Math.min(visHalfH - padY, ty2));
+      const loX = -visHalfW + padX, hiX = visHalfW - padX;
+      const loY = -visHalfH + padY, hiY = visHalfH - padY;
+      const tx2 = Math.max(loX, Math.min(hiX, tx + dx));
+      const ty2 = Math.max(loY, Math.min(hiY, ty + dy));
 
-      const arc = Math.sin(Math.PI * clamp01(p)) * (1 - clamp01(p));
-      let x = lerp(phoneHomeX, tx2, ease);
-      let y = lerp(phoneHomeY, ty2, ease) + arc * .32;
-      let z = lerp(phoneHomeZ + .2, tz, clamp01(ease));
+      const depth = clamp01((it.fz + .9) / 2.28);
+      const depthDir = it.layer === 'back' ? -1 : 1;
+      const depthAmt = depthDir * lerp(.28, 1, depth);
+      const mx = mouseX * .25 * depthAmt;
+      const my = mouseY * .16 * depthAmt;
+      const targetX = addWithin(tx2, mx, loX, hiX);
+      const targetY = addWithin(ty2, my, loY, hiY);
+
+      const vx = targetX - phoneHomeX, vy = targetY - phoneHomeY;
+      const len = Math.max(.001, Math.hypot(vx, vy));
+      const bend = it.index % 2 === 0 ? 1 : -1;
+      const arcAmt = (mob ? .30 : .65 + .30 * depth) * bend;
+      const overX = vx === 0 ? 1 : Math.min(1, Math.max(.12, (Math.abs(vx) > 0 ?
+        (vx > 0 ? hiX - tx : tx - loX) + .20 : .20) / (Math.abs(vx) * .30)));
+      const overY = vy === 0 ? 1 : Math.min(1, Math.max(.12,
+        ((vy > 0 ? hiY - ty : ty - loY) + .12) / (Math.abs(vy) * .30)));
+      const pathAt = (q) => {
+        const qc = clamp01(q);
+        const e = burstCurve(qc);
+        const ex = e > 1 ? 1 + (e - 1) * overX : e;
+        const ey = e > 1 ? 1 + (e - 1) * overY : e;
+        const arc = Math.sin(Math.PI * qc) * Math.pow(1 - qc, .45);
+        let ax = lerp(phoneHomeX - .02, targetX, ex) + (-vy / len) * arcAmt * arc;
+        let ay = lerp(phoneHomeY, targetY, ey) + (vx / len) * arcAmt * arc + .20 * arc;
+        // Preserve the bounce while keeping enlarged, rotating objects inside the scene.
+        const az = lerp(phoneHomeZ + .32, tz, clamp01(e)) + (mob ? .25 : .45) * arc;
+        const flightWeight = 1 - smoothstep(.92, 1, qc);
+        if (flightWeight > 0) {
+          const hh = Math.max(1, camZ - az) * tanHalfFov;
+          const hw = hh * aspect;
+          const bx = Math.max(.1, hw - padX * 1.12 - .10);
+          const by = Math.max(.1, hh - padY * 1.12 - .04);
+          const contain = (v, limit) => {
+            const a = Math.abs(v), soft = .22;
+            if (a <= limit - soft) return v;
+            return Math.sign(v) * (limit - soft + soft * (1 - Math.exp(-(a - limit + soft) / soft)));
+          };
+          ax = lerp(ax, contain(ax, bx), flightWeight);
+          ay = lerp(ay, contain(ay, by), flightWeight);
+        }
+        return [ax, ay, az];
+      };
+      let [x, y, z] = pathAt(p);
 
       // Scroll suction vortex: pull icons & posts smoothly back INTO the phone!
       if (suckP > 0.001) {
@@ -1200,17 +1362,33 @@ export async function initHeroV6(backContainer, frontContainer, opts = {}) {
 
       const popScale = it.isReaction ? (1 + launchPulse * .035) : 1.0;
       const suckScale = 1 - Math.pow(suckP, 1.35);
-      const grow = softSpring(clamp01(dt / (it.duration * .82)));
-      const finalSc = scBase * lerp(.18, 1, grow) * popScale * heartBoost * suckScale;
+      const grow = burstCurve(clamp01(dt / (it.duration * .78)));
+      const finalSc = scBase * lerp(.12, 1, grow) * popScale * heartBoost * suckScale;
       it.group.scale.setScalar(Math.max(0.001, finalSc));
-      setFade(it.fade, smoothstep(0, .42, dt));
+      setFade(it.fade, smoothstep(0, .16, dt));
 
-      const spinLeft = 1 - easeOutSoft(clamp01(dt / it.duration));
+      const spinLeft = 1 - softSpringFlight(p);
+      const dir = it.index % 2 === 0 ? 1 : -1;
+      const tilt = lerp(.07, .21, depth);
       it.group.rotation.set(
-        it.rx + Math.sin(floatT * .58 + it.phase) * .035 * floatIn + spinLeft * .22 + suckP * 1.4,
-        it.ry + Math.cos(floatT * .52 + it.phase) * .045 * floatIn + spinLeft * .28 + suckP * 2.1,
-        it.rz + Math.sin(floatT * .48 + it.phase) * .025 * floatIn + spinLeft * .18 + suckP * 1.8
+        it.rx + Math.sin(floatT * .58 + it.phase) * .035 * floatIn + spinLeft * .72 * dir + suckP * 1.4 - mouseY * tilt * .72,
+        it.ry + Math.cos(floatT * .52 + it.phase) * .045 * floatIn + spinLeft * 1.35 * dir + suckP * 2.1 + mouseX * tilt,
+        it.rz + Math.sin(floatT * .48 + it.phase) * .025 * floatIn + spinLeft * .48 * dir + suckP * 1.8 - mouseX * tilt * .16
       );
+
+      it.trails.forEach((tr, k) => {
+        const lag = .065 + k * .06;
+        const q = p - lag / it.duration * 1.0;
+        const visible = p < .88 && q > 0 && suckP < .01 && !reducedMotion;
+        tr.mesh.visible = visible;
+        if (!visible) return;
+        const pos = pathAt(q);
+        tr.mesh.position.set(pos[0], pos[1], pos[2] - .08 - k * .04);
+        tr.mesh.rotation.set(it.group.rotation.x, it.group.rotation.y, it.group.rotation.z);
+        const g = burstCurve(clamp01(q / .78));
+        tr.mesh.scale.setScalar(Math.max(.001, scBase * lerp(.12, 1, g) * (.94 - k * .08)));
+        tr.mat.opacity = (k === 0 ? .30 : .15) * Math.sin(Math.PI * clamp01(p / .88)) * smoothstep(0, .12, dt);
+      });
     });
 
     // --- (A) PERIODIC NEW POST LAUNCHING OUT OF PHONE INTO ORBIT ---
@@ -1240,7 +1418,8 @@ export async function initHeroV6(backContainer, frontContainer, opts = {}) {
         lz = lerp(lz, pz, suckP);
       }
 
-      launchGroup.position.set(lx, ly, lz);
+      const launchInteraction = smoothstep(.15, .9, launchLocalT) * (1 - suckP);
+      launchGroup.position.set(lx + mouseX * .12 * launchInteraction, ly + mouseY * .08 * launchInteraction, lz);
       const lBaseSc = mob ? 0.42 : (0.76 * lerp(1.0, 0.90, narrowT));
       const lSc = lBaseSc * lerp(.30, 1, easeOutSoft(launchLocalT / 1.0)) * (1 - .18 * fadeOut) * (1 - suckP);
       launchGroup.scale.setScalar(Math.max(0.001, lSc));
@@ -1250,6 +1429,8 @@ export async function initHeroV6(backContainer, frontContainer, opts = {}) {
         -0.12 + (1 - easeOutSoft(launchLocalT / 1.1)) * 0.35 + Math.sin(launchLocalT * .9) * 0.06,
         0.06 - fadeOut * 0.25
       );
+      launchGroup.rotation.x -= mouseY * .08 * launchInteraction;
+      launchGroup.rotation.y += mouseX * .12 * launchInteraction;
     } else {
       launchGroup.visible = false;
     }
@@ -1359,7 +1540,14 @@ export async function initHeroV6(backContainer, frontContainer, opts = {}) {
 
   window.__KLIQ_V6__ = {
     setManual(f) { manual = !!f; if (manual) stopLoop(); else syncLoop(); },
-    setTime(sec) { currentT = sec; forceScreen = true; applyState(sec); forceScreen = false; },
+    setTime(sec) {
+      parallaxDt = manual ? (sec > currentT ? Math.min(.1, sec - currentT) : 1 / 60) : 0;
+      currentT = sec;
+      forceScreen = true;
+      applyState(sec);
+      forceScreen = false;
+      parallaxDt = 0;
+    },
     setScroll(p) {
       manualScroll = true;
       scrollTarget = clamp01(p);
@@ -1390,6 +1578,9 @@ export async function initHeroV6(backContainer, frontContainer, opts = {}) {
       return {
         section: [rect.left, rect.top, rect.right, rect.bottom],
         pixelRatio,
+        parallax: { x: parallax.x, y: parallax.y, active: parallax.active },
+        phoneTilt: [phoneGroup.rotation.x, phoneGroup.rotation.y, phoneGroup.position.x, phoneGroup.position.y],
+        trailsVisible: items.reduce((n, it) => n + it.trails.filter(tr => tr.mesh.visible).length, 0),
         phone: { visible: phoneGroup.visible, opacity: phoneFade[0].mat.opacity, scale: phoneGroup.scale.x, bounds: measure(phoneGroup) },
         icons: items.filter(it => it.id).map(it => ({ id: it.id, visible: it.group.visible, opacity: it.fade[1].mat.opacity, bounds: measure(it.group) }))
       };
@@ -1411,8 +1602,11 @@ export async function initHeroV6(backContainer, frontContainer, opts = {}) {
     }
     rafId = requestAnimationFrame(tick);
     if (manual) return;
+    const previousT = currentT;
     currentT = (now - startMs) / 1000;
+    parallaxDt = Math.max(0, Math.min(.1, currentT - previousT));
     applyState(currentT);
+    parallaxDt = 0;
     adaptPixelRatio(now);
   }
 

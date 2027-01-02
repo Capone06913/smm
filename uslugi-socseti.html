@@ -10724,20 +10724,21 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
   const fwShock = blockEl.get('kliq-myvy-fwShock');
   const fwPointer = blockEl.get('kliq-myvy-fwPointer');
   const video = blockEl.get('kliq-myvy-coreVideo');
+  const coreAction = blockEl.get('kliq-myvy-coreAction');
+  const N = stages.length;
 
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let reduced = motion.matches;
 
-  // Wheel angle. It always rests on a whole turn: ПРОФИЛЬ stands at the orange pointer.
+  // Угол колеса. Пункт i стоит у стрелки, когда angle = -i * stepDeg (mod 360).
   let angle = 0;
-  let mode = 'idle'; // idle | approach | settle | rest | drag | fling
+  let mode = 'idle'; // idle | intro | rest | drag | inertia | snap
   let raf = 0;
   let visible = false;
-  let passed = false; // block was scrolled past upwards
-  let approachFrom = 0;
-  let tween = null;
-  let pending = new Set();
+  let introDone = false;
+  let shown = -1;
 
+  const pending = new Set();
   function later(fn, delay) {
     const id = setTimeout(() => { pending.delete(id); fn(); }, delay);
     pending.add(id);
@@ -10745,21 +10746,43 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
 
   function base() { return window.innerWidth <= 960 ? 90 : 0; }
   function mod(a) { return ((a % 360) + 360) % 360; }
-  function atRest(a) { return mod(a) < 0.05 || mod(a) > 359.95; }
+  function indexAt(a) { return ((Math.round(-a / stepDeg) % N) + N) % N; }
+  function nearestStop(a) { return Math.round(a / stepDeg) * stepDeg; }
 
   function render() {
     rotor.style.transform = 'rotate(' + (base() + angle).toFixed(2) + 'deg)';
   }
 
-  function markRest(on) {
-    root.classList.toggle('kliq-myvy-rest', on);
-    sectorEls[0].setAttribute('fill', on ? 'rgba(255,77,0,0.94)' : 'rgba(255,77,0,0.55)');
+  function highlight(i) {
+    sectorEls.forEach((el, k) => el.setAttribute('fill', k === i ? 'rgba(255,77,0,0.94)' : 'transparent'));
+    labelEls.forEach((el, k) => el.classList.toggle('kliq-myvy-on', k === i));
+  }
+
+  function showStage(i, animateText) {
+    if (i === shown) return;
+    shown = i;
+    const st = stages[i];
+    highlight(i);
+    if (coreAction) {
+      if (animateText && !reduced) {
+        coreAction.style.opacity = '0';
+        coreAction.style.transform = 'translateY(6px)';
+        later(() => {
+          coreAction.textContent = st.title;
+          coreAction.style.opacity = '1';
+          coreAction.style.transform = 'translateY(0)';
+        }, 160);
+      } else {
+        coreAction.textContent = st.title;
+      }
+    }
+    ysteps.forEach((b, k) => b.classList.toggle('kliq-myvy-on', k === st.youIdx));
+    root.dataset.stage = String(i);
   }
 
   function stopRaf() {
     if (raf) cancelAnimationFrame(raf);
     raf = 0;
-    tween = null;
   }
 
   function fireImpulse() {
@@ -10776,33 +10799,19 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
     }, 300);
   }
 
-  function land() {
-    angle = Math.round(angle / 360) * 360;
-    mode = 'rest';
-    render();
-    markRest(true);
-    fireImpulse();
-  }
-
-  // Smooth slowdown with a slight overshoot and pull back, ending exactly on ПРОФИЛЬ.
-  function easeSettle(t) {
-    const c1 = 0.9, c3 = c1 + 1;
-    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
-  }
   function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+  function easeInOut(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
   function animateTo(target, duration, ease, done) {
     stopRaf();
     const from = angle;
     const start = performance.now();
-    tween = { target };
     const tick = (now) => {
       const t = Math.min(1, (now - start) / duration);
       angle = from + (target - from) * ease(t);
       render();
       if (t < 1) { raf = requestAnimationFrame(tick); return; }
       raf = 0;
-      tween = null;
       angle = target;
       render();
       if (done) done();
@@ -10810,127 +10819,88 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
     raf = requestAnimationFrame(tick);
   }
 
-  // Next whole turn in the direction of travel, at least minExtra degrees ahead.
-  function nextRest(dir, minExtra) {
-    if (dir >= 0) {
-      let t = Math.ceil((angle + minExtra) / 360) * 360;
-      if (t <= angle + 1) t += 360;
-      return t;
-    }
-    let t = Math.floor((angle - minExtra) / 360) * 360;
-    if (t >= angle - 1) t -= 360;
-    return t;
-  }
-
-  function settle(dir, minExtra) {
-    if (reduced) { angle = 0; mode = 'rest'; render(); markRest(true); return; }
-    mode = 'settle';
-    markRest(false);
-    const target = nextRest(dir, minExtra);
-    const dist = Math.abs(target - angle);
-    const duration = Math.max(900, Math.min(1900, 700 + dist * 1.1));
-    animateTo(target, duration, easeSettle, land);
-  }
-
-  // Position of the block relative to the screen.
-  function place() {
-    const r = root.getBoundingClientRect();
-    const hdr = document.getElementById('hdr');
-    const hh = hdr ? hdr.getBoundingClientRect().height : 0;
-    const vh = window.innerHeight;
-    const onScreen = r.bottom > hh + 1 && r.top < vh - 1;
-    const p = Math.max(0, Math.min(1, (vh - r.top) / Math.max(1, vh - hh)));
-    const arrived = p >= 0.985;
-    const below = r.top >= vh - 1;
-    const above = r.bottom <= hh + 1;
-    return { onScreen, p, arrived, below, above };
-  }
-
-  function approachAngle(p) {
-    // About two turns while the block travels onto the screen.
-    return approachFrom - 720 * p;
-  }
-
-  function update() {
-    const s = place();
-    if (s.above) passed = true;
-    if (s.below) passed = false;
-
-    if (!s.onScreen) {
-      if (visible) {
-        visible = false;
-        root.classList.remove('is-visible');
-        pauseVideo();
-      }
-      if (mode !== 'idle' && mode !== 'rest') stopRaf();
-      if (s.below) {
-        // Ready for the next approach from below.
-        mode = 'idle';
-        angle = 0;
-        render();
-        markRest(true);
-      } else {
-        // Scrolled past: the next return spins the wheel again.
-        angle = Math.round(angle / 360) * 360;
-        mode = 'idle';
-        render();
-        markRest(true);
-      }
-      return;
-    }
-
-    if (!visible) {
-      visible = true;
-      root.classList.add('is-visible');
-      playVideo();
-    }
-
-    if (reduced) {
-      if (mode !== 'rest') { stopRaf(); angle = 0; mode = 'rest'; render(); markRest(true); }
-      return;
-    }
-
-    if (mode === 'drag' || mode === 'fling' || mode === 'settle') return;
-
-    if (s.arrived) {
-      if (mode === 'approach') {
-        settle(-1, 50);
-      } else if (mode === 'idle') {
-        // Page opened right on the block: spin like a wheel and stop on ПРОФИЛЬ.
-        mode = 'settle';
-        markRest(false);
-        animateTo(angle - 720, 2300, easeSettle, land);
-      } else if (mode === 'rest' && !atRest(angle)) {
-        settle(-1, 20);
-      }
-      return;
-    }
-
-    if (passed) {
-      // Coming back from below: wait until the block stands on screen, then spin.
-      if (mode === 'rest') { mode = 'idle'; }
-      if (mode !== 'approach') return;
-    }
-
-    // Approaching from above: the wheel turns together with the scroll.
-    if (mode !== 'approach') {
-      approachFrom = Math.round(angle / 360) * 360;
-      mode = 'approach';
-      stopRaf();
-      markRest(false);
-    }
-    angle = approachAngle(s.p);
+  function land(impulse) {
+    angle = nearestStop(angle);
+    mode = 'rest';
     render();
+    root.classList.add('kliq-myvy-rest');
+    showStage(indexAt(angle), true);
+    if (impulse) fireImpulse();
+  }
+
+  // Доворот до ближайшего пункта у стрелки.
+  function snapNearest(dir) {
+    let target = nearestStop(angle);
+    if (dir && Math.abs(target - angle) < 0.5) target = angle;
+    const dist = Math.abs(target - angle);
+    if (reduced || dist < 0.3) { land(false); return; }
+    mode = 'snap';
+    root.classList.remove('kliq-myvy-rest');
+    animateTo(target, Math.max(420, Math.min(900, 380 + dist * 18)), easeOut, () => land(true));
+  }
+
+  // Короткий плавный поворот к выбранному пункту (клик, клавиатура).
+  function goTo(i, dirHint) {
+    introDone = true;
+    stopRaf();
+    drag = null;
+    machine.classList.remove('kliq-myvy-grabbing');
+    i = ((i % N) + N) % N;
+    let target = -i * stepDeg;
+    target += Math.round((angle - target) / 360) * 360;
+    if (dirHint && Math.abs(target - angle) < 0.5) target += dirHint * 360;
+    if (reduced) { angle = target; land(false); return; }
+    mode = 'snap';
+    root.classList.remove('kliq-myvy-rest');
+    const dist = Math.abs(target - angle);
+    animateTo(target, Math.max(520, Math.min(1100, 460 + dist * 3.2)), easeInOut, () => land(true));
+  }
+
+  // ---------- Появление блока: один раз прокрутка и остановка на «Профиль» ----------
+  function onScreenEnough() {
+    const r = root.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const seen = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+    return seen >= Math.min(r.height, vh) * 0.45;
+  }
+
+  function startIntro() {
+    introDone = true;
+    if (reduced) { angle = 0; land(false); return; }
+    mode = 'intro';
+    root.classList.remove('kliq-myvy-rest');
+    angle = 0;
+    animateTo(-360, 2400, easeInOut, () => land(true));
+  }
+
+  function checkIntro() {
+    if (introDone) return;
+    if (onScreenEnough()) startIntro();
   }
 
   let queued = false;
   function schedule() {
     if (queued) return;
     queued = true;
-    requestAnimationFrame(() => { queued = false; update(); });
+    requestAnimationFrame(() => { queued = false; checkIntro(); });
   }
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', () => { render(); schedule(); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(() => schedule(), { threshold: [0, 0.25, 0.45, 0.6, 0.8] }).observe(root);
+  }
+
+  // Видимость для видео в круге.
+  function watchVisible() {
+    const r = root.getBoundingClientRect();
+    const on = r.bottom > 0 && r.top < window.innerHeight;
+    if (on !== visible) {
+      visible = on;
+      root.classList.toggle('is-visible', on);
+      if (on) playVideo(); else pauseVideo();
+    }
+  }
+  window.addEventListener('scroll', () => requestAnimationFrame(watchVisible), { passive: true });
 
   // ---------- Video in the circle ----------
   let videoLoaded = false;
@@ -10958,60 +10928,70 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
     video.addEventListener('playing', () => root.classList.add('kliq-myvy-video-on'));
   }
 
-  // ---------- User spins the wheel ----------
+  // ---------- Перетаскивание и инерция барабана ----------
   let drag = null;
   function pointerAngle(e) {
     const r = machine.getBoundingClientRect();
     return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI;
   }
 
-  function fling(velocity) {
-    // velocity in deg/ms
-    mode = 'fling';
-    markRest(false);
-    let v = Math.max(-2.2, Math.min(2.2, velocity));
-    if (Math.abs(v) < 0.35) v = (v < 0 ? -1 : 1) * 0.9;
+  const MAX_V = 0.55;   // град/мс, предел скорости
+  const TAU = 900;      // мс, плавное замедление
+  function inertia(v) {
+    if (reduced) { snapNearest(0); return; }
+    v = Math.max(-MAX_V, Math.min(MAX_V, v));
+    mode = 'inertia';
+    root.classList.remove('kliq-myvy-rest');
     let last = performance.now();
     stopRaf();
     const tick = (now) => {
       const dt = Math.min(40, now - last);
       last = now;
       angle += v * dt;
-      v *= Math.pow(0.965, dt / 16.67);
+      v *= Math.exp(-dt / TAU);
       render();
-      if (Math.abs(v) > 0.12) { raf = requestAnimationFrame(tick); return; }
+      if (Math.abs(v) > 0.018) { raf = requestAnimationFrame(tick); return; }
       raf = 0;
-      settle(v >= 0 ? 1 : -1, 40);
+      snapNearest(0);
     };
     raf = requestAnimationFrame(tick);
   }
 
-  function launch(dir) {
-    if (reduced) return;
-    if (mode === 'drag') return;
-    stopRaf();
-    fling((dir || -1) * 1.6);
+  function sectorFromTarget(t) {
+    const el = t && t.closest ? t.closest('[data-i]') : null;
+    if (!el || !machine.contains(el)) return -1;
+    const i = parseInt(el.dataset.i, 10);
+    return Number.isFinite(i) ? i : -1;
   }
 
   machine.addEventListener('pointerdown', (e) => {
-    if (reduced || e.button > 0) return;
-    const a = pointerAngle(e);
-    drag = { id: e.pointerId, startX: e.clientX, startY: e.clientY, lastA: a, moved: false, samples: [{ a: angle, t: performance.now() }], type: e.pointerType };
+    if (e.button > 0) return;
+    introDone = true;
+    if (reduced) {
+      drag = { id: e.pointerId, moved: false, reducedTap: true, target: e.target, startX: e.clientX, startY: e.clientY };
+      return;
+    }
+    stopRaf();
+    if (mode === 'inertia' || mode === 'snap' || mode === 'intro') { mode = 'rest'; root.classList.add('kliq-myvy-rest'); }
+    drag = {
+      id: e.pointerId, startX: e.clientX, startY: e.clientY, lastA: pointerAngle(e),
+      moved: false, samples: [{ a: angle, t: performance.now() }], type: e.pointerType, target: e.target
+    };
   });
 
   machine.addEventListener('pointermove', (e) => {
-    if (!drag || e.pointerId !== drag.id) return;
+    if (!drag || e.pointerId !== drag.id || drag.reducedTap) return;
     const dx = e.clientX - drag.startX, dy = e.clientY - drag.startY;
     if (!drag.moved) {
       if (Math.hypot(dx, dy) < 7) return;
-      // On touch, a vertical swipe scrolls the page.
-      if (drag.type === 'touch' && Math.abs(dy) > Math.abs(dx)) { drag = null; return; }
+      // На телефоне вертикальный свайп прокручивает страницу, круговой и горизонтальный жест крутит колесо.
+      if (drag.type === 'touch' && Math.abs(dy) > Math.abs(dx) * 1.15) { drag = null; if (mode !== 'rest') snapNearest(0); return; }
       drag.moved = true;
-      stopRaf();
       mode = 'drag';
-      markRest(false);
+      root.classList.remove('kliq-myvy-rest');
       try { machine.setPointerCapture(e.pointerId); } catch (err) {}
       machine.classList.add('kliq-myvy-grabbing');
+      drag.lastA = pointerAngle(e);
     }
     let d = pointerAngle(e) - drag.lastA;
     if (d > 180) d -= 360;
@@ -11021,7 +11001,7 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
     render();
     const now = performance.now();
     drag.samples.push({ a: angle, t: now });
-    while (drag.samples.length > 2 && now - drag.samples[0].t > 120) drag.samples.shift();
+    while (drag.samples.length > 2 && now - drag.samples[0].t > 140) drag.samples.shift();
     if (e.cancelable && drag.type !== 'touch') e.preventDefault();
   });
 
@@ -11031,43 +11011,41 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
     drag = null;
     machine.classList.remove('kliq-myvy-grabbing');
     if (!d.moved) {
-      if (e.type === 'pointerup') launch(-1);
+      if (e.type !== 'pointerup') return;
+      const i = sectorFromTarget(d.target);
+      if (i >= 0) goTo(i);
+      else if (mode !== 'rest') snapNearest(0);
       return;
     }
+    if (e.type === 'pointercancel') { snapNearest(0); return; }
     const first = d.samples[0], lastS = d.samples[d.samples.length - 1];
     const dt = Math.max(1, lastS.t - first.t);
     let v = (lastS.a - first.a) / dt;
-    if (performance.now() - lastS.t > 90) v = 0;
-    if (Math.abs(v) < 0.05) {
-      settle(v < 0 ? -1 : 1, 0);
-    } else {
-      fling(v);
-    }
+    if (performance.now() - lastS.t > 100) v = 0;
+    if (Math.abs(v) < 0.04) snapNearest(0);
+    else inertia(v);
   }
   machine.addEventListener('pointerup', endDrag);
   machine.addEventListener('pointercancel', endDrag);
-  machine.addEventListener('lostpointercapture', (e) => { if (drag && drag.moved) endDrag(e); });
+  // lostpointercapture не завершает жест: при setPointerCapture событие всплывает от дочернего элемента.
+  machine.addEventListener('lostpointercapture', (e) => { if (drag && drag.moved && e.target === machine && !machine.hasPointerCapture(e.pointerId)) endDrag(e); });
   machine.addEventListener('dragstart', (e) => e.preventDefault());
 
-  // Wheel over the wheel spins it; the page keeps scrolling as usual.
-  let wheelAcc = 0;
-  let wheelTimer = 0;
-  machine.addEventListener('wheel', (e) => {
-    if (reduced || mode === 'drag') return;
-    const dy = e.deltaY;
-    if (!dy) return;
-    wheelAcc += dy;
-    if (wheelTimer) clearTimeout(wheelTimer);
-    wheelTimer = setTimeout(() => { wheelAcc = 0; }, 220);
-    if (Math.abs(wheelAcc) < 40) return;
-    const dir = wheelAcc > 0 ? -1 : 1;
-    wheelAcc = 0;
-    if (mode === 'fling' || mode === 'settle') return;
-    stopRaf();
-    fling(dir * 1.5);
-  }, { passive: true });
+  // Колесо мыши над колесом больше не крутит его: страница прокручивается как обычно.
 
-  // Left list only highlights the chosen client step.
+  // ---------- Клавиатура ----------
+  machine.setAttribute('tabindex', '0');
+  machine.setAttribute('role', 'group');
+  machine.setAttribute('aria-label', 'Колесо дел команды KLIQ: стрелки влево и вправо переключают пункты');
+  machine.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    const cur = shown < 0 ? indexAt(angle) : shown;
+    if (e.key === 'ArrowRight') goTo(cur + 1);
+    else goTo(cur - 1);
+  });
+
+  // Левый список: выбор шага клиента вручную.
   ysteps.forEach((btn) => {
     btn.addEventListener('click', () => {
       ysteps.forEach((b) => b.classList.toggle('kliq-myvy-on', b === btn));
@@ -11083,19 +11061,21 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
     reduced = e.matches;
     if (reduced) {
       stopRaf();
-      angle = 0;
-      mode = 'rest';
-      render();
-      markRest(true);
+      angle = nearestStop(angle);
+      land(false);
       pauseVideo();
     } else if (visible) {
       playVideo();
     }
   });
 
+  highlight(0);
+  shown = 0;
+  root.dataset.stage = '0';
   render();
-  markRest(true);
-  update();
+  root.classList.add('kliq-myvy-rest');
+  watchVisible();
+  checkIntro();
 })();
 </script>
 <!-- ===== VALUE BLOCK 2: GUARANTEES (ГАРАНТИИ) ===== -->
@@ -11460,455 +11440,6 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
 <!-- ======================================================================
      SCREEN 1 · HERO (v13: Architectural Configurator + Swipeable 3D Windows + Rhythm Calendar)
      ====================================================================== -->
-<!-- ===== VALUE BLOCK 3: INCLUDED (ЧТО ВХОДИТ) ===== -->
-<section id="included" class="kv3b-sec" aria-labelledby="kv3b-title">
-<style>
-.kv3b-sec{
-  position:relative;
-  width:100%;
-  min-height:min(100vh,900px);
-  background:#FAF6F0;
-  color:#121110;
-  overflow:hidden;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  padding:clamp(90px,10.5vh,106px) clamp(24px,4vw,64px) clamp(28px,3.6vh,40px);
-  scroll-margin-top:72px;
-  box-sizing:border-box;
-  font-family:'Inter',system-ui,sans-serif;
-  isolation:isolate;
-}
-.kv3b-sec *{box-sizing:border-box}
-
-.kv3b-top{
-  position:relative;
-  z-index:4;
-  display:flex;
-  align-items:flex-end;
-  justify-content:space-between;
-  gap:20px;
-  border-bottom:1px solid rgba(18,17,16,.10);
-  padding-bottom:clamp(14px,1.8vh,20px);
-}
-.kv3b-title{
-  position:relative;
-  margin:0;
-  font-family:'Montserrat',system-ui,sans-serif;
-  font-weight:900;
-  font-size:clamp(32px, 3.8vw, 54px);
-  line-height:0.96;
-  letter-spacing:-0.035em;
-  color:#121110;
-}
-.kv3b-title em{
-  font-style:normal;
-  color:#0047FF;
-}
-.kv3b-top-right{
-  display:flex;
-  align-items:baseline;
-  gap:18px;
-  font-family:'Montserrat',system-ui,sans-serif;
-}
-.kv3b-hint{
-  font-size:13px;
-  font-weight:600;
-  color:#5A5651;
-  letter-spacing:0.01em;
-}
-.kv3b-step{
-  font-variant-numeric:tabular-nums;
-  font-weight:900;
-  font-size:clamp(22px, 2.1vw, 30px);
-  color:#FF4D00;
-  letter-spacing:-0.03em;
-  line-height:1;
-}
-.kv3b-step span{
-  color:rgba(18,17,16,.30);
-  font-size:0.62em;
-  font-weight:700;
-}
-
-.kv3b-stage{
-  position:relative;
-  z-index:2;
-  flex:1;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  margin:clamp(8px,1.5vh,18px) 0;
-  cursor:none;
-}
-
-.kv3b-wall{
-  position:relative;
-  width:100%;
-  user-select:none;
-}
-
-.kv3b-layer{
-  display:flex;
-  flex-direction:column;
-  gap:clamp(18px, 3vh, 34px);
-  width:100%;
-}
-.kv3b-row{
-  display:flex;
-  align-items:baseline;
-  justify-content:space-between;
-  gap:clamp(12px, 1.8vw, 28px);
-  width:100%;
-  will-change:transform;
-  transition:transform .85s cubic-bezier(.16,1,.3,1), opacity .75s ease;
-}
-
-.kv3b-sec:not(.is-visible) .kv3b-row--1{transform:translate3d(-32px,0,0); opacity:0}
-.kv3b-sec:not(.is-visible) .kv3b-row--2{transform:translate3d(32px,0,0); opacity:0}
-.kv3b-sec:not(.is-visible) .kv3b-row--3{transform:translate3d(-26px,0,0); opacity:0}
-
-/* Carefully sized so even the widest pair fits 100% cleanly at 1440px with zero clipping */
-.kv3b-phrase{
-  font-family:'Montserrat',system-ui,sans-serif;
-  font-weight:900;
-  font-size:clamp(28px, 3.35vw, 49px);
-  line-height:1.06;
-  letter-spacing:-0.032em;
-  white-space:nowrap;
-}
-.kv3b-sep{
-  font-family:'Montserrat',system-ui,sans-serif;
-  font-weight:800;
-  font-size:clamp(20px, 2.2vw, 34px);
-  line-height:1;
-  flex:0 0 auto;
-}
-
-/* Clean Swiss outline with paint-order: stroke fill so variable font glyph overlaps are 100% hidden */
-.kv3b-layer--base .kv3b-phrase{
-  color:#FAF6F0;
-  paint-order:stroke fill;
-  -webkit-text-stroke:2.6px rgba(18,17,16,.38);
-}
-.kv3b-layer--base .kv3b-sep{
-  color:rgba(255,77,0,.44);
-}
-
-/* Solid vibrant brand ink clipped by the living optical lens */
-.kv3b-layer--fill{
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  --lx: 32%;
-  --ly: 46%;
-  --lr: 255px;
-  clip-path:circle(var(--lr) at var(--lx) var(--ly));
-  -webkit-clip-path:circle(var(--lr) at var(--lx) var(--ly));
-  will-change:clip-path;
-}
-.kv3b-layer--fill .kv3b-phrase--ink{color:#121110}
-.kv3b-layer--fill .kv3b-phrase--blue{color:#0047FF}
-.kv3b-layer--fill .kv3b-phrase--orange{color:#FF4D00}
-.kv3b-layer--fill .kv3b-sep{color:#FF4D00}
-
-/* Pure airy optical lens rim (no purple: soft warm cream -> light blue ring) */
-.kv3b-lens-ring{
-  position:absolute;
-  top:0;left:0;
-  width:510px;height:510px;
-  margin:-255px 0 0 -255px;
-  border-radius:50%;
-  border:1.5px solid rgba(0,71,255,.24);
-  background:radial-gradient(circle, rgba(255,77,0,.055) 0%, rgba(250,246,240,.0) 58%, rgba(0,71,255,.04) 92%, rgba(250,246,240,0) 100%);
-  pointer-events:none;
-  z-index:1;
-  will-change:transform;
-  transform:translate3d(460px, 240px, 0);
-}
-.kv3b-lens-dot{
-  position:absolute;
-  top:0;left:0;
-  width:10px;height:10px;
-  margin:-5px 0 0 -5px;
-  border-radius:50%;
-  background:#FF4D00;
-  pointer-events:none;
-  z-index:5;
-  will-change:transform;
-  transform:translate3d(460px, 240px, 0);
-}
-
-.kv3b-hits{
-  position:absolute;
-  inset:0;
-  z-index:3;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  grid-template-rows:repeat(3, 1fr);
-}
-.kv3b-hit{
-  background:transparent;
-  border:none;
-  cursor:none;
-  padding:0;
-  outline:none;
-}
-.kv3b-hit:focus-visible{
-  outline:2px solid #0047FF;
-  outline-offset:-4px;
-}
-
-.kv3b-foot{
-  position:relative;
-  z-index:4;
-  border-top:1px solid rgba(18,17,16,.12);
-  padding-top:clamp(14px,1.8vh,20px);
-  display:flex;
-  align-items:baseline;
-  justify-content:space-between;
-  gap:clamp(18px,3vw,44px);
-  flex-wrap:wrap;
-}
-.kv3b-foot-lbl{
-  margin:0;
-  font-family:'Montserrat',system-ui,sans-serif;
-  font-weight:900;
-  font-size:13px;
-  letter-spacing:0.1em;
-  text-transform:uppercase;
-  color:#FF4D00;
-}
-.kv3b-gifts{
-  display:flex;
-  align-items:baseline;
-  gap:clamp(20px,3.6vw,52px);
-  flex-wrap:wrap;
-}
-.kv3b-gift{
-  margin:0;
-  font-family:'Montserrat',system-ui,sans-serif;
-  font-weight:700;
-  font-size:clamp(15px,1.25vw,18px);
-  letter-spacing:-0.015em;
-  color:#121110;
-  position:relative;
-  padding-bottom:3px;
-}
-.kv3b-gift::after{
-  content:"";
-  position:absolute;
-  left:0;right:0;bottom:0;
-  height:2px;
-  background:#0047FF;
-  transform:scaleX(0.22);
-  transform-origin:left center;
-  transition:transform .4s cubic-bezier(.16,1,.3,1);
-}
-.kv3b-gift:hover::after{transform:scaleX(1)}
-
-@media (max-width: 960px){
-  .kv3b-sec{
-    min-height:auto;
-    padding:96px 22px 44px;
-    gap:22px;
-  }
-  .kv3b-hint{display:none}
-  .kv3b-top{padding-bottom:14px}
-  .kv3b-stage{margin:0;padding:8px 0;cursor:auto}
-  .kv3b-layer{gap:14px}
-  .kv3b-row{flex-direction:column;align-items:flex-start;gap:14px}
-  .kv3b-sep{display:none}
-  .kv3b-phrase{
-    font-size:clamp(26px, 7.3vw, 36px);
-    line-height:1.08;
-    white-space:normal;
-  }
-  .kv3b-layer--base .kv3b-phrase{
-    -webkit-text-stroke:2px rgba(18,17,16,.40);
-  }
-  .kv3b-layer--fill{--lr: 125px}
-  .kv3b-lens-ring{width:250px;height:250px;margin:-125px 0 0 -125px}
-  .kv3b-lens-dot{display:none}
-  .kv3b-hits{grid-template-columns:1fr;grid-template-rows:repeat(6, 1fr)}
-  .kv3b-hit{cursor:pointer}
-  .kv3b-foot{flex-direction:column;gap:12px;padding-top:16px}
-  .kv3b-gifts{flex-direction:column;gap:10px}
-}
-
-@media (prefers-reduced-motion: reduce){
-  .kv3b-row{transition:none!important;transform:none!important;opacity:1!important}
-  .kv3b-layer--fill{clip-path:none!important;-webkit-clip-path:none!important}
-  .kv3b-lens-ring,.kv3b-lens-dot{display:none!important}
-}
-</style>
-
-<header class="kv3b-top">
-  <h2 class="kv3b-title" id="kv3b-title">Всё, что <em>входит</em></h2>
-  <div class="kv3b-top-right">
-    <span class="kv3b-hint">Наведите на любую задачу</span>
-    <div class="kv3b-step"><b id="kv3b-num">01</b> <span>/ 06</span></div>
-  </div>
-</header>
-
-<div class="kv3b-stage" id="kv3b-stage">
-  <div class="kv3b-lens-ring" id="kv3b-ring" aria-hidden="true"></div>
-  <div class="kv3b-lens-dot" id="kv3b-dot" aria-hidden="true"></div>
-
-  <div class="kv3b-wall" id="kv3b-wall">
-    <div class="kv3b-layer kv3b-layer--base" aria-hidden="true">
-      <div class="kv3b-row kv3b-row--1">
-        <span class="kv3b-phrase">Профиль и шапка</span>
-        <span class="kv3b-sep">↗</span>
-        <span class="kv3b-phrase">План на месяц</span>
-      </div>
-      <div class="kv3b-row kv3b-row--2">
-        <span class="kv3b-phrase">Посты каждый день</span>
-        <span class="kv3b-sep">↗</span>
-        <span class="kv3b-phrase">Ваши готовые ролики</span>
-      </div>
-      <div class="kv3b-row kv3b-row--3">
-        <span class="kv3b-phrase">Ответы на комментарии</span>
-        <span class="kv3b-sep">↗</span>
-        <span class="kv3b-phrase">Разбор конкурентов</span>
-      </div>
-    </div>
-
-    <div class="kv3b-layer kv3b-layer--fill" id="kv3b-fill">
-      <div class="kv3b-row kv3b-row--1">
-        <span class="kv3b-phrase kv3b-phrase--ink">Профиль и шапка</span>
-        <span class="kv3b-sep">↗</span>
-        <span class="kv3b-phrase kv3b-phrase--blue">План на месяц</span>
-      </div>
-      <div class="kv3b-row kv3b-row--2">
-        <span class="kv3b-phrase kv3b-phrase--orange">Посты каждый день</span>
-        <span class="kv3b-sep">↗</span>
-        <span class="kv3b-phrase kv3b-phrase--ink">Ваши готовые ролики</span>
-      </div>
-      <div class="kv3b-row kv3b-row--3">
-        <span class="kv3b-phrase kv3b-phrase--blue">Ответы на комментарии</span>
-        <span class="kv3b-sep">↗</span>
-        <span class="kv3b-phrase kv3b-phrase--orange">Разбор конкурентов</span>
-      </div>
-    </div>
-
-    <div class="kv3b-hits" aria-label="Шесть задач ведения соцсетей">
-      <button type="button" class="kv3b-hit" data-i="1" aria-label="Профиль и шапка"></button>
-      <button type="button" class="kv3b-hit" data-i="2" aria-label="План на месяц"></button>
-      <button type="button" class="kv3b-hit" data-i="3" aria-label="Посты каждый день"></button>
-      <button type="button" class="kv3b-hit" data-i="4" aria-label="Ваши готовые ролики"></button>
-      <button type="button" class="kv3b-hit" data-i="5" aria-label="Ответы на комментарии"></button>
-      <button type="button" class="kv3b-hit" data-i="6" aria-label="Разбор конкурентов"></button>
-    </div>
-  </div>
-</div>
-
-<footer class="kv3b-foot" aria-label="Бонусы при старте">
-  <p class="kv3b-foot-lbl">Бонусы при старте</p>
-  <div class="kv3b-gifts">
-    <p class="kv3b-gift">Разбор пяти конкурентов с выводами</p>
-    <p class="kv3b-gift">Готовые ответы на частые вопросы клиентов</p>
-  </div>
-</footer>
-
-<script>
-(function(){
-  var sec = document.getElementById('included');
-  if (!sec || !sec.classList.contains('kv3b-sec')) return;
-  var stage = document.getElementById('kv3b-stage');
-  var wall = document.getElementById('kv3b-wall');
-  var fill = document.getElementById('kv3b-fill');
-  var ring = document.getElementById('kv3b-ring');
-  var dot = document.getElementById('kv3b-dot');
-  var numEl = document.getElementById('kv3b-num');
-  var hits = Array.prototype.slice.call(sec.querySelectorAll('.kv3b-hit'));
-  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  var hovering = false;
-  var tx = 0, ty = 0, cx = 0, cy = 0;
-  var startT = performance.now();
-
-  if ('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if (en.isIntersecting) sec.classList.add('is-visible');
-      });
-    }, { threshold: 0.15 });
-    io.observe(sec);
-  } else {
-    sec.classList.add('is-visible');
-  }
-
-  function updateStep(xRatio, yRatio){
-    if (!numEl) return;
-    var isMob = window.innerWidth <= 960;
-    var idx = 1;
-    if (isMob){
-      idx = Math.min(6, Math.max(1, Math.floor(yRatio * 6) + 1));
-    } else {
-      var row = Math.min(2, Math.max(0, Math.floor(yRatio * 3)));
-      var col = xRatio < 0.5 ? 0 : 1;
-      idx = row * 2 + col + 1;
-    }
-    numEl.textContent = '0' + idx;
-  }
-
-  stage.addEventListener('mouseenter', function(){ hovering = true; });
-  stage.addEventListener('mouseleave', function(){ hovering = false; });
-  stage.addEventListener('mousemove', function(e){
-    hovering = true;
-    var wr = wall.getBoundingClientRect();
-    tx = e.clientX - wr.left;
-    ty = e.clientY - wr.top;
-    updateStep(tx / Math.max(wr.width, 1), ty / Math.max(wr.height, 1));
-  }, { passive: true });
-
-  hits.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var wr = wall.getBoundingClientRect();
-      var br = btn.getBoundingClientRect();
-      tx = (br.left - wr.left) + br.width * 0.5;
-      ty = (br.top - wr.top) + br.height * 0.5;
-      hovering = true;
-      if (numEl) numEl.textContent = '0' + btn.getAttribute('data-i');
-    });
-  });
-
-  if (!reduced){
-    function loop(now){
-      var wr = wall.getBoundingClientRect();
-      var sr = stage.getBoundingClientRect();
-      var isMob = window.innerWidth <= 960;
-      if (!hovering){
-        var t = (now - startT) * 0.0006;
-        if (isMob){
-          tx = wr.width * 0.42;
-          ty = wr.height * (0.5 + 0.42 * Math.sin(t * 1.4));
-        } else {
-          tx = wr.width * (0.5 + 0.37 * Math.sin(t * 1.35));
-          ty = wr.height * (0.5 + 0.36 * Math.sin(t * 2.7));
-        }
-        updateStep(tx / Math.max(wr.width, 1), ty / Math.max(wr.height, 1));
-      }
-      if (cx === 0 && cy === 0){ cx = tx; cy = ty; }
-      cx += (tx - cx) * 0.11;
-      cy += (ty - cy) * 0.11;
-
-      fill.style.setProperty('--lx', cx.toFixed(1) + 'px');
-      fill.style.setProperty('--ly', cy.toFixed(1) + 'px');
-
-      var rx = (wr.left - sr.left) + cx;
-      var ry = (wr.top - sr.top) + cy;
-      ring.style.transform = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0)';
-      dot.style.transform = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0)';
-
-      requestAnimationFrame(loop);
-    }
-    requestAnimationFrame(loop);
-  }
-})();
-</script>
-</section>
 
 <section class="scr scr-hero" id="hero">
 <div class="wrap">
@@ -15784,5 +15315,72 @@ async function fitMobileWord(){
 })();
 
 </script>
+<style id="inside-spacing-fix-20270102">
+/* Точечная правка 02.01.2027: отступы в шагах 1-2-3 вкладки 02, ничего не обрезано во вкладках 04 и 05.
+   Где высоты не хватает, плотность чуть снижается (кегль цифры, межстрочный, вторичный текст), без обрезания.
+   Композиция блоков не меняется. */
+@media (min-width:1041px){
+  /* Вкладка 02: шаги 1, 2, 3 */
+  #inside .v38-l-day{padding:12px 24px 12px 18px;gap:clamp(18px,1.7vw,30px);grid-template-columns:clamp(58px,4.6vw,92px) minmax(0,1fr)}
+  #inside .v38-l-n{font-size:clamp(50px,4vw,80px);line-height:1;padding:0 2px}
+  #inside .v38-l-day .v38-k{margin-bottom:5px;line-height:1.2}
+  #inside .v38-l-day b{line-height:1.14;margin-bottom:5px}
+  #inside .v38-l-day p{line-height:1.34}
+
+  /* Вкладка 04: статья целиком, ссылка внизу окна видна */
+  #inside .v38-a-text{padding:14px 22px 18px;gap:8px}
+  #inside .v38-a-text h4{font-size:clamp(22px,1.5vw,30px);line-height:1.08}
+  #inside .v38-a-text>p{line-height:1.34}
+  #inside .v38-a-sub{padding-top:8px}
+  #inside .v38-a-sub span{line-height:1.3}
+
+  /* Вкладка 05: подписи и текст каждого пункта видны целиком */
+  #inside .v38-o-work ul{padding:2px 18px}
+  #inside .v38-o-work li{gap:4px;padding:7px 2px}
+  #inside .v38-o-work li>span{line-height:1.2}
+  #inside .v38-o-work li>b{font-size:clamp(14px,.88vw,17px);line-height:1.26}
+}
+@media (min-width:1680px) and (max-height:930px){
+  #inside .v38-l-day{padding:10px 22px 10px 16px}
+  #inside .v38-l-n{font-size:64px}
+  #inside .v38-l-day b{font-size:26px;margin-bottom:4px}
+  #inside .v38-l-day p{font-size:16px;line-height:1.32}
+  #inside .v38-a-text{padding:12px 20px 16px;gap:6px}
+  #inside .v38-a-text h4{font-size:26px}
+  #inside .v38-a-text>p{font-size:16px;line-height:1.32}
+  #inside .v38-a-sub{padding-top:6px}
+  #inside .v38-o-work li>b{font-size:15.5px;line-height:1.24}
+}
+@media (min-width:1367px) and (max-height:790px){
+  #inside .v38-a-text{padding:8px 18px 12px;gap:4px}
+  #inside .v38-a-text h4{font-size:21px;line-height:1.06}
+  #inside .v38-a-text>p{font-size:14px;line-height:1.28}
+  #inside .v38-a-sub{padding-top:4px}
+  #inside .v38-a-sub b{margin-bottom:2px}
+  #inside .v38-a-sub span{font-size:13.5px;line-height:1.25}
+}
+@media (min-width:1041px) and (max-width:1366px){
+  #inside .v38-l-day{padding:9px 16px 9px 12px;gap:14px}
+  #inside .v38-l-n{font-size:50px}
+  #inside .v38-l-day b{font-size:19px;margin-bottom:3px}
+  #inside .v38-l-day p{font-size:14px;line-height:1.3}
+  #inside .v38-a-text{padding:10px 14px 14px;gap:5px}
+  #inside .v38-a-text h4{font-size:21px}
+  #inside .v38-a-text>p{font-size:14px;line-height:1.3}
+  #inside .v38-a-sub{padding-top:5px}
+  #inside .v38-o-work li{padding:5px 2px;gap:3px}
+  #inside .v38-o-work li>b{font-size:13.5px;line-height:1.24}
+}
+@media (max-width:1040px){
+  #inside .v38-l-day{padding:16px 16px;gap:16px;grid-template-columns:56px minmax(0,1fr)}
+  #inside .v38-l-day .v38-k{margin-bottom:5px}
+  #inside .v38-l-day b{margin-bottom:5px;line-height:1.14}
+  #inside .v38-l-day p{line-height:1.36}
+  #inside .v38-o-work ul{padding:4px 16px}
+  #inside .v38-o-work li{padding:14px 2px;gap:6px}
+  #inside .v38-o-work li>b{line-height:1.3}
+  #inside .v38-a-text{padding:18px 18px 20px;gap:12px}
+}
+</style>
 </body>
 </html>

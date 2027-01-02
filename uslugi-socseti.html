@@ -15285,7 +15285,7 @@ async function fitMobileWord(){
     const vb = mob ? [390, 400] : [1920, 620];
     const m = sliceMap(vb[0], vb[1], W, H);
     const bgBox = mob ? [-190, 0, 712, 400] : [0, -150, 1920, 1080];
-    const frBox = mob ? [-228.08, -38.19, 797.44, 448.00] : [-75.20, -227.20, 2150.40, 1209.60];
+    const frBox = bgBox;
     document.querySelectorAll('.kgp-bg').forEach(el => place(el, bgBox, m));
     document.querySelectorAll('.kgp-frost').forEach(el => place(el, frBox, m));
     // mask
@@ -15354,7 +15354,7 @@ async function fitMobileWord(){
   }
   function sync(){
     if (!bg || !glass) return;
-    if (Math.abs(glass.currentTime - bg.currentTime) > 0.06) {
+    if (Math.abs(glass.currentTime - bg.currentTime) > 0.2) {
       try { glass.currentTime = bg.currentTime; } catch(e){}
     }
   }

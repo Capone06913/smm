@@ -11113,92 +11113,96 @@ html body header#hdr#hdr .logo{flex-shrink:0!important}
 
     <svg class="kgp-fx kgp-fx-desk" viewBox="0 0 1920 620" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Пятница">
       <defs>
-        <filter id="kgp-frostD" x="-5%" y="-5%" width="110%" height="110%">
-          <feGaussianBlur stdDeviation="12"/>
-          <feComponentTransfer>
-            <feFuncR type="gamma" amplitude="0.78" exponent="0.48" offset="0.22"/>
-            <feFuncG type="gamma" amplitude="0.77" exponent="0.48" offset="0.22"/>
-            <feFuncB type="gamma" amplitude="0.76" exponent="0.48" offset="0.22"/>
-          </feComponentTransfer>
+        <linearGradient id="kgp-glareD" x1="0" y1="0" x2="1" y2="0.55">
+          <stop offset="0.30" stop-color="#FFFFFF" stop-opacity="0.1"/>
+          <stop offset="0.40" stop-color="#FFFFFF" stop-opacity="0.056"/>
+          <stop offset="0.46" stop-color="#FFFFFF" stop-opacity="0.091"/>
+          <stop offset="0.52" stop-color="#FFFFFF" stop-opacity="0"/>
+        </linearGradient>
+        <filter id="kgp-rimTL_D" x="-5%" y="-5%" width="110%" height="110%">
+          <feOffset in="SourceAlpha" dx="2.0" dy="2.0" result="o"/>
+          <feComposite in="SourceAlpha" in2="o" operator="out" result="e"/>
+          <feFlood flood-color="#FFFFFF" flood-opacity="0.92"/>
+          <feComposite in2="e" operator="in"/>
+        </filter>
+        <filter id="kgp-rimBR_D" x="-5%" y="-5%" width="110%" height="110%">
+          <feOffset in="SourceAlpha" dx="-1.4" dy="-1.4" result="o"/>
+          <feComposite in="SourceAlpha" in2="o" operator="out" result="e"/>
+          <feFlood flood-color="#121110" flood-opacity="0.62"/>
+          <feComposite in2="e" operator="in"/>
+        </filter>
+        <filter id="kgp-innerEdgeD" x="-5%" y="-5%" width="110%" height="110%">
+          <feMorphology in="SourceAlpha" operator="erode" radius="1.1" result="er"/>
+          <feComposite in="SourceAlpha" in2="er" operator="out" result="ring"/>
+          <feFlood flood-color="#121110" flood-opacity="0.22"/>
+          <feComposite in2="ring" operator="in"/>
         </filter>
         <text id="kgp-wD" x="960" y="424" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="316" letter-spacing="-10">ПЯТНИЦА</text>
         <clipPath id="kgp-cD"><use href="#kgp-wD"/></clipPath>
-        <!-- мягкий внутренний свет сверху -->
-        <linearGradient id="kgp-innerD" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.30"/>
-          <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0.06"/>
-          <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
-        </linearGradient>
-        <filter id="kgp-innerSoftD" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="10"/></filter>
-        <!-- одна тонкая светлая кромка по верхнему краю, 1px -->
-        <filter id="kgp-topRimD" x="-5%" y="-5%" width="110%" height="110%">
-          <feOffset in="SourceAlpha" dx="0" dy="1.1" result="down"/>
-          <feComposite in="SourceAlpha" in2="down" operator="out" result="top"/>
-          <feFlood flood-color="#FFFFFF" flood-opacity="0.85"/>
-          <feComposite in2="top" operator="in"/>
-        </filter>
-        <!-- почти незаметная тень снизу -->
-        <filter id="kgp-softShadowD" x="-10%" y="-10%" width="120%" height="130%">
-          <feGaussianBlur in="SourceAlpha" stdDeviation="9"/>
-          <feOffset dy="7" result="o"/>
-          <feFlood flood-color="#121110" flood-opacity="0.16"/>
+        <filter id="kgp-shadowD" x="-10%" y="-10%" width="120%" height="130%">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="7"/>
+          <feOffset dx="2" dy="5" result="o"/>
+          <feFlood flood-color="#121110" flood-opacity="0.34"/>
           <feComposite in2="o" operator="in" result="s"/>
           <feComposite in="s" in2="SourceAlpha" operator="out"/>
         </filter>
       </defs>
       
+      <use href="#kgp-wD" fill="#121110" filter="url(#kgp-shadowD)"/>
       <g clip-path="url(#kgp-cD)">
-        
-        <rect x="0" y="0" width="1920" height="620" fill="#FAF6F0" opacity="0.43"/>
+        <rect x="0" y="0" width="1920" height="620" fill="url(#kgp-glareD)"/>
       </g>
-      <use href="#kgp-wD" fill="#121110" filter="url(#kgp-softShadowD)"/>
-      <g clip-path="url(#kgp-cD)">
-        <rect x="0" y="0" width="1920" height="620" fill="url(#kgp-innerD)"/>
-      </g>
-      <use href="#kgp-wD" fill="#FFFFFF" filter="url(#kgp-topRimD)"/>
+      <use href="#kgp-wD" fill="#121110" filter="url(#kgp-innerEdgeD)"/>
+      <use href="#kgp-wD" fill="#FFFFFF" filter="url(#kgp-rimTL_D)"/>
+      <use href="#kgp-wD" fill="#121110" filter="url(#kgp-rimBR_D)"/>
     </svg>
 
     <svg class="kgp-fx kgp-fx-mob" viewBox="0 0 390 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Пятница">
       <defs>
-        <filter id="kgp-frostM" x="-5%" y="-5%" width="110%" height="110%">
-          <feGaussianBlur stdDeviation="6"/>
-          <feComponentTransfer>
-            <feFuncR type="gamma" amplitude="0.78" exponent="0.48" offset="0.22"/>
-            <feFuncG type="gamma" amplitude="0.77" exponent="0.48" offset="0.22"/>
-            <feFuncB type="gamma" amplitude="0.76" exponent="0.48" offset="0.22"/>
-          </feComponentTransfer>
+        <linearGradient id="kgp-glareM" x1="0" y1="0" x2="1" y2="0.55">
+          <stop offset="0.28" stop-color="#FFFFFF" stop-opacity="0.1"/>
+          <stop offset="0.40" stop-color="#FFFFFF" stop-opacity="0.056"/>
+          <stop offset="0.47" stop-color="#FFFFFF" stop-opacity="0.091"/>
+          <stop offset="0.54" stop-color="#FFFFFF" stop-opacity="0"/>
+        </linearGradient>
+        <filter id="kgp-rimTL_M" x="-5%" y="-5%" width="110%" height="110%">
+          <feOffset in="SourceAlpha" dx="1.24" dy="1.24" result="o"/>
+          <feComposite in="SourceAlpha" in2="o" operator="out" result="e"/>
+          <feFlood flood-color="#FFFFFF" flood-opacity="0.92"/>
+          <feComposite in2="e" operator="in"/>
+        </filter>
+        <filter id="kgp-rimBR_M" x="-5%" y="-5%" width="110%" height="110%">
+          <feOffset in="SourceAlpha" dx="-0.87" dy="-0.87" result="o"/>
+          <feComposite in="SourceAlpha" in2="o" operator="out" result="e"/>
+          <feFlood flood-color="#121110" flood-opacity="0.62"/>
+          <feComposite in2="e" operator="in"/>
+        </filter>
+        <filter id="kgp-innerEdgeM" x="-5%" y="-5%" width="110%" height="110%">
+          <feMorphology in="SourceAlpha" operator="erode" radius="0.9" result="er"/>
+          <feComposite in="SourceAlpha" in2="er" operator="out" result="ring"/>
+          <feFlood flood-color="#121110" flood-opacity="0.22"/>
+          <feComposite in2="ring" operator="in"/>
         </filter>
         <text id="kgp-wM1" x="195" y="232" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="154" letter-spacing="-5">ПЯТ</text>
         <text id="kgp-wM2" x="195" y="348" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="106" letter-spacing="-3.4">НИЦА</text>
         <g id="kgp-wM"><use href="#kgp-wM1"/><use href="#kgp-wM2"/></g>
         <clipPath id="kgp-cM"><use href="#kgp-wM1"/><use href="#kgp-wM2"/></clipPath>
-        <linearGradient id="kgp-innerM" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.30"/>
-          <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0.06"/>
-          <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
-        </linearGradient>
-        <filter id="kgp-topRimM" x="-5%" y="-5%" width="110%" height="110%">
-          <feOffset in="SourceAlpha" dx="0" dy="1" result="down"/>
-          <feComposite in="SourceAlpha" in2="down" operator="out" result="top"/>
-          <feFlood flood-color="#FFFFFF" flood-opacity="0.85"/>
-          <feComposite in2="top" operator="in"/>
-        </filter>
-        <filter id="kgp-softShadowM" x="-10%" y="-10%" width="120%" height="130%">
-          <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
-          <feOffset dy="3" result="o"/>
-          <feFlood flood-color="#121110" flood-opacity="0.16"/>
+        <filter id="kgp-shadowM" x="-10%" y="-10%" width="120%" height="130%">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="3.5"/>
+          <feOffset dx="1" dy="2.5" result="o"/>
+          <feFlood flood-color="#121110" flood-opacity="0.34"/>
           <feComposite in2="o" operator="in" result="s"/>
           <feComposite in="s" in2="SourceAlpha" operator="out"/>
         </filter>
       </defs>
       
+      <use href="#kgp-wM" fill="#121110" filter="url(#kgp-shadowM)"/>
       <g clip-path="url(#kgp-cM)">
-        
-        <rect x="0" y="0" width="390" height="400" fill="#FAF6F0" opacity="0.43"/>
+        <rect x="0" y="0" width="390" height="400" fill="url(#kgp-glareM)"/>
       </g>
-      <use href="#kgp-wM" fill="#121110" filter="url(#kgp-softShadowM)"/>
-      <g clip-path="url(#kgp-cM)"><rect x="0" y="0" width="390" height="400" fill="url(#kgp-innerM)"/></g>
-      <use href="#kgp-wM" fill="#FFFFFF" filter="url(#kgp-topRimM)"/>
+      <use href="#kgp-wM" fill="#121110" filter="url(#kgp-innerEdgeM)"/>
+      <use href="#kgp-wM" fill="#FFFFFF" filter="url(#kgp-rimTL_M)"/>
+      <use href="#kgp-wM" fill="#121110" filter="url(#kgp-rimBR_M)"/>
     </svg>
   </div>
 
@@ -15175,7 +15179,7 @@ html body main > section#guarantees.kgp-screen .kgp-note {font-family: 'Inter', 
 html body main > section#guarantees.kgp-screen .kgp-note strong {color: #121110; font-weight: 700;}
 html body main > section#guarantees.kgp-screen .kgp-bg, html body main > section#guarantees.kgp-screen .kgp-frost {position: absolute; display: block;}
 html body main > section#guarantees.kgp-screen .kgp-frost video {width: 100%; height: 100%; object-fit: cover; display: block;}
-html body main > section#guarantees.kgp-screen .kgp-cream {position: absolute; inset: 0; background: #FAF6F0; opacity: 0.43;}
+html body main > section#guarantees.kgp-screen .kgp-cream {position: absolute; inset: 0; background: #FFF4E4; opacity: 0.31;}
 html body main > section#guarantees.kgp-screen .kgp-glassmask {pointer-events: none; position: absolute; inset: 0;}
 @media (max-width: 768px) {
 html body main > section#guarantees.kgp-screen {height: 844px;}
@@ -15281,7 +15285,7 @@ async function fitMobileWord(){
     const vb = mob ? [390, 400] : [1920, 620];
     const m = sliceMap(vb[0], vb[1], W, H);
     const bgBox = mob ? [-190, 0, 712, 400] : [0, -150, 1920, 1080];
-    const frBox = mob ? [-205, -12, 748, 420] : [-77, -193, 2074, 1166];
+    const frBox = mob ? [-228.08, -38.19, 797.44, 448.00] : [-75.20, -227.20, 2150.40, 1209.60];
     document.querySelectorAll('.kgp-bg').forEach(el => place(el, bgBox, m));
     document.querySelectorAll('.kgp-frost').forEach(el => place(el, frBox, m));
     // mask
@@ -15311,7 +15315,7 @@ async function fitMobileWord(){
       el.style.webkitMaskRepeat = 'no-repeat'; el.style.maskRepeat = 'no-repeat';
     });
     document.querySelectorAll('#guarantees .kgp-frost').forEach(el => {
-      if (el.classList.contains('kgp-frost')) el.style.filter = 'url(#' + (mob ? 'kgp-frostM' : 'kgp-frostD') + ')';
+      if (el.classList.contains('kgp-frost')) el.style.filter = mob ? 'brightness(1.07) saturate(1.18) contrast(1.06) blur(0.8px)' : 'brightness(1.07) saturate(1.18) contrast(1.06) blur(1.2px)';
     });
   };
 })();
